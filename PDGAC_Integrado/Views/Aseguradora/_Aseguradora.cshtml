@@ -1,0 +1,78 @@
+﻿@using Entidades;
+@model Entidades.T_GENM_COMPANIA_SEGUROS
+
+<script src="~/Content/Scripts/Base/Aseguradora/js_Aseguradora.js"></script>
+
+@Html.HiddenFor(model => model.ID_COMPANIA_SEGUROS, new { id = "ID_COMPANIA_SEGUROS" })
+@Html.HiddenFor(model => model.ID_USUARIO_REG)
+@Html.HiddenFor(model => model.ID_USUARIO_ACT)
+@Html.HiddenFor(model => model.FEC_ACT)
+@Html.HiddenFor(model => model.FEC_REG)
+@Html.HiddenFor(model => model.XCOMPANIA_SEGUROS, new { id = "XCOMPANIA_SEGUROS" })
+
+<div class="modal-dialog">
+    <div class="modal-content">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="Prueba13">
+                <strong>
+                    @if (Model.XCOMPANIA_SEGUROS.Trim().Equals(string.Empty))
+                    { <text>Nueva Compañia</text> }
+                    else
+                    { <text>Editar Compañia</text> }
+                </strong>
+            </h4>
+        </div>
+
+        <div class="modal-body">
+            <form class="form-horizontal">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder"><strong>Datos Generales:</strong></legend>
+
+                    @if (Model.XCOMPANIA_SEGUROS.Trim().Equals(string.Empty))
+                    {
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.DESCRIPCION, new { @class = "col-md-3 col-xs-3 control-label asterisco" })
+                            <div class="col-md-9 col-xs-9">
+                                @Html.TextBoxFor(model => model.DESCRIPCION, new { @class = "form-control", placeholder = "Ingrese la descripción", @maxlength = "100", @minlength = "3",  @autocomplete= "off" })
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
+                        
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.DESCRIPCION, new { @class = "col-md-3 col-xs-3 control-label asterisco" })
+                                <div class="col-md-9 col-xs-9">
+                                    @Html.TextBoxFor(model => model.DESCRIPCION, new { @class = "form-control", placeholder = "Ingrese la descripción", @maxlength = "100", @minlength = "3", @autocomplete = "off" })
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.FLG_ESTADO, new { @class = "col-md-3 col-xs-3 control-label" })
+                                <div class="col-md-9 col-xs-9">
+                                    @Html.CheckBoxFor(model => model.FLG_ESTADO)
+                                </div>
+                            </div>
+                        
+                    }
+                </fieldset>
+            </form>
+
+            <div class="col-sm-12 col-md-12">
+                <div id="divErrorAseguradora" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaErrorAseguradora"></ul>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                
+                    <button type="button" class="btn btn-primary btn-sm" id="btnRegistrarAseguradora">Guardar</button>
+                    <button type="button" class="btn btn-default btn-sm" data-dismiss="modal">Cancelar</button>
+                
+            </div>
+        </div>
+    </div>
+</div>

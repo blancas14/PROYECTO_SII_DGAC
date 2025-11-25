@@ -1,0 +1,38 @@
+﻿<!-- Map scripts - add the below to your page -->
+<!-- jsmaps-panzoom.js is optional if you are using enablePanZoom -->
+<link href="~/Content/MapsOfWorld/peru/jsmaps/jsmaps.css" rel="stylesheet" type="text/css" />
+<script src="~/Content/MapsOfWorld/peru/jsmaps/jsmaps-libs.js" type="text/javascript"></script>
+<script src="~/Content/MapsOfWorld/peru/jsmaps/jsmaps-panzoom.js"></script>
+<script src="~/Content/MapsOfWorld/peru/jsmaps/jsmaps.min.js" type="text/javascript"></script>
+<script src="~/Content/MapsOfWorld/peru/maps/peru.js" type="text/javascript"></script>
+<!-- End Map scripts -->
+
+<div class="jsmaps-wrapper" id="peru-map"></div>
+
+
+<script type="text/javascript">
+
+    $(function () {
+
+        $('#peru-map').JSMaps({
+            map: 'peru',
+            onStateClick: function (data) {
+
+                $("#XID_DEPARTAMENTO").val(data.value);
+                $("#textDep").html(data.name);
+                console.log(data.name);
+                //$("#nombreAerodromo").html(data.name);
+                $.ajax({
+                    dataType: "json",
+                    url: "/TramiteOnline/TestConnection",
+                    success: function (data) {
+                        
+                        //ajaxGrid.Refresh();
+                    }
+                });
+            }
+        });
+
+    });
+
+</script>

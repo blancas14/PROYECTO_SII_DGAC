@@ -1,0 +1,398 @@
+﻿@model Entidades.T_GEND_EVALUACION_COMLING
+
+@{
+    Layout = "~/Views/Shared/_EvaluacionComlingLayout.cshtml";
+    ViewBag.Title = "Index";
+}
+
+@*@Html.HiddenFor(m => m.XID_EVALUACION_COMLING_PREG)*@
+
+@*<script src="~/Scripts/EvaluacionComling/js_CreateStoryFromPictures.js"></script>*@
+<link href="~/Content/css/tiempoexamen.css" rel="stylesheet" />
+<link rel="stylesheet" href="~/Content/css/EvaluacionComling.css">
+
+<style>
+
+
+    #contadorCaracteres {
+        font-size: 20px;
+        color: #555;
+        font-weight: bold;
+    }
+
+    #contenedor {
+        background: #fff;
+        /*width: 1140px;*/
+    }
+
+    #cabecera {
+        background-image: url("/Content/img/cabeceraEvaluacion.png");
+        /*background-size: 1140px 199px;*/
+        background-size: cover;
+        background-repeat: no-repeat;
+        height: 199px;
+    }
+
+    #titulo {
+        display: block;
+        padding-top: 100px;
+        padding-left: 520px;
+        font-family: "Times New Roman", Times, serif;
+        font-weight: 900;
+    }
+
+        #titulo h1 {
+            font-family: "Times New Roman", Times, serif;
+            color: #365e9f;
+        }
+
+        #titulo p {
+            font-size: 19px;
+            color: black;
+        }
+
+    #cuerpo {
+        background: linear-gradient(to bottom, rgba(193,208,221,1) 0%,rgba(254,255,255,1) 100%);
+    }
+
+    #parte {
+        background-image: url("/Content/img/imgFPSeccionIcono.png");
+        background-size: 1140px 87px;
+        background-repeat: no-repeat;
+        height: 87px;
+    }
+
+    .borde-elegante {
+        border: 2px solid #4CAF50; /* Borde de color verde */
+        border-radius: 10px; /* Bordes redondeados */
+        padding: 20px; /* Espaciado interior */
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Sombra sutil */
+        background-color: #f9f9f9; /* Fondo suave */
+    }
+
+</style>
+
+
+
+<div id="contenedor">
+    <div id="cabecera">
+        <div id="titulo">
+            <h1>Test of Aviation English - DGAC / Perú</h1>
+            <p>
+                Fecha: <span id="XFECHA_EVALUACION"> @*@Model.XFECHA_EVALUACION.Substring(0, 10)*@  </span> Hora: <span id="clock"></span>
+            </p>
+        </div>
+    </div>
+
+    <div id="cuerpo">
+
+        <div id="parte">
+            <span class="titulo">  @*@Model.DESC_ESTRUCTURA_PREGUNTA*@ </span>
+            <span class="seccion"> Escritura Redaccion  @*@Model.DESC_ESTRUCTURA_PARTE - @Model.DESC_ESTRUCTURA_SECCION*@ </span>
+        </div>
+
+        <div class="container-fluid">
+            @*<input type="hidden" name="NRO_PREGUNTA" id="NRO_PREGUNTA" value="@Model.NRO_PREGUNTA" />*@
+
+            @*@foreach (var o_Gend_Parte_Pregunta_Examen in Model.List_Parte_Pregunta_Examen)
+                { }*@
+
+            @*   <div class="pregunta" style="@(Model.List_Parte_Pregunta_Examen.First().Equals(o_Gend_Parte_Pregunta_Examen) ? "" : "display:none")"> *@
+            <div class="pregunta">
+                <div class="row">
+                    <div class="col-xs-6">
+                        <div class="col-xs-2 text-right">
+                            <span>1</span>
+                        </div>
+                        <div class="col-xs-10">
+                            <p>
+                                @*<img src="@Url.Action("DownloadArchivoExamenPve", new { URL_ARCHIVO = o_Gend_Parte_Pregunta_Examen.URL_IMAGEN_1})" width="360" height="239" />*@
+                                @*<img src="@Url.Content("~/Content/imagenes/imagen1.jpg")" width="360" height="239" />*@
+
+                                <textarea id="miCajaDeTexto" name="miCajaDeTexto" disabled rows="6" cols="50" style="font-size: 25px;"
+                                          placeholder="">  Situación: reciente, acaba de ser promovido, pero no le dieron un aumento. Es necesario que escriba un email a su superior solicitando se considere su situación. 
+                                </textarea>
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-xs-6">
+                        <div class="row">
+                            <div class="col-xs-2 text-right">
+                                <span>2</span>
+                            </div>
+                            <div class="col-xs-10">
+                                <p>
+
+
+                                    <textarea id="miCajaDeTexto" name="miCajaDeTexto" disabled rows="6" cols="50" style="font-size: 25px;"
+                                              placeholder=""> Escriba un email a su jefe usando entre 150 a 200 palabras. Su email debe contener las siguientes ideas:</textarea>
+                                </p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-2 text-right">
+                                <span></span>
+                            </div>
+                            <div class="col-xs-10">
+
+                                <div>
+                                    <span>::: </span>
+                                </div>
+                                <div class="borde-elegante" style=" width:50%;">
+                                    <span style="font-size: 25px;"> 1. Logros en su gestion</span><br>
+                                    <span style="font-size: 25px;"> 2. Antigüedad</span><br>
+                                    <span style="font-size: 25px;"> 3. Responsabilidad</span><br>
+
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="row" style="height:40px;">
+
+                </div>
+
+                @*<div class="row" style="text-align:center;">
+                    <div class="col-xs-12">
+                        <div id="txtARespuesta" style=" display:none;">
+                            <textarea id="miCajaDeTexto" name="miCajaDeTexto" rows="6" cols="50" style="font-size: 25px;"
+                                      placeholder=""> </textarea>
+                        </div>
+                    </div>
+                </div>*@
+
+                <div class="row" style="text-align:center;">
+                    <div class="col-xs-12">
+                        <div id="txtARespuesta" style="display:block;">
+                            <textarea id="miCajaDeTexto" name="miCajaDeTexto" rows="6" cols="50" style="font-size: 25px;" placeholder=""></textarea>
+                            <br>
+                            <span id="contadorCaracteres">0/200</span>  <!-- Contador de caracteres -->
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+
+
+            <div style="text-align:center">
+
+                <div id="clock-container">
+                    <div id="digital-clock">
+                        <span id="minutes">00</span>:<span id="seconds">10</span>
+                    </div>
+                    <p>Preparation time</p>
+                </div>
+            </div>
+
+            <div id="voice-recorder-container">
+                <div style="display: flex; align-items: center; justify-content: center;">
+                    <img id="microphone-icon" src="~/Content/imagenes/microfono.png" alt="Micrófono">
+                    <div id="recording-timer" style="font-size:30px;">15</div> <!-- Temporizador del grabador -->
+                </div>
+
+                <div id="volume-bar-container">
+                    <div id="volume-bar"></div>
+                </div>
+
+                <p id="speaking-time-label">Speaking Time</p>
+            </div>
+
+            <div style="text-align: center; margin-top: 20px; display :none;">
+                <audio id="audio-preview" controls></audio>
+                <button id="start-recording" disabled>Comenzar Grabación</button>
+                <button id="stop-recording" disabled>Detener Grabación</button>
+            </div>
+
+
+            <div class="controls">
+                <button id="testButton" class="btn btn-primary">Simular Fin del Video</button>
+                <button type="submit" class="btn btn-success btn-lg">Submit Response</button>
+            </div>
+        </div>
+
+    </div>
+
+
+
+</div>
+
+
+
+<script>
+    // Referencias a los elementos del DOM
+    const minutesDisplay = document.getElementById("minutes");
+    const secondsDisplay = document.getElementById("seconds");
+    const startRecordingButton = document.getElementById("start-recording");
+    const stopRecordingButton = document.getElementById("stop-recording");
+    const volumeBar = document.getElementById("volume-bar");
+    const audioPreview = document.getElementById("audio-preview");
+    const recordingTimer = document.getElementById("recording-timer");
+    const voiceRecorderContainer = document.getElementById("voice-recorder-container");
+    const txtAreaRpta = document.getElementById("txtARespuesta");
+    
+
+    let mediaRecorder;
+    let audioChunks = [];
+    let analyser;
+    let microphoneStream;
+    let audioContext;
+    let dataArray;
+    let preparationTime = 10; // Tiempo de preparación en segundos
+    let recordingTime = 15; // Tiempo de grabación en segundos
+    let timer;
+
+    // Función para iniciar el temporizador de preparación
+    function startPreparationTimer() {
+        timer = setInterval(() => {
+            if (preparationTime > 0) {
+                preparationTime--;
+                const minutes = String(Math.floor(preparationTime / 60)).padStart(2, "0");
+                const seconds = String(preparationTime % 60).padStart(2, "0");
+                minutesDisplay.textContent = minutes;
+                secondsDisplay.textContent = seconds;
+            } else {
+                clearInterval(timer);
+                alert("¡El tiempo de preparación se acabó!");
+                startRecordingButton.disabled = false;  // Habilitar botón de grabación
+                voiceRecorderContainer.style.display = "grid";  // Mostrar el contenedor de grabación
+                txtAreaRpta.style.display = "block";
+                startRecordingAutomatically(); // Iniciar la grabación automáticamente
+            }
+        }, 1000);
+    }
+
+    // Función para comenzar la grabación automáticamente
+    function startRecordingAutomatically() {
+        navigator.mediaDevices.getUserMedia({ audio: true })
+            .then(stream => {
+                mediaRecorder = new MediaRecorder(stream);
+                microphoneStream = stream;
+
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                analyser = audioContext.createAnalyser();
+                const source = audioContext.createMediaStreamSource(stream);
+                source.connect(analyser);
+                analyser.fftSize = 256;
+                dataArray = new Uint8Array(analyser.frequencyBinCount);
+
+                mediaRecorder.ondataavailable = event => {
+                    audioChunks.push(event.data);
+                };
+
+                mediaRecorder.onstop = () => {
+                    const audioBlob = new Blob(audioChunks, { type: 'audio/wav' });
+                    const audioUrl = URL.createObjectURL(audioBlob);
+                    audioPreview.src = audioUrl;  // Establecer la URL del audio grabado
+                    audioPreview.style.display = "block";  // Mostrar el reproductor de audio
+                    audioChunks = []; // Limpiar buffer
+                };
+
+                mediaRecorder.start();
+
+                // Iniciar el temporizador de grabación
+                const recordingTimerInterval = setInterval(() => {
+                    if (recordingTime > 0) {
+                        recordingTime--;
+                        recordingTimer.textContent = recordingTime;
+                    } else {
+                        clearInterval(recordingTimerInterval);
+                        stopRecordingButton.click(); // Detener la grabación
+                        displayAudioControl(); // Mostrar control de audio
+                    }
+                }, 1000);
+
+                // Actualizar la barra de volumen mientras grabamos
+                requestAnimationFrame(updateVolumeBar);
+            })
+            .catch(error => {
+                console.error("Error al acceder al micrófono:", error);
+                alert("No se pudo acceder al micrófono. Por favor, verifica los permisos.");
+            });
+    }
+
+    // Función para actualizar la barra de volumen
+    function updateVolumeBar() {
+        analyser.getByteFrequencyData(dataArray);
+        let sum = 0;
+        for (let i = 0; i < dataArray.length; i++) {
+            sum += dataArray[i];
+        }
+
+        const average = sum / dataArray.length;
+        const percentage = (average / 255) * 100; // Convertir a porcentaje
+
+        volumeBar.style.width = percentage + "%"; // Actualizar el ancho de la barra
+
+        // Llamar nuevamente para seguir actualizando la barra de volumen
+        if (mediaRecorder.state === "recording") {
+            requestAnimationFrame(updateVolumeBar);
+        }
+    }
+
+    // Función para detener la grabación y mostrar el control de audio
+    function displayAudioControl() {
+        mediaRecorder.stop();
+        volumeBar.style.width = "0%"; // Resetear la barra de volumen
+
+        // Detener la transmisión de audio
+        microphoneStream.getTracks().forEach(track => track.stop());
+        if (audioContext.state !== 'closed') {
+            audioContext.close();
+        }
+    }
+
+    // Función para detener la grabación manualmente
+    stopRecordingButton.addEventListener("click", () => {
+        clearInterval(timer);  // Detener el temporizador
+        mediaRecorder.stop();
+        volumeBar.style.width = "0%"; // Resetear la barra de volumen
+        microphoneStream.getTracks().forEach(track => track.stop());
+        if (audioContext.state !== 'closed') {
+            audioContext.close();
+        }
+    });
+
+    // Iniciar el temporizador de preparación al cargar la página
+    startPreparationTimer();
+
+    //Metodos  al audio
+     testButton.addEventListener('click', onVideoEnded);
+     function onVideoEnded()
+     {
+         console.log("El video ha terminado (simulado).");
+
+
+        var url = '@Html.Raw(Url.Action("EvaluacionComlingPreg", "EvaluacionComling",
+         new {
+             XID_EVALUACION_COMLING_PVE = "-4",
+             NRO_PREGUNTA = -1
+         }))';
+
+         console.log("Redirigiendo a:", url);
+         window.location.href = url;
+    }
+
+
+    if (document.querySelector('.container')) {
+        console.log("Bootstrap está cargado");
+    } else {
+        console.log("Bootstrap no está cargado");
+    }
+
+    const textarea = document.getElementById('miCajaDeTexto');
+    const contador = document.getElementById('contadorCaracteres');
+    const maxCaracteres = 200;  // Puedes ajustar el límite a lo que necesites
+
+    // Evento para contar los caracteres cuando el usuario escribe
+    textarea.addEventListener('input', function () {
+        const textoLength = textarea.value.length;
+        contador.textContent = `${textoLength}/${maxCaracteres}`;  // Actualiza el contador
+    });
+
+
+</script>
+
+
+

@@ -1,0 +1,325 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades;
+@model T_GENM_RESPONSABLE_ASISTENCIA
+
+@{
+    ViewBag.Title = "Index";
+}
+
+<style>
+    .k-dropdown {
+        width: 100%;
+    }
+
+    .k-combobox {
+        width: 100%;
+    }
+
+    .badge-success {
+        color: #fff;
+        background-color: #28a745;
+    }
+
+    .badge {
+        border: 1px solid #ccc !important;
+        border-color: #000 !important;
+        border-radius: 10px;
+    }
+
+    .customer-photo {
+        display: inline-block;
+        width: 50px;
+        height: 55px;
+        border-radius: 50%;
+        background-size: 32px 35px;
+        background-position: center center;
+        vertical-align: middle;
+        line-height: 32px;
+        box-shadow: inset 0 0 1px #999, inset 0 0 10px rgba(0,0,0,.2);
+        margin-left: 5px;
+    }
+</style>
+<br />
+<div class="row">
+    <div class="panel panel-primary">
+        <div class="panel-heading">
+            <h3 class="panel-title">
+                <span class="glyphicon glyphicon-user"></span>
+                Gestión de Responsable
+            </h3>
+        </div>
+        <div class="panel-body">
+            @using (Html.BeginForm("searchResponsable"))
+            {
+                <div class="form-horizontal">
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder">Criterios de Búsqueda</legend>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.NOMBRE_PERSONAL, new { @class = "control-label col-md-4" })
+                                    <div class="col-md-8">
+                                        @Html.TextBoxFor(model => model.NOMBRE_PERSONAL, new { id = "TXT_NOMBRE_PERSONAL", @class = "form-control", placeholder = "Buscar Responsable" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.ID_COORDINACION_TECNICA, new { @class = "control-label col-md-4" })
+                                    <div class="col-md-8">
+                                        @Html.DropDownListFor(model => model.ID_COORDINACION_TECNICA, new SelectList(ViewBag.Coordinaciones, "ID_COORDINACION_TECNICA", "DESCRIPCION"), "", new { id = "DDL_COORDINACION_TECNICA", @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-12">
+                                <p class="text-center">
+                                    <button type="submit" class="btn"><span class="glyphicon glyphicon-search" aria-hidden="true"></span> Buscar</button>
+                                </p>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            }
+
+            <div class="row">
+                <div class="col-md-12">
+                    <button type="button" id="addResponsable" class="btn btn-primary btn-sm "
+                            data-url="@Url.Action("ResponsableAsistencia", "ResponsablesAsistencia", new { })">
+                        <span class="glyphicon glyphicon-plus"></span> <span class="glyphicon glyphicon-user"></span> Registrar Responsable
+                    </button>
+
+                    <button type="button" id="editResponsable" class="btn btn-primary btn-sm "
+                            data-url="@Url.Action("ResponsableAsistencia", "ResponsablesAsistencia", new { })">
+                        <span class="glyphicon glyphicon-pencil"></span> <span class="glyphicon glyphicon-user"></span> Modificar Responsable
+                    </button>
+
+                    <p></p>
+
+                    <div id="gridResponsable"></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    $(function (e) {
+
+        $("#DDL_COORDINACION_TECNICA").kendoComboBox({
+            placeholder: "[SELECCIONE]",
+            dataTextField: "text",
+            dataValueField: "value",
+            filter: "contains",
+            change: function () {
+                var cmb = this;
+                if (cmb.selectedIndex < 0) {
+                    cmb.value('');
+                }
+            },
+        });
+
+        cargarGridResponsables();
+
+        $("#searchResponsable").submit(function (e) {
+            e.preventDefault();
+            cargarGridResponsables();
+        });
+
+        $("#addResponsable").click(function () {
+
+            var url = $(this).attr('data-url');
+            var divModal = $(this).attr('data-div');
+            var divContenedor = $(this).attr('data-contenedor');
+
+            var seccionModal = ".seccionModal";
+            var seccionContenedor = ".contenedor";
+
+            if (divModal) {
+                seccionModal = "#" + divModal;
+            }
+
+            if (divContenedor) {
+                seccionContenedor = "#" + divContenedor;
+            }
+
+            $.ajax({
+                url: url,
+                beforeSend: function () {
+                    bloquoteObject();
+                },
+                success: function (data) {
+                    desbloqObject();
+                    $(seccionModal).html(data);
+                    $(seccionContenedor).modal('show');
+                }
+            });
+        });
+
+        $("#editResponsable").click(function () {
+
+            var dataResponsable = $("#gridResponsable").data("kendoGrid");
+            var itemResponsable = dataResponsable.dataItem(dataResponsable.select());
+            if (itemResponsable != undefined) {
+
+                var url = $(this).attr('data-url') + '?ID_RESPONSABLE_ASISTENCIA=' + itemResponsable.ID_RESPONSABLE_ASISTENCIA;
+                var divModal = $(this).attr('data-div');
+                var divContenedor = $(this).attr('data-contenedor');
+
+                var seccionModal = ".seccionModal";
+                var seccionContenedor = ".contenedor";
+
+                if (divModal) {
+                    seccionModal = "#" + divModal;
+                }
+
+                if (divContenedor) {
+                    seccionContenedor = "#" + divContenedor;
+                }
+
+                $.ajax({
+                    url: url,
+                    beforeSend: function () {
+                        bloquoteObject();
+                    },
+                    success: function (data) {
+                        desbloqObject();
+                        $(seccionModal).html(data);
+                        $(seccionContenedor).modal('show');
+                    }
+                });
+
+            }
+            else {
+                bootbox.alert("Seleccione un registro de la tabla");
+            }
+        });
+
+    });
+
+    function cargarGridResponsables() {
+
+        $("#gridResponsable").html('');
+        var dataSource = new kendo.data.DataSource({
+            transport: {
+                read: {
+                    type: "POST",
+                    url: "@Url.Action("ListarResponsables")",
+                    contentType: "application/json",
+                    dataType: 'json'
+                },
+                parameterMap: function (options, operation) {
+                    return JSON.stringify({
+                        NOMBRE_PERSONAL: $('#TXT_NOMBRE_PERSONAL').val(),
+                        ID_COORDINACION_TECNICA: $('#DDL_COORDINACION_TECNICA').data("kendoComboBox").value(),
+                        page: options.page,
+                        pageSize: options.pageSize
+                    });
+                }
+            },
+            schema: {
+                data: "data",
+                total: "total",
+                type: 'json',
+                model: {
+                    id: "ID_RESPONSABLE_ASISTENCIA",
+                    fields: {
+                        ID_RESPONSABLE_ASISTENCIA: { type: "number" },
+                        ID_COORDINACION_TECNICA: { type: "number" },
+                        DESC_COORDINACION_TECNICA: { type: "string" },
+                        ID_TRABAJADOR: { type: "number" },
+                        NOMBRE_PERSONAL: { type: "string" },
+                        FLG_ESTADO: { type: "boolean" },
+                        ARCHIVO_FOTO: { type: "string" }
+                    }
+                }
+            },
+            pageSize: 10,
+            serverPaging: true,
+            serverFiltering: true,
+            serverSorting: true
+        });
+
+        var grid = $("#gridResponsable").kendoGrid({
+            dataSource: dataSource,
+            scrollable: true,
+            pageable: true,
+            selectable: true,
+            columns: [
+                {
+                    field: "ID_RESPONSABLE_ASISTENCIA",
+                    title: "ID_RESPONSABLE_ASISTENCIA",
+                    hidden: true
+                }, {
+                    field: "ID_COORDINACION_TECNICA",
+                    title: "ID_COORDINACION_TECNICA",
+                    hidden: true
+                }, {
+                    field: "ID_TRABAJADOR",
+                    title: "ID_TRABAJADOR",
+                    hidden: true
+                }, {
+                    field: "ARCHIVO_FOTO",
+                    title: "<div align='center'>FOTO</div>",
+                    width: 70,
+                    template: '<div align="center"><img class="customer-photo" src="data:image/png;base64,#:ARCHIVO_FOTO#" width="75px;"  /></div>'
+                }, {
+                    field: "NOMBRE_PERSONAL",
+                    title: "RESPONSABLE",
+                    flex: 1
+                }, {
+                    field: "DESC_COORDINACION_TECNICA",
+                    title: "COORDINACION TECNICA",
+                    flex: 1
+                }, {
+                    field: "FLG_ESTADO",
+                    title: "ESTADO",
+                    template: "# if (FLG_ESTADO == true) {# <span class='badge badge-success'>Activo</span> # } else {# <span class='badge badge-light'>Inactivo</span> #} #",
+                    width: 100
+                }, {
+                    title: "<div align=center>ACCIONES</div>",
+                    template: "<div align=center> " +
+                              "<a class='btn btn-default  k-grid-Trabajadores' data-toggle='tooltip' data-placement='bottom' title='Trabajadores'><span class='fa fa-users'></span></a> " +
+                              "</div>",
+                    width: 130
+                }]
+        }).data("kendoGrid");
+
+        $("#gridResponsable").on("click", ".k-grid-Trabajadores", function (e) {
+            e.preventDefault();
+            var grid = $("#gridResponsable").data("kendoGrid");
+            var dataItem = grid.dataItem($(e.currentTarget).closest("tr"));
+
+            var url = '@Url.Action("Trabajadores")?ID_COORDINACION_TECNICA=' + dataItem.ID_COORDINACION_TECNICA;
+            var divModal = $(this).attr('data-div');
+            var divContenedor = $(this).attr('data-contenedor');
+
+            var seccionModal = ".seccionModal";
+            var seccionContenedor = ".contenedor";
+
+            if (divModal) {
+                seccionModal = "#" + divModal;
+            }
+
+            if (divContenedor) {
+                seccionContenedor = "#" + divContenedor;
+            }
+
+            $.ajax({
+                url: url,
+                beforeSend: function () {
+                    bloquoteObject();
+                },
+                success: function (data) {
+                    desbloqObject();
+                    $(seccionModal).html(data);
+                    $(seccionContenedor).modal('show');
+                }
+            });
+        });
+    }
+</script>

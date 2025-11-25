@@ -1,0 +1,235 @@
+﻿using Entidades;
+using LogicaNegocios;
+using PDGAC_Integrado.Security;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.Mvc;
+using UtilesMVC;
+using UtilesWeb;
+using UtilFactoria;
+
+namespace PDGAC_Integrado.Controllers
+{
+    public class PerfilEController : Controller
+    {
+        //
+        // GET: /PerfilE/
+
+        [UserSystem]
+        public ActionResult Index(string filtro = "", int hdPag_otragrilla = 1, int hdRegxPag_otragrilla = 5, string btnBuscar = "")
+        {
+            string xid_persona_juridica = VariablesWeb.oT_Genm_Usuario.XPERSONA_JURIDICA;
+            List<T_GENM_PERFIL> lT_Genm_Perfil = new T_GENM_PERFIL_LN().prd_pagina_perfilE(filtro, xid_persona_juridica, hdPag_otragrilla, hdRegxPag_otragrilla);
+
+            if (lT_Genm_Perfil.Count == 0)
+            {
+                lT_Genm_Perfil = new T_GENM_PERFIL_LN().prd_pagina_perfilE(filtro, xid_persona_juridica, 1, hdRegxPag_otragrilla);
+            }
+
+            if (lT_Genm_Perfil.Count > 0)
+            {
+                lT_Genm_Perfil[0].CantRegxPag = hdRegxPag_otragrilla;
+                lT_Genm_Perfil[0].Pagina = hdPag_otragrilla;
+            }
+
+            if (Request.IsAjaxRequest())
+            {
+                return PartialView("_ListaPerfil", lT_Genm_Perfil);
+            }
+            else
+            {
+                return View(lT_Genm_Perfil);
+            }
+        }
+
+
+        [UserSystem]
+        [HttpGet]
+        public ActionResult Perfil(string Perfil = "")
+        {
+            T_GENM_PERFIL oT_Genm_Perfil = null;
+
+            if (Perfil.Trim().Equals(string.Empty))
+            {
+                oT_Genm_Perfil = new T_GENM_PERFIL();
+                oT_Genm_Perfil.XPERFIL = Perfil;
+            }
+            else
+            {
+                oT_Genm_Perfil = new T_GENM_PERFIL();
+                oT_Genm_Perfil.XPERFIL = Perfil;
+                oT_Genm_Perfil = new T_GENM_PERFIL_LN().prd_detalle_perfil(oT_Genm_Perfil);
+            }
+
+            if (Request.IsAjaxRequest())
+            {
+                return PartialView("_EditarPerfil", oT_Genm_Perfil);
+            }
+
+            return View(oT_Genm_Perfil);
+        }
+
+        [UserSystem]
+        [HttpPost]
+        public JsonResult SavePerfil(T_GENM_PERFIL oPerfil)
+        {
+            oPerfil.FEC_ACT = DateTime.Now;
+            oPerfil.FEC_REG = DateTime.Now;
+            var valido = TryUpdateModel<T_GENM_PERFIL>(oPerfil);
+            Dictionary<string, object> result = new Dictionary<string, object>();
+            Dictionary<string, object> lista = new Dictionary<string, object>();
+            if (valido)
+            {
+                try
+                {
+                    oPerfil.FEC_ACT = Variables.FechaHoy;
+                    oPerfil.ID_USUARIO_ACT = 0;
+                    if (oPerfil.XPERFIL.Trim().Equals(string.Empty))
+                    {
+                        oPerfil.FEC_REG = Variables.FechaHoy;
+                        oPerfil.ID_USUARIO_REG = VariablesWeb.oT_Genm_Usuario.ID_USUARIO;
+                        result = new T_GENM_PERFIL_LN().prd_inserta_perfilE(oPerfil);
+                    }
+                    else
+                    {
+                        oPerfil.ID_USUARIO_ACT = VariablesWeb.oT_Genm_Usuario.ID_USUARIO;
+                        oPerfil.FEC_ACT = Variables.FechaHoy;
+                        result = new T_GENM_PERFIL_LN().prd_actualiza_perfil(oPerfil);
+                    }
+                    if (!Convert.ToBoolean(result["flag"]))
+                    {
+                        ModelState.Clear();
+
+                        ModelState.AddModelError("DESCRIPCION", result["message"].ToString());
+
+                        return Json(new
+                        {
+                            rpta = false,
+                            errores = Utiles.GetErrorsFromModelState(ModelState)
+                        }, JsonRequestBehavior.AllowGet);
+                    }
+
+                }
+                catch (Exception ex)
+                {
+
+                    lista.Add("*", ex.Message);
+                    return Json(new
+                    {
+                        rpta = false,
+                        errores = lista
+                    }, JsonRequestBehavior.AllowGet);
+                }
+            }
+
+            return Json(new
+            {
+                rpta = valido,
+                errores = Utiles.GetErrorsFromModelState(ModelState),
+                url = Url.Action("Index")
+            }, JsonRequestBehavior.AllowGet);
+
+        }
+
+
+        [UserSystem]
+        [HttpGet]
+        public ActionResult PerfilMenu(string Perfil)
+        {
+            T_GENM_PERFIL o_T_Genm_Perfil = new T_GENM_PERFIL();
+            o_T_Genm_Perfil.XPERFIL = Perfil;
+
+            if (Request.IsAjaxRequest())
+            {
+                return PartialView("PerfilMenu", o_T_Genm_Perfil);
+            }
+
+            return View(o_T_Genm_Perfil);
+        }
+
+        [UserSystem]
+        public JsonResult ListarTree(string Perfil)
+        {
+            List<T_GENM_MENU> lT_Genm_Menu = new T_GENM_MENU_LN().prd_lista_menuE(Perfil);
+            lT_Genm_Menu = lT_Genm_Menu.Where(p => p.ID_MENU != 2108).ToList();
+            lT_Genm_Menu = (from o in lT_Genm_Menu where o.FLG_ESTADO == true select o).ToList<T_GENM_MENU>();
+
+            List<T_GENM_PERFIL> listaPerfilOpcion = new T_GENM_PERFIL_LN().prd_lista_menu_perfil(Perfil);
+
+            List<BETreeView> TreeviewNodes = new List<BETreeView>();
+
+            foreach (T_GENM_MENU menu in (from o in lT_Genm_Menu where o.ID_MENU_ORIGEN == 0 select o))
+            {
+                TreeviewNodes.Add(ConstruirNodos(menu, lT_Genm_Menu, listaPerfilOpcion));
+            }
+
+            return Json(TreeviewNodes, JsonRequestBehavior.AllowGet);
+        }
+
+        public BETreeView ConstruirNodos(T_GENM_MENU nodo, List<T_GENM_MENU> listaOpcion, List<T_GENM_PERFIL> listaPerfilOpcion)
+        {
+            List<BETreeView> lista = new List<BETreeView>();
+            List<T_GENM_MENU> listaOpciones = (from o in listaOpcion where o.ID_MENU_ORIGEN == nodo.ID_MENU select o).ToList<T_GENM_MENU>();
+
+            T_GENM_PERFIL oPerfilOcion = listaPerfilOpcion.Find(op => op.XMENU == nodo.XMENU);
+
+            string IdPerfilOpcion = "0";
+
+            if (oPerfilOcion != null) IdPerfilOpcion = oPerfilOcion.XMENU_PERFIL.ToString();
+
+            BETreeView Nodos = new BETreeView();
+            Nodos.id = nodo.XMENU.ToString();// --+"_" + IdPerfilOpcion;
+            Nodos.expanded = true;
+            Nodos.text = nodo.DESCRIPCION;
+            Nodos.hasChildren = true;
+            Nodos.selected = false;
+            Nodos.@checked = oPerfilOcion == null ? false : true;
+
+            foreach (T_GENM_MENU n in listaOpciones)
+            {
+                lista.Add(ConstruirNodos(n, listaOpcion, listaPerfilOpcion));
+            }
+
+            Nodos.items = lista;
+
+            return Nodos;
+        }
+
+        [UserSystem]
+        [HttpPost]
+        public ActionResult SaveMenuPerfil(List<T_GEND_MENU_PERFIL> oMenuPerfil)
+        {
+            var valido = true;
+
+            try
+            {
+                foreach (T_GEND_MENU_PERFIL o_T_Genm_Menu_Perfil in oMenuPerfil)
+                {
+                    o_T_Genm_Menu_Perfil.FEC_REG = Variables.FechaHoy;
+                    o_T_Genm_Menu_Perfil.ID_USUARIO_REG = VariablesWeb.oT_Genm_Usuario.ID_USUARIO;
+                    new T_GEND_MENU_PERFIL_LN().prd_menu_perfil_actualiza(o_T_Genm_Menu_Perfil);
+                }
+            }
+            catch (Exception ex)
+            {
+                Dictionary<string, object> lista = new Dictionary<string, object>();
+                lista.Add("*", ex.Message);
+                return Json(new
+                {
+                    rpta = false,
+                    errores = lista
+                }, JsonRequestBehavior.AllowGet);
+            }
+
+            return Json(new
+            {
+                rpta = valido,
+                errores = Utiles.GetErrorsFromModelState(ModelState),
+                url = Url.Action("Index")
+            }, JsonRequestBehavior.AllowGet);
+        }
+
+    }
+}

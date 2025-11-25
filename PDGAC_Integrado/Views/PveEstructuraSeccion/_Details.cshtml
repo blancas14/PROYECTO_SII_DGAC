@@ -1,0 +1,57 @@
+﻿@model Entidades.T_MAE_ESTRUCTURA_SECCION_PVE
+
+<script src="~/Content/Scripts/Base/PveEstructuraSeccion/js_Details.js" type="text/javascript"></script>
+
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title">
+                <strong>Parte de Sección: @Model.DESCRIPCION</strong>
+            </h4>
+        </div>
+        <div class="modal-body">
+            <div>
+                @if (Model.FLG_AUDIO_ENUNCIADO)
+                {
+                    <p class="text-right">
+                        <button type="button" class="btn btn-default play-btn" data-play="0">
+                            <i class="fa fa-volume-off fa-3x"></i>
+                            <audio preload="none">
+                                <source src="/PveFileServer/DirectDownloadArchivoExamenPve?URL_ARCHIVO=@Model.URL_AUDIO_ENUNCIADO" type="audio/mpeg">
+                                Your browser does not support the audio element.
+                            </audio>
+                        </button>
+                    </p>
+                }
+                <div class="row">
+                    <div class="col-md-offset-2 col-md-8">
+                        @if (Model.FLG_MULTIMEDIA_ENUNCIADO)
+                        {
+                            <div class="center-block mb-2">
+                                @if ((UtilFactoria.EnumTipoArchivoPve)Model.ID_TIPO_ARCHIVO_PVE == UtilFactoria.EnumTipoArchivoPve.Video)
+                                {
+                                    <video src="/PveFileServer/DirectDownloadArchivoExamenPve?URL_ARCHIVO=@Model.URL_MULTIMEDIA_ENUNCIADO" preload="none" controls class="center-block w-100">
+                                        Your browser does not support the video tag.
+                                    </video>
+                                }
+                                else
+                                {
+                                    <img src="/PveFileServer/DirectDownloadArchivoExamenPve?URL_ARCHIVO=@Model.URL_MULTIMEDIA_ENUNCIADO" alt="Imagen Pregunta" class="img-thumbnail center-block">
+                                }
+                            </div>
+                        }
+                        @if (!string.IsNullOrEmpty(Model.ENUNCIADO))
+                        {
+                            <div class="bg-info rounded p-3">@Html.Raw(Model.ENUNCIADO)</div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+        </div>
+    </div>
+</div>

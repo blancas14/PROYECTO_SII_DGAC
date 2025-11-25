@@ -1,0 +1,438 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades
+@model T_GENM_ARCHIVO_PI
+
+<style>
+    .k-dropdown {
+        width: 100%;
+    }
+
+    .k-combobox {
+        width: 100%;
+    }
+
+    @@media (min-width: 1002px) 
+    {
+        .modal-md {
+            width: 750px;
+        }
+    }
+    
+</style>
+
+@using (Html.BeginForm("saveArchivo"))
+{
+    @Html.HiddenFor(model => model.ID_ARCHIVO_PI)
+    <div class="modal-dialog modal-md">
+        <div class="modal-content">
+            <div class="modal-header-primary" style="cursor:pointer;">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                <h4 class="modal-title">
+                    Agregar Archivo
+                </h4>
+            </div>
+
+            <div class="modal-body">
+                @Html.HiddenFor(model => model.ID_CONSOLIDADO_PI)
+                <div class="row">
+                    <div class="col-sm-12 col-md-12">
+                        <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                            <strong>No se puede grabar</strong>
+                            <ul id="ulListaError"></ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-horizontal">
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder">Datos Generales</legend>
+
+                        <div class="form-group text-center">
+                            @Html.LabelFor(model => model.ARCHIVO, new { @class = "control-label col-md-2" })
+                            <div class="col-md-6">
+                                @Html.TextBoxFor(model => model.ARCHIVO, new { type = "file", @class = "input-file", style = "padding-top: 6px;" })
+                                <p class="form-control-static hidden" id="txtArchivo"></p>
+                            </div>
+                            <div class="col-md-4">
+                                <button type="submit" id="btnGuardar" class="btn btn-primary btn-md">Agregar</button>
+                                <button type="button" id="btnCancelar" class="btn btn-default btn-md hidden">Cancelar</button>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+
+                <div id="gridArchivoPI"></div>
+
+            </div>
+            <div class="modal-footer">
+                <div class="btn-group">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<script type="text/x-kendo-template" id="template">
+    <div class="tabstrip">
+        <div class="orders"></div>
+    </div>
+</script>
+
+<script>
+    $(function (e) {
+        cargarArchivos();
+
+        $('#btnCancelar').click(function () {
+            $("#ID_ARCHIVO_PI").val('0');
+            $("#ARCHIVO").val('');
+            $('#btnGuardar').html("Agregar");
+            $('#btnCancelar').addClass("hidden");
+            $('#txtArchivo').addClass("hidden");
+        });
+
+        $("#saveArchivo").submit(function (e) {
+            e.preventDefault();
+            if (validDatos()) {
+                $.ajax({
+                    url: '@Url.Action("SaveArchivoPI")',
+                    type: 'POST',
+                    data: new FormData(this),
+                    cache: false,
+                    contentType: false,
+                    processData: false,
+                    beforeSend: function () {
+                        bloquoteObject();
+                    },
+                    success: function (data) {
+                        console.log(data);
+                        if (!data.rpta) {
+                            errorAddModelo("divError", "ulListaError", data.errores);
+                        } else {
+                            $("#ARCHIVO").val('');
+                            $("#ID_ARCHIVO_PI").val('0');
+                            $('#btnGuardar').html("Agregar");
+                            $('#btnCancelar').addClass("hidden");
+                            $('#txtArchivo').addClass("hidden");
+                            $("#gridArchivoPI").data('kendoGrid').dataSource.read();
+                            $("#gridArchivoPI").data('kendoGrid').refresh();
+                        }
+
+                        desbloqObject();
+
+                    }
+                }).fail(function (jqxhr, textStatus, error) {
+                    var err = textStatus + ', ' + error;
+                    console.log("Request Failed: " + err);
+                    desbloqObject();
+                });
+
+            }
+        });
+    });
+
+    function cargarArchivos() {
+        $("#gridArchivoPI").html('');
+        var dataSource = new kendo.data.DataSource({
+            transport: {
+                read: {
+                    type: "POST",
+                    url: "@Url.Action("ListarConsolidadoArchivos")",
+                    contentType: "application/json",
+                    dataType: 'json'
+                },
+                parameterMap: function (options, operation) {
+                    return JSON.stringify({
+                        ID_CONSOLIDADO_PI: $('#ID_CONSOLIDADO_PI').val(),
+                        page: options.page,
+                        pageSize: options.pageSize
+                    });
+                }
+            },
+            schema: {
+                data: "data",
+                total: "total",
+                type: 'json',
+                model: {
+                    fields: {
+                        ID_ARCHIVO_PI: { type: "string" },
+                        NOMBRE: { type: "string" },
+                        DESCRIPCION: { type: "string" },
+                        VERSION: { type: "number" }
+                    }
+                }
+            },
+            pageSize: 5,
+            serverPaging: true,
+            serverFiltering: true,
+            serverSorting: true
+        });
+
+        var grid = $("#gridArchivoPI").kendoGrid({
+            selectable: true,
+            dataSource: dataSource,
+            scrollable: true,
+            pageable: true,
+            detailTemplate: '<div id="versiones"></div>',
+            detailInit: detailInit,
+            columns: [
+                {
+                    field: "ID_ARCHIVO_PI",
+                    title: "ID_ARCHIVO_PI",
+                    hidden: true
+                }, {
+                    field: "NOMBRE",
+                    title: "NOMBRE",
+                    hidden: true
+                }, {
+                    field: "DESCRIPCION",
+                    title: "DESCRIPCION",
+                    flex: 1
+                }, {
+                    field: "VERSION",
+                    title: "<div align=center>VERSION</div>",
+                    template: "<div align=center><span class='badge'>#= VERSION #</span></div>",
+                    width: 100
+                }, {
+                    title: "<div align=center>ACCIONES</div>",
+                    template: "<div align=center> " +
+                              "<a class='btn btn-primary k-grid-CambiarArchivo' data-toggle='tooltip' data-placement='bottom' title='Remplazar Archivo'><span class='fa fa-legal'></span></a> " +
+                              "<a class='btn btn-default k-grid-DescargarArchivo' data-toggle='tooltip' data-placement='bottom' title='Descargar Archivo'><span class='fa fa-cloud-download'></span></a> " +
+                              "<a class='btn btn-danger k-grid-EliminarArchivo' data-toggle='tooltip' data-placement='bottom' title='Eliminar Archivo'><span class='fa fa-trash'></span></a> " +
+                              "</div>",
+                    width: 160
+                }]
+        }).data("kendoGrid");
+
+    }
+
+    function detailInit(e) {
+        var detailRow = e.detailRow;
+
+        var dataSourceVersionesArchivo = new kendo.data.DataSource({
+            transport: {
+                read: {
+                    type: "POST",
+                    url: "@Url.Action("ListarVersionesArchivo")",
+                    contentType: "application/json",
+                    dataType: 'json'
+                },
+                parameterMap: function (options, operation) {
+                    return JSON.stringify({
+                        ID_ARCHIVO_PI: e.data.ID_ARCHIVO_PI,
+                        page: options.page,
+                        pageSize: options.pageSize
+                    });
+                }
+            },
+            schema: {
+                data: "data",
+                total: "total",
+                type: 'json',
+                model: {
+                    fields: {
+                        ID_ARCHIVO_PI: { type: "string" },
+                        NOMBRE: { type: "string" },
+                        DESCRIPCION: { type: "string" },
+                        VERSION: { type: "number" },
+                        FEC_ACT: { type: "date" }
+                    }
+                }
+            },
+            pageSize: 5,
+            serverPaging: true,
+            serverFiltering: true,
+            serverSorting: true
+        });
+
+        detailRow.find("#versiones").kendoGrid({
+
+            dataSource: dataSourceVersionesArchivo,
+            scrollable: true,
+            pageable: true,
+            columns: [
+                {
+                    field: "ID_ARCHIVO_PI",
+                    title: "ID_ARCHIVO_PI",
+                    hidden: true
+                }, {
+                    field: "NOMBRE",
+                    title: "NOMBRE",
+                    hidden: true
+                }, {
+                    field: "DESCRIPCION",
+                    title: "DESCRIPCION",
+                    flex: 1
+                }, {
+                    field: "FEC_ACT",
+                    title: "FECHA",
+                    format:"{0:dd/MM/yyyy}" ,
+                    width: 100
+                }, {
+                    field: "VERSION",
+                    title: "<div align=center>VERSION</div>",
+                    template: "<div align=center><span class='badge'>#= VERSION #</span></div>",
+                    width: 100
+                }, {
+                    title: "<div align=center>ACCIONES</div>",
+                    template: "<div align=center> " +
+                              "<a class='btn btn-default k-grid-DescargarVersionArchivo' data-toggle='tooltip' data-placement='bottom' title='Descargar Archivo'><span class='fa fa-cloud-download'></span></a> " +
+                              "<a class='btn btn-danger k-grid-EliminarVersionArchivo' data-toggle='tooltip' data-placement='bottom' title='Eliminar Archivo'><span class='fa fa-trash'></span></a> " +
+                              "</div>",
+                    width: 160
+                }]
+        });
+
+
+        detailRow.find("#versiones").on("click", ".k-grid-DescargarVersionArchivo", function (e) {
+            e.preventDefault(); console.log("Nueva Eva hab");
+            var grid = detailRow.find("#versiones").data("kendoGrid");
+            var dataItem = grid.dataItem($(e.currentTarget).closest("tr"));
+
+            var oGenmArchivoPI = {
+                NOMBRE: dataItem.NOMBRE,
+                DESCRIPCION: dataItem.DESCRIPCION
+            }
+
+            var url = "@Url.Action("ObtenerArchivoFisico")?NOMBRE=" + oGenmArchivoPI.NOMBRE + "&DESCRIPCION=" + oGenmArchivoPI.DESCRIPCION;
+            window.open(url, 'Download');
+        });
+
+        detailRow.find("#versiones").on("click", ".k-grid-EliminarVersionArchivo", function (e) {
+            e.preventDefault();
+            var grid = detailRow.find("#versiones").data("kendoGrid");
+            var dataItem = grid.dataItem($(e.currentTarget).closest("tr"));
+        
+            var oGenmArchivoPI = {
+                ID_ARCHIVO_PI: dataItem.ID_ARCHIVO_PI,
+                DESCRIPCION: dataItem.DESCRIPCION,
+                VERSION: dataItem.VERSION
+            }
+
+            bootbox.confirm("¿Esta seguro que desea eliminar el archivo: " + dataItem.DESCRIPCION + " <span class='label label-default'>verion: " + dataItem.VERSION + "</span>?", function (res) {
+                if (res) {
+
+                    $.ajax({
+                        datatype: 'json',
+                        contentType: "application/json",
+                        url: '@Url.Action("EliminarArchivoPI")',
+                        type: 'POST',
+                        data: JSON.stringify({ oGenmArchivoPI: oGenmArchivoPI }),
+                        beforeSend: function () {
+                            bloquoteObject();
+                        },
+                        success: function (data) {
+                            console.log(data);
+                            if (!data.rpta) {
+                                errorAddModelo("divError", "ulListaError", data.errores);
+                            } else {
+                                $("#ARCHIVO").val('');
+                                $("#gridArchivoPI").data('kendoGrid').dataSource.page(1);
+                                $("#gridArchivoPI").data('kendoGrid').refresh();
+                            }
+
+                            desbloqObject();
+
+                        }
+                    }).fail(function (jqxhr, textStatus, error) {
+                        var err = textStatus + ', ' + error;
+                        console.log("Request Failed: " + err);
+                        desbloqObject();
+                    });
+                }
+            });
+        });
+    }
+
+    $("#gridArchivoPI").on("click", ".k-grid-CambiarArchivo", function (e) {
+        e.preventDefault();
+        var grid = $("#gridArchivoPI").data("kendoGrid");
+        var dataItem = grid.dataItem($(e.currentTarget).closest("tr"));
+        1
+        $("#ID_ARCHIVO_PI").val(dataItem.ID_ARCHIVO_PI);
+        $('#btnGuardar').html("Remplazar");
+        $('#btnCancelar').removeClass("hidden");
+        $('#txtArchivo').removeClass("hidden");
+        $('#txtArchivo').html(dataItem.DESCRIPCION);
+
+        grid.select($(e.currentTarget).closest("tr"));
+    });
+
+    $("#gridArchivoPI").on("click", ".k-grid-DescargarArchivo", function (e) {
+        e.preventDefault();
+        var grid = $("#gridArchivoPI").data("kendoGrid");
+        var dataItem = grid.dataItem($(e.currentTarget).closest("tr"));
+
+        var oGenmArchivoPI = {
+            NOMBRE: dataItem.NOMBRE,
+            DESCRIPCION: dataItem.DESCRIPCION
+        }
+
+        var url = "@Url.Action("ObtenerArchivoFisico")?NOMBRE=" + oGenmArchivoPI.NOMBRE + "&DESCRIPCION=" + oGenmArchivoPI.DESCRIPCION;
+        window.open(url, 'Download');
+    });
+
+    $("#gridArchivoPI").on("click", ".k-grid-EliminarArchivo", function (e) {
+        e.preventDefault();
+        var grid = $("#gridArchivoPI").data("kendoGrid");
+        var dataItem = grid.dataItem($(e.currentTarget).closest("tr"));
+        
+        var oGenmArchivoPI = {
+            ID_ARCHIVO_PI: dataItem.ID_ARCHIVO_PI,
+            DESCRIPCION: dataItem.DESCRIPCION
+        }
+
+        bootbox.confirm("¿Esta seguro que desea eliminar el archivo: " + dataItem.DESCRIPCION + "?", function (res) {
+            if (res) {
+
+                $.ajax({
+                    datatype: 'json',
+                    contentType: "application/json",
+                    url: '@Url.Action("EliminarArchivoPI")',
+                    type: 'POST',
+                    data: JSON.stringify({ oGenmArchivoPI: oGenmArchivoPI }),
+                    beforeSend: function () {
+                        bloquoteObject();
+                    },
+                    success: function (data) {
+                        console.log(data);
+                        if (!data.rpta) {
+                            errorAddModelo("divError", "ulListaError", data.errores);
+                        } else {
+                            $("#ARCHIVO").val('');
+                            $("#gridArchivoPI").data('kendoGrid').dataSource.page(1);
+                            $("#gridArchivoPI").data('kendoGrid').refresh();
+                        }
+
+                        desbloqObject();
+
+                    }
+                }).fail(function (jqxhr, textStatus, error) {
+                    var err = textStatus + ', ' + error;
+                    console.log("Request Failed: " + err);
+                    desbloqObject();
+                });
+            }
+        });
+    });
+
+    function validDatos() {
+        $(".valError").removeClass("valError");
+        var objData = [];
+        var flg = true;
+
+        if ($("#ARCHIVO").val() == "") {
+            flg = false;
+            objData.push({ "ARCHIVO": [{ ErrorMessage: "Debe seleccionar un archivo" }] })
+        }
+
+        if (flg) {
+            $("#divError").hide();
+        }
+        else {
+            $("#divError").html('<strong>No se puede grabar</strong><ul id="ulListaError"></ul>');
+            errorAddJS("divError", "ulListaError", objData)
+        }
+
+        return flg;
+    }
+</script>

@@ -1,0 +1,538 @@
+﻿@using Entidades
+@model BEReporteVigilancia
+
+
+<script src="~/Content/Scripts/Base/RptVigilanciaAdmin/js_IndexInspector.js"></script>
+
+<style>
+    .rotate {
+        /* Safari */
+        -webkit-transform: rotate(-90deg);
+        /* Firefox */
+        -moz-transform: rotate(-90deg);
+        /* IE */
+        -ms-transform: rotate(-90deg);
+        /* Opera */
+        -o-transform: rotate(-90deg);
+        /* Internet Explorer */
+        filter: progid:DXImageTransform.Microsoft.BasicImage(rotation=3);
+    }
+</style>
+
+
+<br />
+
+@Html.HiddenFor(m => m.XID_INSPECTOR, new { id = "XID_INSPECTOR" })
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            <i class="fa fa-tasks fa"></i>
+            Reportes de Plan de Vigilancia
+        </h3>
+    </div>
+
+    <div class="panel-body">
+        <div>
+            <ul class="nav nav-tabs" id="tabReporte">
+                <li class="active"><a data-target="#rpt5" data-toggle="tab">1.- Planificación del PV</a></li>
+                <li><a data-target="#rpt7" data-toggle="tab">2.- Cumplimiento del PV</a></li> 
+                <li><a data-target="#rpt1" data-toggle="tab">3.- Cumplimiento de Inspecciones</a></li>
+                <li><a data-target="#rpt12" data-toggle="tab">4.- Cumplimiento del Inspector Por Tipo de Inspector</a></li> 
+            </ul>
+        </div>
+        <div class="tab-content">
+
+            <div class="tab-pane active" id="rpt5">
+                <br />
+                @using (Html.BeginForm("formRpt5"))
+                {
+                    <div class="form-horizontal">
+                        <fieldset class="dhhBorder">
+                            <legend class="dhhBorder">Filtros para el Reporte de Planificación del Plan Vigilancia</legend>
+                            <div class="row col-md-12">
+                                <div class="row col-md-6">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.l_T_Genm_Coordinacion_Tecnica, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.DropDownListFor(model => model.l_T_Genm_Coordinacion_Tecnica_Id, new SelectList(Model.l_T_Genm_Coordinacion_Tecnica, "XCOORDINACIONTECNICA", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control", @id = "l_T_Genm_Coordinacion_Tecnica_5" })
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row col-md-6">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.l_T_Genm_Plan_Vigilancia, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.DropDownListFor(model => model.l_T_Genm_Plan_Vigilancia_Id, new SelectList(Enumerable.Empty<SelectListItem>(), "XID_PLAN_VIGILANCIA_DS", "DESCRIPCION_ANO"), new { @class = "form-control", @id = "l_T_Genm_Plan_Vigilancia_Id_rpt5" })
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row col-md-12">
+                                <div class="row col-md-6">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.l_T_Genm_Mes, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.ListBoxFor(model => model.l_T_Genm_Mes, new MultiSelectList(Enumerable.Empty<SelectListItem>(), "ID_MES", "DESCRIPCION"), new { @class = "form-control", @id = "l_T_Genm_Mes_Id_rpt5" })
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row col-md-6">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.l_T_Genm_Giro, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.ListBoxFor(model => model.l_T_Genm_Giro, new MultiSelectList(Enumerable.Empty<SelectListItem>(), "ID_GIRO", "DESCRIPCION"), new { @class = "form-control", @id = "l_T_Genm_Giro_Id_rpt5" })
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row col-md-12">
+                                <div class="row col-md-6">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.l_T_Genm_Habilitacion, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.ListBoxFor(model => model.l_T_Genm_Habilitacion, new MultiSelectList(Enumerable.Empty<SelectListItem>(), "ID_HABILITACION", "DESCRIPCION"), new { @class = "form-control", @id = "l_T_Genm_Habilitacion_Id_rpt5" })
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row col-md-6">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.l_T_Mae_Estado_Plan_Vigi_Anual, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.DropDownListFor(model => model.l_T_Mae_Estado_Plan_Vigi_Anual_Id, new SelectList(Model.l_T_Mae_Estado_Plan_Vigi_Anual, "XESTADO_PLAN_VIGI_ANUALDS", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control", @id = "l_T_Estado_Id_rpt5" })
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row col-md-12">
+                                <div class="row col-md-6">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.l_T_Genm_Inspector, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.ListBoxFor(model => model.l_T_Genm_Inspector_Id, new MultiSelectList(Enumerable.Empty<SelectListItem>(), "ID_INSPECTOR", "XNOMBRECOMPLETO"), new { @class = "form-control", @id = "Id_Inspector_rpt5" })
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-12 col-md-12">
+                                <div id="divErrorReporte5" class="alert alert-warning alert-dismissible" style="display: none">
+                                    <strong>No se puede grabar</strong>
+                                    <ul id="ulListaErrorReporte5"></ul>
+                                </div>
+                            </div>
+
+                            <div class="row col-md-12 inlineCode" align="center">
+
+                                <button type="button" id="btnGenerarMostrarReporte5Insp" class="btn btn-primary" aria-label="Left Align">
+                                    <span class="glyphicon glyphicon-search" aria-hidden="true"></span>
+                                    Visualizar
+                                </button>
+
+                                <button type="button" id="btnGenerarReportePVFAnual5Insp" class="btn btn-primary" aria-label="Left Align">
+                                    <span class="glyphicon glyphicon-stats" aria-hidden="true"></span>
+                                    Exportar
+                                </button>
+
+                                @*
+                            <button type="button" id="btnPdfReporte6" class="btn btn-primary" aria-label="Left Align">
+                                <span class="glyphicon glyphicon-stats" aria-hidden="true"></span>
+                                Imprimir PDF
+                            </button>
+                                *@
+
+                            </div>
+
+
+                        </fieldset>
+
+                        <div class="row col-md-12">
+                            <div align=center style="overflow:auto;height: 600px;padding:20px 0 0 0">
+                                <div id="div_Report5"></div>
+                            </div>
+                        </div>
+
+                    </div>
+                }
+
+            </div>
+
+
+
+            <div class="tab-pane" id="rpt1">
+                <br />
+                @using (Html.BeginForm("formRpt1"))
+                {
+                    <div class="form-horizontal">
+                        <fieldset class="dhhBorder">
+                            <legend class="dhhBorder">Filtros para el Reporte de Cumplimiento de Inspecciones</legend>
+                            <div class="row col-md-12">
+                                <div class="row col-md-4">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.l_T_Genm_Coordinacion_Tecnica, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.DropDownListFor(model => model.l_T_Genm_Coordinacion_Tecnica_Id, new SelectList(Model.l_T_Genm_Coordinacion_Tecnica, "XCOORDINACIONTECNICA", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control", @id = "l_T_Genm_Coordinacion_Tecnica_rpt1" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row col-md-4">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.l_T_Genm_Plan_Vigilancia, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.DropDownListFor(model => model.l_T_Genm_Plan_Vigilancia_Id, new SelectList(Enumerable.Empty<SelectListItem>(), "XID_PLAN_VIGILANCIA_DS", "DESCRIPCION_ANO"), "[SELECCIONE]", new { @class = "form-control", @id = "l_T_Genm_Plan_Vigilancia_Id_rpt1" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row col-md-4">
+                                    @*<div class="form-group">
+                                        @Html.LabelFor(model => model.l_T_Mae_Tipo_Actividad_ds, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.DropDownListFor(model => model.l_T_Mae_Tipo_Actividad_ds, new SelectList(Enumerable.Empty<SelectListItem>(), "XID_ACTIVIDAD_DS", "DESCRIPCION"), "", new { @class = "form-control", @id = "l_T_Mae_Tipo_Actividad_ds_rpt1" })
+                                        </div>
+                                    </div>*@
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.l_T_Mae_Tipo_Actividad_ds, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.DropDownListFor(model => model.l_T_Mae_Tipo_Actividad_ds, new MultiSelectList(Enumerable.Empty<SelectListItem>(), "XID_ACTIVIDAD_DS", "DESCRIPCION"), new { @class = "form-control", @id = "l_T_Mae_Tipo_Actividad_ds_rpt1" })
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                            <div class="row col-md-12">
+                                <div class="row col-md-4">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.l_T_Genm_Mes, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.DropDownListFor(model => model.l_T_Genm_Mes, new MultiSelectList(Enumerable.Empty<SelectListItem>(), "ID_MES", "DESCRIPCION"), new { @class = "form-control", @id = "l_T_Genm_Mes_rpt1" })
+                                        </div>
+                                    </div>
+                                </div>
+
+                                @*<div class="row col-md-4">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.l_T_Genm_Inspector, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.DropDownListFor(model => model.l_T_Genm_Inspector, new MultiSelectList(Enumerable.Empty<SelectListItem>(), "XID_INSPECTOR", "DESCRIPCION"), new { @class = "form-control", @id = "l_T_Genm_Inspector_rpt1" })
+                                        </div>
+                                    </div>
+                                </div>*@
+
+                                <div class="row col-md-4">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.l_T_Genm_Giro, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.DropDownListFor(model => model.l_T_Genm_Giro, new SelectList(Enumerable.Empty<SelectListItem>(), "XGIRO", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control", @id = "l_T_Genm_Giro_rpt1" })
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row col-md-4">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.l_T_Genm_Habilitacion, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.DropDownListFor(model => model.l_T_Genm_Habilitacion, new MultiSelectList(Enumerable.Empty<SelectListItem>(), "XID_HABILITACION", "DESCRIPCION"), new { @class = "form-control", @id = "l_T_Genm_Habilitacion_rpt1" })
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+        
+
+                            <div class="col-sm-12 col-md-12">
+                                <div id="divErrorReporte1" class="alert alert-warning alert-dismissible" style="display: none">
+                                    <strong>No se puede grabar</strong>
+                                    <ul id="ulListaErrorReporte1"></ul>
+                                </div>
+                            </div>
+
+
+                            <div class="row col-md-12 inlineCode" align="center">
+                                <button type="button" id="btnGenerarReporte1" class="btn btn-primary" aria-label="Left Align">
+                                    <span class="glyphicon glyphicon-search" aria-hidden="true"></span>
+                                    Mostrar Reporte
+                                </button>
+                                <button type="button" id="btnExportarReporte1" class="btn btn-primary" aria-label="Left Align">
+                                    <span class="glyphicon glyphicon-stats" aria-hidden="true"></span>
+                                    Exportar Reporte
+                                </button>
+                            </div>
+
+
+                        </fieldset>
+                        <div class="row col-md-12">
+                            <div align=center style="overflow:auto;height: 800px;padding:20px 0 0 0">
+                                <div id="div_Report1"></div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <div class="tab-pane" id="rpt7">
+                <br />
+                @using (Html.BeginForm("formRpt7"))
+                {
+                    <div class="form-horizontal">
+                        <fieldset class="dhhBorder">
+                            <legend class="dhhBorder">Filtros para el Reporte de Cumplimiento del Plan Vigilancia</legend>
+                            <div class="row col-md-12">
+                                <div class="row col-md-4">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.l_T_Genm_Coordinacion_Tecnica, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.DropDownListFor(model => model.l_T_Genm_Coordinacion_Tecnica_Idx, new SelectList(Model.l_T_Genm_Coordinacion_Tecnica, "XCOORDINACIONTECNICA", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control", @id = "l_T_Genm_Coordinacion_Tecnica_7" })
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row col-md-4">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.l_T_Genm_Plan_Vigilancia, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.DropDownListFor(model => model.l_T_Genm_Plan_Vigilancia_Idx, new SelectList(Enumerable.Empty<SelectListItem>(), "XID_PLAN_VIGILANCIA_DS", "DESCRIPCION_ANO"), new { @class = "form-control", @id = "l_T_Genm_Plan_Vigilancia_Id_rpt7" })
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row col-md-4">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.l_T_Mae_Tipo_Actividad_ds, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.DropDownListFor(model => model.l_T_Mae_Tipo_Actividad_Idx, new MultiSelectList(Enumerable.Empty<SelectListItem>(), "ID_TIPO_ACTIVIDAD_DS", "DESCRIPCION"), new { @class = "form-control", @id = "l_T_Mae_Tipo_Actividad_ds_rpt7" })
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="row col-md-12">
+                                <div class="row col-md-4">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.l_T_Genm_Mes, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.ListBoxFor(model => model.l_T_Genm_Mes, new MultiSelectList(Enumerable.Empty<SelectListItem>(), "ID_MES", "DESCRIPCION"), new { @class = "form-control", @id = "l_T_Genm_Mes_Id_rpt7" })
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row col-md-4">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.l_T_Genm_Giro, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.ListBoxFor(model => model.l_T_Genm_Giro, new SelectList(Enumerable.Empty<SelectListItem>(), "ID_GIRO", "DESCRIPCION"), new { @class = "form-control", @id = "l_T_Genm_Giro_Id_rpt7" })
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row col-md-4">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.l_T_Genm_Habilitacion, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.ListBoxFor(model => model.l_T_Genm_Habilitacion, new MultiSelectList(Enumerable.Empty<SelectListItem>(), "ID_HABILITACION", "DESCRIPCION"), new { @class = "form-control", @id = "l_T_Genm_Habilitacion_Id_rpt7" })
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="row col-md-12">
+                                <div class="row col-md-4">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.l_T_Genm_Persona_Juridica, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.ListBoxFor(model => model.l_T_Genm_Persona_Juridica_Id, new MultiSelectList(Enumerable.Empty<SelectListItem>(), "ID_PERSONA_JURIDICA", "RAZON_SOCIAL"), new { @class = "form-control", @id = "l_T_Genm_Persona_Juridica_Id_rpt7" })
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row col-md-4">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.l_T_Genm_Inspector, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.ListBoxFor(model => model.l_T_Genm_Inspector_Id, new MultiSelectList(Enumerable.Empty<SelectListItem>(), "ID_INSPECTOR", "XNOMBRECOMPLETO"), new { @class = "form-control", @id = "Id_Inspector_rpt7" })
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-12 col-md-12">
+                                <div id="divErrorReporte7" class="alert alert-warning alert-dismissible" style="display: none">
+                                    <strong>No se puede grabar</strong>
+                                    <ul id="ulListaErrorReporte7"></ul>
+                                </div>
+                            </div>
+
+                            <div class="row col-md-12 inlineCode" align="center">
+
+                                <button type="button" id="btnGenerarMostrarReporte7" class="btn btn-primary" aria-label="Left Align">
+                                    <span class="glyphicon glyphicon-search" aria-hidden="true"></span>
+                                    Visualizar
+                                </button>
+
+                                <button type="button" id="btnGenerarReportePVFAnual7" class="btn btn-primary" aria-label="Left Align">
+                                    <span class="glyphicon glyphicon-stats" aria-hidden="true"></span>
+                                    Exportar
+                                </button>
+
+                                @*
+                            <button type="button" id="btnPdfReporte6" class="btn btn-primary" aria-label="Left Align">
+                                <span class="glyphicon glyphicon-stats" aria-hidden="true"></span>
+                                Imprimir PDF
+                            </button>
+                                *@
+
+                            </div>
+
+
+                        </fieldset>
+
+                        <div class="row col-md-12">
+                            <div align=center style="overflow:auto;height: 600px;padding:20px 0 0 0">
+                                <div id="div_Report7"></div>
+                            </div>
+                        </div>
+
+                    </div>
+                }
+
+            </div>
+
+            <div class="tab-pane" id="rpt12">
+                <br />
+                @using (Html.BeginForm("formRpt12"))
+                {
+                    <div class="form-horizontal">
+                        <fieldset class="dhhBorder">
+                            <legend class="dhhBorder">Filtros para el Reporte de Cumplimiento del Plan Vigilancia</legend>
+                            <div class="row col-md-12">
+                                <div class="row col-md-4">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.l_T_Genm_Coordinacion_Tecnica, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.DropDownListFor(model => model.l_T_Genm_Coordinacion_Tecnica_Idx, new SelectList(Model.l_T_Genm_Coordinacion_Tecnica, "XCOORDINACIONTECNICA", "DESCRIPCION"), "", new { @class = "form-control", @id = "l_T_Genm_Coordinacion_Tecnica_12" })
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row col-md-4">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.l_T_Genm_Plan_Vigilancia, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.DropDownListFor(model => model.l_T_Genm_Plan_Vigilancia_Idx, new SelectList(Enumerable.Empty<SelectListItem>(), "XID_PLAN_VIGILANCIA_DS", "DESCRIPCION_ANO"), new { @class = "form-control", @id = "l_T_Genm_Plan_Vigilancia_Id_rpt12" })
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row col-md-4">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.l_T_Mae_Tipo_Actividad_ds, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.DropDownListFor(model => model.l_T_Mae_Tipo_Actividad_Idx, new MultiSelectList(Enumerable.Empty<SelectListItem>(), "ID_TIPO_ACTIVIDAD_DS", "DESCRIPCION"), new { @class = "form-control", @id = "l_T_Mae_Tipo_Actividad_ds_rpt12" })
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="row col-md-12">
+                                <div class="row col-md-4">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.l_T_Genm_Mes, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.ListBoxFor(model => model.l_T_Genm_Mes, new MultiSelectList(Enumerable.Empty<SelectListItem>(), "ID_MES", "DESCRIPCION"), new { @class = "form-control", @id = "l_T_Genm_Mes_Id_rpt12" })
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row col-md-4">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.l_T_Genm_Giro, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.ListBoxFor(model => model.l_T_Genm_Giro, new SelectList(Enumerable.Empty<SelectListItem>(), "ID_GIRO", "DESCRIPCION"), new { @class = "form-control", @id = "l_T_Genm_Giro_Id_rpt12" })
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row col-md-4">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.l_T_Genm_Habilitacion, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.ListBoxFor(model => model.l_T_Genm_Habilitacion, new MultiSelectList(Enumerable.Empty<SelectListItem>(), "ID_HABILITACION", "DESCRIPCION"), new { @class = "form-control", @id = "l_T_Genm_Habilitacion_Id_rpt12" })
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="row col-md-12">
+                                <div class="row col-md-4">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.l_T_Genm_Persona_Juridica, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.ListBoxFor(model => model.l_T_Genm_Persona_Juridica_Id, new MultiSelectList(Enumerable.Empty<SelectListItem>(), "ID_PERSONA_JURIDICA", "RAZON_SOCIAL"), new { @class = "form-control", @id = "l_T_Genm_Persona_Juridica_Id_rpt12" })
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row col-md-4">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.l_T_Mae_Tipo_Inspector, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.DropDownListFor(model => model.l_T_Mae_Tipo_Inspector_Idx, new SelectList(Enumerable.Empty<SelectListItem>(), "ID_TIPO_INSPECTOR", "DESC_CORTA"), new { @class = "form-control", @id = "Id_Tipo_Inspector_rpt12" })
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row col-md-4">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.l_T_Genm_Inspector, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.ListBoxFor(model => model.l_T_Genm_Inspector_Id, new MultiSelectList(Enumerable.Empty<SelectListItem>(), "ID_INSPECTOR", "XNOMBRECOMPLETO"), new { @class = "form-control", @id = "Id_Inspector_rpt12" })
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-12 col-md-12">
+                                <div id="divErrorReporte12" class="alert alert-warning alert-dismissible" style="display: none">
+                                    <strong>No se puede grabar</strong>
+                                    <ul id="ulListaErrorReporte12"></ul>
+                                </div>
+                            </div>
+
+                            <div class="row col-md-12 inlineCode" align="center">
+
+                                <button type="button" id="btnGenerarMostrarReporte12" class="btn btn-primary" aria-label="Left Align">
+                                    <span class="glyphicon glyphicon-search" aria-hidden="true"></span>
+                                    Visualizar
+                                </button>
+
+                                <button type="button" id="btnGenerarReportePVFAnual12" class="btn btn-primary" aria-label="Left Align">
+                                    <span class="glyphicon glyphicon-stats" aria-hidden="true"></span>
+                                    Exportar
+                                </button>
+
+
+                            </div>
+
+
+                        </fieldset>
+
+                        <div class="row col-md-12">
+                            <div align=center style="overflow:auto;height: 600px;padding:20px 0 0 0">
+                                <div id="div_Report12"></div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                }
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<div id="modalListaInspeccionesContenedor" class='modal fade in '>
+    <div id="seccionListaInspecciones">
+    </div>
+</div>

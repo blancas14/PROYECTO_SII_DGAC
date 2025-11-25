@@ -1,0 +1,403 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades
+@model T_GENM_USUARIO
+<style>
+    .k-combobox {
+        width: 100%;
+    }
+
+    .k-dropdown {
+        width: 100%;
+    }
+</style>
+
+@Html.HiddenFor(model => model.ID_USUARIO, new { id = "ID_USUARIO" })
+@Html.HiddenFor(model => model.XUSUARIO, new { id = "XUSUARIO" })
+@Html.HiddenFor(model => model.FLG_CLAVE, new { id = "FLG_CLAVE" })
+
+<div class="modal-dialog modal-md">
+    <div class="modal-content">
+        <div class="modal-header modal-header-primary" style="cursor: pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title">Nuevo Usuario</h4>
+        </div>
+        <div class="modal-body">
+            @Html.HiddenFor(model => model.ID_PERSONA_NATURAL)
+
+            <div class="form-horizontal">
+                <div class="col-md-12">
+                    <div class="alert alert-info alert-dismissible">
+                        <strong>NOTA :</strong>
+                        <span>Adicionar al login la abreviatura de la empresa.</span><br>
+                        <span>Ejm:<br> Para el usuario Jose Rojas Paucar de <b>LAN PERU S.A.</b> corresponderia el login <strong>JROJASP<font color="#AA351C">LP</font>1</strong></span><br>
+                        <span>Usuarios cuyo login no cumplan con lo indicado seran deshabilitados.</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-horizontal">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder">Datos Generales</legend>
+
+                    <div class="row col-md-12">
+                        
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.FULLNAME_PERSONA_NATURAL, new { @class = "control-label col-md-4" })
+                            <div class="col-md-8">
+                                <div class="input-group">
+                                    @Html.TextBoxFor(model => model.FULLNAME_PERSONA_NATURAL, new { @class = "form-control", placeholder = "Buscar Persona Natural", data_valid = "", autocomplete = "off" })
+                                    <span class="input-group-btn">
+                                        <button class="btn btn-default" type="button" onclick="ResetTextBox1()"><span class="glyphicon glyphicon-pencil"></span></button>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        @*<div class="form-group">
+                                @Html.LabelFor(model => model.CORREO_USUARIO, new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    @Html.TextBoxFor(model => model.CORREO_USUARIO, new { @class = "form-control", placeholder = "Correo" })
+                                </div>
+                            </div>*@
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.ID_PERFIL, new { @class = "control-label col-md-4" })
+                            <div class="col-md-8">
+                                @Html.ListBoxFor(model => model.XPERFIL, new MultiSelectList(Model.T_GENM_PERFILES, "XPERFIL", "DESCRIPCION"), new { @class = "form-control" })
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.LOGIN, new { @class = "control-label col-md-4" })
+                            <div class="col-md-8">
+                                @Html.TextBoxFor(model => model.LOGIN, new { @class = "form-control", placeholder = "Login Usuario", @id = "XLOGIN", autocomplete = "off" })
+                            </div>
+                        </div>
+                        <div id="DivPassword">
+                            @if (Model.XUSUARIO.Trim().Equals(string.Empty))
+                            {
+                                <div class="form-group">
+                                    <label class="col-md-4 control-label">
+                                        Clave                                        
+                                    </label>
+                                    <div class="col-md-8">
+                                        @Html.PasswordFor(model => model.PASSWORD, new { @class = "form-control", placeholder = "Clave" })
+                                    </div>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="form-group">
+                                    <label class="col-md-4 control-label">
+                                        Clave
+                                        <span role="button" class="btn btn-default btn-xs glyphicon glyphicon-pencil" id="btnChangePass" title="ACTUALIZAR CLAVE"></span>
+                                    </label>
+                                    <div class="col-md-8">
+                                        @Html.PasswordFor(model => model.PASSWORD, new { @class = "form-control", placeholder = "Clave", @readonly = "readonly" })
+                                    </div>
+                                </div>
+                            }
+                            
+
+                            <div class="form-group">
+                                <label class="control-label col-md-4" for="Empresa">Empresa:</label>
+                                <div class="col-md-8">
+                                    @Html.DropDownListFor(model => model.XPERSONAJURIDICA, new SelectList(Model.T_GENM_PERSONA_JURIDICA, "XPERSONAJURIDICA", "RAZON_SOCIAL"), "", new { @class = "form-control erasetext", @id = "XPERSONA_JURIDICA" })
+                                </div>
+                            </div>
+
+                        </div>
+
+                        
+                        <div class="form-group">
+                            <label class="control-label col-md-4">Activo ?</label>
+                            <div class="col-md-8">
+                                @Html.CheckBoxFor(model => model.FLG_ESTADO, new { })
+                            </div>
+                        </div>
+                        
+
+                    </div>
+                </fieldset>
+            </div>
+            <div class="row form-horizontal">
+                <div class="col-md-12">
+                    <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaError"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button type="button" class="btn btn-primary btn-md" id="btnGuardarUsuario">Guardar</button>
+                <button type="button" class="btn btn-default btn-md" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(function () {
+
+        //$("#XLOGIN").val("");
+
+        var idx_usuarui = $("#XUSUARIO").val().trim();
+
+        $("#btnChangePass").click(function () {            
+            $("#PASSWORD").attr("readonly", false);
+            $("#PASSWORD").focus();
+            $("#FLG_CLAVE").val('1');
+            console.log('0w');
+        });
+
+        $("#XPERFIL").css({ "width": "100%", "height": "auto" }).kendoMultiSelect({
+            dataTextField: "DESCRIPCION",
+            dataValueField: "XPERFIL",
+            filter: "contains"
+        });
+
+        $("#XPERSONA_JURIDICA").kendoComboBox({
+            placeholder: "[SELECCIONE]",
+            dataTextField: "text",
+            dataValueField: "value",
+            filter: "contains",
+            change: function () {
+                var cmb = this;
+                // selectedIndex of -1 indicates custom value
+                if (cmb.selectedIndex < 0) {
+                    cmb.value('');
+                }
+            },
+        });
+
+
+        $("#FLAG_USUARIO_INTERNO").on("change", function () {
+            $("#FULLNAME_PERSONA_NATURAL").val("");
+            $("#ID_PERSONA_NATURAL").val(0);
+            if ($(this).is(":checked")) {
+                $("#DivPassword").hide();
+            } else {
+                $("#DivPassword").show();
+                $("#PASSWORD").val("");
+
+                $("#XPERSONA_JURIDICA").data("kendoComboBox").value('');
+                var lObjeto = [];
+                lObjeto.push({
+                    value: "",
+                    text: "[SELECCIONE]"
+                });
+                var multiselect = $("#XPERSONA_JURIDICA").data("kendoComboBox");
+                multiselect.setDataSource(lObjeto);
+                /*
+                var lGiro = [];
+                var multiselectGiro = $("#XID_GIRO").data("kendoMultiSelect");
+                multiselectGiro.setDataSource(lGiro);
+                multiselectGiro.value([]);
+                //$("#XLOGIN").val("");
+                console.log('aaa');
+                */
+            }
+        });
+
+
+        $("#FULLNAME_PERSONA_NATURAL").typeahead({
+            source: function (query, process) {
+                var esInterno = $("#FLAG_USUARIO_INTERNO").is(":checked");
+                return $.getJSON("@Url.Action("SearchPersonaNatural")?FLAG_USUARIO_INTERNO=" + esInterno + "&NOMBRE_COMPLETO=" + query, function (data) {
+                    return process(data.T_GENM_PERSONA_NATURALES);
+                });
+            },
+            displayText: function (item) {
+                return item.NOMBRE_COMPLETO;
+            },
+            updater: function (item) {
+                $("#ID_PERSONA_NATURAL").val(item.ID_PERSONA_NATURAL);
+                $("#FULLNAME_PERSONA_NATURAL").prop("readonly", true);
+                $("#CORREO_USUARIO").val(item.CORREO);
+                
+                return item.NOMBRE_COMPLETO;
+            }
+
+        });
+
+        $("#btnGuardarUsuario").bind("click", function () {
+            SaveUsuario();
+        });
+
+        console.log(idx_usuarui);
+        console.log($("#XPERSONA_JURIDICA").data("kendoComboBox").value());
+
+        if ($.trim(idx_usuarui) != "") {
+            if ($.trim($("#XPERSONA_JURIDICA").data("kendoComboBox").value()) != "") {
+                $("#XPERSONA_JURIDICA").data("kendoComboBox").enable(false);
+            }
+        }
+
+        function SaveUsuario() {
+            if (validDatosUsuario()) {
+                
+
+                var T_GENM_USUARIO = {
+
+                    ID_PERSONA_NATURAL: $("#ID_PERSONA_NATURAL").val().trim(),
+                    LOGIN: $("#XLOGIN").val().trim(),
+                    PASSWORD: $("#PASSWORD").val().trim(),
+                    FULLNAME_PERSONA_NATURAL: $("#FULLNAME_PERSONA_NATURAL").val(),
+                    FLAG_USUARIO_INTERNO: $('#FLAG_USUARIO_INTERNO').is(':checked') == true ? true : false,
+                    FLG_ESTADO: $('#FLG_ESTADO').is(':checked') == true ? true : false,
+                    //FLAG_GIRO: $('#FLAG_GIRO').is(':checked') == true ? true : false,
+                    XPERSONA_JURIDICA: $("#XPERSONA_JURIDICA").data("kendoComboBox").value(),
+                    ID_USUARIO_REG: null,
+                    FEC_REG: null,
+                    ID_USUARIO_ACT: null,
+                    FEC_ACT: null,
+                    XUSUARIO: $("#XUSUARIO").val().trim(),
+                    FLG_CLAVE: $("#FLG_CLAVE").val()
+
+                }
+               
+
+                var lPerfil = $("#XPERFIL").data('kendoMultiSelect').value().join();
+
+                console.log(lPerfil);
+
+                /*
+                var lGiro = $("#XID_GIRO").data('kendoMultiSelect');
+                var objGiro = [];
+                $.each(lGiro.value(), function (index, value) {
+                    var oDataGiro = {
+                        XID_GIRO: value
+                    }
+                    objGiro.push(oDataGiro);
+
+                });
+                console.log(objGiro);
+                */
+
+                $.ajax({
+                    datatype: 'json',
+                    contentType: "application/json",
+                    url: "/User/SaveUsuarioGeneral",
+                    type: 'POST',
+                    data: JSON.stringify({ Usuario: T_GENM_USUARIO, objPerfil: lPerfil }),
+                    beforeSend: function () {
+                        if ($("#ID_PERSONA_NATURAL").val() == 0) {
+                            $("#FULLNAME_PERSONA_NATURAL").val("");
+                        }
+                        bloquoteObject();
+                    },
+                    success: function (data) {
+
+                        console.log(data);
+                        if (!data.rpta) {
+                            errorAddModelo("divError", "ulListaError", data.errores);
+                        } else {
+                            $("#contenedor").modal('hide');
+                            window.location = data.url;
+
+                        }
+
+                        desbloqObject();
+
+                    }
+                }).fail(function (jqxhr, textStatus, error) {
+                    var err = textStatus + ', ' + error;
+                    console.log("Request Failed: " + err);
+                    desbloqObject();
+                });
+            }
+        }
+
+        function validDatosUsuario() {
+            $(".valError").removeClass("valError");
+            var objData = [];
+            var flg = true;
+
+            var Id = $("#XUSUARIO").val();
+            var Flg_Clave = $("#FLG_CLAVE").val();
+
+            console.log(Id);
+
+            if ($("#ID_PERSONA_NATURAL ").val().trim() == "0") {
+                flg = false;
+                objData.push({ "FULLNAME_PERSONA_NATURAL": [{ ErrorMessage: "Seleccione una persona natural" }] })
+            }
+
+            if ($("#XPERFIL").data("kendoMultiSelect").value() == null || $("#XPERFIL").data("kendoMultiSelect").value() == "") {
+                flg = false;
+                $('[aria-owns="XPERFIL_taglist XPERFIL_listbox"]').parent("div").addClass("valError");
+                objData.push({ "XPERFIL": [{ ErrorMessage: "Debe seleccionar un perfil como mínimo" }] })
+            }
+
+            if ($("#XLOGIN").val().trim() == "") {
+                flg = false;
+                objData.push({ "XLOGIN": [{ ErrorMessage: "Debe ingresar un login de usuario" }] })
+            }
+
+            if (!$('#FLAG_USUARIO_INTERNO').is(":checked")) {
+                //if ($("#PASSWORD").val().trim() == "") {
+                //    flg = false;
+                //    objData.push({ "PASSWORD": [{ ErrorMessage: "Debe ingresar un password" }] })
+                //}
+                if ($("#XPERSONA_JURIDICA").data("kendoComboBox").value() == null || $("#XPERSONA_JURIDICA").data("kendoComboBox").value() == "") {
+                    flg = false;
+                    $('[aria-owns="XPERSONA_JURIDICA_listbox"]').parents("span").addClass("valError");
+                    objData.push({ "XPERSONA_JURIDICA": [{ ErrorMessage: "Debe seleccionar una empresa" }] })
+                }
+
+                /*
+                if (!$('#FLAG_GIRO').is(":checked")) {
+
+                    if ($("#XID_GIRO").data("kendoMultiSelect").value() == null || $("#XID_GIRO").data("kendoMultiSelect").value() == "") {
+                        flg = false;
+                        $('[aria-owns="XID_GIRO_taglist XID_GIRO_listbox"]').parent("div").addClass("valError");
+                        objData.push({ "XID_GIRO": [{ ErrorMessage: "Debe seleccionar un giro como mínimo" }] })
+                    }
+
+                }
+                */
+
+            }
+
+            if (Id != "") {
+                if (Flg_Clave == "1") {
+                    if ($("#PASSWORD").val().trim() == "") {
+                        flg = false;
+                        objData.push({ "PASSWORD": [{ ErrorMessage: "Debe ingresar la clave" }] })
+                    }
+                }
+            } else {
+                if ($("#PASSWORD").val().trim() == "") {
+                    flg = false;
+                    objData.push({ "PASSWORD": [{ ErrorMessage: "Debe ingresar la clave" }] })
+                }
+            }
+            
+
+
+            if (flg) {
+                $("#divError").hide();
+            }
+            else {
+                $("#divError").html('<strong>No se puede grabar</strong><ul id="ulListaError"></ul>');
+                errorAddJS("divError", "ulListaError", objData)
+            }
+
+            return flg;
+        }
+
+        
+
+    });
+
+
+    function ResetTextBox1() {
+        $("#ID_PERSONA_NATURAL").val(0);
+        $("#FULLNAME_PERSONA_NATURAL").val("");
+        $("#FULLNAME_PERSONA_NATURAL").prop("readonly", false);
+
+        
+    }
+</script>

@@ -1,0 +1,259 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades
+@model T_GENM_CONTACTO_PNATURAL
+
+
+<script src="~/Content/Scripts/Base/Trabajador/js_DatosPN.js"></script>
+
+@Html.HiddenFor(model => model.XID_PERSONA_NATURAL, new { @id = "XID_PERSONA_NATURAL" })
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header modal-header-primary" style="cursor: pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title">Datos Personales</h4>
+        </div>
+
+        <div class="modal-body">
+
+            <p style="padding:5px 0px 0px 0px;" align="right">
+                <span class="asterisco">Datos Obligatorios</span>
+            </p>
+
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder">Datos Personales:</legend>
+                        <div class="row form-horizontal">
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.XID_CTDOCUMENTO, new { @class = "col-md-3 control-label small asterisco" })
+                                    <div class="col-md-9">
+                                        @Html.DropDownListFor(model => model.XID_CTDOCUMENTO
+                                           , new SelectList((List<T_MAE_TIPO_DOCUMENTO>)ViewBag.ListaTipoDocumento, "XID_CTDOCUMENTO", "DESCRIPCION"), "", new { @class = "form-control input-sm selectpicker", @data_width = "100%", @id = "XID_CTDOCUMENTO" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.NUMERO_DOCUMENTO_C, new { @class = "col-md-3 control-label small asterisco" })
+                                    <div class="col-md-9">
+                                        <div class="input-group">
+                                            @Html.TextBoxFor(model => model.NUMERO_DOCUMENTO_C, new { @id = "NUMERO_DOCUMENTO_C", @class = "form-control input-sm", @data_valid = "num", @maxlength = "8", @minlength = "8", @autocomplete = "off" })
+                                            <div class="input-group-btn">
+                                                <buton class="btn btn-primary btn-sm" id="ConsultaDNI" title="CONSULTA CON RENIEC"><span class="fa fa-search"></span></buton>
+                                                <buton class="btn btn-default btn-sm" id="RefreshConsulta" title="NUEVA CONSULTA"><span class="fa fa-refresh"></span></buton>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row form-horizontal">
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.XID_CGENERO, new { @class = "col-md-3 control-label small asterisco" })
+                                    <div class="col-md-9">
+                                        @Html.DropDownListFor(model => model.XID_CGENERO
+                                                         , new SelectList((List<T_MAE_TIPO_GENERO>)ViewBag.ListaTipoGenero, "XID_CGENERO", "DESCRIPCION"), "", new { @class = "form-control input-sm selectKombo", @data_width = "100%", @id = "XID_CGENERO" })
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.XID_CESTADOCIVIL, new { @class = "col-md-3 control-label small asterisco" })
+                                    <div class="col-md-9">
+                                        @Html.DropDownListFor(model => model.XID_CESTADOCIVIL
+                                                 , new SelectList((List<T_MAE_TIPO_ESTADO_CIVIL>)ViewBag.ListaTipoEstado, "XTIPOESTADOCIVIL", "DESCRIPCION"), "", new { @class = "form-control input-sm selectKombo", @data_width = "100%", @id = "XID_CESTADOCIVIL" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row form-horizontal">
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.APELLIDO_PATERNO_C, new { @class = "col-md-3 control-label small asterisco" })
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(model => model.APELLIDO_PATERNO_C, new { id = "APELLIDO_PATERNO_C", @class = "form-control input-sm", @placeholder = "Apellido Paterno", @onkeypress = "return validaTeclas(event,'text')", @maxlength = 150 })
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.APELLIDO_MATERNO_C, new { @class = "col-md-3 control-label small" })
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(model => model.APELLIDO_MATERNO_C, new { id = "APELLIDO_MATERNO_C", @class = "form-control input-sm", @placeholder = "Apellido Materno", @onkeypress = "return validaTeclas(event,'text')", @maxlength = 150 })
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row form-horizontal">
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.NOMBRES_C, new { @class = "col-md-3 control-label small asterisco" })
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(model => model.NOMBRES_C, new { @class = "form-control input-sm", @placeholder = "Nombre", @onkeypress = "return validaTeclas(event,'text')", @maxlength = 150, @id = "NOMBRES_C" })
+
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-md-3 control-label small asterisco">
+                                        Dirección
+                                        <span role="button" class="btn btn-default btn-xs glyphicon glyphicon-pencil" id="btnChangeDireccion" title="ACTUALIZAR DIRECCIÓN"></span>
+                                    </label>
+                                    <div class="col-md-9">
+                                        @Html.TextAreaFor(model => model.DIRECCION_C, new { @class = "form-control input-sm", @placeholder = "Direción", @id = "DIRECCION_C", @maxlength = 300, @rows = 3 })
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row form-horizontal">
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.TELEFONO_C, new { @class = "col-md-3 control-label small asterisco" })
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(model => model.TELEFONO_C, new { @class = "form-control input-sm", @onkeypress = "return validaTeclas(event,'telefono')", @maxlength = 15, @id = "TELEFONO_C" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.TELEFONO_ADICIONAL_C, new { @class = "col-md-3 control-label small" })
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(model => model.TELEFONO_ADICIONAL_C, new { @class = "form-control input-sm", @onkeypress = "return validaTeclas(event,'telefono')", @maxlength = 15, @id = "TELEFONO_ADICIONAL_C" })
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+
+                        <div class="row form-horizontal">
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.CORREO_C, new { @class = "col-md-3 control-label small asterisco" })
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(model => model.CORREO_C, new { @class = "form-control input-sm", @placeholder = "micorreo@dominio", @type = "email", @id = "CORREO_C" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.FECHA_NACIMIENTO_C, new { @class = "col-md-3 control-label small asterisco" })
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(model => model.FECHA_NACIMIENTO_C, new { @class = "form-control", @id = "FECHA_NACIMIENTO_C" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row form-horizontal">
+                            <div class="col-sm-6 col-md-6" id="div_EstCivil" style="display:none;">
+                                <div class="form-group">
+                                    <label class="col-md-3 control-label small">Estado Civil:</label>
+                                    <div class="col-md-9">
+                                        <p class="form-control-static text-primary" id="data_EstCivil"></p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-md-6" id="div_UBIGEO" style="display:none;">
+                                <div class="form-group">
+                                    <label class="col-md-3 control-label small">Ubigeo:</label>
+                                    <div class="col-md-9">
+                                        <p class="form-control-static text-primary" id="data_UBIGEO"></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr>
+
+                        <div class="row form-horizontal">
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.XID_CPAIS, new { @class = "col-md-3 control-label small asterisco" })
+                                    <div class="col-md-9">
+                                        @Html.DropDownListFor(model => model.XID_CPAIS
+                                                         , new SelectList((List<T_GENM_PAIS>)ViewBag.ListaPaisOrigen, "XID_CPAIS", "DESCRIPCION"), "", new { @id = "XID_CPAIS", @class = "form-control input-sm selectKombo" })
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.XID_CNACIONALIDAD, new { @class = "col-md-3 control-label small asterisco" })
+                                    <div class="col-md-9">
+                                        @Html.DropDownListFor(model => model.XID_CNACIONALIDAD
+                                                       , new SelectList((List<T_MAE_NACIONALIDAD>)ViewBag.ListaNacionalidad, "XID_CNACIONALIDAD", "DESCRIPCION"), "", new { @id = "XID_CNACIONALIDAD", @class = "form-control input-sm selectKombo" })
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div class="row form-horizontal">
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.XID_CDEPARTAMENTO, new { @class = "col-md-3 control-label small" })
+                                    <div class="col-md-9">
+                                        @Html.DropDownListFor(model => model.XID_CDEPARTAMENTO
+                                                      , new SelectList((List<T_GENM_DEPARTAMENTO>)ViewBag.ListaDepartamento, "XID_CDEPARTAMENTO", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control input-sm selectpicker", @data_width = "100%", @id = "XID_CDEPARTAMENTO" })
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.XID_CPROVINCIA, new { @class = "col-md-3 control-label small" })
+                                    <div class="col-md-9">
+                                        @Html.DropDownList("XID_CPROVINCIA", new SelectList(ViewBag.ListaProvincia, "XID_CPROVINCIA", "DESCRIPCION"), "[SELECCIONE]", new { @id = "XID_CPROVINCIA", @class = "form-control input-sm selectpicker", data_valid = "num_car", @maxlength = "100" })
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row form-horizontal">
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.XID_CDISTRITO, new { @class = "col-md-3 control-label small" })
+                                    <div class="col-md-9">
+                                        @Html.DropDownList("XID_CDISTRITO", new SelectList(ViewBag.ListaDistrito, "XID_CDISTRITO", "DESCRIPCION"), "[SELECCIONE]", new { @id = "XID_CDISTRITO", @class = "form-control input-sm selectpicker", data_valid = "num_car", @maxlength = "100" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div class="row form-horizontal">
+                            <div class="col-sm-12 col-md-12">
+                                <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                                    <strong>No se puede grabar</strong>
+                                    <ul id="ulListaError"></ul>
+                                </div>
+                            </div>
+                        </div>
+
+                    </fieldset>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary btn-sm" id="btnGrabarPN">
+                        <span class="fa fa-check"></span>&nbsp;Actualizar
+                    </button>
+
+                    <button type="button" class="btn btn-default btn-sm" data-dismiss="modal">
+                        <span class="fa fa-close"></span>&nbsp;Cancelar
+                    </button>   
+                </div>
+
+        </div>
+    </div>

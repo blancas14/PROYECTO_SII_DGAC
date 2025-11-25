@@ -1,0 +1,75 @@
+﻿@model Entidades.T_MAE_CARGO_DGAC
+
+<script src="~/Content/Scripts/Base/CargoTrabajador/js_Trabajador.js"></script>
+
+@using (Html.BeginForm("frmSaveCargoTrabajador"))
+{
+    @Html.HiddenFor(m => m.XID_CARGO_DGAC)
+
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header-primary" style="cursor:pointer;">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                <h4 class="modal-title">
+                    <strong>
+                        @if (String.IsNullOrEmpty(Model.XID_CARGO_DGAC))
+                        {
+                            <text>Nuevo Cargo</text>
+                        }
+                        else
+                        {
+                            <text>Editar Cargo</text>
+                        }
+                    </strong>
+                </h4>
+            </div>
+            <div class="modal-body">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder"><strong>Datos Generales</strong></legend>
+                    <div class="form-group">
+                        <label for="DESCRIPCION" class="asterisco">Cargo</label>
+                        @Html.TextAreaFor(m => m.DESCRIPCION, new { @class = "form-control text-none", placeholder = "CARGO", rows = "3", maxlength = "250" })
+                        <span id="chars"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="ID_TIPO_CARGO" class="asterisco">Tipo</label>
+                        <div class="radio">
+                            <label class="radio-inline">
+                                @Html.RadioButtonFor(m => m.ID_TIPO_CARGO_DGAC, 1, new { @checked = "checked" }) TRABAJADOR
+                            </label>
+                            <label class="radio-inline">
+                                @Html.RadioButtonFor(m => m.ID_TIPO_CARGO_DGAC, 2) COORDINADOR TECNICO
+                            </label>
+                            <label class="radio-inline">
+                                @Html.RadioButtonFor(m => m.ID_TIPO_CARGO_DGAC, 3) DIRECTOR DE LÍNEA
+                            </label>
+                        </div>
+                    </div>
+                    @if (String.IsNullOrEmpty(Model.XID_CARGO_DGAC))
+                    {
+                        @Html.HiddenFor(m => m.FLG_ESTADO)
+                    }
+                    else
+                    {
+                        <div class="form-group">
+                            <label for="FLG_ESTADO">Estado</label>
+                            <div class="checkbox">
+                                <label>
+                                    @Html.CheckBoxFor(m => m.FLG_ESTADO, true) Activo
+                                </label>
+                            </div>
+                        </div>
+                    }
+                </fieldset>
+                <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaError"></ul>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="submit" class="btn btn-primary">Guardar</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+}

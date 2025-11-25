@@ -1,0 +1,1 @@
+﻿<%@ Application Codebehind="Global.asax.cs" Inherits="PDGAC_IntegradoWCF.Global" Language="C#" %>

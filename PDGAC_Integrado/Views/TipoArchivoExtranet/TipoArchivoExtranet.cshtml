@@ -1,0 +1,108 @@
+﻿@using Entidades;
+@model Entidades.T_MAE_TIPO_ARCHIVO_EXTRANET
+
+<script src="~/Content/Scripts/Base/TipoArchivoExtranet/js_TipoArchivoExtranet.js"></script>
+
+@Html.HiddenFor(model => model.ID_TIPO_ARCHIVO_EXTRANET, new { id = "ID_TIPO_ARCHIVO_EXTRANET" })
+@Html.HiddenFor(model => model.ID_USUARIO_REG)
+@Html.HiddenFor(model => model.ID_USUARIO_ACT)
+@Html.HiddenFor(model => model.FEC_ACT)
+@Html.HiddenFor(model => model.FEC_REG)
+@Html.HiddenFor(model => model.XID_TIPO_ARCHIVO_EXTRANET, new { id = "XID_TIPO_ARCHIVO_EXTRANET" })
+
+<style>
+    .k-combobox {
+        width: 100%;
+    }
+
+    .k-dropdown {
+        width: 100%;
+    }
+</style>
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content" id="modalRegHelice">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="Prueba13">
+                <strong>
+                    @if (Model.XID_TIPO_ARCHIVO_EXTRANET.Trim().Equals(string.Empty))
+                    { <text>Nueva Carpeta</text> }
+                    else
+                    { <text>Editar Carpeta</text> }
+                </strong>
+            </h4>
+        </div>
+
+        <div class="modal-body">
+            <form id="frmRegTipoArchivo">
+                <div class="form-horizontal">
+                    <div class="row">
+                        <div class="col-sm-6 col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.DESCRIPCION, new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    @Html.TextBoxFor(model => model.DESCRIPCION, new { @class = "form-control", placeholder = "Ingrese la descripción", @maxlength = "100", @minlength = "3", data_valid = "num_car" })
+                                </div>
+                            </div>
+                        </div>
+                        @if (Model.XID_TIPO_ARCHIVO_EXTRANET.Trim().Equals(string.Empty))
+                        {
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.XTIPO_ARCHIVO, new { @class = "control-label col-md-4" })
+                                    <div class="col-md-8">
+                                        @Html.ListBoxFor(model => model.XTIPO_ARCHIVO, new MultiSelectList(Model.T_Mae_Tipo_Archivo, "ID_TIPO_ARCHIVO_EXTRANET", "DESCRIPCION"), new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.XTIPO_ARCHIVO, new { @class = "control-label col-md-4" })
+                                    <div class="col-md-8">
+                                        @Html.DropDownListFor(model => model.ID_ARCHIVO_ORIGEN, new SelectList(Model.T_Mae_Tipo_Archivo, "ID_TIPO_ARCHIVO_EXTRANET", "DESCRIPCION"), new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+                        }
+
+
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm-6 col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.FLG_ESTADO, new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    @Html.CheckBoxFor(model => model.FLG_ESTADO)
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    
+                </div>
+                <div class="form-horizontal">
+                    <div class="row">
+                        <div class="col-sm-12 col-md-12">
+                            <div id="divErrorTipoArchivo" class="alert alert-warning alert-dismissible" style="display: none">
+                                <strong>No se puede grabar</strong>
+                                <ul id="ulListaErrorTipoArchivo"></ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>        
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button type="button" class="btn btn-primary btn-sm" id="btnRegistrarTipoArchivo">Guardar</button>
+                <button type="button" class="btn btn-default btn-sm" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>

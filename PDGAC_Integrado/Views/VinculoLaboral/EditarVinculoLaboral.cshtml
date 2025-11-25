@@ -1,0 +1,149 @@
+﻿@using Entidades;
+@model Entidades.T_GEND_VINCULO_LABORAL_PJ_PA
+
+@Html.HiddenFor(model => model.ID_VINCULO_LABORAL_PJ_PA, new { id = "ID_VINCULO_LABORAL_PJ_PA" })
+@Html.HiddenFor(model => model.ID_USUARIO_REG)
+@Html.HiddenFor(model => model.ID_USUARIO_ACT)
+@Html.HiddenFor(model => model.FEC_ACT)
+@Html.HiddenFor(model => model.FEC_REG)
+@Html.HiddenFor(model => model.XID_VINCULO_LABORAL_PJ_PA, new { id = "XID_VINCULO_LABORAL_PJ_PA" })
+@Html.HiddenFor(model => model.XID_PERSONAL_AERONAUTICO, new { id = "XID_PERSONAL_AERONAUTICO" })
+
+<script src="~/Content/Scripts/Base/VinculoLaboral/js_EditarVinculoLaboral.js"></script>
+
+<div class="modal-dialog">
+    <div class="modal-content">
+        <div class="modal-header modal-header-primary">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            @if (Model.XID_VINCULO_LABORAL_PJ_PA.Trim().Equals(string.Empty)){
+                <h4 class="modal-title">Nuevo Vinculo Laboral</h4>
+            }
+            else { 
+                <h4 class="modal-title">Editar Vinculo Laboral</h4>
+            }
+                
+        </div>
+        <div class="modal-body">
+            <form class="form-horizontal">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder">Datos Generales</legend>
+                    @if (Model.XID_VINCULO_LABORAL_PJ_PA.Trim().Equals(string.Empty))
+                    {
+
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.ID_PERSONA_JURIDICA, new { @class = "col-md-4 control-label asterisco" })
+                        <div class="col-md-8">
+                            @Html.DropDownList("XID_PERSONA_JURIDICA", new SelectList(ViewBag.listaEmpresa, "XPERSONAJURIDICA", "RAZON_SOCIAL"), new { @class = "form-control input-sm", @data_width = "100%", @multiple = "multiple" })
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.ID_TIPO_FUNCION, new { @class = "col-md-4 control-label asterisco" })
+                        <div class="col-md-8">
+                            @Html.DropDownList("XID_TIPO_FUNCION", new SelectList(ViewBag.listaFuncion, "XID_TIPO_FUNCION", "DESCRIPCION"), new { @class = "form-control input-sm", @data_width = "100%", @multiple = "multiple" })
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.FECHA_INICIO, new { @class = "col-md-4 control-label asterisco" })
+                        <div class="col-md-8">
+                            @Html.TextBoxFor(model => model.FECHA_INICIO, "{0:dd/MM/yyyy}", new { @class = "form-control" })
+                        </div>
+                    </div>
+
+                    <div class="form-group">                  
+                        <div class="col-md-8 col-xs-8 col-sm-offset-4">
+                            @Html.CheckBoxFor(model => model.FLG_CONTRATO_INDETERMINADO) Contrato Indeterminado
+                        </div>
+                    </div>
+                
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.FECHA_TERMINO, new { @class = "col-md-4 control-label asterisco" })
+                        <div class="col-md-8">
+                            @Html.TextBoxFor(model => model.FECHA_TERMINO, "{0:dd/MM/yyyy}", new { @class = "form-control" })
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.FECHA_CONTRATO, new { @class = "col-md-4 control-label asterisco" })
+                        <div class="col-md-8">
+                            @Html.TextBoxFor(model => model.FECHA_CONTRATO, "{0:dd/MM/yyyy}", new { @class = "form-control" })
+                        </div>
+                    </div>
+                      @*<div class="form-group">
+                            @Html.LabelFor(model => model.FLG_ESTADO, new { @class = "col-md-4 col-xs-4 control-label" })
+                            <div class="col-md-8 col-xs-8">
+                                @Html.CheckBoxFor(model => model.FLG_ESTADO)
+                            </div>
+                        </div>*@
+                        
+                    }else {
+                       @Html.HiddenFor(model => model.XFECHA_CONTRATO, new { id = "XFECHA_CONTRATO" }) 
+                       @Html.HiddenFor(model => model.XFECHA_INICIO, new { id = "XFECHA_INICIO" }) 
+                        <div class="form-group">
+                            <label  class="col-sm-4 control-label">Empresa</label>
+                        <div class="col-md-8">
+                            <p class="form-control-static"> @Html.DisplayFor(model => model.RAZON_SOCIAL, new { }) </p>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="col-sm-4 control-label">Función</label>
+                        <div class="col-md-8">
+                            <p class="form-control-static"> @Html.DisplayFor(model => model.DESCRIPCION_FUNCION, new { }) </p>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.FECHA_INICIO, new { @class = "col-md-4 control-label" })
+                        <div class="col-md-8">
+                            <p class="form-control-static"> @Html.DisplayFor(model => model.XFECHA_INICIO, new { }) </p>
+                        </div>
+                    </div>
+
+                    <div class="form-group">                  
+                        <div class="col-md-8 col-xs-8 col-sm-offset-4">
+                            @Html.CheckBoxFor(model => model.FLG_CONTRATO_INDETERMINADO) Contrato Indeterminado
+                        </div>
+                    </div>
+                
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.FECHA_TERMINO, new { @class = "col-md-4 control-label" })
+                        <div class="col-md-8">
+                            @Html.TextBoxFor(model => model.FECHA_TERMINO, "{0:dd/MM/yyyy}", new { @class = "form-control" })
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.FECHA_CONTRATO, new { @class = "col-md-4 control-label" })
+                        <div class="col-md-8">
+                            <p class="form-control-static"> @Html.DisplayFor(model => model.XFECHA_CONTRATO, new { }) </p>
+                        </div>
+                    </div>
+
+                      @*<div class="form-group">
+                            @Html.LabelFor(model => model.FLG_ESTADO, new { @class = "col-md-4 col-xs-4 control-label" })
+                            <div class="col-md-8 col-xs-8">
+                                @Html.CheckBoxFor(model => model.FLG_ESTADO)
+                            </div>
+                        </div>*@
+                        
+                        
+                        }
+                </fieldset>
+            </form>
+            <div class="col-sm-12 col-md-12">
+                <div id="divErrorVinculoLaboral" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaErrorVinculoLaboral"></ul>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button type="button" class="btn btn-primary btn-sm" id="btnRegistrarVinculoLaboral">Guardar</button>
+                <button type="button" class="btn btn-default btn-sm" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,733 @@
+﻿@using Entidades
+@model T_GENM_FICHA_EXAMEN
+@{
+    ViewBag.Title = "Registro";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<script src="~/Content/Scripts/Base/FichaExamen/js_Registrar.js" type="text/javascript"></script>
+<style>
+    .pb-1 {
+        padding-bottom: 10px;
+    }
+    .fw-semibold {
+        font-weight: 600;
+    }
+    fieldset.dhhBorder {
+        margin-bottom: 2rem;
+    }
+    .dhhBorder .text-center {
+        text-align: center !important;
+    }
+    .has-error .k-dropdown-wrap, .has-error .k-multiselect-wrap, .has-error .k-picker-wrap {
+        border: 1px solid #a94442;
+    }
+    .text-normal {
+        text-transform: none !important;
+    }
+    .pre-line {
+        white-space: pre-line;
+    }
+
+    .div-error {
+        color: #a94442;
+    }
+    #tblEvaluacionClinica4 td {
+        text-align: center;
+        padding: 5px;
+        font-size: 14px;
+        position: relative;
+    }
+        #tblEvaluacionClinica4 td input {
+            width: 50px;
+        }
+</style>
+
+@using (Html.BeginForm("frmFicha"))
+{
+    @Html.HiddenFor(model => model.XID_FICHA_EXAMEN)
+    @Html.HiddenFor(model => model.COMBO_GENERO)
+    @Html.HiddenFor(model => model.XID_PERS_JUR_CENTRO_MED)
+    @Html.HiddenFor(model => model.XID_LOCAL_MEDICO)
+    @Html.HiddenFor(model => model.XID_PACIENTE)
+    @Html.HiddenFor(model => model.FLG_FICHA_INCOMPLETA)
+    @Html.HiddenFor(model => model.FLG_REVISADO_EXAM)
+    @Html.HiddenFor(model => model.FLG_REVISADO_EVAL)
+    @Html.HiddenFor(model => model.FLG_CALIFICADO)
+    @Html.HiddenFor(model => model.FLG_CORRIGIENDO)
+    @Html.HiddenFor(model => model.FLG_PERFIL_MEDICO_EXAMINADOR)
+    @Html.HiddenFor(model => model.FLG_PERFIL_MEDICO_EVALUADOR)
+    @Html.HiddenFor(model => model.FLG_PERFIL_MEDICO_AUDITOR)
+    @Html.HiddenFor(model => model.FLG_PERFIL_MEDICO_DGAC)
+    @Html.HiddenFor(model => model.FLG_DISPENSA_MEDICA)
+    @Html.HiddenFor(model => model.SIGLA_CENTRO_MEDICO)
+    @Html.HiddenFor(model => model.OUT_FLG_RESULT)
+    <div class="panel panel-primary">
+        @if (string.IsNullOrEmpty(Model.XID_FICHA_EXAMEN))
+        {
+            <div class="panel-heading text-center fw-semibold">
+                F-DSA-MAE-001 - SOLICITUD DE REGISTRO DE FICHA MEDICA
+            </div>
+        }
+        else
+        {
+            <div class="panel-heading text-center fw-semibold">
+                F-DSA-MMA-004 - FICHA MEDICA
+            </div>
+        }
+        <div class="panel-body">
+            <fieldset class="dhhBorder">
+                <legend class="dhhBorder fw-semibold">Datos Principales</legend>
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.XID_TIPO_DOCUMENTO)
+                            @Html.DropDownListFor(model => model.XID_TIPO_DOCUMENTO, new SelectList(Model.l_T_MAE_TIPO_DOCUMENTO, "XTIPODOCUMENTO", "DESCRIPCION"), "-- SELECCIONE --", new { @class = "form-control kDropDownList" })
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.NUMERO_DOCUMENTO)
+                            <div class="input-group">
+                                @Html.TextBoxFor(model => model.NUMERO_DOCUMENTO, new { @class = "form-control", @placeholder = "NÚMERO DOCUMENTO", @autocomplete = "off" })
+                                <div class="input-group-btn">
+                                    <button class="btn btn-primary" type="button" id="btnSearchPersona" title="BUSCAR PERSONA"><span class="glyphicon glyphicon-search"></span></button>
+                                    <button class="btn btn-default" type="button" id="btnRefreshPersona" title=" refrescar"><span class="glyphicon glyphicon-refresh"></span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            @if (Model.FLG_PERFIL_MEDICO_DGAC)
+                            {
+                                @Html.LabelFor(model => model.NOMBRE, new { @style = "font-weight:bold; color:blue;" })
+                            }
+                            else
+                            {
+                                @Html.LabelFor(model => model.NOMBRE)
+                            }
+                            @Html.TextBoxFor(model => model.NOMBRE, new { @class = "form-control", @placeholder = "NOMBRES", @autocomplete = "off", @readonly = "readonly", maxlength = 250 })
+                        </div>
+                    </div>
+                </div>
+                <p id="divErrorReniec" class="pre-line fw-semibold div-error" style="display: none"></p>
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.APELLIDO_PATERNO)
+                            @Html.TextBoxFor(model => model.APELLIDO_PATERNO, new { @class = "form-control", @placeholder = "APELLIDO PATERNO", @autocomplete = "off", @readonly = "readonly", maxlength = 250 })
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.APELLIDO_MATERNO)
+                            @Html.TextBoxFor(model => model.APELLIDO_MATERNO, new { @class = "form-control", @placeholder = "APELLIDO MATERNO", @autocomplete = "off", @readonly = "readonly", maxlength = 250 })
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.XID_NACIONALIDAD)
+                            @Html.DropDownListFor(model => model.XID_NACIONALIDAD, new SelectList(Model.l_T_MAE_NACIONALIDAD, "XID_NACIONALIDAD", "DESCRIPCION"), "", new { @class = "form-control kComboBox", placeholder = "-- SELECCIONE --" })
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.FECHA_NACIMIENTO)
+                            @Html.TextBoxFor(model => model.FECHA_NACIMIENTO, new { @class = "form-control kDatePicker", @placeholder = "FECHA NACIMIENTO", @autocomplete = "off" })
+                        </div>
+                    </div>
+                    <div class="col-md-1">
+                        <div class="form-group">
+                            @if (Model.FLG_PERFIL_MEDICO_DGAC)
+                            {
+                                @Html.LabelFor(model => model.EDAD, new { @style = "font-weight:bold; color:blue;" })
+                            }
+                            else
+                            {
+                                @Html.LabelFor(model => model.EDAD)
+                            }
+                            @Html.TextBoxFor(model => model.EDAD, new { @class = "form-control", @placeholder = "EDAD", @autocomplete = "off", @readonly = "readonly", maxlength = 3 })
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.XID_TIPO_GENERO)
+                            @Html.DropDownListFor(model => model.XID_TIPO_GENERO, new SelectList(Model.l_T_MAE_TIPO_GENERO, "XTIPOGENERO", "DESCRIPCION"), "-- SELECCIONE --", new { @class = "form-control kDropDownList" })
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.XID_TIPO_ESTADO_CIVIL)
+                            @Html.DropDownListFor(model => model.XID_TIPO_ESTADO_CIVIL, new SelectList(Model.l_T_MAE_TIPO_ESTADO_CIVIL, "XTIPOESTADOCIVIL", "DESCRIPCION"), "-- SELECCIONE --", new { @class = "form-control kDropDownList" })
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.XID_TIPO_FISICO)
+                            @Html.DropDownListFor(model => model.XID_TIPO_FISICO, new SelectList(Model.l_T_MAE_TIPO_FISICO, "XID_TIPO_FISICO", "DESCRIPCION"), "-- SELECCIONE --", new { @class = "form-control kDropDownList" })
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.XID_COLOR_CABELLO)
+                            @Html.DropDownListFor(model => model.XID_COLOR_CABELLO, new SelectList(Model.l_T_MAE_COLOR_CABELLO, "XID_COLOR_CABELLO", "DESCRIPCION"), "-- SELECCIONE --", new { @class = "form-control kDropDownList" })
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.XID_COLOR_OJO)
+                            @Html.DropDownListFor(model => model.XID_COLOR_OJO, new SelectList(Model.l_T_MAE_COLOR_OJO, "XID_COLOR_OJO", "DESCRIPCION"), "-- SELECCIONE --", new { @class = "form-control kDropDownList" })
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+            <fieldset class="dhhBorder">
+                <legend class="dhhBorder fw-semibold">Lugar Nacimiento</legend>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label class="fw-semibold"> Ha nacido en el extranjero?</label>
+                            <label class="radio-inline fw-semibold">
+                                @Html.RadioButtonFor(model => model.FLG_NACIDO_EXTRANJERO, '1') SI
+                            </label>
+                            <label class="radio-inline fw-semibold">
+                                @Html.RadioButtonFor(model => model.FLG_NACIDO_EXTRANJERO, '0') NO
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.XID_DEPARTAMENTO)
+                            @Html.DropDownListFor(model => model.XID_DEPARTAMENTO, new SelectList(Model.l_T_GENM_DEPARTAMENTO, "XDEPARTAMENTO", "DESCRIPCION"), "", new { @class = "form-control kComboBox", placeholder = "-- SELECCIONE --" })
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.XID_PROVINCIA)
+                            @Html.DropDownListFor(model => model.XID_PROVINCIA, new SelectList(Model.l_T_GENM_PROVINCIA, "XPROVINCIA", "DESCRIPCION"), "", new { @class = "form-control kComboBox", placeholder = "-- PROVINCIA --" })
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.XID_DISTRITO)
+                            @Html.DropDownListFor(model => model.XID_DISTRITO, new SelectList(Model.l_T_GENM_DISTRITO, "XID_CDISTRITO", "DESCRIPCION"), "", new { @class = "form-control kComboBox", placeholder = "-- DISTRITO --" })
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.LUGAR_NACIMIENTO)
+                            @Html.TextBoxFor(model => model.LUGAR_NACIMIENTO, new { @class = "form-control", @placeholder = "LUGAR DE NACIMIENTO", maxlength = 180 })
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+            <fieldset class="dhhBorder">
+                <legend class="dhhBorder fw-semibold">Datos Examen</legend>
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.HISTORIA_CLINICA)
+                            @Html.TextBoxFor(model => model.HISTORIA_CLINICA, new { @class = "form-control", @placeholder = "NUMERO DE HISTORIA CLINICA", maxlength = 18 })
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.FECHA_EXAMEN)
+                            @Html.TextBoxFor(model => model.FECHA_EXAMEN, new { @class = "form-control kDatePicker", @placeholder = "FECHA EXAMEN", @autocomplete = "off" })
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.XID_TIPO_MOTIVO_EVA_LIC)
+                            @Html.DropDownListFor(model => model.XID_TIPO_MOTIVO_EVA_LIC, new SelectList(Model.l_T_MAE_TIPO_MOTIVO_EVA_LIC, "XID_TIPO_MOTIVO_EVA_LIC", "DESCRIPCION"), "-- SELECCIONE --", new { @class = "form-control kDropDownList" })
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.XID_TIPO_LICENCIA)
+                            @Html.DropDownListFor(model => model.XID_TIPO_LICENCIA, new SelectList(Model.l_T_MAE_TIPO_LICENCIA, "XID_TIPO_LICENCIA", "DESCRIPCION_ESPANOL"), "-- SELECCIONE --", new { @class = "form-control kDropDownList" })
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            @if (Model.FLG_PERFIL_MEDICO_DGAC)
+                            {
+                                @Html.LabelFor(model => model.XID_TIPO_CLASE, new { @style = "font-weight:bold; color:blue;" })
+                            }
+                            else
+                            {
+                                @Html.LabelFor(model => model.XID_TIPO_CLASE)
+                            }
+                            @Html.DropDownListFor(model => model.XID_TIPO_CLASE, new SelectList(Model.l_T_MAE_TIPO_CLASE, "XID_TIPO_CLASE", "DESCRIPCION"), "-- SELECCIONE --", new { @class = "form-control kDropDownList" })
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.FECHA_VENCIMIENTO)
+                            @Html.TextBoxFor(model => model.FECHA_VENCIMIENTO, new { @class = "form-control kDatePicker", @placeholder = "FECHA VENCIMIENTO", @autocomplete = "off" })
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+            <fieldset class="dhhBorder">
+                <legend class="dhhBorder fw-semibold">Datos Domicilio</legend>
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.DIRECCION)
+                            @Html.TextAreaFor(model => model.DIRECCION, new { @class = "form-control", rows = 3, maxlength = 150, onkeyup = "countChar(this, 150)", @autocomplete = "off", @placeholder = "DIRECCIÓN" })
+                            <div><span class="char-num">150</span> caracteres</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.XID_DISTRITO_DOMICILIO)
+                            @Html.DropDownListFor(model => model.XID_DISTRITO_DOMICILIO, new SelectList(Model.l_T_GENM_DISTRITO_DOMICILIO, "XID_CDISTRITO", "DESCRIPCION"), "", new { @class = "form-control kComboBox", placeholder = "-- SELECCIONE --" })
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.TELEFONO)
+                            @Html.TextBoxFor(model => model.TELEFONO, new { @class = "form-control", @placeholder = "TELÉFONO", @autocomplete = "off", data_valid = "num", maxlength = 9 })
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.CELULAR)
+                            @Html.TextBoxFor(model => model.CELULAR, new { @class = "form-control", @placeholder = "CELULAR", @autocomplete = "off", data_valid = "num", maxlength = 9 })
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.TELEFONO_DOMICILIO)
+                            @Html.TextBoxFor(model => model.TELEFONO_DOMICILIO, new { @class = "form-control", @placeholder = "TELÉFONO", @autocomplete = "off", data_valid = "num", maxlength = 9 })
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.FAMILIAR_CERCANO)
+                            @Html.TextAreaFor(model => model.FAMILIAR_CERCANO, new { @class = "form-control", rows = 3, maxlength = 150, onkeyup = "countChar(this, 150)", @autocomplete = "off", @placeholder = "NOMBRE FAMILIAR" })
+                            <div><span class="char-num">150</span> caracteres</div>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+            <fieldset class="dhhBorder">
+                <legend class="dhhBorder fw-semibold">30. Historia Familiar (Indique lo que corresponda o anote con un visto)</legend>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="table-responsive">
+                            <table class="table table-bordered" id='tblFamiliar'>
+                                <thead>
+                                    <tr>
+                                        <th>@Html.Raw("&nbsp; <br/> PARENTESCO <br/>&nbsp; ")</th>
+                                        <th>@Html.Raw("SANO 'S' <br/> ENFERMO 'E' <br/> FALLEC. 'F'")</th>
+                                        <th>@Html.Raw("&nbsp; <br/> ASMA / ALERGIA <br/>&nbsp; ")</th>
+                                        <th>@Html.Raw("&nbsp; <br/> CANCER <br/>&nbsp; ")</th>
+                                        <th>@Html.Raw("&nbsp; <br/> DIABETES <br/>&nbsp; ")</th>
+                                        <th>@Html.Raw("&nbsp; <br/> ENFERMEDAD <br/>CARDIACA ")</th>
+                                        <th>@Html.Raw("&nbsp; <br/> ENFERMEDAD <br/>DIGESTIVA ")</th>
+                                        <th>@Html.Raw("&nbsp; <br/> ENFERMEDAD <br/>RENAL ")</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model.l_T_GEND_FAMILIA_CLINICA)
+                                    {
+                                        <tr class="recorrerfamilia" identificador="@item.ID_PARENTESCO">
+                                            <th>@item.DESCRIPCION</th>
+                                            <td style='display:none;'>
+                                                <input type='text' class='form-control' id='XID_PARENTESCO_@item.ID_PARENTESCO' name='XID_PARENTESCO_@item.ID_PARENTESCO' value='@item.ID_PARENTESCO' />
+                                            </td>
+                                            <td>
+                                                <select class='form-group kDropDownList' id='XID_ESTADO_PACIENTE_@item.ID_PARENTESCO' name='XID_ESTADO_PACIENTE_@item.ID_PARENTESCO'>
+                                                    @if (item.ID_PARENTESCO > 2)
+                                                    {
+                                                        <option value=''></option>
+                                                    }
+                                                    @foreach (var obj in Model.l_T_MAE_ESTADO_PACIENTE)
+                                                    {
+                                                        if (obj.ID_ESTADO_PACIENTE == item.ID_ESTADO_PACIENTE)
+                                                        {
+                                                            <option value='@obj.XID_ESTADO_PACIENTE' selected="selected">@obj.DESCRIPCION</option>
+                                                        }
+                                                        else
+                                                        {
+                                                            <option value='@obj.XID_ESTADO_PACIENTE'>@obj.DESCRIPCION</option>
+                                                        }
+                                                    }
+                                                </select>
+                                            </td>
+                                            <td>
+                                                <select class='form-group kDropDownList' id='ASMA_ALERGIA_@item.ID_PARENTESCO' name='ASMA_ALERGIA_@item.ID_PARENTESCO'>
+                                                    @foreach (var obj in Model.l_T_MAE_ADVERBIO)
+                                                    {
+                                                        if (obj.ID_ADVERBIO == item.ASMA_ALERGIA)
+                                                        {
+                                                            <option value='@obj.XID_ADVERBIO' selected="selected">@obj.DESCRIPCION</option>
+                                                        }
+                                                        else
+                                                        {
+                                                            <option value='@obj.XID_ADVERBIO'>@obj.DESCRIPCION</option>
+                                                        }
+                                                    }
+                                                </select>
+                                            </td>
+                                            <td>
+                                                <select class='form-group kDropDownList' id='CANCER_@item.ID_PARENTESCO' name='CANCER_@item.ID_PARENTESCO'>
+                                                    @foreach (var obj in Model.l_T_MAE_ADVERBIO)
+                                                    {
+                                                        if (obj.ID_ADVERBIO == item.CANCER)
+                                                        {
+                                                            <option value='@obj.XID_ADVERBIO' selected="selected">@obj.DESCRIPCION</option>
+                                                        }
+                                                        else
+                                                        {
+                                                            <option value='@obj.XID_ADVERBIO'>@obj.DESCRIPCION</option>
+                                                        }
+                                                    }
+                                                </select>
+                                            </td>
+                                            <td>
+                                                <select class='form-group kDropDownList' id='DIABETES_@item.ID_PARENTESCO' name='DIABETES_@item.ID_PARENTESCO'>
+                                                    @foreach (var obj in Model.l_T_MAE_ADVERBIO)
+                                                    {
+                                                        if (obj.ID_ADVERBIO == item.DIABETES)
+                                                        {
+                                                            <option value='@obj.XID_ADVERBIO' selected="selected">@obj.DESCRIPCION</option>
+                                                        }
+                                                        else
+                                                        {
+                                                            <option value='@obj.XID_ADVERBIO'>@obj.DESCRIPCION</option>
+                                                        }
+                                                    }
+                                                </select>
+                                            </td>
+                                            <td>
+                                                <select class='form-group kDropDownList' id='CARDIACA_@item.ID_PARENTESCO' name='CARDIACA_@item.ID_PARENTESCO'>
+                                                    @foreach (var obj in Model.l_T_MAE_ADVERBIO)
+                                                    {
+                                                        if (obj.ID_ADVERBIO == item.CARDIACA)
+                                                        {
+                                                            <option value='@obj.XID_ADVERBIO' selected="selected">@obj.DESCRIPCION</option>
+                                                        }
+                                                        else
+                                                        {
+                                                            <option value='@obj.XID_ADVERBIO'>@obj.DESCRIPCION</option>
+                                                        }
+                                                    }
+                                                </select>
+                                            </td>
+                                            <td>
+                                                <select class='form-group kDropDownList' id='DIGESTIVA_@item.ID_PARENTESCO' name='DIGESTIVA_@item.ID_PARENTESCO'>
+                                                    @foreach (var obj in Model.l_T_MAE_ADVERBIO)
+                                                    {
+                                                        if (obj.ID_ADVERBIO == item.DIGESTIVA)
+                                                        {
+                                                            <option value='@obj.XID_ADVERBIO' selected="selected">@obj.DESCRIPCION</option>
+                                                        }
+                                                        else
+                                                        {
+                                                            <option value='@obj.XID_ADVERBIO'>@obj.DESCRIPCION</option>
+                                                        }
+                                                    }
+                                                </select>
+                                            </td>
+                                            <td>
+                                                <select class='form-group kDropDownList' id='RENAL_@item.ID_PARENTESCO' name='RENAL_@item.ID_PARENTESCO'>
+                                                    @foreach (var obj in Model.l_T_MAE_ADVERBIO)
+                                                    {
+                                                        if (obj.ID_ADVERBIO == item.RENAL)
+                                                        {
+                                                            <option value='@obj.XID_ADVERBIO' selected="selected">@obj.DESCRIPCION</option>
+                                                        }
+                                                        else
+                                                        {
+                                                            <option value='@obj.XID_ADVERBIO'>@obj.DESCRIPCION</option>
+                                                        }
+                                                    }
+                                                </select>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+            <div class="row">
+                <div class="col-md-12">
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder fw-semibold">31. Indicar si ha presentado o presenta (Anote cada columna según corresponda "Si" o "No")</legend>
+                        <div class="form-horizontal">
+                            @{
+                                int cont = 0;
+                            }
+                            @foreach (var item in Model.l_T_MAE_ENFERMEDAD)
+                            {
+                                cont = cont + 1;
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <div class="col-md-3">
+                                            <select class='form-group kDropDownList cmbEnfermedad' id='XID_ADVERBIO_@cont' name='XID_ADVERBIO_@cont' data-identificador='@cont'>
+                                                @foreach (var obj in Model.l_T_MAE_ADVERBIO)
+                                                {
+                                                    if (obj.ID_ADVERBIO == item.ID_ADVERBIO)
+                                                    {
+                                                        <option value='@obj.XID_ADVERBIO' selected="selected">@obj.DESCRIPCION</option>
+                                                    }
+                                                    else
+                                                    {
+                                                        <option value='@obj.XID_ADVERBIO'>@obj.DESCRIPCION</option>
+                                                    }
+                                                }
+                                                @Html.Hidden("XID_ENFERMEDAD_" + cont, item.XID_ENFERMEDAD, new { @id = "XID_ENFERMEDAD_" + cont })
+                                            </select>
+                                        </div>
+                                        <label class="col-md-9">@item.DESCRIPCION</label>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-8">
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder fw-semibold">32. Intolerancia a los medicamentos (Especificar)</legend>
+                        <div class="form-group">
+                            @Html.TextAreaFor(model => model.INTOLERANCIA_MEDICAMENTO, new { @class = "form-control text-normal", rows = 3, maxlength = 2000, onkeyup = "countChar(this, 2000)", @autocomplete = "off", @placeholder = "ESPECIFICAR" })
+                            <div><span class="char-num">2000</span> caracteres</div>
+                        </div>
+                    </fieldset>
+                </div>
+                <div class="col-md-4">
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder fw-semibold">33. Fecha de la última regla (Mujeres)</legend>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    @Html.TextBoxFor(model => model.FECHA_REGLA, new { @class = "form-control kDatePicker", @autocomplete = "off" })
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder fw-semibold">34. ¿Ha sido suspendido?</legend>
+                        <div class="row">
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label class="radio-inline fw-semibold">
+                                        @Html.RadioButtonFor(model => model.FLG_SUSPENDIDO, '1') SI
+                                    </label>
+                                    <label class="radio-inline fw-semibold">
+                                        @Html.RadioButtonFor(model => model.FLG_SUSPENDIDO, '0') NO
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-md-9">
+                                <div class="form-group">
+                                    @Html.TextAreaFor(model => model.MOTIVO_SUSPENDIDO, new { @class = "form-control text-normal", rows = 3, maxlength = 2000, onkeyup = "countChar(this, 2000)", @autocomplete = "off", @placeholder = "INGRESE UN MOTIVO" })
+                                    <div><span class="char-num">2000</span> caracteres</div>
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+                <div class="col-md-6">
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder fw-semibold">35. ¿Ha sido hospitalizado y/o intervenido quirurgicamente?</legend>
+                        <div class="row">
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label class="radio-inline fw-semibold">
+                                        @Html.RadioButtonFor(model => model.FLG_HOSPITALIZADO, '1') SI
+                                    </label>
+                                    <label class="radio-inline fw-semibold">
+                                        @Html.RadioButtonFor(model => model.FLG_HOSPITALIZADO, '0') NO
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-md-9">
+                                <div class="form-group">
+                                    @Html.TextAreaFor(model => model.MOTIVO_HOSPITALIZADO, new { @class = "form-control text-normal", rows = 3, maxlength = 2000, onkeyup = "countChar(this, 2000)", @autocomplete = "off", @placeholder = "INDIQUE UN MOTIVO Y FECHA" })
+                                    <div><span class="char-num">2000</span> caracteres</div>
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+            <fieldset class="dhhBorder">
+                <legend class="dhhBorder fw-semibold">36. Si usted esta usando farmacos indicados o no indicados o medicina alternativa o tradicional</legend>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            @Html.TextAreaFor(model => model.OBS_FARMACO, new { @class = "form-control text-normal", rows = 3, maxlength = 2000, onkeyup = "countChar(this, 2000)", @autocomplete = "off", @placeholder = "INGRESE UNA OBSERVACIÓN" })
+                            <span><span class="char-num">2000</span> caracteres</span>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+            @{Html.RenderPartial("EvaluacionClinica", Model.o_T_GENM_EVALUACION_CLINICA);}
+            <div class="row">
+                <div class="col-md-12">
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder fw-semibold">98. Restricciones</legend>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    @Html.DropDownListFor(model => model.XID_RESTRICCION_MEDICA, new SelectList(Model.l_T_MAE_RESTRICCION_MEDICA, "XID_RESTRICCION_MEDICA", "DESCRIPCION"), "-- SELECCIONE --", new { @class = "form-control kDropDownList" })
+                                    @Html.TextAreaFor(model => model.OBS_RESTRICCION, new { @class = "form-control text-normal", rows = 3, maxlength = 2000, onkeyup = "countChar(this, 2000)", @autocomplete = "off", @placeholder = "INGRESE LAS RESTRICCIONES" })
+                                    <div><span class="char-num">2000</span> caracteres</div>
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder fw-semibold">99. ¿El examinado Ha sido declarado apto?</legend>
+                        <div class="row">
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label class="radio-inline fw-semibold">
+                                        @Html.RadioButtonFor(model => model.FLG_APTO, true) SI
+                                    </label>
+                                    <label class="radio-inline fw-semibold">
+                                        @Html.RadioButtonFor(model => model.FLG_APTO, false) NO
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-md-9">
+                                <div class="form-group">
+                                    @Html.TextAreaFor(model => model.MOTIVO_APTO, new { @class = "form-control text-normal", rows = 3, maxlength = 2000, onkeyup = "countChar(this, 2000)", @autocomplete = "off", @placeholder = "INGRESE UN MOTIVO" })
+                                    <div><span class="char-num">2000</span> caracteres</div>
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+                <div class="col-md-6">
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder fw-semibold">100. Si no es Apto, indique los defectos que descalifican por número de numeral</legend>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    @Html.TextAreaFor(model => model.NUMERALES_NO_APTO, new { @class = "form-control text-normal", rows = 3, maxlength = 100, onkeyup = "countChar(this, 100)", @autocomplete = "off", @placeholder = "INGRESE SOLO LOS NUMERALES" })
+                                    <div><span class="char-num">100</span> caracteres</div>
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder fw-semibold">101. Nombre del Médico Evaluador</legend>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    @Html.DropDownListFor(model => model.XID_MEDICO_EVALUADOR, new SelectList(Model.o_T_GENM_EVALUACION_CLINICA.l_T_MAE_MEDICO_EVALUADOR, "XID_MEDICO", "DESCRIPCION"), "-- SELECCIONE --", new { @class = "form-control kDropDownList" })
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+            <div id="divErrorFicha" class="alert alert-warning" style="display: none">
+                <strong>No se puede grabar, los campos con errores se han resaltado en rojo.</strong>
+                <ul id="ulErrorFicha"></ul>
+            </div>
+        </div>
+        <div class="panel-footer">
+            <div class="row">
+                <div class="col-sm-6" align="left">
+                    <button type="button" class="btn btn-default" id="btnBack"><i class="fa fa-arrow-left"></i> <span class="hidden-xs">Regresar</span></button>
+                </div>
+                @if (string.IsNullOrEmpty(Model.XID_FICHA_EXAMEN))
+                {
+                    <div class="col-sm-6" align="right">
+                        <button type="button" class="btn btn-primary" id="SaveRegistroParcial"><i class="glyphicon glyphicon-floppy-save"></i><span class="hidden-xs">Guardar Parcialmente</span></button>
+                        <button type="button" class="btn btn-primary" id="SaveRegistro"><i class="glyphicon glyphicon-floppy-save"></i><span class="hidden-xs">Guardar Ficha Completa</span></button>
+                    </div>
+                }
+                else
+                {
+                    if (!Model.FLG_FICHA_INCOMPLETA)
+                    {
+                        if (!Model.FLG_CORRIGIENDO && Model.FLG_PERFIL_MEDICO_EVALUADOR && !Model.FLG_REVISADO_EVAL)
+                        {
+                            <div class="col-sm-6" align="right">
+                                <button type="button" class="btn btn-primary" id="SaveRegistro"><i class="glyphicon glyphicon-floppy-save"></i><span class="hidden-xs">Guardar</span></button>
+                            </div>
+                        }
+                        else
+                        {
+                            if (Model.FLG_CORRIGIENDO && Model.FLG_PERFIL_MEDICO_EXAMINADOR && !Model.FLG_REVISADO_EXAM)
+                            {
+                                <div class="col-sm-6" align="right">
+                                    <button type="button" class="btn btn-primary" id="SaveRegistro"><i class="glyphicon glyphicon-floppy-save"></i><span class="hidden-xs">Corregir</span></button>
+                                </div>
+                            }
+                            else
+                            {
+                                if (Model.FLG_CORRIGIENDO && Model.FLG_PERFIL_MEDICO_EVALUADOR && Model.FLG_REVISADO_EXAM && !Model.FLG_REVISADO_EVAL)
+                                {
+                                    <div class="col-sm-6" align="right">
+                                        <button type="button" class="btn btn-primary" id="SaveRegistro"><i class="glyphicon glyphicon-floppy-save"></i><span class="hidden-xs">Corregir</span></button>
+                                    </div>
+                                }
+                            }
+                        }
+                    }
+                    else
+                    {
+                        if (Model.FLG_PERFIL_MEDICO_EXAMINADOR)
+                        {
+                            <div class="col-sm-6" align="right">
+                                <button type="button" class="btn btn-primary" id="SaveRegistroParcial"><i class="glyphicon glyphicon-floppy-save"></i><span class="hidden-xs">Guardar Parcialmente</span></button>
+                                <button type="button" class="btn btn-primary" id="SaveRegistro"><i class="glyphicon glyphicon-floppy-save"></i><span class="hidden-xs">Guardar Ficha Completa</span></button>
+                            </div>
+                        }
+                    }
+                }
+                @if (Model.FLG_CALIFICADO && Model.FLG_PERFIL_MEDICO_DGAC)
+                {
+                    <div class="col-sm-6" align="right">
+                        <button type="button" class="btn btn-primary" id="Desbloquear"><i class="fa fa-unlock"></i><span class="hidden-xs">Desbloquear para correción</span></button>
+                        <button type="button" class="btn btn-primary" id="CorrecionDGAC" disabled><i class="glyphicon glyphicon-floppy-save"></i><span class="hidden-xs">Corregir</span></button>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+}
+<script>
+    var departamentos = @Html.Raw(Json.Encode(Model.l_T_GENM_DEPARTAMENTO.Select(x => x.XDEPARTAMENTO)));
+    var provincias = @Html.Raw(Json.Encode(Model.l_T_GENM_PROVINCIA.Select(x => x.XPROVINCIA)));
+    var distritos = @Html.Raw(Json.Encode(Model.l_T_GENM_DISTRITO.Select(x => x.XID_CDISTRITO)));
+    var nacionalidades = @Html.Raw(Json.Encode(Model.l_T_MAE_NACIONALIDAD.Select(x => x.XID_NACIONALIDAD)));
+    var especialidadesAereas = @Html.Raw(Json.Encode(Model.l_T_MAE_TIPO_LICENCIA.Select(x => x.XID_TIPO_LICENCIA)));
+    var distritosDomicilio = @Html.Raw(Json.Encode(Model.l_T_GENM_DISTRITO_DOMICILIO.Select(x => x.XID_CDISTRITO)));
+</script>

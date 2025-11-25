@@ -1,0 +1,110 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades
+@model T_GEND_NAVE_LIC_HAB
+
+<style>
+    .k-combobox {
+        width: 100%;
+    }
+</style>
+<script src="~/Content/Scripts/Base/NaveLicenciaHabilitacion/js_Index.js"></script>
+
+
+@Html.HiddenFor(model => model.ID_NAVE_LIC_HAB, new { id = "ID_NAVE_LIC_HAB" })
+@Html.HiddenFor(model => model.ID_USUARIO_REG)
+@Html.HiddenFor(model => model.ID_USUARIO_ACT)
+@Html.HiddenFor(model => model.FEC_ACT)
+@Html.HiddenFor(model => model.FEC_REG)
+@Html.HiddenFor(model => model.XID_NAVE_LIC_HAB, new { id = "XID_NAVE_LIC_HAB" })
+@Html.HiddenFor(model => model.XID_TIPO_AERONAVE_MODELO, new { id = "XID_TIPO_AERONAVE_MODELO" })
+
+
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header-primary" style="cursor: pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            <h4 class="modal-title" id="myModalLabel">Registro de Tipos de Tripulación/Licencia/Habilitación por Tipo de Aeronave</h4>
+        </div>
+        <div class="modal-body">
+
+            <fieldset class="dhhBorder">
+                <legend class="dhhBorder"><strong>Datos Generales</strong></legend>
+
+                <div class="row">
+
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+                            <div class="col-sm-6 col-md-6" >
+                                <div class="form-group">
+                                    <label id="lblDesAeronave" class="col-md-3 col-xs-3 control-label">Aeronave</label>
+                                    <div class="col-md-9 col-xs-9">
+                                        <p class="form-control-static">
+                                            <span>@Html.DisplayFor(model => model.DES_AERONAVE, new { })</span>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-6 col-md-6" >
+                                <div class="form-group">
+                                    <label id="lblTipoTripulacion" class="col-md-3 col-xs-3 control-label">Tipo Tripulación</label>
+                                    <div class="col-md-9 col-xs-9">
+                                        @Html.DropDownListFor(model => model.XID_TIPO_TRIPULACION, new SelectList(ViewBag.ListaTipoTripulacion, "XID_TRIPULACION", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control", @id = "XID_TIPO_TRIPULACION" })
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">                            
+
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label id="lblTipoLicencia" class="col-md-3 col-xs-3 control-label">Tipo Licencia</label>
+                                    <div class="col-md-9 col-xs-9">
+                                        @Html.DropDownListFor(model => model.XID_TIPO_LICENCIA, new SelectList(ViewBag.ListaTipoLicencia, "XID_TIPO_LICENCIA", "DESCRIPCION_ESPANOL"), "[SELECCIONE]", new { @class = "form-control", @id = "XID_TIPO_LICENCIA" })
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label id="lblTipoLicencia" class="col-md-3 col-xs-3 control-label">Tipo Habilitación</label>
+                                    <div class="col-md-9 col-xs-9">
+                                        @Html.DropDownListFor(model => model.XID_TIPO_HABILITACION_LIC, new SelectList(ViewBag.ListaTipoHabilitacionLic, "XID_TIPO_HABILITACION_LIC", "DESCRIPCION_ESPANOL"), "[SELECCIONE]", new { @class = "form-control", @id = "XID_TIPO_HABILITACION_LIC" })
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </fieldset>
+            <div class="row">
+                <div class="col-md-12">
+                    <button type="button" class="btn btn-primary btn-sm" id="btnRegistroNaveLicenciaHabilitacion">Asignar Tipos de Tripulación/Licencia/Habilitación</button>
+                    <button type="button" class="btn btn-primary btn-sm" id="btnEliminarNaveLicenciaHabilitacion">Eliminar Asociación</button>
+                    <p></p>
+                    <div id="gridNaveLicenciaHabilitacion">
+                    </div>
+                </div>
+            </div>
+
+
+
+        </div>
+        <div class="col-sm-12 col-md-12">
+            <div id="divErrorNaveLicHab" class="alert alert-warning alert-dismissible" style="display: none">
+                <strong>No se puede grabar</strong>
+                <ul id="ulListaNaveLicHab"></ul>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-default btn-sm " id="btnCancelarDocumentoDiscrepancia" data-dismiss="modal">Cancelar</button>
+        </div>
+    </div>
+</div>

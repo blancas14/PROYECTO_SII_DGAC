@@ -1,0 +1,97 @@
+﻿@using Entidades;
+@model Entidades.T_GENM_LICENCIA
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="~/Content/EstiloLicencia.css" rel="stylesheet" />
+<script src="~/Content/Scripts/Base/LicenciaHabilitacion/js_Index.js"></script>
+
+@Html.HiddenFor(model => model.XID_PERSONAL_AERONAUTICO, new { id = "XID_PERSONAL_AERONAUTICO" })
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">@Model.TITULO</h3>
+    </div>
+    <div class="panel-body">
+        <fieldset class="dhhBorder">
+            <legend class="dhhBorder">Acciones</legend>
+
+            <button type="button" id="addNewLicencia" class="btn btn-primary btn-md "
+                    data-url="@Url.Action("EditarLicencia", "LicenciaHabilitacion", new { })">
+                <i class="fa fa-file-text"></i> Registrar Licencia
+            </button>
+
+            <a href="@Url.Action("IndexTecnico", "PersonalAeronautico")" class="btn btn-default"><i class="fa fa-arrow-circle-left"></i> Regresar</a>
+
+            <button class="btn btn-primary btn-md pull-right" id="btnUltimoNroLic" title="Reporte Ultimo Numero de Licencia">
+                <i class="fa fa-search"></i> Ultimo Nº de Lic.
+            </button>
+        </fieldset>
+
+        <h3>Vínculo Laboral</h3>
+
+        <div id="gridVinculoLaboral">
+        </div>
+        
+        <br />
+        <h3>Licencias</h3>
+        <div id="gridLicencias">
+        </div>
+        <br />
+
+    </div>
+</div>
+
+<script type="text/x-kendo-template" id="template">
+    <div class="DetalleLicencia">
+        <ul style="list-style:none">
+            # if (OBSERVACION != "") {#<li style ="color:red;">#= OBSERVACION #</li> # } #
+            # if (FLG_SIN_RESTRICCION) {#<li style="color:red;">#= TIPO_RESTRICCION #</li> # } #
+            # if (FLG_SUSPENCION) {#<li style="color:red;">SUSPENDIDO : #= XFECHA_SUSPENCION # - #= MOTIVO_SUSPENCION #</li> # } #
+            # if (FLG_REVOCACION) {#<li style="color:red;">LA LICENCIA ESTA REVOCADA Y SUSPENDIDA</li> # } #
+        </ul>
+    </div>
+
+    <div class="tabstrip">
+        <ul>
+            <li class="k-state-active">
+                Evaluación
+            </li>
+            <li>
+                Habilitación
+            </li>
+        </ul>
+        <div>
+            <div class="Evaluacion"></div>
+        </div>
+        <div>
+            <div class="Habilitacion"></div>
+        </div>
+    </div>
+
+</script>
+
+<script type="text/x-kendo-template" id="templateHabilitacion">
+    <div class="DetalleHabilitacion">
+        <ul style="list-style:none">
+            # if (OBSERVACION != "") {#<li style="color:red;">#= OBSERVACION #</li> # } #
+            # if (FLG_SUSPENCION) {#<li style="color:red;">SUSPENDIDO : #= XFECHA_SUSPENCION # - #= MOTIVO_SUSPENCION #</li> # } #
+        </ul>
+    </div>
+    <div class="tabstrip">
+        <ul>
+            <li class="k-state-active">
+                Evaluación
+            </li>
+        </ul>
+        <div>
+            <div class="EvaluacionHabilitacion"></div>
+        </div>
+    </div>
+</script>
+
+<script type="text/x-kendo-template" id="templateEvaluacion">    
+</script>

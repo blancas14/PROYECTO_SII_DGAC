@@ -1,0 +1,174 @@
+﻿@using Entidades;
+@model Entidades.BETramitePVN
+
+@Html.HiddenFor(model => model.XID_DERIVACION_PERMISO_AUT, new { @id = "XID_DERIVACION_PERMISO_AUT" })
+@Html.HiddenFor(model => model.XID_PASO_PERMISO_AUT, new { @id = "XID_PASO_PERMISO_AUT" })
+@Html.HiddenFor(model => model.XID_SITUACION_PERMISO_AUT, new { @id = "XID_SITUACION_PERMISO_AUT" })
+@Html.HiddenFor(model => model.XID_PERMISO_VUELO, new { @id = "XID_PERMISO_VUELO" })
+
+<script src="~/Content/Scripts/Base/TramitePVN/js_Modificar.js"></script>
+
+<style>
+    .vertical-align {
+        display: flex;
+        align-items: center;
+    }
+    .btn-secundary {
+        background-color: #e6e6e6;
+        border-color: #adadad;
+    }
+    input[type=checkbox]{
+        width:16px;
+        height:16px;
+    }
+</style>
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="Prueba13">
+                <strong>
+                    Datos para la modificación
+                </strong>
+            </h4>
+        </div>
+
+        <div class="modal-body">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="alert alert-info" role="alert">
+                        <div class="row vertical-align">
+                            <div class="col-xs-1 text-center">
+                                <i class="fa fa-hourglass-start fa-3x"></i>
+                            </div>
+                            <div class="col-xs-11">
+                                <strong>Información:</strong> Usted esta próximo a solicitar una <b>modificación</b> de la solicitud de permiso de vuelo; a continuación puede considerar observaciones adicionales.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder">Datos Generales</legend>
+                        <div class="form-group">
+                            <h5 class="text-primary"><span class="glyphicon glyphicon-book"></span>&nbsp;&nbsp;<strong>SOLICITUD DE PERMISO DE VUELO</strong></h5>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <label class="control-label col-md-3">Expediente:</label>
+                                    <div class="col-md-9">
+                                        <p class="form-control-static">@Html.DisplayFor(model => model.STR_EXPEDIENTE_TUPA)</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <label class="control-label col-md-3">Operador:</label>
+                                    <div class="col-md-9">
+                                        <p class="form-control-static">@Html.DisplayFor(model => model.RAZON_SOCIAL)</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <label class="control-label col-md-3">Ambito:</label>
+                                    <div class="col-md-9">
+                                        <p class="form-control-static">@Html.DisplayFor(model => model.DESC_AMBITO)</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <label class="control-label col-md-3">Permiso:</label>
+                                    <div class="col-md-9">
+                                        <p class="form-control-static">@Html.DisplayFor(model => model.DESC_AUTORIZACION)</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <label class="control-label col-md-3">Actividad:</label>
+                                    <div class="col-md-9">
+                                        <p class="form-control-static">@Html.DisplayFor(model => model.DESC_ACTIVIDAD)</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <label class="control-label col-md-3">Aprobación:</label>
+                                    <div class="col-md-9">
+                                        <p class="form-control-static">@DateTime.Now.ToString("dd/MM/yyyy")</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <div id="div_mesage" class="alert alert-info" style="display:none;">
+                        <p class="p_mesage"></p>
+                    </div>
+
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <fieldset class="dhhBorder">
+                            <legend class="dhhBorder">Observación</legend>
+                            <div class="row">
+                                <div class="col-md-12 pull-right" align="right">
+                                    <span>
+                                        <label class=" control-label">
+                                            Listado de Observaciones
+                                        </label>
+                                    </span>&nbsp;&nbsp;<a id="btnAddObs" title="Agregar Observación" class="btn btn-primary btn-xs"><span class="fa fa-plus"></span></a>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <table class="table table-condensed" id="tableObs" style="width:100%;"></table>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </fieldset>
+                        <div class="row" style="display:none;">
+                            <div class="col-md-12">
+                                 <label>
+                                    <input type="checkbox" name="rbtnNotificación" id="rbtnNotificación" />&nbsp; Enviar correo electrónico a los involucrados 
+                                        <a class="btn btn-default" data-toggle="collapse" href="#collapseExample" role="button" aria-expanded="false" aria-controls="collapseExample">
+                                            <span class="fa fa-users"></span>&nbsp;¿?
+                                        </a>
+                                 </label>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="collapse" id="collapseExample">
+                                    <div class="alert alert-secundary">
+
+                                        <div class="row vertical-align">
+                                            <div class="col-xs-1 text-center">
+                                                <i class="fa fa-envelope fa-2x"></i>
+                                            </div>
+                                            <div class="col-xs-11">
+                                                @foreach (var item in ViewBag.L_CorreoSolicitante)
+                                                {
+                                                    <span class="btn-xs fa fa-angle-right"></span> <span class='correo'>@item.CORREO</span><br>
+                                                }
+                                            </div>
+                                        </div>
+
+                                        
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12 col-md-12">
+                    <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaError"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal-footer">
+            <button type="button" class="btn btn-primary" id="btnSendModificación">Grabar</button>
+            <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+        </div>
+
+    </div>
+</div>
+

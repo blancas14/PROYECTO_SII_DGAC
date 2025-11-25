@@ -1,0 +1,190 @@
+﻿@using Entidades
+@model Entidades.T_GENM_SOLICITANTE_PA
+
+<fieldset id="divDatosSolicitante" class="dhhBorder" data-div="obsDatosSolicitante" data-hd="crDatosSolicitante">
+    <legend class="dhhBorder"><strong>Datos del Solicitante</strong></legend>
+    <input type="hidden" id="crDatosSolicitante" name="crDatosSolicitante" value="0" />
+    @Html.HiddenFor(model => model.XSOLICITANTE_PA)
+    <div class="row">
+        <div class="col-sm-12 col-md-12">
+            <div class="form-horizontal">
+                <div class="col-sm-8 col-md-8">
+                    <div class="form-group">
+                        <label class="col-xs-2 control-label">Encargado del Registro</label>
+                        @*Html.LabelFor(model => model.PersonaNaturalSolicitante.NOMBRE_COMPLETO, new { @class = "col-xs-2 control-label" })*@
+                        <div class="col-xs-10">
+                            @Html.TextBoxFor(model => model.PersonaNaturalSolicitante.NOMBRE_COMPLETO, new { @class = "form-control", data_valid = "num_car", @readonly = "readionly" })
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-4 col-md-4">
+                    <div class="form-group">
+                        <label class="col-xs-2 control-label">DNI/Otros</label>
+                        <div class="col-xs-10">
+                            @Html.TextBoxFor(model => model.PersonaNaturalSolicitante.NUMERO_DOCUMENTO, new { @class = "form-control", data_valid = "num_car", @readonly = "readionly" })
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-12 col-md-12">
+            <div class="form-horizontal">
+                <div class="col-sm-8 col-md-8">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.PersonaJuridica.RAZON_SOCIAL, new { @class = "col-xs-2 control-label" })
+                        <div class="col-xs-10">
+                            @Html.TextBoxFor(model => model.PersonaJuridica.RAZON_SOCIAL, new { @class = "form-control", data_valid = "", @readonly = "readionly" })
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-4 col-md-4">
+                    <div class="form-group">
+                        <label class="col-xs-2 control-label">Ruc</label>
+                        <div class="col-xs-10">
+                            @Html.TextBoxFor(model => model.PersonaJuridica.RUC, new { @class = "form-control", data_valid = "", @readonly = "readionly" })
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-12 col-md-12">
+            <div class="form-horizontal">
+                <div class="col-sm-8 col-md-8">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.PersonaJuridica.NOMBRE_COMERCIAL, new { @class = "col-xs-2 control-label" })
+                        <div class="col-xs-10">
+                            @Html.TextBoxFor(model => model.PersonaJuridica.NOMBRE_COMERCIAL, new { @class = "form-control", data_valid = "", @readonly = "readionly" })
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-4 col-md-4">
+                    <div class="form-group">
+                        <label class="col-xs-2 control-label asterisco">Condición Sunarp</label>
+                        <div class="col-xs-10">
+                            @Html.DropDownListFor(model => model.XCONDICION_SOLIC_PA, new SelectList(ViewBag.ListaCondicionSolicitante, "XCONDICION_SOLIC_PA", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control" })
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>       
+        <div class="col-sm-12 col-md-12">
+            <div class="form-horizontal">
+                <div class="col-sm-8 col-md-8">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.PersonaJuridica.DIRECCION_COMPLETA, new { @class = "col-xs-2 control-label" })
+                        <div class="col-xs-10">
+                            @Html.TextBoxFor(model => model.PersonaJuridica.DIRECCION_COMPLETA, new { @class = "form-control", data_valid = "", @readonly = "readionly" })
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-4 col-md-4">
+                    <div class="form-group">
+                        <label class="col-xs-4 control-label"></label>
+                        <div class="col-xs-8">
+                            @Html.HiddenFor(model => model.ContactoRepre.XCONTACTO)
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="col-sm-12 col-md-12">
+            <div class="form-horizontal">
+                <div class="col-sm-8 col-md-8">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.ContactoRepre.NOMBRE_COMPLETO, new { @class = "col-xs-2 control-label asterisco" })
+                        <div class="col-xs-10">
+                            <div class="input-group">
+                                @Html.TextBoxFor(model => model.ContactoRepre.NOMBRE_COMPLETO, new { @class = "form-control", data_valid = "num_car", @autocomplete = "off" })
+                                <div class="input-group-btn">
+                                    <button type="button" class="btn btn-primary" id="btnAddContacto"><span class="glyphicon glyphicon-plus" aria-hidden="true"></span> Agregar Contacto</button>
+                                </div>
+                            </div>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-4 col-md-4">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.ContactoRepre.XCARGO, new { @class = "col-xs-2 control-label" })
+                        <div class="col-xs-10">
+                            @Html.TextBoxFor(model => model.ContactoRepre.CARGO_DESCRIPCION, new { @class = "form-control", data_valid = "", @readonly = "readonly" })
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-12 col-md-12">
+            <div class="form-horizontal">
+                <div class="col-sm-8 col-md-8">
+                    <div class="form-group">
+                        @Html.Label("Correo", "Correo", new { @class = "col-xs-2 control-label" })
+                        <div class="col-xs-10">
+                            @Html.TextBoxFor(model => model.ContactoRepre.CORREO, new { @class = "form-control", data_valid = "", @readonly = "readonly" })
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-4 col-md-4">
+                    <div class="form-group">
+                        <label class="col-xs-2 control-label">Teléfono</label>
+                        <div class="col-xs-10">
+                            @Html.TextBoxFor(model => model.ContactoRepre.TELEFONO, new { @class = "form-control", data_valid = "", @readonly = "readonly" })
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-12 col-md-12">
+            <fieldset class="dhhBorder" >
+                <legend class="dhhBorder"><strong>Datos Sunarp</strong></legend>
+                <div class="form-horizontal">
+                    <div class="col-sm-8 col-md-8">
+                        <div class="form-group">
+                            <label class="col-xs-2 control-label">Tipo Documento Sunarp</label>                            
+                            <div class="col-xs-10">
+                                @Html.TextBoxFor(model => model.CambioPropietario.DES_TIPO_CAMBIO_PA, new { @class = "form-control", data_valid = "", @readonly = "readonly" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4 col-md-4">
+                        <div class="form-group">
+                            <label class="col-xs-2 control-label">Fecha Sunarp</label>
+                            <div class="col-xs-10">
+                                @Html.TextBoxFor(model => model.CambioPropietario.FECHA_SUNARP, "", new { @class = "form-control" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-8 col-md-8">
+                        <div class="form-group">
+                            <label class="col-xs-2 control-label">Observación</label>
+                            <div class="col-xs-10">
+                                @Html.TextBoxFor(model => model.CambioPropietario.OBSERVACION_SUNARP, new { @class = "form-control", data_valid = "", @readonly = "readionly" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4 col-md-4">
+                        <div class="form-group">
+                            <label class="col-xs-2 control-label">Fecha Vigencia Sunarp</label>
+                            <div class="col-xs-10">
+                                @Html.TextBoxFor(model => model.CambioPropietario.FECHA_CONTRATO, "", new { @class = "form-control" })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+        <div id="obsDatosSolicitante" class="col-sm-12 col-md-12" style="display:none;">
+            <div class="alert alert-danger alert-dismissible fade in" role="alert">
+                <h4>Observación</h4>
+                <p></p>
+            </div>
+        </div>
+        <div class="col-sm-12 col-md-12">
+            <div id="divErrorSolicitante" class="alert alert-warning alert-dismissible" style="display: none">
+                <strong>No se puede grabar</strong>
+                <ul id="ulListaErrorSolicitante"></ul>
+            </div>
+        </div>
+    </div>
+</fieldset>

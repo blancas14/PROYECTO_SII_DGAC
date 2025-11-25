@@ -1,0 +1,235 @@
+﻿@using UtilFactoria
+@using Entidades
+@model Entidades.T_GENM_PERSONA_JURIDICA
+@using System.Web.Mvc
+@{
+    ViewBag.Title = "PersonaJuridica";
+}
+
+@Html.HiddenFor(model => model.XPERSONAJURIDICA, new { id = "XPERSONAJURIDICA" })
+@Html.Hidden("XNACIONALIDAD_", ViewData["XNACIONALIDAD_"])
+@Html.Hidden("XTIPO_USUARIO_", ViewData["XTIPO_USUARIO_"])
+
+<style>
+    .hide {
+        display: none;
+    }
+</style>
+
+<script src="~/Content/Scripts/Base/PersonaJuridicaCert/js_PersonaJuridica.js"></script>
+
+
+
+<link href="~/Content/EstiloParqueAereo.css" rel="stylesheet" />
+
+<div class="row" style="padding-top:0px;">
+    <div class="contornoPA">
+        <div class="panel panel-primary">
+
+            @if (!Model.XPERSONAJURIDICA.Equals(" "))
+            {
+                @Html.Raw("<div class='panel-heading'><i class='fa fa-tasks fa'></i> EDICION DE EMPRESA </div> ")
+            }
+            else
+            {
+                @Html.Raw("<div class='panel-heading'><i class='fa fa-tasks fa'></i> REGISTRO DE NUEVA EMPRESA </div> ")
+
+            }
+            <br>
+            <div class="col-sm-12 col-md-12">
+                <div id="divErrorSunat" class="alert alert-info alert-dismissible" style="display: none">
+                    <ul id="ulListaErrorSunat"></ul>
+                </div>
+            </div>
+
+            <div class="panel-body">
+                @Html.Partial("_EditarPersonaJuridica", Model)
+                @*<div class="panel-group" id="accordion">
+
+                        <div class="panel panel-default">
+                            <div class="panel-heading">
+                                <a class="" data-toggle="collapse"
+                                   href="#collapseDatos">
+                                    <span class="indicador glyphicon glyphicon-chevron-up" aria-hidden="true"></span>  Datos principales
+                                </a>
+                            </div>
+                            <div style="height: auto;" id="collapseDatos" class="panel-collapse collapse in">
+                                <div class="panel-body">
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>*@
+
+                @if (!Model.XPERSONAJURIDICA.Equals(" "))
+                {
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            <a class="" data-toggle="collapse"
+                               href="#collapseTwo">
+                                <span class="indicador glyphicon glyphicon-chevron-down" aria-hidden="true"></span>  Contactos
+                            </a>
+                        </div>
+                        @if (Model.TIPO.Equals("Contacto"))
+                        {
+                            @Html.Raw("<div style='height: auto;' id='collapseTwo' class='panel-collapse collapse in'>")
+                        }
+                        else
+                        {
+                            @Html.Raw("<div style='height: auto;' id='collapseTwo' class='panel-collapse collapse'>")
+                        }
+                        <div class="panel-body">
+                            <div class="row form-horizontal">
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <div class="col-xs-3">
+                                            <input type="text" id="txtfiltroNom" name="filtro_Nombre" class="form-control input-sm" placeholder="Búsqueda por Nombre">
+                                        </div>
+
+                                        <div class="col-xs-3">
+                                            <input type="text" id="txtfiltroApe" name="filtro_Apellidos" class="form-control input-sm" placeholder="Búsqueda por Apellidos">
+                                        </div>
+                                        <span class="input-group-btn">
+                                            <button class="btn btn-default btn-sm"
+                                                    name="btnBuscar" value="btnBuscar" id="btnBuscarContacto">
+                                                <span class="glyphicon glyphicon-search"></span>&nbsp;Buscar
+                                            </button>
+
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div id="gridContactos">
+                                    </div>
+                                </div>
+                            </div>
+                            <br />
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <button type="button" title="Agregar nuevo Contacto"
+                                            data-url="@Url.Action("Contacto", "Contacto", new { Contacto = " ", Id_Persona_juridica = Model.XPERSONAJURIDICA })"
+                                            class="btn btn-primary btn-sm modalMTC">
+                                        <span class="glyphicon glyphicon-new-window"></span>  Agregar Contacto
+                                    </button>
+                                    <button type="button" id="addModifyContacto"
+                                            data-url="@Url.Action("Contacto", "Contacto", new { })"
+                                            class="btn btn-primary btn-sm">
+                                        <span class="glyphicon glyphicon-pencil"></span>  Modificar Contacto
+                                    </button>
+
+                                    <button type="button" id="addEliminarContacto"
+                                            class="btn btn-primary btn-sm">
+                                        <span class="glyphicon glyphicon-trash"></span>  Eliminar Contacto
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        @Html.Raw("</div>")
+                    </div>
+
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            <a class="" data-toggle="collapse"
+                               href="#collapsethree">
+                                <span class="indicador glyphicon glyphicon-chevron-down" aria-hidden="true"></span>  Autorizaciones
+                            </a>
+                        </div>
+                        @if (Model.TIPO.Equals("Autorizacion"))
+                        {
+                            @Html.Raw("<div style='height: auto;' id='collapsethree' class='panel-collapse collapse in'>")
+                        }
+                        else
+                        {
+                            @Html.Raw("<div style='height: auto;' id='collapsethree' class='panel-collapse collapse'>")
+                        }
+                        <div class="panel-body">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div id="gridAutorizacion">
+                                    </div>
+                                </div>
+                            </div>
+                            <br />
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    @if (Model.XTIPO_USUARIO.Equals("DGAC"))
+                                    {
+                                        <a href="@Url.Action("Autorizacion", "Autorizacion", new { Autorizacion = " ", Id_Persona_juridica = Model.XPERSONAJURIDICA, tipo_empresa = ViewData["XNACIONALIDAD_"], tipo_usuario = ViewData["XTIPO_USUARIO_"] })" class="btn btn-primary btn-sm" role="button"><span class="glyphicon glyphicon-new-window"></span>Agregar Autorización</a>
+                                    }
+
+                                    <button type="button" class="btn btn-primary btn-sm" id="addModifyAutorizacion"><span class="glyphicon glyphicon-pencil"></span> Modificar Autorización</button>
+
+                                    @if (Model.XTIPO_USUARIO.Equals("DGAC"))
+                                    {
+                                        <button type="button" class="btn btn-primary btn-sm" id="addEliminarAutorizacion"><span class="glyphicon glyphicon-trash"></span> Eliminar Autorización</button>
+
+                                        <!-- OPCION DE HISTORICOS -->
+                                        <button type="button" id="addNewHistoricos" class="btn btn-info btn-sm"
+                                                data-url="@Url.Action("ViewHistorico", "Autorizacion", new { PersonaNatural = Model.XPERSONAJURIDICA})">
+                                            <span class="glyphicon glyphicon-hourglass"></span>  Ver historicos
+                                        </button>
+
+                                    }
+                                </div>
+                            </div>
+                            @*}*@
+                        </div>
+                        @Html.Raw("</div>")
+                    </div>
+
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            <a class="" data-toggle="collapse"
+                               href="#collapsefour">
+                                <span class="indicador glyphicon glyphicon-chevron-down" aria-hidden="true"></span>  Certificaciones
+                            </a>
+                        </div>
+                        @if (Model.TIPO.Equals("Certificacion"))
+                        {
+                            @Html.Raw("<div style='height: auto;' id='collapsefour' class='panel-collapse collapse in'>")
+                        }
+                        else
+                        {
+                            @Html.Raw("<div style='height: auto;' id='collapsefour' class='panel-collapse collapse'>")
+                        }
+                        <div class="panel-body">
+
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div id="gridCertificacion">
+                                    </div>
+                                </div>
+                            </div>
+                            <br />
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    @if (Model.XTIPO_USUARIO.Equals("DGAC"))
+                                    {
+                                        <a href="@Url.Action("Certificacion", "Certificacion", new { Certificacion = " ", Id_Persona_juridica = Model.XPERSONAJURIDICA, tipo_usuario = ViewData["XTIPO_USUARIO_"] })" class="btn btn-primary btn-sm" role="button">Agregar Certificación</a>
+                                    }
+
+                                    <button type="button" class="btn btn-primary btn-sm" id="addModifyCertificacion"><span class="glyphicon glyphicon-pencil"></span> Modificar Certificación</button>
+
+                                    @if (Model.XTIPO_USUARIO.Equals("DGAC"))
+                                    {
+                                        <button type="button" class="btn btn-primary btn-sm" id="addEliminarCertificacion"><span class="glyphicon glyphicon-trash"></span> Eliminar Certificación</button>
+                                    }
+
+                                </div>
+                            </div>
+
+                            @*}*@
+                        </div>
+                        @Html.Raw("</div>")
+                    </div>
+
+
+                }
+            </div>
+        </div>
+    </div>
+</div>

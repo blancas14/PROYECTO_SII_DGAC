@@ -1,0 +1,379 @@
+﻿@using Entidades;
+@model Entidades.T_GENM_SUCESO_NO
+@{
+    ViewBag.Title = "Index";
+}
+
+<link href="~/Content/EstiloLicencia.css" rel="stylesheet" />
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            @*<a href="javascript:void(0)" onclick="descargarExcel()">*@
+            <i class="fa fa-download"></i>
+            Subir Excel de Notificacion Obligatoria
+            @*</a>*@
+
+        </h3>
+    </div>
+    <div class="panel-body">
+        @using (Html.BeginForm(null, null, FormMethod.Post, new { enctype = "multipart/form-data", id = "CARGA_NO", onsubmit = "return validacion()" }))
+        {
+            @Html.ValidationSummary();
+
+            <div class="form-horizontal no-print">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder">Carga de Notificacion Obligatoria</legend>
+                    
+                    <div class="row">
+                        <div class="col-sm-12">
+                            @Html.HiddenFor(model => model.FLG_EMPRESA)
+                            <div class="col-md-12 alert alert-info">
+                                <strong>Para realizar la carga masiva de datos, descargue el formato:</strong>
+                                <div>
+                                    <button class="btn btn-success dropdown-toggle" type="button" id="REPORTE_EMPRESA" data-toggle="dropdown" aria-haspopup="true">
+                                        <i class="fa fa-file-excel-o"></i> Reporte Empresa
+                                        <span class="caret"></span>
+                                    </button>
+                                    <ul class="dropdown-menu" aria-labelledby="dropdownMenu1">
+                                        @*@foreach (var itemFormato in ViewBag.L_FORMATO_OPERA_DRP)
+                                            {
+                                                <li><a href="#" data-value="" class="frmReporte" data-url="@Url.Action("ReporteEmpresaAeronautica", "EmpresaRegulacion", new { XFORMATO = @itemFormato.XID_FORMATO_OPERACION})"><span class="fa fa-download"></span> @itemFormato.DESCRIPCION</a></li>
+                                            }*@
+
+                                        <li><a href="javascript:void(0)" onclick="descargarExcel()"> <i class="fa fa-download"></i> Formulario Tipo I </a></li>
+
+                                        @*<li><a href="#" data-value="" class="frmReporte" data-url="@Url.Action("DownloadExcel", "UploadNO", new { })"><span class="fa fa-download"></span> Formulario Tipo I </a></li>*@
+                                        @*<li><a href="#" data-value="" class="frmReporte"><span class="fa fa-download"></span> Formato Nacional</a></li>*@
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    @if (Model.FLG_EMPRESA)
+                    {
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label for="" class="col-sm-4 control-label">Empresa</label>
+                                    <div class="col-sm-8">
+                                        @Html.DropDownListFor(model => model.ID_PERSONA_JURIDICA, new SelectList(Model.l_T_GENM_PERSONA_JURIDICA, "ID_PERSONA_JURIDICA", "RAZON_SOCIAL"), "", new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label for="" class="col-sm-4 control-label">Usuario</label>
+                                    <div class="col-sm-8">
+                                        @Html.DropDownListFor(model => model.ID_USUARIO, new SelectList(Enumerable.Empty<SelectListItem>(), "ID_USUARIO", "FULLNAME_PERSONA_NATURAL"), "", new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label for="" class="col-sm-4 control-label">Archivo</label>
+                                    <div class="col-sm-8">
+                                        <input type="file" id="TXT_NO" name="TXT_NO" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label for="" class="col-sm-4 control-label">Archivo</label>
+                                    <div class="col-sm-8">
+                                        <input type="file" id="TXT_NO" name="TXT_NO" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                    
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <div class="col-sm-offset-4 col-sm-8">
+                                    <button type="submit" class="btn btn-md btn-primary" id="btnProcesar"> <span class="fa fa-play"></span> Procesar</button>
+                                    @if (ViewBag.Exito != null)
+                                    {
+                                        <button type="button" class="btn btn-md" onclick="window.location.href='@Url.Action("Index", "UploadNO")'">
+                                            <span class="fa fa-refresh"></span> Realizar otra Carga
+                                        </button>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </fieldset>
+            </div>
+
+        }
+
+        @if (ViewBag.ErroresCargaNO != null)
+        {
+            <div class="row">
+                <div class="col-sm-12">
+                    <div id="divError" class="alert alert-warning alert-dismissible">
+                        <strong>No se cargo el archivo</strong>
+                        <ul id="ulListaError">
+                            @foreach (var item in ViewBag.ErroresCargaNO)
+                            {
+                                <li class="Lista">@Html.Raw(item.Value.ToString())</li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        }
+
+        @if (ViewBag.Errores != null)
+        {
+            <div class="row">
+                <div class="col-sm-12">
+                    <div id="divError" class="alert alert-warning alert-dismissible">
+                        <strong>No se cargo el archivo</strong>
+                        <ul id="ulListaError">
+                            @foreach (var item in ViewBag.Errores)
+                            {
+                                <li class="Lista">@Html.Raw(item.Value.ToString())</li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        }
+
+        @if (ViewBag.Exito != null)
+        {
+
+            <div class="row">
+                <div class="form-group">
+                    <div class="col-sm-12">
+                        <p>
+                            <a href="javascript:void(0)" onclick="btnImprimir('divError')" class="btn btn-primary"> <i class="fa fa-print" aria-hidden="true"></i>Imprimir</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        }
+
+        @if (ViewBag.Exito != null)
+        {
+            <div class="row" id="divError">
+                <div class="col-sm-12">
+
+                    <h4 class="text-primary"><b>Registros subidos con éxito.</b></h4>
+                    <table border="1" class="table table-bordered table-striped table-condensed">
+                        <tr style="background: powderblue; font-weight: bold;">
+                            <th>Item</th>
+                            <th>Numero Generado</th>
+                            <th>Tipo Suceso</th>
+                            <th>Empresa</th>
+                            <th>Fecha Suceso</th>
+                        </tr>
+                        @foreach (var item in ViewBag.Exito)
+                        {
+                            string[] valor = item.Value.ToString().Split('*');
+                            string background = "";
+
+                            <tr style="@background">
+                                <td>@valor[0]</td>
+                                <td>@valor[1]</td>
+                                <td>@valor[2]</td>
+                                <td>@valor[3]</td>
+                                <td>@valor[4]</td>
+                            </tr>
+                        }
+                    </table>
+
+                    <br />
+
+                    <h4 class="text-primary"><b>Registros que presentaron inconvenientes.</b></h4>
+                    @if (ViewBag.SinExito.Count > 0)
+                    {
+                        <table border="1" class="table table-bordered table-striped table-condensed">
+                            <tr style="background: powderblue; font-weight: bold;">
+                                <th>Observación</th>
+                            </tr>
+                            @foreach (var item in ViewBag.Exito)
+                            {
+                                string background = "";
+
+                                <tr style="@background">
+                                    <td>item.Value.ToString()</td>
+                                </tr>
+                            }
+                        </table>
+                    }
+                    else
+                    {
+                        <strong>Ningún registro presento inconvenientes.</strong>
+                    }
+
+
+
+
+                </div>
+            </div>
+        }
+
+    </div>
+
+</div>
+
+<script>
+    $(function () {
+        
+        $("#ID_PERSONA_JURIDICA").kendoComboBox({
+            placeholder: "[SELECCIONE]",
+            dataTextField: "text",
+            dataValueField: "value",
+            filter: "contains",
+            change: function () {                
+                var cmb = this;
+                // selectedIndex of -1 indicates custom value
+                if (cmb.selectedIndex < 0) {
+                    cmb.value('');
+                } else {
+
+                    if ($.trim($("#ID_PERSONA_JURIDICA").data("kendoComboBox").value()) != "" && $("#ID_PERSONA_JURIDICA").data("kendoComboBox").value() != null) {
+
+                        $.ajax({
+                            datatype: 'json',
+                            url: '/UploadNO/GetContactoPJ',
+                            type: 'POST',
+                            contentType: "application/json",
+                            data: JSON.stringify({
+                                Id_Persona_Juridica: $.trim($("#ID_PERSONA_JURIDICA").data("kendoComboBox").value())
+                            }),
+                            beforeSend: function () {
+                                bloquoteObject();
+                            },
+                            success: function (data) {
+
+                                if (!data.rpta) {
+                                    bootbox.alert(data.errores);
+                                } else {
+                                    var l_T_GENM_USUARIO = data.l_T_GENM_USUARIO;
+
+                                    var lObjeto = [];
+                                    var multiselect = $("#ID_USUARIO").data("kendoComboBox");
+                                    multiselect.setDataSource(lObjeto);
+                                    multiselect.value([]);
+                                    
+                                    lObjeto.push({
+                                        value: "",
+                                        text: ""
+                                    });
+                                    $.each(l_T_GENM_USUARIO, function (index, value) {
+                                        var Objeto = {
+                                            value: value.ID_USUARIO,
+                                            text: value.FULLNAME_PERSONA_NATURAL
+                                        }
+                                        lObjeto.push(Objeto);
+                                    });
+                                    var multiselect = $("#ID_USUARIO").data("kendoComboBox");
+                                    multiselect.setDataSource(lObjeto);
+                                    multiselect.value([]);
+
+
+                                }
+                                desbloqObject();
+                            }
+                        }).fail(function (jqxhr, textStatus, error) {
+                            var err = textStatus + ', ' + error;
+                            desbloqObject();
+                        });
+
+                    }
+                    else {
+                        var lObjeto = [];
+                        var multiselect = $("#ID_USUARIO").data("kendoComboBox");
+                        multiselect.setDataSource(lObjeto);
+                        multiselect.value([]);
+                    }
+
+                }
+            }
+        });
+
+        $("#ID_USUARIO").kendoComboBox({
+            placeholder: "[SELECCIONE]",
+            dataTextField: "text",
+            dataValueField: "value",
+            filter: "contains",
+            change: function () {
+                var cmb = this;
+                // selectedIndex of -1 indicates custom value
+                if (cmb.selectedIndex < 0) {
+                    cmb.value('');
+                }
+            }
+        });
+
+    });
+
+    function btnImprimir(id) {
+        var windowImprimir = window.open();
+        $.get('@Url.Content("~/Content/boostrapTheme/bower_components/bootstrap/dist/css/bootstrap.min.css")', function (data) {
+            windowImprimir.document.write('<html><head><style>');
+            windowImprimir.document.write(data);
+            windowImprimir.document.write('</style></head><body>');
+            windowImprimir.document.write($('#' + id).html());
+            windowImprimir.document.write('</body></html>');
+            windowImprimir.print();
+            windowImprimir.close();
+        });
+    }
+
+    function descargarExcel() {
+        var strRuta = "/UploadNO/DownloadExcel"
+        window.open(strRuta);
+    }
+
+    function validacion() {
+        bloquoteObject();
+
+        //$("#btnProcesar").prop("disabled", true);
+        console.log($("#FLG_EMPRESA").val());
+        var flag = $("#FLG_EMPRESA").val();
+        if ($.trim(flag) == 'True')
+        {
+            if (($("#TXT_NO").val() == "") || ($("#ID_PERSONA_JURIDICA").val() == "") || ($("#ID_USUARIO").val() == "")) {
+
+                bootbox.alert("<b>Todo los campos son obligatorios para la subir el archivo.</b>");
+
+                //$("#btnProcesar").prop("disabled", false);
+
+                desbloqObject();
+
+                return false;
+            }
+
+        } else {
+            if ($("#TXT_NO").val() == "") {
+
+                bootbox.alert("<b>Todo los campos son obligatorios para la subir el archivo.</b>");
+
+                //$("#btnProcesar").prop("disabled", false);
+
+                desbloqObject();
+
+                return false;
+            }
+        }
+        
+
+        return true;
+    }
+
+</script>

@@ -1,0 +1,170 @@
+﻿@using Entidades;
+@model Entidades.T_GENM_NOTIF_SOL_RPAS
+
+<style>
+    .panel-border{
+        border-radius: 5px;
+        border: 1px solid #4591b0;
+    }
+    table.small-editor
+    {
+        height: 50px !important;
+    }
+
+    table.small-editor iframe.k-content
+    {
+        height: 1em !important; /* 50px less than the Editor height */
+    }
+</style>
+
+
+<script src="~/Content/Scripts/Base/BandejaOnlineRPAS/js_Notificar.js"></script>
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+
+        @using (Html.BeginForm("NOTIFICACION"))
+        {
+
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="Prueba13">
+                <strong>
+                    <span class="fa fa-envelope-o"></span> <text>Nueva Notificación</text>
+                </strong>
+            </h4>
+        </div>
+
+        <div class="modal-body">
+            @Html.HiddenFor(model => model.XCONT_SOLICITUD)
+            @Html.HiddenFor(model => model.XID_SOLICITUD_RPAS)
+
+            <fieldset class="dhhBorder">
+                <legend class="dhhBorder">Detalles de la Notificación</legend>
+                @Html.HiddenFor(model => model.XCONT_SOLICITUD, new { @id = "XCONT_SOLICITUD" })
+                <div class="row form-horizontal" style="padding-top:10px;">
+                    <div class="col-sm-12 col-md-12">
+                        <div id="divErrorNotificacion" class="alert alert-warning alert-dismissible" style="display: none">
+                            <strong>No se puede grabar</strong>
+                            <ul id="ulListaErrorNotificacion"></ul>
+                        </div>
+                    </div>
+                    <div class="col-md-5">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label class="control-label col-md-3 asterisco">Estado: </label>
+                                <div class="col-md-9">
+                                    @Html.DropDownListFor(model => model.XID_ESTADO_SOLICITUD, new SelectList(ViewBag.l_Estado, "XID_ESTADO_SOLICITUD_RPAS", "DESCRIPCION"), "", new { @class = "form-control", @id = "XID_ESTADO_SOLICITUD" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label class="control-label col-md-3 asterisco">Para: </label>
+                                <div class="col-md-9">
+                                    <div class="">
+                                        <div class="panel-border" style="padding-top:10px;">
+                                            @*
+                                                <div class="pull-right">
+                                                    <a title="Agregar correo" href="#" role="button" class="btn-xs btn btn-success fa fa-plus-circle modalMTC2" data-url="@Url.Action("AddEmail", "TramitePVN", new { table = "tbl_Para" })"></a>
+                                                </div>
+                                            *@
+                                            <table id="tbl_Para" style="width:100%;">
+                                                @foreach (var item in ViewBag.L_CorreoSolicitante)
+                                                {
+                                                    <tr>
+                                                        <td>@*<span class='btnRemoveEmail btn-xs btn btn-danger fa fa-minus-circle' title='Quitar correo'></span>&nbsp;&nbsp;*@<span class='correo'>@item.CORREO</span></td>
+                                                    </tr>
+                                                }
+                                            </table>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label class="control-label col-md-3 asterisco">CC: </label>
+                                <div class="col-md-9">
+                                    <div class="">
+                                        <div class="panel-border" style="padding-top:10px;">
+                                            <div class="pull-right">
+                                                <a title="Agregar correo" href="#" role="button" class="btn-md btn btn-success fa fa-plus modalMTC2" data-url="@Url.Action("AddEmail", "TramitePVN", new { table = "tbl_CC" })"></a>
+                                            </div>
+                                            <table id="tbl_CC" style="width:100%;">
+                                                <tr>
+                                                    <td><span class='correo' style="padding-left:33px;">@ViewBag.Correo</span></td>
+                                                </tr>
+                                            </table>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-12">
+                            <div class="">
+                                <div class="" role="alert">
+                                    <div class=" vertical-align">
+                                        <div class="col-xs-3 text-center">
+                                            <i class="fa fa-paperclip fa-2x"></i>
+                                        </div>
+                                        <div class="col-xs-9 alert alert-secundary">
+                                            <label>Adjuntar : </label><br>
+                                            <span class="form-control-static">@Html.CheckBoxFor(model => model.FLG_ADJUNTO_NOTIF, new { @class = "chbxFile" })&nbsp;Solicitud de registro RPAS.</span><br>
+                                            @if (ViewBag.Flg_Oficio_Emitido)
+                                            {
+                                                <span class="form-control-static">@Html.CheckBoxFor(model=>model.FLG_ADJUNTO_OFICIO, new { @class = "chbxFile" })&nbsp;Oficio RPAS.</span><br>
+                                                <span class="form-control-static">@Html.CheckBoxFor(model => model.FLG_ADJUNTO_RPAS_DIGITAL, new { @class = "chbxFile" })&nbsp;Tarjeta Digital RPAS.</span><br>
+                                            }
+                                            <div id="divAdjuntoPersonal" style="display:none;">
+                                                <label>Informe / Oficio</label><br />
+                                                <input type="file" id="FileAdjunto" name="FileAdjunto" accept="application/pdf"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="col-md-7">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label class="control-label col-md-2">Asunto :</label>
+                                <div class="col-md-10">
+                                    <p class="form-control-static">@ViewBag.Asunto</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label class="control-label col-md-2 asterisco">Mensaje</label>
+                                <div class="col-md-10">
+                                    <span id="words"></span><br />
+                                    <span id="Caracteres" style="font-weight:600"></span>
+                                    @Html.TextAreaFor(model=>model.DETALLE_NOTIF, new { @class = "form-control", @rows = "1", @data_maxhtmllength = "1200" })
+                                    @*@Html.TextArea("txa_Cuerpo", "", new { @class = "form-control", @rows = "1", @data_maxhtmllength = "1200" })*@
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+
+        </div>
+        <div class="modal-footer">
+                <button type="submit" class="btn btn-primary"  >
+                    <span class="fa fa-check"></span> Enviar Notificación
+                </button>
+                <button type="button" class="btn btn-default" data-dismiss="modal">
+                    <span class="fa fa-close"></span> Cerrar
+                </button>
+        </div>
+        }
+
+
+    </div>
+</div>

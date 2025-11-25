@@ -1,0 +1,94 @@
+﻿@using Entidades;
+@using Entidades.Helpers
+@model Entidades.T_GENM_CIUDAD
+
+<script src="~/Content/Scripts/Base/Ciudad/js_Ciudad.js"></script>
+
+@Html.HiddenFor(model => model.ID_CIUDAD, new { id = "ID_CIUDAD" })
+@Html.HiddenFor(model => model.ID_USUARIO_REG)
+@Html.HiddenFor(model => model.ID_USUARIO_ACT)
+@Html.HiddenFor(model => model.FEC_ACT)
+@Html.HiddenFor(model => model.FEC_REG)
+@Html.HiddenFor(model => model.XCIUDAD, new { id = "XCIUDAD" })
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content" id="modalRegHelice">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="Prueba13">
+                <strong>
+                    @if (Model.XCIUDAD.Trim().Equals(string.Empty))
+                    { <text>Nueva Ciudad</text> }
+                    else
+                    { <text>Editar Ciudad</text> }
+                </strong>
+            </h4>
+        </div>
+
+        <div class="modal-body">
+            <div class="row">
+                <form id="frmRegCiudad">
+
+
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.DESCRIPCION, new { @class = "col-xs-4 control-label" })
+                                    <div class="col-xs-8">
+                                        @Html.TextBoxFor(model => model.DESCRIPCION, new { @class = "form-control", placeholder = "Ingrese la descripción", @maxlength = "100", @minlength = "3", data_valid = "num_car" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.ID_PAIS, new { @class = "col-xs-4 control-label" })
+                                    <div class="col-xs-8">
+                                        @Html.DropDownListFor(model => model.XID_PAIS, new SelectList(Model.l_T_Genm_Pais, "XPAIS", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.FLG_ESTADO, new { @class = "col-xs-4 control-label" })
+                                    <div class="col-xs-8">
+                                        @Html.CheckBoxFor(model => model.FLG_ESTADO)
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    
+                                    <div class="col-xs-8">
+                                        
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+
+                    <div class="col-sm-12 col-md-12">
+                        <div id="divErrorCiudad" class="alert alert-warning alert-dismissible" style="display: none">
+                            <strong>No se puede grabar</strong>
+                            <ul id="ulListaErrorCiudad"></ul>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button type="button" class="btn btn-primary btn-sm" id="btnRegistrarCiudad">Guardar</button>
+                <button type="button" class="btn btn-default btn-sm" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>

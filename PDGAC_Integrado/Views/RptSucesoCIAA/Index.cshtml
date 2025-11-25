@@ -1,0 +1,512 @@
+﻿@using Entidades;
+@model Entidades.BEReporteSucesoCIAA
+@{
+    ViewBag.Title = "Index";
+}
+
+
+<!-- Map scripts - add the below to your page -->
+<!-- jsmaps-panzoom.js is optional if you are using enablePanZoom -->
+<link href="~/Content/MapsOfWorld/peru/jsmaps/jsmaps.css" rel="stylesheet" type="text/css" />
+<script src="~/Content/MapsOfWorld/peru/jsmaps/jsmaps-libs.js" type="text/javascript"></script>
+<script src="~/Content/MapsOfWorld/peru/jsmaps/jsmaps-panzoom.js"></script>
+<script src="~/Content/MapsOfWorld/peru/jsmaps/jsmaps.min.js" type="text/javascript"></script>
+<!-- End Map scripts -->
+
+
+
+
+<link href="~/Content/EstiloLicencia.css" rel="stylesheet" />
+<script src="~/Content/Scripts/Base/RptSucesoCIAA/js_Index.js"></script>
+
+<style>
+    .k-combobox {
+        width: 100%;
+    }
+
+    
+    .clscrol {
+      width: 100%;
+      height: 100px;
+      overflow-y: scroll;
+    }
+
+    .mapadiv path:hover {
+	    fill: #000;
+    }
+
+    /*.divtable {
+        width: 100%;
+        height: 200px;
+        overflow-x: auto;
+        overflow-y: auto;
+    }*/
+
+    .tblTala {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 5px;
+      
+    }
+
+    .tblTala th, .tblTala td {
+      border: 1px solid black;
+      padding: 5px;
+      text-align: center;
+      cursor: pointer;
+      color: #333;
+      font-weight: bold;
+      border-color: #adadad;            
+      border-radius: 5px;
+    }
+
+    .tblTala td:hover {
+      color: #333;
+      background-color: #e6e6e6;
+    }
+
+    .tblTala td.clicked01 {
+      background-color: #D7E4BD;
+      color: #77933C;
+    }
+
+    .tblTala td.clicked02 {
+      background-color: #DCE6F1;
+      color: #1F497D;
+    }
+
+    .tblTala td.clicked03 {
+      background-color: #DAEEF3;
+      color: #31859C;
+    }
+    
+    .lblColor01 {
+      color: #77933C;
+    }
+
+    .lblColor02 {
+      color: #1F497D;
+    }
+
+    .lblColor03 {
+      color: #31859C;
+    }
+
+    .panel-border {
+        background-color: #fff;
+        padding: .01em 16px;
+        padding-bottom: 20px;
+        box-shadow: 0 2px 4px 0 rgba(0,0,0,.16),0 2px 10px 0 rgba(0,0,0,.12)!important;
+    }
+
+    .btnColor01 {
+      background-color: #D7E4BD;
+    }
+
+    .btnColor01 .fa {
+      color: #5cb85c;
+    }
+
+    .btnUncolor01 {
+      background-color: #A6A6A6;
+    }
+
+    .btnUncolor01 .fa {
+      color: #D9D9D9;
+    }
+
+    .btnColor02 {
+      background-color: #B8CCE4;
+    }
+
+    .btnColor02 .fa {
+      color: #1F497D;
+    }
+
+    .btnColor03 {
+      background-color: #DAEEF3;
+    }
+
+    .btnColor03 .fa {
+      color: #31859C;
+    }
+
+    .rounded2-div {
+      background-color: #f9fafb;
+      border: 1px solid #ccc;
+      padding: 10px;
+      margin-bottom: 20px;
+      text-align: center;
+      width: 100px;
+      height: 100px;
+      border-radius: 10px;
+    }
+        
+    .rounded-div {
+      background-color: #f9fafb;
+      border: 1px solid #ccc;
+      padding: 10px;
+      margin-bottom: 20px;
+      text-align: center;
+      width: 100px;
+      height: 80px;
+      border-radius: 10px;
+    }
+    .div-title01 {
+      font-size: 10px;
+      font-weight:bold;
+      color: #77933C;
+      margin-bottom: 5px;
+    }
+    .div-content01 {
+      font-size: 14px;
+      color: #666;
+      font-weight: bold;
+      color: #77933C;
+    }
+    .div-title02 {
+      font-size: 10px;
+      font-weight:bold;
+      color: #1F497D;
+      margin-bottom: 5px;
+    }
+    .div-content02 {
+      font-size: 14px;
+      font-weight: bold;
+      color: #1F497D;
+    }
+    .div-title03 {
+      font-size: 10px;
+      font-weight:bold;
+      color: #31859C;
+      margin-bottom: 5px;
+    }
+    .div-content03 {
+      font-size: 14px;
+      font-weight: bold;
+      color: #31859C;
+    }
+
+    .table-excel {
+		border-collapse: collapse;
+		width: 100%;
+	}
+
+	.table-excel th,
+	.table-excel td {
+		border: 1px solid #ddd;
+		padding: 8px;
+		text-align: center;
+		font-size: 10px; /* Tamaño de letra de 10px */
+        color:#31859C;
+        font-weight:bold;
+	}
+
+	.table-excel th {
+		background-color: #f9fafb;
+	}
+
+	.table-excel tr:nth-child(even) {
+		background-color: #f9f9f9;
+	}
+
+	.table-excel tr:hover {
+		background-color: #ddd;
+	}
+
+    .chart-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 500px; /* Ajusta la altura según tus necesidades */
+    }
+
+</style>
+
+<input type="hidden" id="txtAnio" name="txtAnio" value="0" />
+<input type="hidden" id="txtFaseVuelo" name="txtFaseVuelo" value="0" />
+<input type="hidden" id="txtTipoOperacion" name="txtTipoOperacion" value="0" />
+<input type="hidden" id="txtPesoAeronave" name="txtPesoAeronave" value="0" />
+<input type="hidden" id="txtDepartamento" name="txtDepartamento" value="0" />
+<input type="hidden" id="txtMes" name="txtMes" value="0" />
+<input type="hidden" id="txtClasificacion" name="txtClasificacion" value="0" />
+<input type="hidden" id="txtCategoria" name="txtCategoria" value="0" />
+@*<button type="button" id="btnExpRpt" class="btn btn-success"><i class="fa fa-file-excel-o"></i> Exportar a Excel</button>*@
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            <i class="fa fa-tasks fa"></i>
+            Reporte Sucesos
+        </h3>
+    </div>
+    <div class="panel-body">
+
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="panel panel-primary">
+                    <div class="panel-heading">
+                        <h3 class="panel-title">
+                            <i class="fa fa-list-alt"></i>
+                            <b>Filtros</b>
+                        </h3>
+                    </div>
+                    <div class="panel-body">
+                        <div class="row">
+                            <div class="col-md-2">
+                                <div class="form-group" id="divAnio">
+                                    <label id="lblAnio" for="ANIO" class="lblColor01">Año:</label> <button type="button" id="SelectAllAnio" class="btn btnColor01" data-toggle="tooltip" data-placement="top" title="Marcar Todos"><i class="fa fa-check-circle"></i></button> <button type="button" id="UnselectAllAnio" class="btn btnUncolor01" data-toggle="tooltip" data-placement="top" title="Desmarcar Todos"><i class="fa fa-window-close"></i></button>
+                                    <table class="tblTala" id="tblAno">
+                                        <tbody>
+                                            @for (int i = 0; i < Model.l_T_Mae_Ano.Count; i += 3)
+                                            {
+                                                <tr>
+                                                    <td class="clsYear clicked01" data-id="@Model.l_T_Mae_Ano[i].ID_ANO">@Model.l_T_Mae_Ano[i].DESCRIPCION</td>
+                                                    @if (i + 1 < Model.l_T_Mae_Ano.Count)
+                                                    {
+                                                        <td class="clsYear clicked01" data-id="@Model.l_T_Mae_Ano[i + 1].ID_ANO">@Model.l_T_Mae_Ano[i + 1].DESCRIPCION</td>
+                                                    }
+                                                    @if (i + 2 < Model.l_T_Mae_Ano.Count)
+                                                    {
+                                                        <td class="clsYear clicked01" data-id="@Model.l_T_Mae_Ano[i + 2].ID_ANO">@Model.l_T_Mae_Ano[i + 2].DESCRIPCION</td>
+                                                    }
+                                                </tr>
+
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>                                
+                            </div>
+
+                            <div class="col-md-3">
+                                <div class="form-group" id="divFase">
+                                    <label id="lblFase" for="FASEVUELO" class="lblColor01">Fase de Vuelo:</label> <button type="button" id="SelectAllFaseVuelo" class="btn btnColor01" data-toggle="tooltip" data-placement="top" title="Marcar Todos"><i class="fa fa-check-circle"></i></button> <button type="button" id="UnselectAllFaseVuelo" class="btn btnUncolor01" data-toggle="tooltip" data-placement="top" title="Desmarcar Todos"><i class="fa fa-window-close"></i></button>
+                                    <div class="divtable">
+                                        <table class="tblTala ">
+                                            <tbody>
+                                                @for (int i = 0; i < Model.l_T_Mae_Fase_Vuelo_Suceso.Count; i += 2)
+                                                {
+                                                    <tr>
+                                                        <td class="clsFaseVuelo clicked01" data-id="@Model.l_T_Mae_Fase_Vuelo_Suceso[i].ID_FASE_VUELO_SUCESO">@Model.l_T_Mae_Fase_Vuelo_Suceso[i].DESCRIPCION</td>
+                                                        @if (i + 1 < Model.l_T_Mae_Fase_Vuelo_Suceso.Count)
+                                                        {
+                                                            <td class="clsFaseVuelo clicked01" data-id="@Model.l_T_Mae_Fase_Vuelo_Suceso[i + 1].ID_FASE_VUELO_SUCESO">@Model.l_T_Mae_Fase_Vuelo_Suceso[i + 1].DESCRIPCION</td>
+                                                        }
+                                                        @*@if (i + 2 < Model.l_T_Mae_Fase_Vuelo_Suceso.Count)
+                                                        {
+                                                            <td class="clsFaseVuelo" data-id="@Model.l_T_Mae_Fase_Vuelo_Suceso[i + 2].ID_FASE_VUELO_SUCESO">@Model.l_T_Mae_Fase_Vuelo_Suceso[i + 2].DESCRIPCION</td>
+                                                        }*@
+                                                    </tr>
+
+                                                }
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                                <div class="form-group" style="display:none;" id="divMes">
+                                    <label id="lblMes" for="MES" class="lblColor01">Mes:</label>  <button type="button" id="SelectAllMes" class="btn btnColor01" data-toggle="tooltip" data-placement="top" title="Marcar Todos"><i class="fa fa-check-circle"></i></button> <button type="button" id="UnselectAllMes" class="btn btnUncolor01" data-toggle="tooltip" data-placement="top" title="Desmarcar Todos"><i class="fa fa-window-close"></i></button>
+                                    <table class="tblTala" id="tblMes">
+                                        <tbody>
+                                            @for (int i = 0; i < Model.l_T_Mae_Mes.Count; i += 3)
+                                            {
+                                                <tr>
+                                                    <td class="clsMes clicked01" data-id="@Model.l_T_Mae_Mes[i].ID_MES">@Model.l_T_Mae_Mes[i].DESCRIPCION</td>
+                                                    @if (i + 1 < Model.l_T_Mae_Mes.Count)
+                                                    {
+                                                        <td class="clsMes clicked01" data-id="@Model.l_T_Mae_Mes[i + 1].ID_MES">@Model.l_T_Mae_Mes[i + 1].DESCRIPCION</td>
+                                                    }
+                                                    @if (i + 2 < Model.l_T_Mae_Mes.Count)
+                                                    {
+                                                        <td class="clsMes clicked01" data-id="@Model.l_T_Mae_Mes[i + 2].ID_MES">@Model.l_T_Mae_Mes[i + 2].DESCRIPCION</td>
+                                                    }
+                                                </tr>
+
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>                                                                                              
+                            </div>
+                            <div class="col-md-3">       
+                                <div class="form-group" id="divPeso">
+                                    <label id="lblPeso" class="lblColor01" for="PESOAERONAVE">Peso Aeronave:</label> <button type="button" id="SelectAllPeso" class="btn btnColor01" data-toggle="tooltip" data-placement="top" title="Marcar Todos"><i class="fa fa-check-circle"></i></button> <button type="button" id="UnselectAllPeso" class="btn btnUncolor01" data-toggle="tooltip" data-placement="top" title="Desmarcar Todos"><i class="fa fa-window-close"></i></button>
+                                    <table class="tblTala">
+                                        <tbody>                                            
+                                            @foreach (var item in Model.l_Peso_Aeronave_Ciaa)
+                                            {
+                                                <tr>
+                                                    <td class="clsPesoAeronave clicked01" data-id="@item">@item</td>
+                                                </tr>                                        
+                                            }  
+                                        </tbody>
+                                    </table>
+                                </div>                            
+                                <div class="form-group" style="display:none;" id="divClasificacion">
+                                    <label id="lblClasificacion" for="CLASIFICACION" class="lblColor01">Clasificación:</label>  <button type="button" id="SelectAllClasificacion" class="btn btnColor01" data-toggle="tooltip" data-placement="top" title="Marcar Todos"><i class="fa fa-check-circle"></i></button> <button type="button" id="UnselectAllClasificacion" class="btn btnUncolor01" data-toggle="tooltip" data-placement="top" title="Desmarcar Todos"><i class="fa fa-window-close"></i></button>
+                                    <table class="tblTala" id="tblMes">
+                                        <tbody>
+                                            @foreach (var item in Model.l_T_Mae_Clasificacion_Suceso)
+                                            {
+                                                <tr>
+                                                    <td class="clsClasificacion clicked01" data-id="@item.ID_CLASIFICACION_SUCESO">@item.DESCRIPCION</td>
+                                                </tr>
+                                            }                                            
+                                        </tbody>
+                                    </table>
+                                </div>                      
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group" id="divDepartamento">
+                                    <label id="lblDepartamento" class="lblColor01" for="AERODROMO">Departamento:</label> <button type="button" id="SelectAllDepartamento" class="btn btnColor01" data-toggle="tooltip" data-placement="top" title="Marcar Todos"><i class="fa fa-check-circle"></i></button> <button type="button" id="UnselectAllDepartamento" class="btn btnUncolor01" data-toggle="tooltip" data-placement="top" title="Desmarcar Todos"><i class="fa fa-window-close"></i></button>
+                                    <table class="tblTala">
+                                        <tbody>
+                                            @for (int i = 0; i < Model.l_T_Genm_Departamento.Count; i += 3)
+                                            {
+                                                <tr>
+                                                    <td class="clsDepartamento clicked01" data-id="@Model.l_T_Genm_Departamento[i].XDEPARTAMENTO">@Model.l_T_Genm_Departamento[i].DESCRIPCION</td>
+                                                    @if (i + 1 < Model.l_T_Genm_Departamento.Count)
+                                                    {
+                                                        <td class="clsDepartamento clicked01" data-id="@Model.l_T_Genm_Departamento[i + 1].XDEPARTAMENTO">@Model.l_T_Genm_Departamento[i + 1].DESCRIPCION</td>
+                                                    }
+                                                    @if (i + 2 < Model.l_T_Genm_Departamento.Count)
+                                                    {
+                                                        <td class="clsDepartamento clicked01" data-id="@Model.l_T_Genm_Departamento[i + 2].XDEPARTAMENTO">@Model.l_T_Genm_Departamento[i + 2].DESCRIPCION</td>
+                                                    }
+                                                    @*@if (i + 3 < Model.l_T_Genm_Departamento.Count)
+                                                    {
+                                                        <td class="clsDepartamento clicked01" data-id="@Model.l_T_Genm_Departamento[i + 3].XDEPARTAMENTO">@Model.l_T_Genm_Departamento[i + 3].DESCRIPCION</td>
+                                                    }*@
+                                                </tr>
+
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>  
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group" id="divOperacion">
+                                    <label id="lblOperacion" class="lblColor01" for="TIPOOPERACION">Tipo de Operación:</label> <button type="button" id="SelectAllOperacion" class="btn btnColor01" data-toggle="tooltip" data-placement="top" title="Marcar Todos"><i class="fa fa-check-circle"></i></button> <button type="button" id="UnselectAllOperacion" class="btn btnUncolor01" data-toggle="tooltip" data-placement="top" title="Desmarcar Todos"><i class="fa fa-window-close"></i></button>
+                                    <table class="tblTala">
+                                        <tbody>
+                                            @for (int i = 0; i < Model.l_T_Mae_Tipo_Operacion_Suceso.Count; i += 7)
+                                            {
+                                                <tr>
+                                                    <td class="clsTipoOperacion clicked01" data-id="@Model.l_T_Mae_Tipo_Operacion_Suceso[i].ID_TIPO_OPERACION_SUCESO">@Model.l_T_Mae_Tipo_Operacion_Suceso[i].DESCRIPCION</td>
+                                                    @if (i + 1 < Model.l_T_Mae_Tipo_Operacion_Suceso.Count)
+                                                    {
+                                                        <td class="clsTipoOperacion clicked01" data-id="@Model.l_T_Mae_Tipo_Operacion_Suceso[i + 1].ID_TIPO_OPERACION_SUCESO">@Model.l_T_Mae_Tipo_Operacion_Suceso[i + 1].DESCRIPCION</td>
+                                                    }
+                                                    @if (i + 2 < Model.l_T_Mae_Tipo_Operacion_Suceso.Count)
+                                                    {
+                                                        <td class="clsTipoOperacion clicked01" data-id="@Model.l_T_Mae_Tipo_Operacion_Suceso[i + 2].ID_TIPO_OPERACION_SUCESO">@Model.l_T_Mae_Tipo_Operacion_Suceso[i + 2].DESCRIPCION</td>
+                                                    }
+                                                    @if (i + 3 < Model.l_T_Mae_Tipo_Operacion_Suceso.Count)
+                                                    {
+                                                        <td class="clsTipoOperacion clicked01" data-id="@Model.l_T_Mae_Tipo_Operacion_Suceso[i + 3].ID_TIPO_OPERACION_SUCESO">@Model.l_T_Mae_Tipo_Operacion_Suceso[i + 3].DESCRIPCION</td>
+                                                    }
+                                                    @if (i + 4 < Model.l_T_Mae_Tipo_Operacion_Suceso.Count)
+                                                    {
+                                                        <td class="clsTipoOperacion clicked01" data-id="@Model.l_T_Mae_Tipo_Operacion_Suceso[i + 4].ID_TIPO_OPERACION_SUCESO">@Model.l_T_Mae_Tipo_Operacion_Suceso[i + 4].DESCRIPCION</td>
+                                                    }
+                                                    @if (i + 5 < Model.l_T_Mae_Tipo_Operacion_Suceso.Count)
+                                                    {
+                                                        <td class="clsTipoOperacion clicked01" data-id="@Model.l_T_Mae_Tipo_Operacion_Suceso[i + 5].ID_TIPO_OPERACION_SUCESO">@Model.l_T_Mae_Tipo_Operacion_Suceso[i + 5].DESCRIPCION</td>
+                                                    }
+                                                    @if (i + 6 < Model.l_T_Mae_Tipo_Operacion_Suceso.Count)
+                                                    {
+                                                        <td class="clsTipoOperacion clicked01" data-id="@Model.l_T_Mae_Tipo_Operacion_Suceso[i + 6].ID_TIPO_OPERACION_SUCESO">@Model.l_T_Mae_Tipo_Operacion_Suceso[i + 6].DESCRIPCION</td>
+                                                    }
+                                                </tr>
+
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="form-group" style="display:none;" id="divCategoria">
+                                    <label id="lblCategoria" for="CATEGORIA" class="lblColor01">Categoría:</label>  <button type="button" id="SelectAllCategoria" class="btn btnColor01" data-toggle="tooltip" data-placement="top" title="Marcar Todos"><i class="fa fa-check-circle"></i></button> <button type="button" id="UnselectAllCategoria" class="btn btnUncolor01" data-toggle="tooltip" data-placement="top" title="Desmarcar Todos"><i class="fa fa-window-close"></i></button>
+                                    <table class="tblTala" id="tblMes">
+                                        <tbody>
+                                            @for (int i = 0; i < Model.l_T_Mae_Categoria_Suceso.Count; i += 10)
+                                            {
+                                                <tr>
+                                                    <td class="clsCategoria clicked01" data-id="@Model.l_T_Mae_Categoria_Suceso[i].DESCRIPCION" data-toggle="tooltip" data-placement="top" title="@Model.l_T_Mae_Categoria_Suceso[i].CATEGORIA_SNS">@Model.l_T_Mae_Categoria_Suceso[i].DESCRIPCION</td>
+                                                    @if (i + 1 < Model.l_T_Mae_Categoria_Suceso.Count)
+                                                    {
+                                                        <td class="clsCategoria clicked01" data-id="@Model.l_T_Mae_Categoria_Suceso[i + 1].DESCRIPCION" data-toggle="tooltip" data-placement="top" title="@Model.l_T_Mae_Categoria_Suceso[i + 1].CATEGORIA_SNS">@Model.l_T_Mae_Categoria_Suceso[i + 1].DESCRIPCION</td>
+                                                    }
+                                                    @if (i + 2 < Model.l_T_Mae_Categoria_Suceso.Count)
+                                                    {
+                                                        <td class="clsCategoria clicked01" data-id="@Model.l_T_Mae_Categoria_Suceso[i + 2].DESCRIPCION" data-toggle="tooltip" data-placement="top" title="@Model.l_T_Mae_Categoria_Suceso[i + 2].CATEGORIA_SNS">@Model.l_T_Mae_Categoria_Suceso[i + 2].DESCRIPCION</td>
+                                                    }
+                                                    @if (i + 3 < Model.l_T_Mae_Categoria_Suceso.Count)
+                                                    {
+                                                        <td class="clsCategoria clicked01" data-id="@Model.l_T_Mae_Categoria_Suceso[i + 3].DESCRIPCION" data-toggle="tooltip" data-placement="top" title="@Model.l_T_Mae_Categoria_Suceso[i + 3].CATEGORIA_SNS">@Model.l_T_Mae_Categoria_Suceso[i + 3].DESCRIPCION</td>
+                                                    }
+                                                    @if (i + 4 < Model.l_T_Mae_Categoria_Suceso.Count)
+                                                    {
+                                                        <td class="clsCategoria clicked01" data-id="@Model.l_T_Mae_Categoria_Suceso[i + 4].DESCRIPCION" data-toggle="tooltip" data-placement="top" title="@Model.l_T_Mae_Categoria_Suceso[i + 4].CATEGORIA_SNS">@Model.l_T_Mae_Categoria_Suceso[i + 4].DESCRIPCION</td>
+                                                    }
+                                                    @if (i + 5 < Model.l_T_Mae_Categoria_Suceso.Count)
+                                                    {
+                                                        <td class="clsCategoria clicked01" data-id="@Model.l_T_Mae_Categoria_Suceso[i + 5].DESCRIPCION" data-toggle="tooltip" data-placement="top" title="@Model.l_T_Mae_Categoria_Suceso[i + 5].CATEGORIA_SNS">@Model.l_T_Mae_Categoria_Suceso[i + 5].DESCRIPCION</td>
+                                                    }
+                                                    @if (i + 6 < Model.l_T_Mae_Categoria_Suceso.Count)
+                                                    {
+                                                        <td class="clsCategoria clicked01" data-id="@Model.l_T_Mae_Categoria_Suceso[i + 6].DESCRIPCION" data-toggle="tooltip" data-placement="top" title="@Model.l_T_Mae_Categoria_Suceso[i + 6].CATEGORIA_SNS">@Model.l_T_Mae_Categoria_Suceso[i + 6].DESCRIPCION</td>
+                                                    }
+                                                    @if (i + 7 < Model.l_T_Mae_Categoria_Suceso.Count)
+                                                    {
+                                                        <td class="clsCategoria clicked01" data-id="@Model.l_T_Mae_Categoria_Suceso[i + 7].DESCRIPCION" data-toggle="tooltip" data-placement="top" title="@Model.l_T_Mae_Categoria_Suceso[i + 7].CATEGORIA_SNS">@Model.l_T_Mae_Categoria_Suceso[i + 7].DESCRIPCION</td>
+                                                    }
+                                                    @if (i + 8 < Model.l_T_Mae_Categoria_Suceso.Count)
+                                                    {
+                                                        <td class="clsCategoria clicked01" data-id="@Model.l_T_Mae_Categoria_Suceso[i + 8].DESCRIPCION" data-toggle="tooltip" data-placement="top" title="@Model.l_T_Mae_Categoria_Suceso[i + 8].CATEGORIA_SNS">@Model.l_T_Mae_Categoria_Suceso[i + 8].DESCRIPCION</td>
+                                                    }
+                                                    @if (i + 9 < Model.l_T_Mae_Categoria_Suceso.Count)
+                                                    {
+                                                        <td class="clsCategoria clicked01" data-id="@Model.l_T_Mae_Categoria_Suceso[i + 9].DESCRIPCION" data-toggle="tooltip" data-placement="top" title="@Model.l_T_Mae_Categoria_Suceso[i + 9].CATEGORIA_SNS">@Model.l_T_Mae_Categoria_Suceso[i + 9].DESCRIPCION</td>
+                                                    }
+                                                </tr>
+
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+
+
+        <div>
+            <ul class="nav nav-tabs" id="tabReporte">
+                <li class="active"><a href="#rpt1" data-toggle="tab" data-id="1">1.- Dashboard 01</a></li>
+                <li><a href="#rpt2" data-toggle="tab" data-id="2">2.- Dashboard 02</a></li>
+                <li><a href="#rpt3" data-toggle="tab" data-id="3">3.- Dashboard 03</a></li>
+            </ul>
+        </div>
+        <div class="tab-content">
+            <!-- Reporte 01 -->
+            <div class="tab-pane active" id="rpt1">
+                <div id="divReportes_01"></div>
+
+            </div>
+
+            <!-- Reporte 02 -->
+            <div class="tab-pane" id="rpt2">
+                <div id="divReportes_02"></div>
+            </div>
+
+            <!-- Reporte 02 -->
+            <div class="tab-pane" id="rpt3">
+                <div id="divReportes_03"></div>
+            </div>
+           
+        </div>
+    </div>
+</div>

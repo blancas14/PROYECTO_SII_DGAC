@@ -1,0 +1,130 @@
+﻿@using Entidades;
+@model Entidades.T_GENM_INFRACCION
+@{
+    ViewBag.Title = "Index";
+}
+
+<script src="~/Content/Scripts/Base/InfraccionAereo/js_Index.js"></script>
+<link href="~/Content/EstiloParqueAereo.css" rel="stylesheet" />
+
+<div class="row" style="padding-top:0px;">
+    <div class="contornoPA">
+
+        <div class="panel panel-primary">
+            <div class="panel-heading">
+                <i class="fa fa-tasks fa"></i>
+                CONTROL DE INFRACCIONES
+            </div>
+            <div class="panel-body">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder"><strong>Criterios de Búsqueda</strong></legend>
+
+                    <div class="form-horizontal">
+                        <div class="row col-md-12">
+
+                            <div class="row col-md-6">
+                                <div class="form-group">
+                                    <label class="col-md-4 control-label" for="lbl_TipoInfractor">Tipo de Infractor:</label>
+                                    <div class="col-md-8">
+                                        @Html.DropDownListFor(model => model.l_MAE_TIPO_INFRACTOR, new SelectList(Model.l_MAE_TIPO_INFRACTOR, "XID_TIPO_INFRACTOR", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control", @id = "XID_TIPO_INFRACTOR_CONSULTA" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row col-md-6">
+                                <div class="form-group">
+                                    <label class="col-md-4 control-label" for="lbl_Infractor">Nombre / Razón Social:</label>
+                                    <div class="col-md-8">
+                                        @Html.DropDownListFor(model => model.l_Mae_Infractor, new SelectList(Enumerable.Empty<SelectListItem>(), "XID_INFRACTOR", "DESCRIPCION"), new { @class = "form-control", @id = "l_Mae_Infractor" })
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="row col-md-12">
+
+                            <div class="row col-md-6">
+                                <div class="form-group">
+                                    <label class="col-md-4 control-label" for="lbl_Tipo_Infractor">Palabras Claves:</label>
+                                    <div class="col-md-8">
+                                        @Html.DropDownListFor(model => model.l_T_Mae_Tipo_Infraccion, new SelectList(Enumerable.Empty<SelectListItem>(), "XID_TIPO_INFRACCION", "DESCRIPCION"), new { @class = "form-control", @id = "l_T_Mae_Tipo_Infraccion" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row col-md-6">
+                                <div class="form-group">
+                                    <label class="col-md-4 control-label" for="lbl_Infractor">Rango de Fechas (Hecho):</label>
+                                    <div class="form-group col-md-8">
+                                        <div class="col-md-5 ">
+                                            @Html.TextBoxFor(model => model.FEC_HECHO_INI, new { @class = "form-control" })
+                                        </div>
+                                        <div class="col-md-2 text-center">
+                                            AL
+                                        </div>
+                                        <div class="col-md-5">
+                                            @Html.TextBoxFor(model => model.FEC_HECHO_FIN, new { @class = "form-control" })
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="row col-md-12">
+                            <div class="row col-md-6">
+                                <div class="form-group">
+                                    <label class="col-md-4 control-label" for="lbl_Tipo_Infractor">Número de Trámite:</label>
+                                    <div class="col-md-6">
+                                        @Html.TextBoxFor(model => model.NUM_DOC_TRAMITE, new { @class = "form-control", @placeholder = "000000-YYYY", @id = "NUM_DOC_TRAMITE_BUS" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="col-md-12">
+                        <div id="divErrorInfraccion" class="alert alert-warning alert-dismissible" style="display: none">
+                            <strong>No se puede continuar</strong>
+                            <ul id="ulListaInfraccion"></ul>
+                        </div>
+                    </div>
+                    <div class="row" align="center">
+                        <div class="col-sm-12 col-md-12">
+                            <div class="form-horizontal">
+                                <div class="col-sm-8 col-md-8">
+
+                                    <button type="button"
+                                            class="btn btn-default btn-sm"
+                                            name="btnBuscarInfraccion" id="btnBuscarInfraccion">
+                                        <span class="glyphicon glyphicon-search"></span>&nbsp;Buscar
+                                    </button> &nbsp;&nbsp;
+
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <button type="button" id="addNewInfraccionMultiple" class="btn btn-primary btn-sm"
+                                data-url="@Url.Action("InfraccionMultiple", "InfraccionAereo", new { })">
+                            <span class="glyphicon glyphicon-plus"></span>&nbsp;&nbsp; NUEVO
+                        </button>
+
+                        <button type="button" id="btnAprobarInfraccion" class="btn btn-info btn-sm"
+                                data-url="@Url.Action("AprobarInfraccion", "InfraccionAereo", new { })">
+                            <span class="glyphicon glyphicon-ok"></span>&nbsp;&nbsp; APROBAR
+                        </button>
+
+                        <p></p>
+                        <div id="gridInfraccion">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+</div>
+</div>

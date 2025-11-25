@@ -1,0 +1,188 @@
+﻿@using Entidades;
+@using Entidades.Helpers;
+@model Entidades.T_GENM_TRABAJADOR_CONOCIMIENTO
+
+
+<div class="modal-dialog">
+    <div class="modal-content">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="Prueba13">
+                <strong>
+                    @if (Model.XID_TRABAJADOR_CONOCIMIENTO.Trim().Equals(string.Empty))
+                    { <text>Registrar Seminario</text> }
+                    else
+                    { <text>Editar Seminario</text> }
+                </strong>
+            </h4>
+        </div>
+
+        @using (Html.BeginForm("ESTUDIOS"))
+        {
+            @Html.HiddenFor(model => model.XID_HTRABAJADOR, new { id = "XID_HTRABAJADOR" })
+            @Html.HiddenFor(model => model.XID_TRABAJADOR, new { id = "XID_TRABAJADOR" })
+            @Html.HiddenFor(model => model.XID_TRABAJADOR_CONOCIMIENTO, new { id = "XID_TRABAJADOR_CONOCIMIENTO" })
+            @Html.HiddenFor(model => model.XID_TIPO_CONOCIMIENTO, new { id = "XID_TIPO_CONOCIMIENTO" })
+
+            <div class="modal-body">
+                <div class="form-horizontal">
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder"><strong>Datos Generales:</strong></legend>
+                       
+                        <div class="row form-horizontal">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3 asterisco">Modalidad</label>
+                                    <div class="col-md-9">
+                                        @Html.DropDownListFor(model => model.XID_TIPO_PARTICIPACION, new SelectList(ViewBag.l_GENM_TIPO_PARTICIPACION, "XID_TIPO_PARTICIPACION", "DESCRIPCION"), "", new { @class = "form-control k-ComboBox", @id = "XID_TIPO_PARTICIPACION" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3 asterisco">Institución</label>
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(model => model.ENTIDAD_CONOCIMIENTO, new { @class = "form-control", @autocomplete = "off" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3 asterisco">Nombre del Evento</label>
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(model => model.NOMBRE_CARRERA, new { @class = "form-control", @autocomplete = "off" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3 asterisco">Fecha de Inicio</label>
+                                    <div class="col-md-3">
+                                        @Html.TextBoxFor(model => model.FECHA_INICIO, new { @class = "form-control k-datepicker", @autocomplete = "off" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3 asterisco">Fecha Fin</label>
+                                    <div class="col-md-3">
+                                        @Html.TextBoxFor(model => model.FECHA_FIN, new { @class = "form-control k-datepicker", @autocomplete = "off" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3 ">Constancia</label>
+                                    <div class="col-md-9">
+                                        <input type="file" name="file_constancia" id="file_constancia" />
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </fieldset>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12 col-md-12">
+                        <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                            <strong>No se puede grabar</strong>
+                            <ul id="ulListaError"></ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="modal-footer">
+                <div class="btn-group">
+                    @if (Model.XID_TRABAJADOR_CONOCIMIENTO.Trim().Equals(string.Empty))
+                    {
+                        <button type="submit" class="btn btn-primary btn-sm" id="btnRegistrarConocimiento">Guardar</button>
+                        <button type="button" class="btn btn-default btn-sm" data-dismiss="modal">Cancelar</button>
+                    }
+                    else
+                    {
+                        <button type="submit" class="btn btn-primary btn-sm" id="btnRegistrarConocimiento">Actualizar</button>
+                        <button type="button" class="btn btn-default btn-sm" data-dismiss="modal">Cerrar</button>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<script>
+    $("#FECHA_INICIO").kendoDatePicker({
+        change: onChangeInicio
+    });
+    $("#FECHA_FIN").kendoDatePicker();
+
+    $(".k-ComboBox").css("width", "100%").kendoComboBox({
+        placeholder: "-SELECCIONE-",
+        dataTextField: "text",
+        dataValueField: "value",
+        filter: "contains",
+        change: function () {
+
+            var cmb = this;
+            if (cmb.selectedIndex < 0) {
+                cmb.value('');
+            }
+        },
+    });
+
+    $("#ESTUDIOS").submit(function (e) {
+
+        var formData = new FormData(document.getElementById("ESTUDIOS"));
+
+        var totalFile = document.getElementById("file_constancia").files.length;
+
+        for (var i = 0; i < totalFile; i++) {
+            var file = document.getElementById("file_constancia").files[i];
+            formData.append("Constancia_Adjunto", file);
+        }
+
+        e.preventDefault();
+        $.ajax({
+            type: 'POST',
+            url: "/Escalafon/SaveSeminario",
+            data: formData,
+            dataType: "json",
+            contentType: false,
+            processData: false,
+            beforeSend: function () {
+                bloquoteObject();
+            },
+            success: function (data) {
+                if (!data.rpta) {
+                    errorAddModelo("divError", "ulListaError", data.errores);
+                } else {
+                    $("#contenedor").modal('hide');
+                    location.reload();
+                }
+                desbloqObject();
+            }
+        });
+    });
+
+    function onChangeInicio() {
+
+        var _Inicio = $("#FECHA_INICIO").data("kendoDatePicker").value();
+
+        $("#FECHA_FIN").val('');
+
+        if (_Inicio != null) {
+
+            $("#FECHA_FIN").css("max-width", "130px;").kendoDatePicker({
+                format: "dd/MM/yyyy",
+                min: _Inicio
+            });
+        }
+        else {
+            $("#FECHA_FIN").css("max-width", "130px;").kendoDatePicker();
+        }
+        $(".k-datepicker").removeAttr('style').css("max-width", "130px;");
+
+    }
+
+</script>

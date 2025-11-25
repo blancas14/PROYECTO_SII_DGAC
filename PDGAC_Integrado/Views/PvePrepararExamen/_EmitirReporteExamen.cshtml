@@ -1,0 +1,54 @@
+﻿@model Entidades.T_GENM_EXAMEN_TEORICO_PVE
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title">
+                @switch ((Int32)ViewBag.Respuesta)
+                {
+                    case 1:
+                        <strong>Reporte: Respuestas Correctas</strong>
+                        break;
+                    case 2:
+                        <strong>Reporte: Respuestas Incorrectas</strong>
+                        break;
+                    case 3:
+                        <strong>Reporte: Sin Respuestas</strong>
+                        break;
+                    case 4:
+                        <strong>Reporte: Todas las Respuestas</strong>
+                        break;
+                    default:
+                        <strong>Reporte:</strong>
+                        break;
+                }
+            </h4>
+        </div>
+        <div class="modal-body">
+            <div class="embed-container">
+                @switch ((Int32)ViewBag.Respuesta)
+                {
+                    case 1:
+                        <iframe src="@Url.Action("DownloadRespuestasCorrectas", new { XID_EXAMEN_TEORICO_PVE = Model.XID_EXAMEN_TEORICO_PVE})"></iframe>
+                        break;
+                    case 2:
+                        <iframe src="@Url.Action("DownloadRespuestasIncorrectas", new { XID_EXAMEN_TEORICO_PVE = Model.XID_EXAMEN_TEORICO_PVE})"></iframe>
+                        break;
+                    case 3:
+                        <iframe src="@Url.Action("DownloadSinRespuestas", new { XID_EXAMEN_TEORICO_PVE = Model.XID_EXAMEN_TEORICO_PVE})"></iframe>
+                        break;
+                    case 4:
+                        <iframe src="@Url.Action("DownloadTodasRespuestas", new { XID_EXAMEN_TEORICO_PVE = Model.XID_EXAMEN_TEORICO_PVE})"></iframe>
+                        break;
+                    default:
+                        <p>Archivo de reporte no encontrado.</p>
+                        break;
+                }
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
+        </div>
+    </div>
+</div>

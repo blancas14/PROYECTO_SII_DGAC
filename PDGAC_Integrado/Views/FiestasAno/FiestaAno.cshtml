@@ -1,0 +1,135 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades
+@model T_MAE_FIESTAS_ANO
+
+@using (Html.BeginForm("saveFiestaAno"))
+{
+    <div class="modal-dialog modal-md">
+        <div class="modal-content">
+            <div class="modal-header modal-header-primary" style="cursor: pointer;">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                <h4 class="modal-title">
+                    @(Model.ID_FIESTA_ANO == 0 ? "Nuevo Fiesta Año" : "Editar Fiesta Año")
+                </h4>
+            </div>
+
+            <div class="modal-body">
+
+                @Html.HiddenFor(model => model.ID_FIESTA_ANO)
+
+                <div class="form-horizontal">
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder">Datos Generales</legend>
+
+                        <div class="row col-md-12">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.FECHA, new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    @Html.TextBoxFor(model => model.FECHA, new { @class = "form-control", style = "width:100%; text-transform: none;" })
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.DESCRIPCION, new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    @Html.TextAreaFor(model => model.DESCRIPCION, new { @class = "form-control", placeholder = "Fiesta Año" })
+                                </div>
+                            </div>
+
+                            @if (Model.ID_FIESTA_ANO == 0)
+                            {
+                                @Html.HiddenFor(model => model.FLG_ESTADO)           
+                            }
+                            else
+                            {
+                                <div class="form-group">
+                                    <div class="col-md-offset-4 col-md-8">
+                                        <div class="checkbox">
+                                            <label>
+                                                @Html.CheckBoxFor(model => model.FLG_ESTADO) Activo
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </fieldset>
+                </div>
+                <div class="row form-horizontal">
+                    <div class="col-md-12">
+                        <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                            <strong>No se puede grabar</strong>
+                            <ul id="ulListaError"></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="btn-group">
+                    <button type="submit" class="btn btn-primary">Aceptar</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<script>
+    $(function () {
+        $("#FECHA").kendoDatePicker();
+
+        $("#saveFiestaAno").submit(function (e) {
+            e.preventDefault();
+            if (validDatos()) {
+                $.ajax({
+                    url: '@Url.Action("SaveFiestaAno")',
+                    type: 'POST',
+                    data: $(this).serialize(),
+                    beforeSend: function () {
+                        bloquoteObject();
+                    },
+                    success: function (data) {
+                        if (!data.rpta) {
+                            errorAddModelo("divError", "ulListaError", data.errores);
+                        } else {
+                            $("#contenedor").modal('hide');
+                            cargarGridFiestasAno();
+                        }
+                        desbloqObject();
+                    }
+                }).fail(function (jqxhr, textStatus, error) {
+                    var err = textStatus + ', ' + error;
+                    console.log("Request Failed: " + err);
+                    desbloqObject();
+                });
+            }
+        });
+
+        function validDatos() {
+            $(".valError").removeClass("valError");
+            var objData = [];
+            var flg = true;
+
+            if ($("#FECHA").data("kendoDatePicker").value() == null) {
+                flg = false;
+                $("#FECHA").parents("span").addClass("valError");
+                objData.push({ "FECHA": [{ ErrorMessage: "Debe ingresar una fecha valida" }] })
+            }
+
+            if ($("#DESCRIPCION").val().trim() == "") {
+                flg = false;
+                objData.push({ "DESCRIPCION": [{ ErrorMessage: "Debe ingresar la descripción" }] })
+            }
+
+            if (flg) {
+                $("#divError").hide();
+            }
+            else {
+                $("#divError").html('<strong>No se puede grabar</strong><ul id="ulListaError"></ul>');
+                errorAddJS("divError", "ulListaError", objData)
+            }
+
+            return flg;
+        }
+    });
+</script>

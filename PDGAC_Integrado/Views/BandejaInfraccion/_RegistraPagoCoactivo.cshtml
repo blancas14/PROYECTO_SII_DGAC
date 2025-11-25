@@ -1,0 +1,83 @@
+﻿@using Entidades;
+@model Entidades.T_GEND_PAGOS_INFRACCION
+
+<script src="~/Content/Scripts/Base/BandejaInfraccion/js_RegistroPagos.js"></script>
+
+@Html.HiddenFor(model => model.XID_DETALLE_INFRACCION, new { id = "XID_DETALLE_INFRACCION_PAGO" })
+@Html.HiddenFor(model => model.XID_PAGO_INFRACCION, new { id = "XID_PAGO_INFRACCION" })
+
+<div class="modal-dialog modal-md">
+    <div class="modal-content">
+
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="Prueba13">
+                <strong>
+                    Establecer Pago:
+                </strong>
+            </h4>
+        </div>
+
+        <div class="modal-body">
+            <div class="form-horizontal">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder"><strong>Datos del Documento:</strong></legend>
+                    <div class="form-group">
+                        <label for="ejemplo_email_3" class="col-lg-3 col-md-3 control-label">Tramite Documentario</label>
+                        <div class="col-lg-3 col-md-3">
+                       
+                                 @Html.DropDownListFor(model => model.XID_TIPO_DOC
+                                                                                      , new SelectList((List<T_MAE_TIPO_TRAMITE>)ViewBag.ListaTramiteMesa, "XID_TIPO", "DESCRIPCION"), "", new { @id = "XID_TIPO_DOC", @placeholder = "[SELECCIONE]" })
+
+                        </div>
+                        <div class="col-lg-3 col-md-3">
+                            @Html.TextBoxFor(model => model.NUM_DOC, new { @class = "form-control", @id = "NUM_DOC", @placeholder = "Nº", @maxlength = "6", data_valid = "num" })
+                        </div>
+                        
+                        <div class="col-lg-3 col-md-3">
+                           @Html.DropDownListFor(model => model.XID_ANO, new SelectList((List<T_MAE_ANO>)ViewBag.ListaAnoDocTramite, "XANO", "DESCRIPCION"), "", new { @id = "XID_ANO" }) 
+                        </div>
+                     </div>
+                </fieldset>
+
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder"><strong>Datos del Pago:</strong></legend>
+                    <div class="form-group">
+                        <label for="ejemplo_email_3" class="col-lg-4 col-md-4 control-label">Número de Recibo: :</label>
+                        <div class="col-lg-4 col-md-4">
+                            @Html.TextBoxFor(model => model.NRO_RECIBO, new { @class = "form-control", @id = "NRO_RECIBO", @placeholder = "Nº"})
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="ejemplo_email_3" class="col-lg-4 col-md-4 control-label">Monto S/. :</label>
+                        <div class="col-lg-4 col-md-4">
+                            @Html.TextBoxFor(model => model.MONTO, new { @class = "form-control", @id = "MONTO", @placeholder = "Nº", @maxlength = "6"})
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="ejemplo_email_3" class="col-lg-4 col-md-4 control-label">Fecha Pago:</label>
+                            <div class="col-lg-3 col-md-4">
+                                @Html.TextBoxFor(model => model.FEC_PAGO, new { @class = "form-control" })
+                            </div>
+                    </div>
+                </fieldset>
+
+                <div class="col-md-12">
+                    <div id="divErrorPagoCoactivo" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaPagoCoactivo"></ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+            <div class="modal-footer">
+                <div>
+                    <button type="button" id="bntSaveRegistraPago" class="btn btn-primary btn-sm">
+                        <span class="glyphicon glyphicon-floppy-disk"></span>&nbsp;&nbsp; Guardar
+                    </button>
+                    <button type="button" class="btn btn-default btn-sm" data-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+</div>

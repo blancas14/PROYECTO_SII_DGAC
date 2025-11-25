@@ -1,0 +1,55 @@
+﻿@using Entidades;
+@model T_GENM_INFRACCION
+@{
+    ViewBag.Title = "Asignar Archivos Digitales";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@Html.HiddenFor(m => m.XID_INFRACCION)
+
+<script src="~/Content/Scripts/Base/BandejaInfraccion/js_ExpedienteDigital.js"></script>
+
+<link href="~/Content/EstiloParqueAereo.css" rel="stylesheet" />
+
+<div class="row" style="padding-top:0px;">
+    <div class="contornoPA">
+
+        <div class="panel panel-primary">
+            <div class="panel-heading">
+                <h3 class="panel-title"><strong>@ViewBag.TItulo</strong></h3>
+            </div>
+            <div class="panel-body">
+
+                <form class="form">
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder">Acciones</legend>
+
+                        <button type="button" id="addNewExpediente" class="btn btn-primary btn-sm "
+                                data-url="@Url.Action("Expediente", "BandejaInfraccion", new {XID_INFRACCION = @Model.XID_INFRACCION })">
+                            <i class="fa fa-upload"></i>&nbsp;&nbsp; Nuevo Expediente
+                        </button>
+
+                        <a href="@Url.Action("Index", "BandejaInfraccion")" class="btn btn-default"><i class="fa fa-arrow-circle-left"></i> Regresar</a>
+                    </fieldset>
+                </form>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="col-md-offset-8">
+                            <select id="XID_TIPO_ARCHIVO_JIAC" class="KendoCombobox">
+                                <option value="" selected>[TODOS]</option>
+                                @foreach (T_MAE_TIPO_ARCHIVO_JIAC OBJ in Model.l_mae_Tipo_ArchivoJIAC)
+                                {
+                                    <option value="@OBJ.XID_TIPO_ARCHIVO_JIAC">@OBJ.DESCRIPCION</option>
+                                }
+                            </select>
+                        </div>
+                    </div>
+                    
+                </div>
+                <p></p>
+                <div class="EXPEDIENTE" id="gridExpedientes"></div>
+
+            </div>
+        </div>
+    </div>
+</div>

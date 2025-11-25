@@ -1,0 +1,316 @@
+﻿@using UtilFactoria
+@using Entidades
+
+@model T_GENM_MATRIZ_RBS
+@{
+    ViewBag.Title = "Libro01";
+}
+
+
+<link href="https://fonts.googleapis.com/css?family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link href="~/Content/EstiloSSP.css" rel="stylesheet" />
+
+<style>
+    .k-combobox {
+        width: 100%;
+    }
+
+    .nav-tabs {
+        cursor: pointer;
+    }
+
+        .nav-tabs > li.active > a, .nav-tabs > li.active > a:focus, .nav-tabs > li.active > a:hover {
+            color: #337ab7;
+            cursor: default;
+            background-color: #fff;
+            border-bottom: 4px solid;
+        }
+
+    .fa-x {
+        font-size: 1.5em;
+        margin-top: 7px;
+    }
+
+    .mitabla {
+        border-collapse: collapse;
+        width: 100%;
+        /*border: 0.5px solid black;*/
+        font-family: Arial Narrow;
+        letter-spacing: 0.0625em;
+        /*font-size: 14px;*/
+    }
+
+        .mitabla th {
+            /*background-color: whitesmoke;*/
+            font-weight: bold;
+            /*font-family: Arial;*/
+            padding: 5px;
+            border: 0.5px solid black;
+        }
+
+        .mitabla td {
+            padding: 5px;
+            /*border: 0.5px solid black;*/
+            font-weight: bold;
+        }
+
+    .rotate-text {
+        writing-mode: vertical-rl;
+        transform: rotate(180deg);
+        text-align: center;
+    }
+
+    .no-borders td {
+        border: none;
+    }
+
+    .no-borders table {
+        border: none; 
+    }
+
+    .with-border {
+        border: 0.5px solid black !important;
+    }
+
+    /*.no-border {
+        border: none !important;
+    }*/
+
+    .celeste {
+        background-color: #C6D9F1;
+    }
+
+    .centrado {
+        text-align: center;
+    }
+
+    .header-nivel-3 {
+        background-color: #2F75B5;
+    }
+
+    .color-white {
+        color: white;
+    }
+
+    .borde-derecho {
+        border-right: 0.5px solid black !important;
+    }
+
+    .borde-izquierdo {
+        border-left: 0.5px solid black !important;
+    }
+
+    .borde-arriba {
+        border-top: 0.5px solid black !important;
+    }
+
+    .borde-abajo {
+        border-bottom: 0.5px solid black !important;
+    }
+
+
+</style>
+
+
+<script src="~/Content/Scripts/Base/BandejaRBS/js_Matriz.js"></script>
+
+
+<div class="panel panel-primary boxes">
+    <div class="panel-heading clearfix fuente">
+        <i class="fa fa-tasks fa"></i>
+        <b>Libro 01 - Matriz de intensidad vigilancia </b>
+    </div>
+    <div class="panel-body fuente">
+        @Html.HiddenFor(model => model.XID_VIGILANCIA_RBS)
+
+        <ul class="nav nav-tabs" id="tabs">
+            <li id="tab1">
+                <a data-url="@Url.Action("Libro01", "BandejaRBS", new { Index =Model.XID_VIGILANCIA_RBS})" data-toggle="tab">
+                    <p class="list-group-item-text text-center">
+                        <strong>
+                            <span class="visible-lg visible-md">Perfil de Riesgo (ORP)</span>
+                            <span class="fa fa-user fa-x"></span>&nbsp;&nbsp;
+                        </strong>
+                    </p>
+                </a>
+            </li>
+            <li id="tab1">
+                <a data-url="@Url.Action("Libro01_IDE", "BandejaRBS", new { Index = Model.XID_VIGILANCIA_RBS })" data-toggle="tab">
+                    <p class="list-group-item-text text-center">
+                        <strong>
+                            <span class="visible-lg visible-md">Indicador de Exposición (IdE)</span>
+                            <span class="fa fa-user-circle-o fa-x"></span>&nbsp;&nbsp;
+                        </strong>
+                    </p>
+                </a>
+            </li>
+            <li id="tab1" class="active">
+                <a data-url="@Url.Action("Libro01_Matriz", "BandejaRBS", new { Index = Model.XID_VIGILANCIA_RBS })" data-toggle="tab">
+                    <p class="list-group-item-text text-center">
+                        <strong>
+                            <span class="visible-lg visible-md">Matriz de intensidad vigilancia</span>
+                            <span class="fa fa-user-circle-o fa-x"></span>&nbsp;&nbsp;
+                        </strong>
+                    </p>
+                </a>
+            </li>
+            <li id="tab1">
+                <a data-url="@Url.Action("Libro01_DatosEspecificos", "BandejaRBS", new { Index = Model.XID_VIGILANCIA_RBS })" data-toggle="tab">
+                    <p class="list-group-item-text text-center">
+                        <strong>
+                            <span class="visible-lg visible-md">Datos específicos OMA</span>
+                            <span class="fa fa-user-circle-o fa-x"></span>&nbsp;&nbsp;
+                        </strong>
+                    </p>
+                </a>
+            </li>
+            <li id="tab1">
+                <a data-url="@Url.Action("Libro01_Programacion", "BandejaRBS", new { Index = Model.XID_VIGILANCIA_RBS })" data-toggle="tab">
+                    <p class="list-group-item-text text-center">
+                        <strong>
+                            <span class="visible-lg visible-md">Programación</span>
+                            <span class="fa fa-user-circle-o fa-x"></span>&nbsp;&nbsp;
+                        </strong>
+                    </p>
+                </a>
+            </li>
+        </ul>
+        <br />
+        <div class="row">
+            <div class="col-sm-6 col-md-6">
+                <div class="table-responsive">
+                    <table class="mitabla no-borders" id="tblMatriz">
+
+                        @foreach (var fila in Model.l_T_GENM_MATRIZ_RBS.Select(m => m.FILA_EXPOSICION).Distinct())
+                        {
+                            <tr class="">
+                                @if (fila == Model.l_T_GENM_MATRIZ_RBS.Select(m => m.FILA_EXPOSICION).Distinct().First())
+                                {
+                                    <td rowspan="5" class="rotated-cell celeste centrado"><div class="rotate-text">INDICADOR DE EXPOSICIÓN</div></td>
+                                }
+                                <td class="centrado">@fila</td>
+                                <td class="centrado">@Model.l_T_GENM_MATRIZ_RBS.FirstOrDefault(m => m.FILA_EXPOSICION == fila).LETRA_EXPOSICION</td> <!-- Mostrar la letra -->
+                                @foreach (var columna in new[] { "5", "4", "3", "2", "1" })
+                                {
+                                    var valorObj = Model.l_T_GENM_MATRIZ_RBS.FirstOrDefault(m => m.FILA_EXPOSICION == fila && m.COLUMNA_RIESGO == columna);
+                                    var valor = valorObj != null ? valorObj.VALOR : string.Empty;
+                                    var color = valorObj != null ? valorObj.COLOR : "#FFFFFF"; 
+
+                                    <td style="background-color:@color" class="centrado">@valor</td>
+
+                                }
+                            </tr>
+                        }
+
+                        <!-- Fila adicional para los números -->
+                        <tr class="">
+                            <td></td> <!-- Columna vacía para alinear -->
+                            <td></td> <!-- Columna vacía para alinear -->
+                            <td></td> <!-- Columna vacía para alinear -->
+                            <td class="centrado">5</td>
+                            <td class="centrado">4</td>
+                            <td class="centrado">3</td>
+                            <td class="centrado">2</td>
+                            <td class="centrado">1</td>
+                        </tr>
+                        <!-- Fila adicional para las descripciones -->
+                        <tr class="">
+                            <td></td> <!-- Columna vacía para alinear -->
+                            <td></td> <!-- Columna vacía para alinear -->
+                            <td></td> <!-- Columna vacía para alinear -->
+                            <td class="centrado">Muy Alto</td>
+                            <td class="centrado">Alto</td>
+                            <td class="centrado">Moderado</td>
+                            <td class="centrado">Bajo</td>
+                            <td class="centrado">Muy bajo</td>
+                        </tr>
+                        <!-- Fila adicional para "INDICADOR DE RIESGO" -->
+                        <tr class="">
+                            <td colspan="3" class=""></td>
+                            <td colspan="5" class="center-text celeste centrado">INDICADOR DE RIESGO</td>
+                        </tr>
+
+                    </table>
+                </div>
+            </div>
+
+            <div class="col-sm-6 col-md-6">
+                <div class="table-responsive">
+                    <table class="mitabla" id="tblIntensidad">
+
+                        <tr>
+                            <td></td>
+                            <td style="background-color:#FF0000">RIGUROSO</td>
+                            <td style="background-color:#FFFF00">NORMAL</td>
+                            <td style="background-color:#00B050">REDUCIDO</td>
+                        </tr>
+
+                        @foreach (var fila in Model.l_T_GENM_INTENSIDAD_RBS.Select(m => m.FILA_PERIORICIDAD).Distinct())
+                        {
+                            <tr class="with-border">
+                                <td>@fila</td>
+                                @foreach (var columna in new[] { "RIGUROSO", "NORMAL", "REDUCIDO" })
+                                {
+                                    var valorObj = Model.l_T_GENM_INTENSIDAD_RBS.FirstOrDefault(m => m.FILA_PERIORICIDAD == fila && m.COLUMNA_INTENSIDAD == columna);
+                                    var valor = valorObj != null ? valorObj.VALOR : string.Empty;
+                                    var color = valorObj != null ? valorObj.COLOR : "#FFFFFF"; 
+
+                                    <td class="borde-izquierdo">@valor</td>
+                                }
+                            </tr>
+                        }
+
+
+                    </table>
+                </div>
+            </div>
+
+        </div>
+        <br />
+        <div class="row">
+            <div class="col-sm-12 col-md-12">
+                <div class="table-responsive">
+                    <table class="mitabla" id="tblResultado">
+
+                        <tr>
+                            <th class="header-nivel-3 color-white centrado">IDR</th>
+                            <th class="header-nivel-3 color-white centrado">IDE</th>
+                            <th class="header-nivel-3 color-white centrado">Intensidad de la vigilancia</th>
+                        </tr>
+
+                        <tr class="with-border">
+                            <td class="centrado">@Model.o_T_GENM_RESULTADO_MATRIZ_RBS.PUNTAJE_IDR</td>
+                            <td class="centrado borde-izquierdo">@Model.o_T_GENM_RESULTADO_MATRIZ_RBS.PUNTAJE_IDE</td>
+                            <td class="centrado borde-izquierdo" style="background-color:@Model.o_T_GENM_RESULTADO_MATRIZ_RBS.COLOR">@Model.o_T_GENM_RESULTADO_MATRIZ_RBS.COLUMNA_INTENSIDAD</td>
+                        </tr>
+
+
+                    </table>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="row fuente">
+            <div class="col-sm-12 col-md-12">
+                <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaError"></ul>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <div class="panel-footer">
+        <div class="row">
+            <div class="col-sm-6" align="left">
+                <button type="button" class="btn btn-default" id="btnBack"><i class="fa fa-arrow-left"></i> <span class="hidden-xs">Regresar</span></button>
+            </div>
+            @*<div class="col-sm-6" align="right">
+                <button type="button" class="btn btn-primary" id="btnSaveRai"><i class="glyphicon glyphicon-floppy-disk"></i><span class="hidden-xs">Guardar</span></button>
+            </div>*@
+
+
+        </div>
+    </div>
+</div>

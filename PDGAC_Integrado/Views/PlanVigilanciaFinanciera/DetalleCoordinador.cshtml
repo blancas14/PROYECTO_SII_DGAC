@@ -1,0 +1,217 @@
+﻿@using Entidades
+@model Entidades.T_GENM_PLAN_VIGILANCIA_DS
+
+@Html.HiddenFor(model => model.XID_PLAN_VIGILANCIA_DS)
+@Html.HiddenFor(model => model.XID_ANO)
+@Html.HiddenFor(model => model.DESCRIPCION_ANO)
+<style>
+    .k-dropdown {
+        width: 100%;
+    }
+
+    .k-combobox {
+        width: 100%;
+    }
+
+    .asterisco:after {
+        content: "(*)";
+        font-weight: bold;
+        color: rgba(205,0,0,1);
+    }
+
+    .InspeccionesProgramadasMes {
+        cursor: pointer;
+    }
+
+        .InspeccionesProgramadasMes:hover {
+            opacity: 0.7;
+        }
+
+    .table_pv {
+        width: 100%;
+        max-width: 100%;
+        margin-bottom: 20px;
+        font-weight: bold;
+    }
+</style>
+<div class="col-lg-12">
+    <div class="panel panel-primary" id="div_report">
+        <div class="panel-heading">
+            <i class="fa fa-tasks fa"></i>
+            Plan de Vigilancia Anual @Html.ValueFor(model => model.DESCRIPCION_ANO) - @Html.Label(UtilesWeb.VariablesWeb.oT_Genm_Usuario.DE_COORDINACION_TECNICA)
+        </div>
+
+        <div class="panel-body">
+            <div class="row">
+                <div class="col-sm-12">
+                    <button type="button" class="btn" id="btnRegresar">
+                        <span class="fa fa-hand-o-left"></span>&nbsp;&nbsp; REGRESAR
+                    </button>
+                </div>
+            </div>
+            <p></p>
+            <div id="cabecera_1">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder">
+                        <strong>
+                            Criterios de Busqueda
+                        </strong>
+                    </legend>
+                    <div class="row">
+                        <div class="form-horizontal">
+                            <div class="col-sm-12 col-md-12">
+                                <div class="col-sm-11 col-md-11">
+                                    <div class="form-group">
+                                        <label class="col-xs-2 control-label" for="MATRICULA">Razón Social:</label>
+                                        <div class="col-sm-10 col-md-10">
+                                            @Html.DropDownListFor(model => model.XID_PERSONA_JURIDICA, new SelectList(ViewBag.ListaEmpresa, "XPERSONAJURIDICA", "RAZON_SOCIAL"),"", new { @class = "form-control", @id = "XID_PERSONA_JURIDICA" })
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-12 col-md-12">
+                                <div class="col-sm-11 col-md-11">
+                                    <div class="form-group">
+                                        <label class="col-xs-2 control-label" for="MATRICULA">Giro:</label>
+                                        <div class="col-sm-10 col-md-10">
+                                            @Html.DropDownListFor(model => model.XID_GIRO, new SelectList(ViewBag.ListGiro, "XGIRO", "DESCRIPCION"),"", new { @class = "form-control" })
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-1 col-md-1">
+                                    <button id="btnFiltroPlanVigilanciaAnual" type="button" class="btn btn-primary btn-sm">Buscar</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-12 col-md-12">
+                            <div id="divErrorPlanAnual" class="alert alert-warning alert-dismissible" style="display: none">
+                                <strong>Error</strong>
+                                <ul id="ulListaErrorPlanAnual"></ul>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div id="divDataEmpresa" style="display:none;">
+                        <div class="table-responsive">
+                            <table class="table_pv">
+                                <tr>
+                                    <td align="center" id="NumeroCertificado"></td>
+                                    <td align="center" id="FechaCertificado"></td>
+                                    @*<td align="center" id="IPOIPM"></td>*@
+                                </tr>
+                            </table>
+                        </div>
+                        <!--
+                        <div class="form-horizontal col-sm-12 col-md-12 form-group">
+                            <label id="NumeroCertificado" class="col-xs-3 control-label">Número Certificado</label>
+                            <label id="FechaCertificado" class="col-xs-3 control-label">Fecha Certificado</label>
+                            <label id="IPOIPM" class="col-xs-4 control-label">Inspetor:</label>
+                        </div>
+                        -->
+                    </div>
+                </fieldset>
+            </div>
+            <!--inicio div 2-->
+            <div id="cabecera_2" style="display:none;">
+                <fieldset class=" dhhborder">
+                    <legend class="dhhBorder">
+                        <strong>
+                            Criterios de Busqueda
+                        </strong>
+                    </legend>
+                    <div class="row">
+                        <div class="form-horizontal">
+                            <div class="col-sm-12 col-md-12">
+
+                                <div class="form-group">
+                                    <label class="col-xs-2 control-label" for="MATRICULA">Razón Social:</label>
+                                    <div class="col-sm-10 col-md-10" align="left">
+                                        @*@Html.DropDownListFor(model => model.XID_PERSONA_JURIDICA, new SelectList(ViewBag.ListaEmpresa, "XPERSONAJURIDICA", "RAZON_SOCIAL"), "[SELECCIONE]", new { @class = "form-control", @id = "XID_PERSONA_JURIDICA" })*@
+                                        <p class="form-control-static"><label id="div_razon"></label></p>
+                                    </div>
+
+                                </div>
+
+                            </div>
+                            <div class="col-sm-12 col-md-12">
+                                <div class="form-group">
+                                    <label class="col-xs-2 control-label" for="MATRICULA">Giro:</label>
+                                    <div class="col-sm-10 col-md-10" align="left">
+                                        @*@Html.DropDownListFor(model => model.XID_GIRO, new SelectList(ViewBag.ListGiro, "XGIRO", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control" })*@
+                                        <p class="form-control-static"><label id="div_giro"></label></p>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                        <div id="divDataEmpresa2" style="display:none;">
+                            <div class="form-horizontal col-sm-12 col-md-12 form-group">
+                                <label id="NumeroCertificado2" class="col-xs-3 control-label">Número Certificado:</label>
+                                <label id="FechaCertificado2" class="col-xs-3 control-label">Fecha Certificado:</label>
+                                @*<label id="IPOIPM2" class="col-xs-4 control-label">Inspetor:</label>*@
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+            <!--fin div 2-->
+
+
+            <form id="FrmPlanVigilanciaAnual" style="display:none;">
+                <div class="col-sm-3 col-md-3">
+                    <p>
+                        <button class="btn btn-primary btn-sm "
+                                type="button"
+                                id="btnRegistrarNuevaInspeccionCo"
+                                data-url="@Url.Action("RegistroInspeccionCoordinador", "PlanVigilanciaFinanciera")">
+                            Nueva Inspección
+                        </button>
+                        <button class="btn btn-success btn-sm"
+                                type="button"
+                                id="btnAprobacionMasiva"
+                                data-url="@Url.Action("AprobacionMasiva", "PlanVigilanciaFinanciera")">
+                            Aprobar Inspecciones
+                            <span id="badgeInspeccionesNoAprobadas" class="badge"> 0</span>
+                        </button>
+                    </p>
+                </div>
+                <div class="col-sm-4 col-md-4">
+                    <div class="form-group">
+                        <label class="col-xs-2 control-label " for="POSICION_HELICES">Estado</label>
+                        <div class="col-xs-8">
+                            @Html.DropDownList("XID_ESTADO_FILTRO_DS", new SelectList(ViewBag.ListaEstadoAnual, "XESTADO_PLAN_VIGI_ANUALDS", "DESCRIPCION"), new { @class = "" })
+                        </div>
+                    </div>
+                    @Html.Hidden("XID_ESTADO_PLAN_ACTIVO", (object)ViewBag.EstadoActivo, new { id = "XID_ESTADO_PLAN_ACTIVO" })
+                </div>
+                <div class="col-sm-3 col-md-3">
+                    <button class="btn btn-info" type="button" id="btnDownloadPlan">
+                        Descargar Plan de Vigilancia
+                    </button>
+                </div>
+
+                <br /><br />
+                <div id="HtmlWrap" class="col-sm-12 col-md-12">
+
+                </div>
+
+            </form>
+        </div>
+    </div>
+    @*
+        <div class="col-sm-1 col-md-1">
+            <button id="btnExportarPlanVigilanciaAnual" type="button" class="btn btn-primary btn-sm">Imprimir Plan de Vigilancia</button>
+        </div>
+    *@
+</div>
+<div id="modalListaInspeccionesContenedor" class='modal fade in '>
+    <div id="seccionListaInspecciones">
+    </div>
+</div>
+<script src="~/Content/Scripts/base64.js"></script>
+<script src="~/Content/Scripts/html2canvas.js"></script>
+<script src="~/Content/Scripts/canvas2image.js"></script>
+<script src="@Url.Content("~/Content/Scripts/Base/PlanVigilanciaFinanciera/js_DetalleCoordinador.js")"></script>

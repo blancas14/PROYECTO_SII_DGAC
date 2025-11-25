@@ -1,0 +1,80 @@
+﻿@using PDGAC_Integrado.Helper
+@using UtilFactoria
+@using Entidades
+@model T_GENM_DOCUMENTO_AMBIENTAL
+
+<div class="panel panel-info">
+    <div class="panel-heading">
+        <b><i class="fa fa-pencil-square-o"></i> Datos del Formato </b>
+    </div>
+    <div class="panel-body">
+
+        <div class="row">
+            <div class="col-sm-12" style="text-align:center;">
+                <b>@Model.o_T_GENM_FORMATO_AMBIENTAL.NOMBRE_FORMATO  :</b>
+            </div>
+        </div>
+        <br />
+        <div class="row">
+            <div class="col-sm-12" style="text-align:center;">
+                <b>@Model.o_T_GENM_FORMATO_AMBIENTAL.DESCRIPCION</b>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div class="panel panel-info">
+    <div class="panel-heading">
+        <b><i class="fa fa-plane"></i> Datos del Aeropuerto </b>
+    </div>
+    <div class="panel-body">
+
+        @if (@Model.FLG_EMPRESA)
+        {
+            @Html.Partial("MainInterna", Model)
+        }
+        else
+        {
+            @Html.Partial("MainExterna", Model)
+        }
+
+
+    </div>
+</div>
+
+@if (@Model.o_T_GENM_FORMATO_AMBIENTAL.ID_TIPO_FORMATO_AMBIENTAL == (int)EnumTipoFormatoAmbiental.Id_Tipo_II)
+{
+    <div class="panel panel-info">
+        <div class="panel-heading">
+            <b><i class="fa fa-book"></i> Información de Carácter General</b>
+        </div>
+        <div class="panel-body">
+            <div class="row">
+                <div class="col-sm-12">
+                    <table class="table table-striped table-bordered table-hover table-condensed" id="tblInformacion">
+                        <thead>
+                            <tr>
+                                <th colspan="2">INFORMACIÓN DE CARÁCTER GENERAL</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var objInfo in @Model.o_T_GENM_INFORMACION_AMBIENTAL.l_T_GEND_INF_GENM_DOC_AMB)
+                            {
+                                <tr class='recorrerInfo' identificador='@objInfo.ID_INFORMACION_AMBIENTAL'>
+                                    <td style="display:none;">
+                                        @Html.Hidden("ID_INF_GENM_DOC_AMB_" + objInfo.ID_INFORMACION_AMBIENTAL, objInfo.ID_INF_GENM_DOC_AMB, new { @id = "ID_INF_GENM_DOC_AMB_" + objInfo.ID_INFORMACION_AMBIENTAL })
+                                        @Html.Hidden("ID_INFORMACION_AMBIENTAL_" + objInfo.ID_INFORMACION_AMBIENTAL, objInfo.ID_INFORMACION_AMBIENTAL, new { @id = "ID_INFORMACION_AMBIENTAL_" + objInfo.ID_INFORMACION_AMBIENTAL })
+                                    </td>
+                                    <td style="max-width:170px;">@objInfo.DESCRIPCION</td>
+                                    <td><textarea name='OBSERVACION_@objInfo.ID_INFORMACION_AMBIENTAL' id='OBSERVACION_@objInfo.ID_INFORMACION_AMBIENTAL' identificador='@objInfo.ID_INFORMACION_AMBIENTAL' class='form-control' placeholder='Ingrese la Observación' style='text-transform: none;' rows='5' maxlength='3900'>@objInfo.OBSERVACION</textarea></td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+}

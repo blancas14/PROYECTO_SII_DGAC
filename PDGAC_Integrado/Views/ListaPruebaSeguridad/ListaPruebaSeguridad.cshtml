@@ -1,0 +1,106 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades
+@model T_GENM_LISTA_PRUEBA_SEGURIDAD
+
+<script src="~/Content/Scripts/Base/ListaPruebaSeguridad/js_ListaPruebaSeguridad.js"></script>
+
+
+<div class="modal-dialog modal-md">
+    <div class="modal-content">
+        <div class="modal-header modal-header-primary" style="cursor: pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title">
+                @if (Model.XID_LISTA_PRUEBA_SEGURIDAD == "")
+                { <text>Nueva Lista Prueba Seguridad</text> }
+                else
+                { <text>Editar Lista Prueba Seguridad</text> }
+            </h4>
+        </div>
+
+        <div class="modal-body">
+            @using (Html.BeginForm("new_tipo"))
+            {
+                @Html.HiddenFor(model => model.XID_LISTA_PRUEBA_SEGURIDAD, new { id = "XID_LISTA_PRUEBA_SEGURIDAD" })
+                <div class="form-horizontal">
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder">Datos Generales</legend>
+
+                        <div class="row col-md-12">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.DESCRIPCION, new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    @Html.TextBoxFor(model => model.DESCRIPCION, new { @class = "form-control", placeholder = "Codigo", @id = "DESCRIPCION_LISTA", @autocomplete = "off" })
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.NOMBRE_LISTA, new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    @Html.TextBoxFor(model => model.NOMBRE_LISTA, new { @class = "form-control", placeholder = "Nombre", @style = "width:100%; text-transform: none;", @autocomplete = "off" })
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.REVISION, new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    @Html.TextBoxFor(model => model.REVISION, new { @class = "form-control", placeholder = "N° Revisión", @style = "width:100%; text-transform: none;", @autocomplete = "off" })
+                                </div>
+                            </div>  
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.FECHA_REVISION, new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    @Html.TextBoxFor(model => model.FECHA_REVISION, new { @class = "form-control", @style = "width:100%", @autocomplete = "off" })
+                                </div>
+                            </div>  
+                                                        
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.ID_GIROS, new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    @Html.ListBoxFor(model => model.ID_GIROS, new SelectList(Model.l_T_GENM_GIRO, "ID_GIRO", "DESCRIPCION"), new { @class = "form-control" })
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.ID_HABILITACIONES, new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    @Html.ListBoxFor(model => model.ID_HABILITACIONES, new MultiSelectList(Model.l_T_GENM_HABILITACION, "ID_HABILITACION", "DESCRIPCION"), new { @class = "form-control" })
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.ID_TIPO_PRUEBA_SEGURIDADES, new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    @Html.ListBoxFor(model => model.ID_TIPO_PRUEBA_SEGURIDADES, new MultiSelectList(Model.l_T_MAE_TIPO_PRUEBA_SEGURIDAD, "ID_TIPO_PRUEBA_SEGURIDAD", "DESCRIPCION"), new { @class = "form-control" })
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.FLG_ESTADO, new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    @Html.CheckBoxFor(model => model.FLG_ESTADO)
+                                </div>
+                            </div>
+
+
+                        </div>
+                    </fieldset>
+                </div>
+            }
+            <div class="row form-horizontal">
+                <div class="col-md-12">
+                    <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaError"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button type="button" class="btn btn-default" id="btnCancelar" data-dismiss="modal"><span class="glyphicon glyphicon-remove-circle"></span> Cancelar</button>
+                <button type="button" class="btn btn-primary" id="btnRegistrarLista"><span class="glyphicon glyphicon-floppy-disk"></span> Guardar</button>
+            </div>
+        </div>
+    </div>
+</div>

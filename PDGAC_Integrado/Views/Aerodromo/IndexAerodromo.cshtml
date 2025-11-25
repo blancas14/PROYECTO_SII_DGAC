@@ -1,0 +1,125 @@
+﻿@using Entidades
+@model Entidades.T_MAE_AERODROMO
+
+@{
+    ViewBag.Title = "Informacion de Aeródromos";
+}
+
+<link href="~/Content/bootstrap-toggle-master/css/bootstrap-toggle.min.css" rel="stylesheet">
+<script src="~/Content/bootstrap-toggle-master/js/bootstrap-toggle.min.js"></script>
+
+<script src="~/Content/Scripts/Base/Aerodromo/js_IndexAerodromo.js"></script>
+
+<link href="~/Content/EstiloParqueAereo.css" rel="stylesheet" />
+
+<style>
+    .breadcrumb-title {
+    padding: 8px 15px;
+    list-style: none;
+    background-color: #f5f5f5;
+    border-radius: 4px;
+    border: solid 0.1em #947777;
+}
+</style>
+
+<div class="row" style="padding-top:0px;">
+    <div class="contornoPA">
+
+        <div class="panel panel-primary">
+            <div class="panel-heading">
+                <i class="fa fa-map"></i>
+                Información de Aerodromos
+            </div>
+            <div class="panel-body">
+                <div class="col-md-4">
+                    <div class="form-group col-md-12">
+                        <div class="row">
+                            <ol class="breadcrumb-title">
+                                <li>
+                                    <h4 class="text-center">MAPA DEL PERÚ</h4>
+                                </li>
+                            </ol>
+                        </div>
+                        
+                    </div>
+                    <div class="form-group col-md-12 panel-border">
+                        <p></p>
+                        @Html.Partial("_MapaPeru", null)
+                    </div>
+                    <div class="form-group col-md-12">
+                        <button class="btn btn-primary btn-sm btn-block" onclick="location.href='@Url.Action("IndexAerodromo","Aerodromo")'">
+                            <span class="fa fa-refresh"> </span> Limpiar los filtros del Mapa
+                        </button>
+                    </div>
+                </div>
+                <div class="col-md-8">
+                @using (Html.BeginForm("BusquedaAerodromo"))
+                {
+                    @Html.HiddenFor(model => model.XDEPARTAMENTO, new { @id = "X_DEPARTAMENTO" })
+
+                    <div class="form-group col-md-12">
+                        <div class="row">
+                            <ol class="breadcrumb-title">
+                                <li>
+                                    <h4 class="text-center">LISTADO DE AERÓDROMOS : <span style="font-weight:600;" id="textDep"></span></h4>
+                                </li>
+                            </ol>
+                        </div>
+                        
+                    </div>
+                    <div class="form-group col-md-12">
+                        <div class="form-horizontal">
+                            <fieldset class="dhhBorder">
+                                <legend class="dhhBorder">Filtros de Consulta</legend>
+                                <div class="form-group col-md-12">
+                                    <label class="control-label col-md-6">Nombre del Aeródromo:</label>
+                                    <div class="col-md-6">
+                                        @Html.TextBoxFor(model => model.DESCRIPCION, new { @class = "form-control" })
+                                    </div>
+                                </div>
+                                <div class="form-group col-md-12">
+                                    <label class="control-label col-md-6">Tipo Aerodromo:</label>
+                                    <div class="col-md-6">
+                                        @Html.DropDownListFor(model => model.XTIPOAERODROMO, new SelectList(ViewBag.ListaTipoAerodromo, "XID_TIPO_AERODROMO", "DESCRIPCION"), "", new { @class = "form-control", @id = "XTIPOAERODROMO" })
+                                    </div>
+                                </div>
+                                <div class="form-group col-md-12">
+                                    <label class="control-label col-md-6">Codigo OACI :</label>
+                                    <div class="col-md-2">
+                                        @Html.TextBoxFor(model => model.OACI, new { @class = "form-control", @maxlength = "5"})
+                                    </div>
+                                </div>
+                                <div class="form-group col-md-12">
+                                    <label class="control-label col-md-6">Estado del Aeródromo:</label>
+                                    <div class="col-md-2">
+                                        @Html.CheckBoxFor(model => model.FLG_ESTADO, new { @id = "FLG_ACTIVO"})
+                                    </div>
+                                </div>
+                                <div class="form-group col-md-12" align="center">
+                                    <button type="submit" id="btnSend" class="btn btn-primary">
+                                        <span class="fa fa-check"></span> Consultar
+                                    </button>
+                                    <button id="btnRepeat" class="btn  btn-default">
+                                        <span class="fa fa-refresh"></span> Limiar Filtros
+                                    </button>
+                                </div>
+                            </fieldset>
+                        </div>
+                    </div>
+                    <div class="form-group col-md-12">
+                        <button onclick="location.href='@Url.Action("CaracteristicaAerodromo", "Aerodromo")'" class=" btn btn-sm btn-primary pull-right">
+                            <span class="fa fa-plus"></span> Registrar
+                        </button>
+                    </div>
+
+                    }
+
+                    <div class="form-group col-md-12">
+                        <div id="GridAerodromo"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

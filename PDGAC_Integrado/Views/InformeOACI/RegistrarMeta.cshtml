@@ -1,0 +1,290 @@
+﻿@using UtilFactoria;
+@using Entidades;
+@using Entidades.Helpers
+@model Entidades.T_GENM_INFORME_OACI
+@{
+    ViewBag.Title = "RegistrarMeta";
+}
+
+<link href="~/Content/EstiloLicencia.css" rel="stylesheet" />
+<script src="~/Content/Scripts/Base/InformeOACI/js_RegistrarMeta.js"></script>
+<style>
+    .img-thumbnail_pa {
+    display: inline-block;
+    width: 250px;
+    height: auto;
+    padding: 4px;
+    line-height: 1.42857143;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    -webkit-transition: all .2s ease-in-out;
+    -o-transition: all .2s ease-in-out;
+    transition: all .2s ease-in-out;
+}
+</style>
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            <i class="fa fa-tasks fa"></i>
+            Registrar Meta del Personal
+        </h3>
+    </div>
+    <div class="panel-body">
+        @Html.HiddenFor(model => model.XID_INFORME_OACI)
+        @Html.HiddenFor(model => model.DESC_ANIO)
+        @Html.HiddenFor(model => model.ID_SEGUIMIENTO_OACI)
+
+        <div class="panel panel-info">
+            <div class="panel-heading">
+                <b><i class="fa fa-address-card-o"></i> Datos de la Meta </b>
+            </div>
+            <div class="panel-body">
+                <div class="form-horizontal">
+                    <div class="row">
+                        <div class="col-sm-4">
+                            @Html.LabelFor(model => model.o_T_GENM_META_OACI.META, new { @class = "control-label asterisco" })
+                            @Html.TextAreaFor(model => model.o_T_GENM_META_OACI.META, new { @class = "form-control", @style = "width:100%; text-transform: none;", @maxlength = "4000", @rows = "2", @placeholder = "Ingrese la meta", @autocomplete = "off", @id = "META" })
+                            <span id="charsMeta"></span>
+                        </div>
+                        <div class="col-sm-4">
+                            @Html.LabelFor(model => model.o_T_GENM_META_OACI.FECHA_META_INICIO, new { @class = "control-label asterisco" })
+                            @Html.TextBoxFor(model => model.o_T_GENM_META_OACI.FECHA_META_INICIO, new { @class = "form-control", @style = "width:100%", @autocomplete = "off", @id = "FECHA_META_INICIO" })
+                        </div>
+                        <div class="col-sm-4">
+                            @Html.LabelFor(model => model.o_T_GENM_META_OACI.FECHA_META_FINAL, new { @class = "control-label asterisco" })
+                            @Html.TextBoxFor(model => model.o_T_GENM_META_OACI.FECHA_META_FINAL, new { @class = "form-control", @style = "width:100%", @autocomplete = "off", @id = "FECHA_META_FINAL" })
+                        </div>
+                    </div>
+                    <br />
+                    <div class="row">
+                        <div class="col-sm-12 col-md-12">
+                            <div id="divErrorMeta" class="alert alert-warning alert-dismissible" style="display: none">
+                                <strong>No se puede grabar</strong>
+                                <ul id="ulListaErrorMeta"></ul>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+
+        <div class="panel panel-info">
+            <div class="panel-heading">
+                <b><i class="fa fa-address-card-o"></i> Datos de la Actividad </b>
+            </div>
+            <div class="panel-body">
+                <div class="form-horizontal">
+                    <div class="row">
+                        <div class="col-sm-6" style="display:none;">
+                            @Html.LabelFor(model => model.o_T_GEND_ACTIVIDAD_OACI.META, new { @class = "control-label asterisco" })
+                            @Html.TextAreaFor(model => model.o_T_GEND_ACTIVIDAD_OACI.META, new { @class = "form-control", @style = "width:100%; text-transform: none;", @maxlength = "4000", @rows = "2", @placeholder = "Ingrese la meta", @autocomplete = "off", @id = "META" })
+                            <span id="charsMeta"></span>
+                        </div>
+                        <div class="col-sm-12">
+                            @Html.LabelFor(model => model.o_T_GEND_ACTIVIDAD_OACI.ACTIVIDAD, new { @class = "control-label asterisco" })
+                            @Html.TextAreaFor(model => model.o_T_GEND_ACTIVIDAD_OACI.ACTIVIDAD, new { @class = "form-control", @style = "width:100%; text-transform: none;", @maxlength = "4000", @rows = "2", @placeholder = "Ingrese la actividad", @autocomplete = "off", @id = "ACTIVIDAD" })
+                            <span id="charsActividad"></span>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm-6">
+                            @Html.LabelFor(model => model.o_T_GEND_ACTIVIDAD_OACI.ENTREGABLE, new { @class = "control-label asterisco" })
+                            @Html.TextAreaFor(model => model.o_T_GEND_ACTIVIDAD_OACI.ENTREGABLE, new { @class = "form-control", @style = "width:100%; text-transform: none;", @maxlength = "4000", @rows = "2", @placeholder = "Ingrese el entregable", @autocomplete = "off", @id = "ENTREGABLE" })
+                            <span id="charsEntregable"></span>
+                        </div>
+                        <div class="col-sm-3">
+                            @Html.LabelFor(model => model.o_T_GEND_ACTIVIDAD_OACI.FECHA_PROGRAMA_INICIO, new { @class = "control-label asterisco" })
+                            @Html.TextBoxFor(model => model.o_T_GEND_ACTIVIDAD_OACI.FECHA_PROGRAMA_INICIO, new { @class = "form-control", @style = "width:100%", @autocomplete = "off", @id = "FECHA_PROGRAMA_INICIO" })
+                        </div>
+                        <div class="col-sm-3">
+                            @Html.LabelFor(model => model.o_T_GEND_ACTIVIDAD_OACI.FECHA_PROGRAMA_FINAL, new { @class = "control-label asterisco" })
+                            @Html.TextBoxFor(model => model.o_T_GEND_ACTIVIDAD_OACI.FECHA_PROGRAMA_FINAL, new { @class = "form-control", @style = "width:100%", @autocomplete = "off", @id = "FECHA_PROGRAMA_FINAL" })
+                        </div>
+                    </div>
+
+                    <br />
+                    <div class="row">
+                        <div class="col-sm-12 col-md-12">
+                            <div id="divErrorActividad" class="alert alert-warning alert-dismissible" style="display: none">
+                                <strong>No se puede grabar</strong>
+                                <ul id="ulListaErrorActividad"></ul>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="panel panel-info">
+            <div class="panel-heading">
+                <b><i class="fa fa-address-card-o"></i> Listado del Personal </b>
+            </div>
+            <div class="panel-body">
+                <div class="form-horizontal">
+                    <div class="row">
+                        @{
+                            var idx = "";
+                        }
+                        @foreach (var item in Model.l_T_GENM_TRABAJADOR)
+                        {
+                            idx = item.XID_PERSONA_NATURAL + "|" + item.XID_DIRECCION_MTC_RRHH + "|" + item.XID_COORDINACION_TECNICA_RRHH;
+                            <div class="col-sm-6 checkbox">
+                                <label>
+                                    <input type="checkbox" class="slectOne" name="chkInspPersona[]" id="chkInspPersona[]"
+                                           value="@idx" /> @item.NOMBRE_COMPLETO
+                                </label>
+                            </div>
+                        }
+                        
+                        
+                    </div>
+                    <br />
+                    <div class="row">
+                        <div class="col-sm-12 col-md-12">
+                            <div id="divErrorPersona" class="alert alert-warning alert-dismissible" style="display: none">
+                                <strong>No se puede grabar</strong>
+                                <ul id="ulListaErrorPersona"></ul>
+                            </div>
+                        </div>
+                    </div>
+                   
+                    <div class="row" id="divDatosPersonal" style="display:none;">
+                        @Html.HiddenFor(model => model.XID_PERSONA_NATURAL)
+                        <div class="col-sm-12">
+                            <label class="control-label" for="MENSAJEX">Personal Seleccionado</label>
+                            @Html.TextBoxFor(model => model.NOMBRE_COMPLETO, new { @class = "form-control", @style = "width:100%", @autocomplete = "off" })
+
+                        </div>
+                        <div class="col-sm-4 text-center">
+                            <div class="form-group">
+                                <img id="imgAccount" draggable="false" src="@Html.DisplayFor(model=>model.LOGIN)" class="img-thumbnail_pa" />
+
+                            </div>
+                        </div>
+                        <div class="col-sm-8">
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.o_T_GENM_PERSONA_NATURAL.NOMBRE, new { @class = "col-sm-4 control-label" })
+                                        <div class="col-sm-8" id="divNombre">
+                                            <p class="form-control-static">
+                                                @Model.o_T_GENM_PERSONA_NATURAL.NOMBRE
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-12">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.o_T_GENM_PERSONA_NATURAL.APELLIDO_PATERNO, new { @class = "col-sm-4 control-label" })
+                                        <div class="col-sm-8" id="divApPaterno">
+                                            <p class="form-control-static">
+                                                @Model.o_T_GENM_PERSONA_NATURAL.APELLIDO_PATERNO
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-12">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.o_T_GENM_PERSONA_NATURAL.APELLIDO_MATERNO, new { @class = "col-sm-4 control-label" })
+                                        <div class="col-sm-8" id="divApMaterno">
+                                            <p class="form-control-static">
+                                                @Model.o_T_GENM_PERSONA_NATURAL.APELLIDO_MATERNO
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                @Html.HiddenFor(model => model.XID_DIRECCION_MTC_RRHH)
+                                @Html.HiddenFor(model => model.XID_COORDINACION_TECNICA_RRHH)
+                                <div class="col-sm-12">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.o_T_GENM_COORDINACION_TECNICA.DESCRIPCIONDIRMTC, new { @class = "col-sm-4 control-label" })
+                                        <div class="col-sm-8" id="divDireccion">
+                                            <p class="form-control-static">
+                                                @Model.o_T_GENM_COORDINACION_TECNICA.DESCRIPCION
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-12">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.o_T_GENM_COORDINACION_TECNICA.XCOORDINACIONTECNICA, new { @class = "col-sm-4 control-label" })
+                                        <div class="col-sm-8" id="divCT">
+                                            <p class="form-control-static">
+                                                @Model.o_T_GENM_COORDINACION_TECNICA.DESCRIPCIONDIRMTC
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>                            
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="panel panel-info" id="divDatosMeta" style="display:none;">
+            <div class="panel-heading">
+                <b><i class="fa fa-address-card-o"></i> Datos de la Meta </b>
+            </div>
+            <div class="panel-body">
+                <div class="form-horizontal">
+                    <div class="row">
+                        <div class="col-sm-4">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.o_T_GENM_META_OACI.META, new { @class = "col-xs-4 control-label asterisco" })
+                                <div class="col-xs-8">
+                                    @Html.TextAreaFor(model => model.o_T_GENM_META_OACI.META, new { @class = "form-control", @style = "width:100%; text-transform: none;", @maxlength = "4000", @rows = "5", @placeholder = "Ingrese la meta", @autocomplete = "off", id = "META" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.o_T_GENM_META_OACI.FECHA_META_INICIO, new { @class = "col-xs-4 control-label asterisco" })
+                                <div class="col-xs-8">
+                                    @Html.TextBoxFor(model => model.o_T_GENM_META_OACI.FECHA_META_INICIO, new { @class = "form-control", @style = "width:100%", @autocomplete = "off", id = "FECHA_META_INICIO" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.o_T_GENM_META_OACI.FECHA_META_FINAL, new { @class = "col-xs-4 control-label asterisco" })
+                                <div class="col-xs-8">
+                                    @Html.TextBoxFor(model => model.o_T_GENM_META_OACI.FECHA_META_FINAL, new { @class = "form-control", @style = "width:100%", @autocomplete = "off", id = "FECHA_META_FINAL" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+                
+        <div class="row">
+            <div class="col-sm-12 col-md-12">
+                <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaError"></ul>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <div class="panel-footer">
+        <div class="row">
+            <div class="col-sm-6" align="left">
+                <button type="button" class="btn btn-default" id="btnBack"><i class="fa fa-arrow-left"></i> <span class="hidden-xs">Regresar</span></button>
+            </div>
+            <div class="col-sm-6" align="right">
+                <button type="button" class="btn btn-primary" id="btnSaveMeta"><i class="glyphicon glyphicon-floppy-save"></i><span class="hidden-xs">Guardar</span></button>
+            </div>
+            
+        </div>
+    </div>
+</div>

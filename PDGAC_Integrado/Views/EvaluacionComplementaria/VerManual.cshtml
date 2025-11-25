@@ -1,0 +1,112 @@
+﻿@using Entidades;
+@model Entidades.T_GENM_EVALUACION_COMPLEMENTARIA
+@{
+    ViewBag.Title = "VerManual";
+}
+
+<link href="~/Content/EstiloLicencia.css" rel="stylesheet" />
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">
+        
+                
+        <a href="javascript:void(0)" onclick="descargarManual()">
+            <i class="fa fa-download"></i>
+            Descargar Manual
+        </a>
+           
+
+        </h3>
+    </div>
+    <div class="panel-body">       
+        @*<div class="row">
+            <div class="col-sm-12">
+                <div id="divError" class="alert alert-warning alert-dismissible" style="display:none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaError"></ul>
+                </div>
+            </div>
+
+            <div class="panel-body col-md-12" id="div_Wait">
+            </div>
+            <div id="div_Manual">
+            </div>
+        </div>*@
+
+        <div class="row">
+            @*<div class="col-md-7" id="documentos" style="margin-top:10px;">
+                Cargando...
+            </div>*@
+            <div class="col-sm-12" style="margin-top:10px;">
+                <div id="vistaPrevia" style="width: 100%; height: 800px; border: 1px solid #ccc; text-align: center; ">
+                    Seleccione el archivo del que desea obtener la vista previa
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+
+    $(document).ready(function () {
+        //PrintReport();
+        abrirArchivo()
+    });
+
+    function PrintReport() {
+        $.ajax({
+            datatype: 'json',
+            contentType: "application/json",
+            url: '/EvaluacionComplementaria/ViewManual',
+            type: 'POST',
+            beforeSend: function () {
+                bloquoteObject();
+                $("#div_Wait").html("<h3><strong>CARGANDO...</strong></h3>");
+            },
+            success: function (data) {
+                $("#div_Wait").html("");
+                $("#div_Wait").hide();
+                //console.log(data);
+                if (!data.rpta) {
+                    $("#ulListaError").html(data.message);
+                    desbloqObject();
+                } else {
+
+                    ViewReportPDF('div_Manual', data.beReporte);
+                    desbloqObject();
+                }
+
+                desbloqObject();
+
+            }
+        }).fail(function (jqxhr, textStatus, error) {
+            var err = textStatus + ', ' + error;
+            //console.log("Request Failed: " + err);
+            desbloqObject();
+        });
+    }
+
+    function descargarManual() {
+        var strRuta = "/EvaluacionComplementaria/DownloadManual"
+        window.open(strRuta);
+    }
+
+    function abrirArchivo() {
+        var url = "@Url.Action("ObtenerArchivoFisico")";
+
+        $("#vistaPrevia").html("");
+        
+        $("<iframe id='viewer' style='width:100%;height:100% !important' allowfullscreen webkitallowfullscreen></iframe>").attr('src', "/ViewerJS/#" + url).appendTo('#vistaPrevia').load(function () {
+            $(this).contents().find('#download').css("display", "none");
+            $(this).contents().find('#documentName').css("display", "none");
+            $(this).contents().find('#toolbarRight').css("display", "none");
+            $(this).contents().find('#pageNumberLabel').css("display", "none");
+            $(this).contents().find('#pageNumber').css("display", "none");
+            $(this).contents().find('#numPages').css("display", "none");
+        });
+        
+    };
+
+</script>

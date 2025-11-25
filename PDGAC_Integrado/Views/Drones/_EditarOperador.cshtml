@@ -1,0 +1,295 @@
+﻿@using Entidades
+@model Entidades.T_GENM_OPERADOR_DRONES
+
+<script src="~/Content/Scripts/Base/Drones/js_EditarOperador.js?v=2"></script>
+
+
+<style>
+    .k-dropdown {
+        width: 100%;
+    }
+
+    .k-combobox {
+        width: 100%;
+    }
+
+    .k-date {
+        width: 100%;
+    }
+</style>
+
+@Html.HiddenFor(model => model.ID_OPERADOR_DRONES, new { id = "ID_OPERADOR_DRONES" })
+@Html.HiddenFor(model => model.ID_USUARIO_REG)
+@Html.HiddenFor(model => model.ID_USUARIO_ACT)
+@Html.HiddenFor(model => model.FEC_ACT)
+@Html.HiddenFor(model => model.FEC_REG)
+@Html.HiddenFor(model => model.XID_OPERADOR_DRONES, new { id = "XID_OPERADOR_DRONES" })
+@Html.HiddenFor(model => model.FLG_ESTADO)
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content" id="modalRegHelice">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="Prueba13">
+                <strong>
+                    @if (Model.XID_OPERADOR_DRONES.Trim().Equals(string.Empty))
+                    { <text>Nuevo Piloto / RPAS</text> }
+                    else
+                    { <text>Editar Piloto / RPAS</text> }
+                </strong>
+            </h4>
+        </div>
+
+        <div class="modal-body">
+            <form class="form-horizontal">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder"><strong>Datos Operador:</strong></legend>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.TIPO_DOCUMENTO, new { @class = "col-md-3 control-label" })
+                                <div class="col-md-9">
+                                    @Html.DropDownList("XTIPODOCUMENTO", new SelectList(ViewBag.ListaTipoDocumento, "XTIPODOCUMENTO", "DESCRIPCION"), new { @class = "form-control", @data_width = "100%", @multiple = "multiple" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.NUMERO_DOCUMENTO, new { @class = "col-md-3 control-label" })
+                                <div class="col-md-9">
+                                    @Html.TextBoxFor(model => model.NUMERO_DOCUMENTO, new { @class = "form-control" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.NOMBRE_OPERADOR, new { @class = "col-md-2 control-label" })
+                                <div class="col-md-10">
+                                    @Html.TextBoxFor(model => model.NOMBRE_OPERADOR, new { @class = "form-control" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.DIRECCION, new { @class = "col-md-2 control-label" })
+                                <div class="col-md-10">
+                                    @Html.TextBoxFor(model => model.DIRECCION, new { @class = "form-control" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.FECHA_NACIMIENTO, new { @class = "col-md-3 control-label" })
+                                <div class="col-md-9">
+                                    @Html.TextBoxFor(model => model.FECHA_NACIMIENTO, new { @class = "form-control" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.NACIONALIDAD, new { @class = "col-md-3 control-label" })
+                                <div class="col-md-9">
+                                    @Html.DropDownList("XID_NACIONALIDAD", new SelectList(ViewBag.ListaNacionalidad, "XID_NACIONALIDAD", "DESCRIPCION"), new { @class = "form-control", @data_width = "100%", @multiple = "multiple" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.FECHA_APENDICE_B, new { @class = "col-md-3 control-label" })
+                                <div class="col-md-9">
+                                    @Html.TextBoxFor(model => model.FECHA_APENDICE_B, new { @class = "form-control" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.PROFESION_OCUPACION, new { @class = "col-md-3 control-label" })
+                                <div class="col-md-9">
+                                    @Html.TextBoxFor(model => model.PROFESION_OCUPACION, new { @class = "form-control" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.DEPARTAMENTO, new { @class = "col-md-3 control-label" })
+                                <div class="col-md-9">
+                                    @Html.TextBoxFor(model => model.DEPARTAMENTO, new { @class = "form-control" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.PROVINCIA, new { @class = "col-md-3 control-label" })
+                                <div class="col-md-9">
+                                    @Html.TextBoxFor(model => model.PROVINCIA, new { @class = "form-control" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.DISTRITO, new { @class = "col-md-3 control-label" })
+                                <div class="col-md-9">
+                                    @Html.TextBoxFor(model => model.DISTRITO, new { @class = "form-control" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.MODELORPAS, new { @class = "col-md-3 control-label" })
+                                <div class="col-md-9">
+                                    @Html.TextAreaFor(model => model.MODELORPAS, new { @class = "form-control" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.CORREO, new { @class = "col-md-3 control-label" })
+                                <div class="col-md-9">
+                                    @Html.TextBoxFor(model => model.CORREO, new { @class = "form-control" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.TELEFONO, new { @class = "col-md-3 control-label" })
+                                <div class="col-md-9">
+                                    @Html.TextBoxFor(model => model.TELEFONO, new { @class = "form-control" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    @*<div class="row">
+                        @if (!Model.XID_OPERADOR_DRONES.Trim().Equals(string.Empty))
+                        {<div class="col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.FLG_ESTADO, new { @class = "col-md-3 control-label" })
+                                <div class="col-md-9">
+                                    <p class="form-control-static">@(Model.FLG_ESTADO ? "Activo" : "Inactivo")</p>
+                                </div>
+                            </div>
+                        </div>
+                        }
+                    </div>
+                        <div class="col-md-6">
+
+                        </div>*@                    
+                </fieldset>
+
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder"><strong>Datos Instructor:</strong></legend>
+
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.INSTRUCTOR_NOMBRE, new { @class = "col-md-2 control-label" })
+                                <div class="col-md-10">
+                                    @Html.TextBoxFor(model => model.INSTRUCTOR_NOMBRE, new { @class = "form-control" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.INSTRUCTOR_ACREDITACION, new { @class = "col-md-3 control-label" })
+                                <div class="col-md-9">
+                                    @Html.TextBoxFor(model => model.INSTRUCTOR_ACREDITACION, new { @class = "form-control" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.FECHA_INSTRUCTOR_ACRED, new { @class = "col-md-3 control-label" })
+                                <div class="col-md-9">
+                                    @Html.TextBoxFor(model => model.FECHA_INSTRUCTOR_ACRED, new { @class = "form-control" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </fieldset>
+
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder"><strong>Datos CIAC:</strong></legend>
+
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.AEROCLUB_NOMBRE, new { @class = "col-md-2 control-label" })
+                                <div class="col-md-10">
+                                    @Html.TextBoxFor(model => model.AEROCLUB_NOMBRE, new { @class = "form-control" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.AEROCLUB_DEPARTAMENTO, new { @class = "col-md-3 control-label" })
+                                <div class="col-md-9">
+                                    @Html.TextBoxFor(model => model.AEROCLUB_DEPARTAMENTO, new { @class = "form-control" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.AEROCLUB_PROVINCIA, new { @class = "col-md-3 control-label" })
+                                <div class="col-md-9">
+                                    @Html.TextBoxFor(model => model.AEROCLUB_PROVINCIA, new { @class = "form-control" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.AEROCLUB_DISTRITO, new { @class = "col-md-3 control-label" })
+                                <div class="col-md-9">
+                                    @Html.TextBoxFor(model => model.AEROCLUB_DISTRITO, new { @class = "form-control" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </fieldset>
+
+</form>
+                <div class="row">
+                    <div class="col-sm-12 col-md-12">
+                        <div id="divErrorOperador" class="alert alert-warning alert-dismissible" style="display: none">
+                            <strong>No se puede grabar</strong>
+                            <ul id="ulListaErrorOperador"></ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button type="button" class="btn btn-primary btn-sm" id="btnRegistrarOperador">Guardar</button>
+                <button type="button" class="btn btn-default btn-sm" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>
+

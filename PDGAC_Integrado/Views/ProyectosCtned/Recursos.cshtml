@@ -1,0 +1,260 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades
+@model T_GENM_PROYECTO_CTNED
+
+<style>
+    .k-dropdown {
+        width: 100%;
+    }
+
+    .k-combobox {
+        width: 100%;
+    }
+
+    @@media (min-width: 1002px) 
+    {
+        .modal-md {
+            width: 750px;
+        }
+    }
+    
+</style>
+
+<div class="modal-dialog modal-md">
+    <div class="modal-content">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title">
+                Participantes: @Model.TITULO
+            </h4>
+        </div>
+
+        <div class="modal-body">
+            <div class="row form-horizontal">
+                <div class="col-md-12">
+                    <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaError"></ul>
+                    </div>
+                </div>
+            </div>
+            <fieldset class="dhhBorder">
+                <legend class="dhhBorder">Datos Generales</legend>
+                <form id="ajax-submit-1">
+                    <div class="form-group">
+                        <label class="control-label">Trabajador</label>
+                        <div class="row">
+                            <div class="col-md-7">
+                                @Html.DropDownList("ID_TRABAJADOR", new SelectList(ViewBag.Trabajadores, "ID_TRABAJADOR", "NOMBRE_COMPLETO"), "", new { @class = "form-control" })
+                            </div>
+                            <div class="col-md-3">
+                                <select class="form-control" id="tipo">
+                                    @foreach (var item in (List<string>)ViewBag.Tipos)
+                                    {
+                                        <option value="@item">@item.ToUpper()</option>
+                                    }
+                                </select>
+                            </div>
+                            <div class="col-md-2">
+                                <button type="submit" class="btn btn-success">Agregar</button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </fieldset>
+
+            <div id="gridContainerRecurso"></div>
+
+            <div class="well well-sm margin-top-sm" style="margin-bottom:0">
+                <h5><b>Leyenda tipo:</b></h5>
+                <ul>
+                    <li><b>Autor</b>: Permisos para modificar el proyecto y sus actividades.</li>
+                    <li><b>Editor</b>: Permisos para editar las actividades del proyecto.</li>
+                    <li><b>Observador</b>: Permisos para ver el proyecto y sus actividades.</li>
+                    <li><b>Evaluador</b>: Permisos para supervisar de progreso del proyecto.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function getRecursos() {
+        $("#gridContainerRecurso").html("");
+        var dataSource = new kendo.data.DataSource({
+            transport: {
+                read: {
+                    type: "POST",
+                    url: "@Url.Action("GetRecursos")",
+                    contentType: "application/json",
+                    dataType: 'json'
+                },
+                parameterMap: function (options, operation) {
+                    return JSON.stringify({
+                        ID_PROYECTO_CTNED: "@Model.ID_PROYECTO_CTNED",
+                        page: options.page,
+                        pageSize: options.pageSize
+                    });
+                }
+            },
+            schema: {
+                data: "data",
+                total: "total",
+                type: 'json',
+                model: {
+                    fields: {
+                        ID_RECURSO_CTNED: { type: "int" },
+                        ID_PROYECTO_CTNED: { type: "int" },
+                        ID_TRABAJADOR: { type: "int" },
+                        TRABAJADOR: { type: "string" },
+                        TIPO: { type: "string" },
+                        FEC_REG: { type: "date" }
+                    }
+                }
+            },
+            pageSize: 5,
+            serverPaging: true,
+            serverFiltering: true,
+            serverSorting: true
+        });
+
+        var grid = $("#gridContainerRecurso").kendoGrid({
+            dataSource: dataSource,
+            selectable: "single",
+            scrollable: true,
+            pageable: true,
+            columns: [
+                {
+                    field: "ID_RECURSO_CTNED",
+                    title: "ID_RECURSO_CTNED",
+                    hidden: true
+                }, {
+                    field: "TIPO",
+                    title: "TIPO",
+                    template: "<span class='badge badge-light text-uppercase'>#=TIPO#</span>",
+                    width: 120
+                }, {
+                    field: "ID_TRABAJADOR",
+                    title: "ID_TRABAJADOR",
+                    hidden: true
+                }, {
+                    field: "TRABAJADOR",
+                    title: "TRABAJADOR",
+                    flex: 1
+                }, {
+                    field: "FEC_REG",
+                    title: "FECHA",
+                    format: "{0:dd/MM/yyyy}",
+                    width: 90
+                }, {
+                    title: "<div align=center>ACCIONES</div>",
+                    template: "<div align=center> " +
+                              "<a class='btn btn-danger k-grid-EliminarRecurso' data-toggle='tooltip' data-placement='bottom' title='Eliminar Participante'><span class='fa fa-trash'></span></a> " +
+                              "</div>",
+                    width: 120
+                }]
+        }).data("kendoGrid");
+
+        $("#gridContainerRecurso").on("click", ".k-grid-EliminarRecurso", function (e) {
+            e.preventDefault();
+            var grid = $("#gridContainerRecurso").data("kendoGrid");
+            var dataItem = grid.dataItem($(e.currentTarget).closest("tr"));
+
+            var res = confirm("El item se borrará definitivamente, ¿continuar?");
+            if (res) {
+                $.ajax({
+                    url: '@Url.Action("EliminarRecurso")',
+                    type: 'POST',
+                    data: { id: dataItem.ID_RECURSO_CTNED },
+                    beforeSend: function () {
+                        bloquoteObject();
+                    },
+                    success: function (data) {
+                        desbloqObject();
+                        $("#gridContainerRecurso").data('kendoGrid').dataSource.page(1);
+                        $("#gridContainerRecurso").data('kendoGrid').refresh();
+                    }
+                });
+            }
+        });
+    }
+
+    $("#ID_TRABAJADOR").kendoComboBox({
+        placeholder: "[SELECCIONE]",
+        dataTextField: "text",
+        dataValueField: "value",
+        filter: "contains",
+        change: function () {
+            var cmb = this;
+            if (cmb.selectedIndex < 0) {
+                cmb.value('');
+            }
+        },
+    });
+
+    getRecursos();
+
+    $("#ajax-submit-1").submit(function (e) {
+        e.preventDefault();
+        if (validDatos()) {
+            var oGenmRecursoGantt = {
+                ID_PROYECTO_CTNED: "@Model.ID_PROYECTO_CTNED",
+                ID_TRABAJADOR: $("#ID_TRABAJADOR").val(),
+                TIPO: $("#tipo").val()
+            }
+            $.ajax({
+                datatype: 'json',
+                contentType: "application/json",
+                url: '@Url.Action("SaveRecurso")',
+                type: 'POST',
+                data: JSON.stringify(oGenmRecursoGantt),
+                beforeSend: function () {
+                    bloquoteObject();
+                },
+                success: function (data) {
+
+                    if (!data.rpta) {
+                        errorAddModelo("divError", "ulListaError", data.errores);
+                    } else {
+                        $("#gridContainerRecurso").data('kendoGrid').dataSource.page(1);
+                        $("#gridContainerRecurso").data('kendoGrid').refresh();
+                    }
+
+                    desbloqObject();
+
+                }
+            }).fail(function (jqxhr, textStatus, error) {
+                var err = textStatus + ', ' + error;
+                console.log("Request Failed: " + err);
+                desbloqObject();
+            });
+        }
+    });
+
+    function validDatos() {
+        $(".valError").removeClass("valError");
+        var objData = [];
+        var flg = true;
+
+        if ($("#ID_TRABAJADOR").data("kendoComboBox").value() == null || $("#ID_TRABAJADOR").data("kendoComboBox").value() == "") {
+            flg = false;
+            $('[aria-owns="ID_TRABAJADOR_listbox"]').parents("span").addClass("valError");
+            objData.push({ "ID_TRABAJADOR": [{ ErrorMessage: "Debe seleccionar un responsable" }] })
+        }
+
+        if (flg) {
+            $("#divError").hide();
+        }
+        else {
+            $("#divError").html('<strong>No se puede grabar</strong><ul id="ulListaError"></ul>');
+            errorAddJS("divError", "ulListaError", objData)
+        }
+
+        return flg;
+    }
+</script>

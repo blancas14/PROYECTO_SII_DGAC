@@ -1,0 +1,94 @@
+﻿@model Entidades.T_MAE_MARCADOR_ASISTENCIA
+
+<script src="~/Content/Scripts/Base/MarcadorAsistencia/js_MarcadorAsistencia.js" type="text/javascript"></script>
+
+@using (Html.BeginForm("frmSaveMarcadorAsistencia"))
+{
+    @Html.HiddenFor(m => m.XID_MARCADOR_ASISTENCIA)
+
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header-primary" style="cursor:pointer;">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                <h4 class="modal-title">
+                    <strong>
+                        @if (String.IsNullOrEmpty(Model.XID_MARCADOR_ASISTENCIA))
+                        {
+                            <text>Nuevo Marcador</text>
+                        }
+                        else
+                        {
+                            <text>Editar Marcador</text>
+                        }
+                    </strong>
+                </h4>
+            </div>
+            <div class="modal-body">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder"><strong>Datos Generales</strong></legend>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="DESCRIPCION" class="asterisco">Nombre</label>
+                                @Html.TextBoxFor(m => m.DESCRIPCION, new { @class = "form-control text-none", placeholder = "NOMBRE", maxlength = "300" })
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="NUMERO" class="asterisco">Número Disp.</label>
+                                @Html.TextBoxFor(m => m.NUMERO, new { @class = "form-control input-val-number", placeholder = "NÚMERO DISP.", maxlength = "3" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="DIRECCION_IP" class="asterisco">Dirección IP</label>
+                                @Html.TextBoxFor(m => m.DIRECCION_IP, new { @class = "form-control text-none", placeholder = "DIRECCIÓN IP", maxlength = "15" })
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="PUERTO" class="asterisco">Puerto</label>
+                                @Html.TextBoxFor(m => m.PUERTO, new { @class = "form-control input-val-number", placeholder = "PUERTO", maxlength = "4" })
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="PASSWORD" class="asterisco">Contraseña</label>
+                                @Html.PasswordFor(m => m.PASSWORD, new { @class = "form-control input-val-number", placeholder = "Contraseña", maxlength = "100" })
+                            </div>
+                        </div>
+                    </div>
+
+                    @if (String.IsNullOrEmpty(Model.XID_MARCADOR_ASISTENCIA))
+                    {
+                        @Html.HiddenFor(m => m.FLG_ESTADO)
+                    }
+                    else
+                    {
+                        <div class="form-group">
+                            <label for="FLG_ESTADO">Estado</label>
+                            <div class="checkbox">
+                                <label>
+                                    @Html.CheckBoxFor(m => m.FLG_ESTADO, true) Activo
+                                </label>
+                            </div>
+                        </div>
+                    }
+                </fieldset>
+                <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaError"></ul>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="submit" class="btn btn-primary">Guardar</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+}

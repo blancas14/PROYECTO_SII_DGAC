@@ -1,0 +1,74 @@
+﻿@using Entidades;
+@model Entidades.T_GENM_CERTIFICACION
+
+@{
+    ViewBag.Title = ".:Repositorio de Certificaciones:.";
+}
+
+<script src="~/Content/Scripts/jquery.fileDownload.js"></script>
+<script src="~/Content/Scripts/Base/ProcesoCerti/js_IndexRepo.js"></script>
+
+<link href="~/Content/EstiloParqueAereo.css" rel="stylesheet" />
+
+<div class="row" style="padding-top:0px;">
+    <div class="contornoPA">
+
+        <div class="panel panel-primary">
+
+            <div class="panel-heading">
+                <i class="fa fa-tasks fa"></i> <b>LISTADO DE CERTIFICACIONES</b>
+            </div>
+
+            <div class="panel-body">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder"><strong>Criterios de Búsqueda</strong></legend>
+                    <div class="form-horizontal">
+                        <div class="form-group">
+                            <label class="col-md-3 col-lg-2 control-label" for="lbl_Infractor">Fase del Proceso :</label>
+                            <div class="col-md-5 col-lg-4">
+                                @Html.DropDownListFor(model => model.XID_FASE_CERTIFICACION, new SelectList(Model.l_GENM_FASE_CERTIFICACION, "XID_FASE_CERTIFICACION", "DESCRIPCION"), "", new { @class = "form-control", @id = "XID_FASE_CERTIFICACION" })
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-md-3 col-lg-2 control-label" for="lbl_TipoInfractor">Razon Social :</label>
+                            <div class="col-md-9 col-lg-8">
+                                <input type="text" id="filtro_Razon_Social" name="filtro_Razon_Social" class="form-control" placeholder="Búsqueda por Razón Social" maxlength=200 autocomplete="off" />
+                            </div>
+                        </div>
+                        <div class="text-center">
+                            <button type="button"
+                                    class="btn btn-primary btn-sm"
+                                    name="btnBuscarEmpresa"
+                                    id="btnBuscarEmpresa">
+                                <span class="glyphicon glyphicon-search"></span>&nbsp;Buscar
+                            </button>
+
+                            <button type="button"
+                                    class="btn btn-default btn-sm"
+                                    name="btnLimpiar"
+                                    id="btnLimpiar">
+                                <span class="glyphicon glyphicon-refresh"></span>&nbsp;Limpiar
+                            </button>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <p>
+                    <button type="button"
+                            class="btn btn-primary btn-sm"
+                            data-url="@Url.Action("Repositorio", "ProcesoCerti", new { })"
+                            name="btnRepositorioCerti"
+                            id="btnRepositorioCerti">
+                        <span class="fa fa-folder-o"></span>&nbsp;&nbsp;<strong>REPOSITORIO DE CERTIFICACIÓN</strong>
+                    </button>
+                </p>
+
+                <div id="gridProcesoCerti"></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

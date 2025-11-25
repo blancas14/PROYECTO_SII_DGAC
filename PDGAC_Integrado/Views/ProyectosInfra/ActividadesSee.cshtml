@@ -1,0 +1,264 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades;
+@model T_GENM_CONSOLIDADO_PI
+
+@{
+    ViewBag.Title = "Index";
+}
+<script src="~/Content/Scripts/Base/ActividadesPI/kendo.messages.es-ES.min.js"></script>
+<style>
+    .k-dropdown {
+        width: 100%;
+    }
+
+    .k-combobox {
+        width: 100%;
+    }
+
+    /*center treelist cell content vertically*/
+    .k-gantt .k-treelist td {
+        vertical-align: middle;
+    }
+
+    /*hide the resource labels, as they are present in the task template*/
+    .k-gantt .k-resource {
+        display: none;
+    }
+
+    /*style the task template*/
+    .k-task-template {
+        height: 100%;
+        padding: 0 !important;
+    }
+
+    .template {
+        height: 100%;
+        overflow: hidden;
+    }
+
+    .resource-img {
+        float: left;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        margin: 8px;
+    }
+
+    .wrapper {
+        padding: 8px;
+        color: #fff;
+    }
+
+    .k-task-template .wrapper > * {
+        display: block;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .title {
+        font-weight: bold;
+        font-size: 13px;
+    }
+
+    .resource {
+        text-transform: uppercase;
+        font-size: 9px;
+        margin-top: .5em;
+    }
+
+    .progress {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 0%;
+        height: 4px;
+        background: rgba(0, 0, 0, .3);
+    }
+</style>
+<br />
+@Html.HiddenFor(model => model.ID_CONSOLIDADO_PI)
+@Html.HiddenFor(model => model.VERSION, new { id = "ULTIMA_VERSION" })
+<div class="row">
+    <div class="panel panel-primary">
+        <div class="panel-heading">
+            <h3 class="panel-title">
+                <i class="fa fa-file-excel-o"></i>
+                Gestión de Proyectos de Infraestructura
+            </h3>
+        </div>
+        <div class="panel-body">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="well well-sm">
+                        <h4 style="font-weight:700">@Model.NOMBRE</h4>
+                        <p>
+                            @Model.DESCRIPCION
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6">
+                    <p id="divControles">
+                        <button class=" btn btn-primary" id="btnVerActividad"><span class="fa fa-eye"></span> Ver Actividad</button>
+                    </p>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.VERSION, new { @class = "control-label col-md-4" })
+                        <div class="col-md-4">
+                            @Html.DropDownListFor(model => model.VERSION, new SelectList(ViewBag.Versiones), new { id = "DDL_VERSION" })
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-2 text-right">
+                    <a href="@Url.Action("IndexSee")" class=" btn btn-default"><span class="glyphicon glyphicon-remove"></span> Cancelar</a>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="col-lg-12">
+                    <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaError"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script id="task-template" type="text/x-kendo-template">
+            <div> #= title # </div>
+            <div>
+                Start at #: start.toLocaleTimeString() #
+                <br />
+                End at #: end.toLocaleTimeString() #
+            </div>
+        </script>
+
+        <div id="gantt"></div>
+    </div>
+</div>
+
+
+<script>
+    $(function (e) {
+        cargarGanttProyecto();
+
+        $("#DDL_VERSION").kendoComboBox({
+            placeholder: "[SELECCIONE]",
+            dataTextField: "text",
+            dataValueField: "value",
+            change: function () {
+                var cmb = this;
+                if (cmb.selectedIndex < 0) {
+                    cmb.value('');
+                }
+
+                var gantt = $("#gantt").data("kendoGantt");
+                gantt.dataSource.read();
+            }
+        }).data("kendoComboBox").input.attr("readonly", "readonly");
+
+        $("#btnVerActividad").click(function () {
+
+            var gantt = $("#gantt").data("kendoGantt");
+            var selection = gantt.select();
+
+            if (!selection.length) {
+                bootbox.alert("Seleccione un registro de la tabla");
+            }
+            else {
+                var dataItem = gantt.dataItem(selection);
+                var url = '@Url.Action("VerActividad")?ID_ACTIVIDAD_PI=' + dataItem.id + '&ID_CONSOLIDADO_PI=@Model.ID_CONSOLIDADO_PI&VERSION=@Model.VERSION';
+                var divModal = $(this).attr('data-div');
+                var divContenedor = $(this).attr('data-contenedor');
+
+                var seccionModal = ".seccionModal";
+                var seccionContenedor = ".contenedor";
+
+                if (divModal) {
+                    seccionModal = "#" + divModal;
+                }
+
+                if (divContenedor) {
+                    seccionContenedor = "#" + divContenedor;
+                }
+
+                $.ajax({
+                    url: url,
+                    beforeSend: function () {
+                        bloquoteObject();
+                    },
+                    success: function (data) {
+                        desbloqObject();
+                        $(seccionModal).html(data);
+                        $(seccionContenedor).modal('show');
+                    }
+                });
+            }
+        });
+    });
+
+    function cargarGanttProyecto() {
+
+        $("#gantt").html('');
+
+        var dataSource = new kendo.data.GanttDataSource({
+            transport: {
+                read: {
+                    url: "@Url.Action("ListarActividades", new { ID_CONSOLIDADO_PI = Model.ID_CONSOLIDADO_PI })",
+                    dataType: "json"
+                },
+                parameterMap: function (data, type) {
+                    return {
+                        VERSION: $('#DDL_VERSION').val()
+                    };
+                }
+            },
+            schema: {
+                model: {
+                    id: "id",
+                    fields: {
+                        id: { from: "ID", type: "number" },
+                        orderId: { from: "OrderID", type: "number", validation: { required: true } },
+                        parentId: { from: "ParentID", type: "number", validation: { required: true } },
+                        start: { from: "Start", type: "date" },
+                        end: { from: "End", type: "date" },
+                        title: { from: "Title", defaultValue: "", type: "string" },
+                        percentComplete: { from: "PercentComplete", type: "number" },
+                        summary: { from: "Summary" },
+                        expanded: { from: "Expanded" },
+                        ESTADO: { from: "ESTADO" }
+                    }
+                }
+            }
+        });
+
+        $("#gantt").kendoGantt({
+            dataSource: dataSource,
+            columns: [
+                //{ field: "NIVEL", title: "N°", width: 40 },
+                //{ field: "MACROREGION", title: "MACROREGIÓN", width: 100 },
+                //{ field: "REGION", title: "REGIÓN", width: 100 },
+                { field: "ESTADO", title: "EST.", width: 100 },
+                { field: "title", title: "ACTIVIDAD", width: 200 },
+                { field: "start", title: "INICIO", format: "{0:dd/MM/yyyy}", width: 100 },
+                { field: "end", title: "FIN", format: "{0:dd/MM/yyyy}", width: 100 }
+            ],
+            views: [
+                { type: "day" },
+                { type: "week" },
+                { type: "month" },
+                {
+                    type: "year",
+                    yearHeaderTemplate: "#=kendo.toString(start, 'yyyy')#",
+                    selected: true
+                }
+            ],
+            editable : false
+        });
+
+
+    }
+</script>

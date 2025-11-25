@@ -1,0 +1,269 @@
+﻿@model Entidades.T_GENM_INFORME_OACI
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var o_Genm_Trabajador = (Entidades.T_GENM_TRABAJADOR)ViewBag.ObjTrabajador;
+}
+
+<link href="~/Content/StyleDGAC.css" rel="stylesheet" />
+<script src="~/Content/Scripts/Base/BandejaInformeOACI/js_InformeOACI.js" type="text/javascript"></script>
+
+<style>
+    .k-grid-header thead th {
+        font-weight: bold !important;
+        text-align: center !important;
+    }
+
+    .k-grid-content .k-state-selected {
+        font-weight: bold;
+        color: #337ab7 !important;
+        background: white;
+    }
+
+    .k-grid-content tr:hover {
+        color: black;
+        font-weight: bold;
+    }
+
+    .cumplido {
+        background-color: #92D050 !important;
+    }
+</style>
+
+@using (Html.BeginForm("frmSaveInformeOACI"))
+{
+    @Html.HiddenFor(model => model.XID_INFORME_OACI)
+    @Html.HiddenFor(model => model.XID_TRABAJADOR)
+    @Html.HiddenFor(model => model.XID_CARGO_DGAC)
+    @Html.HiddenFor(model => model.XID_DIRECCION_MTC_RRHH)
+    @Html.HiddenFor(model => model.XID_COORDINACION_TECNICA_RRHH)
+    @Html.HiddenFor(model => model.COD_PER_CAS_AEREO)
+    @Html.HiddenFor(model => model.XFECHA_INFORME_INICIO)
+    @Html.HiddenFor(model => model.XFECHA_INFORME_FINAL)
+    @Html.HiddenFor(model => model.DESC_DIRECCION_MTC)
+    @Html.HiddenFor(model => model.DESC_COORDINACION)
+    @Html.HiddenFor(model => model.DESC_CARGO_DGAC)
+    @Html.HiddenFor(model => model.DESC_MES)
+    @Html.HiddenFor(model => model.DESC_ANIO)
+    @Html.HiddenFor(model => model.ID_TIPO_CARGO_DGAC)
+    @Html.HiddenFor(model => model.ID_SEGUIMIENTO_OACI)
+
+    <br />
+
+    <div class="panel panel-primary">
+        <div class="panel-heading">
+            <h3 class="panel-title">
+                <i class="fa fa-tasks fa"></i> <strong>Informe OACI</strong>
+            </h3>
+        </div>
+        <div class="panel-body">
+            <div class="panel panel-info">
+                <div class="panel-heading">
+                    <h3 class="panel-title fw-semibold">
+                        <i class="fa fa-address-card-o"></i> Datos del Personal
+                    </h3>
+                    <span class="pull-right clickable"><i class="glyphicon glyphicon-chevron-up"></i></span>
+                </div>
+                <div class="panel-body">
+                    <div class="form-horizontal">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label class="col-md-4 control-label">Nombres</label>
+                                    <div class="col-md-8">
+                                        <p class="form-control-static">@o_Genm_Trabajador.NOMBRES</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label class="col-md-4 control-label">Apellido Paterno</label>
+                                    <div class="col-md-8">
+                                        <p class="form-control-static">@o_Genm_Trabajador.APELLIDO_PATERNO</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label class="col-md-4 control-label">Apellido Materno</label>
+                                    <div class="col-md-8">
+                                        <p class="form-control-static">@o_Genm_Trabajador.APELLIDO_MATERNO</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label class="col-md-4 control-label">Dirección MTC</label>
+                                    <div class="col-md-8">
+                                        <p class="form-control-static">@o_Genm_Trabajador.DESC_DIRECCION_MTC</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label class="col-md-4 control-label">Coordinación Técnica</label>
+                                    <div class="col-md-8">
+                                        <p class="form-control-static">@o_Genm_Trabajador.DESC_COORDINACION_MTC</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel panel-info">
+                <div class="panel-heading">
+                    <h3 class="panel-title fw-semibold">
+                        <i class="fa fa-tasks"></i> Datos del Puesto
+                    </h3>
+                    <span class="pull-right clickable"><i class="glyphicon glyphicon-chevron-up"></i></span>
+                </div>
+                <div class="panel-body">
+                    <div class="form-horizontal">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label class="col-md-4 control-label">Cargo</label>
+                                    <div class="col-md-8">
+                                        <p class="form-control-static">@Model.DESC_CARGO_DGAC</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="form-group">
+                                    <label class="col-md-2 control-label">Actividades y/o Servicios</label>
+                                    <div class="col-md-10">
+                                        <ul class="list-unstyled">
+                                            @foreach (var o_Gend_Actividad_Cargo in (IEnumerable<Entidades.T_GEND_ACTIVIDAD_CARGO>)ViewBag.SelCargoActividad)
+                                            {
+                                                <li>@(o_Gend_Actividad_Cargo.NRO_ACTIVIDAD). @o_Gend_Actividad_Cargo.DESCRIPCION</li>
+                                            }
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel panel-info">
+                <div class="panel-heading">
+                    <h3 class="panel-title fw-semibold">
+                        <i class="fa fa-calendar"></i> Datos del Informe
+                    </h3>
+                    <span class="pull-right clickable"><i class="glyphicon glyphicon-chevron-up"></i></span>
+                </div>
+                <div class="panel-body">
+                    <div class="form-horizontal">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label for="ID_MES" class="col-md-4 control-label asterisco">Mes</label>
+                                    <div class="col-md-8">
+                                        @if (!String.IsNullOrEmpty(Model.XID_INFORME_OACI))
+                                        {
+                                            @Html.HiddenFor(model => model.ID_MES)
+                                            <p class="form-control-static">@Model.DESC_MES</p>
+                                        }
+                                        else
+                                        {
+                                            @Html.DropDownListFor(model => model.ID_MES, new SelectList(ViewBag.SelMes, "ID_MES", "DESCRIPCION"), new { @class = "form-control" })
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="form-group">
+                                    <label class="col-md-2 control-label asterisco">Fecha</label>
+                                    <div class="col-md-10">
+                                        <p class="form-control-static">
+                                            <span data-for="XFECHA_INFORME_INICIO">@Model.XFECHA_INFORME_INICIO</span>
+                                            - 
+                                            <span data-for="XFECHA_INFORME_FINAL">@Model.XFECHA_INFORME_FINAL</span>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel panel-info">
+                <div class="panel-heading">
+                    <h3 class="panel-title fw-semibold">
+                        <i class="fa fa-book"></i> Datos de la Actividad
+                    </h3>
+                    <span class="pull-right clickable"><i class="glyphicon glyphicon-chevron-up"></i></span>
+                </div>
+                <div class="panel-body">
+                    <div class="ui-toolbar">
+                        @if (String.IsNullOrEmpty(Model.XID_INFORME_OACI))
+                        {
+                            <button type="button" class="btn btn-primary" id="addInformeOaci"><i class="fa fa-plus"></i> Agregar Actividad</button>
+                        }
+                        else
+                        {
+                            if (Model.ID_SEGUIMIENTO_OACI == (int)EnumSeguimientoOaci.Por_Enviar)
+                            {
+                                <button data-url="@Url.Action("ActividadInforme", new { XID_INFORME_OACI = Model.XID_INFORME_OACI })" type="button" class="btn btn-primary modalMTC">
+                                    <i class="fa fa-plus"></i> Agregar Actividad
+                                </button>
+                            }
+                            <button data-url="@Url.Action("XlsReportActividadInforme", new { XID_INFORME_OACI = Model.XID_INFORME_OACI })" type="button" class="btn btn-success downloadMTC">
+                                <i class="fa fa-file-excel-o"></i> Reporte Actividades
+                            </button>
+                        }
+                    </div>
+
+                    <div id="gridActividadInforme" class="mb-1"></div>
+
+                    <a href="#demo" data-toggle="collapse" class="fw-semibold">Ver Leyenda</a>
+                    <p></p>
+                    <div id="demo" class="collapse in">
+                        <div class="d-flex">
+                            <div class="d-flex align-items-center">
+                                <span class="dot dot-success dot-xl cumplido"></span> <strong>Cumplido</strong>
+                            </div>
+                            <div class="d-flex align-items-center">
+                                <span class="dot dot-warning dot-xl"></span> <strong>En proceso</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                <strong>No se puede grabar</strong>
+                <ul id="ulListaError"></ul>
+            </div>
+        </div>
+        <div class="panel-footer">
+            @switch ((EnumInformeOaci)Model.ID_PERFIL_INFORME_OACI)
+            {
+                case EnumInformeOaci.ADMIN:
+                    <a href="@Url.Action("Index")" class="btn btn-default"><i class="fa fa-arrow-left"></i> Regresar</a>
+                    break;
+                case EnumInformeOaci.USER:
+                    <a href="@Url.Action("IndexUser")" class="btn btn-default"><i class="fa fa-arrow-left"></i> Regresar</a>
+                    break;
+                case EnumInformeOaci.COORDINADOR:
+                    <a href="@Url.Action("IndexCT")" class="btn btn-default"><i class="fa fa-arrow-left"></i> Regresar</a>
+                    break;
+                case EnumInformeOaci.DIRECTOR:
+                    <a href="@Url.Action("IndexDL")" class="btn btn-default"><i class="fa fa-arrow-left"></i> Regresar</a>
+                    break;
+                default:
+                    break;
+            }
+            @if (Model.ID_SEGUIMIENTO_OACI == (int)EnumSeguimientoOaci.Por_Enviar)
+            {
+                <button type="submit" class="btn btn-primary pull-right"><i class="fa fa-save"></i> Enviar Informe</button>
+            }
+        </div>
+    </div>
+}

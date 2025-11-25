@@ -1,0 +1,121 @@
+﻿@model Entidades.T_MAE_PREGUNTA_RPAS_PVE
+
+<script src="~/Content/Scripts/Base/PveBancoPreguntaRPAS/js_PreguntaRPASPve.js" type="text/javascript"></script>
+
+@using (Html.BeginForm("frmSavePreguntaRPASPve"))
+{
+    @Html.HiddenFor(m => m.XID_PREGUNTA_RPAS_PVE)
+    @Html.HiddenFor(m => m.COD_PREGUNTA_RPAS)
+
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header-primary" style="cursor:pointer;">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                <h4 class="modal-title">
+                    <strong>
+                        @if (String.IsNullOrEmpty(Model.XID_PREGUNTA_RPAS_PVE))
+                        {
+                            <text>Nueva Pregunta - RPAS</text>
+                        }
+                        else
+                        {
+                            <text>Editar Pregunta - RPAS</text>
+                        }
+                    </strong>
+                </h4>
+            </div>
+            <div class="modal-body">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder"><strong>Datos Generales</strong></legend>
+                    @if (!String.IsNullOrEmpty(Model.XID_PREGUNTA_RPAS_PVE))
+                    {
+                        <div class="form-group">
+                            <label for="COD_PREGUNTA">Código</label>
+                            <p class="form-control-static">@Html.DisplayFor(m => m.COD_PREGUNTA_RPAS)</p>
+                        </div>
+                    }
+                    <div class="form-group">
+                        <label for="XID_TEMA_RPAS_PVE" class="asterisco">Tema</label>
+                        @Html.DropDownListFor(m => m.XID_TEMA_RPAS_PVE, new SelectList(ViewBag.SelTemaRPASPve, "XID_TEMA_RPAS_PVE", "DESCRIPCION"), "", new { @class = "form-control", placeholder = "-- SELECCIONE --" })
+                    </div>
+                    <div class="form-group">
+                        <label for="ID_TIPO_PREGUNTA_PVE" class="asterisco">Tipo de Pregunta</label>
+                        <div class="radio">
+                            <label class="radio-inline">
+                                @Html.RadioButtonFor(m => m.ID_TIPO_PREGUNTA_PVE, 1, new { @checked = "checked" }) OPCIÓN ÚNICA
+                            </label>
+                            <label class="radio-inline">
+                                @Html.RadioButtonFor(m => m.ID_TIPO_PREGUNTA_PVE, 2) VERDADERO/FALSO
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="DESCRIPCION" class="asterisco">Pregunta</label>
+                        @Html.TextAreaFor(m => m.DESCRIPCION, new { @class = "form-control text-none", placeholder = "PREGUNTA", rows = "5", maxlength = "4000" })
+                    </div>
+                    <div class="well well-sm collapse @(Model.ID_TIPO_PREGUNTA_PVE <= (int)EnumTipoPreguntaPve.OpcionUnica ? "in" : "")" id="opcionUnica">
+                        <div class="form-group">
+                            <label for="OPCION_A" class="asterisco">Opción A</label>
+                            @Html.TextAreaFor(m => m.OPCION_A, new { @class = "form-control text-none", placeholder = "OPCIÓN A", rows = "3", maxlength = "4000" })
+                        </div>
+                        <div class="form-group">
+                            <label for="OPCION_B" class="asterisco">Opción B</label>
+                            @Html.TextAreaFor(m => m.OPCION_B, new { @class = "form-control text-none", placeholder = "OPCIÓN B", rows = "3", maxlength = "4000" })
+                        </div>
+                        <div class="form-group">
+                            <label for="OPCION_C" class="asterisco">Opción C</label>
+                            @Html.TextAreaFor(m => m.OPCION_C, new { @class = "form-control text-none", placeholder = "OPCIÓN C", rows = "3", maxlength = "4000" })
+                        </div>
+                        <div class="form-group">
+                            <label for="OPCION_D">Opción D</label>
+                            @Html.TextAreaFor(m => m.OPCION_D, new { @class = "form-control text-none", placeholder = "OPCIÓN D", rows = "3", maxlength = "4000" })
+                        </div>
+                        <div class="form-group">
+                            <label for="RPTA_CORRECTA_1" class="asterisco">Respuesta</label>
+                            <select class="form-control" id="RPTA_CORRECTA_1" name="RPTA_CORRECTA_1" data-ref="RPTA_CORRECTA">
+                                <option value="">-- SELECCIONE --</option>
+                                <option value="A" @(Model.RPTA_CORRECTA == "A" ? "selected" : "")>A</option>
+                                <option value="B" @(Model.RPTA_CORRECTA == "B" ? "selected" : "")>B</option>
+                                <option value="C" @(Model.RPTA_CORRECTA == "C" ? "selected" : "")>C</option>
+                                <option value="D" @(Model.RPTA_CORRECTA == "D" ? "selected" : "")>D</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="well well-sm collapse @(Model.ID_TIPO_PREGUNTA_PVE == 2 ? "in" : "")" id="dicotomica">
+                        <div class="form-group">
+                            <label for="RPTA_CORRECTA_2" class="asterisco">Respuesta</label>
+                            <select class="form-control" id="RPTA_CORRECTA_2" name="RPTA_CORRECTA_2" data-ref="RPTA_CORRECTA">
+                                <option value="">-- SELECCIONE --</option>
+                                <option value="V" @(Model.RPTA_CORRECTA == "V" ? "selected" : "")>V (Cierto)</option>
+                                <option value="F" @(Model.RPTA_CORRECTA == "F" ? "selected" : "")>F (Falso)</option>
+                            </select>
+                        </div>
+                    </div>
+                    @if (String.IsNullOrEmpty(Model.XID_PREGUNTA_RPAS_PVE))
+                    {
+                        @Html.HiddenFor(m => m.FLG_ESTADO)
+                    }
+                    else
+                    {
+                        <div class="form-group">
+                            <label for="FLG_ESTADO">Estado</label>
+                            <div class="checkbox">
+                                <label>
+                                    @Html.CheckBoxFor(m => m.FLG_ESTADO, true) Activo
+                                </label>
+                            </div>
+                        </div>
+                    }
+                </fieldset>
+                <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaError"></ul>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="submit" class="btn btn-primary">Guardar</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+}

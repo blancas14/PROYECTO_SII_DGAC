@@ -1,0 +1,202 @@
+﻿@using UtilFactoria
+@using Entidades
+
+@model T_GENM_VIGILANCIA_RBS
+@{
+    ViewBag.Title = "GraficoConstgatacion";
+}
+
+
+<link href="https://fonts.googleapis.com/css?family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link href="~/Content/EstiloSSP.css" rel="stylesheet" />
+
+<style>
+    .fw-semibold {
+        font-weight: bolder;
+    }
+
+    .chart-wrapper {
+        height: 500px;
+        background: #fff;
+        /*margin: 20px auto;*/
+    }
+
+    .k-combobox {
+        width: 100%;
+    }
+
+    .nav-tabs {
+        cursor: pointer;
+    }
+
+        .nav-tabs > li.active > a, .nav-tabs > li.active > a:focus, .nav-tabs > li.active > a:hover {
+            color: #337ab7;
+            cursor: default;
+            background-color: #fff;
+            border-bottom: 4px solid;
+        }
+
+    .fa-x {
+        font-size: 1.5em;
+        margin-top: 7px;
+    }
+
+    .mitabla {
+        border-collapse: collapse;
+        width: 100%;
+        border: 0.5px solid black;
+        font-family: Arial Narrow;
+        letter-spacing: 0.0625em;
+        /*font-size: 14px;*/
+    }
+
+        .mitabla th {
+            /*background-color: whitesmoke;*/
+            font-weight: bold;
+            /*font-family: Arial;*/
+            padding: 5px;
+            border: 0.5px solid black;
+        }
+
+        .mitabla td {
+            padding: 5px;
+            border: 0.5px solid black;
+        }
+
+    .centrado {
+        text-align: center;
+    }
+
+    .derecha {
+        text-align: right;
+    }
+
+    .negrita {
+        font-weight: bold;
+    }
+
+    .color-white {
+        color: white;
+    }
+
+    #nivelDiv {
+        position: relative;
+        display: inline-block;
+        margin-top: 20px;
+    }
+
+    .custom-badge-large {
+        background-color: #337ab7;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 5px;
+        font-size: 24px;
+        font-weight: bold;
+    }
+
+    .header-nivel-1 {
+        background-color: #8497B0;
+    }
+
+    .header-nivel-2 {
+        background-color: #548235;
+    }
+
+    .header-nivel-3 {
+        background-color: #BF8F00;
+    }
+
+    .header-nivel-4 {
+        background-color: #C9C9C9;
+    }
+
+    .header-nivel-5 {
+        background-color: #305496;
+    }
+
+    .header-nivel-6 {
+        background-color: #DDEBF7;
+    }
+</style>
+
+
+<script src="~/Content/Scripts/Base/BandejaRBS/js_GraficoConstatacion.js"></script>
+
+
+<div class="panel panel-primary boxes">
+    <div class="panel-heading clearfix fuente">
+        <i class="fa fa-tasks fa"></i>
+        <b>Libro 05 - Gráfico de Constataciones </b>
+    </div>
+    <div class="panel-body fuente">
+        @Html.HiddenFor(model => model.XID_VIGILANCIA_RBS)
+
+        
+        <ul class="nav nav-tabs" id="tabs">
+            <li id="tab1" class="active">
+                <a data-url="@Url.Action("GraficoConstatacion", "BandejaRBS", new { Index = Model.XID_VIGILANCIA_RBS })" data-toggle="tab">
+                    <p class="list-group-item-text text-center">
+                        <strong>
+                            <span class="visible-lg visible-md">Gráfico</span>
+                            <span class="fa fa-user-circle-o fa-x"></span>&nbsp;&nbsp;
+                        </strong>
+                    </p>
+                </a>
+            </li>
+        </ul>
+
+
+
+        <div class="tab-content">
+
+            <div class="tab-pane fade in active">
+
+                <div class="row">
+                    <div class="col-md-6" id="divChart">
+                        <div class="well well-sm">
+                            <p class="fw-semibold">Análisis Por Estado de Implantación</p>
+                            <div id="chartEstado" class="chart-wrapper"></div>
+                        </div>
+                    </div>
+                    <div class="col-md-6" id="divChart">
+                        <div class="well well-sm">
+                            <p class="fw-semibold">Análisis Por Tipo Peligro</p>
+                            <div id="chartTipoPeligro" class="chart-wrapper"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-12" id="divChart">
+                        <div class="well well-sm">
+                            <p class="fw-semibold">Análisis Por Taxonomía de Peligro</p>
+                            <div id="chartPeligro" class="chart-wrapper"></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="row fuente">
+            <div class="col-sm-12 col-md-12">
+                <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaError"></ul>
+                </div>
+            </div>
+        </div>
+
+
+
+    </div>
+    <div class="panel-footer">
+        <div class="row">
+            <div class="col-sm-6" align="left">
+                <button type="button" class="btn btn-default" id="btnBack"><i class="fa fa-arrow-left"></i> <span class="hidden-xs">Regresar</span></button>
+            </div>
+
+        </div>
+    </div>
+</div>

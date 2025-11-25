@@ -1,0 +1,260 @@
+﻿@using Entidades
+@model Entidades.T_GEND_ACCESO_WWSS_SERVICE
+
+<link href="~/Content/css/jquery.dataTables.min.css" rel="stylesheet" />
+<script src="~/Content/Scripts/jquery.dataTables.min.js"></script>
+
+<script src="~/Content/Scripts/Base/ConsultaPide/js_IndexSUNARP.js"></script>
+
+<div class="row">
+    <div class="col-md-12">
+        <ul class="nav nav-tabs">
+            <li role="presentation" class="active"><a href="#RAZON_SOCIAL" role="tab" data-toggle="tab">PERSONAS JURIDICAS</a></li>
+            <li role="presentation"><a href="#TITULARIDAD" role="tab" data-toggle="tab">TITULARIDAD</a></li>
+            <li role="presentation"><a href="#VIGENCIA" role="tab" data-toggle="tab">VIGENCIA DE PODER</a></li>
+            <li role="presentation"><a href="#NAVES" role="tab" data-toggle="tab">NAVES Y AERONAVES</a></li>
+        </ul>
+        <div class="tab-content">
+            <div role="tabpanel" class="tab-pane active" id="RAZON_SOCIAL">
+                @*INICIO RAZON SOCIAL*@
+
+                @using (Ajax.BeginForm("ListarInformacionSUNARP_RS", "ConsultaPide", new AjaxOptions
+                {
+                    HttpMethod = "GET",
+                    InsertionMode = InsertionMode.Replace,
+                    UpdateTargetId = "div_InformacionSUNARPRS",
+                    OnBegin = "validaSearchFormSUNARP();",
+                    OnSuccess = "$.unblockUI();"
+                }))
+                {
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder">Consulta Personas Jurídicas</legend>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label class="control-label asterisco">Razón Social :</label>
+                                <div class="input-group">
+                                    @Html.TextBox("SUNARP_RAZON_SOCIAL", "", new { @class = "form-control",@minlength="3", @maxlength="50", @placeholder = "RAZON SOCIAL", @autocomplete = "off" })
+                                    <div class="input-group-btn" id="divSearch">
+                                        <button type="submit" class="btn btn-primary" title="CONSULTAR SUNARP - RAZON SOCIAL"><span class="glyphicon glyphicon-search"></span></button>
+                                        <button class="btn btn-default" type="button" id="btnResetSUNAR" title="NUEVA CONSULTA"><span class="glyphicon glyphicon-refresh"></span></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </fieldset>
+
+                }
+
+                <div class="div_info" id="div_InformacionSUNARPRS"></div>
+
+                @*FIN RAZON SOCIAL*@
+            </div>
+            <div role="tabpanel" class="tab-pane " id="TITULARIDAD">
+                
+                @*INICIO TITULARIDAD*@
+
+                @using (Ajax.BeginForm("ListarInformacionSUNARP_TITU", "ConsultaPide", new AjaxOptions
+                {
+                    HttpMethod = "GET",
+                    InsertionMode = InsertionMode.Replace,
+                    UpdateTargetId = "div_InformacionSUNARPTITU",
+                    OnBegin = "validaSearchFormSUNARPTITU();",
+                    OnSuccess = "$.unblockUI();"
+                }))
+                {
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder">Consulta de titularidad de dominio</legend>
+
+                        <div class="row" style="padding-bottom:10px;">
+                            <div class="col-md-4">
+                                <label class="control-label asterisco">Tipo de Participante :</label>
+                                <div class="input">
+                                    <select class="form-control" id="cbxTipoParticipante" name="cbxTipoParticipante">
+                                        <option value="">-SELECCIONE-</option>
+                                        <option value="N">NATURAL</option>
+                                        <option value="J">JURÍDICA</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row" id="div_PN" style="padding-bottom:10px; display:none;">
+                            <div class="col-md-4">
+                                <label class="control-label asterisco">Apellido Paterno :</label>
+                                <div class="input">
+                                    @Html.TextBox("TXT_APELLIDO_PATERNO", "", new { @class = "form-control", @minlength = "1", @maxlength = "50", @placeholder = "APELLIDO PATERNO", @autocomplete = "off" })
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="control-label asterisco">Apellido Materno :</label>
+                                <div class="input">
+                                    @Html.TextBox("TXT_APELLIDO_MATERNO", "", new { @class = "form-control", @minlength = "1", @maxlength = "50", @placeholder = "APELLIDO PATERNO", @autocomplete = "off" })
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="control-label asterisco">Nombre:</label>
+                                <div class="input">
+                                    @Html.TextBox("TXT_NOMBRE", "", new { @class = "form-control", @minlength = "1", @maxlength = "50", @placeholder = "NOMBRE", @autocomplete = "off" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row" id="div_PJ" style="padding-bottom:10px;display:none;">
+                            <div class="col-md-4">
+                                <label class="control-label asterisco">Razon Social :</label>
+                                <div class="input">
+                                    @Html.TextBox("TXT_RAZOM_SOCIAL", "", new { @class = "form-control", @minlength = "1", @maxlength = "50", @placeholder = "RAZON SOCIAL", @autocomplete = "off" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12" align="center">
+                                <button type="submit" class="btn btn-primary btn-sm" title="CONSULTAR TITULARIDAD">
+                                    <span class="fa fa-search"></span>&nbsp;BUSCAR
+                                </button>
+                                <button type="button"  class="btn btn-default btn-sm" id="BtnRefreshTitu" title="NUEVA CONSULTA">
+                                    <span class="fa fa-refresh"></span>&nbsp;LIMPIAR
+                                </button>
+                            </div>
+                        </div>
+
+                    </fieldset>
+
+                }
+
+                <div class="div_info" id="div_InformacionSUNARPTITU"></div>
+
+                @*FIN TITULARIDAD*@
+
+
+            </div>
+            <div role="tabpanel" class="tab-pane " id="VIGENCIA">
+                @*INICIO VIGENCIA*@
+
+                @using (Ajax.BeginForm("ListarInformacionSUNARP_VIGENCIA", "ConsultaPide", new AjaxOptions
+                {
+                    HttpMethod = "GET",
+                    InsertionMode = InsertionMode.Replace,
+                    UpdateTargetId = "div_InformacionSUNARPVigencia",
+                    OnBegin = "validaSearchFormSUNARPVigencia();",
+                    OnSuccess = "$.unblockUI();"
+                }))
+                {
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder">Vigencia de Poder / Consulta de Asientos</legend>
+
+                        @if (ViewBag.ListaZonaRegistral == null)
+                        {
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="alert alert-warning">
+                                        <strong>Consulta de zonas Registrales</strong>
+                                        @ViewBag.Error
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="row" style="padding-bottom:10px;">
+                                <div class="col-md-4">
+                                    <label class="control-label asterisco">Zona Registral :</label>
+                                    <div class="input">
+                                        <select class="form-control" id="cbxZonaRegistral" name="cbxZonaRegistral">
+                                            <option value="">-SELECCIONE-</option>
+                                            @foreach (var itemZona in ViewBag.ListaZonaRegistral)
+                                            {
+                                                var codigo = @itemZona.COD_ZONA + "|" + @itemZona.COD_OFICINA;
+                                                <option value="@codigo">@itemZona.DESCRIPCION</option>
+                                            }
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="control-label asterisco">N° Partida :</label>
+                                    <div class="input">
+                                        @Html.TextBox("TXT_NRO_PARTIDA", "", new { @class = "form-control" ,@data_valid="num",@maxlength="10"})
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="control-label asterisco">Area Registral :</label>
+                                    <div class="input">
+                                        <select class="form-control" id="cbxAreaRegistral" name="cbxAreaRegistral">
+                                            <option value="">-SELECCIONE-</option>
+                                            <option value="21000">Registro de Propiedad de Inmueble</option>
+                                            <option value="22000">Registro de Personas Jurídicas</option>
+                                            <option value="23000">Registro de Personas Naturales</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-12" align="center">
+                                    <button type="submit" class="btn btn-primary btn-sm" title="CONSULTA VIGENCIA DE PODER">
+                                        <span class="fa fa-search"></span>&nbsp;BUSCAR
+                                    </button>
+                                    <button type="button" class="btn btn-default btn-sm" id="BtnRefreshVigencia" title="NUEVA CONSULTA">
+                                        <span class="fa fa-refresh"></span>&nbsp;LIMPIAR
+                                    </button>
+                                </div>
+                            </div>
+                        }
+
+                        
+
+                    </fieldset>
+
+                }
+
+                <div class="div_info" id="div_InformacionSUNARPVigencia"></div>
+
+                @*FIN VIGENCIA*@
+            </div>
+            
+            <div role="tabpanel" class="tab-pane " id="NAVES">
+                @*INICIO NAVES*@
+
+                @using (Ajax.BeginForm("ListarInformacionSUNARP_NAVE", "ConsultaPide", new AjaxOptions
+                {
+                    HttpMethod = "GET",
+                    InsertionMode = InsertionMode.Replace,
+                    UpdateTargetId = "div_InformacionSUNARPNave",
+                    OnBegin = "validaSearchFormSUNARPNave();",
+                    OnSuccess = "$.unblockUI();"
+                }))
+                {
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder">Consulta de Naves / Aeronaves</legend>
+
+                        <div class="row" style="padding-bottom:10px;">
+                            <div class="col-md-4">
+                                <label class="control-label asterisco">Matrícula :</label>
+                                <div class="input">
+                                    @Html.TextBox("TXT_NAVE", "", new { @class = "form-control", @minlength = "1", @maxlength = "50", @placeholder = "AERONAVE", @autocomplete = "off" })
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-12" align="center">
+                                <button type="submit" class="btn btn-primary btn-sm" title="CONSULTAR AERONAVE">
+                                    <span class="fa fa-search"></span>&nbsp;BUSCAR
+                                </button>
+                                <button type="button" class="btn btn-default btn-sm" id="BtnRefreshNave" title="NUEVA CONSULTA">
+                                    <span class="fa fa-refresh"></span>&nbsp;LIMPIAR
+                                </button>
+                            </div>
+                        </div>
+
+                    </fieldset>
+
+                }
+
+                <div class="div_info" id="div_InformacionSUNARPNave"></div>
+
+                @*FIN NAVES*@
+            </div>
+        </div>
+    </div>
+</div>

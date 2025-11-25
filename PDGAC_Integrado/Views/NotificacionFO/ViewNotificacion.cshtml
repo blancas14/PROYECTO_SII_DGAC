@@ -1,0 +1,129 @@
+﻿@using Entidades
+@model Entidades.T_GENM_NOTIFICACION_RAI
+
+
+<style>
+    .bootbox .modal-header {
+        background-color: #d4edda;
+        color: #155724;
+        padding: 10px;
+        border-radius: 5px 5px 0 0;
+    }
+</style>
+
+<div id="panel-dialog" style="display:none;">
+    <div id="form-content">
+        <p>Debe formalizar el Plan de Acción RAI mediante el STD del MTC. ¿Lo ha realizado?</p>
+        @foreach (var notificacion in Model.l_T_Genm_Notificacion_Rai)
+        {
+            <div class="panel panel-default">
+                <div class="panel-body">
+                    @*<p><strong>Número y Fecha de Notificación:</strong> @notificacion.NUM_ANO_NOTI @notificacion.FECHA_NOTI</p>*@
+                    <p><strong>Número y Fecha del Plan Acción:</strong> @notificacion.NUM_ANO_NOTI @notificacion.FECHA_PLAN_ACCION</p>
+
+                    <button class="btn btn-success btn-si" data-id="@notificacion.XID_NOTIFICACION_RAI">Sí</button>
+                    @*<button class="btn btn-danger btn-no" data-id="@notificacion.XID_NOTIFICACION_RAI">No</button>*@
+                    <br />
+                    <div class="si-options" style="display:none; margin-top: 15px;">
+                        <label for="expediente-@notificacion.XID_NOTIFICACION_RAI">Ingrese el número de expediente del STD:</label>
+                        <input type="text" id="expediente-@notificacion.XID_NOTIFICACION_RAI" class="form-control" placeholder="E-123456-2025" autocomplete="off" />
+                        <br />
+                        <button class="btn btn-success guardar" data-id="@notificacion.XID_NOTIFICACION_RAI">Guardar Expediente</button>
+                    </div>
+                </div>
+                
+            </div>
+        }
+
+
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        
+        bootbox.dialog({
+            title: "<b>Aviso de Notificaciones</b>",
+            message: $("#panel-dialog").html(),
+            closeButton: false,
+            buttons: {
+                no: {
+                    label: '<i class="fa fa-times"></i> No',
+                    className: 'btn-danger',
+                    callback: function () {
+                        window.location.href = '/NotificacionFO/IndexUserRai';
+                    }
+                }
+            }
+        });
+
+        
+        $(document).on('click', '.btn-si', function () {
+            var panelBody = $(this).closest('.panel-body');
+            panelBody.find('.si-options').show();
+        });
+
+        $(document).on('click', '.btn-no', function () {
+            var panelBody = $(this).closest('.panel-body');
+            panelBody.find('.si-options').hide();
+        });
+
+        
+        $(document).on('click', '.guardar', function () {
+            var NUMERO_EXPEDIENTE = $(this).siblings('input').val().trim(); 
+            var XID_NOTIFICACION_RAI = $(this).data('id');
+
+            var regexExpediente = /^E-\d{6}-\d{4}$/;
+
+            if (!NUMERO_EXPEDIENTE) {
+                bootbox.alert("Por favor, ingrese el número de expediente del STD.");
+            } else if (!regexExpediente.test(NUMERO_EXPEDIENTE)) {
+                bootbox.alert("El número de expediente no tiene el formato válido. Debe comenzar con 'E-', seguido de 6 dígitos para el número y 4 dígitos para el año. Por ejemplo: 'E-123456-2024'.");
+            } else {
+
+                var o_Notificacion = {
+                    XID_NOTIFICACION_RAI: XID_NOTIFICACION_RAI,
+                    NUMERO_EXPEDIENTE: NUMERO_EXPEDIENTE
+                };
+
+                $.ajax({
+                    url: '/NotificacionFO/SaveExpediente',
+                    type: 'POST',
+                    contentType: 'application/json',
+                    dataType: 'json', 
+                    data: JSON.stringify(o_Notificacion),
+                    beforeSend: function () {
+                        bloquoteObject();
+                    },
+                    success: function (data) {
+                        if (!data.rpta) {
+                            bootbox.alert("Hubo un problema al guardar el expediente." + data.errores);
+                        } else {
+                            
+                            bootbox.alert({
+                                title: "Notificación de Formalización",
+                                message: '<h4 class="text-center">' +
+                                    '<i class="fa fa-check-circle-o fa-4x text-success"></i>' +
+                                    '<br /><br />Enviado exitosamente' +
+                                    '</h4>',
+                                callback: function () {
+                                    window.location.href = '/NotificacionFO/IndexUserRai';
+                                }
+                            });
+
+                        }
+                        desbloqObject();
+                    },
+                    error: function (xhr, textStatus, error) {
+                        var err = textStatus + ', ' + error;
+                        console.log("Hubo un problema al guardar el expediente: " + err);
+                        desbloqObject();
+                    }
+                });
+
+
+            }
+        });
+    });
+
+</script>

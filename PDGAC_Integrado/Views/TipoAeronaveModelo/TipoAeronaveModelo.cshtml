@@ -1,0 +1,86 @@
+﻿@using Entidades;
+@model Entidades.T_GEND_TP_AERO_MOD_MODELO_PA
+
+<script src="~/Content/Scripts/Base/TipoAeronaveModelo/js_TipoAeronaveModelo.js"></script>
+
+@Html.HiddenFor(model => model.ID_TP_AERO_MOD_MODELO_PA, new { id = "ID_TP_AERO_MOD_MODELO_PA" })
+@Html.HiddenFor(model => model.ID_USUARIO_REG)
+@Html.HiddenFor(model => model.ID_USUARIO_ACT)
+@Html.HiddenFor(model => model.FEC_ACT)
+@Html.HiddenFor(model => model.FEC_REG)
+@Html.HiddenFor(model => model.XID_TP_AERO_MOD_MODELO_PA, new { id = "XID_TP_AERO_MOD_MODELO_PA" })
+@Html.HiddenFor(model => model.XID_TIPO_AERONAVE_MODELO, new { id = "XID_TIPO_AERONAVE_MODELO" })
+
+
+<div class="modal-dialog">
+    <div class="modal-content" id="modalRegHelice">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="Prueba13">
+                <strong>
+                    @if (Model.XID_TIPO_AERONAVE_MODELO.Trim().Equals(string.Empty))
+                    { <text>Nuevo Tipo Aeronave Modelo</text> }
+                    else
+                    { <text>Editar Tipo Aeronave Modelo</text> }
+                </strong>
+            </h4>
+        </div>
+
+        <div class="modal-body">
+            <form class="form-horizontal">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder"><strong>Datos Generales:</strong></legend>
+                     <div class="form-group">
+                         <label class="col-md-3 col-xs-3 control-label">Aeronave</label>                            
+                         <div class="col-md-9 col-xs-9">
+                            @Html.TextBoxFor(model => model.DES_MODELO_AERONAVE, new { @class = "form-control", placeholder = "Ingrese la descripción", @maxlength = "100", @minlength = "3"})
+                         </div>
+                      </div>
+
+                     <div class="form-group">
+                        <label class="col-md-3 col-xs-3 control-label">Abreviatura</label>
+                        <div class="col-md-9 col-xs-9">
+                            @Html.TextBoxFor(model => model.DES_ABREVIACION, new { @class = "form-control", placeholder = "Ingrese la abreviación", @maxlength = "100", @minlength = "3" })
+                        </div>
+                     </div>
+
+                    @if (!Model.XID_TIPO_AERONAVE_MODELO.Trim().Equals(string.Empty))
+                    {
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.FLG_ESTADO, new { @class = "col-md-3 col-xs-3 control-label" })
+                            <div class="col-md-9 col-xs-9">
+                                @Html.CheckBoxFor(model => model.FLG_ESTADO)
+                            </div>
+                        </div>
+                    }
+
+
+
+                    @*<div class="form-group">
+                        <label class="col-md-3 col-xs-3 control-label">Modelo Tipo Aeronave</label>
+                        <div class="col-md-9 col-xs-9">
+                            @Html.ListBoxFor(model => model.XIDTIPOAERONAVEMODELO, new MultiSelectList(Model.T_MAE_MODELO_AERONAVE_PA_LIC, "XID_MODELO_AERON_PA_LIC", "DESCRIPCION"), new { @class = "form-control", @style = "width:100%" })
+                        </div>
+                    </div>*@
+                        
+                </fieldset>
+            </form>
+
+
+            <div class="col-sm-12 col-md-12">
+                <div id="divErrorTipoAeronaveModelo" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaErrorTipoAeronaveModelo"></ul>
+                </div>
+            </div>
+
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button type="button" class="btn btn-primary btn-sm" id="btnRegistrarTipoAeronaveModelo">Guardar</button>                 
+                <button type="button" class="btn btn-default btn-sm" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>
+

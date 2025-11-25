@@ -1,0 +1,130 @@
+﻿@using Entidades;
+
+@model T_GENM_NOTAM
+
+
+
+<script src="~/Content/Scripts/Base/Notam/js_addNotam.js"></script>
+
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header modal-header-primary" style="cursor: pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="Prueba13">
+                <strong>
+                    @if (Model.XID_NOTAM.Trim().Equals(string.Empty))
+                    {<i class="fa fa-pencil-square-o"></i><text>Registrar NOTAM</text> }
+                else
+                {<i class="fa fa-pencil-square-o"></i><text>Editar NOTAM @Model.NUMERO_GENERADO </text>}
+                </strong>
+            </h4>
+        </div>
+        @Html.HiddenFor(model => model.XID_NOTAM, new { @id = "XID_NOTAM" })
+
+        <div class="modal-body">
+            <div class="form-horizontal">
+
+                @{
+                    var dropdownAttributes = new Dictionary<string, object>
+                            {
+                        { "class", "form-control" }
+                    };
+
+                    if (!string.IsNullOrEmpty(Model.XID_NOTAM))
+                    {
+                        dropdownAttributes.Add("disabled", "disabled");
+                    }
+                }
+
+                <div class="form-group">
+                    <label class="col-md-3 col-sm-3 control-label asterisco">Aeropuerto</label>
+                    <div class="col-sm-9">
+                        @Html.DropDownListFor(model => model.ID_AERODROMO, new SelectList(Model.l_T_Mae_Aerodromo, "ID_AERODROMO", "DESC_IATA"), "", dropdownAttributes)
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="control-label col-md-3 col-sm-3 asterisco">Fecha Inicio:</label>
+                    <div class="col-md-3">
+                        <input type="text" class="form-control clsfechaI" id="txtFechaI" name="txtFechaI" autocomplete="off" value="@Model.FECHA_INICIO" />
+                    </div>
+                    <label class="col-md-3 col-sm-3 control-label asterisco">Hora Inicio:</label>
+                    <div class="col-md-3">
+                        @Html.TextBoxFor(model => model.HORA_INICIO, new { @class = "form-control kMaskedTextBox ", placeholder = "Hora UTC", @autocomplete = "off" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="col-md-3 col-sm-3 control-label asterisco">Fecha Fin:</label>
+                    <div class="col-md-3">
+                        <input type="text" class="form-control clsfechaF" id="txtFechaF" name="txtFechaF" autocomplete="off" value="@Model.FECHA_FIN" />
+                    </div>
+                    <label class="col-md-3 col-sm-3 control-label asterisco">Hora Fin:</label>
+                    <div class="col-md-3">
+                        @Html.TextBoxFor(model => model.HORA_FIN, new { @class = "form-control kMaskedTextBox ", placeholder = "Hora UTC", @autocomplete = "off" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="col-md-3 col-sm-3 control-label asterisco">Comentario</label>
+                    <div class="col-md-9 col-sm-9">
+                        @Html.TextAreaFor(model => model.COMENTARIO, new { @class = "form-control", @style = "width:100%; text-transform: none;", maxlength = "4000", rows = "4", onkeyup = "countChar(this, 4000)", @placeholder = "Ingrese un comentario", @autocomplete = "off" })
+                        <div><span class="char-num">4000</span> caracteres</div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="col-md-3 col-sm-3 control-label">Archivos</label>
+                    <div class="col-md-9 col-sm-9">
+                        @Html.TextBoxFor(model => model.file_archivo, new { type = "file", multiple = "multiple" })
+                        <span class="help-block">Archivos Permitidos (*.PDF, *JPG, *JPEG, *PNG – Tamaño hasta 5 MB).</span>
+                        <span class="help-block">Mantenga pulsado el botón Ctrl para seleccionar hasta 5 archivos.</span>
+                    </div>
+                </div>
+
+                @if (Model.l_T_Gend_Archivo_Notam.Count() > 0)
+                {
+                    <div class="form-group">
+                        <label class="col-md-3 col-sm-3 control-label"></label>
+                        <div class="col-md-9 col-sm-9">
+                            <p><strong>Archivos Subidos:</strong></p>
+                            <ul id="lista-archivos">
+                                @foreach (var item in Model.l_T_Gend_Archivo_Notam)
+                                {
+                                    <li id="@item.ID_ARCHIVO_NOTAM">
+                                        <a href="javascript:void(0)" onclick="descargarArchivo('@item.ID_ARCHIVO_NOTAM')">
+                                            <i class="fa fa-download"></i>
+                                            @item.DESCRIPCION
+                                            <i class="fa fa-close fa-lg text-danger" onclick="eliminarArchivo('@item.ID_ARCHIVO_NOTAM')"></i>
+                                        </a>
+                                    </li>
+                                }
+                            </ul>
+                        </div>
+                    </div>
+                }
+
+
+            </div>
+
+            <div class="row">
+                <div class="col-sm-12 col-md-12">
+                    <div id="divErrorMensaje" class="alert alert-warning alert-dismissible" style="display: none">
+                        <a href="#" class="close close-alert">×</a>
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaErrorMensaje"></ul>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button type="button" id="btnSaveNotam" class="btn btn-primary"><span class="glyphicon glyphicon-floppy-disk"></span> Guardar</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal"><span class="glyphicon glyphicon-ban-circle" aria-hidden="true"></span> Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>

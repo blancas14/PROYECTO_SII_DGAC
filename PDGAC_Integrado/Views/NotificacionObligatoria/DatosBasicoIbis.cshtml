@@ -1,0 +1,176 @@
+﻿@using UtilFactoria
+@using Entidades.Helpers
+@using Entidades
+@model T_GENM_DATOS_BASICO_NO
+
+@{
+    var matridisable = Model.FLG_MATRICULA_DGAC ? "disabled" : "";
+}
+<div class="panel panel-info boxes">
+    <div class="panel-heading">
+        <b><i class="fa fa-plane"></i> Datos Básico</b>
+    </div>
+    <div class="panel-body">
+        <div class="form-horizontal">
+            @Html.HiddenFor(model => model.XID_DATOS_BASICO_NO, new { @class = "form-control", @disabled = "disabled" })
+            @Html.HiddenFor(model => model.ID_AERONAVE_PA, new { @class = "form-control", @disabled = "disabled" })
+            <div class="col-md-12" style="display:none;">
+                @Html.CheckBoxFor(model => model.FLG_MATRICULA_DGAC, new { @class = "toggles" })
+            </div>
+            <fieldset class="dhhBorder">
+                <legend class="dhhBorder fuente"><strong>Datos de la Aeronave</strong></legend>
+
+                <div class="row">
+                    <div class="col-sm-8">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.MATRICULA, new { @class = "col-sm-2 control-label asterisco fuente" })
+                            @if (DataUtil.NullString(Model.XID_DATOS_BASICO_NO).Equals(string.Empty))
+                            {
+                                <div class="col-sm-10">
+                                    <div class="input-group">
+                                        @Html.TextBoxFor(model => model.MATRICULA, new { @class = "form-control fuente", @placeholder = "MATRÍCULA", @autocomplete = "off", @id = "MATRICULA", data_valid = "num_car" })
+                                        <div class="input-group-btn">
+                                            @*<button class="btn btn-primary" type="button" id="btnAddMatricula" title="Agregar Matrícula"><span class="glyphicon glyphicon-plus"></span>&nbsp;Agregar Matrícula</button>*@
+                                            <button class="btn btn-default" type="button" id="btnRefreshMatricula" title="Limpiar Matrícula" disabled><span class="glyphicon glyphicon-refresh"></span></button>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="col-sm-10">
+                                    <div class="input-group">
+                                        @Html.TextBoxFor(model => model.MATRICULA, new { @class = "form-control fuente", @placeholder = "MATRÍCULA", @autocomplete = "off", @id = "MATRICULA", data_valid = "num_car", @disabled = "disabled" })
+                                        <div class="input-group-btn">
+                                            @*<button class="btn btn-primary" type="button" id="btnAddMatricula" title="Agregar Matrícula"><span class="glyphicon glyphicon-plus"></span>&nbsp;Agregar Matrícula</button>*@
+                                            <button class="btn btn-default" type="button" id="btnRefreshMatricula" title="Limpiar Matrícula"><span class="glyphicon glyphicon-refresh"></span></button>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                            
+                        </div>
+                    </div>
+                    
+                    
+
+                    <div class="col-sm-8">
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label" for="N_MATRICULA"></label>
+                            <div class="col-sm-10">
+                                <p id="matTrue" style="color:green;font-weight: bold;display:none;">La matrícula pertenece al parque aéreo de la DGAC</p>
+                                <p id="matFalse" style="color:red;font-weight: bold;display:none;">La matrícula no pertenece al parque aéreo de la DGAC - ingrese su información</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label class="col-sm-4 control-label fuente">Marca Aeronave</label>
+                            <div class="col-sm-8">
+                                @Html.HiddenFor(model => model.XID_FABRICANTE_PA, new { @class = "form-control fuente", @autocomplete = "off", @disabled = "disabled" })
+                                <input type="text" id="DESC_FABRICANTE" name="DESC_FABRICANTE" class="form-control fuente" placeholder="MARCA" value="@Model.DESC_FABRICANTE" autocomplete="off" @matridisable />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label class="col-sm-4 control-label fuente">Tipo Aeronave</label>
+                            <div class="col-sm-8">
+                                @Html.HiddenFor(model => model.XID_MODELO_PA, new { @class = "form-control fuente", @autocomplete = "off", @disabled = "disabled" })
+                                <input type="text" id="DESC_MODELO" name="DESC_MODELO" class="form-control fuente" placeholder="TIPO AERONAVE" value="@Model.DESC_MODELO" autocomplete="off" @matridisable />                                
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.NRO_SERIE, new { @class = "col-sm-4 control-label fuente" })
+                            <div class="col-sm-8">
+                                <input type="text" id="NRO_SERIE" name="NRO_SERIE" class="form-control fuente" placeholder="SERIE" value="@Model.NRO_SERIE" autocomplete="off" @matridisable />
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-8">
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label fuente">Aeródromo de Origen o Partida</label>
+                            <div class="col-sm-10">
+                                @Html.DropDownListFor(model => model.ID_AERODROMO_ORIGEN, new SelectList(Model.T_MAE_AERODROMO, "ID_AERODROMO", "DESCRIPCION"), "", new { @class = "form-control fuente" })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-8">
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label asterisco fuente">Aeródromo de Arribo o Llegada</label>
+                            <div class="col-sm-10">
+                                @Html.DropDownListFor(model => model.ID_AERODROMO_DESTINO, new SelectList(Model.T_MAE_AERODROMO, "ID_AERODROMO", "DESCRIPCION"), "", new { @class = "form-control fuente" })
+                            </div>
+                        </div>
+                    </div>                    
+                </div>
+                
+            </fieldset>
+
+            <fieldset class="dhhBorder">
+                <legend class="dhhBorder fuente"><strong>Datos del Motor Afectado</strong></legend>
+                @Html.HiddenFor(model => model.o_T_GENM_DATOS_MOTOR_NO.XID_DATOS_MOTOR_NO, new { @class = "form-control", @disabled = "disabled" })
+
+                <div class="row">
+                    <div class="col-sm-4" style="display:none;">
+                        <div class="form-group">
+                            <label class="col-sm-4 control-label fuente">Serie</label>
+                            <div class="col-sm-8">
+                                @Html.TextBoxFor(model => model.o_T_GENM_DATOS_MOTOR_NO.NUMERO_SERIE, new { @class = "form-control fuente", @style = "width:100%", @autocomplete = "off", @placeholder = "SERIE" })
+                            </div>
+                        </div>
+                    </div>             
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label class="col-sm-4 control-label fuente">Marca</label>
+                            <div class="col-sm-8">
+                                @Html.TextBoxFor(model => model.o_T_GENM_DATOS_MOTOR_NO.DESC_FABRICANTE_MOT, new { @class = "form-control fuente", @style = "width:100%", @autocomplete = "off", @placeholder = "MARCA" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label class="col-sm-4 control-label fuente">Modelo</label>
+                            <div class="col-sm-8">
+                                @Html.TextBoxFor(model => model.o_T_GENM_DATOS_MOTOR_NO.DESC_MODELO_MOT, new { @class = "form-control fuente", @style = "width:100%", @autocomplete = "off", @placeholder = "MODELO" })
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </fieldset>
+            
+
+            <div class="row">
+                <div class="col-sm-12 col-md-12">
+                    <div id="divErrorAeronave" class="alert alert-warning alert-dismissible fuente" style="display: none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaErrorAeronave"></ul>
+                    </div>
+                </div>
+            </div>
+
+            @*<div class="row">
+                <div class="col-sm-12 col-md-12">
+                    <div id="gridDatosBasico">
+                    </div>
+                </div>
+            </div>*@
+
+        </div>
+    </div>
+</div>

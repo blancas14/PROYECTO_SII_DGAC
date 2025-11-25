@@ -1,0 +1,120 @@
+﻿@using PDGAC_Integrado.Helper
+@model IEnumerable<Entidades.T_GENM_CONTACTO_AUTORIZACION>
+
+<script src="~/Scripts/paginacionhandler.js"></script>
+<script src="~/Scripts/jquery.paginate.js"></script>
+<div class="row">
+    <div class="col-md-12">
+        <div>
+
+            <table class="table table-striped table-bordered table-hover table-condensed">
+                <thead class="small">
+                    <tr class="text-center">
+                        <th class="col-md-1 text-center">
+                            @Html.DisplayNameFor(model => model.NOMBRES_DESC)
+                        </th>
+                        <th class="col-md-1 text-center">
+                            @Html.DisplayNameFor(model => model.APELLIDOS)
+                        </th>
+                        <th class="col-md-1 text-center">
+                            @Html.DisplayNameFor(model => model.CARGO_DESCRIPCION)
+                        </th>
+                        <th class="col-md-1 text-center">
+                            @Html.DisplayNameFor(model => model.CORREO)
+                        </th>
+                        <th class="col-md-1 text-center">
+                            @Html.DisplayNameFor(model => model.TELEFONO)
+                        </th>
+                        <th class="col-md-1 text-center">
+                            @Html.DisplayNameFor(model => model.TELEFONO_ADICIONAL)
+                        </th>
+                        <th class="col-md-1 text-center">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.Count() > 0)
+                    {
+                        foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.NOMBRES)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.APELLIDOS)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.CARGO_DESCRIPCION)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.CORREO)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.TELEFONO)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.TELEFONO_ADICIONAL)
+                                </td>
+
+                                <td class="text-center">
+
+                                    <a data-url="@Url.Action("ContactoAutorizacion", "Contacto", new { Contacto = @item.XCONTACTO_AUTORIZACION, Id_Persona = " ", Id_Autorizacion = " " })" class="btn btn-default btn-xs modalMTC" href="#">
+                                        <span class="glyphicon glyphicon-pencil"></span>
+                                    </a>
+
+                                    <a class="btn btn-default btn-xs" href="#" onclick="EliminarContacto('@item.XCONTACTO_AUTORIZACION')">
+                                        <span class="glyphicon glyphicon-trash"></span>
+                                    </a>
+
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td class="text-left" colspan="7">No hay registros</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+            @if (Model != null && Model.Count() > 0)
+                {
+                    @Html.MTCPaginador(Model.ElementAt(0).CantRegxPag, Model.ElementAt(0).TotalVirtual, Model.ElementAt(0).Pagina, "otragrilla")
+                }
+            
+
+            <script>
+                function EliminarContacto(dato) {
+                    bootbox.confirm("¿Desea eliminar al contacto?", function (res) {
+                        if (res) {
+                            $.ajax({
+                                datatype: 'json',
+                                contentType: "application/json",
+                                url: '/Contacto/EliminaContactoAutorizacion',
+                                type: 'POST',
+                                data: JSON.stringify({ contacto: dato }),
+                                beforeSend: function () {
+                                },
+                                success: function (data) {
+                                    console.log(data);
+                                    if (!data.rpta) {
+                                    } else {
+                                        bootbox.alert("El contacto se elimino correctamente!");
+                                        $("#frmContactoAutorizacion").submit();
+                                    }
+                                }
+                            }).fail(function (jqxhr, textStatus, error) {
+                                var err = textStatus + ', ' + error;
+                                console.log("Request Failed: " + err);
+                                desbloqObject();
+                            });
+                        }
+                    });
+                }
+
+            </script>
+
+        </div>
+    </div>
+</div>

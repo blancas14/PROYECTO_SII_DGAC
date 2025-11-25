@@ -1,0 +1,112 @@
+﻿@using Entidades
+@model T_GENM_METRICA
+
+<link href="~/Content/EstiloLicencia.css" rel="stylesheet" />
+
+<script src="~/Content/Scripts/Base/Metrica/js_Logeo.js"></script>
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            <i class="fa fa-bars"></i> Logeos
+        </h3>
+    </div>
+    <div class="panel-body">
+        
+        <div class="form-horizontal">
+            <fieldset class="dhhBorder">
+                <legend class="dhhBorder">Criterios de Búsqueda</legend>
+                <div class="row">
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label class="control-label col-sm-4">Fecha Inicio</label>
+                            <div class="col-sm-8">
+                                <input id="txtFechaIni" name="txtFechaIni" type="text" class="form-control" value="@ViewBag.fecha1.ToString("dd/MM/yyyy")" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label class="control-label col-sm-4">Fecha Fin</label>
+                            <div class="col-sm-8">
+                                <input id="txtFechaFin" name="txtFechaFin" type="text" class="form-control" value="@ViewBag.fecha2.ToString("dd/MM/yyyy")" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label class="control-label col-sm-4">Periodo</label>
+                            <div class="col-sm-8">
+                                <select id="periodo" name="periodo" class="form-control">                                    
+                                    <option value="1">DIA</option>
+                                    <option value="2">MES</option>
+                                    <option value="3">AÑO</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <fieldset id="divDatosTanques" class="dhhBorder" data-checkbox="chDatosAdicional">
+                    <legend class="dhhBorder">
+                        @Html.CheckBox("chkDatosAdicional", false)
+                        <strong>Filtros Adicionales</strong>
+                    </legend>
+                    <div class="row">                        
+                        <div class="col-sm-4">
+                            <div class="form-group">
+                                <label class="control-label col-sm-4">@Html.CheckBox("chkFlgUsuario", false) Usuario Interno?</label>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-8">
+                            <div class="form-group">
+                                <label class="control-label col-sm-2">Usuario</label>
+                                <div class="col-sm-10">
+                                    @Html.ListBoxFor(model => model.l_Id_Usuarios, new MultiSelectList(Model.l_T_GENM_USUARIOS, "ID_USUARIO", "LOGIN"), new { @class = "form-control", @id = "l_Id_Usuarios" })
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </div>
+                </fieldset>
+
+
+
+                <div class="row">
+                    <div class="col-sm-12" style="text-align:center;">
+                        <div class="form-group">
+                            <div class="col-sm-12">
+                                <button id="btnGenerarGrafico" class="btn"><i class="fa fa-search"></i> Buscar</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+
+        <div class="col-sm-12 col-md-12">
+            <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                <strong>No se puede grabar</strong>
+                <ul id="ulListaError"></ul>
+            </div>
+        </div>
+
+        
+        <div class="row">
+            <div class="col-md-12">
+                <div id="btnExport" style="display:none;">
+                    <button class='export-pdf k-button'>Save as PDF</button>
+                </div>
+
+                <div id="gridGrafico" style="height: 600px;">
+
+                </div>
+            </div>
+
+        </div>
+        
+
+    </div>
+</div>

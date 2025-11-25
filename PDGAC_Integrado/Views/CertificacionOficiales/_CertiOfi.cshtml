@@ -1,0 +1,218 @@
+﻿@model Entidades.T_GENM_CERTIFICACION_OFICIALES
+
+<script src="~/Content/Scripts/Base/CertificacionOficiales/js_CertiOfi.js" type="text/javascript"></script>
+
+@using (Html.BeginForm("frmSaveCertificacionOficiales"))
+{
+    @Html.HiddenFor(m => m.XID_CERTIFICACION_OFICIALES)
+    @Html.HiddenFor(m => m.VIGENCIA)
+    @Html.HiddenFor(m => m.OBSERVACION)
+
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="@(String.IsNullOrEmpty(Model.XID_CERTIFICACION_OFICIALES) ? "modal-header-primary" : "modal-header-warning")" style="cursor:pointer;">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                <h4 class="modal-title text-center">
+                    <strong>Certificación de Oficiales</strong>
+                    <br /> @Model.RAZON_SOCIAL
+                    <br /> @Model.COD_CERTIFICACION_OFICIALES
+                </h4>
+            </div>
+            <div class="modal-body">
+                @if (!String.IsNullOrEmpty(Model.XID_CERTIFICACION_OFICIALES))
+                {
+                    <div class="well well-sm">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <h4><strong>ENVIADO</strong></h4>
+                                <p>@Model.XFEC_REG</p>
+                            </div>
+                            <div class="col-md-4">
+                                <h4><strong>PROCESADO</strong></h4>
+                                <p>@(String.IsNullOrEmpty(Model.XFEC_ACT) ? Model.DESC_ESTADO_CERTI_OFI : Model.XFEC_ACT)</p>
+                            </div>
+                            <div class="col-md-4">
+                                @switch ((UtilFactoria.EnumEstadoCertiOfi)Model.ID_ESTADO_CERTI_OFI)
+                                {
+                                    case UtilFactoria.EnumEstadoCertiOfi.Atendido:
+                                        <div>
+                                            <h4><strong>@Model.DESC_ESTADO_CERTI_OFI</strong></h4>
+                                            <p>VIGENCIA: @Model.XFECHA_EXPEDICION - @Model.XFECHA_VENCIMIENTO</p>
+                                        </div>
+                                        break;
+                                    case UtilFactoria.EnumEstadoCertiOfi.Rechazado:
+                                        <div>
+                                            <h4><strong>@Model.DESC_ESTADO_CERTI_OFI</strong></h4>
+                                            <p>@Model.OBSERVACION</p>
+                                        </div>
+                                        break;
+                                    default:
+                                        <div>
+                                            <h4><strong>RESPUESTA</strong></h4>
+                                            <p>@Model.DESC_ESTADO_CERTI_OFI</p>
+                                        </div>
+                                        break;
+                                }
+                            </div>
+                        </div>
+                    </div>
+                }
+
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder"><strong>Entrenamiento Práctico en el Trabajo</strong></legend>
+                    <div class="row">
+                        @if (String.IsNullOrEmpty(Model.XID_CERTIFICACION_OFICIALES))
+                        {
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label for="XID_RAP_CERTI_OFI" class="asterisco">RAP</label>
+                                    @Html.DropDownListFor(m => m.XID_RAP_CERTI_OFI, new SelectList(ViewBag.SelRapCertiOfi, "XID_RAP_CERTI_OFI", "DESCRIPCION"), "-- SELECCIONE --", new { @class = "form-control", placeholder = "-- RAP --" })
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="XID_HABILITACION_EPT" class="asterisco">Habilitación EPT</label>
+                                    @Html.ListBoxFor(m => m.XIDS_HABILITACION_EPT, new SelectList(ViewBag.SelHabilitacionEPT, "XID_HABILITACION_EPT", "DESCRIPCION", Model.XIDS_HABILITACION_EPT), new { @class = "form-control", placeholder = "-- HABILITACIóN EPT --" })
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label for="XID_CIUDAD" class="asterisco">Estación</label>
+                                    @Html.DropDownListFor(m => m.XID_CIUDAD, new SelectList(ViewBag.SelCiudad, "XCIUDAD", "DESCRIPCION"), "", new { @class = "form-control", placeholder = "-- ESTACIÓN --" })
+                                </div>
+                            </div>
+                        }
+                        else
+                        {
+                            @Html.HiddenFor(m => m.XID_RAP_CERTI_OFI)
+                            @Html.ListBoxFor(m => m.XIDS_HABILITACION_EPT, new SelectList(ViewBag.SelHabilitacionEPT, "XID_HABILITACION_EPT", "DESCRIPCION", Model.XIDS_HABILITACION_EPT), new { @class = "form-control", placeholder = "-- HABILITACIóN EPT --", style = "display: none" })
+                            @Html.HiddenFor(m => m.XID_CIUDAD)
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label for="XID_RAP_CERTI_OFI" class="asterisco">RAP</label>
+                                    <p class="form-control-static">@Model.DESC_RAP_CERTI_OFI</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="XID_HABILITACION_EPT" class="asterisco">Habilitación EPT</label>
+                                    <ul>
+                                        @foreach (var o_Gend_Certi_Ofi_Hab_EPT in Model.List_Certi_Ofi_Hab_EPT)
+                                        {
+                                            <li>@o_Gend_Certi_Ofi_Hab_EPT.DESC_HABILITACION_EPT</li>
+                                        }
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label for="XID_CIUDAD" class="asterisco">Estación</label>
+                                    <p class="form-control-static">@Model.DESC_CIUDAD</p>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </fieldset>
+
+                <div id="tabSaveCertiOfiPersonalSeg" data-target-error="divError2">
+                    @Html.HiddenFor(m => m.XID_CERTI_OFI_PERSONAL_SEG)
+
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder"><strong>Personal de Seguridad</strong></legend>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="ID_TIPO_DOCUMENTO" class="asterisco">Tipo Documento</label>
+                                    @Html.DropDownListFor(m => m.ID_TIPO_DOCUMENTO, new SelectList(ViewBag.SelTipoDocumento, "ID_TIPO_DOCUMENTO", "DESCRIPCION"), "-- SELECCIONE --", new { @class = "form-control", placeholder = "-- TIPO DOCUMENTO --" })
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="NUMERO_DOCUMENTO" class="asterisco">Numero Documento</label>
+                                    @Html.TextBoxFor(model => model.NUMERO_DOCUMENTO, new { @class = "form-control", placeholder = "NUMERO DOCUMENTO", maxlength = "15", disabled = true })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="APELLIDO_PATERNO" class="asterisco">Apellido Paterno</label>
+                                    @Html.TextBoxFor(model => model.APELLIDO_PATERNO, new { @class = "form-control input-val-name", placeholder = "APELLIDO PATERNO", maxlength = "100" })
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="APELLIDO_MATERNO" class="asterisco">Apellido Materno</label>
+                                    @Html.TextBoxFor(model => model.APELLIDO_MATERNO, new { @class = "form-control input-val-name", placeholder = "APELLIDO MATERNO", maxlength = "100" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="NOMBRES" class="asterisco">Nombres</label>
+                                    @Html.TextBoxFor(model => model.NOMBRES, new { @class = "form-control input-val-name", placeholder = "NOMBRES", maxlength = "100" })
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Renovación</label>
+                                    <div class="checkbox">
+                                        <label class="checkbox-inline">
+                                            @Html.CheckBoxFor(m => m.FLG_RENOVACION, false) Renovación
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="URL_ADJUNTO_CERTI_OFI" data-ref-for="XURL_ADJUNTO_CERTI_OFI" class="asterisco">Adjunto (.pdf)</label>
+                                    <div class="input-group">
+                                        @Html.TextBoxFor(m => m.URL_ADJUNTO_CERTI_OFI, new { @class = "form-control bg-white text-none", placeholder = "", @readonly = true })
+                                        <span class="input-group-btn">
+                                            <button type="button" class="btn btn-primary btn-file">
+                                                @Html.TextBoxFor(model => model.XURL_ADJUNTO_CERTI_OFI, new { @type = "file", accept = "application/pdf" })
+                                                <i class="glyphicon glyphicon-folder-open"></i><span class="hidden-xs">Examinar …</span>
+                                            </button>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <div class="ui-toolbar">
+                        <button type="button" class="btn btn-primary btn-outline save" title="GUARDAR"><span class="fa fa-save"></span></button>
+                        <button type="button" class="btn btn-primary btn-outline cancel" title="CANCELAR"><span class="fa fa-ban"></span></button>
+                    </div>
+
+                    <div id="divError2" class="alert alert-warning alert-dismissible" style="display:none;">
+                        <strong>No se pudo grabar</strong>
+                        <ul id="ulListaError"></ul>
+                    </div>
+                </div>
+
+                <div id="gridCertiOfiPersonalSeg" class="text-uppercase mb-1"></div>
+
+                <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaError"></ul>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="submit" class="btn btn-primary">Guardar</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+}
+
+<script id="itemTemplate" type="text/x-kendo-template">
+    <div class="d-flex justify-content-between align-items-center">
+        <span>#=DESCRIPCION#</span>
+        <span style="min-width: 50px; margin-left: 10px">#=VIGENCIA# años </span>
+    </div>
+</script>

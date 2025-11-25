@@ -1,0 +1,108 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades;
+@model T_GENM_PERSONA_NATURAL
+@{
+    ViewBag.Title = "Index";
+}
+
+
+<link href="~/Content/EstiloLicencia.css" rel="stylesheet" />
+
+<style>
+    thead th {
+        font-weight: bold !important;
+        text-align: center !important;
+    }
+</style>
+
+
+
+<script src="~/Content/Scripts/Base/PersonalSeguridad/js_Index.js"></script>
+
+
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            <i class="fa fa-tasks fa"></i>
+            Bandeja de Personal de Seguridad
+        </h3>
+    </div>
+    <div class="panel-body">
+
+        <div class="row">
+            <div class="col-sm-12">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder">Criterios de Búsqueda</legend>
+                    <div class="row">
+
+                        @if (Model.FLG_EMPRESA)
+                        {
+                            <div class="col-sm-4">
+                                <div class="form-group">
+                                    <label class="control-label" for="ID_PERSONA_JURIDICA">Empresa</label>
+                                    @Html.DropDownListFor(model => model.ID_PERSONA_JURIDICA, new SelectList(@ViewBag.PersonaJuridica, "ID_PERSONA_JURIDICA", "RAZON_SOCIAL"), "", new { @class = "form-control", @id = "txtPersonaJuridica" })
+                                </div>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="col-sm-4">
+                                <div class="form-group">
+                                    <label class="control-label" for="ID_PERSONA_JURIDICA">Empresa</label>
+                                    <p class="form-control-static">
+                                        @Model.RAZON_SOCIAL
+                                    </p>
+                                    <div style="display:none;">
+                                        @Html.DropDownListFor(model => model.ID_PERSONA_JURIDICA, new SelectList(@ViewBag.PersonaJuridica, "ID_PERSONA_JURIDICA", "RAZON_SOCIAL"), new { @class = "form-control", @id = "txtPersonaJuridica", disabled = "disabled" })
+                                    </div>
+
+                                </div>
+                            </div>
+                        }
+
+                        <div class="col-sm-4">
+                            <div class="form-group">
+                                <label class="control-label" for="NOMBRE">Nombre Completo</label>
+                                @Html.TextBoxFor(model => model.NOMBRE_COMPLETO, new { @class = "form-control", placeholder = "Ingrese Apeliidos y/o Nombres", @autocomplete = "off" })
+                            </div>
+                        </div>
+
+
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm-12" style="text-align:center;">
+                            <div class="form-group">
+                                <div class="col-sm-12">
+                                    <button id="btnBuscar" class="btn btn-primary"><i class="fa fa-search"></i> Buscar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm-12 col-md-12">
+                            <div id="divError" class="alert alert-warning alert-dismissible" style="display:none">
+                                <strong>No se puede grabar</strong>
+                                <ul id="ulListaError"></ul>
+                            </div>
+                        </div>
+                    </div>
+
+                </fieldset>
+            </div>
+
+        </div>
+
+
+
+        <fieldset class="dhhBorder">
+            <legend class="dhhBorder">Acciones</legend>
+            <button type="button" class="btn btn-primary" id="btnVerCertificado"><span class="glyphicon glyphicon-eye-open" aria-hidden="true"></span> Ver Certificado</button>
+            @*<button type="button" class="btn btn-success pull-right" id="btnExcelNotificacion"><i class="fa fa-file-excel-o"></i> Descargar Notificación</button>*@
+        </fieldset>
+
+        <div id="grid"></div>
+    </div>
+</div>

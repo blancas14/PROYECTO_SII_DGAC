@@ -1,0 +1,458 @@
+﻿@using UtilFactoria
+@using Entidades
+@model IEnumerable<Entidades.T_GENM_BANDEJA>
+@using System.Web.Mvc
+@{
+    ViewBag.Title = "Index";
+}
+
+<h2>ASIGNACION MASIVA DE INSPECTORES</h2>
+
+<div class="col-lg-12">
+    <div class="panel panel-primary">
+        <div class="panel-heading">
+            <i class="fa fa-tasks fa"></i>
+            Listado de Aeronaves
+        </div>
+
+        <div class="panel-body">
+            @using (Ajax.BeginForm(new AjaxOptions { HttpMethod = "GET", InsertionMode = InsertionMode.Replace, UpdateTargetId = "seccionDetalle" }))
+            {
+                <fieldset class="dhhBorder">
+                  <legend class="dhhBorder"><strong>Criterios de Búsqueda</strong></legend>
+                <div class="row">
+                   <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+                            <div class="col-sm-3 col-md-3">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="RAZON_SOCIAL">Razón Social</label>
+                                    <div class="col-xs-8">
+                                        @Html.TextBox("txtRazonSocial", "", new { @class = "form-control", data_valid = "" })
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-3 col-md-3">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="N_MATRICULA">Nº Matricula</label>
+                                    <div class="col-xs-8">
+                                        @Html.TextBox("txtMatricula", "", new { @class = "form-control", data_valid = "" })
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-3 col-md-3">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="N_SERIE">Nº Serie</label>
+                                    <div class="col-xs-8">
+                                        @Html.TextBox("txtSerie", "", new { @class = "form-control", data_valid = "" })
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button type="submit"
+                                    class="btn btn-default btn-sm"
+                                    name="btnBuscar" value="btnBuscar" id="btnBuscarAsignacionInspector">
+                                <span class="glyphicon glyphicon-search"></span>&nbsp;Buscar
+                            </button> &nbsp;&nbsp;
+
+                            <button id="btnLimpiarAsigInsp" type="button" class="btn btn-default btn-sm">Limpiar</button>
+
+                        </div>
+                    </div>  
+                    
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+                            <div class="col-sm-3 col-md-3">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="TIPO_AERONAVE">Tipo Aeronave</label>
+                                    <div class="col-xs-8">
+                                        @Html.DropDownList("filtro_Tipo_Aeronave", new SelectList(ViewBag.Listatipoaeronavepa, "XTIPOAERONAVEPA", "DESCRIPCION"), "[SELECCIONE]", new { id = "filtro_Tipo_Aeronave", @class = "form-control input-sm selectpicker" })
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-3 col-md-3">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="TIPO_SERVICIO">Tipo Servicio</label>
+                                    <div class="col-xs-8">
+                                        @Html.TextBox("filtro_Tipo_Servicio", "", new { @class = "form-control", style = "width: 220px;" })
+                                        @*Html.DropDownList("filtro_Tipo_Servicio", new SelectList(ViewBag.Listatiposerviciopa, "XTIPOSERVICIOPA", "DESCRIPCION"), "[SELECCIONE]", new { id = "filtro_Tipo_Servicio", @class = "form-control input-sm selectpicker" })*@
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-3 col-md-3">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="TIPO_ASIGNACION">Tipo Asignacion</label>
+                                    <div class="col-xs-8">
+                                        @Html.DropDownList("filtro_Tipo_Asignacion", new SelectList(ViewBag.Listatipoasignacion, "XTIPOASIGNACION", "DESCRIPCION"), "[SELECCIONE]", new { id = "filtro_Tipo_Asignacion", @class = "form-control input-sm selectpicker" })
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </fieldset>
+                
+          
+                <br/>
+            <div id="seccionDetalle">
+                @Html.Partial("_ListaAsignaInspectorPA", Model)
+            </div>
+            
+             <br />
+             <div id="EmpresaToolbar">
+               <button type="button" id="addAsigInspector" class="btn btn-primary btn-sm "
+                       data-url="@Url.Action("Inspector", "AsignaInspectorPA", new { IDASIGNAINSPECTOR = " " })">
+                   Asignar Inspector
+               </button>&nbsp;&nbsp;&nbsp;&nbsp;
+
+               <button id="btnReasignarInspeccion" type="button" class="btn btn-primary btn-sm">Reasignar Inspector</button>
+
+            </div>
+                
+            <div class="panel-body">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder"><strong>Leyenda</strong></legend>
+                    <div class="row" >
+
+                        <div class="col-sm-12 col-md-12">
+                            <div class="col-sm-4 col-md-4">
+                                <div class="form-group">
+                                    <div class="col-xs-2" style="background-color: lightseagreen; width: 40px; height: 30px"></div>
+                                    <label class="col-xs-10 control-label" style="font-size:17px">Inspector Asignado</label>
+                                </div>
+                            </div>
+                            <div class="col-sm-4 col-md-4">
+                                <div class="form-group">
+                                    <div class="col-xs-2" style="background-color: dodgerblue; width: 40px; height: 30px"></div>
+                                    <label class="col-xs-10 control-label" style="font-size:17px">Por Designar Inspector</label>
+                                </div>
+                            </div>
+
+
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+
+            }
+        </div>
+
+    </div>
+</div>
+
+
+
+
+
+<script>
+    $(document).ready(function () {
+
+        cargaTipoServicio();
+
+
+    });
+
+    var checkedIds = {};
+
+    //on click of the checkbox:
+    function selectRow() {
+        var checked = this.checked,
+        row = $(this).closest("tr"),
+        grid = $("#gridAsignaInspectorPA").data("kendoGrid"),
+        dataItem = grid.dataItem(row);
+
+
+        if (checked) {
+            //-select the row
+            row.addClass("k-state-selected");
+            checkedIds[dataItem.id] = { "IDAERONAVEPA": dataItem.XAERONAVE_PA, "ESTADOASIGNACION": dataItem.XTIPOASIGNACION, "ID_INSPECCION": dataItem.XINSPECCION, "CONTREGISTRO": dataItem.XCONTREGISTRO };
+
+        } else {
+            //-remove selection
+            delete checkedIds[dataItem.id];
+            row.removeClass("k-state-selected");
+        }
+    }
+
+    $("#btnBuscarAsignacionInspector").click(function () {
+
+        
+        checkedIds = {};
+
+        $(".k-state-selected input[type=checkbox]").each(function () {
+            if (typeof this.checked != "undefined") {
+                if (this.checked) {
+                    this.checked = false;
+                }
+            }
+        });
+        $(".k-state-selected").removeClass("k-state-selected");
+    });
+  
+    $("#btnLimpiarAsigInsp").click(function () {
+        $("#txtRazonSocial").val('');
+        $("#txtMatricula").val('');
+        $("#txtSerie").val('');
+        $("#filtro_Tipo_Aeronave").val('');
+        //$("#filtro_Tipo_Servicio").val('');
+        $("#filtro_Tipo_Asignacion").val('');
+        $("#filtro_Tipo_Servicio").data("kendoComboBox").value('');
+
+       
+        
+        checkedIds = {};
+
+        $(".k-state-selected input[type=checkbox]").each(function () {
+            if (typeof this.checked != "undefined") {
+                if (this.checked) {
+                    this.checked = false;
+                }
+            }
+        });
+        $(".k-state-selected").removeClass("k-state-selected");
+
+        cargarGridAsignaInspectorPA();
+    });
+   
+
+    $("#addAsigInspector").click(function () {
+        var grid = $("#gridAsignaInspectorPA").data("kendoGrid");
+        var selectedRowsIns = $(".k-state-selected", "#gridAsignaInspectorPA");
+
+        var selectedItem = grid.dataItem(selectedRowsIns[0]);
+
+        //var TIPOASIGNACION = selectedItem.XTIPOASIGNACION;
+        var ASIGNADO = 2;
+        var flag = 0;
+        //console.log(TIPOASIGNACION);
+
+
+        $.each(checkedIds, function (index, item) {
+
+            if (ASIGNADO == item.ESTADOASIGNACION)
+            {
+                flag = 1;
+            }
+            //console.log(ASIGNADO);
+            //console.log(item.ESTADOASIGNACION);
+            //console.log(ASIGNADO);
+        });
+        //console.log(flag);
+        
+        
+        
+        
+        if (selectedItem != undefined) {
+
+            if (flag == 0) {
+                //alert('11');
+
+                var url = $(this).attr('data-url');
+                var divModal = $(this).attr('data-div');
+                var divContenedor = $(this).attr('data-contenedor');
+
+                var seccionModal = ".seccionModal";
+                var seccionContenedor = ".contenedor";
+
+                if (divModal) {
+                    seccionModal = "#" + divModal;
+                }
+
+                if (divContenedor) {
+                    seccionContenedor = "#" + divContenedor;
+                }
+
+                $.ajax({
+                    url: url,
+                    beforeSend: function () {
+                        bloquoteObject();
+                    },
+                    success: function (data) {
+                        desbloqObject();
+                        $(seccionModal).html(data);
+                        $(seccionContenedor).modal('show');
+                    }
+                });
+            }
+            else {
+                bootbox.alert("Seleccione solo lo registros que faltan asignar inspector");
+            }
+
+            
+        }
+        else {
+            bootbox.alert("Seleccione un registro de la tabla");
+        }
+        
+    });
+
+
+    $("#btnReasignarInspeccion").bind("click", function () {
+
+        var grid = $("#gridAsignaInspectorPA").data("kendoGrid");
+        var selectedRows = $(".k-state-selected", "#gridAsignaInspectorPA");
+        var selectedItem = grid.dataItem(selectedRows[0]);
+
+        var NOASIGNADO = 1;
+        var INSPECCION = 1;
+        var flag = 0;
+        //console.log(TIPOASIGNACION);
+
+
+        $.each(checkedIds, function (index, item) {
+
+            if (NOASIGNADO == item.ESTADOASIGNACION) {
+                flag = 1;
+                
+            }
+            else if (INSPECCION == item.ID_INSPECCION)
+            {
+                flag = 1;
+            }
+            
+            console.log(NOASIGNADO);
+            console.log(item.ESTADOASIGNACION);
+            console.log(INSPECCION);
+            console.log(item.ID_INSPECCION);
+        });
+        console.log(flag);
+
+        
+        if (selectedItem != undefined) {
+            if (flag == 0) {
+                bootbox.confirm("¿Desea reasignar los inspectores de los registros seleccionados ?", function (res) {
+                    if (res) {
+
+                        var ListReasignarInspectores = [];
+                        $.each(checkedIds, function (index, item) {
+
+                            var T_GENM_ASIG_INSPECCION_PA = {
+                                ID_ASIG_INSPECCION_PA: 0,
+                                ID_AERONAVE_PA: 0,
+                                FECHA_ASIGNACION: null,
+                                OBSERVACION: 0,
+                                FLG_ESTADO: null,
+                                ID_USUARIO_REG: null,
+                                FEC_REG: null,
+                                ID_USUARIO_ACT: null,
+                                FEC_ACT: null,
+                                XIDASIGINSPECCIONPA: 0,
+                                XIDAERONAVEPA: item.IDAERONAVEPA
+                            }
+
+                            ListReasignarInspectores.push(T_GENM_ASIG_INSPECCION_PA);
+                        });
+                        console.log(ListReasignarInspectores);
+
+                        $.ajax({
+                            datatype: 'json',
+                            contentType: "application/json",
+                            url: '/AsignaInspectorPA/ReasignarInspeccion',
+                            type: 'POST',
+                            data: JSON.stringify({ objReasignarInspeccion: ListReasignarInspectores }),
+                            beforeSend: function () {
+                                bloquoteObject();
+                            },
+                            success: function (data) {
+
+                                console.log(data);
+                                if (!data.rpta) {
+                                    errorAddModelo("divError", "ulListaError", data.errores);
+                                } else {
+                                    cargarGridAsignaInspectorPA();
+                                    //window.location = data.url;
+                                }
+                                desbloqObject();
+
+                            }
+                        }).fail(function (jqxhr, textStatus, error) {
+                            var err = textStatus + ', ' + error;
+                            console.log("Request Failed: " + err);
+                            desbloqObject();
+                        });
+
+                    }
+                });
+            }
+            else {
+                bootbox.alert("Seleccione solo lo registros que tengan el estado de inspeccion pendiente para reasignar la inspección");
+            }
+        }
+        else {           
+            bootbox.alert("Seleccione un registro de la tabla");
+        }
+        
+    });
+
+
+   
+
+    
+
+    //on dataBound event restore previous selected rows:
+    /*function onDataBound(e) {
+        var view = this.dataSource.view();
+        for (var i = 0; i < view.length; i++) {
+            if (checkedIds[view[i].id]) {
+                this.tbody.find("tr[data-uid='" + view[i].uid + "']")
+                .addClass("k-state-selected")
+                .find(".checkbox")
+                .attr("checked", "checked");
+            }
+            
+
+        }
+    }
+    */
+
+    function cargaTipoServicio() {
+
+        $.ajax({
+            datatype: 'json',
+            url: '/AeronaveParteMensual/cargaTipoServicio',
+            type: 'POST',
+            beforeSend: function () {
+                // bloquoteModal('frmModCiudad');
+            },
+            success: function (JsonResponse) {
+
+                // desbloqModal('frmModCiudad');
+
+                $("#filtro_Tipo_Servicio").html('');
+
+                $("#filtro_Tipo_Servicio").kendoComboBox({
+                    placeholder: "[SELECCIONE]",
+                    dataTextField: "DESCRIPCION",
+                    dataValueField: "XTIPOSERVICIOPA",
+                    filter: "contains",
+                    dataSource: JsonResponse.l_Tiposerviciopa,
+                    change: function () {
+                        var cmb = this;
+                        //alert(cmb);
+                        // selectedIndex of -1 indicates custom value
+                        if (cmb.selectedIndex < 0) {
+                            cmb.value('');
+                        } /*else {
+                                onChangecb();
+                            }*/
+                    },
+
+                });
+
+                //console.log(JsonResponse.l_Tiposerviciopa);
+
+
+            }
+        }).fail(function (jqxhr, textStatus, error) {
+            var err = textStatus + ', ' + error;
+            console.log("Request Failed: " + err);
+        });
+    }
+   
+
+</script>

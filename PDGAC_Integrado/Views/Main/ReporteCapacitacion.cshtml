@@ -1,0 +1,261 @@
+﻿@using UtilFactoria;
+@using Entidades;
+@using Entidades.Helpers;
+@using UtilesWeb
+@using System.Web.Mvc
+@model T_GENM_USUARIO
+
+<script type="text/javascript" src="@Url.Content("~/Content/Scripts/Base/js_Main.js")"></script>
+
+@Html.Hidden("XID_DIRECCION_MTC", (object)ViewBag.XID_DIRECCION_MTC.ToString())
+@Html.Hidden("XID_COORDINACION_TECNICA", (object)ViewBag.XID_COORDINACION_TECNICA.ToString())
+
+<link href="~/Content/EstiloParqueAereo.css" rel="stylesheet" />
+
+<style>
+    .rotate {
+        /* Safari */
+        -webkit-transform: rotate(-90deg);
+        /* Firefox */
+        -moz-transform: rotate(-90deg);
+        /* IE */
+        -ms-transform: rotate(-90deg);
+        /* Opera */
+        -o-transform: rotate(-90deg);
+        /* Internet Explorer */
+        filter: progid:DXImageTransform.Microsoft.BasicImage(rotation=3);
+    }
+
+    .table_content td, th {
+        padding: 3px;
+    }
+    /*
+    tr:hover {
+        background-color: #e2e2e2;
+    }
+        */
+    .customer-photo{
+        display: inline-block;
+        width: 50px;
+        height: 55px;
+        border-radius: 50%;
+        background-size: 32px 35px;
+        background-position: center center;
+        vertical-align: middle;
+        line-height: 32px;
+        box-shadow: inset 0 0 1px #999, inset 0 0 10px rgba(0,0,0,.2);
+        margin-left: 5px;
+    }
+    .foto{
+        float:left;
+        vertical-align:middle;
+        padding-right:10px;
+    }
+    .text-content{
+        vertical-align:middle; 
+        display:block;
+        padding-top:5px;
+    }
+
+    tbody .tr_select {
+        background-color: #d3e0e9;
+    }
+    
+    .table-wrapper-scroll-y {
+        display: block;
+        /*max-height: 700px;*/
+        overflow-y: auto;
+        -ms-overflow-style: -ms-autohiding-scrollbar;
+    }
+    
+
+    .table-fixed thead td{
+        background-color:#d2d7de;
+    }
+
+    .table-fixed thead, .table-fixed tbody { display: block; }
+    .table-fixed tbody {
+        height: 350px;
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+
+    .td_nombre :hover {
+        cursor: -webkit-grab;
+    }
+
+    .ibox-tools {
+    display: block;
+    float: none;
+    margin-top: 0;
+    position: absolute;
+    top: 10px;
+    right: 30px;
+    padding: 0;
+    text-align: right;
+    cursor: pointer;
+}
+
+
+</style>
+
+<div class="row" style="padding-top:0px;">
+    <div class="contornoPA">
+        <div class="panel panel-primary">
+            <div class="panel-heading">
+                <i class="fa fa-tasks fa"></i>
+                CAPACITACIONES Y ESPECIALIZACIONES DE : @VariablesWeb.oT_Genm_Usuario.DE_COORDINACION_TECNICA_RRHH
+            </div>
+            <div class="panel-body">
+                <div class="row form-horizontal">
+                    <div class="col-md-12">
+                        <button title="VOLVER AL INICIO" class="btn btn-default" onclick="window.location.href='@Url.Action("Index","Main")'">
+                            <span class="fa fa-home fa-2x"></span>
+                        </button>
+                        <button title="ACTUALIZAR" id="btnCapacitaciones" class="btn btn-sm btn-primary pull-right">
+                            <span class="fa fa-refresh fa-2x"></span>
+                        </button>
+                        <p></p>
+                    </div>
+
+                    <div class="col-md-12">
+                        <div class="col-sm-12 col-md-12">
+                            <div id="divErrorReporte" class="alert alert-warning alert-dismissible" style="display: none">
+                                <strong>No se puede grabar</strong>
+                                <ul id="ulListaErrorReporte"></ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-12">
+                        <div align=left >
+                            <div id="div_Report">
+
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        $(window).load(function () {
+
+        });
+        fn_MostrarReporte();
+
+        $("#btnCapacitaciones").click(function () {
+            fn_MostrarReporte();
+        });
+
+        $('body').on('click', '.td_nombre', function () {
+            $('.table-fixed > tbody  > tr').each(function () {
+                $(this).css("background-color", "");
+                $(this).css("border", "");
+                
+            });
+            $(this).closest('tr').css("background-color", "#E9F7EF");
+            $(this).closest('tr').css("border", "2px solid #65C290");
+        });
+
+        /*
+        $('.td_nombre').on('click',function() {
+            evID = $(this).closest('tr').attr("val");
+            alert(evID);
+        });
+        */
+    });
+
+    function fn_MostrarReporte() {
+        $("#div_Report").html('');
+
+        if (validaReporte()) {
+            $.ajax({
+                datatype: 'json',
+                url: '/RptCapacitacionPersonal/RptConsolidadoCapacitacion',
+                type: 'POST',
+                contentType: "application/json",
+                data: JSON.stringify({
+                    XID_DIRECCION_MTC_RRHH: $.trim($("#XID_DIRECCION_MTC").val()),
+                    XID_COORDINACION_TECNICA_RRHH: $.trim($("#XID_COORDINACION_TECNICA").val())
+                }),
+                beforeSend: function () {
+                    $("#div_Report").html('<i class="fa fa-spinner fa-spin fa-2x fa-fw"></i><span>&nbsp;GENERANDO REPORTE...</span>');
+                    bloquoteObject();
+                },
+                success: function (data) {
+
+                    if (!data.rpta) {
+                        bootbox.alert(data.message);
+                    } else {
+                        $("#div_Report").html(data.Str);
+                        //$("#div_Report").show();
+                    }
+                    desbloqObject();
+                }
+            }).fail(function (jqxhr, textStatus, error) {
+                var err = textStatus + ', ' + error;
+                desbloqObject();
+            });
+        }
+
+    }
+
+    function validaReporte() {
+
+        $(".valError").removeClass("valError");
+        var objData = [];
+        var flg = true;
+
+        var Dir = $("#XID_DIRECCION_MTC").val();
+        var Coord = $("#XID_COORDINACION_TECNICA").val();
+
+        if ((Dir == null || Dir == "") && (Coord == null || Coord == "")) {
+            flg = false;
+        }
+
+        if (flg) {
+            $("#divErrorReporte").hide();
+        }
+        else {
+            $("#divErrorReporte").removeAttr("style");
+            $("#divErrorReporte").html('<strong>No es posible generar el reporte en estos momentos :(</strong>');
+        }
+
+        return flg;
+
+    }
+
+    function ViewLastCap(data) {
+        var url = '/ProgramaCapacitacion/DetalleCurso?XID_CAPACITACION_PERSONAL=' + data;
+        var divModal = $(this).attr('data-div');
+        var divContenedor = $(this).attr('data-contenedor');
+
+        var seccionModal = ".seccionModal";
+        var seccionContenedor = ".contenedor";
+
+        if (divModal) {
+            seccionModal = "#" + divModal;
+        }
+
+        if (divContenedor) {
+            seccionContenedor = "#" + divContenedor;
+        }
+
+        $.ajax({
+            url: url,
+            beforeSend: function () {
+                bloquoteObject();
+            },
+            success: function (data) {
+                desbloqObject();
+                $(seccionModal).html(data);
+                $(seccionContenedor).modal('show');
+            }
+        });
+    };
+</script>

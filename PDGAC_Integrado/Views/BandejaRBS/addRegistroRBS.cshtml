@@ -1,0 +1,140 @@
+﻿@using UtilFactoria;
+@using Entidades;
+@using Entidades.Helpers
+
+@model T_GENM_VIGILANCIA_RBS
+
+
+
+<script src="~/Content/Scripts/Base/BandejaRBS/js_AddRegistroRBS.js"></script>
+
+<style>
+    
+</style>
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header modal-header-primary" style="cursor: pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title"><i class="fa fa-pencil-square-o"></i>Registrar RBS</h4>
+        </div>
+        @Html.HiddenFor(model => model.XID_VIGILANCIA_RBS, new { @id = "XID_VIGILANCIA_RBS" })
+        
+        <div class="modal-body">
+            <div class="form-horizontal">
+
+                @{
+                    var dropdownAttributes = new Dictionary<string, object>
+                    {
+                        { "class", "form-control" }
+                    };
+
+                    if (!string.IsNullOrEmpty(Model.XID_VIGILANCIA_RBS))
+                    {
+                        dropdownAttributes.Add("disabled", "disabled");
+                    }
+                }
+
+                <div class="form-group">
+                    <label class="col-sm-3 control-label asterisco">Año</label>
+                    <div class="col-sm-9">
+                        @Html.DropDownListFor(model => model.ID_ANO, new SelectList(Model.l_T_Mae_Ano, "ID_ANO", "DESCRIPCION"), dropdownAttributes)
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="col-sm-3 control-label asterisco">Empresa</label>
+                    <div class="col-sm-9">
+                        @Html.DropDownListFor(model => model.XID_PERSONA_JURIDICA, new SelectList(Model.l_T_Genm_Persona_Juridica, "XPERSONAJURIDICA", "RAZON_SOCIAL"), "", dropdownAttributes)
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="col-sm-3 control-label asterisco">Giro</label>
+                    <div class="col-sm-9">
+                        @Html.DropDownListFor(model => model.XID_GIRO, new SelectList(Model.l_T_Genm_Giro, "XGIRO", "DESCRIPCION"), "", dropdownAttributes)
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="col-sm-3 control-label asterisco">Inspector Responsable</label>
+                    <div class="col-sm-9">
+                        @Html.DropDownListFor(model => model.ID_INSPECTOR, new SelectList(Model.l_T_Genm_Inspector, "ID_INSPECTOR", "XNOMBRECOMPLETO"), "", new { @class = "form-control" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="col-sm-3 control-label">Otros Inspectores</label>
+                    <div class="col-sm-9">
+                        @Html.ListBoxFor(model => model.l_ID_INSPECTOR_OTRO, new MultiSelectList(Model.l_T_Genm_Inspector_Otro, "ID_INSPECTOR", "XNOMBRECOMPLETO"), new { @class = "form-control" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.FECHA_INICIO, new { @class = "control-label col-md-3 asterisco" })
+                    <div class="col-md-3">
+                        <input type="text" name="FECHA_INICIO" id="FECHA_INICIO" value="@Model.FECHA_INICIO" class="form-control datepickerOrdenInspeccion" onkeypress="return false;" />
+                    </div>
+                    @Html.LabelFor(model => model.FECHA_FIN, new { @class = "control-label col-md-3 asterisco" })
+                    <div class="col-md-3">
+                        <input type="text" name="FECHA_FIN" id="FECHA_FIN" value="@Model.FECHA_FIN" class="form-control datepickerOrdenInspeccion" onkeypress="return false;" />
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.NRO_CERTIFICADO, new { @class = "control-label col-md-3" })
+                    <div class="col-md-3">
+                        @Html.TextBoxFor(model => model.NRO_CERTIFICADO, new { @class = "form-control", placeholder = "Nro Certificado", @maxlength = "50", data_valid = "num_car", @autocomplete = "off" })
+                    </div>
+                    @Html.LabelFor(model => model.TELEFONO, new { @class = "control-label col-md-3" })
+                    <div class="col-md-3">
+                        @Html.TextBoxFor(model => model.TELEFONO, new { @class = "form-control", placeholder = "Celular", @maxlength = "15", data_valid = "num", @autocomplete = "off" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="col-md-3 col-sm-3 control-label">Dirección</label>
+                    <div class="col-md-9 col-sm-9">
+                        @Html.TextBoxFor(model => model.DIRECCION, new { @class = "form-control", placeholder = "Dirección", @maxlength = "250", data_valid = "num_car", @autocomplete = "off" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="col-md-3 col-sm-3 control-label">Gerente Responsable</label>
+                    <div class="col-md-9 col-sm-9">
+                        @Html.TextBoxFor(model => model.NOMBRE_RESPONSABLE, new { @class = "form-control", placeholder = "Gerente Responsable", @maxlength = "400", data_valid = "num_car", @autocomplete = "off" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="col-md-3 col-sm-3 control-label">Observación</label>
+                    <div class="col-md-9 col-sm-9">
+                        @Html.TextAreaFor(model => model.OBSERVACION, new { @class = "form-control", @style = "width:100%; text-transform: none;", maxlength = "4000", rows = "4", onkeyup = "countChar(this, 4000)", @placeholder = "Ingrese una observación", @autocomplete = "off" })
+                        <div><span class="char-num">4000</span> caracteres</div>
+                    </div>
+                </div>
+
+
+
+            </div>
+
+            <div class="row">
+                <div class="col-sm-12 col-md-12">
+                    <div id="divErrorMensaje" class="alert alert-warning alert-dismissible" style="display: none">
+                        <a href="#" class="close close-alert">×</a>
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaErrorMensaje"></ul>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button type="button" id="btnSaveArchivo" class="btn btn-primary"><span class="glyphicon glyphicon-floppy-disk"></span> Guardar</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal"><span class="glyphicon glyphicon-ban-circle" aria-hidden="true"></span> Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>

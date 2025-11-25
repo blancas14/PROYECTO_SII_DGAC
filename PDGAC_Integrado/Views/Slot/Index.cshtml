@@ -1,0 +1,244 @@
+﻿@using Entidades;
+@model Entidades.T_GENM_ASIGNA_SLOT
+@{
+    ViewBag.Title = "Index";
+}
+
+<link rel="stylesheet" href="~/Content/bootstrap-fileinput-master/css/fileinput.css" />
+<link href="~/Content/EstiloSSP.css" rel="stylesheet" />
+
+<script src="~/Content/bootstrap-fileinput-master/js/fileinput.js" type="text/javascript"></script>
+<script src="~/Content/bootstrap-fileinput-master/js/locales/es.js" type="text/javascript"></script>
+
+<script src="~/Content/Scripts/Base/Slot/js_Index.js"></script>
+
+<style>
+    #ajaxDiv thead th {
+        font-weight: bold !important;
+        text-align: center !important;
+        font-family: 'Arial Narrow';
+        letter-spacing: 0.0625em;
+    }
+
+    #ajaxDiv tr {
+        font-family: 'Arial Narrow';
+        letter-spacing: 0.0625em;
+    }
+
+    .legenda2 {
+        padding: 0;
+        color: #337ab7;
+        border-bottom: #337ab7 2px solid;
+        margin-bottom: 20px;
+        font-size: 14px;
+    }
+
+    .bg-verde-claro {
+        background-color: #d4edda;
+    }
+
+    .bg-gris-claro {
+        background-color: #d3d3d3;
+    }
+    .bg-blanco {
+        background-color: white;
+    }
+</style>
+
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <i class="fa fa-tasks fa"></i>
+        Bandeja de Asignación Franja Horarias (SLOTS)
+    </div>
+    <div class="panel-body fuente">
+
+        <fieldset class="dhhBorder">
+            <legend class="dhhBorder">Criterios de Búsqueda</legend>
+            <div class="row">
+                <div class="col-sm-4">
+                    <div class="form-group">
+                        <label class="control-label" for="SEASON">Season</label>
+                        @Html.DropDownListFor(model => model.ID_TEMPORADA_SLOT, new SelectList(Model.l_T_Mae_Temporada_Slot, "ID_TEMPORADA_SLOT", "ABREVIATURA"), "", new { @class = "form-control", @id = "txtTemporada" })
+                    </div>
+                </div>
+                <div class="col-sm-2">
+                    <div class="form-group">
+                        <label class="control-label" for="txtFechaUtc">S_Date_UTC</label>
+                        <div class="row">
+                            <div class="col-xs-6">
+                                <input type="text" id="txtFechaIniUtc" name="txtFechaIniUtc" class="form-control" autocomplete="off" value="@ViewBag.fecha1" />
+                            </div>
+                            <div class="col-xs-6">
+                                <input type="text" id="txtFechaFinUtc" name="txtFechaFinUtc" class="form-control" autocomplete="off" value="@ViewBag.fecha2" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-2">
+                    <div class="form-group">
+                        <label class="control-label" for="txtFechaLT">S_Date_LT 
+                            <input type="checkbox" id="chkLT" style="margin-left:5px;" />
+                        </label>
+                        <div class="row">
+                            <div class="col-xs-6">
+                                <input type="text" id="txtFechaIniLT" name="txtFechaIniLT" class="form-control" autocomplete="off" value="@ViewBag.fecha1" />
+                            </div>
+                            <div class="col-xs-6">
+                                <input type="text" id="txtFechaFinLT" name="txtFechaFinLT" class="form-control" autocomplete="off" value="@ViewBag.fecha2" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-4">
+                    <div class="form-group">
+                        <label class="control-label" for="ID_AERODROMO_ORIGEN">Airline</label>
+                        @Html.DropDownListFor(model => model.ID_PERSONA_JURIDICA, new SelectList(Model.l_T_Genm_Persona_Juridica, "ID_PERSONA_JURIDICA", "RAZON_SOCIAL"), "", new { @class = "form-control", @id = "txtAerolinea" })
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="row">
+                <div class="col-sm-4">
+                    <div class="form-group">
+                        <label class="control-label" for="ID_AERODROMO_ORIGEN">Airport O/D</label>
+                        @Html.DropDownListFor(model => model.ID_AERODROMO, new SelectList(Model.l_T_Mae_Aerodromo, "ID_AERODROMO", "IATA"), "", new { @class = "form-control", @id = "txtAeropuerto" })
+                    </div>
+                </div>
+                <div class="col-sm-4">
+                    <div class="form-group">
+                        <label class="control-label" for="ID_TIPO_OPERACION">A/D</label>
+                        @Html.DropDownListFor(model => model.ID_TIPO_OPERA_SLOT, new SelectList(Model.l_T_Mae_Tipo_Operacion_Slot, "ID_TIPO_OPERA_SLOT", "ABREVIATURA"), "", new { @class = "form-control", @id = "txtTipoOperacion" })
+                    </div>
+                </div>
+                <div class="col-sm-4">
+                    <div class="form-group">
+                        <label class="control-label" for="Vuelo">Flight</label>
+                        @Html.DropDownListFor(model => model.FLIGHT, new SelectList(Model.l_T_Genm_Numero_Vuelo, "NRO_VUELO", "NRO_VUELO"), "", new { @class = "form-control", @id = "txtNroVuelo" })
+                    </div>
+                </div>                                
+            </div>
+
+            <div class="row">
+                <div class="col-sm-4">
+                    <div class="form-group">
+                        <label class="control-label" for="Etiqueta">Etiqueta</label>
+                        @Html.DropDownListFor(model => model.ID_ETIQUETA_SLOT, new SelectList(Model.l_T_Mae_Etiqueta_Slot, "ID_ETIQUETA_SLOT", "DESCRIPCION"), new { @class = "form-control", @id = "txtEtiqueta" })
+                    </div>
+                </div>
+                <div class="col-sm-3" style="display:none;">
+                    <div class="form-group">
+                        <label class="control-label" for="Aircraft">Aircraft</label>
+                        @Html.TextBoxFor(model => model.AIRCRAFT, new { @class = "form-control", placeholder = "AIRCRAFT", @autocomplete = "off", @id = "txtAircraft" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-sm-12" style="text-align:center;">
+                    <div class="form-group">
+                        <div class="col-sm-12">
+                            <button id="btnBuscar" class="btn btn-primary"><i class="fa fa-search"></i> Buscar</button>
+                            <button id="btnLimpiar" class="btn btn-default"><i class="fa fa-times-rectangle-o"></i> Limpiar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-sm-12 col-md-12">
+                    <div id="divErrorBuscar" class="alert alert-warning alert-dismissible" style="display:none">
+                        <strong>No se puede buscar</strong>
+                        <ul id="ulListaErrorBuscar"></ul>
+                    </div>
+                </div>
+            </div>
+
+        </fieldset>
+
+        <fieldset class="dhhBorder">
+            <legend class="dhhBorder">Acciones</legend>
+            <button type="button" class="btn btn-primary" id="btnSubirArchivo"><span class="glyphicon glyphicon-plus" aria-hidden="true"></span> Cargar Archivo Slot</button>
+            <button type="button" class="btn btn-success pull-right" id="btnRptExcel"><i class="fa fa-file-excel-o"></i> Descargar Excel</button>
+        </fieldset>
+
+
+        <div class="row" id="divCargaArchivo" style="display:none;">
+            <div class="col-sm-12 col-md-12">
+                <div class="form-horizontal">
+                    <fieldset>
+                        <legend class="legenda2">
+                            <i class="fa fa-file-pdf-o"></i> <strong>Subida de Archivo Slot</strong>
+                        </legend>
+                        <div class="row">
+                            <div class="col-sm-12 col-md-12">
+                                <div class="form-group">
+                                    <div class="col-sm-12">
+                                        @Html.TextBoxFor(model => model.file_archivo, new { type = "file", multiple = "multiple" })
+                                        <span class="help-block">Archivos Permitido (*.CSV).</span>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+
+                    </fieldset>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12" id="divSubirArchivo" style="display: none;">
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label class="control-label asterisco">Etiqueta</label>
+                                    @Html.DropDownListFor(model => model.ID_ETIQUETA_SLOT, new SelectList(Model.l_T_Mae_Etiqueta_Slot, "ID_ETIQUETA_SLOT", "DESCRIPCION"), "", new { @class = "form-control" })
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label class="control-label asterisco">Temporada</label>
+                                    @Html.DropDownListFor(model => model.ID_TEMPORADA_SLOT, new SelectList(Model.l_T_Mae_Temporada_Slot_Inicial, "ID_TEMPORADA_SLOT", "ABREVIATURA"), "", new { @class = "form-control" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-12">
+                        <div class="row">
+                            <div class="col-sm-12 text-right">
+                                <button type="button" class="btn btn-info" id="btnValidarData"><i class="fa fa-floppy-o"></i> Validar Subida de Archivo Slot</button>
+                                <button type="button" class="btn btn-success" id="btnProcesarData"><i class="fa fa-floppy-o"></i> Procesar Subida de Archivo Slot</button>
+                                <button type="button" style="display:none;" class="btn btn-warning" id="btnCancelarData"><i class="fa fa-close"></i> Cancelar Subida de Archivo Slot</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-12">
+                        <div id="progressContainer" style="display:none;">
+                            <div class="progress">
+                                <div id="progressBar" class="progress-bar progress-bar-striped progress-bar-animated" style="width: 100%"></div>
+                            </div>
+                            <p>Validando archivo, por favor espere...</p>
+                        </div>
+                    </div>
+                    <div id="resultado"></div>
+
+                </div>
+            </div>
+        </div>
+        <p></p>
+        <div class="row">
+            <div class="col-sm-12 col-md-12">
+                <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaError"></ul>
+                </div>
+            </div>
+        </div>
+        <p></p>
+        <div id="ajaxDiv">
+
+        </div>
+
+
+
+    </div>
+</div>

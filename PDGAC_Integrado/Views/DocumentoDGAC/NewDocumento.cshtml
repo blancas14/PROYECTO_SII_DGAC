@@ -1,0 +1,127 @@
+﻿@using Entidades;
+@model Entidades.T_GENM_DOCUMENTO
+
+<div class="modal-dialog modal-md">
+    <div class="modal-content">
+        <div class="modal-header modal-header-primary" style="cursor: pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title">Nuevo Documento</h4>
+        </div>
+
+        <div class="modal-body">
+            @using (Html.BeginForm())
+            {
+                @Html.HiddenFor(model => model.ID_DOCUMENTO)
+                @Html.HiddenFor(model => model.XDOCUMENTO)
+                @Html.HiddenFor(model => model.ID_DIRECCION_MTC)
+                @Html.HiddenFor(model => model.ID_COORDINACION_TECNICA)
+                @Html.HiddenFor(model => model.ID_GIRO)
+                @Html.HiddenFor(model => model.ID_PERSONA_JURIDICA)
+
+                <div class="form-horizontal">
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder">Datos Generales</legend>
+
+                        <div class="row col-md-12">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.NOMENCLATURA, new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    @Html.TextBoxFor(model => model.NOMENCLATURA, new { @class = "form-control", placeholder = "Nomenclatura" })
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <div class="col-md-offset-4 col-md-8">
+                                    <a href="#" class="btn btn-danger btn-sm"><span class="glyphicon glyphicon-file"></span></a>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.DESCRIPCION, new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    @Html.TextAreaFor(model => model.DESCRIPCION, new { @class = "form-control", placeholder = "Descripcion" })
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.FASE_DOCUMENTO, new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    <select class="form-control" id="FASE_DOCUMENTO" name="FASE_DOCUMENTO">
+                                        <option value="1">Fase 1</option>
+                                        <option value="2">Fase 2</option>
+                                        <option value="3">Fase 3</option>
+                                        <option value="4">Fase 4</option>
+                                        <option value="5">Fase 5</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="col-md-4 control-label" for="Documento_Adjunto">Documento Adjunto</label>
+                                <div class="col-md-8">
+                                    <input type="file" id="DOCUMENTO_ADJUNTO" name="DOCUMENTO_ADJUNTO" accept="application/pdf" />
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            }
+            <div class="row form-horizontal">
+                <div class="col-md-12">
+                    <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaError"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button id="btnAceptarDocumentoDGAC" type="button" class="btn btn-primary btn-sm">Aceptar</button>
+                <button type="button" class="btn btn-default btn-sm" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $("#btnAceptarDocumentoDGAC").click(function () {
+        var formData = new FormData();
+
+        var totalFiles = document.getElementById("DOCUMENTO_ADJUNTO").files.length;
+
+        for (var i = 0; i < totalFiles; i++) {
+            var file = document.getElementById("DOCUMENTO_ADJUNTO").files[i];
+            formData.append("Documento_Adjunto", file);
+        }
+
+        formData.append("Id_Direccion_MTC", $("#ID_DIRECCION_MTC").val());
+        formData.append("Id_Coordinacion_Tecnica", $("#ID_COORDINACION_TECNICA").val());
+        formData.append("Id_Giro", $("#ID_GIRO").val());
+        formData.append("Id_Persona_Juridica", $("#ID_PERSONA_JURIDICA").val());
+        formData.append("Id_Documento", $("#ID_DOCUMENTO").val());
+        formData.append("XDOCUMENTO", $("#XDOCUMENTO").val());
+        formData.append("Nomenclatura", $("#NOMENCLATURA").val());
+        formData.append("Descripcion", $("#DESCRIPCION").val());
+        formData.append("Fase_Documento", $("#FASE_DOCUMENTO").val());
+
+        $.ajax({
+            type: 'POST',
+            url: '/DocumentoDGAC/SaveDocumento',
+            data: formData,
+            datatype: 'json',
+            contentType: false,
+            processData: false,
+            beforeSend: function () {
+
+            },
+            success: function (data) {
+                if (!data.rpta) {
+                    errorAddModelo("divError", "ulListaError", data.errores);
+                } else {
+                    $(".contenedor").modal("hide");
+                }
+            }
+        });
+    });
+</script>

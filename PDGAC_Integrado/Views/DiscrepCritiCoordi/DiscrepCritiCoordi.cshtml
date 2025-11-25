@@ -1,0 +1,94 @@
+﻿@using Entidades;
+@using Entidades.Helpers
+@model Entidades.T_GEND_DISCREP_CRI_COORDI_DS
+
+<script src="~/Content/Scripts/Base/DiscrepCritiCoordi/js_DiscrepCritiCoordi.js"></script>
+
+@Html.HiddenFor(model => model.ID_DISCREP_CRI_COORDI_DS, new { id = "ID_DISCREP_CRI_COORDI_DS" })
+@Html.HiddenFor(model => model.ID_USUARIO_REG)
+@Html.HiddenFor(model => model.ID_USUARIO_ACT)
+@Html.HiddenFor(model => model.FEC_ACT)
+@Html.HiddenFor(model => model.FEC_REG)
+@Html.HiddenFor(model => model.XID_DISCREP_CRI_COORDI_DS, new { id = "XID_DISCREP_CRI_COORDI_DS" })
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content" id="modalRegHelice">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="Prueba13">
+                <strong>
+                    @if (Model.XID_DISCREP_CRI_COORDI_DS.Trim().Equals(string.Empty))
+                    { <text>Nueva Discrepancia Criticidad Coordinación Técnica</text> }
+                    else
+                    { <text>Editar Discrepancia Criticidad Coordinación Técnica</text> }
+                </strong>
+            </h4>
+        </div>
+
+        <div class="modal-body">
+            <div class="row">
+                <form id="frmRegDiscrepCritiCoordi">
+
+
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label">Coordinación Técnica</label>                                    
+                                    <div class="col-xs-8">
+                                        @Html.DropDownListFor(model => model.XID_COORDINACION_TECNICA, new SelectList(ViewBag.Listacoordinaiontecnica, "XCOORDINACIONTECNICA", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label">Criticidad</label>
+                                    <div class="col-xs-8">
+                                        @Html.DropDownListFor(model => model.XID_DISCREP_CRITICIDAD_DS, new SelectList(ViewBag.ListaCriticidad, "XDISCREP_CRITICIDAD_DS", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.FLG_ESTADO, new { @class = "col-xs-4 control-label" })
+                                    <div class="col-xs-8">
+                                        @Html.CheckBoxFor(model => model.FLG_ESTADO)
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+
+                                    <div class="col-xs-8">
+
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+
+                    <div class="col-sm-12 col-md-12">
+                        <div id="divErrorDiscrepCritiCoordi" class="alert alert-warning alert-dismissible" style="display: none">
+                            <strong>No se puede grabar</strong>
+                            <ul id="ulListaErrorDiscrepCritiCoordi"></ul>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button type="button" class="btn btn-primary btn-sm" id="btnRegistrarDiscrepCritiCoordi">Guardar</button>
+                <button type="button" class="btn btn-default btn-sm" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>

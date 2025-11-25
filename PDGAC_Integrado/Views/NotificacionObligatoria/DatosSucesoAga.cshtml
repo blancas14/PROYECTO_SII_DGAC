@@ -1,0 +1,107 @@
+﻿@model Entidades.T_GENM_SUCESO_NO
+
+@Html.HiddenFor(model => model.XID_SUCESO_NO)
+@Html.HiddenFor(model => model.XID_PERSONA_JURIDICA)
+<div class="panel panel-info boxes">
+    <div class="panel-heading">
+        <b><i class="fa fa-pencil-square-o"></i> Datos del Suceso </b>
+    </div>
+    <div class="panel-body">
+        <div class="form-horizontal">
+            <div class="row">
+                <div class="col-sm-6" style="display:none;">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.ID_HABILITACION, new { @class = "col-sm-4 control-label asterisco fuente" })
+                        <div class="col-sm-8">
+                            @Html.DropDownListFor(model => model.XID_HABILITACION, new SelectList(Model.l_T_GENM_HABILITACION, "XHABILITACION", "DESCRIPCION"), new { @class = "form-control fuente" })
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.FECHA_SUCESO, new { @class = "col-sm-4 control-label asterisco fuente" })
+                        <div class="col-sm-8">
+                            @Html.TextBoxFor(model => model.FECHA_SUCESO, new { @class = "form-control fuente", @style = "width:100%", @autocomplete = "off" })
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="form-group">
+                        <label class="col-sm-4 control-label asterisco fuente">Ubicación del suceso</label>
+                        <div class="col-sm-8">
+                            @Html.DropDownListFor(model => model.XID_UBICACION_SUCESO, new SelectList(Model.l_T_MAE_UBICACION_SUCESO, "XID_UBICACION_SUCESO", "DESCRIPCION"), "", new { @class = "form-control fuente" })
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+
+                <div class="col-sm-6">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.HORA_SUCESO, new { @class = "col-sm-4 control-label asterisco fuente" })
+                        <div class="col-sm-8">
+                            <div class="input-group" id="datetimepickerHoraRegistro">
+                                @Html.TextBoxFor(model => model.HORA_SUCESO, new { @class = "form-control fuente", placeholder = "HH:MM", @autocomplete = "off" })
+                                <span class="input-group-addon"><i class="glyphicon glyphicon-time"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.ID_FASE_VUELO, new { @class = "col-sm-4 control-label fuente" })
+                        <div class="col-sm-8">
+                            @Html.DropDownListFor(model => model.XID_FASE_VUELO, new SelectList(Model.l_T_MAE_FASE_VUELO, "XID_FASE_VUELO", "DESCRIPCION"), "", new { @class = "form-control fuente"@*, onchange = "activarOtro(this.value , 'DESC_FASE_VUELO')"*@ })
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            @if (Model.FLG_SUCESO_NO)
+            {
+                <div class="row">
+
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label class="col-sm-4 control-label fuente">Usuario que registró</label>
+                            <div class="col-sm-8">
+                                <p class="form-control-static fuente">
+                                    @Model.NOMBRE_NOTIFICADOR
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label class="col-sm-4 control-label fuente">Fecha de registro</label>
+                            <div class="col-sm-8">
+                                <p class="form-control-static fuente">
+                                    @Model.FECHA_REGISTRO
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            }
+            
+
+            <p class="form-control-static fuente" id="divRazonSocial" style="display:none;">
+                @Model.RAZON_SOCIAL
+            </p>
+
+            <div class="row">
+                <div class="col-sm-12 col-md-12">
+                    <div id="divErrorDatosSuceso" class="alert alert-warning alert-dismissible fuente" style="display: none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaErrorDatosSuceso"></ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+

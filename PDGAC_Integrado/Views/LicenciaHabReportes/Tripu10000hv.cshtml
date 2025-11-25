@@ -1,0 +1,114 @@
+﻿@using Entidades
+@{
+    ViewBag.Title = "Reporte Horas de Vuelo registrados a la fecha";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="~/Content/EstiloLicencia.css" rel="stylesheet" />
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            Reporte Horas de Vuelo registrados a la fecha
+        </h3>
+    </div>
+    <div class="panel-body">
+        @using (Html.BeginForm("AUXFORM"))
+        {
+            <div class="form-horizontal">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder">Horas de vuelo registrados a la fecha</legend>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label for="ID_TIPO_FUNCION" class="col-sm-4 control-label">Tipo Función</label>
+                                <div class="col-sm-8">
+                                    <select id="ID_TIPO_FUNCION" name="ID_TIPO_FUNCION">
+                                        @foreach (var item in (List<T_MAE_TIPO_FUNCION>)ViewBag.TipoFunciones)
+                                        {
+                                            <option value="@item.ID_TIPO_FUNCION">@item.DESCRIPCION</option>
+                                        }
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label for="NRO_RANGO" class="col-sm-4 control-label">Nro Rango</label>
+                                <div class="col-sm-8">
+                                    <input class="form-control" name="NRO_RANGO" id="NRO_RANGO" value="0" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label for="FEC_DESDE" class="col-sm-4 control-label">Fecha Desde</label>
+                                <div class="col-sm-8">
+                                    <input id="FEC_DESDE" name="FEC_DESDE" type="text" value="" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label for="FEC_HASTA" class="col-sm-4 control-label">Fecha Hasta</label>
+                                <div class="col-sm-8">
+                                    <input id="FEC_HASTA" name="FEC_HASTA" type="text" value="" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <div class="col-sm-offset-4 col-sm-8">
+                                    <button type="submit" class="btn btn-primary">Seleccionar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        }
+        <div id="ajaxDiv">
+
+
+        </div>
+    </div>
+</div>
+
+<script>
+    $(function () {
+        $("#ID_TIPO_FUNCION").css("width", "100%").kendoComboBox().data("kendoComboBox").input.attr("readonly", true);
+        $("#FEC_DESDE").css("width", "100%").kendoDatePicker();
+        $("#FEC_HASTA").css("width", "100%").kendoDatePicker();
+
+        $("#AUXFORM").submit(function (e) {
+            e.preventDefault();
+            var ID_NRO_RANGO = $("#NRO_RANGO").val();
+            var FEC_DESDE = $("#FEC_DESDE").val();
+            var FEC_HASTA = $("#FEC_HASTA").val();
+            if (isNaN(parseInt(ID_NRO_RANGO))) {
+                bootbox.alert("Ingrese un nro de rango valido.");
+                return;
+            }
+            if (!kendo.parseDate(FEC_DESDE, "dd/mm/yyyy")) {
+                bootbox.alert("Fecha desde es invalido.");
+                return;
+            }
+            if (!kendo.parseDate(FEC_HASTA, "dd/mm/yyyy")) {
+                bootbox.alert("Fecha hasta es invalido.");
+                return;
+            }
+            $("#NRO_RANGO").val(parseInt(ID_NRO_RANGO));
+            $.ajax({
+                url: "@Url.Action("RptTripu10000hv")",
+                data: $("#AUXFORM").serialize(),
+                success: function (result) {
+                    $("#ajaxDiv").html("<iframe src='/Content/Reporte/rptInterface.aspx?NOMREPORT=" + result.REPORT_VIEW + "' style='width: 100%; height: 100vh; border: thin;'></iframe>");
+                }
+            });
+        });
+    });
+</script>

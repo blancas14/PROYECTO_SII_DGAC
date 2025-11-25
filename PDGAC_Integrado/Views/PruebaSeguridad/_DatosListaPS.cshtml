@@ -1,0 +1,137 @@
+﻿@using UtilFactoria;
+@using Entidades.Helpers;
+@using Entidades
+@model Entidades.T_GENM_INSPECCION_PS
+
+
+@helper CrearListaContenido(IEnumerable<T_GENM_CONTENIDO_LISTA_PS> contenido, int contenedorId = 0)
+{
+    var listaContenido = contenido.Where(o => o.ID_CONTENIDO_ORIGEN == contenedorId).OrderBy(o => o.ORDEN).ToList();
+
+    if (listaContenido.Any())
+    {
+        foreach (var item in listaContenido)
+        {
+            if (item.ID_TIPO_CONTENIDO_PS == (int)EnumTipoOpcionPS.Titulo)
+            {
+                <tr class='recorrerfila fila_@item.DESC_LISTA' id='filaContenido_@item.ID_CONTENIDO_LISTA_PS' identificador='@item.ID_CONTENIDO_LISTA_PS'>
+                    <td colspan="3">@Html.Raw(item.REFERENCIA)</td>
+                    <td style="display:none;">
+                        @Html.Hidden("XID_CONTENIDO_LISTA_DSA_" + item.ID_CONTENIDO_LISTA_PS, item.XID_CONTENIDO_LISTA_PS, new { @id = "XID_CONTENIDO_LISTA_PS_" + item.ID_CONTENIDO_LISTA_PS })
+                        @Html.Hidden("XID_INSP_CONT_LISTA_PS_" + item.ID_CONTENIDO_LISTA_PS, item.XID_INSP_CONT_LISTA_PS, new { @id = "XID_INSP_CONT_LISTA_PS_" + item.ID_CONTENIDO_LISTA_PS })
+                        @Html.Hidden("ID_TIPO_CONTENIDO_PS_" + item.ID_CONTENIDO_LISTA_PS, item.ID_TIPO_CONTENIDO_PS, new { @id = "ID_TIPO_CONTENIDO_PS_" + item.ID_CONTENIDO_LISTA_PS })
+                        @Html.Hidden("ID_FACTOR_PS_" + item.ID_CONTENIDO_LISTA_PS, item.ID_FACTOR_PS, new { @id = "ID_FACTOR_PS_" + item.ID_CONTENIDO_LISTA_PS })
+                    </td>
+                </tr>
+            }
+            @*else if (item.ID_TIPO_CONTENIDO_PS == (int)EnumTipoOpcionPS.SubTitulo)
+            {
+                <tr class='recorrerfila fila_@item.DESC_LISTA' id='filaContenido_@item.ID_CONTENIDO_LISTA_PS' identificador='@item.ID_CONTENIDO_LISTA_PS'>
+                    <td colspan="2">@Html.Raw(item.REFERENCIA)</td>
+                    <td>@Html.Raw("Resultado")</td>                    
+                    <td style="display:none;">
+                        @Html.Hidden("XID_CONTENIDO_LISTA_PS_" + item.ID_CONTENIDO_LISTA_PS, item.XID_CONTENIDO_LISTA_PS, new { @id = "XID_CONTENIDO_LISTA_PS_" + item.ID_CONTENIDO_LISTA_PS })
+                        @Html.Hidden("XID_INSP_CONT_LISTA_PS_" + item.ID_CONTENIDO_LISTA_PS, item.XID_INSP_CONT_LISTA_PS, new { @id = "XID_INSP_CONT_LISTA_PS_" + item.ID_CONTENIDO_LISTA_PS })
+                        @Html.Hidden("ID_TIPO_CONTENIDO_PS_" + item.ID_CONTENIDO_LISTA_PS, item.ID_TIPO_CONTENIDO_PS, new { @id = "ID_TIPO_CONTENIDO_PS_" + item.ID_CONTENIDO_LISTA_PS })
+                    </td>
+                </tr>
+            }*@
+            else
+            {
+                <tr class='recorrerfila fila_@item.DESC_LISTA listacheked' id='filaContenido_@item.ID_CONTENIDO_LISTA_PS' identificador='@item.ID_CONTENIDO_LISTA_PS'>
+                    <td>@Html.Raw(item.REFERENCIA)</td>
+                    <td style="text-align:center;">@Html.Raw(item.DESC_FACTOR)</td>
+                    @if (item.XID_INSP_CONT_LISTA_PS.Trim().Equals(string.Empty))
+                    {
+                        <td><input type="checkbox" checked class="clsCheckbox" name="chkResultado_@item.ID_CONTENIDO_LISTA_PS" id="chkResultado_@item.ID_CONTENIDO_LISTA_PS" data-toggle="toggle" data-on="Satisfactorio" data-off="Insatisfactorio" data-onstyle="success" data-offstyle="danger"></td>
+                    }
+                    else
+                    {
+                        if (item.FLG_RESULTADO)
+                        {
+                                <td><input type="checkbox" checked class="clsCheckbox" name="chkResultado_@item.ID_CONTENIDO_LISTA_PS" id="chkResultado_@item.ID_CONTENIDO_LISTA_PS" data-toggle="toggle" data-on="Satisfactorio" data-off="Insatisfactorio" data-onstyle="success" data-offstyle="danger"></td>
+                        }
+                        else
+                        {
+                                <td><input type="checkbox" class="clsCheckbox" name="chkResultado_@item.ID_CONTENIDO_LISTA_PS" id="chkResultado_@item.ID_CONTENIDO_LISTA_PS" data-toggle="toggle" data-on="Satisfactorio" data-off="Insatisfactorio" data-onstyle="success" data-offstyle="danger"></td>
+                        }
+                    }
+
+                    
+                    
+
+                    <td style="display:none;">
+                        @Html.Hidden("XID_CONTENIDO_LISTA_PS_" + item.ID_CONTENIDO_LISTA_PS, item.XID_CONTENIDO_LISTA_PS, new { @id = "XID_CONTENIDO_LISTA_PS_" + item.ID_CONTENIDO_LISTA_PS })
+                        @Html.Hidden("XID_INSP_CONT_LISTA_PS_" + item.ID_CONTENIDO_LISTA_PS, item.XID_INSP_CONT_LISTA_PS, new { @id = "XID_INSP_CONT_LISTA_PS_" + item.ID_CONTENIDO_LISTA_PS })
+                        @Html.Hidden("ID_TIPO_CONTENIDO_PS_" + item.ID_CONTENIDO_LISTA_PS, item.ID_TIPO_CONTENIDO_PS, new { @id = "ID_TIPO_CONTENIDO_PS_" + item.ID_CONTENIDO_LISTA_PS })
+                        @Html.Hidden("ID_FACTOR_PS_" + item.ID_CONTENIDO_LISTA_PS, item.ID_FACTOR_PS, new { @id = "ID_FACTOR_PS_" + item.ID_CONTENIDO_LISTA_PS })
+                    </td>
+                </tr>
+            }
+            
+            @CrearListaContenido(contenido, item.ID_CONTENIDO_LISTA_PS)
+
+        }
+
+    }
+}
+
+<div class="panel panel-info">
+    <div class="panel-heading">
+        <i class="fa fa-pencil-square"></i> Registro de @Model.l_T_GENM_LISTA_PRUEBA_SEGURIDAD[0].DESCRIPCION
+    </div>
+    <div class="panel-body">
+        <div class="panel-group" id="accordion">
+            @{
+                var count = 0;
+            }
+            @foreach (var lista_asociada in Model.l_T_GENM_LISTA_PRUEBA_SEGURIDAD)
+            {
+                count = count + 1;
+
+                <div class="panel panel-default">
+                    <div class="panel-heading">
+                        <a data-toggle="collapse" data-parent="#accordion" href='#@lista_asociada.DESCRIPCION' onclick="descargarLista()">
+                            <span class="glyphicon glyphicon-file"></span> <strong>  @lista_asociada.DESCRIPCION &nbsp; @lista_asociada.NOMBRE_LISTA</strong>
+                        </a>
+                    </div>
+
+                    @if (count == 1)
+                    {
+                        @Html.Raw("<div style='height: auto;' id='" + lista_asociada.DESCRIPCION + "' class='panel-collapse collapse in'>")
+                        @Html.HiddenFor(model => model.ID_LISTA_PRUEBA_SEGURIDAD, new { @id = "ID_LISTA_PRUEBA_SEGURIDAD", @Value = @lista_asociada.ID_LISTA_PRUEBA_SEGURIDAD })
+                    }
+                    else
+                    {
+                        @Html.Raw("<div style='height: auto;' id='" + lista_asociada.DESCRIPCION + "' class='panel-collapse collapse'>")
+                    }
+
+                    
+                    <div class="panel-body">
+                        <div class="row">
+                            <div class="col-sm-12 col-md-12">
+                                <div class="table-responsive">
+                                    <table class="table table-striped table-bordered table-hover table-condensed" id="tblContenido">
+                                        <tbody>
+                                            <tr>
+                                                <th style="text-align:center;">Descripción de la Pregunta</th>
+                                                <th style="text-align:center;">Factor</th>
+                                                <th style="text-align:center;">Resultado</th>
+                                            </tr>
+                                            @CrearListaContenido(Model.l_T_GENM_CONTENIDO_LISTA_PS.Where(o => o.ID_LISTA_PRUEBA_SEGURIDAD == lista_asociada.ID_LISTA_PRUEBA_SEGURIDAD).ToList())
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    @Html.Raw("</div>")
+
+                </div>
+
+            }
+        </div>
+
+    </div>
+</div>

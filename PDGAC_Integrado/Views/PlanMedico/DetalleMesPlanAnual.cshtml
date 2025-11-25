@@ -1,0 +1,153 @@
+﻿@using Entidades
+@using Entidades.Helpers
+@using UtilFactoria
+@model Entidades.T_GENM_PLAN_ANUAL_MEDICO
+
+<style>
+    .k-dropdown {
+        width: 100%;
+    }
+
+    .k-combobox {
+        width: 100%;
+    }
+</style>
+
+<script src="~/Content/Scripts/Base/PlanMedico/js_DetalleMesPlanAnual.js"></script>
+
+<form id="FrmListaInspeccionAnualMes" name="FrmListaInspeccionAnualMes" style="">
+    @Html.HiddenFor(model => model.XID_PERSONA_JURIDICA)
+    @Html.HiddenFor(model => model.XID_GIRO)
+    @Html.HiddenFor(model => model.XID_HABILITACION)
+    @Html.HiddenFor(model => model.XID_MES)
+    @Html.HiddenFor(model => model.XID_TIPO_INSPECCION_MEDICO)
+    @Html.HiddenFor(model => model.ID_EST_PLAN_ANUAL_MEDICO)
+    @Html.HiddenFor(model => model.ID_PERSONA_NATURAL)    
+    @Html.HiddenFor(model => model.FLG_COORDINADOR)
+    @Html.HiddenFor(model => model.ID_AERODROMO)
+
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header-primary" style="cursor: pointer;">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                <h4 class="modal-title" id="">
+                    <i class="fa fa-tasks fa"></i>
+                    <strong> @ViewBag.RazonSocial Giro: @ViewBag.Giro - @ViewBag.Habilitacion </strong>
+                </h4>
+            </div>
+
+            <div class="modal-body">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder">
+                        <strong>
+                            Datos Generales
+                        </strong>
+                    </legend>
+                    <div class="row">
+                        <div class="form-horizontal">
+                            <div class="col-sm-12 col-md-12">
+                                <div class="col-sm-3">
+                                    <div class="form-group">
+                                        <label class="col-sm-4 control-label" for="MATRICULA">Mes:</label>
+                                        <div class="col-sm-8">
+                                            <p class="form-control-static">
+                                                @ViewBag.Mes
+                                            </p>
+                                        </div>
+
+                                    </div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <div class="form-group">
+                                        <label class="col-sm-4 control-label" for="MATRICULA">Tipo de Prueba</label>
+                                        <div class="col-sm-8">
+                                            <p class="form-control-static">
+                                                @ViewBag.Tipo_Inspeccion
+                                            </p>
+                                        </div>
+
+                                    </div>
+                                </div>
+                                <div class="col-sm-5">
+                                    <div class="form-group">
+                                        <label class="col-sm-4 control-label" for="MATRICULA">Médico</label>
+                                        <div class="col-sm-8">
+                                            <p class="form-control-static">
+                                                @ViewBag.Persona
+                                            </p>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+                <div id="modalVerInspeccion" class='modal fade in modalVerInspeccion'>
+                    <div id="seccionVerInspeccion">
+                    </div>
+                </div>
+
+                @if (Model.FLG_COORDINADOR)
+                {
+                    <p>
+                        @if (Model.ID_EST_PLAN_ANUAL_MEDICO == (int)EnumEstadoPlanAnualMedico.Id_PorAprobar)
+                        {
+                            <button class="btn btn-success"
+                                    type="button"
+                                    id="btnAprobarxInspeccion"
+                                    data-url="@Url.Action("AprobacionMasiva", "PlanMedico")">
+                                <span class="glyphicon glyphicon-repeat"></span>
+                                Aprobar
+                            </button>
+                        }
+
+                        @if (Model.ID_EST_PLAN_ANUAL_MEDICO == (int)EnumEstadoPlanAnualMedico.Id_Aprobado || Model.ID_EST_PLAN_ANUAL_MEDICO == (int)EnumEstadoPlanAnualMedico.Id_PorAprobar)
+                        {
+                            <button class="btn btn-danger"
+                                    type="button"
+                                    id="btnDesaprobarPlaAnual">
+                                <span class="glyphicon glyphicon-remove"></span>
+                                Desaprobar
+                            </button>
+                        }
+
+                        
+                    </p>
+                }
+                else
+                {
+                    <p>
+                        @if (Model.ID_EST_PLAN_ANUAL_MEDICO == (int)EnumEstadoPlanAnualMedico.Id_Aprobado || Model.ID_EST_PLAN_ANUAL_MEDICO == (int)EnumEstadoPlanAnualMedico.Id_PorAprobar)
+                        {
+                            <button class="btn btn-success"
+                                    type="button"
+                                    id="btnReProgramarPlaAnual"
+                                    data-url="@Url.Action("ReprogramacionMedico", "PlanMedico")">
+                                <span class="glyphicon glyphicon-repeat"></span>
+                                Reprogramar
+                            </button>
+                        }
+
+                    </p>
+                }
+                
+
+                <div id="gridFiltroListaInspeccionMes">
+                </div>
+                <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaError"></ul>
+                </div>
+
+
+            </div>
+            <div class="modal-footer">
+                <div class="btn-group">
+                    <button type="button" class="btn btn-default btn-sm" data-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+

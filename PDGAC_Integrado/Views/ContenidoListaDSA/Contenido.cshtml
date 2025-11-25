@@ -1,0 +1,226 @@
+﻿@using Entidades;
+@model Entidades.T_GENM_CONTENIDO_LISTA_DSA
+
+<script src="~/Content/Scripts/Base/ContenidoListaDSA/js_Contenido.js"></script>
+
+@Html.HiddenFor(model => model.ID_CONTENIDO_LISTA_DSA, new { id = "ID_CONTENIDO_LISTA_DSA" })
+@Html.HiddenFor(model => model.ID_USUARIO_REG)
+@Html.HiddenFor(model => model.ID_USUARIO_ACT)
+@Html.HiddenFor(model => model.FEC_ACT)
+@Html.HiddenFor(model => model.FEC_REG)
+@Html.HiddenFor(model => model.XID_CONTENIDO_LISTA_DSA, new { id = "XID_CONTENIDO_LISTA_DSA" })
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="Prueba13">
+                <strong>
+                    @if (Model.XID_CONTENIDO_LISTA_DSA.Trim().Equals(string.Empty))
+                    { <text>Nuevo Contenido</text> }
+                    else
+                    { <text>Editar Contenido</text> }
+                </strong>
+            </h4>
+        </div>
+
+        <div class="modal-body">
+            <form class="form-horizontal">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder"><strong>Datos Generales:</strong></legend>
+
+                    @if (Model.XID_CONTENIDO_LISTA_DSA.Trim().Equals(string.Empty))
+                    {
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.REFERENCIA, new { @class = "col-md-3 col-xs-3 control-label asterisco" })
+                            <div class="col-md-9 col-xs-9">                                
+                                @Html.TextAreaFor(model => model.REFERENCIA, new { @class = "form-control", placeholder = "Ingrese la referencia", @maxlength = "250", @rows = "6", @style = "text-transform: none;" })
+                            </div>
+                        </div>
+
+                        <div id="divTitulo">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.FLG_TITULO, new { @class = "col-md-3 col-xs-3 control-label" })
+                                <div class="col-md-9 col-xs-9">
+                                    @Html.CheckBoxFor(model => model.FLG_TITULO)
+                                </div>
+                            </div>
+                        </div>
+                        
+
+                        <div id="divOrientacion">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.FLG_ORIENTACION, new { @class = "col-md-3 col-xs-3 control-label" })
+                                <div class="col-md-9 col-xs-9">
+                                    @Html.CheckBoxFor(model => model.FLG_ORIENTACION)
+                                </div>
+                            </div>
+                        </div>
+                        
+
+                        <div id="divDetalle">
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.FLG_AYUDA, new { @class = "col-md-3 col-xs-3 control-label" })
+                                <div class="col-md-9 col-xs-9">
+                                    @Html.CheckBoxFor(model => model.FLG_AYUDA)
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.ID_RAP_LISTA_DSA, new { @class = "col-md-3 col-xs-3 control-label" })
+                                <div class="col-md-9 col-xs-9">
+                                    @Html.DropDownListFor(model => model.XID_RAP_LISTA_DSA, new SelectList(Model.T_GENM_RAP_LISTA_DSA, "XID_RAP_LISTA_DSA", "DESCRIPCION"), "", new { @style = "width:100%" })
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.INDICE, new { @class = "col-md-3 col-xs-3 control-label" })
+                                <div class="col-md-9 col-xs-9">
+                                    @Html.TextBoxFor(model => model.INDICE, new { @class = "form-control", placeholder = "Ingrese Índice", @autocomplete = "off" })
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.DESCRIPCION, new { @class = "col-md-3 col-xs-3 control-label" })
+                                <div class="col-md-9 col-xs-9">
+                                    @Html.TextAreaFor(model => model.DESCRIPCION, new { @class = "form-control", placeholder = "Ingrese la descripción", @maxlength = "999", @rows = "6", @style = "text-transform: none;" })
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.PESO, new { @class = "col-md-3 col-xs-3 control-label" })
+                                <div class="col-md-9 col-xs-9">
+                                    @Html.TextBoxFor(model => model.PESO, new { @class = "form-control", placeholder = "Peso", @maxlength = "10", @autocomplete = "off" })
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="form-group" style="display:none;">
+                            @Html.LabelFor(model => model.ORDEN, new { @class = "col-md-3 col-xs-3 control-label asterisco" })
+                            <div class="col-md-9 col-xs-9">
+                                @Html.TextBoxFor(model => model.ORDEN, new { @class = "form-control", placeholder = "Ingrese Orden", @maxlength = "2", @minlength = "1", data_valid = "num" })
+                            </div>
+                        </div>
+
+                        
+
+                                           
+                        @*<div class="form-group">
+                            @Html.LabelFor(model => model.ID_CONTENEDORES_DSA, new { @class = "control-label col-md-3 col-xs-3" })
+                            <div class="col-md-9 col-xs-9">
+                                @Html.ListBoxFor(model => model.ID_CONTENEDORES_DSA, new SelectList(Model.l_T_MAE_CONTENEDOR_DSA, "ID_CONTENEDOR_DSA", "DESCRIPCION"), new { @class = "form-control" })
+                            </div>
+                        </div>*@
+                        
+                    }
+                    else
+                    {
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.REFERENCIA, new { @class = "col-md-3 col-xs-3 control-label asterisco" })
+                            <div class="col-md-9 col-xs-9">                                
+                                @Html.TextAreaFor(model => model.REFERENCIA, new { @class = "form-control", placeholder = "Ingrese la referencia", @maxlength = "250", @rows = "3", @style = "text-transform: none;" })
+                            </div>
+                        </div>
+
+                        <div id="divTitulo">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.FLG_TITULO, new { @class = "col-md-3 col-xs-3 control-label" })
+                                <div class="col-md-9 col-xs-9">
+                                    @Html.CheckBoxFor(model => model.FLG_TITULO)
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="divOrientacion">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.FLG_ORIENTACION, new { @class = "col-md-3 col-xs-3 control-label" })
+                                <div class="col-md-9 col-xs-9">
+                                    @Html.CheckBoxFor(model => model.FLG_ORIENTACION)
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="divDetalle">
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.FLG_AYUDA, new { @class = "col-md-3 col-xs-3 control-label" })
+                                <div class="col-md-9 col-xs-9">
+                                    @Html.CheckBoxFor(model => model.FLG_AYUDA)
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.ID_RAP_LISTA_DSA, new { @class = "col-md-3 col-xs-3 control-label" })
+                                <div class="col-md-9 col-xs-9">
+                                    @Html.DropDownListFor(model => model.XID_RAP_LISTA_DSA, new SelectList(Model.T_GENM_RAP_LISTA_DSA, "XID_RAP_LISTA_DSA", "DESCRIPCION"), "", new { @style = "width:100%" })
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.INDICE, new { @class = "col-md-3 col-xs-3 control-label" })
+                                <div class="col-md-9 col-xs-9">
+                                    @Html.TextBoxFor(model => model.INDICE, new { @class = "form-control", placeholder = "Ingrese Índice", @autocomplete = "off" })
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.DESCRIPCION, new { @class = "col-md-3 col-xs-3 control-label asterisco" })
+                                <div class="col-md-9 col-xs-9">
+                                    @Html.TextAreaFor(model => model.DESCRIPCION, new { @class = "form-control", placeholder = "Ingrese la descripción", @maxlength = "999", @rows = "4", @style = "text-transform: none;" })
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.PESO, new { @class = "col-md-3 col-xs-3 control-label" })
+                                <div class="col-md-9 col-xs-9">
+                                    @Html.TextBoxFor(model => model.PESO, new { @class = "form-control", placeholder = "Peso", @maxlength = "10", @autocomplete = "off" })
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="form-group" style="display:none;">
+                            @Html.LabelFor(model => model.ORDEN, new { @class = "col-md-3 col-xs-3 control-label asterisco" })
+                            <div class="col-md-9 col-xs-9">
+                                @Html.TextBoxFor(model => model.ORDEN, new { @class = "form-control", placeholder = "Ingrese Orden", @maxlength = "2", @minlength = "1", data_valid = "num" })
+                            </div>
+                        </div>
+                        
+                        
+                        @*
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.ID_CONTENEDORES_DSA, new { @class = "control-label col-md-3 col-xs-3" })
+                            <div class="col-md-9 col-xs-9">
+                                @Html.ListBoxFor(model => model.ID_CONTENEDORES_DSA, new SelectList(Model.l_T_MAE_CONTENEDOR_DSA, "ID_CONTENEDOR_DSA", "DESCRIPCION"), new { @class = "form-control" })
+                            </div>
+                        </div>
+                        *@
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.FLG_ESTADO, new { @class = "col-md-3 col-xs-3 control-label" })
+                            <div class="col-md-9 col-xs-9">
+                                @Html.CheckBoxFor(model => model.FLG_ESTADO)
+                            </div>
+                        </div>
+                        
+                    }
+                </fieldset>
+            </form>
+
+            <div class="col-sm-12 col-md-12">
+                <div id="divErrorMenu" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaErrorMenu"></ul>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button type="button" class="btn btn-primary btn-sm" id="btnRegistrarContenido"><span class="glyphicon glyphicon-floppy-disk"></span> Guardar</button>
+                <button type="button" class="btn btn-default btn-sm" data-dismiss="modal"><span class="glyphicon glyphicon-ban-circle"></span> Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>

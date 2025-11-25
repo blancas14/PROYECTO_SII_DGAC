@@ -1,0 +1,295 @@
+﻿@model Entidades.NotificacionContratoPA
+@{
+    ViewBag.Title = "Notificación de contrato";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link href="~/Content/EstiloLicencia.css" rel="stylesheet" />
+
+@using (Html.BeginForm())
+{
+    @Html.HiddenFor(model => model.XID_CONTACTO)
+    @Html.HiddenFor(model => model.XID_PERSONA_JURIDICA)
+    @Html.HiddenFor(model => model.XID_PERSONAL_AERONAUTICO)
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            <i class="fa fa-fw fa-file-text"></i>
+            NOTIFICACION DE CONTRATO O VINCULO LABORAL CON PERSONAL AERONAUTICO
+        </h3>
+    </div>
+    <div class="panel-body">
+        <div class="form-horizontal">
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="alert alert-danger">
+                            <button type="button" class="close" data-dismiss="alert">×</button>
+                            @Html.ValidationSummary(false, "No se puede grabar: ")
+                        </div>
+                    </div>
+                </div>
+            }
+            <fieldset class="dhhBorder">
+                <legend class="dhhBorder">I. DATOS DEL REPRESENTANTE LEGAL DE LA EMPRESA</legend>
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-striped">
+                                <thead>
+                                    <tr>
+                                        <th class="text-center" id="CONTACTO_APELLIDO_PATERNO">@(ViewBag.RepresentanteLegal == null ? "&nbsp;" : ViewBag.RepresentanteLegal.APELLIDO_PATERNO)</th>
+                                        <th class="text-center" id="CONTACTO_APELLIDO_MATERNO">@(ViewBag.RepresentanteLegal == null ? "&nbsp;" : ViewBag.RepresentanteLegal.APELLIDO_MATERNO)</th>
+                                        <th class="text-center" id="CONTACTO_NOMBRES">@(ViewBag.RepresentanteLegal == null ? "&nbsp;" : ViewBag.RepresentanteLegal.NOMBRES)</th>
+                                        <th class="text-center" width="72">
+                                            <button type="button" class="btn btn-primary btn-sm glyphicon glyphicon-edit modalMTC" data-url="@Url.Action("Contactos")" data-toggle="tooltip" data-placement="bottom" title="CAMBIAR REPRESENTANTE LEGAL"></button>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="text-center">
+                                        <td>APELLIDO PATERNO</td>
+                                        <td>APELLIDO MATERNO</td>
+                                        <td>NOMBRES</td>
+                                        <td></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-7">
+                        <div class="form-group">
+                            <label class="control-label col-lg-4">IDENTIFICADO(A) CON:</label>
+                            <div class="col-lg-8">
+                                <p class="form-control-static" id="CONTACTO_TIPO_DOCUMENTO">@(ViewBag.RepresentanteLegal == null ? "&nbsp;" : ViewBag.RepresentanteLegal.TIPO_DOCUMENTO)</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-5">
+                        <div class="form-group">
+                            <label class="control-label col-lg-4">N°</label>
+                            <div class="col-lg-8">
+                                <p class="form-control-static" id="NUMERO_DOCUMENTO">@(ViewBag.RepresentanteLegal == null ? "&nbsp;" : ViewBag.RepresentanteLegal.NUMERO_DOCUMENTO)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-striped">
+                                <thead>
+                                    <tr>
+                                        <th class="text-center">@(ViewBag.PersonaJuridica == null ? "&nbsp;" : ViewBag.PersonaJuridica.RAZON_SOCIAL)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>NOMBRE DE LA EMPRESA</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-4">
+                        <div class="form-group">
+                            <label class="control-label col-lg-6">INSCRITO EN LA FICHA</label>
+                            <div class="col-lg-6">
+                                @if (ViewBag.PersonaJuridica == null)
+                                {
+                                    <p class="form-control-static"></p>
+                                }
+                                else
+                                {
+                                    if (String.IsNullOrWhiteSpace(ViewBag.PersonaJuridica.FICHA))
+                                    {
+                                        @Html.TextBoxFor(model => model.FICHA, new { @class = "form-control" })
+                                    }
+                                    else
+                                    {
+                                        @Html.HiddenFor(model => model.FICHA, new { Value = ViewBag.PersonaJuridica.FICHA })
+                                        <p class="form-control-static">@ViewBag.PersonaJuridica.FICHA</p>
+                                    }
+                                }
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="form-group">
+                            <label class="control-label col-lg-4">TOMO</label>
+                            <div class="col-lg-8">
+                                @if (ViewBag.PersonaJuridica == null)
+                                {
+                                    <p class="form-control-static"></p>
+                                }
+                                else
+                                {
+                                    if (String.IsNullOrWhiteSpace(ViewBag.PersonaJuridica.TOMO))
+                                    {
+                                        @Html.TextBoxFor(model => model.TOMO, new { @class = "form-control" });
+                                    }
+                                    else
+                                    {
+                                        <p class="form-control-static">ViewBag.PersonaJuridica.TOMO</p>
+                                    }
+                                }
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="form-group">
+                            <label class="control-label col-lg-4">REG. DE</label>
+                            <div class="col-lg-8">
+                                <p class="form-control-static">Personas Jurídicas</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <h4>
+                    DECLARO BAJO JURAMENTO Y EN APLICACIÓN A LO DISPUESTO POR LA LEY DE PROCEDIMIENTO ADMINISTRATIVO GENERAL - LEY N° 27444, QUE:
+                </h4>
+            </fieldset>
+            <fieldset class="dhhBorder">
+                <legend class="dhhBorder">II. DATOS DEL CONTRATADO</legend>
+                <h4>EL SR. (SRTA.)</h4>
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-striped">
+                                <thead>
+                                    <tr>
+                                        <th class="text-center">@(ViewBag.PersonalAeronautico == null ? "&nbsp;" : ViewBag.PersonalAeronautico.APELLIDO_PATERNO)</th>
+                                        <th class="text-center">@(ViewBag.PersonalAeronautico == null ? "&nbsp;" : ViewBag.PersonalAeronautico.APELLIDO_MATERNO)</th>
+                                        <th class="text-center">@(ViewBag.PersonalAeronautico == null ? "&nbsp;" : ViewBag.PersonalAeronautico.NOMBRES)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="text-center">
+                                        <td>APELLIDO PATERNO</td>
+                                        <td>APELLIDO MATERNO</td>
+                                        <td>NOMBRES</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-6">
+                        <div class="form-group">
+                            <label class="control-label col-lg-4">IDENTIFICADO(A) CON:</label>
+                            <div class="col-lg-8">
+                                <p class="form-control-static">@(ViewBag.PersonalAeronautico == null ? "&nbsp;" : ViewBag.PersonalAeronautico.DESC_TIPO_DOCUMENTO)</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="form-group">
+                            <label class="control-label col-lg-4">N°</label>
+                            <div class="col-lg-8">
+                                <p class="form-control-static">@(ViewBag.PersonalAeronautico == null ? "&nbsp;" : ViewBag.PersonalAeronautico.NUMERO_DOCUMENTO)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-6">
+                        <div class="form-group">
+                            <label class="control-label col-lg-4">LICENCIA DE:</label>
+                            <div class="col-lg-8">
+                                @Html.DropDownListFor(model => model.XID_LICENCIA, new SelectList(ViewBag.Licencias, "XID_LICENCIA", "TITULO"), "", new { @class = "form-control" })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <h4>HA SIDO CONTRATADO(A)</h4>
+                <div class="row">
+                    <div class="col-lg-6">
+                        <div class="form-group">
+                            <label class="control-label col-lg-4">DESDE</label>
+                            <div class="col-lg-8">
+                                @Html.TextBoxFor(model => model.FECHA_INICIO, "{0:dd/MM/yyyy}", new { @class = "form-control", Value = DateTime.Now.ToString("dd/MM/yyyy") })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="form-group">
+                            <label class="control-label col-lg-4">HASTA</label>
+                            <div class="col-lg-8">
+                                @Html.TextBoxFor(model => model.FECHA_TERMINO, "{0:dd/MM/yyyy}", new { @class = "form-control" })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <h4>DESEMPEÑANDO LAS SIGUIENTES FUNCIONES</h4>
+                <div class="row">
+                    <div class="col-lg-6">
+                        <div class="form-group">
+                            <label class="control-label col-lg-4">TIPO DE FUNCIÓN: </label>
+                            <div class="col-lg-8">
+                                @Html.DropDownListFor(model => model.XID_TIPO_FUNCION, new SelectList(ViewBag.TipoFunciones, "XID_TIPO_FUNCION", "DESCRIPCION"), "", new { @class = "form-control" })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-6">
+                        <div class="form-group">
+                            <label class="control-label col-lg-4">DETALLE: </label>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="col-lg-12">
+                        <div class="form-group">
+                            @Html.TextAreaFor(model => model.OBSERVACION, new { @class = "form-control" , rows = 5})
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="form-group">
+                        <label class="control-label col-lg-4">FECHA: </label>
+                        <div class="col-lg-8">
+                            <table class="table table-bordered table-striped" style="margin-bottom:0;">
+                                <thead>
+                                    <tr>
+                                        <th class="text-center">@DateTime.Now.Day</th>
+                                        <th class="text-center">@DateTime.Now.Month</th>
+                                        <th class="text-center">@DateTime.Now.Year</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="text-center">
+                                        <td>D</td>
+                                        <td>M</td>
+                                        <td>A</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="panel-footer clearfix">
+        <a href="@Url.Action("VinculoLaboralExtranet", new { XID_PERSONAL_AERONAUTICO = Model.XID_PERSONAL_AERONAUTICO })" class="btn btn-default btn-lg">Cancelar</a>
+        <button type="submit" class="btn btn-primary btn-lg pull-right"><span class="glyphicon glyphicon-floppy-save"></span> Continuar</button>
+    </div>
+</div>
+}
+
+<script>
+    $(function () {
+        $('[data-toggle="tooltip"]').tooltip();
+        $('#XID_LICENCIA').change(function (e) {
+            $('#NRO_LICENCIA').text($(this).find(':selected').data('n'));
+        });
+    });
+</script>

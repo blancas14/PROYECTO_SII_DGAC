@@ -1,0 +1,104 @@
+﻿@model Entidades.T_AUX_REPO_CERTI_OFI
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="~/Content/StyleCertiOfi.css" rel="stylesheet" />
+<script src="~/Content/Scripts/Base/CertificacionOficialesAdmin/js_RepoCertiOfi.js"></script>
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            <i class="fa fa-tasks fa"></i> <strong>Repositorio: Certificación de Personal de Seguridad</strong>
+        </h3>
+    </div>
+    <div class="panel-body">
+        <fieldset class="dhhBorder">
+            <legend class="dhhBorder fw-semibold">Criterios de Búsqueda</legend>
+            @using (Html.BeginForm("frmSearchRepoCertiOfi"))
+            {
+                @Html.HiddenFor(m => m.nivel)
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="XID_PERSONA_JURIDICA">Empresa Aeronáutica</label>
+                            @Html.DropDownListFor(m => m.XID_PERSONA_JURIDICA, new SelectList(ViewBag.SelPersonaJuridica, "XPERSONAJURIDICA", "RAZON_SOCIAL"), "", new { @class = "form-control ui-combobox", placeholder = "EMPRESA AERONÁUTICA" })
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="DESC_ANO">AÑO</label>
+                                    @Html.DropDownListFor(m => m.DESC_ANO, new SelectList(ViewBag.SelAno, "XANO", "DESCRIPCION"), "-- SELECCIONE --", new { @class = "form-control", placeholder = "AÑO" })
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="DESC_MES" class="asterisco">MES</label>
+                                    @Html.DropDownListFor(m => m.DESC_MES, new SelectList(ViewBag.SelMes, "XMES", "DESCRIPCION"), "-- SELECCIONE --", new { @class = "form-control", placeholder = "MES" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="XID_RAP_CERTI_OFI">RAP</label>
+                            @Html.DropDownListFor(m => m.XID_RAP_CERTI_OFI, new SelectList(ViewBag.SelRapCertiOfi, "XID_RAP_CERTI_OFI", "DESCRIPCION"), "-- SELECCIONE --", new { @class = "form-control", placeholder = "RAP" })
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="XID_CIUDAD" class="asterisco">Estación</label>
+                            @Html.DropDownListFor(m => m.XID_CIUDAD, new SelectList(ViewBag.SelCiudadCertiOfi, "XCIUDAD", "DESCRIPCION"), "", new { @class = "form-control", placeholder = "ESTACIÓN" })
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <div class="checkbox">
+                                <label>
+                                    @Html.CheckBoxFor(m => m.FLG_DOWNLOAD) Descargar Archivos
+                                </label>
+                            </div>
+                            <p class="help-block">Puede tardar varios minutos</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <button type="submit" class="btn btn-primary" title="Buscar">
+                        <i class="fa fa-search"></i> Buscar
+                    </button>
+                    <button type="reset" class="btn btn-default" title="Reiniciar">
+                        <i class="fa fa-refresh"></i> Reiniciar
+                    </button>
+                </div>
+            }
+        </fieldset>
+
+        <div id="divError" class="alert alert-warning alert-dismissible" style="display:none;">
+            <strong>No se pudo procesar su solicitud</strong>
+            <ul id="ulListaError"></ul>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6">
+                <p class="help-block fw-semibold"><i>Selecciona un ítem de la lista y haz clic derecho para descargar la carpeta.</i></p>
+                <div id="treeViewRepoCertiOfi" class="mb-1"></div>
+            </div>
+            <div class="col-md-6">
+                <div class="embed-responsive embed-responsive-16by9" id="viewerRepoCertiOfi"></div>
+            </div>
+            <ul id="menu">
+                <li class="tv-download"><img src="~/ViewerJS/images/toolbarButton-download.png" /> Descargar Carpeta</li>
+            </ul>
+        </div>
+    </div>
+</div>

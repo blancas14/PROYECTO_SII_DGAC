@@ -1,0 +1,323 @@
+﻿@using UtilFactoria
+@using Entidades;
+@model Entidades.T_GENM_PERSONA_PARENTESCO
+
+@{
+    string mensajeObligatorio = "";
+}
+
+<script src="~/Content/Scripts/Base/Escalafon/js_Parentesco.js"></script>
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content" id="modalRegistroCertificacion">
+
+        @using (Html.BeginForm("NUEVO_FAMILIAR"))
+        {
+
+
+            @Html.HiddenFor(model => model.o_GENM_PERSONA_NATURAL.XID_PERSONA_PARENTESCO, new { id = "XID_PERSONA_PARENTESCO" })
+            @Html.HiddenFor(model => model.o_GENM_PERSONA_NATURAL.XPERSONANATURAL, new { id = "XPERSONANATURAL" })
+            @Html.HiddenFor(model => model.o_GENM_PERSONA_NATURAL.XID_TRABAJADOR, new { id = "XID_TRABAJADOR" })
+            @Html.HiddenFor(model => model.o_GENM_PERSONA_NATURAL.XID_CONOCIDO_PARENTESCO, new { id = "XID_CONOCIDO_PARENTESCO" })
+
+
+
+        <div class="modal-header-primary" style="cursor: pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            @if (Model.XID_PERSONA_PARENTESCO.Equals(string.Empty))
+            {
+                <h4 class="modal-title" id="Prueba2">Nuevo Familiar</h4>
+            }
+            else
+            {
+                <h4 class="modal-title" id="Prueba2">Editar Familiar</h4>
+            }
+            
+        </div>
+
+        <div class="modal-body">
+
+            @*PARENTESCO*@
+            <div class="row form-horizontal">
+                <div class="col-md-12 ">
+                    <div id="div_error_RENIEC" class="alert alert-warning div_reniec" style="display:none;">
+                        <a href="#" class="close" data-dismiss="alert">&times;</a>
+                        <p id="mesage_RENIEC"></p>
+                    </div>
+                </div>
+            </div>
+
+                <div class="row form-horizontal">
+                    <div class="col-sm-12 col-md-12">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="col-md-3 control-label small asterisco">Parentesco:</label>
+                                <div class="col-md-9">
+                                    @Html.DropDownListFor(model => model.o_GENM_PERSONA_NATURAL.XID_TIPO_PARENTESCO
+                                     , new SelectList((List<T_MAE_TIPO_PARENTESCO>)ViewBag.ListaTipoParentesco, "XID_TIPO_PARENTESCO", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control input-sm selectKombo", @data_width = "100%" })
+                                </div>
+                            </div>
+                        </div>
+                        
+                    </div>
+                </div>
+            <input type="hidden" id="Id_Pasaporte" value="@ViewData["Id_Pasaporte"]" />
+            <fieldset class="dhhBorder">
+                <legend class="dhhBorder">Datos Personales:</legend>
+
+                <div id="div_datos_personales">
+
+                    
+
+                <div class="row form-horizontal">
+                    <div class="col-sm-6 col-md-6">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.o_GENM_PERSONA_NATURAL.XID_TIPO_DOCUMENTO, new { @class = "col-md-3 control-label small asterisco" })
+                            <div class="col-md-9">
+                                @Html.DropDownListFor(model => model.o_GENM_PERSONA_NATURAL.XID_TIPO_DOCUMENTO
+                                           , new SelectList((List<T_MAE_TIPO_DOCUMENTO>)ViewBag.ListaTipoDocumento, "XID_CTDOCUMENTO", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control input-sm selectpicker", @data_width = "100%", @id = "XID_TIPO_DOCUMENTO" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-md-6">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.o_GENM_PERSONA_NATURAL.NUMERO_DOCUMENTO, new { @class = "col-md-3 control-label small asterisco" })
+                            <div class="col-md-5">
+                                <div class="input-group">
+                                    @Html.TextBoxFor(model => model.o_GENM_PERSONA_NATURAL.NUMERO_DOCUMENTO, new { id = "NUMERO_DOCUMENTO", @class = "form-control input-sm", @placeholder = mensajeObligatorio, @autocomplete = "off" })
+                                    @if (ViewBag.FLG_DNI)
+                                    {
+                                        <div class="input-group-btn">
+                                            <buton style="display:none;" class="btn btn-primary btn-sm" type="button" id="ConsultaDNI" title="CONSULTA DNI"><span class="fa fa-search"></span></buton>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row form-horizontal">
+                    <div class="col-sm-6 col-md-6">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.o_GENM_PERSONA_NATURAL.XTIPOGENERO, new { @class = "col-md-3 control-label small asterisco" })
+                            <div class="col-md-9">
+                                @Html.DropDownListFor(model => model.o_GENM_PERSONA_NATURAL.XTIPOGENERO
+                        , new SelectList((List<T_MAE_TIPO_GENERO>)ViewBag.ListaTipoGenero, "XID_CGENERO", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control input-sm selectpicker", @data_width = "100%", @id = "XTIPOGENERO" })
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-md-6">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.o_GENM_PERSONA_NATURAL.XTIPOESTADOCIVIL, new { @class = "col-md-3 control-label small asterisco" })
+                            <div class="col-md-9">
+                                @Html.DropDownListFor(model => model.o_GENM_PERSONA_NATURAL.XTIPOESTADOCIVIL
+                                                             , new SelectList((List<T_MAE_TIPO_ESTADO_CIVIL>)ViewBag.ListaTipoEstado, "XTIPOESTADOCIVIL", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control input-sm selectpicker", @data_width = "100%", @id = "XTIPOESTADOCIVIL" })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row form-horizontal">
+                    <div class="col-sm-6 col-md-6">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.o_GENM_PERSONA_NATURAL.APELLIDO_PATERNO, new { @class = "col-md-3 control-label small asterisco" })
+                            <div class="col-md-9">
+                                @Html.TextBoxFor(model => model.o_GENM_PERSONA_NATURAL.APELLIDO_PATERNO, new { id = "APELLIDO_PATERNO", @class = "form-control input-sm", @placeholder = mensajeObligatorio, @onkeypress = "return validaTeclas(event,'text')", @maxlength = 150, @autocomplete = "off" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-md-6">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.o_GENM_PERSONA_NATURAL.APELLIDO_MATERNO, new { @class = "col-md-3 control-label small" })
+                            <div class="col-md-9">
+                                @Html.TextBoxFor(model => model.o_GENM_PERSONA_NATURAL.APELLIDO_MATERNO, new { id = "APELLIDO_MATERNO", @class = "form-control input-sm", @placeholder = mensajeObligatorio, @onkeypress = "return validaTeclas(event,'text')", @maxlength = 150, @autocomplete = "off"})
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row form-horizontal">
+                    <div class="col-sm-6 col-md-6">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.o_GENM_PERSONA_NATURAL.NOMBRE, new { @class = "col-md-3 control-label small asterisco" })
+                            <div class="col-md-9">
+                                @Html.TextBoxFor(model => model.o_GENM_PERSONA_NATURAL.NOMBRE, new { @class = "form-control input-sm", @placeholder = mensajeObligatorio, @onkeypress = "return validaTeclas(event,'text')", @maxlength = 150, @autocomplete = "off",  @id = "NOMBRES" })
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6 col-md-6">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.o_GENM_PERSONA_NATURAL.DIRECCION, new { @class = "col-md-3 control-label small asterisco" })
+                            <div class="col-md-9">
+                                @Html.TextBoxFor(model => model.o_GENM_PERSONA_NATURAL.DIRECCION, new { @class = "form-control input-sm", @placeholder = mensajeObligatorio, @id = "DIRECCION", @maxlength = 300, @autocomplete = "off" })
+                                @Html.HiddenFor(model => model.o_GENM_PERSONA_NATURAL.DIRECCION_RENIEC, new { id = "DIRECCION_RENIEC" })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <div class="row form-horizontal">
+                    <div class="col-sm-6 col-md-6">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.o_GENM_PERSONA_NATURAL.TELEFONO, new { @class = "col-md-3 control-label small asterisco" })
+                            <div class="col-md-9">
+                                @Html.TextBoxFor(model => model.o_GENM_PERSONA_NATURAL.TELEFONO, new { @class = "form-control input-sm", @onkeypress = "return validaTeclas(event,'telefono')", @maxlength = 15, @autocomplete = "off" , @id="TELEFONO"})
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-md-6">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.o_GENM_PERSONA_NATURAL.TELEFONO_ADICIONAL, new { @class = "col-md-3 control-label small" })
+                            <div class="col-md-9">
+                                @Html.TextBoxFor(model => model.o_GENM_PERSONA_NATURAL.TELEFONO_ADICIONAL, new { @class = "form-control input-sm", @onkeypress = "return validaTeclas(event,'telefono')", @maxlength = 15, @autocomplete = "off", @id = "TELEFONO_ADICIONAL" })
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <div class="row form-horizontal">
+                    <div class="col-sm-6 col-md-6">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.o_GENM_PERSONA_NATURAL.CORREO, new { @class = "col-md-3 control-label small asterisco" })
+                            <div class="col-md-9">
+                                @Html.TextBoxFor(model => model.o_GENM_PERSONA_NATURAL.CORREO, new { @class = "form-control input-sm", @placeholder = mensajeObligatorio, @type = "email", @autocomplete = "off", @id = "CORREO" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-md-6">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.o_GENM_PERSONA_NATURAL.FECHA_NACIMIENTO, new { @class = "col-md-3 control-label small asterisco" })
+                            <div class="col-md-9">
+                                @Html.TextBoxFor(model => model.o_GENM_PERSONA_NATURAL.FECHA_NACIMIENTO, new { @class = "form-control", @autocomplete = "off", @id = "FECHA_NACIMIENTO" })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row form-horizontal">
+                    <div class="col-sm-6 col-md-6" id="div_UBIGEO" style="display:none;">
+                        <div class="alert panel-border">
+                            <br>
+                            <div class="row">
+                                <label class="col-md-3 control-label small">UBIGEO:</label>
+                                <div class="col-md-9">
+                                    <p class="form-control-static text-primary" id="data_UBIGEO"></p>
+                                </div>
+                                <label class="col-md-3 control-label small">ESTADO CIVIL:</label>
+                                <div class="col-md-9">
+                                    <p class="form-control-static text-primary" id="data_CIVIL"></p>
+                                </div>
+                            </div>
+                            
+                        </div>
+                            
+                    </div>
+                </div>
+
+                <hr>
+
+                <div class="row form-horizontal">
+                    <div class="col-sm-6 col-md-6">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.o_GENM_PERSONA_NATURAL.XPAIS, new { @class = "col-md-3 control-label small asterisco" })
+                            <div class="col-md-9">
+                                @Html.DropDownListFor(model => model.o_GENM_PERSONA_NATURAL.XPAIS
+                                                , new SelectList((List<T_GENM_PAIS>)ViewBag.ListaPaisOrigen, "XID_CPAIS", "DESCRIPCION"), "[SELECCIONE]", new { @id = "XPAIS", @class = "form-control input-sm selectpicker" })
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-md-6">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.o_GENM_PERSONA_NATURAL.XID_NACIONALIDAD, new { @class = "col-md-3 control-label small asterisco" })
+                            <div class="col-md-9">
+                                @Html.DropDownListFor(model => model.o_GENM_PERSONA_NATURAL.XID_NACIONALIDAD
+                      , new SelectList((List<T_MAE_NACIONALIDAD>)ViewBag.ListaNacionalidad, "XID_CNACIONALIDAD", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control input-sm selectpicker", @id = "XID_NACIONALIDAD" })
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="row form-horizontal">
+                    <div class="col-sm-6 col-md-6">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.o_GENM_PERSONA_NATURAL.XDEPARTAMENTO, new { @class = "col-md-3 control-label small asterisco" })
+                            <div class="col-md-9">
+                                @Html.DropDownListFor(model => model.o_GENM_PERSONA_NATURAL.XDEPARTAMENTO
+                                       , new SelectList((List<T_GENM_DEPARTAMENTO>)ViewBag.ListaDepartamento, "XID_CDEPARTAMENTO", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control input-sm selectpicker", @data_width = "100%", @id = "XDEPARTAMENTO" })
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-md-6">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.o_GENM_PERSONA_NATURAL.XPROVINCIA, new { @class = "col-md-3 control-label small asterisco" })
+                            <div class="col-md-9">
+                                @Html.DropDownListFor(model => model.o_GENM_PERSONA_NATURAL.XPROVINCIA, new SelectList(ViewBag.ListaProvincia, "XID_CPROVINCIA", "DESCRIPCION"), "[SELECCIONE]", new { @id = "XPROVINCIA", @class = "form-control input-sm selectpicker", data_valid = "num_car", @maxlength = "100" })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row form-horizontal">
+                    <div class="col-sm-6 col-md-6">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.o_GENM_PERSONA_NATURAL.XDISTRITO, new { @class = "col-md-3 control-label small asterisco" })
+                            <div class="col-md-9">
+                                @Html.DropDownListFor(model => model.o_GENM_PERSONA_NATURAL.XDISTRITO, new SelectList(ViewBag.ListaDistrito, "XID_CDISTRITO", "DESCRIPCION"), "[SELECCIONE]", new { id = "XDISTRITO", @class = "form-control input-sm selectpicker", data_valid = "num_car", @maxlength = "100", })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row form-horizontal">
+                    <div class="col-sm-12 col-md-12">
+                        <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                            <a href="#" class="close close-alert">×</a>
+                            <strong>No se puede grabar</strong>
+                            <ul id="ulListaError"></ul>
+                        </div>
+                    </div>
+                </div>
+                </div>
+            </fieldset>
+
+            <div class="row form-horizontal">
+                <div class="col-md-12">
+                    <hr />
+                </div>
+                <div class="col-sm-12 col-md-12">
+                    <div class="col-md-2 col-xs-2" align="center" style="vertical-align:middle;">
+                        <span class="fa fa-medkit fa-3x"></span>
+                    </div>
+                    <div class="col-md-10 col-xs-10">
+                        <p>¿Designar como contacto responsable, inmediato a comunicarse, ante alguna incidencia o dolencia presentada al colaborador? </p>
+                        @Html.CheckBoxFor(model => model.o_GENM_PERSONA_NATURAL.FLG_RESPONSABLE, new { @id = "FLG_RESPONSABLE" })
+                    </div>
+                    
+                </div>
+            </div>
+
+
+        </div>
+        <div class="modal-footer">
+            <button type="submit" class="btn btn-primary btn-sm" ><span class="fa fa-check"></span>&nbsp;Guardar</button>
+            <button type="button" class="btn btn-default btn-sm" data-dismiss="modal"><span class="fa fa-close"></span>&nbsp;Cancelar</button>
+        </div>
+        }
+    </div>
+
+</div>
+
+
+

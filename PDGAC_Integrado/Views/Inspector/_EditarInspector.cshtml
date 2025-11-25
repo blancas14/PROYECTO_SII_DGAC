@@ -1,0 +1,190 @@
+﻿@using Entidades;
+@model Entidades.T_GENM_INSPECTOR
+
+<script src="~/Content/Scripts/Base/Inspector/js_EditarInspector.js?v=2"></script>
+
+<form class="form-horizontal" id="RegistrarInspector">
+    @Html.HiddenFor(model => model.XID_PERSONA_NATURAL)
+    @Html.HiddenFor(model => model.XIDINSPECTOR)
+    <div class="modal-dialog">
+        <div class="modal-content" id="modalRegHelice">
+            <div class="modal-header-primary" style="cursor:pointer;">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                <h4 class="modal-title" id="Prueba13">
+                    <strong>
+                        @if (Model.XIDINSPECTOR.Trim().Equals(string.Empty))
+                        { <text>Nuevo Inspector</text> }
+                        else
+                        { <text>Editar Inspec</text> }
+                    </strong>
+                </h4>
+            </div>
+
+            <div class="modal-body">
+
+
+                @if (Model.XIDINSPECTOR.Trim().Equals(string.Empty))
+                {
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder small"><strong>Datos Generales:</strong></legend>
+                        <div class="form-group">
+                            <label class="col-md-3 col-xs-3 control-label small" for="APEPATERNO">Persona Natural</label>
+                            <div class="col-md-9 col-xs-9">
+                                <div class="input-group">
+                                    @Html.TextBoxFor(model => model.FULLNAME_PERSONA_NATURAL, new { @class = "form-control input-sm", placeholder = "Buscar Persona Natural", data_valid = "", autocomplete = "off" })
+                                    <span class="input-group-btn">
+                                        <button class="btn btn-default btn-sm" type="button" onclick="ResetTextBox()"><span class="glyphicon glyphicon-pencil"></span></button>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.ID_DIRECCION_MTC, new { @class = "control-label small col-md-3" })
+                            <div class="col-md-9">
+                                @Html.DropDownListFor(model => model.XID_DIRECCION_MTC, new SelectList(Model.T_GENM_DIRECCIONES_MTC, "XID_DIRECCION_MTC", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control input-sm" })
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.ID_COORDINACION_TECNICA, new { @class = "control-label small col-md-3" })
+                            <div class="col-md-9">
+                                @Html.DropDownListFor(model => model.XID_COORDINACION_TECNICA, new SelectList(Enumerable.Empty<SelectListItem>()), "[SELECCIONE]", new { @class = "form-control input-sm" })
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.RESOLUCION_DIRECTORIAL, new { @class = "control-label small col-md-3" })
+                            <div class="col-md-9">
+                                @Html.TextBoxFor(model => model.RESOLUCION_DIRECTORIAL, new { @class = "form-control input-sm" })
+                            </div>
+                        </div>
+                    </fieldset>
+
+                }
+                else
+                {
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder small"><strong>Datos Generales:</strong></legend>
+                        <div class="form-group">
+                            <label class="col-md-3 col-xs-3 control-label small" for="APEPATERNO">Persona Natural</label>
+                            <div class="col-md-9">
+                                <p class="form-control-static"> @Html.DisplayFor(model => model.FULLNAME_PERSONA_NATURAL, new { @class = "form-control input-sm", placeholder = "Resolución Directorial" }) </p>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.RESOLUCION_DIRECTORIAL, new { @class = "control-label small col-md-3" })
+                            <div class="col-md-9">
+                                @Html.TextBoxFor(model => model.RESOLUCION_DIRECTORIAL, new { @class = "form-control input-sm" })
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.FLG_ESTADO, new { @class = "col-md-3 col-xs-3 control-label small" })
+                            <div class="col-md-9 col-xs-9">
+                                @Html.CheckBoxFor(model => model.FLG_ESTADO)
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.ARCHIVO_FOTO, new { @class = "col-md-3 col-xs-3 control-label small" })
+                            <div class="col-md-9 col-xs-9">
+                                <img id="foto_percard2" src="@Url.Action("foto_percard", "Upload")?img=@Model.ARCHIVO_FOTO" class="img-thumbnail" alt="Cinque Terre" width="160" height="180" />
+                                <p class="help-block">Cargar foto en edición del personal aeronautico</p>
+                            </div>
+                        </div>
+
+
+                    </fieldset>
+
+                }
+
+
+
+
+
+                <div class="col-sm-12 col-md-12">
+                    <div id="divErrorInspector" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaErrorInspector"></ul>
+                    </div>
+                </div>
+
+            </div>
+            <div class="modal-footer">
+                <div class="btn-group">
+                    <button type="submit" class="btn btn-primary btn-sm">Guardar</button>
+                    <button type="button" class="btn btn-default btn-sm" data-dismiss="modal">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<script>
+    $(function () {
+
+        $("#FULLNAME_PERSONA_NATURAL").typeahead({
+            source: function (query, process) {
+                if (query.length > 2) {
+                    return $.getJSON("@Url.Action("SearchPersonaNatural")?FULLNAME_PERSONA_NATURAL=" + query, function (data) {
+                        return process(data.T_GENM_PERSONA_NATURALES);
+                    });
+                }
+            },
+            displayText: function (item) {
+                return item.NOMBRE_COMPLETO;
+            },
+            updater: function (item) {
+                $("#XID_PERSONA_NATURAL").val(item.XID_PERSONA_NATURAL);
+                $("#FULLNAME_PERSONA_NATURAL").prop("readonly", true);
+                return item.NOMBRE_COMPLETO;
+            }
+        });
+
+
+        if ($("#XIDINSPECTOR").val().trim() == "") {
+            $("#XID_DIRECCION_MTC").css("width", "100%").kendoComboBox({
+                dataTextField: "DESCRIPCION",
+                dataValueField: "XID_DIRECCION_MTC",
+                filter: "contains",
+                select: function (e) {
+                    var dataItem = this.dataItem(e.item.index());
+                    $.ajax({
+                        dataType: "json",
+                        url: "@Url.Action("ComboCoordinacionTecnicas")",
+                        data: {
+                            XID_DIRECCION_MTC: dataItem.XID_DIRECCION_MTC
+                        },
+                        success: function (data) {
+                            var options = [{
+                                XID_COORDINACION_TECNICA: "",
+                                DESCRIPCION: "[SELECCIONE]"
+                            }];
+                            $.each(data.T_GENM_COORDINACION_TECNICAS, function (i, item) {
+                                var option = {
+                                    XID_COORDINACION_TECNICA: item.XID_COORDINACION_TECNICA,
+                                    DESCRIPCION: item.DESCRIPCION
+                                }
+                                options.push(option)
+                            });
+                            var select = $("#XID_COORDINACION_TECNICA").data("kendoComboBox");
+                            select.setDataSource(options);
+                            select.value([]);
+                        }
+                    });
+                }
+            });
+
+            $("#XID_COORDINACION_TECNICA").css("width", "100%").kendoComboBox({
+                dataTextField: "DESCRIPCION",
+                dataValueField: "XID_COORDINACION_TECNICA",
+                filter: "contains"
+            });
+
+            
+        }
+
+
+
+    });
+</script>

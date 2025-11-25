@@ -1,0 +1,142 @@
+﻿@using Entidades;
+@model Entidades.T_GEND_CALENDARIO_ALERTA_JIAC
+
+@Html.HiddenFor(model => model.FEC_REG, new { id = "FEC_REG" })
+
+<link href="~/Content/css/fullcalendar.min.css" rel="stylesheet" />
+<script src="~/Content/Scripts/moment.min.js"></script>
+<script src="~/Content/Scripts/fullcalendar.min.js"></script>
+
+<script src="~/Content/Scripts/Base/BandejaInfraccion/js_ProgramacionLAlertas.js"></script>
+
+<style>
+    .text-size{
+        font-size:5px;
+    }
+</style>
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="Prueba13">
+                <strong>
+                    Registro de Alertas
+                </strong>
+            </h4>
+        </div>
+        <div class="row" id="div_notification">
+            <div align="left">
+                <div id="divErrorAlerta" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaErrorAlerta"></ul>
+                </div>
+            </div>
+        </div>
+        <div class="modal-body">
+
+            @using (Ajax.BeginForm("CalendarioAlertaMulti", "BandejaInfraccion", new AjaxOptions
+            {
+                HttpMethod = "GET",
+                InsertionMode = InsertionMode.Replace,
+                UpdateTargetId = "CalendarContainer",
+                OnBegin = "validaSearchForm();",
+                OnSuccess = "$.unblockUI();"
+            }))
+            {
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder"><strong>Datos del Expediente:</strong></legend>
+
+                    <div class="form-group">
+                        <div class="col-md-12">
+                            <div class="col-md-6">
+                                <label for="ejemplo_password_3" class="col-lg-6 col-md-6 col-sm-6  control-label">Trámite Documentario:</label>
+                                <div class="col-lg-6 col-md-6 col-sm-6">
+                                    <p class="">@ViewBag.DESC_DOC_TRAMITE</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="ejemplo_password_3" class="col-lg-6 col-md-6 col-sm-6 control-label">Fecha del Hecho:</label>
+                                <div class="col-lg-6 col-md-6 col-sm-6">
+                                    <p class="">@ViewBag.STR_FECHA_HECHO</p>
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </div>
+
+                </fieldset>
+
+               <div class="row">
+                   <div class="col-md-12">
+                       <div class="form-horizontal">
+                       <div class="form-group">
+                           <label class="control-label col-lg-1 col-md-2 col-sm-3 col-xs-3">Mes:</label>
+                           <div class="col-lg-2 col-md-2 col-sm-3 col-xs-5">
+                               @Html.TextBoxFor(model => model.FEC_REG, new { @id = "FFEC_REG", @class = "form-control" })
+                               @Html.HiddenFor(model => model.XID_INFRACCION, new { id = "XID_INFRACCION_LISTA" })
+                           </div>
+                           <div class="col-lg-3 col-md-4 col-sm-4 col-xs-12">
+                               <button type="submit" class="btn btn-primary"><span class="glyphicon glyphicon-ok" aria-hidden="true"></span>&nbsp; <strong>VER CALENDARIO</strong></button>
+                           </div>
+                       </div>
+                       </div>
+                   </div>
+               </div>
+
+
+        <div class="col-lg-3">
+            <div class="form-group">
+
+                <div class="col-md-12">
+                    <div class="form-group" id="accordion">
+                        <div class="panel panel-default">
+
+
+                            <div class="panel-heading">
+                                <a class="" data-toggle="collapse"
+                                   href="#collapseLeyenda">
+                                    <span class="indicador glyphicon glyphicon-th-list" aria-hidden="true"></span> <b>&nbsp;LEYENDA</b>
+                                </a>
+                            </div>
+                            <div style="height: auto;" id="collapseLeyenda" class="panel-collapse collapse in">
+                                <div class="panel-body">
+                                    <div class="form-horizontal">
+                                        <div class="form-horizontal">
+
+                                            @foreach (var item in Model.l_GENM_ALERTA_JIAC)
+                                                    {
+                                                <div class="col-md-12">
+                                                    <span class="badge" style='background-color:@Html.DisplayFor(modelItem => item.COLOR)'>-</span>&nbsp;@Html.DisplayFor(modelItem => item.DESCRIPCION, new { @class = "text-size" })
+                                                </div>
+                                                    }
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+     
+        }
+
+
+        <div class="col-lg-9">
+            <div id="CalendarContainer"></div>
+        </div>
+
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button type="button" class="btn btn-default btn-sm" data-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+
+    </div>
+            </div>
+        </div>
+

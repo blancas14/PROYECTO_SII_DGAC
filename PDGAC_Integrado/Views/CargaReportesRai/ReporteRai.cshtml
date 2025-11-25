@@ -1,0 +1,562 @@
+﻿@using Entidades;
+@model Entidades.T_GENM_REPORTE_RAI
+
+
+<script src="~/Content/Scripts/Base/CargaReporteRai/ReporteRai.js"></script>
+
+@Html.HiddenFor(model => model.ID_REPORTE_RAI, new { id = "ID_REPORTE_RAI" })
+@Html.HiddenFor(model => model.XID_REPORTE_RAI, new { id = "XID_REPORTE_RAI" })
+
+
+<style>
+    .tableContent td{
+	padding:3px;	
+}
+
+    .tr_hover:hover {
+    background: #E6E6E6;
+}
+
+    .tablesize {
+	font-family: "Arial" ;
+    font-size: 2px;	
+}
+
+
+</style>
+
+
+<br/>
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            <i class="fa fa-tasks fa"></i>
+            Gestion de Reportes RAI
+        </h3>
+    </div>
+
+    <div class="panel-body">
+
+        <div>
+            <ul class="nav nav-pills nav-justified thumbnail setup-panel" id="tabReporte">
+                <li id="tab1" class="active">
+                    <a data-target="#rpt1" data-toggle="tab">
+                        <h4 class="list-group-item-heading">Fase 1</h4>
+                        <p class="list-group-item-text">Carga Reporte RAI</p>
+                    </a>
+                </li>
+                <li id="tab2" class="disabled" >
+                    <a data-target="#rpt2" data-toggle="tab">
+                        <h4 class="list-group-item-heading">Fase 2</h4>
+                        <p class="list-group-item-text">Pre Categorización</p>
+                    </a>
+                </li>
+                <li id="tab3" class="disabled" >
+                    <a data-target="#rpt3" data-toggle="tab">
+                        <h4 class="list-group-item-heading">Fase 3</h4>
+                        <p class="list-group-item-text">Derivación</p>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="tab-content">
+
+                <div class="tab-pane active" id="rpt1">
+
+                        <div class="form-horizontal">
+                            
+                            @*
+                            <fieldset class="dhhBorder">
+                                <legend class="dhhBorder"><strong>Exportación de mensaje CADAS</strong></legend>
+
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.HORA_EXPORTACION, new { @class = "col-md-5 col-xs-5 control-label small" })
+                                            <div class="col-md-7 col-xs-7">
+                                                @Html.TextBoxFor(model => model.HORA_EXPORTACION, new { @class = "form-control input-sm" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.HORA_REGISTRO, new { @class = "col-md-5 col-xs-5 control-label small" })
+                                            <div class="col-md-7 col-xs-7">
+                                                @Html.TextBoxFor(model => model.HORA_REGISTRO, new { @class = "form-control input-sm" })
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.UBICACION_REGISTRO, new { @class = "col-md-5 col-xs-5 control-label small" })
+                                            <div class="col-md-7 col-xs-7">
+                                                @Html.TextBoxFor(model => model.UBICACION_REGISTRO, new { @class = "form-control input-sm" })
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.CODIGO_ERROR, new { @class = "col-md-5 col-xs-5 control-label small" })
+                                            <div class="col-md-7 col-xs-7">
+                                                @Html.TextBoxFor(model => model.CODIGO_ERROR, new { @class = "form-control input-sm" })
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.IPM, new { @class = "col-md-2 col-xs-2 control-label small" })
+                                            <div class="col-md-10 col-xs-10">
+                                                @Html.TextBoxFor(model => model.IPM, new { @class = "form-control input-sm" })
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.REMITENTE, new { @class = "col-md-2 col-xs-2  control-label small" })
+                                            <div class="col-md-10 col-xs-10">
+                                                @Html.TextBoxFor(model => model.REMITENTE, new { @class = "form-control input-sm" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div id="GridDestinatarios">
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </fieldset>
+
+                            <fieldset class="dhhBorder">
+                                <legend class="dhhBorder"><strong>Texto del Mensaje</strong></legend>
+
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.PRI, new { @class = "col-md-5 col-xs-5 control-label small" })
+                                            <div class="col-md-7 col-xs-7">
+                                                @Html.TextBoxFor(model => model.PRI, new { @class = "form-control input-sm" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.FT, new { @class = "col-md-5 col-xs-5 control-label small" })
+                                            <div class="col-md-7 col-xs-7">
+                                                @Html.TextBoxFor(model => model.FT, new { @class = "form-control input-sm" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </fieldset>
+
+                            *@
+
+                            <fieldset class="dhhBorder">
+                                <legend class="dhhBorder"><strong>Datos del Mensaje</strong></legend>
+
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.OPERADOR_AERONAVE, new { @class = "col-md-5 col-xs-5 control-label small" })
+                                            <div class="col-md-7 col-xs-7">
+                                                @Html.TextBoxFor(model => model.OPERADOR_AERONAVE, new { @class = "form-control input-sm" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.TIPO_AERONAVE, new { @class = "col-md-5 col-xs-5 control-label small" })
+                                            <div class="col-md-7 col-xs-7">
+                                                @Html.TextBoxFor(model => model.TIPO_AERONAVE, new { @class = "form-control input-sm" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.MATRICULA, new { @class = "col-md-5 col-xs-5 control-label small" })
+                                            <div class="col-md-7 col-xs-7">
+                                                @Html.TextBoxFor(model => model.MATRICULA, new { @class = "form-control input-sm" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.NUMERO_VUELO, new { @class = "col-md-5 col-xs-5 control-label small" })
+                                            <div class="col-md-7 col-xs-7">
+                                                @Html.TextBoxFor(model => model.NUMERO_VUELO, new { @class = "form-control input-sm" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.PILOTO_MANDO, new { @class = "col-md-5 col-xs-5 control-label small" })
+                                            <div class="col-md-7 col-xs-7">
+                                                @Html.TextBoxFor(model => model.PILOTO_MANDO, new { @class = "form-control input-sm" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.PERSONAS_BORDO, new { @class = "col-md-5 col-xs-5 control-label small" })
+                                            <div class="col-md-7 col-xs-7">
+                                                @Html.TextBoxFor(model => model.PERSONAS_BORDO, new { @class = "form-control input-sm" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.RUTA, new { @class = "col-md-5 col-xs-5 control-label small" })
+                                            <div class="col-md-7 col-xs-7">
+                                                @Html.TextBoxFor(model => model.RUTA, new { @class = "form-control input-sm" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.DESCRIPCION_EVENTO, new { @class = "col-md-5 col-xs-5 control-label small" })
+                                            <div class="col-md-7 col-xs-7">
+                                                @Html.TextAreaFor(model => model.DESCRIPCION_EVENTO, new { @class = "form-control input-sm", style = "width:100%", rows = "5" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.INFORMACION_ADICIONAL, new { @class = "col-md-6 col-xs-6 control-label small" })
+                                            <div class="col-md-6 col-xs-6">
+                                                @Html.TextAreaFor(model => model.INFORMACION_ADICIONAL, new { @class = "form-control input-sm", style = "width:100%", rows = "5" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.HORA_FECHA_EVENTO, new { @class = "col-md-5 col-xs-5 control-label small" })
+                                            <div class="col-md-7 col-xs-7">
+                                                @Html.TextBoxFor(model => model.HORA_FECHA_EVENTO, new { @class = "form-control input-sm" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.NOMBRE_APELLIDO_MENSAJE, new { @class = "col-md-6 col-xs-6 control-label small" })
+                                            <div class="col-md-6 col-xs-6">
+                                                @Html.TextBoxFor(model => model.NOMBRE_APELLIDO_MENSAJE, new { @class = "form-control input-sm" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.NOMBRE_APELLIDO_EVENTO, new { @class = "col-md-5 col-xs-5 control-label small" })
+                                            <div class="col-md-7 col-xs-7">
+                                                @Html.TextBoxFor(model => model.NOMBRE_APELLIDO_EVENTO, new { @class = "form-control input-sm" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.TIPO_SUPERVISOR, new { @class = "col-md-6 col-xs-6 control-label small" })
+                                            <div class="col-md-6 col-xs-6">
+                                                @Html.TextBoxFor(model => model.NOMBRE_SUPERVISOR, new { @class = "form-control input-sm" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </fieldset>
+
+                            <p></p>
+                            
+
+                            <div class="col-md-12 col-sm-12 col-xs-12">
+                                <div class="col-md-6 col-sm-6 col-xs-6" align="left">
+                                    <button type="button"
+                                            onclick="$(location).attr('href', '@Url.Action("Index", "CargaReportesRai")')"
+                                            class="btn btn-default">
+                                        <i class="fa fa-reply"></i> Regresar
+                                    </button>
+                                </div>
+                                <div class="col-md-6 col-sm-6 col-xs-6" align="right">
+                                    <button type="button" id="btnNextTab1"
+                                            class="btn btn-success">
+                                        <i class="fa fa-arrow-right "></i> siguiente
+                                    </button>
+                                </div>
+                            </div>
+
+
+                       </div>
+                    
+                </div>
+                
+                @*TAB 2*@
+
+                <div class="tab-pane" id="rpt2">
+                        
+                    <div>
+                        <table border="1" class="table table-striped table-bordered table-hover table-condensed dt-responsive" id="grid_Consulta">
+                            <thead>
+                                <tr style='background-color: #D8D8D8;'>
+                                    <th colspan="2" class="text-center"><b>.:: CARGA REPORTE RAI ::.</b></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="text-right" width="50%">
+                                        <label class="control-label">Operador Aeronave :</label>
+                                    </td>
+                                    <td class="text-left" width="50%">
+                                        @Html.DisplayFor(model => model.OPERADOR_AERONAVE)
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="text-right" width="50%">
+                                        <label class="control-label">Matriculas Verificadas :</label>
+                                    </td>
+                                    <td class="text-left" width="50%">
+                                        @Html.DisplayFor(model => model.MATRICULA)
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+
+                    <input type="hidden" name="XMATRICULA" id="XMATRICULA" />
+                    <input type="hidden" name="XPERSONAJURIDICA" id="XPERSONAJURIDICA" />
+
+                    <div class="col-md-12">
+                        <div class="row">
+                            <div class="form-horizontal">
+                                <div class="col-md-12" align="center" style="height:20px;">
+                                    <span id="span_consulta" style="display:none; text-align:center;">Consultando...</span>
+                                </div>
+                                <div class="col-md-6" id="BusMatricula">
+                                    <div class="form-group">
+                                        <label class="col-md-4 control-label" for="DESCRIPCION">Busca Matrícula :</label>
+                                        <div class=" col-md-8 ">
+                                            
+                                            <input type="text" name="txt_Matricula" id="txt_Matricula" class="form-control" autocomplete="off" />
+                                            <span><strong>Omita el ' - ' al realizar la busqueda</strong></span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6" align="left">
+                                    <div class="form-group">
+                                        <label class="col-md-12 control-label" for="Sin EMpresa"><input style="height:15px; width:15px;" type="checkbox" id="chbxSinEmpresa">&nbsp;No se Encuentra registrada la Matrícula </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    
+                    
+                    <div class="col-md-12" id="ConsultaDatosMatricula">
+                        <div class="row">
+                            <fieldset class="dhhBorder">
+                                <legend class="dhhBorder"><strong>Consulta Datos :</strong></legend>
+                                <div class="form-horizontal">
+                                    <div class="col-md-12">
+                                        <div id="div_Informacion"></div>
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </div>
+                    </div>
+
+                    <div class="col-md-12" id="ConsultaDatosEmpresa" style="display:none;">
+                        <div class="row">
+                            <fieldset class="dhhBorder">
+                                <legend class="dhhBorder"><strong>Consulta Datos Empresa :</strong></legend>
+                                <div class="form-horizontal">
+                                    <div class="col-md-12">
+                                        <div class="form-group">
+                                            <label class="col-md-4 control-label" for="DESCRIPCION">Razon Social :</label>
+                                            <div class=" col-md-8 ">
+                                                <input type="text" name="txt_Razon_Social" id="txt_Razon_Social" class="form-control" autocomplete="off" />
+                                            </div>
+                                        </div> 
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div id="div_InformacionEmpresa"></div>
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </div>
+                    </div>
+                  
+
+
+                        <div class="col-md-12">
+                            <div class="row">
+                                <fieldset class="dhhBorder">
+                                    <legend class="dhhBorder"><strong>Categorización del Mensaje</strong></legend>
+                                    <div class="form-horizontal">
+                                        <div class="col-md-12">
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label class="control-label col-md-4">Area Restrictiva:</label><a data-toggle="tooltip" data-placement="bottom" title='Area Restrictiva Involucrada'><span class="glyphicon glyphicon-tags"></span></a>
+                                                    <div class="col-md-8">
+                                                            @Html.DropDownListFor(model => model.XID_AREA_RESTRICTIVA_RAI, new SelectList((List<T_MAE_AREA_RESTRICTIVA_RAI>)ViewBag.l_T_Mae_AereaRestrictiva_Rai, "XID_AREA_RESTRICTIVA_RAI", "DESCRIPCION"), "", new { @class = "form-control", @id = "XID_AREA_RESTRICTIVA_RAI" })
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label class="control-label col-md-4">Pre Categorización</label><a data-toggle="tooltip" data-placement="bottom" title='Descripcion de una Pre Categorizacion Inicial'><span class="glyphicon glyphicon-tags"></span></a>
+                                                    <div class="col-md-8">
+                                                        @Html.DropDownListFor(model => model.XID_PRECATEGORIZACION_RAI, new SelectList((List<T_MAE_PRECATEGORIZACION_RAI>)ViewBag.l_T_Mae_Precategorizacion_Rai, "XID_PRECATEGORIZACION_RAI", "DESCRIPCION"), "", new { @class = "form-control", @id = "XID_PRECATEGORIZACION_RAI" })
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label class="control-label col-md-4">Tipo Ocurrencia:</label><a data-toggle="tooltip" data-placement="bottom" title='Descripcion del Tipo de Ocurrencia'><span class="glyphicon glyphicon-tags"></span></a>
+                                                    <div class="col-md-8">
+                                                        @Html.DropDownListFor(model => model.XID_TIPO_OCURRENCIA_RAI, new SelectList((List<T_MAE_TIPO_OCURRENCIA_RAI>)ViewBag.l_T_Mae_TipoOcurrencia_Rai, "XID_TIPO_OCURRENCIA_RAI", "DESCRIPCION"), "", new { @class = "form-control", @id = "XID_TIPO_OCURRENCIA_RAI" })
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    <label class="control-label col-md-4">Fase Vuelo:</label><a data-toggle="tooltip" data-placement="bottom" title='Descripcion de la Fase de Vuelo'><span class="glyphicon glyphicon-tags"></span></a>
+                                                    <div class="col-md-8">
+                                                        @Html.DropDownListFor(model => model.XID_FASE_VUELO_RAI, new SelectList((List<T_MAE_FASE_VUELO_RAI>)ViewBag.l_T_Mae_FaseVuelo_Rai, "XID_FASE_VUELO_RAI", "DESCRIPCION"), "", new { @class = "form-control", @id = "XID_FASE_VUELO_RAI" })
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-12">
+                                            <div class="col-md-12">
+                                                <div class="form-group">
+                                                    <label class="control-label col-md-2">Observación:</label><a data-toggle="tooltip" data-placement="bottom" title='Observacion asociada al Reporte RAI'><span class="glyphicon glyphicon-tags"></span></a>
+                                                    <div class="col-md-10">
+                                                        @Html.TextAreaFor(model => model.OBSERVACION, new {@maxlength = "300", @class = "form-control", style = "width:100%", rows = "5" })
+                                                        <span id="chars"></span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+                                    </div>
+
+                                </fieldset>
+
+
+
+                            </div>
+                        </div>
+
+                    <div class="col-sm-12 col-md-12">
+                        <div id="divErrorTab2" class="alert alert-warning alert-dismissible" style="display: none">
+                            <strong>No se puede grabar</strong>
+                            <ul id="ulListaErrorTab2"></ul>
+                        </div>
+                    </div>
+
+                    <div class="col-md-12 col-sm-12 col-xs-12">
+                        <div class="col-md-6 col-sm-6 col-xs-6" align="left">
+                            <button type="button" id="btnPrevtTab2"
+                                    class="btn btn-default">
+                                <i class="fa fa-arrow-left "></i> Atras
+                            </button>
+                        </div>
+                        <div class="col-md-6 col-sm-6 col-xs-6" align="right">
+                            <button type="button" id="btnNextTab2"
+                                    class="btn btn-success">
+                                <i class="fa fa-arrow-right "></i> siguiente
+                            </button>
+                        </div>
+                    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+                    </div>
+
+                                @*TAB 3*@
+
+                                <div class="tab-pane" id="rpt3">
+
+                                    
+                                    <div class="col-md-12">
+                                        <div class="row panel-body">
+                                                                                        
+                                        <fieldset class="dhhBorder">
+
+                                            <div class="form-horizontal">
+                                                <div class="col-md-12">
+
+                                                   <h4><u>ENVIO DE NOTIFICACIONES</u></h4>
+                                                   <p>Se realizará el envio de notificaciones a los Inspectores Involucrados, con la finalidad de tomar <strong>medidas preventivas</strong> en el plan de vigilancia de la empresa involucrada </p>
+
+                                                </div>
+
+                                            </div>
+
+                                        </fieldset>
+                                                                                        
+
+                                        </div>
+                                    </div>
+
+                                    <div class="col-sm-12 col-md-12">
+                                        <div id="divErrorTab3" class="alert alert-warning alert-dismissible" style="display: none">
+                                            <strong>No se puede grabar</strong>
+                                            <ul id="ulListaErrorTab3"></ul>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-12 col-sm-12 col-xs-12">
+                                        <div class="col-md-6 col-sm-6 col-xs-6" align="left">
+                                            <button type="button" id="btnPrevTab3"
+                                                    class="btn btn-default">
+                                                <i class="fa fa-arrow-left "></i> Atras
+                                            </button>
+                                        </div>
+                                        <div class="col-md-6 col-sm-6 col-xs-6" align="right">
+                                            <button type="button" id="btnFinalizar"
+                                                    class="btn btn-success">
+                                                <i class="fa fa-check-circle  "></i> Derivar
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                </div>
+                        </div>
+                    </div>
+        
+</div> 
+

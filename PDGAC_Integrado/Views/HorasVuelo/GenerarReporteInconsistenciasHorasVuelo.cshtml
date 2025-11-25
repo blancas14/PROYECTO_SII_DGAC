@@ -1,0 +1,78 @@
+﻿@model IEnumerable<Entidades.T_GENM_HORA>
+
+@functions {
+    string MostrarHora(int HORA, int MIN)
+    {
+        var Hora = HORA.ToString();
+        var Min = MIN.ToString().PadLeft(2, '0');
+
+        return (Hora + " : " + Min);
+    }
+
+    string CalcularHora(int HORA, int MIN)
+    {
+        if (MIN > 59)
+        {
+            HORA = HORA + Convert.ToInt32(MIN / 60);
+            MIN = MIN % 60;
+        }
+
+        return MostrarHora(HORA, MIN);
+    }
+}
+
+<style>
+    table td {
+        min-width: 8px !important;
+        font-size: 12px;
+    }
+</style>
+
+<div class="table-responsive">
+    @foreach (var item in Model)
+    {
+        <h4>Tripulante Técnico: @item.NOMBRE_COMPLETO</h4>
+
+        <table class="table table-bordered table-condensed table-hover table-striped">
+            <thead>
+                <tr style="background:#ddd">
+                    <th>FUNCION</th>
+                    <th>MES</th>
+                    <th>HORAS</th>
+                    <th>IFR</th>
+                    <th>DIURNO</th>
+                    <th>NOCTURNO</th>
+                    <th>INSTRUCTOR</th>
+                    <th>INTERNAC</th>
+                    <th>REFORZADA</th>
+                    <th>USU. REG</th>
+                    <th>FEC. REG</th>
+                    <th>CONVALIDACION</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>@item.DESC_TIPO_TRIPULACION</td>
+                    <td>@item.DESC_MES</td>
+                    <td style="background: #ffd800">@MostrarHora(item.HORAH, item.HORAM)</td>
+                    <td>@MostrarHora(item.IFRH, item.IFRM)</td>
+                    <td style="background: #f89986; ">@MostrarHora(item.DIURH, item.DIURM)</td>
+                    <td style="background: #f89986; ">@MostrarHora(item.NOCTH, item.NOCTM)</td>
+                    <td>@MostrarHora(item.INSTRUH, item.INSTRUM)</td>
+                    <td>@MostrarHora(item.INTERH, item.INTERM)</td>
+                    <td>@MostrarHora(item.REFORH, item.REFORM)</td>
+                    <td>@item.LOGIN</td>
+                    <td>@item.FEC_REG.ToString("dd/MM/yyyy")</td>
+                    @if (item.FLG_CONVALIDACION)
+                    {
+                        <td align="center">SI</td>
+                    }
+                    else
+                    {
+                        <td align="center">NO</td>
+                    }
+                </tr>
+            </tbody>
+        </table>
+    }
+</div>

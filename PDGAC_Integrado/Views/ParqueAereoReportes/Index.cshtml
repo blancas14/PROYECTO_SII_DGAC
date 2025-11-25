@@ -1,0 +1,288 @@
+﻿@using Entidades
+@model BEReporteParqueAereo
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            <i class="fa fa-tasks fa"></i>
+            Reportes de Parque Aereo
+        </h3>
+    </div>
+    <div class="panel-body">
+        <div>
+            <ul class="nav nav-tabs" id="tabReporte">
+                <li class="active"><a data-target="#rpt1" data-toggle="tab">Parque Aereo</a></li>
+                @*<li><a data-target="#rpt2" data-toggle="tab">Reporte 2</a></li>
+                  <li><a data-target="#rpt3" data-toggle="tab">Reporte 3</a></li>
+                  <li><a data-target="#rpt4" data-toggle="tab">Reporte 4</a></li>
+                *@
+            </ul>
+
+            <div class="tab-content">
+                <div class="tab-pane active" id="rpt1">
+                    @using (Html.BeginForm("formRpt1"))
+                    {
+                        <br />
+                        <div class="form-horizontal">
+                            <fieldset class="dhhBorder">
+                                <legend class="dhhBorder">Filtros para Reporte de Parque Aereo</legend>
+                                                                
+                                <div class="row col-md-12">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.T_Genm_Persona_Juridica, new { @class = "control-label col-md-2" })
+                                        <div class="col-md-10">
+                                            @Html.ListBoxFor(model => model.l_T_Genm_Persona_Juridica_Id, new MultiSelectList(Model.T_Genm_Persona_Juridica, "ID_PERSONA_JURIDICA", "RAZON_SOCIAL"), new { @class = "form-control" })
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                                <div class="col-sm-12 col-md-12">
+                                    <div id="divErrorReporte1" class="alert alert-warning alert-dismissible" style="display: none">
+                                        <strong>No se puede grabar</strong>
+                                        <ul id="ulListaErrorReporte1"></ul>
+                                    </div>
+                                </div>
+
+                                <div class="row col-md-12">
+                                    <div class="form-group">
+                                        <div class="col-md-2">
+                                        </div>
+                                        <div class="col-md-10">
+                                            <button type="button" id="btnGenerarReporteGeneral" class="btn btn-primary" aria-label="Left Align">
+                                                <span class="glyphicon glyphicon-stats" aria-hidden="true"></span>
+                                                Generar Reporte
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </div>
+                    }
+
+                </div>
+                <div class="tab-pane" id="rpt2">Profile</div>
+                <div class="tab-pane" id="rpt3">Message</div>
+                <div class="tab-pane" id="rpt4">Settings</div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    //limpiarCombos();
+    $(function () {
+
+        $("#l_T_Genm_Persona_Juridica_Id").kendoMultiSelect({
+            dataTextField: "RAZON_SOCIAL",
+            dataValueField: "ID_PERSONA_JURIDICA",
+            filter: "contains",
+            change: function (e) {
+                console.log($("#l_T_Genm_Persona_Juridica_Id").data("kendoMultiSelect").value().indexOf("0"));
+                console.log($("#l_T_Genm_Persona_Juridica_Id").data("kendoMultiSelect").value());
+                if ($("#l_T_Genm_Persona_Juridica_Id").data("kendoMultiSelect").value().indexOf("0") >= "0") {
+
+                    this.value([0]);
+                }
+            }
+        });
+
+        $("#btnGenerarReporteGeneral").click(function () {
+            fn_GenerarReporteGeneral();
+        });
+
+        function fn_GenerarReporteGeneral() {
+            if (validaReporteGeneral()) {
+                var personaJuridica = $("#l_T_Genm_Persona_Juridica_Id").data("kendoMultiSelect").value();
+                
+                var strRuta = "/ParqueAereoReportes/ExportToExcel?"
+                strRuta += "Id_Persona_Juridica=" + personaJuridica.join();
+                console.log(strRuta);
+                window.open(strRuta);
+            }
+        }
+
+        function validaReporteGeneral() {
+
+            $(".valError").removeClass("valError");
+            var objData = [];
+            var flg = true;
+                        
+            if ($("#l_T_Genm_Persona_Juridica_Id").data("kendoMultiSelect").value() == null || $("#l_T_Genm_Persona_Juridica_Id").data("kendoMultiSelect").value() == "") {
+                flg = false;
+                $('[aria-owns="l_T_Genm_Persona_Juridica_Id_taglist l_T_Genm_Persona_Juridica_Id_listbox"]').parent("div").addClass("valError");
+                objData.push({ "l_T_Genm_Persona_Juridica_Id": [{ ErrorMessage: "Debe seleccionar una empresa como mínimo" }] })
+            }
+            
+            if (flg) {
+                $("#divErrorReporte1").hide();
+            }
+            else {
+                $("#divErrorReporte1").html('<strong>No se puede grabar</strong><ul id="ulListaErrorReporte1"></ul>');
+                errorAddJS("divErrorReporte1", "ulListaErrorReporte1", objData)
+            }
+
+            return flg;
+
+        }
+    });
+    
+</script>
+@*
+    <script>
+        $(function () {
+            $("#l_T_Genm_Coordinacion_Tecnica_Id").css("width", "100%").kendoComboBox({
+                dataTextField: "DESCRIPCION",
+                dataValueField: "ID_COORDINACION_TECNICA",
+                change: function (e) {
+                    var url = "/PlanVigilanciaReportes/DataReporte";
+
+                    $.ajax({
+                        datatype: 'json',
+                        url: url,
+                        type: 'POST',
+                        contentType: "application/json",
+                        data: JSON.stringify({ Id_Coordinacion_Tecnica: this.value() }),
+                        beforeSend: function () {
+                            bloquoteObject();
+                        },
+                        success: function (data) {
+
+                            if (!data.rpta) {
+                                errorAddModelo("divErrorPlanAnual", "ulListaErrorPlanAnual", data.data);
+                            } else {
+                                limpiarCombos();
+                                console.log(data);
+                                $("#l_T_Genm_Persona_Juridica_Id").data("kendoMultiSelect").setDataSource(data.reporte.l_T_Genm_Persona_Juridica);
+                                $("#l_T_Genm_Plan_Vigilancia_Id").data("kendoComboBox").setDataSource(data.reporte.l_T_Genm_Plan_Vigilancia);
+                                $("#l_T_Genm_Inspector_Id").data("kendoMultiSelect").setDataSource(data.reporte.l_T_Genm_Inspector);
+                            }
+                            desbloqObject();
+                        }
+                    }).fail(function (jqxhr, textStatus, error) {
+                        var err = textStatus + ', ' + error;
+                        desbloqObject();
+                    });
+                }
+            });
+
+            $("#l_T_Mae_Estado_Plan_Vigi_Anual_Id").css("width", "100%").kendoComboBox({
+                dataTextField: "DESCRIPCION",
+                dataValueField: "ID_ESTADO_PLAN_VIGI_ANUALDS"
+            });
+
+            $("#l_T_Genm_Persona_Juridica_Id").kendoMultiSelect({
+                dataTextField: "RAZON_SOCIAL",
+                dataValueField: "ID_PERSONA_JURIDICA",
+                change: function (e) {
+                    console.log($("#l_T_Genm_Persona_Juridica_Id").data("kendoMultiSelect").value().indexOf(0));
+                    if ($("#l_T_Genm_Persona_Juridica_Id").data("kendoMultiSelect").value().indexOf(0) >= 0) {
+                        this.value([0]);
+                    }
+                }
+            });
+
+            $("#l_T_Genm_Inspector_Id").kendoMultiSelect({
+                dataTextField: "XNOMBRECOMPLETO",
+                dataValueField: "ID_INSPECTOR",
+                change: function (e) {
+                    if ($("#l_T_Genm_Inspector_Id").data("kendoMultiSelect").value().indexOf(0) >= 0) {
+                        this.value([0]);
+                    }
+                }
+            });
+
+            $("#l_T_Genm_Plan_Vigilancia_Id").css("width", "100%").kendoComboBox({
+                dataTextField: "DESCRIPCION_ANO",
+                dataValueField: "ID_PLAN_VIGILANCIA_DS"
+            });
+
+            $("#btnGenerarReporteGeneral").click(function () {
+                fn_GenerarReporteGeneral();
+            });
+
+            function limpiarCombos() {
+                var a = $("#l_T_Genm_Persona_Juridica_Id").data("kendoMultiSelect");//.dataSource.data({});
+                a.value([]);
+
+                var b = $("#l_T_Genm_Plan_Vigilancia_Id").data("kendoComboBox");
+                b.text("");
+                b.value("");
+
+                var c = $("#l_T_Genm_Inspector_Id").data("kendoMultiSelect");
+                c.value([]);
+
+            }
+
+            function fn_GenerarReporteGeneral() {
+                if (validaReporteGeneral()) {
+                    var coordinacionTecnica = $("#l_T_Genm_Coordinacion_Tecnica_Id").data("kendoComboBox").value();
+                    var planVigilancia = $("#l_T_Genm_Plan_Vigilancia_Id").data("kendoComboBox").value();
+                    var personaJuridica = $("#l_T_Genm_Persona_Juridica_Id").data("kendoMultiSelect").value();
+                    var inspectorCoordinacion = $("#l_T_Genm_Inspector_Id").data("kendoMultiSelect").value();
+                    var estadoPlanAnual = $("#l_T_Mae_Estado_Plan_Vigi_Anual_Id").data("kendoComboBox").value();
+
+
+
+                    var strRuta = "/PlanVigilanciaReportes/ExportToExcel?"
+                    strRuta += "Id_Coordinacion_Tecnica=" + coordinacionTecnica;
+                    strRuta += "&Id_Plan_Vigilancia_DS=" + planVigilancia;
+                    strRuta += "&Id_Persona_Juridica=" + personaJuridica.join();
+                    strRuta += "&Id_Inspector=" + inspectorCoordinacion.join();
+                    strRuta += "&Id_Estado_Plan_Vigilancia_DS=" + estadoPlanAnual;
+                    console.log(strRuta);
+                    window.open(strRuta);
+                }
+            }
+
+            function validaReporteGeneral() {
+
+                $(".valError").removeClass("valError");
+                var objData = [];
+                var flg = true;
+
+                if ($("#l_T_Genm_Coordinacion_Tecnica_Id").data("kendoComboBox").value() == null || $("#l_T_Genm_Coordinacion_Tecnica_Id").data("kendoComboBox").value() == "") {
+                    flg = false;
+                    $('[aria-owns="l_T_Genm_Coordinacion_Tecnica_Id_listbox"]').parents("span").addClass("valError");
+                    objData.push({ "l_T_Genm_Coordinacion_Tecnica_Id": [{ ErrorMessage: "Debe seleccionar la coordinacion técnica" }] })
+                }
+
+                if ($("#l_T_Genm_Plan_Vigilancia_Id").data("kendoComboBox").value() == null || $("#l_T_Genm_Plan_Vigilancia_Id").data("kendoComboBox").value() == "") {
+                    flg = false;
+                    $('[aria-owns="l_T_Genm_Plan_Vigilancia_Id_listbox"]').parents("span").addClass("valError");
+                    objData.push({ "l_T_Genm_Plan_Vigilancia_Id": [{ ErrorMessage: "Debe seleccionar el plan de vigilancia" }] })
+                }
+
+                if ($("#l_T_Genm_Persona_Juridica_Id").data("kendoMultiSelect").value() == null || $("#l_T_Genm_Persona_Juridica_Id").data("kendoMultiSelect").value() == "") {
+                    flg = false;
+                    $('[aria-owns="l_T_Genm_Persona_Juridica_Id_taglist l_T_Genm_Persona_Juridica_Id_listbox"]').parent("div").addClass("valError");
+                    objData.push({ "l_T_Genm_Persona_Juridica_Id": [{ ErrorMessage: "Debe seleccionar una empresa como mínimo" }] })
+                }
+
+                if ($("#l_T_Genm_Inspector_Id").data("kendoMultiSelect").value() == null || $("#l_T_Genm_Inspector_Id").data("kendoMultiSelect").value() == "") {
+                    flg = false;
+                    $('[aria-owns="l_T_Genm_Inspector_Id_taglist l_T_Genm_Inspector_Id_listbox"]').parent("div").addClass("valError");
+                    objData.push({ "l_T_Genm_Inspector_Id": [{ ErrorMessage: "Debe seleccionar un inspector como mínimo" }] })
+                }
+
+                if ($("#l_T_Mae_Estado_Plan_Vigi_Anual_Id").data("kendoComboBox").value() == null || $("#l_T_Mae_Estado_Plan_Vigi_Anual_Id").data("kendoComboBox").value() == "") {
+                    flg = false;
+                    $('[aria-owns="l_T_Mae_Estado_Plan_Vigi_Anual_Id_listbox"]').parents("span").addClass("valError");
+                    objData.push({ "l_T_Mae_Estado_Plan_Vigi_Anual_Id": [{ ErrorMessage: "Debe seleccionar el  estado del plan de vigilancia" }] })
+                }
+
+
+                if (flg) {
+                    $("#divErrorReporte1").hide();
+                }
+                else {
+                    $("#divErrorReporte1").html('<strong>No se puede grabar</strong><ul id="ulListaErrorReporte1"></ul>');
+                    errorAddJS("divErrorReporte1", "ulListaErrorReporte1", objData)
+                }
+
+                return flg;
+
+            }
+        });
+
+    </script>
+*@

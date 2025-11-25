@@ -1,0 +1,70 @@
+﻿@model Entidades.T_GENM_DATOS_RAI
+
+<div class="panel panel-info boxes">
+    <div class="panel-heading">
+        <b><i class="fa fa-file-pdf-o"></i> Archivos Adjuntados y Datos Adicionales</b>
+    </div>
+    <div class="panel-body">
+        <div class="col-sm-6 col-md-6" style="overflow:auto;">
+            <fieldset>
+                <legend class="legenda2 fuente"><i class="fa fa-file-code-o"></i> <strong>Archivos Asociados al RAI</strong></legend>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="form-group">
+
+                            @if (Model.l_T_GEND_ARCHIVO_RAI.Count() == 0)
+                            {
+                                <p><strong>No se subieron archivos</strong></p>
+                            }
+                            else
+                            {
+                                <p><strong>Archivos Subidos:</strong></p>
+                                <ul>
+                                    @foreach (var item in Model.l_T_GEND_ARCHIVO_RAI)
+                                    {
+                                        <li>
+                                            <a href="javascript:void(0)" onclick="descargarAdjuntos('@item.ID_ARCHIVO_RAI')">
+                                                <i class="fa fa-download"></i>
+                                                @item.DESCRIPCION
+                                            </a>
+                                        </li>
+                                    }
+                                </ul>
+                            }
+
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+        <div class="col-sm-6 col-md-6">
+            <fieldset>
+                <legend class="legenda2 fuente"><i class="fa fa-clone"></i> <strong>Datos Adicionales</strong></legend>
+                <div class="row">
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label class="control-label fuente">Información adicional</label>
+                            <div class="col-12">
+                                <p class="fuente">@Model.o_T_GENM_ADICIONALES_RAI.OBS_ADICIONAL</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label class="control-label fuente">Personal en posición ATS</label>
+                            <div id="personalContainer" class="personal-adjunto-container">
+                                @foreach (var item in Model.l_T_GENM_ADICIONALES_RAI)
+                                {
+                                    <div class='personal-item'>
+                                        @item.NOMBRE_SUPERVISOR
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+
+    </div>
+</div>

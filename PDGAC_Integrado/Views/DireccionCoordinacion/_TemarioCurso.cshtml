@@ -1,0 +1,97 @@
+﻿@using Entidades;
+@model Entidades.T_GEND_CURSO_ESPECIALIDAD
+
+<script src="~/Content/Scripts/Base/DireccionCoordinacion/js_TemarioCurso.js"></script>
+
+@Html.HiddenFor(model => model.XID_DPROGRAMA_ESPECIALIDAD, new { id = "XID_DPROGRAMA_ESPECIALIDAD" })
+@Html.HiddenFor(model => model.XID_CURSO_ESPECIALIDAD, new { id = "XID_CURSO_ESPECIALIDAD" })
+
+<div class="modal-dialog  modal-lg">
+    <div class="modal-content">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="Prueba13">
+                <strong>
+                    @if (Model.XID_CURSO_ESPECIALIDAD.Trim().Equals(string.Empty))
+                    { <text>Nuevo Tema</text> }
+                    else
+                    { <text>Editar Tema</text> }
+                </strong>
+            </h4>
+        </div>
+
+        <div class="modal-body">
+            <form class="form-horizontal">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder"><strong>Datos Generales:</strong></legend>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.DESCRIPCION, new { @class = "col-md-3 col-xs-3 control-label asterisco" })
+                                <div class="col-md-9 col-xs-9">
+                                    @Html.TextBoxFor(model => model.DESCRIPCION, new { @class = "form-control", placeholder = "Programa del curso", @maxlength = "200", @minlength = "3", @autocomplete = "off" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.TEMARIO, new { @class = "col-md-3 col-xs-3 control-label asterisco" })
+                                <div class="col-md-9 col-xs-9">
+                                    @Html.TextAreaFor(model => model.TEMARIO, new { @class = "form-control", placeholder = "Temario", @maxlength = "1500", @minlength = "3", @rows = "6", @autocomplete = "off" })
+                                    <span id="chars"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.XID_CONDICION_TEMA, new { @class = "col-md-3 col-xs-3 control-label asterisco" })
+                                <div class="col-md-4 col-xs-6">
+                                    @*@Html.DropDownListFor(model => model.XID_CONDICION_TEMA, new SelectList(ViewBag.l_MAE_CONDICION_TEMA, "XID_CONDICION_TEMA", "DESCRIPCION"), "", new { @class = "form-control", @id = "XID_CONDICION_TEMA" })*@
+                                    @Html.TextBoxFor(model => model.XID_CONDICION_TEMA, new { @class = "form-control", @autocomplete = "off" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.FLG_HORAS, new { @class = "col-md-3 col-xs-3 control-label" })
+                                <div class="col-md-9 col-xs-3">
+                                    @Html.CheckBoxFor(model => model.FLG_HORAS, new { })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label class="col-md-3 col-xs-3 control-label">Tiempo:</label>
+                                <div class="col-md-4 col-xs-9">
+                                        @Html.TextBoxFor(model => model.HORAS, new { @class = "form-control", @autocomplete = "off", @data_valid = "num", @style = "width:60px;display: inline-block;" })
+                                        <label class="control-label">:</label>
+                                        @Html.TextBoxFor(model => model.MINUTOS, new { @class = "form-control", @autocomplete = "off", @data_valid = "num", @style = "width:60px;display: inline-block;" })
+                                        <label class="control-label">Horas</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+            </form>
+            <div class="row">
+                <div class="col-sm-12 col-md-12">
+                    <div id="divErrorTemario" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaErrorTemario"></ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button type="button" class="btn btn-primary btn-sm" id="btnRegistrarTemario">
+                    <span class="fa fa-check"></span>&nbsp;Guardar
+                </button>
+                <button type="button" class="btn btn-default btn-sm" data-dismiss="modal">
+                    <span class="fa fa-close"></span>&nbsp;Cancelar
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

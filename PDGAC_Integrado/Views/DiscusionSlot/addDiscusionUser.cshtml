@@ -1,0 +1,207 @@
+﻿@using Entidades;
+@model T_GENM_DISCUSION_SLOT
+
+
+
+<script src="~/Content/Scripts/Base/DiscusionSlot/js_addDiscusionUser.js"></script>
+
+<style>
+</style>
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header modal-header-primary" style="cursor: pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title"><i class="fa fa-pencil-square-o"></i>Registrar Respuesta NOTAM</h4>
+        </div>
+        @Html.HiddenFor(model => model.XID_DISCUSION_SLOT, new { @id = "XID_DISCUSION_SLOT" })
+        @Html.HiddenFor(model => model.ID_SITUACION_SLOT, new { @id = "ID_SITUACION_SLOT" })
+
+    <div class="modal-body">
+
+
+
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="row">
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label class="control-label">Temporada</label>
+                            <p>@Model.DESC_TEMPORADA</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label class="control-label">Aerolínea</label>
+                            <p>@Model.DESC_EMPRESA</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label class="control-label">Destino</label>
+                            <p>@Model.DESC_AEROPUERTO_OD</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="row">
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label class="control-label">Tipo Operación</label>
+                            <p>@Model.DESC_TIPO_OPERACION</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label class="control-label">Número Vuelo</label>
+                            <p>@Model.NRO_VUELO</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label class="control-label">Ocurrencia</label>
+                            <p>@Model.OCURRENCIA</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="row">
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label class="control-label">Fecha Operación</label>
+                            <p>@Model.FECHA_INICIO_PROG.Value.ToString("dd/MM/yyyy") - @Model.FECHA_FIN_PROG.Value.ToString("dd/MM/yyyy")</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label class="control-label">Fecha Registro</label>
+                            <p>@Model.FECHA_INICIO_PLAZO.Value.ToString("dd/MM/yyyy")</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label class="control-label">Fecha Plazo</label>
+                            <p>@Model.FECHA_FIN_PLAZO.Value.ToString("dd/MM/yyyy")</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="form-group">
+                            <label class="control-label asterisco">Comentario</label>
+                            @Html.TextAreaFor(model => model.o_T_GEND_DET_DISCUS_SLOT.COMENTARIO, new { @class = "form-control", @style = "width:100%; text-transform: none;", maxlength = "4000", rows = "2", onkeyup = "countChar(this, 4000)", @placeholder = "Ingrese un comentario", @autocomplete = "off", @id = "COMENTARIO" })
+                            <div><span class="char-num">4000</span> caracteres</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-12 col-md-12">
+                <div id="divErrorMensaje" class="alert alert-warning alert-dismissible" style="display: none">
+                    <a href="#" class="close close-alert">×</a>
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaErrorMensaje"></ul>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="form-group">
+                            <label class="control-label">Archivos</label>
+                            @Html.TextBoxFor(model => model.file_archivo, new { type = "file", multiple = "multiple" })
+                            <span class="help-block">Mantenga pulsado el botón Ctrl para seleccionar hasta 5 archivos. Archivos Permitidos (*.PDF, *JPG, *JPEG, *PNG – Tamaño hasta 5 MB).</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @if (Model.l_T_GEND_DET_DISCUS_SLOT.Count() > 0)
+        {
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="table-responsive">
+                        <table class="mitabla" id="tblContenido">
+                            <tr>
+                                <th>N°</th>
+                                <th>Situación</th>
+                                <th>Comentario</th>
+                                <th>Usuario</th>                                
+                                <th>Documento</th>
+                            </tr>
+                            @{
+                                var conta = 0;
+                            }
+                            @foreach (var item in Model.l_T_GEND_DET_DISCUS_SLOT)
+                            {
+                                conta++;
+                                var claseColor = conta % 2 == 0 ? "" : "plomo";
+                                <tr class="@claseColor">
+                                    <td style="text-align:center;">@item.PASO</td>
+                                    <td>@item.DESC_SITUACION</td>
+                                    <td>@item.COMENTARIO</td>
+                                    <td>@(item.LOGIN + " / " + item.FLG_USUARIO)</td>
+                                    <td style="text-align:center;">
+                                        @if (!string.IsNullOrEmpty(item.ARCHIVO))
+                                        {
+                                            var archivos = item.ARCHIVO.Split('^');
+                                            foreach (var archivo in archivos)
+                                            {
+                                                var partes = archivo.Split('|');
+                                                if (partes.Length == 2)
+                                                {
+                                                    var idArchivo = partes[0];
+                                                    var nombreArchivo = partes[1];
+
+                                                    <a data-toggle="tooltip" data-placement="bottom" title="@nombreArchivo" href="javascript:void(0)" onclick="descargarArchivo(@idArchivo)">
+                                                        <i class="fa fa-2x fa-file-pdf-o"></i>
+                                                    </a>
+                                                }
+                                            }
+                                        }
+
+
+                                    </td>
+                                </tr>
+                            }
+                        </table>
+                    </div>
+                </div>
+            </div>
+        }
+
+
+
+
+
+    </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                @if (!Model.FLG_FINALIZADO)
+                {
+                    <button type="button" id="btnSaveDiscusion" class="btn btn-primary"><span class="glyphicon glyphicon-floppy-disk"></span> Enviar Respuesta</button>
+                }
+                <button type="button" class="btn btn-default" data-dismiss="modal"><span class="glyphicon glyphicon-ban-circle" aria-hidden="true"></span> Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,103 @@
+﻿
+<div class="col-lg-12">
+    <div class="panel panel-primary">
+        <div class="panel-heading">
+            <h3 class="panel-title"><i class="fa fa-inbox"></i> Empresas sin asignar a Inspector</h3>
+        </div>
+        <div class="panel-body">
+            <div class="row">
+                <div class="col-lg-2">
+                    <label>FECHA:</label>
+                </div>
+                <div class="col-lg-10">@ViewBag.FECHA</div>
+            </div>
+        </div>
+        <div id="gridAlerta"></div>
+    </div>
+</div>
+<script>
+
+    $(document).ready(function () {
+        cargarGridAlerta();
+        
+    });
+
+    function cargarGridAlerta() {
+        $("#gridAlerta").html('');
+
+        $.ajax({
+            datatype: 'json',
+            url: '/Main/ListarInformacion',
+            type: 'POST',
+            contentType: "application/json",
+            //data: JSON.stringify({ objtxtRazonSocial: $('#txtRazonSocial').val(), objtxtMatricula: $('#txtMatricula').val(), objtxtSerie: $('#txtSerie').val(), objfiltro_Tipo_Aeronave: $('#filtro_Tipo_Aeronave').val(), objfiltro_Tipo_Servicio: $('#filtro_Tipo_Servicio').val() }),
+            beforeSend: function () {
+            },
+            success: function (JsonResponse) {
+                //console.log(JsonResponse);
+
+                var dataSource = new kendo.data.DataSource({
+                    batch: true,
+                    pageSize: 20,
+                    data: JsonResponse.l_GENM_INFORMACION,
+                    aggregate: [{
+                        field: "XCOUNT",
+                        aggregate: "sum"
+                    }]/*,,
+
+                    schema: {
+                        model: {
+                            id: "XBANDEJA",
+                            fields: {
+                                XBANDEJA: { editable: false, nullable: true }
+                            }
+                        }
+                    }*/
+                });
+
+
+                var grid = $("#gridAlerta").kendoGrid({
+
+                    dataSource: dataSource,
+                    pageable: true,
+                    selectable: "multiple",
+                    //dataBound: onDataBound,
+                    //height: 300,
+                    columns: [
+                        /*{
+                            title: "MARCAR",
+                            width: 80,
+                            template: "<input type='checkbox' class='checkbox' />"
+                        },*/ {
+                            field: "XRAZONSOCIAL",
+                            title: "RAZÓN SOCIAL",
+                            flex: 1,
+                            footerTemplate: "<div style='text-align: right'>Total de Registros:</div>"
+                        }, {
+                            field: "XCOUNT",
+                            title: "Nº REGISTRO",
+                            width: 150,                            
+                            attributes: { style: "text-align:center;" },
+                            footerTemplate: "<div style='text-align: center'>#= sum #</div>"
+                        }, {
+                            field: "XTOTAL",
+                            title: "TOTAL",                            
+                            hidden: true
+                        }]
+                }).data("kendoGrid");
+
+                //bind click event to the checkbox
+                //grid.table.on("click", ".checkbox", selectRow);
+
+
+            }
+        }).fail(function (jqxhr, textStatus, error) {
+            var err = textStatus + ', ' + error;
+            console.log("Request Failed: " + err);
+        });
+
+    }
+
+    
+
+</script>

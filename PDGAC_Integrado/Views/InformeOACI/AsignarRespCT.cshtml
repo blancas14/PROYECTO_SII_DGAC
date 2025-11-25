@@ -1,0 +1,133 @@
+﻿@using UtilFactoria;
+@using Entidades
+
+@model T_GEND_ACTIVIDAD_OACI
+
+<script src="~/Content/Scripts/Base/InformeOACI/js_AsignarRespCT.js"></script>
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header modal-header-primary" style="cursor: pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title"><i class="fa fa-pencil-square-o"></i>Agregar Responsable</h4>
+        </div>
+        @Html.HiddenFor(model => model.XID_ACTIVIDAD_OACI, new { @id = "XID_ACTIVIDAD_OACI" })
+        @Html.HiddenFor(model => model.ID_OTRA_DIFICULTAD, new { @id = "ID_OTRA_DIFICULTAD" })
+        @Html.HiddenFor(model => model.FLG_MODIFICAR, new { @id = "FLG_MODIFICAR" })
+        @Html.HiddenFor(model => model.XID_META_OACI, new { @id = "XID_META_OACI" })
+        <div class="modal-body">
+            <div class="panel panel-info">
+                <div class="panel-heading">
+                    <i class="fa fa-address-card"></i> <b>Distribución de actividades programdas</b>
+                </div>
+                <div class="panel-body">
+                    <div class="form-horizontal">
+
+                        <div class="row">
+                            <div class="col-sm-6">
+                                @Html.LabelFor(model => model.META, new { @class = "control-label asterisco" })
+                                @Html.TextAreaFor(model => model.META, new { @class = "form-control", @style = "width:100%; text-transform: none;", @maxlength = "4000", @rows = "2", @placeholder = "Ingrese la meta", @autocomplete = "off", @readonly = "readonly" })
+                                <span id="charsMeta"></span>
+                            </div>
+                            <div class="col-sm-6">
+                                @Html.LabelFor(model => model.ACTIVIDAD, new { @class = "control-label asterisco" })
+                                @Html.TextAreaFor(model => model.ACTIVIDAD, new { @class = "form-control", @style = "width:100%; text-transform: none;", @maxlength = "4000", @rows = "2", @placeholder = "Ingrese la actividad", @autocomplete = "off" })
+                                <span id="charsActividad"></span>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-sm-6">
+                                @Html.LabelFor(model => model.ENTREGABLE, new { @class = "control-label asterisco" })
+                                @Html.TextAreaFor(model => model.ENTREGABLE, new { @class = "form-control", @style = "width:100%; text-transform: none;", @maxlength = "4000", @rows = "2", @placeholder = "Ingrese el entregable", @autocomplete = "off" })
+                                <span id="charsEntregable"></span>
+                            </div>
+                            <div class="col-sm-3">
+                                @Html.LabelFor(model => model.FECHA_PROGRAMA_INICIO, new { @class = "control-label asterisco" })
+                                @Html.TextBoxFor(model => model.FECHA_PROGRAMA_INICIO, new { @class = "form-control", @style = "width:100%", @autocomplete = "off" })
+                            </div>
+                            <div class="col-sm-3">
+                                @Html.LabelFor(model => model.FECHA_PROGRAMA_FINAL, new { @class = "control-label asterisco" })
+                                @Html.TextBoxFor(model => model.FECHA_PROGRAMA_FINAL, new { @class = "form-control", @style = "width:100%", @autocomplete = "off" })
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <br />
+                    <div class="form-horizontal">
+                        <div class="row">
+                            <div class="col-sm-12 col-md-12">
+                                <div id="divErrorProgramar" class="alert alert-warning alert-dismissible" style="display: none">
+                                    <a href="#" class="close close-alert">×</a>
+                                    <strong>No se puede grabar</strong>
+                                    <ul id="ulListaErrorProgramar"></ul>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+
+
+            <div class="panel panel-info">
+                <div class="panel-heading">
+                    <b><i class="fa fa-address-card-o"></i> Listado del Personal </b>
+                </div>
+                <div class="panel-body">
+                    <div class="form-horizontal">
+                        <div class="row">
+                            @{
+                                var idx = "";
+                            }
+                            @foreach (var item in Model.l_T_GENM_TRABAJADOR)
+                            {
+                                idx = item.XID_PERSONA_NATURAL + "|" + item.XID_DIRECCION_MTC_RRHH + "|" + item.XID_COORDINACION_TECNICA_RRHH;
+                                <div class="col-sm-6 checkbox">
+                                    <label>
+                                        <input type="checkbox" class="slectOne" name="chkInspPersona[]" id="chkInspPersona[]"
+                                               value="@idx" /> @item.NOMBRE_COMPLETO
+                                        </label>
+                                    </div>
+                            }
+
+
+                        </div>
+
+                        <br />
+                        <div class="row">
+                            <div class="col-sm-12 col-md-12">
+                                <div id="divErrorPersona" class="alert alert-warning alert-dismissible" style="display: none">
+                                    <strong>No se puede grabar</strong>
+                                    <ul id="ulListaErrorPersona"></ul>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="row">
+                <div class="col-sm-12 col-md-12">
+                    <div id="divErrorSubActividad" class="alert alert-warning alert-dismissible" style="display: none">
+                        <a href="#" class="close close-alert">×</a>
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaErrorSubActividad"></ul>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button type="button" id="btnSaveResponsable" class="btn btn-primary"><span class="glyphicon glyphicon-floppy-save"></span> Guardar</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal"><span class="glyphicon glyphicon-ban-circle" aria-hidden="true"></span> Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>

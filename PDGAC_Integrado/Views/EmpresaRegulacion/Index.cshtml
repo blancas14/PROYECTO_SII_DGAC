@@ -1,0 +1,95 @@
+﻿@using Entidades
+@model T_GENM_PERSONA_JURIDICA
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="~/Content/EstiloLicencia.css" rel="stylesheet" />
+<script src="~/Content/Scripts/Base/EmpresaRegulacion/js_Index.js"></script>
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            <i class="fa fa-bars"></i> Empresas Aeronauticas
+        </h3>
+    </div>
+    <div class="panel-body">
+        @using (Html.BeginForm("BUSCAR_EMPRESA_AERONAUTICA"))
+        {
+            <div class="form-horizontal">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder">Criterios de Búsqueda</legend>
+                    <div class="row">
+                        <div class="col-md-6 col-sm-12">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.RUC, new { @class = "col-sm-4 control-label" })
+                                <div class="col-sm-8">
+                                    @Html.TextBoxFor(model => model.RUC, new { @class = "form-control", placeholder = "RUC" ,@style="max-width:200px;"})
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 col-sm-12">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.RAZON_SOCIAL, new { @class = "col-sm-4 control-label" })
+                                <div class="col-sm-8">
+                                    @Html.TextBoxFor(model => model.RAZON_SOCIAL, new { @class = "form-control", placeholder = "RAZON SOCIAL" ,@autocomplete="off"})
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-sm-12">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.NOMBRE_COMERCIAL, new { @class = "col-sm-4 control-label" })
+                                <div class="col-sm-8">
+                                    @Html.TextBoxFor(model => model.NOMBRE_COMERCIAL, new { @class = "form-control", placeholder = "NOMBRE COMERCIAL",@autocomplete="off" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12" align="center">
+                            <div class="form-group">
+                                 <button type="submit" class="btn btn-primary"><i class="fa fa-search"></i> Buscar Empresa</button>
+                                 <button type="button" class="btn btn-success btn-outline" id="btnExport"><i class="fa fa-file-excel-o"></i> Exportar Listado</button>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        }
+
+        <fieldset class="dhhBorder">
+            <legend class="dhhBorder">Acciones</legend>
+            <button type="button" class="btn btn-primary pull-right modalMTC" id="DETALLE_EMPRESA" disabled><i class="fa fa-th-list"></i> Ver Otros Datos</button>
+            @*<button type="button" class="btn btn-primary" id="CARGA_OPERACIONES_VUELO" disabled><i class="fa fa-history"></i> Cargar Operaciones de Vuelo</button>*@
+
+            <div class="dropdown" >
+                <button class="btn btn-success dropdown-toggle pull-left" type="button" id="REPORTE_EMPRESA" data-toggle="dropdown" aria-haspopup="true" disabled>
+                    <i class="fa fa-file-excel-o"></i>Formatos
+                    <span class="caret"></span>
+                </button>
+                <ul class="dropdown-menu" aria-labelledby="dropdownMenu1">
+
+                    @foreach (var itemFormato in ViewBag.L_FORMATO_OPERA_DRP)
+                    {
+                        <li><a href="#" data-value="" class="frmReporte" data-url="@Url.Action("ReporteEmpresaAeronautica", "EmpresaRegulacion", new { XFORMATO = @itemFormato.XID_FORMATO_OPERACION})" ><span class="fa fa-download"></span> @itemFormato.DESCRIPCION</a></li>
+                    }
+                    @*
+                        <li><a href="#" data-url="" class="FRM_NACIONAL"><span class="fa fa-download"></span> Formato Nacional</a></li>
+                        <li><a href="#" data-url="" class="FRM_INTERNACIONAL"><span class="fa fa-download"></span> Formato Internacional</a></li>
+                        <li><a href="#" data-url="" class="FRM_TURISTICO"><span class="fa fa-download"></span> Formato Turístico</a></li>
+                        <li><a href="#" data-url="" class="FRM_HELICOPTERO"><span class="fa fa-download"></span> Formato Helicóptero</a></li>
+                    *@
+                </ul>
+            </div>
+
+            @*<button type="button" class="btn btn-success" id="REPORTE_EMPRESA" disabled><i class="fa fa-file-excel-o"></i> Reporte Empresa</button>*@            
+        </fieldset>
+
+        <div id="ajaxDiv"></div>
+    </div>
+</div>
+
+

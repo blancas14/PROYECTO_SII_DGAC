@@ -1,0 +1,207 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades.Helpers
+@using Entidades
+@model T_GENM_PERSONA_NATURAL
+@{
+    ViewBag.Title = "IndexNav";
+}
+
+<link href="https://fonts.googleapis.com/css?family=DM+Serif+Display&display=swap" rel="stylesheet">
+
+<link href="~/Content/EstiloSSP.css" rel="stylesheet" />
+<script src="~/Content/Scripts/Base/UsuarioSSP/js_IndexNav.js"></script>
+
+<style>
+    .k-combobox {
+        width: 100%;
+    }
+</style>
+
+
+<div class="panel panel-primary boxes">
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            <i class="fa fa-tasks fa"></i>
+            Registrar Usuario de Navegación
+        </h3>
+    </div>
+    <div class="panel-body">
+        @Html.HiddenFor(model => model.ID_PERSONA_NATURAL)
+        @Html.HiddenFor(model => model.XPERSONANATURAL)
+        @Html.HiddenFor(model => model.o_GENM_USUARIO.ID_CONTACTO, new { @id = "ID_CONTACTO" })
+        @Html.HiddenFor(model => model.o_GENM_USUARIO.XUSUARIO, new { @id = "XUSUARIO" })
+        @Html.HiddenFor(model => model.o_GENM_USUARIO.ID_USUARIO_DEPENDENCIA, new { @id = "ID_USUARIO_DEPENDENCIA" })
+        @Html.HiddenFor(model => model.o_GENM_USUARIO.FLG_CLAVE, new { @id = "FLG_CLAVE" })
+
+        <div class="panel panel-info boxes">
+            <div class="panel-heading">
+                <b><i class="fa fa-address-card-o"></i> Datos Personales </b>
+            </div>
+            <div class="panel-body">
+
+                <div class="row">
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.XID_TIPO_DOCUMENTO, new { @class = "control-label asterisco fuente" })
+                            @Html.DropDownListFor(model => model.XID_TIPO_DOCUMENTO, new SelectList(Model.l_T_MAE_TIPO_DOCUMENTO, "XTIPODOCUMENTO", "DESCRIPCION"), "", new { @class = "form-control fuente", @id = "XID_TIPO_DOCUMENTO" })
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.NUMERO_DOCUMENTO, new { @class = "control-label asterisco fuente" })
+                            <div class="input-group">
+                                @Html.TextBoxFor(model => model.NUMERO_DOCUMENTO, new { @class = "form-control fuente", @placeholder = "NUMERO DOCUMENTO", @autocomplete = "off", @id = "NUMERO_DOCUMENTO" })
+                                <div class="input-group-btn">
+                                    <button class="btn btn-default" type="button" id="btnSearchRepresentante" title="BUSCAR PERSONA"><span class="glyphicon glyphicon-search"></span></button>
+                                    <button class="btn btn-default" type="button" id="btnRefreshRepresentante" title=" refrescar"><span class="glyphicon glyphicon-refresh"></span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.NOMBRE, new { @class = "control-label asterisco fuente" })
+                            @Html.TextBoxFor(model => model.NOMBRE, new { @class = "form-control fuente", @placeholder = "NOMBRES", @autocomplete = "off", @id = "NOMBRE" })
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.APELLIDO_PATERNO, new { @class = "control-label asterisco fuente" })
+                            @Html.TextBoxFor(model => model.APELLIDO_PATERNO, new { @class = "form-control fuente", @placeholder = "APELLIDO PATERNO", @autocomplete = "off", @id = "APELLIDO_PATERNO" })
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.APELLIDO_MATERNO, new { @class = "control-label fuente" })
+                            @Html.TextBoxFor(model => model.APELLIDO_MATERNO, new { @class = "form-control fuente", @placeholder = "APELLIDO MATERNO", @autocomplete = "off", @id = "APELLIDO_MATERNO" })
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label class="control-label asterisco fuente">Fecha Nacimiento</label>
+                            @Html.TextBoxFor(model => model.FECHA_NACIMIENTO, new { @class = "form-control fuente", @autocomplete = "off", @id = "FECHA_NACIMIENTO" })
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.ID_TIPO_GENERO, new { @class = "control-label asterisco fuente" })
+                            @Html.DropDownListFor(model => model.ID_TIPO_GENERO, new SelectList(Model.l_T_MAE_TIPO_GENERO, "ID_TIPO_GENERO", "DESCRIPCION"), "", new { @class = "form-control fuente", @id = "ID_TIPO_GENERO" })
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.ID_TIPO_ESTADO_CIVIL, new { @class = "control-label asterisco fuente" })
+                            @Html.DropDownListFor(model => model.ID_TIPO_ESTADO_CIVIL, new SelectList(Model.l_T_MAE_TIPO_ESTADO_CIVIL, "ID_TIPO_ESTADO_CIVIL", "DESCRIPCION"), "", new { @class = "form-control fuente", @id = "ID_TIPO_ESTADO_CIVIL" })
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.DIRECCION, new { @class = "control-label asterisco fuente" })
+                            @Html.TextAreaFor(model => model.DIRECCION, new { @class = "form-control fuente", @autocomplete = "off", @id = "DIRECCION" })
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.NUM_CELULAR, new { @class = "control-label asterisco fuente" })
+                            @Html.TextBoxFor(model => model.NUM_CELULAR, new { @class = "form-control fuente", @placeholder = "NUMERO CELULAR", @autocomplete = "off", @id = "NUM_CELULAR" })
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label class="control-label asterisco fuente">Correo Electrónico</label>
+                            @Html.TextBoxFor(model => model.CORREO, new { @class = "form-control fuente", @type = "email", @placeholder = "CORREO ELECTRONICO", @autocomplete = "off", @id = "CORREO" })
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-12 col-md-12">
+                        <div id="divErrorDatosResponsable" class="alert alert-warning alert-dismissible fuente" style="display: none">
+                            <strong>No se puede grabar</strong>
+                            <ul id="ulListaErrorDatosResponsable"></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel panel-info boxes">
+            <div class="panel-heading">
+                <b><i class="fa fa-calendar"></i> Datos Institucionales </b>
+            </div>
+            <div class="panel-body">
+                <div class="row">
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label class="control-label asterisco fuente">Empresa</label>
+                            @Html.DropDownListFor(model => model.ID_PERSONA_JURIDICA, new SelectList(Model.L_GENM_PERSONA_JURIDICA, "ID_PERSONA_JURIDICA", "RAZON_SOCIAL"), "", new { @class = "form-control fuente", @id = "ID_PERSONA_JURIDICA" })
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label class="control-label asterisco fuente">Aerodromo</label>
+                            @Html.DropDownListFor(model => model.o_GENM_USUARIO.ID_AERODROMO, new SelectList(Model.o_GENM_USUARIO.l_T_MAE_AERODROMO, "ID_AERODROMO", "DESCRIPCION"), "", new { @class = "form-control fuente", @id = "ID_AERODROMO" })
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label class="control-label asterisco fuente">Dependencia</label>
+                            @Html.DropDownListFor(model => model.o_GENM_USUARIO.ID_DEPENDENCIA_ATS, new SelectList(Model.o_GENM_USUARIO.l_T_MAE_DEPENDENCIA_ATS, "ID_DEPENDENCIA_ATS", "DESCRIPCION"), "", new { @class = "form-control fuente", @id = "ID_DEPENDENCIA_ATS" })
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label class="control-label asterisco fuente">Código Dependencia</label>
+                            @Html.TextBoxFor(model => model.o_GENM_USUARIO.CODIGO_DEPENDENCIA, new { @class = "form-control fuente", @placeholder = "CODIGO DEPENDENCIA", @autocomplete = "off", @id = "CODIGO_DEPENDENCIA", @readonly = "readonly" })
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label class="control-label asterisco fuente">Cargo</label>
+                            @Html.DropDownListFor(model => model.o_GENM_USUARIO.ID_CARGO, new SelectList(Model.o_GENM_USUARIO.l_T_GENM_CARGO, "ID_CARGO", "DESCRIPCION"), "", new { @class = "form-control fuente", @id = "ID_CARGO" })
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12 col-md-12">
+                        <div id="divErrorInstitucion" class="alert alert-warning alert-dismissible fuente" style="display: none">
+                            <strong>No se puede grabar</strong>
+                            <ul id="ulListaErrorInstitucion"></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+        <div class="row">
+            <div class="col-sm-12 col-md-12">
+                <div id="divError" class="alert alert-warning alert-dismissible fuente" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaError"></ul>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <div class="panel-footer boxes">
+        <div class="row">
+            <div class="col-sm-6" align="left">
+                <button type="button" class="btn btn-default" id="btnBack"><i class="fa fa-arrow-left"></i> <span class="hidden-xs">Regresar</span></button>
+            </div>
+            <div class="col-sm-6" align="right">
+                <button type="button" class="btn btn-primary" id="btnSave"><i class="glyphicon glyphicon-floppy-save"></i><span class="hidden-xs">Guardar</span></button>
+            </div>
+        </div>
+    </div>
+</div>

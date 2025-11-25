@@ -1,0 +1,336 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades
+@model T_GENM_PERMISO_ASISTENCIA
+<style>
+    .k-dropdown {
+        width: 100%;
+    }
+
+    .k-combobox {
+        width: 100%;
+    }
+
+    .k-datepicker, 
+    .k-timepicker {
+        width: 100%;
+    }
+     
+    @@media (min-width: 1002px) {
+        .modal-md {
+            width: 750px;
+        }
+    }
+</style>
+
+@using (Html.BeginForm("savePermisoAsistencia"))
+{
+    @Html.HiddenFor(model => model.SALDO_DIAS)
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header modal-header-primary" style="cursor: pointer;">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                <h4 class="modal-title">
+                    Solicitar Permiso
+                </h4>
+            </div>
+
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12 col-md-12">
+                        <div id="divErrorAsistencia" class="alert alert-warning alert-dismissible" style="display: none">
+                            <strong>No se puede grabar</strong>
+                            <ul id="ulListaErrorAsistencia"></ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-horizontal">
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder">Datos de Solicitud</legend>
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.ID_RESPONSABLE_ASISTENCIA, new { @class = "control-label col-md-4" })
+                            <div class="col-md-8">
+                                @Html.DropDownListFor(model => model.ID_RESPONSABLE_ASISTENCIA, new SelectList(ViewBag.Responsables, "ID_RESPONSABLE_ASISTENCIA", "NOMBRE_PERSONAL"), new { @class = "form-control" })
+                            </div>
+                        </div>
+
+                        <div class="hidden">
+                            @foreach (var item in ViewBag.TipoPermisos)
+                            {
+                                <span id="h_@item.ID_TIPO_PERMISO_ASISTENCIA" data-rango="@item.FLG_RANGO_FECHAS" data-goce="@item.FLG_GOCE_HABER" data-vacaciones="@item.FLG_CUENTA_VACACIONES"></span>
+                            }
+                        </div>
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.ID_TIPO_PERMISO_ASISTENCIA, new { @class = "control-label col-md-4" })
+                            <div class="col-md-8">
+                                @Html.DropDownListFor(model => model.ID_TIPO_PERMISO_ASISTENCIA, new SelectList(ViewBag.TipoPermisos, "ID_TIPO_PERMISO_ASISTENCIA", "DESCRIPCION"), "", new { @class = "form-control" }) 
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.FECHA_INICIO, new { @class = "control-label col-md-4" })
+                            <div class="col-md-8" id="start_date">
+                                @Html.TextBoxFor(model => model.FECHA_INICIO, new { @class = "form-control", autocomplete = "off" })
+                            </div>
+                            <div class="col-md-4 hidden" id="end_date">
+                                @Html.TextBoxFor(model => model.FECHA_FINAL, new { @class = "form-control", autocomplete = "off" })
+                            </div>
+                        </div>
+
+                        <div class="form-group" id="timepicker">
+                            <label class="control-label col-md-4" for="HORA_SALIDA">Hora Salida / Hora Retorno</label>
+                            <div class="col-md-4">
+                                @Html.TextBoxFor(model => model.HORA_SALIDA, new { @class = "form-control clockpicker", autocomplete = "off" })
+                            </div>
+                            <div class="col-md-4">
+                                @Html.TextBoxFor(model => model.HORA_RETORNO, new { @class = "form-control clockpicker", autocomplete = "off" })
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.DESCRIPCION, new { @class = "control-label col-md-4" })
+                            <div class="col-md-8">
+                                @Html.TextAreaFor(model => model.DESCRIPCION, new { @class = "form-control", autocomplete = "off", @style = "width:100%; text-transform: none;" })
+                                <p id="saldo" class="hidden help-block"> Vacaciones - Saldo de dias : @Model.SALDO_DIAS</p>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="col-md-offset-4 col-md-8">
+                                @Html.CheckBoxFor(model => model.FLG_GOCE_HABER, new { @class = "hidden" }) 
+                                <i id="check_FLG_GOCE_HABER" class="fa fa-square-o"></i> Con goce de haber
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="col-md-offset-4 col-md-8">
+                                @Html.CheckBoxFor(model => model.FLG_CUENTA_VACACIONES, new { @class = "hidden" }) 
+                                <i id="check_FLG_CUENTA_VACACIONES" class="fa fa-square-o"></i> A cuenta de vacaciones
+                            </div>
+                        </div>
+
+                        <div class="form-group hidden">
+                            <div class="col-md-offset-4 col-md-8">
+                                @Html.CheckBoxFor(model => model.FLG_RANGO_FECHAS, new { @class = "hidden" }) 
+                                <i id="check_FLG_CUENTA_VACACIONES" class="fa fa-square-o"></i> A cuenta de vacaciones
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.File, new { @class = "control-label col-md-4" })
+                            <div class="col-md-8">
+                                @Html.TextBoxFor(model => model.File, new { type = "file" })
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+
+                <div id="gridPermisoAsistencia"></div>
+
+            </div>
+            <div class="modal-footer">
+                <div class="btn-group">
+                    <button type="submit" class="btn btn-primary">Aceptar</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<script>
+    $(function () {
+        $('.clockpicker').clockpicker();
+
+        $("#HORA_SALIDA").attr("readonly", true);
+        $("#HORA_RETORNO").attr("readonly", true);
+
+        $('#ID_RESPONSABLE_ASISTENCIA').kendoComboBox({
+            placeholder: "[SELECCIONE]",
+            dataTextField: "text",
+            dataValueField: "value",
+            filter: "contains",
+            change: function () {
+                var cmb = this;
+                if (cmb.selectedIndex < 0) {
+                    cmb.value('');
+                }
+            },
+        });
+
+        $('#ID_TIPO_PERMISO_ASISTENCIA').kendoComboBox({
+            placeholder: "[SELECCIONE]",
+            dataTextField: "text",
+            dataValueField: "value",
+            filter: "contains",
+            change: function () {
+                var cmb = this;
+                if (cmb.selectedIndex < 0) {
+                    cmb.value('');
+                } else {
+                    var rango = $("#h_" + cmb.value()).data("rango") == "True" ? true : false;
+                    var goce = $("#h_" + cmb.value()).data("goce") == "True" ? true : false;
+                    var vacaciones = $("#h_" + cmb.value()).data("vacaciones") == "True" ? true : false;
+                    
+                    $("#FLG_RANGO_FECHAS").prop("checked", rango);
+
+                    if (rango) {
+                        $("#start_date").removeClass("col-md-8").addClass("col-md-4");
+                        $("#end_date").removeClass("hidden");
+                        $("#timepicker").addClass("hidden");
+                    } else {
+                        $("#start_date").removeClass("col-md-4").addClass("col-md-8");
+                        $("#end_date").addClass("hidden");
+                        $("#timepicker").removeClass("hidden");
+                    }
+
+                    $("#FLG_GOCE_HABER").prop("checked", goce);
+                    
+                    if (goce) {
+                        $("#check_FLG_GOCE_HABER").removeClass("fa-square-o");
+                        $("#check_FLG_GOCE_HABER").addClass("fa-check-square-o");
+                    } else {
+                        $("#check_FLG_GOCE_HABER").removeClass("fa-check-square-o");
+                        $("#check_FLG_GOCE_HABER").addClass("fa fa-square-o");
+                    }
+
+                    $("#FLG_CUENTA_VACACIONES").prop("checked", vacaciones);
+
+                    if (vacaciones) {
+                        $("#check_FLG_CUENTA_VACACIONES").removeClass("fa-square-o");
+                        $("#check_FLG_CUENTA_VACACIONES").addClass("fa-check-square-o");
+                        $("#saldo").removeClass("hidden");
+                    } else {
+                        $("#check_FLG_CUENTA_VACACIONES").removeClass("fa-check-square-o");
+                        $("#check_FLG_CUENTA_VACACIONES").addClass("fa fa-square-o");
+                        $("#saldo").addClass("hidden");
+                    }
+                }
+            },
+        });
+
+        function startChange() {
+            var startDate = start.value(),
+            endDate = end.value();
+
+            if (startDate) {
+                startDate = new Date(startDate);
+                startDate.setDate(startDate.getDate());
+                end.min(startDate);
+            } else if (endDate) {
+                start.max(new Date(endDate));
+            } else {
+                endDate = new Date();
+                start.max(endDate);
+                end.min(endDate);
+            }
+        }
+
+        function endChange() {
+            var endDate = end.value(),
+            startDate = start.value();
+
+            if (endDate) {
+                endDate = new Date(endDate);
+                endDate.setDate(endDate.getDate());
+                start.max(endDate);
+            } else if (startDate) {
+                end.min(new Date(startDate));
+            } else {
+                endDate = new Date();
+                start.max(endDate);
+                end.min(endDate);
+            }
+        }
+
+        var start = $("#FECHA_INICIO").kendoDatePicker({
+            change: startChange
+        }).data("kendoDatePicker");
+
+        var end = $("#FECHA_FINAL").kendoDatePicker({
+            change: endChange
+        }).data("kendoDatePicker");
+
+        $("#savePermisoAsistencia").submit(function (e) {
+            e.preventDefault();
+            if (validDatos()) {
+                $.ajax({
+                    url: '@Url.Action("SavePermisoAsistencia")',
+                    type: 'POST',
+                    data: new FormData(this),
+                    processData: false,
+                    contentType: false,
+                    beforeSend: function () {
+                        bloquoteObject();
+                    },
+                    success: function (data) {
+                        if (!data.rpta) {
+                            errorAddModelo("divErrorAsistencia", "ulListaErrorAsistencia", data.errores);
+                        } else {
+                            $("#contenedor").modal('hide');
+                            cargarGridPermisoAsistencia();
+                        }
+                        desbloqObject();
+                    }
+                }).fail(function (jqxhr, textStatus, error) {
+                    var err = textStatus + ', ' + error;
+                    console.log("Request Failed: " + err);
+                    desbloqObject();
+                });
+            }
+        });
+
+        function validDatos() {
+            $(".valError").removeClass("valError");
+            var objData = [];
+            var flg = true;
+
+            if ($("#ID_RESPONSABLE_ASISTENCIA").data("kendoComboBox").value() == null || $("#ID_RESPONSABLE_ASISTENCIA").data("kendoComboBox").value() == "") {
+                flg = false;
+                $('[aria-owns="ID_RESPONSABLE_ASISTENCIA_listbox"]').parents("span").addClass("valError");
+                objData.push({ "ID_RESPONSABLE_ASISTENCIA": [{ ErrorMessage: "Debe seleccionar la persona que autoriza su permiso" }] })
+            }
+
+            if ($("#ID_TIPO_PERMISO_ASISTENCIA").data("kendoComboBox").value() == null || $("#ID_TIPO_PERMISO_ASISTENCIA").data("kendoComboBox").value() == "") {
+                flg = false;
+                $('[aria-owns="ID_TIPO_PERMISO_ASISTENCIA_listbox"]').parents("span").addClass("valError");
+                objData.push({ "ID_TIPO_PERMISO_ASISTENCIA": [{ ErrorMessage: "Debe seleccionar un tipo permiso" }] })
+            }
+
+            if ($("#FECHA_INICIO").data("kendoDatePicker").value() == null) {
+                flg = false;
+                $("#FECHA_INICIO").parents("span").addClass("valError");
+                objData.push({ "FECHA_INICIO": [{ ErrorMessage: "Debe ingresar una fecha valida" }] })
+            }
+
+            if ($("#FLG_RANGO_FECHAS").is(":checked")) {
+                if ($("#FECHA_FINAL").data("kendoDatePicker").value() == null) {
+                    flg = false;
+                    $("#FECHA_FINAL").parents("span").addClass("valError");
+                    objData.push({ "FECHA_FINAL": [{ ErrorMessage: "Debe ingresar una fecha valida" }] })
+                }
+            } else {
+                if ($("#HORA_SALIDA").val().trim() == "") {
+                    flg = false;
+                    objData.push({ "HORA_SALIDA": [{ ErrorMessage: "Debe ingresar una hora de salida" }] })
+                }
+
+                if ($("#HORA_RETORNO").val().trim() == "") {
+                    flg = false;
+                    objData.push({ "HORA_RETORNO": [{ ErrorMessage: "Debe ingresar una hora de retorno" }] })
+                }
+            }
+
+            if (flg) {
+                $("#divErrorAsistencia").hide();
+            }
+            else {
+                $("#divErrorAsistencia").html('<strong>No se puede grabar</strong><ul id="ulListaErrorAsistencia"></ul>');
+                errorAddJS("divErrorAsistencia", "ulListaErrorAsistencia", objData)
+            }
+
+            return flg;
+        }
+    });
+</script>

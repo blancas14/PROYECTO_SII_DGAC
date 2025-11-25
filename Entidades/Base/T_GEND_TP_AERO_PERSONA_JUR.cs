@@ -1,0 +1,38 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Runtime.Serialization;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Entidades
+{
+    [DataContract]
+    [Serializable]
+    public partial class T_GEND_TP_AERO_PERSONA_JUR : BEPaginacion 
+    {
+        [DataMember]
+        public int ID_TP_AERO_PERSONA_JUR { get; set; }
+
+        [DataMember]
+        public int ID_TIPO_AERONAVE_MODELO { get; set; }
+
+        [DataMember]
+        public int ID_PERSONA_JURIDICA { get; set; }
+
+        [DataMember]
+        public int ID_USUARIO_REG { get; set; }
+
+        [DataMember]
+        public DateTime FEC_REG { get; set; }
+
+        [DataMember]
+        public int ID_USUARIO_ACT { get; set; }
+
+        [DataMember]
+        public DateTime FEC_ACT { get; set; }
+
+        [DataMember]
+        public bool FLG_ESTADO { get; set; }
+    }
+}

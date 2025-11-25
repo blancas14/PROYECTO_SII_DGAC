@@ -1,0 +1,271 @@
+﻿@using Entidades;
+@model Entidades.T_GEND_PROCESO_CERTIFICACION
+@{
+    ViewBag.Title = ".:Fase 1 - historial de Reuniones:.";
+}
+
+<style>
+    .tableContent td {
+        padding: 3px;
+    }
+
+    .contornoPA .form-group {
+        margin-bottom: 0px !important;
+    }
+</style>
+
+@Html.HiddenFor(model => model.XID_PROCESO_CERTIFICACION, new { id = "XID_PROCESO_CERTIFICACION" })
+
+<script src="~/Content/Scripts/Base/Presolicitud/js_HistorialReuniones.js"></script>
+
+<link href="~/Content/EstiloParqueAereo.css" rel="stylesheet" />
+
+<div class="row" style="padding-top:0px;">
+    <div class="contornoPA">
+
+        <div class="panel panel-primary">
+            <div class="panel-heading">
+                <i class="fa fa-tasks fa"></i>
+                <b>HISTORIAL DE REUNIONES - FASE 1</b>
+            </div>
+            <div class="panel-body">
+                <form class="form-horizontal">
+
+                    <button type="button"
+                            class="btn btn-bitbucket btn-sm"
+                            onclick="window.location.href = '@Url.Action("Index", "PreSolicitud", new { })'">
+                        <span class="glyphicon glyphicon-backward"></span>&nbsp;<strong>REGRESAR</strong>
+                    </button>
+                    <button type="button"
+                            class="btn btn-primary btn-sm"
+                            id="btn_AceptaProceso"
+                            data-url="@Url.Action("AprobarFase", "PreSolicitud", new { })">
+                        <span class="glyphicon glyphicon-ok"></span>&nbsp;<strong>Aprobar Fase de Certificación</strong>
+                    </button>
+                    <!--Inicio de Nuevo Botón a implemetar para la Cancelacion del proceso-->
+                    <button type="button"
+                            class="btn btn-default btn-sm"
+                            id="btn_EliminaProceso"
+                            data-url="@Url.Action("CancelacionProceso", "PreSolicitud", new { })">
+                        <span class="glyphicon glyphicon-remove"></span>&nbsp;&nbsp;<strong>Cancelación del proceso</strong>
+                    </button>
+                    <!--Fin de Nuevo Botón a implemetar para la Cancelacion del proceso-->
+                    <div class="col-sm-12 col-md-12">
+                        <div id="divErrorProceso" class="alert alert-warning alert-dismissible" style="display: none">
+                            <strong>No se puede grabar</strong>
+                            <ul id="ulListaErrorProceso"></ul>
+                        </div>
+                    </div>
+                    <p></p>
+
+                    @*Datos de la Empresa y del Proceso*@
+                    <fieldset class="dhhBorder">
+
+                        <legend class="dhhBorder"><strong>Datos Generales del Proceso :</strong></legend>
+
+                        <div class="form-horizontal">
+                            <div class="form-group">
+                                <label class="control-label col-sm-2">RUC:</label>
+                                <div class="col-sm-10">
+                                    <p class="form-control-static">
+                                        @Html.DisplayFor(model => model.RUC, new { })
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="control-label col-sm-4">Razón Social:</label>
+                                        <div class="col-sm-8">
+                                            <p class="form-control-static">
+                                                @Html.DisplayFor(model => model.RAZON_SOCIAL, new { })
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="control-label col-sm-4">Nombre Comercial:</label>
+                                        <div class="col-sm-8">
+                                            <p class="form-control-static">
+                                                @Html.DisplayFor(model => model.NOMBRE_COMERCIAL, new { })
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="control-label col-sm-4">Direccion Legal:</label>
+                                        <div class="col-sm-8">
+                                            <p class="form-control-static">
+                                                @Html.DisplayFor(model => model.DIRECCION, new { })
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="control-label col-sm-4">Direccion Alternativa:</label>
+                                        <div class="col-sm-8">
+                                            <p class="form-control-static">
+                                                @Html.DisplayFor(model => model.DIRECCION_ALTERNATIVA, new { })
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="control-label col-sm-4">Correo:</label>
+                                        <div class="col-sm-8">
+                                            <p class="form-control-static">
+                                                @Html.DisplayFor(model => model.EMAIL, new { })
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="control-label col-sm-4">Teléfono:</label>
+                                        <div class="col-sm-8">
+                                            <p class="form-control-static">
+                                                @Html.DisplayFor(model => model.TELEFONO1, new { }) <font color="red">/</font> @Html.DisplayFor(model => model.TELEFONO2, new { })
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="control-label col-sm-4">Proceso / Habilitacion / RAP:</label>
+                                        <div class="col-sm-8">
+                                            <p class="form-control-static">
+                                                @Html.DisplayFor(model => model.DESC_GIRO, new { }) <font color="red"><strong>/</strong></font> @Html.DisplayFor(model => model.XHABILITACION, new { }) <font color="red"><strong>/</strong></font> @Html.DisplayFor(model => model.XRAP, new { })
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="control-label col-sm-4">TUPA:</label>
+                                        <div class="col-sm-8">
+                                            <p class="form-control-static">
+                                                @Html.DisplayFor(model => model.CODIGO_TUPA, new { })
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <br>
+                    </fieldset>
+                    <div class="row">
+
+                        <div class="col-md-6">
+                            <fieldset class="dhhBorder">
+                                <legend class="dhhBorder"><strong>Contactos Responsables :</strong></legend>
+                                <table class="tableContent" border="1" style="width:100%;">
+                                    <thead>
+                                        <tr style="background-color:lightgray">
+                                            <th style="text-align:center;" width="50%">NOMBRE</th>
+                                            <th style="text-align:center;" width="50%">CARGO</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var item1 in Model.l_GEND_CONTATO_PROCESO)
+                                        {
+                                            <tr>
+                                                <td>@item1.NOMBRE_CONTACTO</td>
+                                                <td>@item1.CARGO</td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </fieldset>
+                        </div>
+                        <div class="col-md-6">
+                            <fieldset class="dhhBorder">
+                                <legend class="dhhBorder"><strong>Grupo Asignado :</strong></legend>
+                                <table class="tableContent" border="1" style="width:100%;">
+                                    <thead>
+                                        <tr style="background-color:lightgray">
+                                            <th style="text-align:center;" width="50%">NOMBRE</th>
+                                            <th style="text-align:center;" width="40%">COORDINACION</th>
+                                            <th style="text-align:center;" width="10%">JPC ?</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var item2 in Model.l_GEND_ASIG_INSPECTOR_CERTIF)
+                                        {
+                                            <tr>
+                                                <td>@item2.XNOMBRECOMPLETO</td>
+                                                <td>@item2.XDESCOORDINACION</td>
+                                                <td>@item2.STR_FLG_JPC</td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </fieldset>
+                        </div>
+                    </div>
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder"><strong>Listado de Reuniones :</strong></legend>
+
+                        <div class="row">
+                            <div class="col-md-12">
+                                <button type="button"
+                                        class="btn btn-primary btn-sm"
+                                        data-url="@Url.Action("NuevaActividad", "PreSolicitud", new { })"
+                                        name="btnNewActividad" id="btnNewActividad">
+                                    <span class="glyphicon glyphicon-plus"></span>&nbsp;NUEVA ACTIVIDAD
+                                </button>&nbsp;&nbsp;
+                                <button type="button"
+                                        class="btn btn-default btn-sm"
+                                        data-url="@Url.Action("NuevaActividad", "PreSolicitud", new { })"
+                                        name="btnUpdateActividad" id="btnUpdateActividad">
+                                    <span class="glyphicon glyphicon-refresh"></span>&nbsp;MODIFICAR ACTIVIDAD
+                                </button>&nbsp;&nbsp;
+
+                                <button type="button"
+                                        class="btn btn-bitbucket btn-sm"
+                                        data-url="@Url.Action("DesignaTrabajo", "PreSolicitud", new { })"
+                                        name="btnDesignaTrabajo" id="btnDesignaTrabajo">
+                                    <span class="glyphicon glyphicon-user"></span>&nbsp;DESIGNA RESPONSABILIDAD
+                                </button>&nbsp;&nbsp;
+
+
+                                <button type="button"
+                                        class="btn btn-bitbucket btn-sm"
+                                        data-url="@Url.Action("AdjuntarFile", "PreSolicitud", new { })"
+                                        name="btnAdjuntarDocumentos" id="btnAdjuntarDocumentos">
+                                    <span class="glyphicon glyphicon-paperclip"></span>&nbsp;VER RESPUESTA
+                                </button>&nbsp;&nbsp;
+
+                                @*
+                    <button type="button"
+                            class="btn btn-default btn-sm"
+                            data-url="@Url.Action("AsignaInspector", "PreSolicitud", new { })"
+                            name="btnAsignaInspector" id="btnAsignaInspector">
+                        <span class="glyphicon glyphicon-search"></span>&nbsp;VER DETALLE
+                    </button>&nbsp;&nbsp;
+                                *@
+
+                                <p></p>
+                                <div id="gridReuniones">
+                                </div>
+                            </div>
+                        </div>
+
+                    </fieldset>
+
+                </form>
+
+
+            </div>
+        </div>
+        </div>
+    </div>

@@ -1,0 +1,171 @@
+﻿@using Entidades;
+@model Entidades.T_GENM_PERSONAL_AERONAUTICO
+
+@{
+    ViewBag.Title = "AsignarEmpresa";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="~/Content/EstiloLicencia.css" rel="stylesheet" />
+@*<script src="~/Content/Scripts/Base/VinculoLaboral/js_IndexVinculoLaboral.js"></script>*@
+
+@Html.HiddenFor(model => model.XID_PERSONAL_AERONAUTICO, new { id = "XID_PERSONAL_AERONAUTICO" })
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            <i class="fa fa-fw fa-file-text"></i>
+            Contratos de @Html.DisplayFor(model => model.NOMBRE_COMPLETO) (Cod. @Html.DisplayFor(model => model.ID_PERSONAL_AERONAUTICO))
+        </h3>
+    </div>
+    <div class="panel-body">
+        <div>
+            <a href="@Url.Action("PersonalAeronauticoExtranet")" class="btn btn-default" id="btnContratos">
+                <i class="fa fa-fw fa-arrow-circle-left"></i>
+                Regresar
+            </a>
+            <a href="@Url.Action("NotificacionContratoPA", new { XID_PERSONAL_AERONAUTICO = Model.XID_PERSONAL_AERONAUTICO })" class="btn btn-primary" id="btnContratos">
+                <i class="fa fa-fw fa-plus"></i>
+                Nuevo de contrato
+            </a>
+            @*<button type="button" class="btn btn-primary" id="btnModificar">
+                <i class="fa fa-fw fa-edit"></i>
+                Renovación  de contrato
+            </button>
+            <button type="button" class="btn btn-danger" id="btnTerminar">
+                <i class="fa fa-fw fa-remove"></i>
+                Termino de contrato
+            </button>*@
+        </div>
+    </div>
+    <div id="gridContratos"></div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        cargarContratos();
+    });
+
+    function cargarContratos() {
+        $("#gridContratos").html('');
+
+        var dataSource = new kendo.data.DataSource({
+            transport: {
+                read: {
+                    type: "POST",
+                    url: "@Url.Action("ListarContratos")",
+                    contentType: "application/json",
+                    dataType: 'json'
+                },
+                parameterMap: function (options, operation) {
+                    return JSON.stringify({
+                        XID_PERSONAL_AERONAUTICO: $('#XID_PERSONAL_AERONAUTICO').val(),
+                        page: options.page,
+                        pageSize: options.pageSize
+                    });
+                }
+            },
+            schema: {
+                data: "lGendVinculoLaboral",
+                total: "pageSize",
+                type: 'json',
+                model: {
+                    fields: {
+                        XID_VINCULO_LABORAL_PJ_PA: { type: "string" },
+                        XID_PERSONA_JURIDICA: { type: "string" },
+                        RAZON_SOCIAL: { type: "string" },
+                        DESCRIPCION_FUNCION: { type: "string" },
+                        XID_PERSONAL_AERONAUTICO: { type: "string" },
+                        XID_TIPO_FUNCION: { type: "string" },
+                        XFECHA_INICIO: { type: "string" },
+                        XFECHA_TERMINO: { type: "string" },
+                        ESTADO: { type: "string" },
+                        FLG_ESTADO: { type: "boolean" },
+                        OBSERVACION: { type: "string" },
+                        FLG_APROBADO: { type: "boolean" },
+                        FLG_TERMINADO: { type: "boolean" },
+                        FLG_EXTRANET: { type: "boolean" },
+                        NOMBRE: { type: "string" },
+                        FICHA: { type: "string" },
+                        TOMO: { type: "string" },
+                        TIPO_LICENCIA: { type: "string" }
+                    }
+                }
+            },
+            pageSize: 10,
+            serverPaging: true,
+            serverFiltering: true,
+            serverSorting: true,
+        });
+
+        var grid = $("#gridContratos").kendoGrid({
+            dataSource: dataSource,
+            //detailTemplate: kendo.template($("#template").html()),
+            scrollable: true,
+            pageable: true,
+            selectable: "row",
+            columns: [
+                {
+                    field: "XID_VINCULO_LABORAL_PJ_PA",
+                    title: "XID_VINCULO_LABORAL_PJ_PA",
+                    hidden: true
+                }, {
+                    field: "XID_PERSONA_JURIDICA",
+                    title: "XID_PERSONA_JURIDICA",
+                    hidden: true
+                }, {
+                    field: "XID_PERSONAL_AERONAUTICO",
+                    title: "XID_PERSONAL_AERONAUTICO",
+                    hidden: true
+                }, {
+                    field: "XID_TIPO_FUNCION",
+                    title: "XID_TIPO_FUNCION",
+                    hidden: true
+                }, {
+                    field: "DESCRIPCION_FUNCION",
+                    title: "FUNCIÓN",
+                    flex: 1
+                }, {
+                    field: "TIPO_LICENCIA",
+                    title: "TIPO LICENCIA",
+                    flex: 1
+                }, {
+                    field: "XFECHA_INICIO",
+                    title: "FEC. INICIO",
+                    width: "130px"
+                }, {
+                    field: "XFECHA_TERMINO",
+                    title: "FEC. TERMINO",
+                    width: "130px"
+                }, {
+                    field: "ESTADO",
+                    title: "ESTADO",
+                    width: "130px"
+                }, {
+                    field: "OBSERVACION",
+                    hidden: true
+                }, {
+                    field: "FLG_TERMINADO",
+                    hidden: true
+                }, {
+                    field: "FLG_EXTRANET",
+                    hidden: true
+                }, {
+                    field: "NOMBRE",
+                    hidden: true
+                }, {
+                    field: "FICHA",
+                    hidden: true
+                }, {
+                    field: "TOMO",
+                    hidden: true
+                }, {
+                    field: "FLG_APROBADO",
+                    title: "APROBADO",
+                    template: "# if (FLG_APROBADO != true && FLG_EXTRANET == true) { # NO APROBADO # } else { # APROBADO # } #",
+                    width: "130px"
+                }
+            ]
+        }).data("kendoGrid");
+    }
+</script>

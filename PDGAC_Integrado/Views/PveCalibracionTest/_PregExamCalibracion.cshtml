@@ -1,0 +1,83 @@
+﻿@model Entidades.T_GEND_PREG_EXAM_CALIBRACION
+
+@Html.HiddenFor(m => m.NRO_PREGUNTA)
+@Html.HiddenFor(m => m.XID_PREG_EXAM_CALIBRACION)
+@Html.HiddenFor(m => m.FLG_ULTIMA_PREGUNTA)
+@Html.HiddenFor(m => m.TIEMPO_RESPUESTA)
+
+<h3 class="fw-semibold mt-0">Question @Html.DisplayFor(m => m.NRO_PREGUNTA)</h3>
+
+<div class="audio-container">
+    <div class="audio-time-wrapper">
+        <span id="audioPrefix">🔊</span>
+        <span id="audioTime">00:00</span>
+        <span id="audioSuffix"></span>
+    </div>
+    <div class="progress progress-thin">
+        <div id="audioProgressBar" class="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" style="width: 0%;"></div>
+    </div>
+</div>
+
+<audio id="URL_AUDIO_ENUNCIADO" autoplay>
+    <source src="/PveFileServer/DirectDownloadArchivoExamenPve?URL_ARCHIVO=@Model.URL_AUDIO_ENUNCIADO" type="audio/mp3">
+    Your browser does not support the audio element.
+</audio>
+
+<div class="row">
+    <div class="col-md-6">
+        <h4 class="fw-semibold">@Html.DisplayFor(m => m.PREGUNTA_1)</h4>
+        @foreach (var o_Gend_Opcion_Parte_Pregunta in Model.XML_OPCION_01.List_Opcion_Parte_Pregunta)
+        {
+            <div class="radio">
+                <label data-text="@o_Gend_Opcion_Parte_Pregunta.DESCRIPCION">
+                    @Html.RadioButton("XML_RPTA_1", o_Gend_Opcion_Parte_Pregunta.ID_OPCION_PARTE_PREGUNTA) @o_Gend_Opcion_Parte_Pregunta.DESCRIPCION
+                </label>
+            </div>
+        }
+    </div>
+    @if (!string.IsNullOrEmpty(Model.PREGUNTA_2))
+    {
+        <div class="col-md-6">
+            <h4 class="fw-semibold">@Html.DisplayFor(m => m.PREGUNTA_2)</h4>
+            @foreach (var o_Gend_Opcion_Parte_Pregunta in Model.XML_OPCION_02.List_Opcion_Parte_Pregunta)
+            {
+                <div class="radio">
+                    <label data-text="@o_Gend_Opcion_Parte_Pregunta.DESCRIPCION">
+                        @Html.RadioButton("XML_RPTA_2", o_Gend_Opcion_Parte_Pregunta.ID_OPCION_PARTE_PREGUNTA) @o_Gend_Opcion_Parte_Pregunta.DESCRIPCION
+                    </label>
+                </div>
+            }
+        </div>
+    }
+</div>
+
+<div class="row">
+    @if (!string.IsNullOrEmpty(Model.PREGUNTA_3))
+    {
+        <div class="col-md-6">
+            <h4 class="fw-semibold">@Html.DisplayFor(m => m.PREGUNTA_3)</h4>
+            @foreach (var o_Gend_Opcion_Parte_Pregunta in Model.XML_OPCION_03.List_Opcion_Parte_Pregunta)
+            {
+                <div class="radio">
+                    <label data-text="@o_Gend_Opcion_Parte_Pregunta.DESCRIPCION">
+                        @Html.RadioButton("XML_RPTA_3", o_Gend_Opcion_Parte_Pregunta.ID_OPCION_PARTE_PREGUNTA) @o_Gend_Opcion_Parte_Pregunta.DESCRIPCION
+                    </label>
+                </div>
+            }
+        </div>
+    }
+    @if (!string.IsNullOrEmpty(Model.PREGUNTA_4))
+    {
+        <div class="col-md-6">
+            <h4 class="fw-semibold">@Html.DisplayFor(m => m.PREGUNTA_4)</h4>
+            @foreach (var o_Gend_Opcion_Parte_Pregunta in Model.XML_OPCION_04.List_Opcion_Parte_Pregunta)
+            {
+                <div class="radio">
+                    <label data-text="@o_Gend_Opcion_Parte_Pregunta.DESCRIPCION">
+                        @Html.RadioButton("XML_RPTA_4", o_Gend_Opcion_Parte_Pregunta.ID_OPCION_PARTE_PREGUNTA) @o_Gend_Opcion_Parte_Pregunta.DESCRIPCION
+                    </label>
+                </div>
+            }
+        </div>
+    }
+</div>

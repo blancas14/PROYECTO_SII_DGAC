@@ -1,0 +1,122 @@
+﻿@model Entidades.T_GENM_CERTIFICACION_OFICIALES
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="~/Content/StyleCertiOfi.css" rel="stylesheet" />
+<script src="~/Content/Scripts/Base/CertificacionOficiales/js_Index.js"></script>
+
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            <i class="fa fa-tasks fa"></i> <strong>Certificación de Oficiales</strong>
+        </h3>
+    </div>
+    <div class="panel-body">
+        <fieldset class="dhhBorder">
+            <legend class="dhhBorder">Criterios de Búsqueda</legend>
+            @using (Html.BeginForm("frmSearchCertificacionOficiales"))
+            {
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="COD_CERTIFICACION_OFICIALES">Código de Certificación</label>
+                            @Html.TextBoxFor(model => model.COD_CERTIFICACION_OFICIALES, new { @class = "form-control", placeholder = "CÓDIGO DE CERTIFICACIÓN", maxlength = "50" })
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="TXT_PERSONAL_SEGURIDAD">Personal de Seguridad</label>
+                            @Html.TextBoxFor(model => model.NOMBRE_COMPLETO, new { @class = "form-control", placeholder = "PERSONAL DE SEGURIDAD", maxlength = "250" })
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="XID_RAP_CERTI_OFI">RAP</label>
+                            @Html.DropDownListFor(m => m.XID_RAP_CERTI_OFI, new SelectList(ViewBag.SelRapCertiOfi, "XID_RAP_CERTI_OFI", "DESCRIPCION"), "-- SELECCIONE --", new { @class = "form-control", placeholder = "-- RAP --" })
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="XID_CIUDAD" class="asterisco">Estación</label>
+                            @Html.DropDownListFor(m => m.XID_CIUDAD, new SelectList(ViewBag.SelCiudad, "XCIUDAD", "DESCRIPCION"), "", new { @class = "form-control", placeholder = "-- ESTACIÓN --" })
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="XID_ESTADO_CERTI_OFI">Trámite</label>
+                            @Html.DropDownListFor(m => m.XID_ESTADO_CERTI_OFI, new SelectList(ViewBag.SelEstadoCertiOfi, "XID_ESTADO_CERTI_OFI", "DESCRIPCION"), "-- SELECCIONE --", new { @class = "form-control", placeholder = "-- TRÁMITE --" })
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="XFECHA_EXPEDICION_DESDE">Rango Fecha de Expedición</label>
+                            <div class="d-flex">
+                                @Html.TextBoxFor(model => model.XFECHA_EXPEDICION_DESDE, new { @class = "form-control", placeholder = "DESDE FECHA DE EXPEDICIÓN" })
+                                @Html.TextBoxFor(model => model.XFECHA_EXPEDICION_HASTA, new { @class = "form-control", placeholder = "HASTA FECHA DE EXPEDICIÓN" })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label>Estado</label>
+                            <div class="radio">
+                                <label class="radio-inline">
+                                    @Html.RadioButtonFor(m => m.FLG_ESTADO, true, new { @checked = "checked", id = "FLG_ESTADO_ACTIVO" }) Activos
+                                </label>
+                                <label class="radio-inline">
+                                    @Html.RadioButtonFor(m => m.FLG_ESTADO, false) Inactivos
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <button type="submit" class="btn btn-primary" title="Buscar">
+                        <i class="fa fa-search"></i> Buscar
+                    </button>
+                    <button type="reset" class="btn btn-default" title="Reiniciar">
+                        <i class="fa fa-refresh"></i> Reiniciar
+                    </button>
+                </div>
+            }
+        </fieldset>
+
+        <div id="divError" class="alert alert-warning alert-dismissible" style="display:none;">
+            <strong>No se pudo procesar su solicitud</strong>
+            <ul id="ulListaError"></ul>
+        </div>
+
+        <div class="ui-toolbar">
+            <button data-url="@Url.Action("CertiOfi")" class="btn btn-primary modalMTC"><span class="fa fa-plus"></span> NUEVO TRÁMITE</button>
+        </div>
+
+        <div id="gridCertificacionOficiales"></div>
+    </div>
+</div>
+
+<script id="accionesTemplate" type="text/x-kendo-tmpl">
+    <button type="button" data-url="/CertificacionOficiales/Details?XID_CERTIFICACION_OFICIALES=#=XID_CERTIFICACION_OFICIALES#" class="btn btn-default btn-sm modalMTC" data-toggle="tooltip" data-placement="bottom" title="Ver Trámite"><i class="fa fa-eye"></i></button>
+    #if (FLG_ESTADO) {#
+        #if(ID_ESTADO_CERTI_OFI == 2) {#
+            <button type="button" data-url="/CertificacionOficiales/RptCertificacionOficiales?XID_CERTIFICACION_OFICIALES=#=XID_CERTIFICACION_OFICIALES#" class="btn btn-danger btn-outline btn-sm rptModalMTC" data-toggle="tooltip" data-placement="bottom" title="Ver Certificado "><i class="fa fa-file-pdf-o"></i></button>
+        #} #
+
+        #if(ID_ESTADO_CERTI_OFI == 3) {#
+            <button type="button" data-url="/CertificacionOficiales/CertiOfi?XID_CERTIFICACION_OFICIALES=#=XID_CERTIFICACION_OFICIALES#" class="btn btn-warning btn-sm modalMTC" data-toggle="tooltip" data-placement="bottom" title="Subanar Trámite "><i class="fa fa-pencil"></i></button>
+        #} #
+    #} #
+</script>

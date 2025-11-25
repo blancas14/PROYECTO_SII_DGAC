@@ -1,0 +1,123 @@
+﻿@using Entidades
+@model T_GENM_LICENCIA
+
+<div class="modal-dialog modal-iv">
+    <div class="modal-content">
+        <div class="modal-header modal-header-primary">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title">Reporte Ultimo Numero de Licencia</h4>
+        </div>
+        <div class="modal-body">
+            <div class="form-horizontal">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder">Reporte Ultimo Numero de Licencia</legend>
+                    <div class="col-sm-12 col-md-12">
+                        <div class="col-sm-8 col-md-8">
+                            <div class="form-group">
+                                <label for="inputEmail3" class="col-sm-4 control-label">Prefijo que desea Imprimir</label>
+                                <div class="col-sm-8">
+                                    <div class="input-group">
+                                        @Html.TextBoxFor(model => model.NRO_LICENCIA, new { @class = "form-control", placeholder = "Nº de Licencia" })
+                                        <span class="input-group-btn">
+                                            <button class="btn btn-primary" type="button" id="RptUltimoNumeroLicencia">
+                                                <i class="fa fa-fw fa-search"></i>
+                                            </button>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+
+            <div id="ajaxDiv">
+
+            </div>
+            
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button type="button" class="btn btn-default btn-md" data-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    var ajaxGrid = function () {
+        var initialize = function () {
+            var container = $("#ajaxDiv").html("<div></div>");
+            var grid = $("div", container);
+
+            var columnOptions = [
+                { field: "ID_PERSONAL_AERONAUTICO", title: "CÓDIGO" },
+                { field: "NOMBRE", title: "NOMBRE DE LA PERSONA" },
+                { field: "TIPO_LICENCIA", title: "DESCRIPCION LICENCIA" },
+                { field: "NRO_LICENCIA", title: "Nº LICENCIA" }
+            ];
+
+            var gridOptions = {
+                dataSource: {
+                    transport: {
+                        read: {
+                            url: "@Url.Action("ListarUltimoNumeroLicencia")",
+                            type: "GET",
+                            data: function () {
+                                return {
+                                    NRO_LICENCIA: $('#NRO_LICENCIA').val()
+                                };
+                            }
+                        }
+                    },
+                    schema: {
+                        data: "DATA",
+                        total: "TOTAL",
+                        model: { id: "ID_PERSONAL_AERONAUTICO" }
+                    },
+                    serverPaging: true
+                },
+                columns: columnOptions,
+                selectable: true,
+                pageable: {
+                    pageSize: 5,
+                    refresh: true,
+                    messages: {
+                        refresh: "Actualizar la ventana."
+                    }
+                }
+            };
+
+            grid.kendoGrid(gridOptions);
+        };
+
+        var refresh = function () {
+            var grid = $("#ajaxDiv>div");
+
+            if (grid.length < 1) {
+                return;
+            }
+
+            grid.data("kendoGrid").dataSource.page(1);
+        };
+
+        return {
+            Initialize: initialize,
+            Refresh: refresh
+        }
+    }();
+
+    $(function () {
+        ajaxGrid.Initialize();
+
+        $("#RptUltimoNumeroLicencia").click(function (e) {
+            $.ajax({
+                dataType: "json",
+                url: "@Url.Action("TestConnection")",
+                success: function (data) {
+                    ajaxGrid.Refresh();
+                }
+            });
+        });
+    });
+</script>

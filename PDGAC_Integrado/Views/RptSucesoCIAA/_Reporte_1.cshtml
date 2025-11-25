@@ -1,0 +1,430 @@
+﻿@model Entidades.BEReporteSucesoCIAA
+
+<input type="hidden" id="txtAnio_G1" value="@Model.DESC_ANIO" />
+<input type="hidden" id="txtTotalFatalidad_G1" value="@Model.TOTAL_FATALIDADES" />
+<input type="hidden" id="txtTotalAccidente_G1" value="@Model.TOTAL_ACCIDENTES" />
+<input type="hidden" id="txtTotalAccidenteFatalidad_G1" value="@Model.ACCIDENTE_FATAL" />
+<input type="hidden" id="txtFaseVuelo_G1" value="@Model.DESC_FASE_VUELO" />
+<input type="hidden" id="txtTotalFaseVuelo_G1" value="@Model.TOTAL_FASE_VUELO" />
+
+<input type="hidden" id="txtPesoAeronave_G1" value="@Model.DESC_PESO_AERONAVE" />
+<input type="hidden" id="txtTotalPesoAeronave_G1" value="@Model.TOTAL_PESO_AERONAVE" />
+
+<input type="hidden" id="txtTipoOperacion_G1" value="@Model.DESC_TIPO_OPERACION" />
+<input type="hidden" id="txtTotalTipoOperacion_G1" value="@Model.TOTAL_TIPO_OPERACION" />
+
+<input type="hidden" id="mapaGrafico1" style="text-transform:none;" value="@Model.MAPA_GRAFICO_1" />
+
+<input type="hidden" id="agruparFaseVuelo_G2" style="text-transform:none;" value="@Model.AGRUPAR_FASE_VUELO" />
+<input type="hidden" id="agruparPesoAeronave_G2" style="text-transform:none;" value="@Model.AGRUPAR_PESO_AERONAVE" />
+<input type="hidden" id="agruparOperacion_G2" style="text-transform:none;" value="@Model.AGRUPAR_TIPO_OPERACION" />
+
+<input type="hidden" id="agruparAccidente_G3" style="text-transform:none;" value="@Model.AGRUPAR_ACCIDENTE" />
+<input type="hidden" id="agruparMesAccidente_G3" style="text-transform:none;" value="@Model.AGRUPAR_MES_ACCIDENTE" />
+<input type="hidden" id="txtMes_G3" value="@Model.DESC_MES" />
+
+
+<!-- Reporte 01 -->
+
+@{
+    string cadenaAccidente = Model.TOTAL_ACCIDENTES;
+    var valoresAccidente = cadenaAccidente.Split(',');
+    int sumaTotalAccidente = 0;
+
+    foreach (var valor in valoresAccidente)
+    {
+        int numero;
+        if (int.TryParse(valor.Trim('\'', '(', ')'), out numero))
+        {
+            sumaTotalAccidente += numero;
+        }
+    }
+
+    string cadenaFatalidad = Model.TOTAL_FATALIDADES;
+    var valoresFatalidad = cadenaFatalidad.Split(',');
+    int sumaTotalFatalidad = 0;
+
+    foreach (var valor in valoresFatalidad)
+    {
+        int numero;
+        if (int.TryParse(valor.Trim('\'', '(', ')'), out numero))
+        {
+            sumaTotalFatalidad += numero;
+        }
+    }
+
+    string cadenaAccidenteFatal = Model.ACCIDENTE_FATAL;
+    var valoresAccidenteFatal = cadenaAccidenteFatal.Split(',');
+    int sumaTotalAccidenteFatal = 0;
+
+    foreach (var valor in valoresAccidenteFatal)
+    {
+        int numero;
+        if (int.TryParse(valor.Trim('\'', '(', ')'), out numero))
+        {
+            sumaTotalAccidenteFatal += numero;
+        }
+    }
+
+}
+
+<div class="row">
+
+
+    <div class="col-sm-4">
+        <div class="col-sm-12 panel-border">
+            <p></p>
+            <div class="jsmaps-wrapper" id="peru-map">
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-8">
+        <div class="panel panel-primary">
+            <div class="panel-heading">
+                <h3 class="panel-title">
+                    <i class="fa fa-tasks fa"></i>
+                    <b>Dashboard 01</b>
+                </h3>
+            </div>
+            <div class="panel-body">
+
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="row">
+                            <div class="col-sm-6" id="chart_1" style="height: 300px;"></div>
+                            <div class="col-sm-6" id="chart_2" style="height: 300px;"></div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <div class="col-md-4">
+                                    <div class="rounded-div">
+                                        <div class="div-title01">Accidentes</div>
+                                        <div class="div-content01">@sumaTotalAccidente</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="rounded-div">
+                                        <div class="div-title01">Accidentes Fatales</div>
+                                        <div class="div-content01">@sumaTotalAccidenteFatal</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="rounded-div">
+                                        <div class="div-title01">Fatalidades</div>
+                                        <div class="div-content01">@sumaTotalFatalidad</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    @foreach (var item in Model.l_T_Mae_Fase_Vuelo_Suceso)
+                                    {
+                                        <div class="col-md-4">
+                                            <div class="rounded-div">
+                                                <div class="div-title01">@item.DESCRIPCION</div>
+                                                <div class="div-content01">@item.TotalVirtual</div>
+                                            </div>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                       
+                        <div class="row">
+                            <div class="col-sm-6" id="chart_3" style="height: 300px;"></div>
+                            <div class="col-sm-6" id="chart_4" style="height: 300px;"></div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-6">
+                                @foreach (var item in Model.l_Peso_Aeronave_Cantidad)
+                                {
+                                    var values = item.Split('^');
+                                    <div class="col-md-4">
+                                        <div class="rounded-div">
+                                            <div class="div-title01">@values[0]</div>
+                                            <div class="div-content01">@values[1]</div>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    @foreach (var item in Model.l_Tipo_Operacion_Cantidad)
+                                    {
+                                        var values = item.Split('^');
+                                        <div class="col-md-4">
+                                            <div class="rounded2-div">
+                                                <div class="div-title01">@values[0]</div>
+                                                <div class="div-content01">@values[1]</div>
+                                            </div>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+    
+
+
+
+
+
+
+
+
+
+<script>
+
+    $(document).ready(function () {
+        //Reporte 1
+
+        //var max_valor = $("#txtMaxValor").val();
+        //var titulo = $("#txtDescripcion").val();
+
+
+        var dataSerietxtAnio_1 = JSON.parse("[" + $("#txtAnio_G1").val() + "]");
+        var dataSerietxtTotalFatalidad_1 = JSON.parse("[" + $("#txtTotalFatalidad_G1").val() + "]");
+        var dataSerietxtTotalAccidente_1 = JSON.parse("[" + $("#txtTotalAccidente_G1").val() + "]");
+        var dataSerietxtTotalAccidenteFatalidad_1 = JSON.parse("[" + $("#txtTotalAccidenteFatalidad_G1").val() + "]");
+
+
+        var dataSerietxtFaseVuelo_1 = JSON.parse("[" + $("#txtFaseVuelo_G1").val() + "]");
+        var dataSerietxtTotalFaseVuelo_1 = JSON.parse("[" + $("#txtTotalFaseVuelo_G1").val() + "]");
+        console.log($("#txtFaseVuelo_G1").val());
+        console.log(dataSerietxtFaseVuelo_1);
+        console.log($("#txtTotalFaseVuelo_G1").val());
+        console.log(dataSerietxtTotalFaseVuelo_1);
+
+        var dataSerietxtPesoAeronave_1 = JSON.parse("[" + $("#txtPesoAeronave_G1").val() + "]");
+        var dataSerietxtTotalPesoAeronave_1 = JSON.parse("[" + $("#txtTotalPesoAeronave_G1").val() + "]");
+
+
+        var dataSerietxtTipoOperacion_1 = JSON.parse("[" + $("#txtTipoOperacion_G1").val() + "]");
+        var dataSerietxtTotalTipoOperacion_1 = JSON.parse("[" + $("#txtTotalTipoOperacion_G1").val() + "]");
+
+        
+
+        $("#chart_1").kendoChart({
+            title: {
+                text: "ANÁLISIS DE ACCIDENTES POR FATALIDADES",
+                background: "#D7E4BD",
+                color: "#5cb85c",
+                font: "14px Cooper Black"
+            },
+            legend: {
+                position: "bottom",
+                labels: {
+                    font: "11px Calibri"
+                }
+            },
+            seriesDefaults: {
+                type: "column"
+            },
+            series: [{
+                name: "Accidentes",
+                data: dataSerietxtTotalAccidente_1
+            }, {
+                name: "Accidentes Fatales",
+                data: dataSerietxtTotalAccidenteFatalidad_1
+            }, {
+                name: "Fatalidades",
+                data: dataSerietxtTotalFatalidad_1
+            }],
+            valueAxis: {
+                line: {
+                    visible: true
+                },
+                minorGridLines: {
+                    visible: false
+                },
+                labels: {
+                    font: "11px Calibri"
+                }
+            },
+            categoryAxis: {
+                categories: dataSerietxtAnio_1,
+                majorGridLines: {
+                    visible: false
+                },
+                labels: {
+                    font: "11px Calibri"
+                }
+            },
+            seriesColors: ["#E6B9B8", "#F79646", "#FF5050"],
+            tooltip: {
+                visible: true,
+                format: "{0}"
+            }
+        });
+        
+        $("#chart_2").kendoChart({
+            title: {
+                text: "ANÁLISIS POR FASE DE VUELO",
+                background: "#D7E4BD",
+                color: "#5cb85c",
+                font: "14px Cooper Black"
+            },
+            legend: {                
+                visible: false
+            },
+            seriesDefaults: {
+                type: "bar"
+            },
+            series: [{
+                name: "Fase Vuelo",
+                data: dataSerietxtTotalFaseVuelo_1
+            }],
+            valueAxis: {
+                line: {
+                    visible: true
+                },
+                minorGridLines: {
+                    visible: false
+                },
+                labels: {
+                    font: "11px Calibri"
+                }
+            },
+            categoryAxis: {
+                categories: dataSerietxtFaseVuelo_1,
+                majorGridLines: {
+                    visible: false
+                },
+                labels: {
+                    font: "11px Calibri"
+                }
+            },
+            seriesColors: ["#D7E4BD"],
+            tooltip: {
+                visible: true,
+                format: "{0}",
+                template: "#= value #"
+            }
+        });
+
+        $("#chart_3").kendoChart({
+            title: {
+                text: "ANÁLISIS POR PESO AERONAVE (MTW)",
+                background: "#D7E4BD",
+                color: "#5cb85c",
+                font: "14px Cooper Black"
+            },
+            legend: {
+                position: "bottom",
+                visible: false
+            },
+            seriesDefaults: {
+                type: "bar"
+            },
+            series: [{
+                name: "PesoAeronave",
+                data: dataSerietxtTotalPesoAeronave_1
+            }],
+            valueAxis: {
+                line: {
+                    visible: true
+                },
+                minorGridLines: {
+                    visible: false
+                },
+                labels: {
+                    font: "11px Calibri"
+                }
+            },
+            categoryAxis: {
+                categories: dataSerietxtPesoAeronave_1,
+                majorGridLines: {
+                    visible: false
+                },
+                labels: {
+                    font: "11px Calibri"
+                }
+            },
+            seriesColors: ["#D7E4BD"],
+            tooltip: {
+                visible: true,
+                format: "{0}",
+                template: "#= value #"
+            }
+        });
+
+
+        $("#chart_4").kendoChart({
+            title: {
+                text: "ANÁLISIS POR TIPO DE OPERACIÓN",
+                background: "#D7E4BD",
+                color: "#5cb85c",
+                font: "14px Cooper Black"
+            },
+            legend: {
+                position: "bottom",
+                visible: false
+            },
+            seriesDefaults: {
+                type: "bar"
+            },
+            series: [{
+                name: "Tipo Operación",
+                data: dataSerietxtTotalTipoOperacion_1
+            }],
+            valueAxis: {
+                line: {
+                    visible: true
+                },
+                minorGridLines: {
+                    visible: false
+                },
+                labels: {
+                    font: "11px Calibri"
+                }
+            },
+            categoryAxis: {
+                categories: dataSerietxtTipoOperacion_1,
+                majorGridLines: {
+                    visible: false
+                },
+                labels: {
+                    font: "11px Calibri"
+                }
+            },
+            seriesColors: ["#D7E4BD"],
+            tooltip: {
+                visible: true,
+                format: "{0}",
+                template: "#= value #"
+            }
+        });
+        
+        
+
+        CargaMapaPeru();
+                
+        
+    });
+
+    function CargaMapaPeru() {
+        $("#peru-map").html('');
+        var mapa_grafico_1 = $("#mapaGrafico1").val();
+        var dataMapa1 = JSON.parse(mapa_grafico_1);
+
+        window.JSMaps.maps.peru = dataMapa1;
+
+        $('#peru-map').JSMaps({
+            map: 'peru'
+        });
+
+    }
+
+
+
+</script>

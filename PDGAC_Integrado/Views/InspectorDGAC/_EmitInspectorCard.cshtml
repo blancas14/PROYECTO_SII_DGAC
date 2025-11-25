@@ -1,0 +1,143 @@
+﻿@model Entidades.T_GEND_INSPECTOR_CARD
+
+<link href="~/Content/jquery-cropbox/jquery.cropbox.css" rel="stylesheet" type="text/css" />
+<script src="~/Content/jquery-cropbox/jquery.cropbox.js" type="text/javascript"></script>
+<script src="~/Content/Scripts/Base/InspectorDGAC/js_EmitInspectorCard.js" type="text/javascript"></script>
+
+@using (Html.BeginForm("frmSaveInspectorCard"))
+{
+    @Html.HiddenFor(m => m.XID_INSPECTOR_CARD)
+    @Html.HiddenFor(m => m.XID_INSPECTOR_DGAC)
+    @Html.HiddenFor(m => m.APELLIDO_PATERNO)
+    @Html.HiddenFor(m => m.APELLIDO_MATERNO)
+    @Html.HiddenFor(m => m.NOMBRES)
+    @Html.HiddenFor(m => m.TIPO_DOCUMENTO)
+    @Html.HiddenFor(m => m.NUMERO_DOCUMENTO)
+    @Html.HiddenFor(m => m.COORDINACION_TECNICA)
+    @Html.HiddenFor(m => m.DIRECCION_MTC)
+    @Html.HiddenFor(m => m.NUMERO_RESOLUCION)
+    @Html.HiddenFor(m => m.URL_FOTOGRAFIA)
+    @Html.HiddenFor(m => m.DIRECTOR)
+    @Html.HiddenFor(m => m.CARGO_DIRECTOR)
+    @Html.HiddenFor(m => m.DNI_DIRECTOR)
+    @Html.HiddenFor(m => m.URL_FIRMA_DIRECTOR)
+    @Html.HiddenFor(m => m.CPO)
+    @Html.HiddenFor(m => m.CARGO_CPO)
+    @Html.HiddenFor(m => m.DNI_CPO)
+    @Html.HiddenFor(m => m.URL_FIRMA_CPO)
+    @Html.HiddenFor(m => m.FLG_RECORTADO)
+
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header-primary" style="cursor:pointer;">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                <h4 class="modal-title">
+                    <strong>Emitir Card</strong>
+                </h4>
+            </div>
+            <div class="modal-body">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder"><strong>Emitir Card</strong></legend>
+                    <div class="row">
+                        <div class="col-md-offset-3 col-md-4">
+                            <div class="form-group">
+                                <label for="ID_TRAMITE_INSPECTOR_CARD">Tipo de Trámite</label>
+                                <p class="form-control-static">@Html.DropDownListFor(m => m.ID_TRAMITE_INSPECTOR_CARD, new SelectList(ViewBag.SelTramiteInspectorCard, "ID_TRAMITE_INSPECTOR_CARD", "DESCRIPCION"), "-- SELECCIONE --", new { @class = "form-control" })</p>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder"><strong>Datos Generales</strong></legend>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="img-container text-center">
+                                <div class="border mb-1 p-1">
+                                    <img src="@Url.Action("foto_percard", "Upload", new {img = Model.URL_FOTOGRAFIA})" alt="Fotografia" id="cropimage">
+                                </div>
+                                <p>
+                                    <button type="button" class="btn btn-primary btn-block btn-file">
+                                        @Html.TextBoxFor(model => model.XURL_FOTOGRAFIA, new { @type = "file", accept = ".png, .jpg" })
+                                        <i class="fa fa-camera"></i><span class="hidden-xs">Seleccione Foto</span>
+                                    </button>
+                                </p>
+                            </div>
+                        </div>
+                        <div class="col-md-8">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="">Inspector DGAC</label>
+                                        <p class="form-control-static">@Model.NOMBRE_COMPLETO</p>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="">N° de Documento</label>
+                                        <p class="form-control-static">@Model.TIPO_DOCUMENTO @Model.NUMERO_DOCUMENTO</p>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="XFECHA_EMISION" class="asterisco">Fecha Emisión</label>
+                                        <div>
+                                            @Html.TextBoxFor(m => m.XFECHA_EMISION, new { @class = "form-control", placeholder = "FECHA EMISIÓN" })
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="XFECHA_VIGENCIA" class="asterisco">Vigencia Hasta</label>
+                                        <div>
+                                            @Html.TextBoxFor(m => m.XFECHA_VIGENCIA, new { @class = "form-control", placeholder = "VIGENCIA HASTA" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="">Coordinación Tecnica</label>
+                                        <p class="form-control-static">@Model.COORDINACION_TECNICA</p>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="">Dirección MTC</label>
+                                        <p class="form-control-static">@Model.DIRECCION_MTC</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+                <div class="row">
+                    <div class="col-md-6">
+                        <fieldset class="dhhBorder">
+                            <legend class="dhhBorder"><strong>Director General</strong></legend>
+                            <div class="form-group">
+                                <img src="@Url.Action("firma_lic", "Upload", new {img = Model.URL_FIRMA_DIRECTOR})" class="avatar img-thumbnail center-block" alt="FIRMA DIRECTOR" />
+                                <p class="form-control-static text-center">
+                                    @Model.DIRECTOR
+                                    <br />
+                                    @Model.CARGO_DIRECTOR
+                                </p>
+                            </div>
+                        </fieldset>
+                    </div>
+                    <div class="col-md-6">
+                        <fieldset class="dhhBorder">
+                            <legend class="dhhBorder"><strong>CPO</strong></legend>
+                            <div class="form-group">
+                                <img src="@Url.Action("firma_lic", "Upload", new {img = Model.URL_FIRMA_CPO})" class="avatar img-thumbnail center-block" alt="FIRMA DIRECTOR" />
+                                <p class="form-control-static text-center">
+                                    @Model.CPO
+                                    <br />
+                                    @Model.CARGO_CPO
+                                </p>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+                <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaError"></ul>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="submit" class="btn btn-primary">Guardar</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+}

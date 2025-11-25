@@ -1,0 +1,171 @@
+﻿@using Entidades
+@model T_GENM_NOTIFICACION_FO
+@{
+    ViewBag.Title = "Index";
+}
+
+<link href="~/Content/EstiloLicencia.css" rel="stylesheet" />
+<link rel="stylesheet" href="~/Content/bootstrap-fileinput-master/css/fileinput.css" />
+<style>
+
+    #divContenido {
+        font-family: 'Calibri';
+        font-size: 14px;
+        letter-spacing: 0.0625em;
+    }
+
+    .badge-envio {
+        color: #fff;
+        background-color: #6a63c9;
+    }
+
+    .badge-recepcion {
+        color: #fff;
+        background-color: #b2b062;
+    }
+
+    .badge-usuario {
+        color: #fff;
+        background-color: #eeb1b1;
+    }
+
+    .badge-derivado {
+        color: #fff;
+        background-color: #7f540a;
+    }
+
+    .badge-finalizado {
+        color: #fff;
+        background-color: #28a745;
+    }
+
+    .badge-tramite {
+        color: #fff;
+        background-color: #a4180b;
+    }
+
+    thead th {
+        font-weight: bold !important;
+        text-align: center !important;
+    }
+
+    .custom-table {
+        width: 100%;
+        border-collapse: collapse;
+        border: 1px solid #000;
+    }
+
+
+        .custom-table th {
+            text-align: center;
+            vertical-align: middle;
+            background-color: #f2f2f2;
+            border: 1px solid #000;
+            padding: 8px;
+        }
+
+
+        .custom-table td {
+            text-align: center;
+            vertical-align: middle;
+            border: 1px solid #000;
+            padding: 5px;
+        }
+</style>
+<script src="~/Content/bootstrap-fileinput-master/js/fileinput.js" type="text/javascript"></script>
+<script src="~/Content/bootstrap-fileinput-master/js/locales/es.js" type="text/javascript"></script>
+<script src="~/Content/Scripts/Base/PlanAccionIbis/js_Index.js" type="text/javascript"></script>
+
+<div id="divContenido">
+
+    <div class="panel panel-primary">
+        <div class="panel-heading">
+            <h3 class="panel-title">
+                <i class="fa fa-tasks fa"></i>
+                Plan de Acciones Correctivas - IBIS
+            </h3>
+        </div>
+        <div class="panel-body">
+            <div class="panel panel-info">
+                <div class="panel-heading">
+                    <b><i class="fa fa-address-card-o"></i> Datos del Suceso </b>
+                </div>
+                <div class="panel-body">
+                    @Html.HiddenFor(model => model.XID_NOTIFICACION_FO)
+                    @Html.HiddenFor(model => model.o_T_GENM_SUCESO_NO.ID_PERSONA_JURIDICA)
+                    <div class="row">
+                        <div class="col-sm-4">
+                            <div class="form-group">
+                                @Html.Label("Código del Suceso", new { @class = "control-label" })
+                                <p class="form-control-static">
+                                    @Model.o_T_GENM_SUCESO_NO.NUMERO_GENERADO
+                                </p>
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="form-group">
+                                @Html.Label("Empresa", new { @class = "control-label" })
+                                <p class="form-control-static" id="divRazonSocial">
+                                    @Model.o_T_GENM_SUCESO_NO.RAZON_SOCIAL
+                                </p>
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="form-group">
+                                @Html.Label("Fecha y Hora del Impacto", new { @class = "control-label" })
+                                <p class="form-control-static">
+                                    @Model.o_T_GENM_SUCESO_NO.XFECHA_SUCESO
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-4">
+                            <div class="form-group">
+                                @Html.Label("Aeropuerto", new { @class = "control-label" })
+                                <p class="form-control-static">
+                                    @Model.o_T_GENM_SUCESO_NO.LUGAR
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel panel-info">
+                <div class="panel-heading">
+                    <b><i class="fa fa-book"></i> Bandeja de Notificación</b>
+                </div>
+                <div class="panel-body">
+                    <div class="form-horizontal">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <button type="button" class="btn btn-primary" id="btnAddMensaje"><i class="glyphicon glyphicon-envelope"></i><span class="hidden-xs">Enviar Mensaje</span></button>
+                                <button type="button" class="btn pull-right" id="btnActualizar"><i class="fa fa-repeat"></i><span class="hidden-xs">Actualizar</span></button>
+                            </div>
+                        </div>
+                        <p></p>
+                        <div class="row">
+                            <div class="col-sm-12 col-md-12">
+                                <div id="gridBandeja">
+                                </div>
+                            </div>
+                        </div>
+                        <p></p>
+
+                        <div class="row">
+                            <div class="col-sm-12 col-md-12">
+                                <div id="divErrorObs" class="alert alert-warning alert-dismissible" style="display: none">
+                                    <strong>No se puede grabar</strong>
+                                    <ul id="ulListaErrorObs"></ul>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

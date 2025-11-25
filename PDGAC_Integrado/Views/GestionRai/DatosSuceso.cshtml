@@ -1,0 +1,149 @@
+﻿@model Entidades.T_GENM_DATOS_RAI
+
+@Html.HiddenFor(model => model.XID_DATOS_RAI)
+@Html.HiddenFor(model => model.XID_REPORTE_RAI)
+@Html.HiddenFor(model => model.ID_PERSONA_JURIDICA)
+
+<div class="panel panel-info boxes">
+    <div class="panel-heading">
+        <b><i class="fa fa-pencil-square-o"></i> Datos del Suceso </b>
+    </div>
+    <div class="panel-body">
+        <div class="form-horizontal">
+            <div class="col-sm-12 col-md-12">
+                <div class="ayuda-trigger">
+                    <a href="#ayudaSuceso" data-toggle="collapse" class="collapsed" aria-expanded="false"><strong>Visualizar Datos Precargados</strong></a>
+                </div>
+
+
+                @*<div id="ayudaSuceso" class="collapse" aria-expanded="false">
+                        <div class="fila">
+                            <label>Hora del registro: <span style="color: #e18f1b"> @Model.o_T_GENM_REPORTE_RAI.HORA_REGISTRO </span></label>
+                            <label>Hora UTC / Fecha del evento: <span style="color: #e18f1b">@Model.o_T_GENM_REPORTE_RAI.HORA_FECHA_EVENTO </span> </label>
+                        </div>
+
+                        <div class="fila">
+                            <label>Descripción del evento: <span style="color: #e18f1b">@Model.o_T_GENM_REPORTE_RAI.DESCRIPCION_EVENTO </span> </label>
+                            <label>Remitente: <span style="color: #e18f1b">@Model.o_T_GENM_REPORTE_RAI.REMITENTE </span> </label>
+                        </div>
+                    </div>*@
+
+                <div id="ayudaSuceso" class="collapse" aria-expanded="false">
+                    <div class="fila">
+
+                        <label>Hora del registro: <span style="color: #e18f1b"> @Model.o_T_GENM_REPORTE_RAI.HORA_REGISTRO </span></label>
+
+                        @if (ViewBag.Errores != null && ViewBag.Errores.ContainsKey("HORA_FECHA_EVENTO"))
+                        {
+                            <label data-tool="tooltip" data-placement="top" title="@ViewBag.Errores["HORA_FECHA_EVENTO"]" class="error-label">Hora UTC / Fecha del evento: <span style="color: #e18f1b">@Model.o_T_GENM_REPORTE_RAI.HORA_FECHA_EVENTO </span> </label>
+                        }
+                        else
+                        {
+                            <label>Hora UTC / Fecha del evento: <span style="color: #e18f1b">@Model.o_T_GENM_REPORTE_RAI.HORA_FECHA_EVENTO </span> </label>
+                        }
+
+                    </div>
+
+                    <div class="fila">
+                        @if (ViewBag.Errores != null && ViewBag.Errores.ContainsKey("DESCRIPCION_EVENTO"))
+                        {
+                            <label data-tool="tooltip" data-placement="top" title="@ViewBag.Errores["DESCRIPCION_EVENTO"]" class="error-label">Descripción del evento: <span style="color: #e18f1b">@Model.o_T_GENM_REPORTE_RAI.DESCRIPCION_EVENTO </span> </label>
+                        }
+                        else
+                        {
+                            <label>Descripción del evento: <span style="color: #e18f1b">@Model.o_T_GENM_REPORTE_RAI.DESCRIPCION_EVENTO </span> </label>
+                        }
+                        <label>Remitente: <span style="color: #e18f1b">@Model.o_T_GENM_REPORTE_RAI.REMITENTE </span> </label>
+                    </div>
+
+                </div>
+
+                <p></p>
+            </div>
+            <div class="col-sm-12 col-md-12">
+                <div class="row">
+
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.FECHA_SUCESO, new { @class = "col-sm-4 control-label asterisco fuente" })
+                            <div class="col-sm-8">
+                                @Html.TextBoxFor(model => model.FECHA_SUCESO, new { @class = "form-control fuente", @style = "width:100%", @autocomplete = "off" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.HORA_SUCESO, new { @class = "col-sm-4 control-label asterisco fuente" })
+                            <div class="col-sm-8">
+                                <div class="input-group" id="datetimepickerHoraRegistro">
+                                    @Html.TextBoxFor(model => model.HORA_SUCESO, new { @class = "form-control fuente", placeholder = "HH:MM", @autocomplete = "off" })
+                                    <span class="input-group-addon"><i class="glyphicon glyphicon-time"></i></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="col-sm-12 col-md-12">
+                <div class="row">
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <div class="col-sm-12">
+                                <label class="control-label fuente">Descripción del Suceso</label>
+                                @Html.TextAreaFor(model => model.OBS_SUCESO, new { @class = "form-control fuente", @style = "width:100%; text-transform: none;", @maxlength = "4000", @rows = "3", @placeholder = "Descripción del Suceso (Comentarios).", @autocomplete = "off" })
+                                <span id="charsObSuceso"></span>
+                            </div>
+                        </div>
+                    </div>
+                    @{
+                        var comboOcurrencia = string.IsNullOrEmpty(Model.XID_DATOS_RAI) ? "" : Model.FLG_OCURRENCIA ? "" : "display:none;";
+                        var txtOcurrencia = string.IsNullOrEmpty(Model.XID_DATOS_RAI) ? "display:none;" : Model.FLG_OCURRENCIA ? "display:none;" : "";
+                    }
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <div class="col-sm-12">
+                                <label class="control-label fuente">Lugar de Ocurrencia</label>
+                            </div>
+                            <div class="col-sm-2 fuente" data-tool="tooltip" data-placement="top" title="El botón switch (OACI/OTRO) puede ser movido para intercambiar la forma de ingresar la denominación de los aeródromos de origen y destino.">
+                                @Html.CheckBoxFor(model => model.FLG_OCURRENCIA, new { @class = "toggles", @id = "FLG_OCURRENCIA" })
+                            </div>
+                            <div class="col-sm-10" id="divOcurrenciaOn" style="@comboOcurrencia">
+                                @Html.DropDownListFor(model => model.ID_LUGAR_OCURRENCIA, new SelectList(Model.o_T_GENM_AERONAVE_RAI.T_MAE_AERODROMO, "ID_AERODROMO", "DESCRIPCION"), "", new { @class = "form-control fuente", @id = "ID_LUGAR_OCURRENCIA" })
+                            </div>
+                            <div class="col-sm-10" id="divOcurrenciaOff" style="@txtOcurrencia">
+                                @Html.TextBoxFor(model => model.LUGAR_OCURRENCIA, new { @class = "form-control fuente", @id = "LUGAR_OCURRENCIA", @style = "width:100%", @autocomplete = "off", @placeholder = "LUGAR DE OCURRENCIA" })
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            @*<div class="col-sm-12 col-md-12" style="display:none;">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="form-group">
+                                <div class="col-sm-12">
+                                    <label class="control-label fuente asterisco">Posible Categoría ADREP</label>
+                                    @Html.ListBoxFor(model => model.l_ID_TAXONOMIA_SUCESO, new SelectList(Model.l_T_MAE_TAXONOMIA_SUCESO, "ID_TAXONOMIA_SUCESO", "NOMBRE_COMPLETO"), new { @class = "form-control", placeholder = "POSIBLE CATEGORÍA ADREP" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>*@
+
+            <div class="col-sm-12 col-md-12">
+                <div class="row">
+                    <div class="col-sm-12 col-md-12">
+                        <div id="divErrorDatosSuceso" class="alert alert-warning alert-dismissible fuente" style="display: none">
+                            <strong>No se puede grabar</strong>
+                            <ul id="ulListaErrorDatosSuceso"></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

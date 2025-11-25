@@ -1,0 +1,268 @@
+﻿@using UtilFactoria
+@using Entidades
+
+@model T_GENM_VIGILANCIA_RBS
+@{
+    ViewBag.Title = "Libro01";
+}
+
+
+<link href="https://fonts.googleapis.com/css?family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link href="~/Content/EstiloSSP.css" rel="stylesheet" />
+
+<style>
+    .k-combobox {
+        width: 100%;
+    }
+
+    .nav-tabs {
+        cursor: pointer;
+    }
+
+        .nav-tabs > li.active > a, .nav-tabs > li.active > a:focus, .nav-tabs > li.active > a:hover {
+            color: #337ab7;
+            cursor: default;
+            background-color: #fff;
+            border-bottom: 4px solid;
+        }
+
+    .fa-x {
+        font-size: 1.5em;
+        margin-top: 7px;
+    }
+
+    .mitabla {
+        border-collapse: collapse;
+        width: 100%;
+        border: 0.5px solid black;
+        font-family: Arial Narrow;
+        letter-spacing: 0.0625em;
+    }
+
+        .mitabla th {
+            /*background-color: whitesmoke;*/
+            font-weight: bold;
+            /*font-family: Arial;*/
+            padding: 5px;
+            border: 0.5px solid black;
+        }
+
+        .mitabla td {
+            padding: 5px;
+            border: 0.5px solid black;
+        }
+
+    .centrado {
+        text-align: center;
+    }
+
+    .derecha {
+        text-align: right;
+    }
+
+    .negrita {
+        font-weight: bold;
+    }
+
+    .header-celeste-1 {
+        background-color: #2F75B5;
+    }
+
+    .header-celeste-2 {
+        background-color: #9BC2E6;
+    }
+
+    .header-celeste-3 {
+        background-color: #5B9BD5;
+    }
+
+    .header-celeste-4 {
+        background-color: #DDEBF7;
+    }
+
+    .color-white {
+        color: white;
+    }
+
+    .footer-verde-1 {
+        background-color: #C6E0B4;
+    }
+
+    .footer-verde-2 {
+        background-color: #548235;
+    }
+
+    .header-nivel-3 {
+        background-color: #2F75B5;
+    }
+
+    .header-nivel-1 {
+        background-color: #BDD7EE;
+    }
+
+</style>
+
+
+<script src="~/Content/Scripts/Base/BandejaRBS/js_ListaVerificacion.js"></script>
+
+
+<div class="panel panel-primary boxes">
+    <div class="panel-heading clearfix fuente">
+        <i class="fa fa-tasks fa"></i>
+        <b>Libro 02 - Listas de Verificación </b>
+    </div>
+    <div class="panel-body fuente">
+        @Html.HiddenFor(model => model.XID_VIGILANCIA_RBS)
+
+        <ul class="nav nav-tabs" id="tabs">
+            <li id="tab1" class="active">
+                <a data-url="@Url.Action("ListaVerificacion", "BandejaRBS", new { Index =Model.XID_VIGILANCIA_RBS})" data-toggle="tab">
+                    <p class="list-group-item-text text-center">
+                        <strong>
+                            <span class="visible-lg visible-md">Cumplimiento Reglamentario</span>
+                            <span class="fa fa-user fa-x"></span>&nbsp;&nbsp;
+                        </strong>
+                    </p>
+                </a>
+            </li>
+            @*<li id="tab1">
+                <a data-url="@Url.Action("ListaVerificacion", "BandejaRBS", new { Index = Model.XID_VIGILANCIA_RBS })" data-toggle="tab">
+                    <p class="list-group-item-text text-center">
+                        <strong>
+                            <span class="visible-lg visible-md">Indicador de Exposición (IdE)</span>
+                            <span class="fa fa-user-circle-o fa-x"></span>&nbsp;&nbsp;
+                        </strong>
+                    </p>
+                </a>
+            </li>*@
+        </ul>
+
+        <div class="row">
+            <div class="col-sm-12 col-md-12">
+                <div class="table-responsive">
+                    <br>
+                    <table class="mitabla" id="tblContenido">
+                        <tr>
+                            <th class="centrado header-celeste-4" colspan="2">Listas de Verificación</th>
+                            <th class="centrado header-celeste-1 color-white" colspan="8">Estado de Implementación Reglamentario de cada orientación</th>
+                            <th class="centrado header-celeste-2 " colspan="4">Estado de Cumplimiento de cada requisito</th>
+                        </tr>
+                        <tr>
+                            <th class="centrado header-celeste-3 color-white">LV</th>
+                            <th class="centrado header-celeste-3 color-white">Listas de Verificación</th>
+                            @foreach (var item in Model.l_T_Mae_Estado_RBS)
+                            {
+                                <th class="centrado" style="background-color:@item.COLOR;">@item.DESCRIPCION</th>
+                            }
+                            <th class="centrado header-celeste-3 color-white">Total de Orientación</th>
+                            @foreach (var item in Model.l_T_Mae_Resultado_Lista_DSA)
+                            {
+                                <th class="centrado" style="background-color:@item.COLOR;">@item.DESCRIPCION</th>
+                            }
+                            <th class="centrado header-celeste-3 color-white">Total de Pregunta</th>
+
+                        </tr>
+
+                        @for (int i = 0; i < Model.l_T_Genm_Result_Impl_Idr_RBS.Count - 1 && i < Model.l_T_Genm_Result_Est_Req_RBS.Count - 1; i++)
+                        {
+                            var item = Model.l_T_Genm_Result_Impl_Idr_RBS[i];
+                            var item2 = Model.l_T_Genm_Result_Est_Req_RBS[i];
+
+                            var claseColor = i % 2 == 0 ? "header-celeste-4" : "";
+
+                            <tr class="@claseColor">
+                                <td>@item.DESC_LISTA</td>
+                                <td>@item.NOMBRE_LISTA</td>
+                                <td class="centrado">@item.No_aplicable_IdR</td>
+                                <td class="centrado">@item.Implementado_IdR</td>
+                                <td class="centrado">@item.No_implementado_1</td>
+                                <td class="centrado">@item.No_implementado_2</td>
+                                <td class="centrado">@item.No_implementado_3</td>
+                                <td class="centrado">@item.No_implementado_4</td>
+                                <td class="centrado">@item.No_implementado_5</td>
+                                <td class="centrado">@item.TOTAL</td>
+
+                                <td class="centrado">@item2.Satisfactorio</td>
+                                <td class="centrado">@item2.No_Satisfactorio</td>
+                                <td class="centrado">@item2.No_Aplicable</td>
+                                <td class="centrado">@item2.TOTAL</td>
+                            </tr>
+                        }
+
+                        @if (Model.l_T_Genm_Result_Impl_Idr_RBS.Count > 0 && Model.l_T_Genm_Result_Est_Req_RBS.Count > 0)
+                        {
+                            var totalItem = Model.l_T_Genm_Result_Impl_Idr_RBS.Last();
+                            var totalItem2 = Model.l_T_Genm_Result_Est_Req_RBS.Last();
+
+                            <tr>
+                                <td colspan="2" class="centrado footer-verde-1"><strong>Totales</strong></td>
+                                <td class="centrado footer-verde-1">@totalItem.No_aplicable_IdR</td>
+                                <td class="centrado footer-verde-1">@totalItem.Implementado_IdR</td>
+                                <td class="centrado footer-verde-1">@totalItem.No_implementado_1</td>
+                                <td class="centrado footer-verde-1">@totalItem.No_implementado_2</td>
+                                <td class="centrado footer-verde-1">@totalItem.No_implementado_3</td>
+                                <td class="centrado footer-verde-1">@totalItem.No_implementado_4</td>
+                                <td class="centrado footer-verde-1">@totalItem.No_implementado_5</td>
+                                <td class="centrado footer-verde-2 color-white">@totalItem.TOTAL</td>
+
+                                <td class="centrado footer-verde-1">@totalItem2.Satisfactorio</td>
+                                <td class="centrado footer-verde-1">@totalItem2.No_Satisfactorio</td>
+                                <td class="centrado footer-verde-1">@totalItem2.No_Aplicable</td>
+                                <td class="centrado footer-verde-2 color-white">@totalItem2.TOTAL</td>
+                            </tr>
+                        }
+
+
+
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <br />
+
+        <div class="row">
+            <div class="col-sm-6 col-md-6">
+                <div class="table-responsive">
+                    <table class="mitabla" id="tblRatio">
+                        <tr>
+                            <td class="header-nivel-3 color-white centrado negrita">Ratio IdR - Cumplimiento reglamentario</td>
+                            <td id="valorRatio" class="negrita centrado" data-toggle="tooltip" data-placement="top" title="(TI*0.25 + TL*0.50 + TG*2.00 + TP*3.00 + TC*4.00) / (TI + TL + TG + TP + TC)">@Model.l_T_Genm_Result_Impl_Idr_RBS.Last().Ratio</td>
+                        </tr>
+                        <tr>
+                            <td class="header-nivel-3 color-white centrado negrita">EI - Cumplimiento reglamentario</td>
+                            <td id="valorEI" class="negrita centrado" data-toggle="tooltip" data-placement="top" title="(S / (TP - NA))">@Model.l_T_Genm_Result_Est_Req_RBS.Last().Nivel_Cumplimiento%</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            <div class="col-sm-6 col-md-6">
+                <div class="table-responsive">
+                    <table class="mitabla" id="tblCondicion">
+                        <tr>
+                            <td class="header-nivel-3 color-white centrado negrita">Condición del Ratio IdR - Cumplimiento reglamentario</td>
+                            <td id="valorCondicion" class="negrita centrado header-nivel-1" data-toggle="tooltip" data-placement="top" title="@Html.Raw("<p> P < 76% => 1 </p> <p> 76% <= P <= 90% => 2 </p> <p> P > 90% => 3 </p>")">@Model.l_T_Genm_Result_Impl_Idr_RBS.Last().Condicion</td>
+                        </tr>
+                        <tr>
+                            <td class="header-nivel-3 color-white centrado negrita">Condición Porcentual del EI - Cumplimiento reglamentario</td>
+                            <td id="valorCondicionPorcentual" class="negrita centrado header-nivel-1" data-toggle="tooltip" data-placement="top" title="@Html.Raw("<p> P > 0.46 => 1 </p> <p> 0.25 < P <= 0.46 => 2 </p> <p> P <= 0.25 => 3 </p>")">@Model.l_T_Genm_Result_Est_Req_RBS.Last().Condicion</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <div class="panel-footer">
+        <div class="row">
+            <div class="col-sm-6" align="left">
+                <button type="button" class="btn btn-default" id="btnBack"><i class="fa fa-arrow-left"></i> <span class="hidden-xs">Regresar</span></button>
+            </div>
+            @*<div class="col-sm-6" align="right">
+                <button type="button" class="btn btn-primary" id="btnSaveRai"><i class="glyphicon glyphicon-floppy-disk"></i><span class="hidden-xs">Guardar</span></button>
+            </div>*@
+
+
+        </div>
+    </div>
+</div>

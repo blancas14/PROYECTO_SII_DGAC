@@ -1,0 +1,68 @@
+﻿@model Entidades.T_GENM_PLAN_VIGI_ANUAL_DS
+
+<link href="~/Content/EstiloParqueAereo.css" rel="stylesheet" />
+
+<script src="~/Content/Scripts/Base/PlanVigilanciaFinanciera/js_IndexInspector.js"></script>
+
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <i class="fa fa-tasks fa"></i>
+        Plan de Vigilancia Anual Inspector
+    </div>
+    <input type="hidden" id="Id_Anio_PA" value="@ViewData["ANIOACTUALPLAN"]">
+    <input type="hidden" id="Id_Anio_Inicio" value="@ViewData["ANIOINICIO"]">
+    <input type="hidden" id="Id_Mes_Inicio" value="@ViewData["MESINICIO"]">
+    <div class="panel-body">
+        <p>
+            <button id="btnDetallePlanVigilanciaAnual" class="btn btn-primary"
+                    type="button"
+                    data-url="@Url.Action("DetalleInspector", "PlanVigilanciaFinanciera")">
+                Planificación Anual
+            </button>
+            <button id="btnPlanificacionPlanVigilanciaAnual" class="btn btn-success"
+                    type="button"
+                    data-url="@Url.Action("IndexInstor", "PlanVigilanciaFinanciera")">
+                Programación Mensual
+            </button>
+            <button id="btnRegistroInspeccion" class="btn btn-default"
+                    type="button"
+                    data-url="@Url.Action("IndexFinanciera", "Inspeccion")">
+                Registro de Inspección
+            </button>
+        </p>
+        <div class="table-responsive">
+            <div id="gridPlanVigilanciaAnual"></div>
+        </div>
+    </div>
+</div>
+
+<div class="panel panel-primary" @*style="display:none;"*@>
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            <i class="fa fa-tasks fa"></i>
+            Registro de Inspecciones @ViewData["ANIOACTUALPLAN"]
+            <input type="hidden" id="XID_PLAN_VIGILANCIA_DS" name="XID_PLAN_VIGILANCIA_DS" value="@ViewData["XID_PV"]" />
+        </h3>
+    </div>
+    <div class="panel-body">
+        <ul class="nav nav-tabs disabled">
+            <li role="presentation" class="active ">
+                <a href="#listProgramadas" role="tab" data-toggle="tab">1.- Inspecciones Programadas</a>
+            </li>
+            <li role="presentation">
+                <a href="#listNoProgramadas" role="tab" data-toggle="tab">2.- Inspecciones No Programadas</a>
+            </li>
+        </ul>
+
+        
+        <div class="tab-content" style="padding-top:0px;">
+
+            @{Html.RenderPartial("_RegInspProg", Model);}
+
+            @{Html.RenderPartial("_RegInspNoProg", Model);}
+
+        </div>
+        
+    </div>
+</div>

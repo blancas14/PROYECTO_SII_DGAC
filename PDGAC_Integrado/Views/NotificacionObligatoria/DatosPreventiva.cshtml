@@ -1,0 +1,105 @@
+﻿@model Entidades.T_GENM_ACCION_PREVENTIVA_NO
+
+@Html.HiddenFor(model => model.XID_ACCION_PREVENTIVA_NO)
+@Html.HiddenFor(model => model.XID_PERSONAL_AERONAUTICO, new { @id = "XID_PERSONAL_AERONAUTICO_PREVEN" })
+
+<div class="panel panel-info boxes">
+    <div class="panel-heading">
+        <b><i class="fa fa-pencil-square-o"></i> Datos Acción Preventiva </b>
+    </div>
+    <div class="panel-body">
+        <div class="form-horizontal">
+            
+            <div class="row">
+                <div class="col-sm-6">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.ID_CARGO_IDS, new { @class = "col-sm-4 control-label fuente" })
+                        <div class="col-sm-8">
+                            @Html.DropDownListFor(model => model.XID_CARGO_IDS, new SelectList(Model.l_T_MAE_CARGO_IDS, "XID_CARGO_IDS", "DESCRIPCION"), "", new { @class = "form-control fuente", @id = "ID_CARGO_IDS_PREVEN" })
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6" id="divNombrePreven">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.NOMBRE, new { @class = "col-sm-4 control-label fuente" })
+                        <div class="col-sm-8">
+                            @Html.TextBoxFor(model => model.NOMBRE, new { @class = "form-control fuente", @style = "width:100%", @autocomplete = "off", @id = "NOMBRE_PREVEN" })
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6" id="divOmaPreven" style="display:none;">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.ID_PERSONA_JURIDICA, new { @class = "col-sm-4 control-label fuente" })
+                        <div class="col-sm-8">
+                            @Html.DropDownListFor(model => model.XID_PERSONA_JURIDICA, new SelectList(Model.l_T_GENM_PERSONA_JURIDICA, "XPERSONAJURIDICA", "RAZON_SOCIAL"), "", new { @class = "form-control fuente", @id = "ID_PERSONA_JURIDICA_PREVEN" })
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-sm-6" id="divNumPreven">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.NRO_LICENCIA, new { @class = "col-sm-4 control-label fuente" })
+                        <div class="col-sm-8">
+                            @Html.TextBoxFor(model => model.NUM_LICENCIA_PREVEN, new { @class = "form-control fuente", @style = "width:100%", @autocomplete = "off", placeholder = "Nro Licencia", @id = "NUM_LICENCIA_PREVEN" })
+                        </div>
+                    </div>
+                </div>
+                <div id="divLicPreven" style="display:none;">
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label class="col-sm-3 control-label fuente">Tipo Lic.</label>
+                            <div class="col-sm-9">
+                                @Html.DropDownListFor(model => model.XID_TIPO_LICENCIA, new SelectList(Model.l_T_MAE_TIPO_LICENCIA, "XID_TIPO_LICENCIA", "DESCRIPCION_ESPANOL"), "", new { @class = "form-control fuente", @id = "XID_TIPO_LICENCIA_PREVEN" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-2">
+                        <div class="form-group">
+                            <label class="col-sm-3 control-label fuente">Nro.</label>
+                            <div class="col-sm-9">
+                                <div class="input-group">
+                                    @Html.TextBoxFor(model => model.NRO_LICENCIA, new { @class = "form-control fuente", @placeholder = "NRO LICENCIA", @autocomplete = "off", @id = "NRO_LICENCIA_PREVEN" })
+                                    <div class="input-group-btn">
+                                        <button class="btn btn-primary" type="button" id="btnSearchPerPreven" title="BUSCAR LICENCIA"><span class="glyphicon glyphicon-search"></span></button>
+                                        <button class="btn btn-default" type="button" id="btnRefreshPerPreven" title="REFRESCAR"><span class="glyphicon glyphicon-refresh"></span></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>  
+                <div class="col-sm-6">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.CERTIFICADO, new { @class = "col-sm-4 control-label fuente" })
+                        <div class="col-sm-8">
+                            @Html.TextBoxFor(model => model.CERTIFICADO, new { @class = "form-control fuente", @style = "width:100%", @autocomplete = "off", placeholder = "Certificado", @id = "CERTIFICADO_PREVEN" })
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="form-group">
+                        <div class="col-sm-12">
+                            <label class="control-label fuente">Descripción de la Acción Preventiva</label>
+                            @Html.TextAreaFor(model => model.OBS_PREVENTIVA, new { @class = "form-control fuente", @style = "width:100%; text-transform: none;", @maxlength = "4000", @rows = "8", @placeholder = "Descripción de la Acción Preventiva (Comentarios).", @autocomplete = "off" })
+                            <span id="charsPreventiva"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <div id="divErrorTabPreventiva" class="alert alert-warning alert-dismissible fuente" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaErrorTabPreventiva"></ul>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>

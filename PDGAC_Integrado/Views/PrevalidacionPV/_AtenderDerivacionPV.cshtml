@@ -1,0 +1,459 @@
+﻿@using Entidades;
+@model Entidades.T_GENM_PV_DERIVACION_PREVALID
+@Html.HiddenFor(model => model.XID_PV_DERIVACION_PREVALID, new { id = "XID_PV_DERIVACION_PREVALID" })
+@Html.HiddenFor(model => model.FLG_ATENDIDO, new { id = "FLG_ATENDIDO" })
+@Html.HiddenFor(model => model.CATEGORIA, new { id = "CATEGORIA" })
+@Html.HiddenFor(model => model.NOMBRE_RAZON_SOCIAL, new { id = "NOMBRE_RAZON_SOCIAL" })
+@Html.HiddenFor(model => model.TIPO_ADJUNTO, new { id = "TIPO_ADJUNTO" })
+<script src="~/Content/Scripts/Base/PrevalidacionPV/js_AtenderDerivacion.js"></script>
+
+<div class="modal-dialog modal-xl">
+    <div class="modal-content">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="Prueba13">
+                <strong>
+                    <strong>
+                        @if (Model.ESTADO_PREVALIDACION.Trim().Equals(string.Empty))
+                        {
+                            <text>Atender revisión de documentación</text>
+                        }
+                        else
+                        {
+                            <text>Detalle de documentación revisada</text>
+                        }
+                    </strong>
+                </strong>
+            </h4>
+        </div>
+        <div class="modal-body" id="div_datos">
+            <form class="form-horizontal">
+                <div class="row">
+                    <div class="col-md-12">
+                        <fieldset class="dhhBorder">
+                            <legend class="dhhBorder"><strong>Datos del la solicitud</strong></legend>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.NOMBRE_RAZON_SOCIAL, new { @class = "control-label col-md-2" })
+                                        <div class="col-md-10">
+                                            <p class="form-control-static">@Model.NOMBRE_RAZON_SOCIAL</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.AREA_EVALUACION, new { @class = "control-label col-md-4" })
+                                            <div class="col-md-8">
+                                                <p class="form-control-static">@Model.AREA_EVALUACION</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.TIPO_ADJUNTO, new { @class = "control-label col-md-4" })
+                                            <div class="col-md-8">
+                                                <p class="form-control-static">@Model.TIPO_ADJUNTO</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.STR_FEC_DERIVACION, new { @class = "control-label col-md-4" })
+                                            <div class="col-md-8">
+                                                <p class="form-control-static" id="fecIngreso">@Model.STR_FEC_DERIVACION</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="control-label col-md-4">Documentación a revisar:</label>
+                                            <div class="col-md-8">
+                                                <button type="button" id="verDocumentacion" class="btn btn-primary btn-sm" data-url1="@Url.Action("File_Titulo_Habilitante", "PrevalidacionPV", new { })" data-url2="@Url.Action("File_Especificacion_Operacion", "PrevalidacionPV", new { })" data-url3="@Url.Action("File_Aeronave", "PrevalidacionPV", new { })" data-url4="@Url.Action("File_Personal_Aeronautico", "PrevalidacionPV", new { })" data-nombre-file="@Model.NOMBRE_FILE"><span class="fa fa-file-pdf-o fa-1x"></span>&nbsp;&nbsp;@Model.NOMBRE_REFERENCIAL</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                    <div class="col-md-12">
+                        <fieldset class="dhhBorder">
+                            <legend class="dhhBorder"><strong>Observaciones de la derivación</strong></legend>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.OBSERVACION_DERIVACION, new { @class = "control-label col-md-2" })
+                                        <div class="col-md-10">
+                                            <p class="form-control-static">@Model.OBSERVACION_DERIVACION</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </fieldset>
+                        <fieldset class="dhhBorder">
+                            <legend class="dhhBorder">
+                                <strong>Datos del la documentación | ¿Actualizar datos?  @Html.RadioButtonFor(model => model.FLG_ACTUALIZAR_DOCUMENTACION, "0") NO  @Html.RadioButtonFor(model => model.FLG_ACTUALIZAR_DOCUMENTACION, "1") SI</strong>
+                            </legend>
+                            @if (Model.FLG_TIT_HAB == "1")
+                            {
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.XID_PAIS_EMISION, new { @class = "control-label col-md-4 asterisco" })
+                                                <div class="col-md-8">
+                                                    @Html.DropDownListFor(model => model.XID_PAIS_EMISION, new SelectList(Model.l_GENM_PAIS, "XPAIS", "DESCRIPCION"), "", new { @class = "form-control kComboBox" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.XID_PV_CAT_PREVALI_TIPO_ADJ, new { @class = "control-label col-md-4 asterisco" })
+                                                <div class="col-md-8">
+                                                    @Html.DropDownListFor(model => model.XID_PV_CAT_PREVALI_TIPO_ADJ, new SelectList(Model.l_GEND_PV_CAT_PREVALI_TIPO_ADJ, "XID_PV_CAT_PREVALI_TIPO_ADJ", "TIPO_ADJUNTO_ESP"), "", new { @class = "form-control kComboBox" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.CORRELATIVO, new { @class = "control-label col-md-4 asterisco" })
+                                                <div class="col-md-8">
+                                                    @Html.TextBoxFor(model => model.CORRELATIVO, new { @class = "form-control", placeholder = "INGRESE EL CORRELATIVO DE LA DOCUMENTACION", @maxlength = "100", @minlength = "3" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.FECHA_EMISION, new { @class = "control-label col-md-4" })
+                                                <div class="col-md-8">
+                                                    @Html.TextBoxFor(model => model.FECHA_EMISION, new { @class = "form-control kDatePicker", @placeholder = "FECHA DE EMISION", @autocomplete = "off" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.FECHA_VENCIMIENTO, new { @class = "control-label col-md-4" })
+                                                <div class="col-md-8">
+                                                    @Html.TextBoxFor(model => model.FECHA_VENCIMIENTO, new { @class = "form-control kDatePicker", @placeholder = "FECHA DE VENCIMIENTO", @autocomplete = "off" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                            @if (Model.FLG_OPSPECS == "1")
+                            {
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.XID_PV_PREVALIDAR_TIT_HAB, new { @class = "control-label col-md-4 asterisco" })
+                                                <div class="col-md-8">
+                                                    @Html.DropDownListFor(model => model.XID_PV_PREVALIDAR_TIT_HAB, new SelectList(Model.l_GENM_PV_PREVALIDAR_TIT_HAB, "XID_PV_PREVALIDAR_TIT_HAB", "TIPO_ADJUNTO_ESP"), "", new { @class = "form-control kComboBox" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.XID_PAIS_EMISION, new { @class = "control-label col-md-4 asterisco" })
+                                                <div class="col-md-8">
+                                                    @Html.DropDownListFor(model => model.XID_PAIS_EMISION, new SelectList(Model.l_GENM_PAIS, "XPAIS", "DESCRIPCION"), "", new { @class = "form-control kComboBox" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.XID_PV_CAT_PREVALI_TIPO_ADJ, new { @class = "control-label col-md-4 asterisco" })
+                                                <div class="col-md-8">
+                                                    @Html.DropDownListFor(model => model.XID_PV_CAT_PREVALI_TIPO_ADJ, new SelectList(Model.l_GEND_PV_CAT_PREVALI_TIPO_ADJ, "XID_PV_CAT_PREVALI_TIPO_ADJ", "TIPO_ADJUNTO_ESP"), "", new { @class = "form-control kComboBox" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.TIPO_OPERACION, new { @class = "control-label col-md-4 asterisco" })
+                                                <div class="col-md-8">
+                                                    @Html.TextBoxFor(model => model.TIPO_OPERACION, new { @class = "form-control", placeholder = "INGRESE EL TIPO DE OPERACION", @maxlength = "950", @minlength = "3" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.TIPO_AERONAVE, new { @class = "control-label col-md-4 asterisco" })
+                                                <div class="col-md-8">
+                                                    @Html.TextBoxFor(model => model.TIPO_AERONAVE, new { @class = "form-control", placeholder = "INGRESE EL TIPO DE AERONAVE", @maxlength = "950", @minlength = "3" })
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.AREA_OPERACION, new { @class = "control-label col-md-4 asterisco" })
+                                                <div class="col-md-8">
+                                                    @Html.TextBoxFor(model => model.AREA_OPERACION, new { @class = "form-control", placeholder = "INGRESE EL AREA DE OPERACION", @maxlength = "950", @minlength = "3" })
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.FECHA_EMISION, new { @class = "control-label col-md-4" })
+                                                <div class="col-md-8">
+                                                    @Html.TextBoxFor(model => model.FECHA_EMISION, new { @class = "form-control kDatePicker", @placeholder = "FECHA DE EMISION", @autocomplete = "off" })
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.FECHA_VENCIMIENTO, new { @class = "control-label col-md-4" })
+                                                <div class="col-md-8">
+                                                    @Html.TextBoxFor(model => model.FECHA_VENCIMIENTO, new { @class = "form-control kDatePicker", @placeholder = "FECHA DE VENCIMIENTO", @autocomplete = "off" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.MATRICULA, new { @class = "control-label col-md-4 asterisco" })
+                                                <div class="col-md-3">
+                                                    <input id="MATRICULA_AERONAVE" class="form-control" placeholder="INGRESE LA MATRICULA" maxlength="10" />
+                                                </div>
+                                                <div class="col-md-5">
+                                                    <button type="button" class="btn btn-success btn-sm" id="btnAgregarMatricula">Agregar matricula</button>
+                                                    <button type="button" class="btn btn-danger btn-sm" id="btnEliminarMatricula">Eliminar matricula</button>
+                                                </div>
+                                                <div class="col-md-8 pull-right" style="padding-top:5px;">
+                                                    <strong>NOTA: Agregue únicamente las matrículas de las aeronaves que operaran en Perú</strong>
+                                                    @Html.TextAreaFor(model => model.MATRICULA, new { @class = "form-control", placeholder = "LISTADO DE MATRICULA", @maxlength = "950", @minlength = "3", @rows = "4" /*, data_valid = "num_car"*/ })
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                <div class="col-md-8 pull-right">
+                                                    <div id="divErrorMatricula" class="alert alert-warning alert-dismissible" style="display: none">
+                                                        <strong>No se puede realizar la acción</strong>
+                                                        <ul id="ulListaErrorMatricula"></ul>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                            @if (Model.FLG_AERONAVE == "1")
+                            {
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.XID_FABRICANTE_PA, new { @class = "control-label col-md-4 asterisco" })
+                                                <div class="col-md-8">
+                                                    @Html.DropDownListFor(model => model.XID_FABRICANTE_PA, new SelectList(Model.l_T_GENM_FABRICANTE_PA, "XFABRICANTEPA", "DESCRIPCION"), "", new { @class = "form-control kDropDownList" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.XID_MODELO_TIPO_AERONAVE_PA, new { @class = "control-label col-md-4 asterisco" })
+                                                <div class="col-md-8">
+                                                    @Html.DropDownListFor(model => model.XID_MODELO_TIPO_AERONAVE_PA, new SelectList(Model.l_T_MAE_MODELO_TIPO_AERONAVE_PA, "XMODELOTIPOAERONAVEPA", "DESCRIPCION"), "", new { @class = "form-control kDropDownList" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.MATRICULA, new { @class = "control-label col-md-4 asterisco" })
+                                                <div class="col-md-8">
+                                                    @Html.TextBoxFor(model => model.MATRICULA, new { @class = "form-control", placeholder = "INGRESE LA MATRICULA", @maxlength = "15", @minlength = "3", data_valid = "num_car" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.PESO_BASICO_VACIO, new { @class = "control-label col-md-4 asterisco" })
+                                                <div class="col-md-8">
+                                                    @Html.TextBoxFor(model => model.PESO_BASICO_VACIO, new { @class = "form-control", placeholder = "INGRESE EL PESO EN KG", @maxlength = "7", @minlength = "3", data_valid = "num" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.FECHA_EMISION, new { @class = "control-label col-md-4" })
+                                                <div class="col-md-8">
+                                                    @Html.TextBoxFor(model => model.FECHA_EMISION, new { @class = "form-control kDatePicker", @placeholder = "FECHA DE EMISION", @autocomplete = "off" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                @if (Model.TIPO_ADJUNTO == "SEGURO DE LA AERONAVE")
+                                                {
+                                                    @Html.LabelFor(model => model.FECHA_VENCIMIENTO, new { @class = "control-label col-md-4 asterisco" })
+                                                }
+                                                else
+                                                {
+                                                    @Html.LabelFor(model => model.FECHA_VENCIMIENTO, new { @class = "control-label col-md-4" })
+                                                }
+                                                <div class="col-md-8">
+                                                    @Html.TextBoxFor(model => model.FECHA_VENCIMIENTO, new { @class = "form-control kDatePicker", @placeholder = "FECHA DE VENCIMIENTO", @autocomplete = "off" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.XID_SITUACION_AERONAVE, new { @class = "control-label col-md-4 asterisco" })
+                                                <div class="col-md-8">
+                                                    @Html.DropDownListFor(model => model.XID_SITUACION_AERONAVE, new SelectList(Model.l_T_MAE_SITUACION_AERONAVE_PA, "XSITUACION_AERONAVE_PA", "DESCRIPCION"), "", new { @class = "form-control kDropDownList" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                            @if (Model.FLG_TRIPULACION == "1")
+                            {
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.XID_PAIS_EMISION, new { @class = "control-label col-md-4 asterisco" })
+                                                <div class="col-md-8">
+                                                    @Html.DropDownListFor(model => model.XID_PAIS_EMISION, new SelectList(Model.l_GENM_PAIS, "XPAIS", "DESCRIPCION"), "", new { @class = "form-control kComboBox" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.XID_TIPO_LICENCIA, new { @class = "control-label col-md-4 asterisco" })
+                                                <div class="col-md-8">
+                                                    @Html.DropDownListFor(model => model.XID_TIPO_LICENCIA, new SelectList(Model.l_T_MAE_TIPO_LICENCIA, "XID_TIPO_LICENCIA", "DESCRIPCION_ESPANOL"), "", new { @class = "form-control kDropDownList" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.NUMERO_LICENCIA, new { @class = "control-label col-md-4 asterisco" })
+                                                <div class="col-md-8">
+                                                    @Html.TextBoxFor(model => model.NUMERO_LICENCIA, new { @class = "form-control", placeholder = "INGRESE EL NO. DE LINCENCIA", @maxlength = "7", @minlength = "3", data_valid = "num_car" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.NOMBRE, new { @class = "control-label col-md-4 asterisco" })
+                                                <div class="col-md-8">
+                                                    @Html.TextBoxFor(model => model.NOMBRE, new { @class = "form-control", placeholder = "INGRESE EL NOMBRE", @maxlength = "40", @minlength = "3", data_valid = "car" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.APELLIDO_PATERNO, new { @class = "control-label col-md-4 asterisco" })
+                                                <div class="col-md-8">
+                                                    @Html.TextBoxFor(model => model.APELLIDO_PATERNO, new { @class = "form-control", placeholder = "INGRESE EL APELLIDO PATERNO", @maxlength = "40", @minlength = "3", data_valid = "car" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.APELLIDO_MATERNO, new { @class = "control-label col-md-4" })
+                                                <div class="col-md-8">
+                                                    @Html.TextBoxFor(model => model.APELLIDO_MATERNO, new { @class = "form-control", placeholder = "INGRESE EL APELLIDO MATERNO", @maxlength = "40", @minlength = "3", data_valid = "car" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.FECHA_EMISION, new { @class = "control-label col-md-4" })
+                                                <div class="col-md-8">
+                                                    @Html.TextBoxFor(model => model.FECHA_EMISION, new { @class = "form-control kDatePicker", @placeholder = "FECHA DE EMISION", @autocomplete = "off" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.FECHA_VENCIMIENTO, new { @class = "control-label col-md-4 asterisco" })
+                                                <div class="col-md-8">
+                                                    @Html.TextBoxFor(model => model.FECHA_VENCIMIENTO, new { @class = "form-control kDatePicker", @placeholder = "FECHA DE VENCIMIENTO", @autocomplete = "off" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </fieldset>
+                        <fieldset class="dhhBorder">
+                            <legend class="dhhBorder"><strong>Datos de la Revisión</strong></legend>
+                            <div class="form-group">
+                                <div class="col-md-12 form-horizontal">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            @Html.LabelFor(model => model.XID_PV_ESTADO_PREVALIDACION, new { @class = "control-label col-md-4 asterisco" })
+                                            <div class="col-md-8">
+                                                @Html.DropDownListFor(model => model.XID_PV_ESTADO_PREVALIDACION, new SelectList(Model.l_MAE_PV_ESTADO_PREVALIDACION, "XID_PV_ESTADO_PREVALIDACION", "DESCRIPCION_ESP"), "", new { @class = "form-control", @id = "XID_PV_ESTADO_RESPUESTA" })
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            @Html.LabelFor(model => model.FEC_RESPUESTA, new { @class = "control-label col-md-4" })
+                                            <div class="col-md-8">
+                                                @if (!Model.FLG_ATENDIDO)
+                                                {
+                                                    <p class="form-control-static">@Model.FEC_RESPUESTA</p>
+                                                }
+                                                else
+                                                {
+                                                    <p class="form-control-static">@Model.STR_FEC_RESPUESTA</p>
+                                                }
+                                                
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            @Html.LabelFor(model => model.OBSERVACION_RESPUESTA, new { @class = "control-label col-md-2 asterisco" })
+                                            <div class="col-md-10">
+                                                <p class="form-control-static">
+                                                    @Html.TextAreaFor(model => model.OBSERVACION_RESPUESTA, new { @class = "form-control", @rows = "3", @autocomplete = "off", @placeholder = "OBSERVACIONES DE LA REVISION", @maxlength = "950", @id = "OBSERVACION_RESPUESTA" })
+                                                    <span id="charsObs1"></span>
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+                <div id="divErrorAtenderDerivacion" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaErrorAtenderDerivacion"></ul>
+                </div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <div align="right">
+                @if (!Model.FLG_ATENDIDO)
+                {
+                    <button type="button" class="btn btn-primary btn-sm" id="btnRegistrarRespuesta">Guardar</button>
+                    <button type="button" class="btn btn-default btn-sm" data-dismiss="modal">Cancelar</button>
+                }
+                else
+                {
+                    <button type="button" class="btn btn-default btn-sm" data-dismiss="modal">Cerrar</button>
+                }
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,317 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades
+@model T_GENM_ACTIVIDAD_PI
+<style>
+    .k-dropdown {
+        width: 100%;
+    }
+
+    .k-combobox {
+        width: 100%;
+    }
+
+    @@media (min-width: 1002px) {
+        .modal-md {
+            width: 750px;
+        }
+    }
+</style>
+
+<div class="modal-dialog">
+    <div class="modal-content">
+        <div class="modal-header modal-header-primary" style="cursor: pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title">Ver Actividad</h4>
+        </div>
+
+        <div class="modal-body">
+            @Html.HiddenFor(model => model.ID_CONSOLIDADO_PI)
+            @Html.HiddenFor(model => model.ID_ACTIVIDAD_PI)
+            @Html.HiddenFor(model => model.P_ID_ACTIVIDAD_PI)
+            @Html.HiddenFor(model => model.NIVEL)
+            @Html.HiddenFor(model => model.VERSION)
+            @Html.HiddenFor(model => model.PROGRESO_INI)
+            @Html.HiddenFor(model => model.ID_ARCHIVO_PI)
+            <ul class="nav nav-tabs">
+                <li role="presentation" class="active"><a href="#datosGenerales" data-toggle="tab" id="tabDatosGenerales">Datos Generales</a></li>
+                <li role="presentation"><a href="#divProgreso" data-toggle="tab" id="tabProgreso">Progreso (%)</a></li>
+            </ul>
+            <div class="tab-content">
+                <div role="tabpanel" class="tab-pane active" id="datosGenerales">
+                    <div class="form-horizontal" style="margin-top:20px;">
+                        <div class="row col-md-12">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.NOMBRE, new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    <p class="form-control-static">@Model.NOMBRE</p>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.FECHA_INICIO, new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    <p class="form-control-static">@Model.FECHA_INICIO</p>
+                                    <div class="checkbox">
+                                        <label>
+                                            @Html.CheckBoxFor(model => model.FLG_FEC_INI_HITO, new { @disabled = "disabled" }) Es un hito
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.FECHA_FINAL, new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    <p class="form-control-static">@Model.FECHA_FINAL</p>
+                                    <div class="checkbox">
+                                        <label>
+                                            @Html.CheckBoxFor(model => model.FLG_FEC_FIN_HITO, new { @disabled = "disabled" }) Es un hito
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.DEPENDE, new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    @Html.DropDownListFor(model => model.DEPENDE, new SelectList(ViewBag.Actividades, "ID_ACTIVIDAD_PI", "NOMBRE"), "", new { @class = "form-control", @disabled = "disabled" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div role="tabpanel" class="tab-pane" id="divProgreso">
+                    <div class="form-horizontal" style="margin-top:20px;">
+                        <div class="row col-md-12">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.PROGRESO, new { @class = "control-label col-md-3" })
+                                <div class="col-md-9">
+                                    <p class="form-control-static">@Model.PROGRESO %</p>
+                                </div>
+                            </div>
+                            <br />
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div id="gridArchivoPI"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row form-horizontal">
+                <div class="col-md-12" style="margin-top: 20px;">
+                    <div id="divErrorActividad" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaErrorActividad"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    $(function (e) {
+        cargarArchivos();
+
+        $("#tabDatosGenerales").click(function () {
+            $(".modal-footer").removeClass('hidden');
+            $('.modal-dialog').removeClass('modal-md');
+        });
+
+        $("#tabProgreso").click(function () {
+            $(".modal-footer").addClass('hidden');
+            $('.modal-dialog').addClass('modal-md');
+        });
+
+        function cargarArchivos() {
+            $("#gridArchivoPI").html('');
+            var dataSource = new kendo.data.DataSource({
+                transport: {
+                    read: {
+                        type: "POST",
+                        url: "@Url.Action("ListarActividadArchivos")",
+                        contentType: "application/json",
+                        dataType: 'json'
+                    },
+                    parameterMap: function (options, operation) {
+                        return JSON.stringify({
+                            ID_ACTIVIDAD_PI: $('#ID_ACTIVIDAD_PI').val(),
+                            page: options.page,
+                            pageSize: options.pageSize
+                        });
+                    }
+                },
+                schema: {
+                    data: "data",
+                    total: "total",
+                    type: 'json',
+                    model: {
+                        fields: {
+                            ID_ARCHIVO_PI: { type: "string" },
+                            NOMBRE: { type: "string" },
+                            DESCRIPCION: { type: "string" },
+                            VERSION: { type: "number" },
+                            PROGRESO: { type: "number" }
+                        }
+                    }
+                },
+                pageSize: 5,
+                serverPaging: true,
+                serverFiltering: true,
+                serverSorting: true
+            });
+
+            var grid = $("#gridArchivoPI").kendoGrid({
+                selectable: true,
+                dataSource: dataSource,
+                scrollable: true,
+                pageable: true,
+                detailTemplate: '<div id="versiones"></div>',
+                detailInit: detailInit,
+                columns: [
+                    {
+                        field: "ID_ARCHIVO_PI",
+                        title: "ID_ARCHIVO_PI",
+                        hidden: true
+                    }, {
+                        field: "NOMBRE",
+                        title: "NOMBRE",
+                        hidden: true
+                    }, {
+                        field: "PROGRESO",
+                        title: "<div align=center>(%)</div>",
+                        width: 50
+                    }, {
+                        field: "DESCRIPCION",
+                        title: "DESCRIPCION",
+                        flex: 1
+                    }, {
+                        field: "VERSION",
+                        title: "<div align=center>VERSION</div>",
+                        template: "<div align=center><span class='badge'>#= VERSION #</span></div>",
+                        width: 100
+                    }, {
+                        title: "<div align=center>ACCIONES</div>",
+                        template: "<div align=center> " +
+                                  "<a class='btn btn-default k-grid-DescargarArchivo' data-toggle='tooltip' data-placement='bottom' title='Descargar Archivo'><span class='fa fa-cloud-download'></span></a> " +
+                                  "</div>",
+                        width: 100
+                    }]
+            }).data("kendoGrid");
+
+            $("#gridArchivoPI").on("click", ".k-grid-DescargarArchivo", function (e) {
+                e.preventDefault();
+                var grid = $("#gridArchivoPI").data("kendoGrid");
+                var dataItem = grid.dataItem($(e.currentTarget).closest("tr"));
+
+                var oGenmArchivoPI = {
+                    NOMBRE: dataItem.NOMBRE,
+                    DESCRIPCION: dataItem.DESCRIPCION
+                }
+
+                var url = "@Url.Action("ObtenerArchivoFisico")?NOMBRE=" + oGenmArchivoPI.NOMBRE + "&DESCRIPCION=" + oGenmArchivoPI.DESCRIPCION;
+                window.open(url, 'Download');
+            });
+        }
+
+        function detailInit(e) {
+            var detailRow = e.detailRow;
+
+            var dataSourceVersionesArchivo = new kendo.data.DataSource({
+                transport: {
+                    read: {
+                        type: "POST",
+                        url: "@Url.Action("ListarVersionesArchivo")",
+                        contentType: "application/json",
+                        dataType: 'json'
+                    },
+                    parameterMap: function (options, operation) {
+                        return JSON.stringify({
+                            ID_ARCHIVO_PI: e.data.ID_ARCHIVO_PI,
+                            page: options.page,
+                            pageSize: options.pageSize
+                        });
+                    }
+                },
+                schema: {
+                    data: "data",
+                    total: "total",
+                    type: 'json',
+                    model: {
+                        fields: {
+                            ID_ARCHIVO_PI: { type: "string" },
+                            NOMBRE: { type: "string" },
+                            DESCRIPCION: { type: "string" },
+                            VERSION: { type: "number" },
+                            FEC_ACT: { type: "date" },
+                            PROGRESO: { type: "number" }
+                        }
+                    }
+                },
+                pageSize: 5,
+                serverPaging: true,
+                serverFiltering: true,
+                serverSorting: true
+            });
+
+            detailRow.find("#versiones").kendoGrid({
+
+                dataSource: dataSourceVersionesArchivo,
+                scrollable: true,
+                pageable: true,
+                columns: [
+                    {
+                        field: "ID_ARCHIVO_PI",
+                        title: "ID_ARCHIVO_PI",
+                        hidden: true
+                    }, {
+                        field: "NOMBRE",
+                        title: "NOMBRE",
+                        hidden: true
+                    }, {
+                        field: "PROGRESO",
+                        title: "<div align=center>(%)</div>",
+                        width: 50
+                    }, {
+                        field: "DESCRIPCION",
+                        title: "DESCRIPCION",
+                        flex: 1
+                    }, {
+                        field: "FEC_ACT",
+                        title: "FECHA",
+                        format: "{0:dd/MM/yyyy}",
+                        width: 100
+                    }, {
+                        field: "VERSION",
+                        title: "<div align=center>VERSION</div>",
+                        template: "<div align=center><span class='badge'>#= VERSION #</span></div>",
+                        width: 100
+                    }, {
+                        title: "<div align=center>ACCIONES</div>",
+                        template: "<div align=center> " +
+                                  "<a class='btn btn-default k-grid-DescargarVersionArchivo' data-toggle='tooltip' data-placement='bottom' title='Descargar Archivo'><span class='fa fa-cloud-download'></span></a> " +
+                                  "</div>",
+                        width: 100
+                    }]
+            });
+
+
+            detailRow.find("#versiones").on("click", ".k-grid-DescargarVersionArchivo", function (e) {
+                e.preventDefault(); console.log("Nueva Eva hab");
+                var grid = detailRow.find("#versiones").data("kendoGrid");
+                var dataItem = grid.dataItem($(e.currentTarget).closest("tr"));
+
+                var oGenmArchivoPI = {
+                    NOMBRE: dataItem.NOMBRE,
+                    DESCRIPCION: dataItem.DESCRIPCION
+                }
+
+                var url = "@Url.Action("ObtenerArchivoFisico")?NOMBRE=" + oGenmArchivoPI.NOMBRE + "&DESCRIPCION=" + oGenmArchivoPI.DESCRIPCION;
+                window.open(url, 'Download');
+            });
+        }
+    });
+
+</script>

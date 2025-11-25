@@ -1,0 +1,148 @@
+﻿@using Entidades;
+@model T_GENM_INFORME_OACI
+@{
+    ViewBag.Title = "Bandeja";
+}
+
+<link href="~/Content/EstiloLicencia.css" rel="stylesheet" />
+
+<style>
+    thead th {
+        font-weight: bold !important;
+        text-align: center !important;
+    }
+
+    tr:hover {
+        color: black;
+        font-weight: bold;
+        font-style: oblique;
+    }
+
+    .porenviar {
+        /*font-weight: bold;*/
+        background-color: #F8BDA8;
+    }
+
+    .enviado {
+        /*font-weight: bold;*/
+        background-color: #A7FBD1;
+    }
+
+    .k-state-selected {
+        font-weight: bold;
+        color: #337ab7;
+        font-style: oblique;
+    }
+</style>
+
+<script src="~/Content/Scripts/Base/InformeOACI/js_BandejaUser.js"></script>
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            <i class="fa fa-tasks fa"></i>
+            Bandeja de Informe OACI
+        </h3>
+    </div>
+    <div class="panel-body">
+
+        <div class="row">
+            <div class="col-sm-12">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder">Criterios de Búsqueda</legend>
+                    <div class="row">
+
+                        <div class="col-sm-4">
+                            <div class="form-group">
+                                <label class="control-label" for="tctNombre">Nombre Completo</label>
+                                <p class="form-control-static">
+                                    @ViewBag.NOMBRE_COMPLETO
+                                </p>
+                                @*@Html.TextBoxFor(model => model.NOMBRE_COMPLETO, new { @class = "form-control", placeholder = "Digite parte del nombre de la Persona", @autocomplete = "off" })*@
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="form-group">
+                                <label class="control-label" for="txtFechaIni">Fecha Informe Inicial</label>
+                                <input type="text" id="txtFechaIni" name="txtFechaIni" class="form-control" autocomplete="off" value="@ViewBag.fecha1" />
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="form-group">
+                                <label class="control-label" for="txtFechaFin">Fecha Informe Final</label>
+                                <input type="text" id="txtFechaFin" name="txtFechaFin" class="form-control" autocomplete="off" value="@ViewBag.fecha2" />
+                            </div>
+                        </div>
+
+
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm-12" style="text-align:center;">
+                            <div class="form-group">
+                                <div class="col-sm-12">
+                                    <button id="btnBuscar" class="btn btn-primary"><i class="fa fa-search"></i> Buscar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm-12 col-md-12">
+                            <div id="divError" class="alert alert-warning alert-dismissible" style="display:none">
+                                <strong>No se puede grabar</strong>
+                                <ul id="ulListaError"></ul>
+                            </div>
+                        </div>
+                    </div>
+
+                </fieldset>
+            </div>
+
+        </div>
+
+
+
+        <fieldset class="dhhBorder">
+            <legend class="dhhBorder">Acciones</legend>
+            <button type="button" class="btn btn-primary" id="btnRegInforme"><span class="glyphicon glyphicon-plus" aria-hidden="true"></span> Registrar Informe</button>
+            @if (Model.FLG_HABILITAR)
+            {
+                <button type="button" class="btn btn-success pull-right" id="btnHabInforme"><span class="glyphicon glyphicon-check" aria-hidden="true"></span> Habilitar Informe</button>
+            }
+            else
+            {
+                <button type="button" class="btn btn-success pull-right" id="btnHabInformeUser"><span class="glyphicon glyphicon-check" aria-hidden="true"></span> Habilitar Informe</button>
+            }
+
+
+        </fieldset>
+
+        <div id="grid"></div>
+        <br />
+        <fieldset class="dhhBorder">
+            <legend class="dhhBorder"><strong>Leyenda</strong></legend>
+            <div class="row">
+
+                <div class="col-sm-12 col-md-12">
+                    <div class="col-sm-3 col-md-3">
+                        <div class="form-group">
+                            <div class="col-xs-2" style="background-color: #A7FBD1; width: 40px; height: 30px"></div>
+                            <label class="col-xs-10 control-label" style="font-size:17px">Informe Enviado</label>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-3 col-md-3">
+                        <div class="form-group">
+                            <div class="col-xs-2" style="background-color: #F8BDA8; width: 40px; height: 30px"></div>
+                            <label class="col-xs-10 control-label" style="font-size:17px">Informe Por Enviar</label>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </fieldset>
+
+    </div>
+</div>

@@ -1,0 +1,58 @@
+﻿@model Entidades.T_GEND_EVALUACION_ARCHIVO
+
+
+<div class="panel panel-info">
+    <div class="panel-heading">
+        <i class="fa fa-file-image-o"></i> <strong>Subida de Archivos</strong>
+    </div>
+    <div class="panel-body">
+        <div class="form-horizontal">
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="form-group">                        
+                        <div class="col-sm-12">
+                            @Html.TextBoxFor(model => model.file_archivo, new { type = "file", multiple = "multiple" })
+                            <span class="help-block">Mantenga pulsado el botón Ctrl para seleccionar hasta 4 archivos.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @if (Model.l_T_GEND_EVALUACION_ARCHIVO.Count() > 0)
+            {
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="form-group">
+                            <div class="col-sm-12">
+                                <p><strong>Archivos Subidos:</strong></p>
+                                <ul>                                    
+                                    @foreach (var item in Model.l_T_GEND_EVALUACION_ARCHIVO)
+                                    {
+                                        <li id="archivo-@item.ID_EVALUACION_ARCHIVO" data-idx="@item.ID_EVALUACION_ARCHIVO" class="clsarchivos">                                            
+                                            <a href="javascript:void(0)" onclick="descargarArchivo('@item.ID_EVALUACION_ARCHIVO')">
+                                                <i class="fa fa-download"></i>
+                                                @item.DESCRIPCION &nbsp;
+                                                <i class="fa fa-close fa-lg text-danger" onclick="eliminarArchivo('@item.ID_EVALUACION_ARCHIVO')"></i>
+                                            </a>
+                                        </li>
+                                    }
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+            
+           
+
+            <div class="row">
+                <div class="col-sm-12 col-md-12">
+                    <div id="divErrorDatosArchivos" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>Observación</strong>
+                        <ul id="ulListaErrorDatosArchivos"></ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

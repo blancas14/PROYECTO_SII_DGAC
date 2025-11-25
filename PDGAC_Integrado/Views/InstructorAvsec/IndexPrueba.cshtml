@@ -1,0 +1,443 @@
+﻿
+<link href="~/Content/EstiloLicencia.css" rel="stylesheet" />
+<link rel="stylesheet" href="~/Content/bootstrap-fileinput-master/css/fileinput.css" />
+<script src="~/Content/canvas/canvasjs.min.js" type="text/javascript"></script>
+<script src="~/Content/bootstrap-fileinput-master/js/fileinput.js" type="text/javascript"></script>
+<script src="~/Content/Scripts/Base/InstructorAvsec/js_Index.js"></script>
+
+<style>
+    .composer-title {
+        font-size: 17px;
+        font-weight: 700;
+        color: #000;
+        padding-bottom: 15px;
+    }
+
+    .composer-message {
+        resize: none;
+        padding: 0 0 20px 0;
+        line-height: 20px;
+    }
+
+    .composer-title, .composer-message {
+        border: none;
+        width: 100%;
+        outline: none;
+    }
+
+    .divImagen {
+        width: 200px;
+        height: 100px;
+        border: 1px solid black;
+    }
+
+    canvas {
+        background: #ffffcc;
+        border: 1px solid black;
+    }
+
+    /*canvas {
+      border: 1px solid #d9d9d9;
+      display: block;
+      position:absolute;
+      margin:auto;
+      left:0;
+      right:0;
+      top:0;
+      bottom:0;
+
+    }*/
+
+    .divContainer {
+        width: 250px;
+        height: 220px;
+        margin: 0 auto 30px auto;
+        position: relative;
+    }
+</style>
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            <i class="fa fa-tasks fa"></i>
+            Gestión de Instructores
+        </h3>
+    </div>
+    <div class="panel-body">
+
+        @*<div class="media">
+                <div class="media-left">
+                    <a href="#">
+                        <img class="media-object" data-src="holder.js/64x64" alt="64x64" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiIHN0YW5kYWxvbmU9InllcyI/PjxzdmcgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHZpZXdCb3g9IjAgMCA2NCA2NCIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+PCEtLQpTb3VyY2UgVVJMOiBob2xkZXIuanMvNjR4NjQKQ3JlYXRlZCB3aXRoIEhvbGRlci5qcyAyLjYuMC4KTGVhcm4gbW9yZSBhdCBodHRwOi8vaG9sZGVyanMuY29tCihjKSAyMDEyLTIwMTUgSXZhbiBNYWxvcGluc2t5IC0gaHR0cDovL2ltc2t5LmNvCi0tPjxkZWZzPjxzdHlsZSB0eXBlPSJ0ZXh0L2NzcyI+PCFbQ0RBVEFbI2hvbGRlcl8xNmRhNzEyZTMyZCB0ZXh0IHsgZmlsbDojQUFBQUFBO2ZvbnQtd2VpZ2h0OmJvbGQ7Zm9udC1mYW1pbHk6QXJpYWwsIEhlbHZldGljYSwgT3BlbiBTYW5zLCBzYW5zLXNlcmlmLCBtb25vc3BhY2U7Zm9udC1zaXplOjEwcHQgfSBdXT48L3N0eWxlPjwvZGVmcz48ZyBpZD0iaG9sZGVyXzE2ZGE3MTJlMzJkIj48cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIGZpbGw9IiNFRUVFRUUiLz48Zz48dGV4dCB4PSIxMy4xNzE4NzUiIHk9IjM2LjU2MDkzNzUiPjY0eDY0PC90ZXh0PjwvZz48L2c+PC9zdmc+" data-holder-rendered="true" style="width: 64px; height: 64px;">
+                    </a>
+                </div>
+                <div class="media-body">
+                    <h4 class="media-heading">Top aligned media</h4>
+                    <p>Cras sit amet nibh libero, in gravida nulla. Nulla vel metus scelerisque ante sollicitudin commodo. Cras purus odio, vestibulum in vulputate at, tempus viverra turpis. Fusce condimentum nunc ac nisi vulputate fringilla. Donec lacinia congue felis in faucibus.</p>
+                    <p>Donec sed odio dui. Nullam quis risus eget urna mollis ornare vel eu leo. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus.</p>
+                </div>
+            </div>*@
+
+        <div class="media">
+            <div class="media-left">
+                <a href="#">
+                    <img class="media-object" data-src="holder.js/64x64" alt="64x64" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiIHN0YW5kYWxvbmU9InllcyI/PjxzdmcgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHZpZXdCb3g9IjAgMCA2NCA2NCIgcHJlc2VydmVBc3BlY3RSYXRpbz0ibm9uZSI+PCEtLQpTb3VyY2UgVVJMOiBob2xkZXIuanMvNjR4NjQKQ3JlYXRlZCB3aXRoIEhvbGRlci5qcyAyLjYuMC4KTGVhcm4gbW9yZSBhdCBodHRwOi8vaG9sZGVyanMuY29tCihjKSAyMDEyLTIwMTUgSXZhbiBNYWxvcGluc2t5IC0gaHR0cDovL2ltc2t5LmNvCi0tPjxkZWZzPjxzdHlsZSB0eXBlPSJ0ZXh0L2NzcyI+PCFbQ0RBVEFbI2hvbGRlcl8xNmRhNzEyZTMyZCB0ZXh0IHsgZmlsbDojQUFBQUFBO2ZvbnQtd2VpZ2h0OmJvbGQ7Zm9udC1mYW1pbHk6QXJpYWwsIEhlbHZldGljYSwgT3BlbiBTYW5zLCBzYW5zLXNlcmlmLCBtb25vc3BhY2U7Zm9udC1zaXplOjEwcHQgfSBdXT48L3N0eWxlPjwvZGVmcz48ZyBpZD0iaG9sZGVyXzE2ZGE3MTJlMzJkIj48cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIGZpbGw9IiNFRUVFRUUiLz48Zz48dGV4dCB4PSIxMy4xNzE4NzUiIHk9IjM2LjU2MDkzNzUiPjY0eDY0PC90ZXh0PjwvZz48L2c+PC9zdmc+" data-holder-rendered="true" style="width: 64px; height: 64px; border-radius:100%">
+                </a>
+            </div>
+            <div class="media-body">
+                <div class="status-uploada">
+                    <form>
+                        <input type='text' class='composer-title' placeholder='Título' maxlength='80'>
+                        <textarea class='composer-message' placeholder='mensaje...'></textarea>
+                        <div class="panel-footer">
+
+                            <div class="row">
+                                <div class="col-sm-6" align="left">
+                                    <input type='file' class='filearchivo' id='file_evidencia' name='file_evidencia' multiple='multiple' />
+
+                                </div>
+                                <div class="col-sm-6" align="right">
+                                    <button type="button" class="btn btn-success" id="btnSavePublicacion"><i class="glyphicon glyphicon-floppy-save"></i>Publicar</button>
+                                </div>
+                            </div>
+
+
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            <i class="fa fa-tasks fa"></i>
+            Gestión de Imagenes
+        </h3>
+    </div>
+    <div class="panel-body">
+
+        @*<div class="divImagen" onmousemove="showCoords(event)" onmouseout="clearCoor()">
+
+            </div>
+
+
+            <p id="demo"></p>
+            <div>
+                <canvas id="myCanvas" width="300" height="100"></canvas>
+            </div>
+
+
+            <canvas id="micanvas" width="200" height="150">
+                Si ves este texto es que tu navegador no admite canvas; por favor cambia a
+                Firefox, Chrome, Safari, Opera ó IE9.
+            </canvas>
+
+            <canvas id="micanvas1" width="200" height="120"></canvas>
+
+            <canvas id="micanvas2" width="150" height="240"></canvas>
+
+
+                <img src="~/Content/images/default_avatar_male.jpg" alt="avatar" name="logotipo" />
+                <canvas id="ejemplo1" width="220" height="170"></canvas>
+
+                <canvas id="copo" width="20" height="20" style="background: maroon;"></canvas>
+                <img src="~/Content/images/default_avatar_male.jpg" alt="avatar"/>*@
+    </div>
+</div>
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            <i class="fa fa-tasks fa"></i>
+            Gestión de Imagenes 2
+        </h3>
+    </div>
+    <div class="panel-body">
+        <img src="~/Content/images/default_avatar_male.jpg" alt="avatar" name="logotipo2" style="display:none;" />
+        <div id="container" class="divContainer">
+            <canvas id="canvas" @*width="250" height="220"*@>Su navegador no soporta canvas :( </canvas>
+            <div id="output" style="position:absolute; padding:5px;"></div>
+        </div>
+        <div>
+            <button type="button" class="btn btn-default" id="btnEliminarImagen"><i class="glyphicon glyphicon-trash"></i>Eliminar</button>
+        </div>
+
+        @*<canvas id="canvas"></canvas>*@
+
+
+    </div>
+</div>
+
+
+
+<script>
+    var coordenadas = [];
+    $("#btnEliminarImagen").click(function () {
+        eliminarImagen();
+    });
+
+    //function showCoords(event) {
+    //    var x = event.clientX;
+    //    var y = event.clientY;
+    //    var coor = "X: " + x + ", Y: " + y;
+    //    document.getElementById("demo").innerHTML = coor;
+    //}
+
+    //function clearCoor() {
+    //    document.getElementById("demo").innerHTML = "";
+    //}
+
+
+
+    //function writeMessage(canvas, message) {
+    //    var context = canvas.getContext('2d');
+    //    context.clearRect(0, 0, canvas.width, canvas.height);
+    //    context.font = '14pt Calibri';
+    //    context.fillStyle = 'blue';
+    //    context.fillText(message, 10, 25);
+    //}
+
+    //function getMousePos(canvas, evt) {
+    //    var rect = canvas.getBoundingClientRect();
+    //    //console.log(rect);
+    //    return {
+    //        x: evt.clientX - rect.left,
+    //        y: evt.clientY - rect.top
+    //    };
+    //}
+    //var canvas = document.getElementById('myCanvas');
+    //var context = canvas.getContext('2d');
+
+    //canvas.addEventListener('mousemove', function (evt) {
+    //    var mousePos = getMousePos(canvas, evt);
+    //    var message = 'Mouse position: X: ' + mousePos.x + ', Y : ' + mousePos.y;
+    //    writeMessage(canvas, message);
+    //}, false);
+
+
+
+    function iniciaCanvas(idCanvas) {
+        var elemento = document.getElementById(idCanvas);
+        if (elemento && elemento.getContext) {
+            var contexto = elemento.getContext('2d');
+            if (contexto) {
+                return contexto;
+            }
+        }
+        return false;
+    }
+
+    ////llamamos a la función canvas:
+    //contexto = iniciaCanvas("micanvas");
+    ////comprobamos el contexto
+    //if (contexto) {
+    //    //empezamos a dibujar:
+    //    contexto.fillRect(10, 10, 160, 110);
+    //}
+
+    //cxt = iniciaCanvas("micanvas1");
+    //if (cxt) {
+    //    cxt.fillRect(10, 10, 50, 40);//dibujamos un rectángulo.
+    //    cxt.fillStyle = "green"; //cambiamos color de relleno a verde.
+    //    cxt.fillRect(70, 10, 50, 40); //otro rectángulo a la derecha.
+    //    cxt.fillStyle = "red"; //cambiamos color de relleno a rojo.
+    //    cxt.fillRect(130, 10, 50, 40); //otro rectángulo a la derecha.
+    //    cxt.strokeRect(10, 60, 50, 40); //dibujamos un rectángulo, sólo el contorno.
+    //    cxt.strokeStyle = "blue"; //cambiamos el color de contorno a azul.
+    //    cxt.strokeRect(70, 60, 50, 40); //contorno de rectángulo.
+    //    cxt.strokeStyle = "fuchsia"; //cambiamos color contorno a fucsia.
+    //    cxt.strokeRect(130, 60, 50, 40); //contorno de rectángulo.
+    //}
+
+    //cxt2=iniciaCanvas("micanvas2");
+    //if (cxt2) {
+    //    cxt2.fillStyle = "red";//color de relleno rojo
+    //    cxt2.fillRect(20, 20, 110, 80); //dibujamos un rectángulo
+    //    cxt2.strokeStyle = "blue"; //color de contorno azul
+    //    cxt2.strokeRect(20, 20, 110, 80); //cotorno del rectángulo anterior
+    //    cxt2.fillStyle = "green"; //color de relleno verde
+    //    cxt2.fillRect(65, 30, 20, 60);
+    //    cxt2.fillRect(45, 50, 60, 20);
+    //    cxt2.fillRect(20, 130, 110, 80); //dibujamos otro rectángulo debajo del primero
+    //    cxt2.strokeRect(20, 130, 110, 80); //contorno del rectángulo anterior
+    //    //borramos dos rectángulos dentro del anterior, formando una cruz.
+    //    cxt2.clearRect(65, 140, 20, 60);
+    //    cxt2.clearRect(45, 160, 60, 20);
+    //}
+
+    //imagen1 = document.images.logotipo; //buscar imagen
+    //const elemento = document.getElementById("ejemplo1");
+    //const contexto = elemento.getContext("2d");
+    //cxt1 = iniciaCanvas("ejemplo1")
+    //if (cxt1) {
+    //contexto.beginPath(); //iniciar ruta
+    //contexto.drawImage(imagen1, 0, 0); //insertar imagen
+    //}
+
+    //cxt1 = iniciaCanvas("copo");
+    //if (cxt1) {
+    //    cxt1.beginPath(); //iniciar ruta
+    //    cxt1.strokeStyle = "white" //color de línea: blanco
+    //    cxt1.lineWidth = 3; //grosor de línea 3px.
+    //    cxt1.lineCap = "round"; //final de línea redondeado
+    //    //dibujamos una estrella de ocho puntas, para ello dibujamos dos líneas
+    //    // perpendiculares y centradas y otras dos diagonales.
+    //    cxt1.moveTo(10, 3);
+    //    cxt1.lineTo(10, 17);
+    //    cxt1.moveTo(3, 10);
+    //    cxt1.lineTo(17, 10);
+    //    cxt1.moveTo(5, 5);
+    //    cxt1.lineTo(15, 15);
+    //    cxt1.moveTo(5, 15);
+    //    cxt1.lineTo(15, 5);
+    //    cxt1.stroke()
+    //}
+
+    //var canvas = document.getElementById("lienzo");
+    //if (canvas && canvas.getContext) {
+    //    var ctx = canvas.getContext("2d");
+    //    if (ctx) {
+    //        var output = document.getElementById("output");
+
+    //        canvas.addEventListener("mousemove", function (evt) {
+    //            var mousePos = oMousePos(canvas, evt);
+    //            marcarCoords(output, mousePos.x, mousePos.y)
+    //        }, false);
+
+    //        canvas.addEventListener("mouseout", function (evt) {
+    //            limpiarCoords(output);
+    //        }, false);
+    //    }
+    //}
+
+    function marcarCoords(output, x, y) {
+        output.innerHTML = ("x: " + x + ", y: " + y);
+        output.style.top = (y + 10) + "px";
+        output.style.left = (x + 10) + "px";
+        output.style.backgroundColor = "#FFF";
+        output.style.border = "1px solid #d9d9d9"
+        canvas.style.cursor = "pointer";
+
+        coordenadas.push({ x: x, y: y });
+        console.log(coordenadas);
+    }
+
+    function limpiarCoords(output) {
+        //console.log('45');
+        output.innerHTML = "";
+        output.style.top = 0 + "px";
+        output.style.left = 0 + "px";
+        output.style.backgroundColor = "transparent"
+        output.style.border = "none";
+        canvas.style.cursor = "default";
+    }
+
+    //function oMousePos(canvas, evt) {
+    //    var ClientRect = canvas.getBoundingClientRect();
+    //    return { //objeto
+    //        x: Math.round(evt.clientX - ClientRect.left),
+    //        y: Math.round(evt.clientY - ClientRect.top)
+    //    }
+    //}
+
+
+    //imagen1 = document.images.logotipo; //buscar imagen
+    //cxt1 = iniciaCanvas("ejemplo1")
+    //if (cxt1) {
+    //    cxt1.beginPath(); //iniciar ruta
+    //    cxt1.drawImage(imagen1, 10, 20, 200); //insertar imagen
+    //}
+    imagen2 = document.images.logotipo2;
+    const canvas = document.getElementById("canvas");
+    const ctx = canvas.getContext("2d");
+
+
+    var cw = canvas.width = 250;
+    var cx = cw / 2;
+    var ch = canvas.height = 220;
+    var cy = ch / 2;
+
+
+    var scaleX = 5;
+    var scaleY = 5;
+
+    ctx.beginPath();
+    ctx.drawImage(imagen2, 10, 10,230,200);
+
+    ctx.scale(scaleX, scaleY);
+
+    function oMousePosScale(canvas, evt) {
+        var ClientRect = canvas.getBoundingClientRect();
+        return {
+            x: Math.round((evt.clientX - ClientRect.left) / scaleX),
+            y: Math.round((evt.clientY - ClientRect.top) / scaleY)
+
+        }
+    }
+
+    let last = {}
+
+
+    function eliminarImagen() {
+        //console.log('2wd');
+        ctx.clearRect(0, 0, cw, ch);
+
+        var cw = canvas.width = 250;
+        var cx = cw / 2;
+        var ch = canvas.height = 220;
+        var cy = ch / 2;
+
+
+        var scaleX = 5;
+        var scaleY = 5;
+
+        ctx.beginPath();
+        ctx.drawImage(imagen2, 10, 10, 230, 200);
+        ctx.scale(scaleX, scaleY);
+    }
+
+    canvas.addEventListener("mousedown", function (evt) {
+        //console.log('1');
+        m = oMousePosScale(canvas, evt);
+        //ctx.clearRect(0,0,cw,ch);
+        last.x = m.x;
+        last.y = m.y;
+    }, false);
+
+    canvas.addEventListener("mouseup", function (evt) {
+        //console.log('2');
+        //var output = document.getElementById("output");
+        //console.log(output);
+        last = {}
+        //limpiarCoords(output);
+    }, false);
+
+    canvas.addEventListener("mousemove", function (evt) {
+        //console.log('3');
+        if (last.x) {
+            var output = document.getElementById("output");
+            m = oMousePosScale(canvas, evt);
+
+            ctx.beginPath();
+            ctx.moveTo(last.x,last.y);
+            ctx.lineTo(m.x,m.y);
+            ctx.stroke();
+
+            last.x = m.x;
+            last.y = m.y;
+
+            marcarCoords(output, m.x, m.y)
+        }
+    }, false);
+
+    canvas.addEventListener("mouseout", function (evt) {
+        //console.log('4');
+        var output = document.getElementById("output");
+        limpiarCoords(output);
+    }, false);
+
+</script>

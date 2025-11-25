@@ -1,0 +1,157 @@
+﻿@using Entidades
+@model T_GENM_HORA
+
+@functions {
+    string MostrarHora(int HORA, int MIN)
+    {
+        var Hora = HORA.ToString();
+        var Min = MIN.ToString().PadLeft(2, '0');
+
+        return (Hora + " : " + Min);
+    }
+
+    string CalcularHora(int HORA, int MIN)
+    {
+        if (MIN > 59)
+        {
+            HORA = HORA + Convert.ToInt32(MIN / 60);
+            MIN = MIN % 60;
+        }
+
+        return MostrarHora(HORA, MIN);
+    }
+    string INDEX_MES = "";
+}
+
+@{
+    Model.T_HORAH = 0;
+    Model.T_HORAM = 0;
+    Model.T_DIURH = 0;
+    Model.T_DIURM = 0;
+    Model.T_NOCTH = 0;
+    Model.T_NOCTM = 0;
+    Model.T_IFRH = 0;
+    Model.T_IFRM = 0;
+    Model.T_INSTRUH = 0;
+    Model.T_INSTRUM = 0;
+    Model.T_INTERH = 0;
+    Model.T_INTERM = 0;
+    Model.T_REFORH = 0;
+    Model.T_REFORM = 0;
+}
+
+<div class="table-responsive">
+    <table class="table table-bordered table-condensed table-hover table-striped">
+        <caption>RECORD POR MESES</caption>
+        <thead>
+            <tr style="background:#ddd">
+                <th>FUNCION</th>
+                <th>AERONAVE</th>
+                <th style="padding-right: 40px">MES</th>
+                <th>HORAS</th>
+                <th style="padding-right: 40px">IFR</th>
+                <th>DIURNO</th>
+                <th>NOCTUR</th>
+                <th>INSTRUCTOR</th>
+                <th>INTERNAC</th>
+                <th>REFORZADA</th>
+                <th>ACU.MES</th>
+                <th>ACU.AÑO</th>
+                <th>EMPRESA</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.l_GENM_HORA_ACUMULADO_PRESENTE_ANO)
+            {
+                Model.ACUMULADO_MESH += item.HORAH;
+                Model.ACUMULADO_MESM += item.HORAM;
+
+                if (INDEX_MES != item.DESC_MES)
+                {
+                    INDEX_MES = item.DESC_MES;
+                    Model.TOTAL_ACUMULADOH = item.HORAH;
+                    Model.TOTAL_ACUMULADOM = item.HORAM;
+                }
+                else
+                {
+                    Model.TOTAL_ACUMULADOH += item.HORAH;
+                    Model.TOTAL_ACUMULADOM += item.HORAM;
+                }
+                <tr>
+                    <td>@item.DESC_TIPO_TRIPULACION</td>
+                    <td>@item.DESC_TIPO_AERONAVE_MODELO</td>
+                    <td style="color: #337ab7">@item.DESC_MES</td>
+                    <td align="right">@MostrarHora(item.HORAH, item.HORAM)</td>
+                    <td align="right">@MostrarHora(item.IFRH, item.IFRM)</td>
+                    <td align="right">@MostrarHora(item.DIURH, item.DIURM)</td>
+                    <td align="right">@MostrarHora(item.NOCTH, item.NOCTM)</td>
+                    <td align="right">@MostrarHora(item.INSTRUH, item.INSTRUM)</td>
+                    <td align="right">@MostrarHora(item.INTERH, item.INTERM)</td>
+                    <td align="right">@MostrarHora(item.REFORH, item.REFORM)</td>
+                    <td align="right">@CalcularHora(Model.TOTAL_ACUMULADOH, Model.TOTAL_ACUMULADOM)</td>
+                    <td align="right">@CalcularHora(Model.ACUMULADO_MESH, Model.ACUMULADO_MESM)</td>
+                    <td>@item.RAZON_SOCIAL</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+<div class="table-responsive">
+    <table class="table table-bordered table-condensed table-hover table-striped">
+        <caption>TOTAL AÑO</caption>
+        <thead>
+            <tr style="background:#ddd">
+                <th>FUNCION</th>
+                <th>HORAS</th>
+                <th>IFR</th>
+                <th>DIURNO</th>
+                <th>NOCTURNO</th>
+                <th>INSTRUCTOR</th>
+                <th>INTERNACIONAL</th>
+                <th>REFORZADA</th>
+                <th style="text-align:center">H + R</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.l_GENM_HORA_TOTALES_GENERALES)
+            {
+                <tr>
+                    <td>@item.DESC_TIPO_TRIPULACION</td>
+                    <td align="right">@MostrarHora(item.HORAH, item.HORAM)</td>
+                    <td align="right">@MostrarHora(item.IFRH, item.IFRM)</td>
+                    <td align="right">@MostrarHora(item.DIURH, item.DIURM)</td>
+                    <td align="right">@MostrarHora(item.NOCTH, item.NOCTM)</td>
+                    <td align="right">@MostrarHora(item.INSTRUH, item.INSTRUM)</td>
+                    <td align="right">@MostrarHora(item.INTERH, item.INTERM)</td>
+                    <td align="right">@MostrarHora(item.REFORH, item.REFORM)</td>
+                    <td style="text-align:center"> - </td>
+                </tr>
+                Model.T_HORAH += item.HORAH;
+                Model.T_HORAM += item.HORAM;
+                Model.T_DIURH += item.DIURH;
+                Model.T_DIURM += item.DIURM;
+                Model.T_NOCTH += item.NOCTH;
+                Model.T_NOCTM += item.NOCTM;
+                Model.T_IFRH += item.IFRH;
+                Model.T_IFRM += item.IFRM;
+                Model.T_INSTRUH += item.INSTRUH;
+                Model.T_INSTRUM += item.INSTRUM;
+                Model.T_INTERH += item.INTERH;
+                Model.T_INTERM += item.INTERM;
+                Model.T_REFORH += item.REFORH;
+                Model.T_REFORM += item.REFORM;
+            }
+            <tr class="pie">
+                <td>TOTAL</td>
+                <td align="right">@CalcularHora(Model.T_HORAH, Model.T_HORAM)</td>
+                <td align="right">@CalcularHora(Model.T_IFRH, Model.T_IFRM)</td>
+                <td align="right">@CalcularHora(Model.T_DIURH, Model.T_DIURM)</td>
+                <td align="right">@CalcularHora(Model.T_NOCTH, Model.T_NOCTM)</td>
+                <td align="right">@CalcularHora(Model.T_INSTRUH, Model.T_INSTRUM)</td>
+                <td align="right">@CalcularHora(Model.T_INTERH, Model.T_INTERM)</td>
+                <td align="right">@CalcularHora(Model.T_REFORH, Model.T_REFORM)</td>
+                <td style="text-align:center">@CalcularHora(Model.T_HORAH + Model.T_REFORH, Model.T_HORAM + Model.T_REFORM)</td>
+            </tr>
+        </tbody>
+    </table>
+</div>

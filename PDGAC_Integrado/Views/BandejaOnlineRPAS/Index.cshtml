@@ -1,0 +1,140 @@
+﻿@using Entidades
+@model T_GEND_CONCEPTO_PAGO_ONLINE
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    input[type=checkbox] {
+        cursor: pointer;
+    }
+    .p_content{
+        margin-bottom:3px;
+    }
+    .color_icon{
+            color: #c6c6c6;
+    }
+</style>
+<link href="~/Content/EstiloParqueAereo.css" rel="stylesheet" />
+<link href="~/Content/EstiloLicencia.css" rel="stylesheet" />
+<script src="~/Content/Scripts/Base/BandejaOnlineRPAS/js_Index.js"></script>
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            <i class="fa fa-bars"></i> Trámites en Línea DGAC
+        </h3>
+    </div>
+    <div class="panel-body">
+        @using (Html.BeginForm("BusquedaConceptoPagoOnline"))
+        {
+            <div class="form-horizontal">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder">Criterios de Búsqueda</legend>
+
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <label class="col-md-12 col-xs-12">Ver Calendario de solicitudes :</label>
+                                    <div class="col-md-offset-1 col-md-10 col-xs-offset-2 col-xs-8">
+                                        <div class="form-group">
+                                            <div class="alert alert-info" style="margin-bottom:0px !important;">
+                                                <img src="@Url.Content("~/Content/images/Dron.jpg")" style="max-width:100%;" />
+                                            </div>
+                                            <button class="btn btn-primary btn-block modalMTC" data-url="@Url.Action("IndexCalendario","BandejaOnlineRPAS")">
+                                                <span class="fa fa-calendar fa-2x"></span> Calendario
+                                            </button>
+                                        </div>
+                                        
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-9">
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label class="col-sm-4 control-label">Solicitante</label>
+                                        <div class="col-sm-8">
+                                            @Html.TextBoxFor(model => model.PERSONAL_AERONAUTICO, new { @class = "form-control", placeholder = "Digite parte del nombre del solicitante" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.STR_EXPEDIENTE, new { @class = "col-sm-4 control-label" })
+                                        <div class="col-sm-8">
+                                            @Html.TextBoxFor(model => model.STR_EXPEDIENTE, new { @class = "form-control", placeholder = "N° Expediente" })
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.TIPO_DOCUMENTO, new { @class = "col-sm-4 control-label" })
+                                        <div class="col-sm-8">
+                                            @Html.DropDownListFor(model => model.TIPO_DOCUMENTO, new SelectList(ViewBag.LTipoDocumento, "ID_TIPO_DOCUMENTO", "DESCRIPCION"), "", new { @class = "form-control", @id = "TIPO_DOCUMENTO", placeholder = "N° de Documento" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.NUMERO_DOCUMENTO, new { @class = "col-sm-4 control-label" })
+                                        <div class="col-sm-8">
+                                            @Html.TextBoxFor(model => model.NUMERO_DOCUMENTO, new { @class = "form-control", placeholder = "Nº de Documento" })
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.l_TipoPractica, new { @class = "col-sm-4 control-label" })
+                                        <div class="col-sm-8">
+                                            @Html.ListBoxFor(model => model.l_TipoPractica, new MultiSelectList(ViewBag.LTipoPractica, "id", "title"), new { @class = "form-control", @id = "l_TipoPractica" })
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <div class="form-group">
+                                        <div class="col-sm-12" align="center">
+                                            <button type="submit" class="btn"><i class="fa fa-search"></i> Aplicar Filtros</button>
+                                            <button id="btnExport" type="button" class="btn btn-success">
+                                                <span class="fa fa-file-excel-o"></span> Exportar Resultados
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    
+                </fieldset>
+            </div>
+
+            <div class="col-sm-12 col-md-12">
+                <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaError"></ul>
+                </div>
+            </div>
+
+        }
+
+        <fieldset class="dhhBorder">
+            <legend class="dhhBorder">Acciones</legend>
+            <button type="button" class="btn btn-primary" id="btnAtencionSol"><i class="fa fa-check"></i> Atender </button>
+            <button type="button" class="btn pull-right" id="btnRepeat"><i class="fa fa-repeat"></i></button>
+        </fieldset>
+
+        <p id="selectedItems"></p>
+
+        <div id="ajaxDiv"></div>
+    </div>
+</div>

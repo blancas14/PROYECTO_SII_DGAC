@@ -1,0 +1,66 @@
+﻿@model IEnumerable<Entidades.T_MAE_ESTRUCTURA_PARTE_PVE>
+
+<ul class="wtree">
+    @foreach (var o_Mae_Estructura_Parte_Pve in Model)
+    {
+        <li>
+            <span class="d-flex justify-content-between align-items-center">
+                @if (o_Mae_Estructura_Parte_Pve.FLG_ESTADO)
+                {
+                    <strong>@o_Mae_Estructura_Parte_Pve.DESCRIPCION</strong>
+                }
+                else
+                {
+                    <s class="text-danger fw-semibold">@o_Mae_Estructura_Parte_Pve.DESCRIPCION</s>
+                }
+                <span class="btn-group">
+                    <button type="button" data-url="@Url.Action("EstructuraPartePve", "PveEstructuraParte", new { XID_ESTRUCTURA_PARTE_PVE = o_Mae_Estructura_Parte_Pve.XID_ESTRUCTURA_PARTE_PVE })" class="btn btn-link modalMTC" title="EDIT PART"><i class="fa fa-pencil"></i></button>
+                    <button type="button" data-url="@Url.Action("EstructuraSeccionPve", "PveEstructuraSeccion", new { XID_ESTRUCTURA_PARTE_PVE = o_Mae_Estructura_Parte_Pve.XID_ESTRUCTURA_PARTE_PVE })" class="btn btn-link modalMTC" title="ADD SECTION"><i class="fa fa-plus"></i></button>
+                    <button type="button" data-url="@Url.Action("OrderEstructuraSeccionPve", "PveEstructuraSeccion", new { XID_ESTRUCTURA_PARTE_PVE = o_Mae_Estructura_Parte_Pve.XID_ESTRUCTURA_PARTE_PVE })" class="btn btn-link modalMTC" title="ORDER SECTIONS"><i class="fa fa-arrows"></i></button>
+                </span>
+            </span>
+            <ul>
+                @foreach (var o_Mae_Estructura_Seccion_Pve in o_Mae_Estructura_Parte_Pve.List_Estructura_Seccion_Pve)
+                {
+                    <li>
+                        <span class="d-flex justify-content-between align-items-center">
+                            @if (o_Mae_Estructura_Seccion_Pve.FLG_ESTADO)
+                            {
+                                <strong>@o_Mae_Estructura_Seccion_Pve.DESCRIPCION</strong>
+                            }
+                            else
+                            {
+                                <s class="text-danger fw-semibold">@o_Mae_Estructura_Seccion_Pve.DESCRIPCION</s>
+                            }
+                            <span class="btn-group">
+                                <button type="button" data-url="@Url.Action("EstructuraSeccionPve", "PveEstructuraSeccion", new { XID_ESTRUCTURA_SECCION_PVE = o_Mae_Estructura_Seccion_Pve.XID_ESTRUCTURA_SECCION_PVE })" class="btn btn-link modalMTC" title="EDIT SECTION"><i class="fa fa-pencil"></i></button>
+                                <button type="button" data-url="@Url.Action("EstructuraPreguntaPve", "PveEstructuraPregunta", new { XID_ESTRUCTURA_SECCION_PVE = o_Mae_Estructura_Seccion_Pve.XID_ESTRUCTURA_SECCION_PVE })" class="btn btn-link modalMTC" title="ADD TASK"><i class="fa fa-plus"></i></button>
+                                <button type="button" data-url="@Url.Action("OrderEstructuraPreguntaPve", "PveEstructuraPregunta", new { XID_ESTRUCTURA_SECCION_PVE = o_Mae_Estructura_Seccion_Pve.XID_ESTRUCTURA_SECCION_PVE })" class="btn btn-link modalMTC" title="ORDER TASKS"><i class="fa fa-arrows"></i></button>
+                            </span>
+                        </span>
+                        <ul>
+                            @foreach (var o_Mae_Estructura_Pregunta_Pve in o_Mae_Estructura_Seccion_Pve.List_Estructura_Pregunta_Pve)
+                            {
+                                <li>
+                                    <span class="d-flex justify-content-between align-items-center">
+                                        @if (o_Mae_Estructura_Pregunta_Pve.FLG_ESTADO)
+                                        {
+                                            <strong>@o_Mae_Estructura_Pregunta_Pve.DESCRIPCION</strong>
+                                        }
+                                        else
+                                        {
+                                            <s class="text-danger fw-semibold">@o_Mae_Estructura_Pregunta_Pve.DESCRIPCION</s>
+                                        }
+                                        <span class="btn-group">
+                                            <button type="button" data-url="@Url.Action("EstructuraPreguntaPve", "PveEstructuraPregunta", new { XID_ESTRUCTURA_PREGUNTA_PVE = o_Mae_Estructura_Pregunta_Pve.XID_ESTRUCTURA_PREGUNTA_PVE })" class="btn btn-link modalMTC" title="EDIT TASK"><i class="fa fa-pencil"></i></button>
+                                        </span>
+                                    </span>
+                                </li>
+                            }
+                        </ul>
+                    </li>
+                }
+            </ul>
+        </li>
+    }
+</ul>

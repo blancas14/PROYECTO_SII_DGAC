@@ -1,0 +1,171 @@
+﻿@using Entidades
+@using UtilFactoria
+
+@model Entidades.T_GENM_OFICIO_EVA_RPAS
+
+<div class="modal-dialog">
+    <div class="modal-content">
+        @using (Html.BeginForm("EMITE_OFICIO"))
+        {
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="Prueba13">
+                <strong>
+                    DATOS DEL OFICIO RPAS
+                </strong>
+            </h4>
+        </div>
+
+    <div class="modal-body">
+        @Html.HiddenFor(model => model.XID_SOLICITUD_RPAS)
+        @Html.HiddenFor(model => model.XID_INFORME_LISTA_EVA_RPAS)
+        @Html.HiddenFor(model => model.XJEFATURA)
+        @Html.HiddenFor(model => model.XID_FIRMA_RESPONSABLE_DGAC)
+
+        <div class="form-horizontal">
+            <fieldset class="dhhBorder">
+                <legend class="dhhBorder"><strong>Datos Adicionales:</strong></legend>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label class="control-label col-md-4 col-xs-3 asterisco">Oficio:</label>
+                            <div class=" form-inline col-md-8 col-xs-9">
+                                @Html.TextBoxFor(model => model.DESC_OFICIO, new { @class = "form-control", @style = "max-width:100px;text-align:center;", @data_valid = "num", @maxlength = "4", @placeholder = "0000" })
+                                @Html.DropDownListFor(model => model.XANO, new SelectList(ViewBag.anio, "XANO", "DESCRIPCION"), new { @class = "form-control", @style = "max-width:150px;" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label class="control-label col-md-4 col-xs-3 asterisco">Nro. RPAS:</label>
+                            <div class=" form-inline col-md-8 col-xs-9">
+                                @Html.TextBoxFor(model => model.NRO_RPAS, new { @class = "form-control", @style = "max-width:100px;text-align:center;font-weight: bolder;", @data_valid = "num", @maxlength = "5", @placeholder = "00000" })<br />
+                                <small>Esta numeración es única y se representa en la <span class="text-uppercase"><strong>Tarjeta de Rgistro</strong></span> </small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="alert alert-info">
+                            <strong><span class=" fa fa-info-circle"> &nbsp;&nbsp;</span>IMPORTANTE</strong><br />
+                            <span>El oficio sera firmado a nombre del  Director de Certificaciones y Autorizaciones (DCA):</span><br />
+                            <span class="text-uppercase"><strong>@ViewBag.NombreRepresentante</strong></span>
+                        </div>
+                    </div>
+                </div>
+             </fieldset>
+        </div>
+
+
+                    <div class="col-sm-12 col-md-12">
+                        <div id="divErrorEmite" class="alert alert-warning alert-dismissible" style="display: none">
+                            <strong>No se puede grabar</strong>
+                            <ul id="ulListaErrorEmite"></ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    @if (ViewBag.Flg_Jefatura_Definido)
+                    {
+                        <button type="submit" class="btn btn-primary"><span class="fa fa-check"></span> Emitir</button>
+                    }
+                        <button type="button" class="btn btn-default" data-dismiss="modal"><span class="fa fa-remove"></span> Cancelar</button>
+                </div>
+                }
+        </div>
+    </div>
+
+@if (ViewBag.Flg_Jefatura_Definido)
+{
+    <script>
+        $(document).ready(function () {
+
+
+        });
+
+        $(function () {
+            $("#EMITE_OFICIO").submit(function (e) {
+                var formData = new FormData(document.getElementById("EMITE_OFICIO"));
+
+                e.preventDefault();
+                $.ajax({
+                    type: 'POST',
+                    url: "/BandejaOnlineRPAS/GenerateOficio",
+                    data: formData,
+                    dataType: "json",
+                    contentType: false,
+                    processData: false,
+                    beforeSend: function () {
+                        bloquoteObject();
+                    },
+                    success: function (data) {
+                        console.log(data);
+                        if (!data.rpta) {
+                            errorAddJSToast(data.errores);
+                        } else {
+
+                            var _num_oficio = $("#DESC_OFICIO").val() + '-' + $("#XANO option:selected").html();
+
+                            $("#contenedor").modal('hide');
+                            toastr.info("Se generó el oficio " + _num_oficio + " satisfacctoriamente");
+
+                            bootbox.confirm({
+                                title: "Imprimir oficio",
+                                message: data.message,
+                                buttons: {
+                                    cancel: {
+                                        label: '<i class="fa fa-times"></i> MAS ADELANTE'
+                                    },
+                                    confirm: {
+                                        label: '<i class="fa fa-print"></i> IMPRIMIR'
+                                    }
+                                },
+                                callback: function (result) {
+                                    if (!result) {
+                                        location.reload();
+                                    }
+                                    else {
+                                        PrintContanciaPDF(data.XID_OFICIO_EVA_RPAS, data.XID_SOLICITUD_RPAS);
+                                    }
+                                }
+                            });
+                        }
+
+                        desbloqObject();
+                    }
+                });
+            });
+        });
+
+
+        function PrintContanciaPDF(XID_OFICIO_EVA_RPAS, XID_SOLICITUD_RPAS) {
+
+            var url = '/BandejaOnlineRPAS/DownloadOficioRPAS?XID_OFICIO_EVA_RPAS=' + XID_OFICIO_EVA_RPAS + '&XID_SOLICITUD_RPAS=' + XID_SOLICITUD_RPAS;
+            var divModal = $(this).attr('data-div');
+            var divContenedor = $(this).attr('data-contenedor');
+
+            var seccionModal = ".seccionModal";
+            var seccionContenedor = ".contenedor";
+
+            if (divModal) {
+                seccionModal = "#" + divModal;
+            }
+
+            if (divContenedor) {
+                seccionContenedor = "#" + divContenedor;
+            }
+
+            $.ajax({
+                url: url,
+                beforeSend: function () {
+                    bloquoteObject();
+                },
+                success: function (data) {
+                    desbloqObject();
+                    $(seccionModal).html(data);
+                    $(seccionContenedor).modal('show');
+                }
+            });
+
+        }
+    </script>
+}

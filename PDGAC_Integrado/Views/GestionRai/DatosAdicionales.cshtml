@@ -1,0 +1,240 @@
+﻿@model Entidades.T_GENM_DATOS_RAI
+
+@{
+
+    var Personal_ATS = Model.o_T_GENM_REPORTE_RAI.NOMBRE_APELLIDO_EVENTO.Split('/');
+}
+
+<div class="panel panel-info boxes">
+    <div class="panel-heading">
+        <b><i class="fa fa-file-pdf-o"></i> Adjuntar Archivos y Datos Adicionales</b>
+    </div>
+    <div class="panel-body">
+        <div class="form-horizontal fuente">
+
+            <div class="col-sm-12 col-md-12">
+                <div class="ayuda-trigger">
+                    <a href="#ayudaAdicional" data-toggle="collapse" class="collapsed" aria-expanded="false"><strong>Visualizar Datos Precargados</strong></a>
+                </div>
+
+
+                @*<div id="ayudaAdicional" class="collapse" aria-expanded="false">
+
+                        <div class="fila">
+                            <label>Información Adicional: <span style="color: #e18f1b"> @Model.o_T_GENM_REPORTE_RAI.INFORMACION_ADICIONAL </span></label>
+                            <label>Personal ATS que confecciona / transmite el mensaje: <span style="color: #e18f1b">@Model.o_T_GENM_REPORTE_RAI.NOMBRE_APELLIDO_MENSAJE </span> </label>
+                        </div>
+
+
+                        <div class="fila">
+                            <label>Personal ATS que ocupaba posición donde ocurrió el evento: <span style="color: #e18f1b">@Model.o_T_GENM_REPORTE_RAI.NOMBRE_APELLIDO_EVENTO </span> </label>
+                            <label>Supervisor / Jefe de turno: <span style="color: #e18f1b">@Model.o_T_GENM_REPORTE_RAI.NOMBRE_SUPERVISOR </span> </label>
+                        </div>
+                    </div>*@
+
+                <div id="ayudaAdicional" class="collapse" aria-expanded="false">
+                    <div class="fila">
+                        @if (ViewBag.Errores != null && ViewBag.Errores.ContainsKey("INFORMACION_ADICIONAL"))
+                        {
+                            <label data-tool="tooltip" data-placement="top" title="@ViewBag.Errores["INFORMACION_ADICIONAL"]" class="error-label">Información Adicional: <span style="color: #e18f1b">@Model.o_T_GENM_REPORTE_RAI.INFORMACION_ADICIONAL </span> </label>
+                        }
+                        else
+                        {
+                            <label>Información Adicional: <span style="color: #e18f1b">@Model.o_T_GENM_REPORTE_RAI.INFORMACION_ADICIONAL </span> </label>
+                        }
+
+                        @if (ViewBag.Errores != null && ViewBag.Errores.ContainsKey("NOMBRE_APELLIDO_MENSAJE"))
+                        {
+                            <label data-tool="tooltip" data-placement="top" title="@ViewBag.Errores["NOMBRE_APELLIDO_MENSAJE"]" class="error-label">Personal ATS que confecciona / transmite el mensaje: <span style="color: #e18f1b">@Model.o_T_GENM_REPORTE_RAI.NOMBRE_APELLIDO_MENSAJE </span> </label>
+                        }
+                        else
+                        {
+                            <label>Personal ATS que confecciona / transmite el mensaje: <span style="color: #e18f1b">@Model.o_T_GENM_REPORTE_RAI.NOMBRE_APELLIDO_MENSAJE </span> </label>
+                        }
+                    </div>
+
+                    <div class="fila">
+                        @if (ViewBag.Errores != null && ViewBag.Errores.ContainsKey("NOMBRE_APELLIDO_EVENTO"))
+                        {
+                            <label data-tool="tooltip" data-placement="top" title="@ViewBag.Errores["NOMBRE_APELLIDO_EVENTO"]" class="error-label">Personal ATS que ocupaba posición donde ocurrió el evento: <span style="color: #e18f1b">@Model.o_T_GENM_REPORTE_RAI.NOMBRE_APELLIDO_EVENTO </span> </label>
+                        }
+                        else
+                        {
+                            <label>Personal ATS que ocupaba posición donde ocurrió el evento: <span style="color: #e18f1b">@Model.o_T_GENM_REPORTE_RAI.NOMBRE_APELLIDO_EVENTO </span> </label>
+                        }
+
+                        @if (ViewBag.Errores != null && ViewBag.Errores.ContainsKey("NOMBRE_SUPERVISOR"))
+                        {
+                            <label data-tool="tooltip" data-placement="top" title="@ViewBag.Errores["NOMBRE_SUPERVISOR"]" class="error-label">Supervisor / Jefe de turno: <span style="color: #e18f1b">@Model.o_T_GENM_REPORTE_RAI.NOMBRE_SUPERVISOR </span> </label>
+                        }
+                        else
+                        {
+                            <label>Supervisor / Jefe de turno: <span style="color: #e18f1b">@Model.o_T_GENM_REPORTE_RAI.NOMBRE_SUPERVISOR </span> </label>
+                        }
+                    </div>
+                </div>
+
+                <p></p>
+            </div>
+
+            <div class="col-sm-6 col-md-6" style="overflow:auto;">
+                <fieldset>
+                    <legend class="legenda2 fuente"><i class="fa fa-file-code-o"></i> <strong>Adjuntar Archivos Asociados al RAI</strong></legend>
+
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <i class="fa fa-file-code-o"></i> <label class="control-label">Archivos (*.PDF, *TXT, *PPT, *XLS, *DOC, *JPEG, *PNG – Tamaño hasta 5 MB)</label>
+                            @Html.TextBoxFor(model => model.file_archivo, new { type = "file", multiple = "multiple" })
+                            <span class="help-block">Mantenga pulsado el botón Ctrl para seleccionar hasta 5 archivos.</span>
+                        </div>
+                    </div>
+                    @if (Model.l_T_GEND_ARCHIVO_RAI.Count() > 0)
+                    {
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div class="form-group">
+                                    <div class="col-sm-12">
+                                        <p><strong>Archivos Subidos:</strong></p>
+                                        <ul>
+                                            @foreach (var item in Model.l_T_GEND_ARCHIVO_RAI)
+                                            {
+                                                <li>
+                                                    <a href="javascript:void(0)" onclick="descargarAdjuntos('@item.ID_ARCHIVO_RAI')">
+                                                        <i class="fa fa-download"></i>
+                                                        @item.DESCRIPCION
+                                                    </a>
+                                                </li>
+                                            }
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+
+                </fieldset>
+
+            </div>
+
+            <div class="col-sm-6 col-md-6">
+                <fieldset>
+                    <legend class="legenda2 fuente"><i class="fa fa-clone"></i> <strong>Datos Adicionales</strong></legend>
+                    <div class="row">
+
+                        @Html.HiddenFor(model => model.o_T_GENM_ADICIONALES_RAI.ID_LICENCIA, new { @class = "form-control fuente", @id = "ID_LICENCIA_NOT", @disabled = "disabled" })
+
+
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <div class="col-sm-12">
+                                    <label class="control-label fuente">Información adicional</label>
+                                    @Html.TextAreaFor(model => model.o_T_GENM_ADICIONALES_RAI.OBS_ADICIONAL, new { @class = "form-control fuente", @style = "width:100%; text-transform: none;", @maxlength = "4000", @rows = "4", @placeholder = "Ingrese una observación adicional de ser el caso", @id = "OBS_ADICIONAL", @autocomplete = "off" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <div class="col-sm-12">
+                                    <label class="control-label fuente asterisco" data-tool="tooltip" data-placement="top" title="En este campo deberá ingresar el nombre del personal presente en la posición de control/Información de vuelo durante la ocurrencia del suceso.">
+                                        Personal en posición ATS
+                                        <button class="btn btn-default btn-xs" type="button" id="btnClearPersona" title="Limpiar datos del personal"><span class="glyphicon glyphicon-erase"></span></button>
+                                    </label>
+
+
+                                    <div class="input-group">
+                                        @Html.TextBoxFor(model => model.o_T_GENM_ADICIONALES_RAI.NOMBRE_SUPERVISOR, new { @class = "form-control fuente", @maxlength = "250", @placeholder = "Ingrese por apellidos y nombres", @autocomplete = "off", @id = "NOMBRE_SUPERVISOR" })
+                                        <div class="input-group-btn">
+                                            <button type="button" class="btn btn-primary" id="agregarPersonal" title="Agregar Personal"><span class="glyphicon glyphicon-plus"></span></button>
+                                        </div>
+                                    </div>
+
+
+
+                                    @*<div id="personalContainer" class="personal-adjunto-container">
+                                            @foreach (var item in Model.l_T_GENM_ADICIONALES_RAI)
+                                            {
+                                                <div id="@item.XID_ADICIONALES_RAI" class='personal-item' data-licencia='@item.ID_LICENCIA'>
+                                                    @item.NOMBRE_SUPERVISOR
+                                                    <i class='eliminar-personal fa fa-times eliminar-icono-rojo'></i>
+                                                </div>
+                                            }
+                                        </div>*@
+
+
+                                    @if (!(Model.XID_DATOS_RAI == null ? string.Empty : Model.XID_DATOS_RAI).Equals(string.Empty))
+                                    {
+                                        <div id="personalContainer" class="personal-adjunto-container">
+                                            @foreach (var item in Model.l_T_GENM_ADICIONALES_RAI)
+                                            {
+                                                <div id="@item.XID_ADICIONALES_RAI" class='personal-item' data-licencia='@item.ID_LICENCIA'>
+                                                    @item.NOMBRE_SUPERVISOR
+                                                    <i class='eliminar-personal fa fa-times eliminar-icono-rojo'></i>
+                                                </div>
+                                            }
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <div id="personalContainer" class="personal-adjunto-container">
+                                            @foreach (var nombre in Personal_ATS)
+                                            {
+                                                <div id="0" class="personal-item" data-licencia="">
+                                                    @nombre.Replace(",", "").Trim()
+                                                    <i class='eliminar-personal fa fa-times eliminar-icono-rojo'></i>
+                                                </div>
+                                            }
+                                        </div>
+                                    }
+
+
+
+
+
+                                </div>
+
+                            </div>
+                        </div>
+                        @*@if (Model.FLG_RAI)
+                            {
+
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <div class="col-sm-12">
+                                            <label class="control-label fuente">Usuario que registro</label>
+                                            <p class="form-control-static fuente">
+                                                @Model.NOMBRE_NOTIFICADOR
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <div class="col-sm-12">
+                                            <label class="control-label fuente">Fecha de registro</label>
+                                            <p class="form-control-static fuente">
+                                                @Model.FECHA_REGISTRO
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            }*@
+                    </div>
+                </fieldset>
+            </div>
+
+
+            <p></p>
+            <div class="row">
+                <div class="col-sm-12 col-md-12">
+                    <div id="divErrorArchivo" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaErrorArchivo"></ul>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+</div>

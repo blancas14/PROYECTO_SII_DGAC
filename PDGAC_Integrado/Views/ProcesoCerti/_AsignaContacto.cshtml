@@ -1,0 +1,330 @@
+﻿@using UtilFactoria
+@model Entidades.T_GENM_CONTACTO_CERTIFICACION
+
+
+@Html.HiddenFor(model => model.XPERSONA_JURIDICA, new { @id = "XID_PERSONA_JURIDICA" })
+@Html.HiddenFor(model => model.XCERTIFICACION, new { @id = "XID_CERTIFICACION" })
+
+<style>
+    .control-check{
+        width:15px;
+        height:15px;
+    }
+</style>
+
+<div id="modalInspectores" class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="myModalLabel"><strong>Gestión de Contactos</strong></h4>
+        </div>
+
+        <div class="modal-body">
+
+            <fieldset class="dhhBorder">
+                <legend class="dhhBorder"><strong>Criterios de Búsqueda</strong></legend>
+
+                <div class="row">
+                    <div class="col-md-12">
+
+                        <label class="col-md-3 control-label" for="NCOMPLETO">Nombre Completo:</label>
+
+                        <div class="col-md-9">
+                                @Html.TextBox("txtBuscarNombreContacto", "", new { @class = "form-control input-sm", data_valid = "" })
+                        </div>
+
+                        <input type="hidden" id="txtIdinspector" name="txtIdinspector">
+                        <input type="hidden" id="txtNombreinsp" name="txtNombreinsp">
+                        <input type="hidden" id="txtNumerodoc" name="txtNumerodoc">
+                        <input type="hidden" id="txtArea" name="txtArea">
+                    </div>
+
+
+                </div>
+            </fieldset>
+
+            <div class="row">
+                <div class="col-md-12">
+                    <button id="btnDeleteContacto" type="button" class="btn btn-default btn-sm pull-right" title="QUITAR DEL LISTADO"><span class="fa fa-close"></span>&nbsp;QUITAR CONTACTO DEL LISTADO</button>    
+                </div>
+            </div>
+
+            <div class="row" style="padding-top:5px;">
+                <div class="col-md-12">
+                    <div id="GridContactos"></div>
+                </div>
+            </div>
+
+            <p></p>
+            <div class="row">
+                <div class="col-sm-12 col-md-12">
+                    <div id="divErrorAsignaContacto" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaErrorAsignaContacto"></ul>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+
+
+
+        <div class="modal-footer">
+            <button type="button" class="btn btn-primary  btn-sm" id="btnAsignarModalContacto">Guardar</button>
+            <button type="button" class="btn btn-default  btn-sm" data-dismiss="modal">Cancelar</button>
+        </div>
+    </div>
+</div>
+
+
+
+<script>
+    $(document).ready(function () {
+        cargarGridContactoLoad();
+
+        $("#gridInspectores .k-grid-content").on("change", "input.control-check", function (e) {
+            var grid = $("#gridInspectores").data("kendoGrid"),
+                dataItem = grid.dataItem($(e.target).closest("tr"));
+                dataItem.set("FLG_JPC", this.checked);
+        });
+    });
+
+    function EvaluaConincidencias(xcontacto) {
+
+        var objData = [];
+        var flg = true;
+
+        var gridContactos = $("#GridContactos").data("kendoGrid").dataSource.data();
+        var dato = '';
+        var cont = 0;
+        $.each(gridContactos, function (index, item) {
+            dato = item.XID_CONTACTO;
+            if (xcontacto == dato) cont++;
+        });
+
+        if (cont > 0) {
+            bootbox.alert("El contacto ya se encuentra registro en el proceso");
+            $("#txtBuscarNombreContacto").val('');
+            $("#txtBuscarNombreContacto").focus();
+            flg = false;
+        };
+
+        return flg;
+    }
+
+    function cargarGridContactoLoad() {
+        $("#GridContactos").html('');
+
+        var dataSource = new kendo.data.DataSource({
+            transport: {
+                read: {
+                    type: "POST",
+                    url: "/PreSolicitud/ListarContactosProceso",
+                    contentType: "application/json",
+                    dataType: 'json'
+                },
+                parameterMap: function (options, operation) {
+                    return JSON.stringify({ objProcesoCertificacion: $("#XID_PROCESO_CERTIFICACION").val(), page: options.page, pageSize: options.pageSize });
+                }
+            },
+            schema: {
+                data: "l_GEND_CONTATO_PROCESO",
+                total: "pageSize",
+                type: 'json',
+                model: {
+                    fields: {
+                        XPERSONAJURIDICA: { type: "string" },
+                        XID_CONTACTO: { type: "string" },
+                        NOMBRE_CONTACTO: { type: "string" },
+                        XCARGO: { type: "string" },
+                        CARGO: { type: "string" }
+                    }
+                }
+            },
+            pageSize: 10,
+            serverPaging: true,
+            serverFiltering: true,
+            serverSorting: true
+        });
+
+        $("#GridContactos").kendoGrid({
+
+            dataSource: dataSource,
+            scrollable: true,
+            pageable: false,
+            selectable: "simple",
+            columns: [
+                {
+                    field: "XPERSONAJURIDICA",
+                    title: "XPERSONAJURIDICA",
+                    hidden: true
+                }, {
+                    field: "XID_CONTACTO",
+                    title: "XID_CONTACTO",
+                    hidden: true
+                }, {
+                    field: "NOMBRE_CONTACTO",
+                    title: "<div style='text-align:center;'><strong>NOMBRE CONTACTO</strong></div>",
+                    width: 220
+                }, {
+                    field: "XCARGO",
+                    title: "XCARGO",
+                    hidden: true
+                }, {
+                    field: "CARGO",
+                    title: "<div style='text-align:center;'><strong>CARGO</strong></div>",
+                    width: 230
+                }
+            ]
+        }).data("kendoGrid");
+
+
+
+
+    }
+
+    /*BUSQUEDA DE CONTACTOS*/
+
+    $('#txtBuscarNombreContacto').typeahead({
+        source: function (query, process) {
+            return $.getJSON(
+                '/AeronavePADM/FilterContacto',
+                { criterio: query, id_persona_juridica: $("#XID_PERSONA_JURIDICA").val() },
+                function (data) {
+                    var dato = [];
+
+                    $.each(data.l_Autocomplete, function (index, item) {
+                        dato.push({
+                            label: item.label,
+                            value: item.value,
+                            CORREO: item.CORREO,
+                            NUMERO: item.NUMERO,
+                            XCARGO: item.XCARGO,
+                            XCARGO_DETALLE: item.XCARGO_DETALLE
+                        });
+                    });
+                    return process(dato);
+
+                });
+        },
+        displayText: function (item) { return item.label; },
+        afterSelect: function (item) {
+
+            if (EvaluaConincidencias(item.value)) {
+                $("#GridContactos")
+                                       .data("kendoGrid")
+                                       .dataSource
+                                       .insert({
+                                           XPERSONAJURIDICA: $("#XID_PERSONA_JURIDICA").val().trim(),
+                                           XID_CONTACTO: item.value,
+                                           NOMBRE_CONTACTO: item.label,
+                                           XCARGO: item.XCARGO,
+                                           CARGO: item.XCARGO_DETALLE
+                                       });
+
+                $("#txtBuscarNombreContacto").val('');
+                $("#txtBuscarNombreContacto").focus();
+            }
+
+        }
+        
+
+    });
+
+    /**/
+
+    $("#btnDeleteContacto").click(function () {
+
+        var dataInspectores = $("#GridContactos").data("kendoGrid");
+        var itemData = dataInspectores.dataItem(dataInspectores.select());
+
+        if (itemData != null) {
+            bootbox.confirm("¿Está seguro de eliminar el registro seleccionado?", function (res) {
+                if (res) {
+                    dataInspectores.dataSource.remove(itemData);
+                }
+            });
+        }
+        else {
+            bootbox.alert("Debe seleccionar un registro de la tabla!!");
+        }
+    });
+
+
+    $("#btnAsignarModalContacto").click(function () { actionInspectores(); });
+
+    function actionInspectores() {
+        var cont = 0;
+        var dataGridContacto = $("#GridContactos").data("kendoGrid").dataSource.data();
+        $.each(dataGridContacto, function (index, item) {
+            cont = cont + 1;
+        });
+
+        if (cont == 0) {
+            bootbox.alert("Debe ingresar un contacto como mínimo!!");
+        }
+        else {
+                bootbox.confirm("¿Está seguro de asignar los contactos al proceso de certificación?", function (res) {
+                    if (res) {
+
+                        var ListAsigContacto = [];
+                        var gridContacto = $("#GridContactos").data("kendoGrid").dataSource.data();
+
+                        $.each(gridContacto, function (index, item) {
+                            var T_GENM_CONTACTO_CERTIFICACION = {
+                                XPERSONAJURIDICA: $("#XID_PERSONA_JURIDICA").val().trim(),
+                                XID_CONTACTO: item.XID_CONTACTO,
+                                NOMBRE_CONTACTO: item.label,
+                                XCARGO: item.XCARGO,
+                                CARGO: item.XCARGO_DETALLE
+                            }
+
+                            ListAsigContacto.push(T_GENM_CONTACTO_CERTIFICACION);
+                        });
+
+
+                        
+                        $.ajax({
+                            datatype: 'json',
+                            contentType: "application/json",
+                            url: '/ProcesoCerti/SaveContactos',
+                            type: 'POST',
+                            data: JSON.stringify({
+                                l_Contactos: ListAsigContacto
+                                , XID_CERTIFICACION: $("#XID_CERTIFICACION").val()
+                            }),
+                            beforeSend: function () {
+                                bloquoteObject();
+                            },
+                            success: function (data) {
+    
+                                console.log(data);
+                                if (!data.rpta) {
+                                    errorAddModelo("divErrorAsignaContacto", "ulListaErrorAsignaContacto", data.errores);
+                                } else {
+    
+                                    $("#contenedor").modal('hide');
+    
+                                }
+    
+                                desbloqObject();
+                            }
+                        }).fail(function (jqxhr, textStatus, error) {
+                            var err = textStatus + ', ' + error;
+                            console.log("Request Failed: " + err);
+                            desbloqObject();
+                        });
+                        
+                        
+                    }
+                });
+            
+        }
+    }
+
+
+
+
+
+
+</script>

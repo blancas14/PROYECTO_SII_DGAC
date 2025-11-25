@@ -1,0 +1,121 @@
+﻿@model Entidades.T_MAE_ESTRUCTURA_EXAMEN_PVE
+
+<script src="~/Content/Scripts/Base/PveEstructuraExamen/js_Preview.js" type="text/javascript"></script>
+
+@using (Html.BeginForm("frmPreviewEstructuraExamenPve"))
+{
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header-primary" style="cursor:pointer;">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                <h4 class="modal-title">
+                    <strong>Vista Previa Estructura de Examen</strong>
+                </h4>
+            </div>
+            <div class="modal-body">
+                <div id="preview" class="carousel slide preview" data-interval="false" data-ride="carousel">
+                    <div class="carousel-inner" role="listbox">
+                        <div class="item active">
+                            @if (Model.FLG_AUDIO_INTRO)
+                            {
+                                <div class="audio-player-container">
+                                    <audio src="@Url.Action("DownloadAudioIntro", new { XID_ESTRUCTURA_EXAMEN_PVE = Model.XID_ESTRUCTURA_EXAMEN_PVE })" controls>
+                                        Your browser does not support the
+                                        <code>audio</code> element.
+                                    </audio>
+                                    <i class="fa fa-volume-off fa-5x"></i>
+                                    <small>[Activar]</small>
+                                </div>
+                            }
+
+                            <h3 class="text-center fw-semibold">@Model.DESCRIPCION</h3>
+
+                            <br />
+
+                            @if (Model.FLG_VIDEO_ENUNCIADO)
+                            {
+                                <video src="@Url.Action("DownloadVideoEnunciado", new { XID_ESTRUCTURA_EXAMEN_PVE = Model.XID_ESTRUCTURA_EXAMEN_PVE })" controls>
+                                    Your browser does not support the
+                                    <code>video</code> element.
+                                </video>
+                            }
+
+                            @Html.Raw(Model.ENUNCIADO)
+                        </div>
+                        @foreach (var o_Mae_Estructura_Parte_Pve in Model.Lista_Mae_Estructura_Parte_Pve)
+                        {
+                            <div class="item">
+                                @if (o_Mae_Estructura_Parte_Pve.FLG_AUDIO_INTRO)
+                                {
+                                    <div class="audio-player-container" data-play="0">
+                                        <audio src="@Url.Action("DownloadAudioIntro", "PveEstructuraParte", new { XID_ESTRUCTURA_PARTE_PVE = o_Mae_Estructura_Parte_Pve.XID_ESTRUCTURA_PARTE_PVE })" controls>
+                                            Your browser does not support the
+                                            <code>audio</code> element.
+                                        </audio>
+                                        <i class="fa fa-volume-off fa-4x"></i>
+                                        <button type="button" class="btn btn-link btn-xs volume">[Activar]</button>
+                                    </div>
+                                }
+
+                                <h3 class="text-center fw-semibold">@o_Mae_Estructura_Parte_Pve.DESCRIPCION</h3>
+
+                                <br />
+
+                                @if (o_Mae_Estructura_Parte_Pve.FLG_VIDEO_ENUNCIADO)
+                                {
+                                    <video src="@Url.Action("DownloadVideoEnunciado", "PveEstructuraParte", new { XID_ESTRUCTURA_PARTE_PVE = o_Mae_Estructura_Parte_Pve.XID_ESTRUCTURA_PARTE_PVE })" controls>
+                                        Your browser does not support the
+                                        <code>video</code> element.
+                                    </video>
+                                }
+
+                                @Html.Raw(o_Mae_Estructura_Parte_Pve.ENUNCIADO)
+                            </div>
+
+                            foreach (var o_Mae_Estructura_Seccion_Pve in o_Mae_Estructura_Parte_Pve.Lista_Mae_Estructura_Seccion_Pve)
+                            {
+                                <div class="item">
+                                    @if (o_Mae_Estructura_Seccion_Pve.FLG_AUDIO_INTRO)
+                                    {
+                                        <div class="audio-player-container" data-play="0">
+                                            <audio src="@Url.Action("DownloadAudioIntro", "PveEstructuraSeccion", new { XID_ESTRUCTURA_SECCION_PVE = o_Mae_Estructura_Seccion_Pve.XID_ESTRUCTURA_SECCION_PVE })" controls>
+                                                Your browser does not support the
+                                                <code>audio</code> element.
+                                            </audio>
+                                            <i class="fa fa-volume-off fa-4x"></i>
+                                            <button type="button" class="btn btn-link btn-xs volume">[Activar]</button>
+                                        </div>
+                                    }
+
+                                    <h3 class="text-center fw-semibold">@o_Mae_Estructura_Seccion_Pve.DESCRIPCION</h3>
+
+                                    <br />
+
+                                    @if (o_Mae_Estructura_Seccion_Pve.FLG_VIDEO_ENUNCIADO)
+                                    {
+                                        <video src="@Url.Action("DownloadVideoEnunciado", "PveEstructuraSeccion", new { XID_ESTRUCTURA_SECCION_PVE = o_Mae_Estructura_Seccion_Pve.XID_ESTRUCTURA_SECCION_PVE })" controls>
+                                            Your browser does not support the
+                                            <code>video</code> element.
+                                        </video>
+                                    }
+
+                                    @Html.Raw(o_Mae_Estructura_Seccion_Pve.ENUNCIADO)
+                                </div>
+                            }
+                        }
+                    </div>
+
+                    <nav>
+                        <ul class="pager">
+                            <li class="anterior"><a href="#">&larr; Anterior</a></li>
+                            <li class="siguiente"><a href="#">Siguiente &rarr;</a></li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+}

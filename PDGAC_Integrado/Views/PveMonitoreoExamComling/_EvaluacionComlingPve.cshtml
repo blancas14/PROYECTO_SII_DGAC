@@ -1,0 +1,99 @@
+﻿@model Entidades.T_GENM_EVALUACION_COMLING_PVE
+
+<script src="~/Content/Scripts/Base/PveMonitoreoExamComling/js_EvaluacionComlingPve.js?t=202506032224" type="text/javascript"></script>
+
+@using (Html.BeginForm("frmSaveEvaluacionComlingPve"))
+{
+    @Html.HiddenFor(m => m.XID_EVALUACION_COMLING_PVE)
+    @Html.HiddenFor(m => m.COD_EVALUACION_COMLING)
+    @Html.HiddenFor(m => m.ID_ESTADO_EXAMEN_PVE)
+    @Html.HiddenFor(m => m.XFECHA_EVALUACION)
+
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header-primary" style="cursor:pointer;">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                <h4 class="modal-title">
+                    <strong>Monitoreo Examen Teórico</strong>
+                </h4>
+            </div>
+            <div class="modal-body">
+                <div class="form-horizontal">
+                    <div class="form-group">
+                        <div class="col-md-offset-3 col-md-9">
+                            @if (!string.IsNullOrEmpty(Model.URL_FOTOGRAFIA))
+                            {
+                                <img src="@Url.Action("DownloadFotografia", new { URL_ARCHIVO = Model.URL_FOTOGRAFIA })" alt="Fotografia" class="img-thumbnail">
+                            }
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-md-3 control-label">Test Code</label>
+                        <div class="col-md-3">
+                            <p class="form-control-static">@Html.DisplayFor(m => m.COD_EVALUACION_COMLING)</p>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-md-3 control-label">Test Taker</label>
+                        <div class="col-md-9">
+                            <p class="form-control-static">@Html.DisplayFor(m => m.NOMBRE_COMPLETO)</p>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="APE_NOMBRES" class="col-md-3 control-label">Document</label>
+                        <div class="col-md-9">
+                            <p class="form-control-static">@Html.DisplayFor(m => m.NUMERO_DOCUMENTO) - @Html.DisplayFor(m => m.DESC_TIPO_DOCUMENTO)</p>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-md-3 control-label">Test</label>
+                        <div class="col-md-9">
+                            <p class="form-control-static">@Html.DisplayFor(m => m.DESC_EXAMEN_COMLING_PVE)</p>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-md-3 control-label">Test Date</label>
+                        <div class="col-md-9">
+                            <p class="form-control-static">@Html.DisplayFor(m => m.XFECHA_EVALUACION)</p>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-md-3 control-label">Status</label>
+                        <div class="col-md-9">
+                            <p class="form-control-static step">@Html.DisplayFor(m => m.DESC_ESTADO_EXAMEN_PVE)</p>
+                        </div>
+                    </div>
+                    @if (Model.ID_ESTADO_EXAMEN_PVE < (int)UtilFactoria.EnumEstadoExamenPve.Cancelado || Model.ID_ESTADO_EXAMEN_PVE > (int)UtilFactoria.EnumEstadoExamenPve.Terminado)
+                    {
+                        <div class="form-group">
+                            <div class="col-md-offset-3 col-md-9">
+                                <button type="button" class="btn btn-primary check">
+                                    <i class="fa fa-check"></i>
+                                    <br />
+                                    HABILITAR
+                                </button>
+                                <button type="button" class="btn btn-danger times">
+                                    <i class="fa fa-times"></i>
+                                    <br />
+                                    CANCELAR
+                                </button>
+                                <button type="button" class="btn btn-success floppy">
+                                    <i class="fa fa-floppy-o"></i>
+                                    <br />
+                                    TERMINAR
+                                </button>
+                            </div>
+                        </div>
+                    }
+                </div>
+                <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaError"></ul>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+}

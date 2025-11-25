@@ -1,0 +1,154 @@
+﻿@using Entidades;
+@using Entidades.Helpers;
+@model Entidades.T_GENM_RESPONSABLE_COORDI_TEC
+
+<script src="~/Content/Scripts/Base/DireccionCoordinacion/js_Trabajador.js"></script>
+
+<style>
+    .kv-avatar .file-preview-frame, .kv-avatar .file-preview-frame:hover {
+        margin: 0;
+        padding: 0;
+        border: none;
+        box-shadow: none;
+        text-align: center;
+    }
+
+    .kv-avatar .file-input {
+        display: table-cell;
+        max-width: 220px;
+    }
+
+    input[type=checkbox]{
+        width:17px;
+        height:17px;
+        cursor:pointer;
+    }
+</style>
+
+<div class="modal-dialog">
+    <div class="modal-content">
+        @using (Html.BeginForm("JEFATURA"))
+        {
+            @Html.HiddenFor(model => model.XID_TRABAJADOR, new { id = "XID_TRABAJADOR" })
+            @Html.HiddenFor(model => model.XID_RESPONSABLE_COORDI_TEC)
+            @Html.HiddenFor(model => model.XID_DIRECCION_COORDINACION)
+
+            
+
+            <div class="modal-header-primary" style="cursor:pointer;">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                <h4 class="modal-title" id="Prueba13">
+                    <strong>
+                        @{
+                            if (Model.XID_TRABAJADOR.Equals(string.Empty))
+                            {
+                                <text>NUEVO RESPONSABLE</text>
+                            }
+                            else
+                            {
+                                <text>EDITAR RESPONSABLE</text>
+                            }
+                        }
+                    </strong>
+                </h4>
+            </div>
+            <div class="modal-body">
+
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder"><strong>Datos del Responsable</strong></legend>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="input-group">
+                                @Html.TextBoxFor(model => model.FULL_NAME_TRABAJADOR, new { @class = "form-control", placeholder = "Buscar Colaborador", data_valid = "", @id = "FULL_NAME_PERSONA_NATURAL", @autocomplete = "off" })
+                                <span class="input-group-btn">
+                                    <button class="btn btn-default" type="button" onclick="ResetTextBox()"><span class="glyphicon glyphicon-pencil"></span></button>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row" style="padding-bottom:15px;">
+                        <div class="col-md-12">
+                            <div id="div_InfoColaborador" style="display:none;">
+                                <hr>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="form-group">
+                                            <label for="FLG_ENCARGATURA" class="control-label col-md-4 asterisco">Tipo Responsabilidad? : </label>
+                                            <div class="col-md-8">
+                                                @Html.DropDownListFor(model => model.XSITUACION, new SelectList(ViewBag.L_Situacion, "Str_Value", "str_Nombre"), "", new { @class = "form-control", @id = "XSITUACION" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12" id="div_Encargatura">
+                                        <div class="form-group">
+                                            <label for="FLG_ENCARGATURA" class="control-label col-md-4">Encargatura? : </label>
+                                            <div class="col-md-8">
+                                                @Html.CheckBoxFor(model => model.FLG_ENCARGATURA)
+                                            </div>
+                                        </div>
+                                    </div>
+                                        
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </fieldset>
+
+                <div class="row">
+                    <div class="col-sm-12 col-md-12" style="padding-bottom:0px;">
+                        <div id="divErrorTrabajador" class="alert alert-warning alert-dismissible" style="display: none">
+                            <strong>No se puede grabar</strong>
+                            <ul id="ulListaErrorTrabajador"></ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="modal-footer">
+                <div class="col-md-12">
+                    <button type="submit" class="btn btn-primary" id="btnSaveJefe">Grabar</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+                </div>
+            </div>
+
+        }
+    </div>
+</div>
+
+
+<script>
+    $(function () {
+
+        $("#FULL_NAME_PERSONA_NATURAL").typeahead({
+            minLength: 2,
+            source: function (query, process) {
+
+                $("#divErrorTrabajador").hide();
+
+                $("#div_InfoColaborador").hide();
+                $("#imgAccount").attr("src", "");
+
+                return $.getJSON("@Url.Action("SearchTrabajadorCoordinacion")?XID_DIRECCION_COORDINACION=" + $("#XID_DIRECCION_COORDINACION").val() + "&NOMBRE_TRABAJADOR=" + query, function (data) {
+                    return process(data.T_GENM_PERSONA_NATURALES);
+                });
+            },
+            displayText: function (item) {
+                return item.NOMBRE_COMPLETO;
+            },
+            updater: function (item) {
+                console.log(item);
+                //_GetInfoColaborador(item.XID_USUARIO);
+                $("#div_InfoColaborador").show();
+                $("#XID_TRABAJADOR").val(item.XID_TRABAJADOR);
+                $("#FULL_NAME_PERSONA_NATURAL").prop("readonly", true);
+                return item.NOMBRE_COMPLETO;
+            }
+        });
+
+
+
+    });
+
+</script>

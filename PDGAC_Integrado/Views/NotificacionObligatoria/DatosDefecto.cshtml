@@ -1,0 +1,51 @@
+﻿@using UtilFactoria;
+@model Entidades.T_GENM_DATOS_BASICO_NO
+
+<div class="panel panel-info boxes">
+    <div class="panel-heading">
+        <b><i class="fa fa-pencil-square-o"></i> Aparente causa de la falla, mal funcionamiento o defecto </b>
+    </div>
+    <div class="panel-body">
+        <div class="form-horizontal">
+            <div class="row">
+                @if (Model.ID_CAUSA_FALLO_IDS != (int)EnumOtroCampo.Otro)
+                {
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.ID_CAUSA_FALLO_IDS, new { @class = "col-sm-4 col-md-4 control-label fuente" })
+                            <div class="col-sm-8 divComboDESC_CAUSA_FALLO">
+                                @Html.DropDownListFor(model => model.XID_CAUSA_FALLO_IDS, new SelectList(Model.l_T_MAE_CAUSA_FALLO_IDS, "XID_CAUSA_FALLO_IDS", "DESCRIPCION"), "", new { @class = "form-control fuente", onchange = "activarOtro(this.value , 'DESC_CAUSA_FALLO')" })
+                            </div>
+                            <div class="col-sm-4 hidden divInputDESC_CAUSA_FALLO">
+                                @Html.TextBoxFor(model => model.DESC_CAUSA_FALLO, new { @class = "form-control fuente", @style = "width:100%", @autocomplete = "off", @placeholder = "OTRO" })
+                            </div>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.ID_CAUSA_FALLO_IDS, new { @class = "col-sm-4 col-md-4 control-label fuente" })
+                            <div class="col-sm-4 divComboDESC_CAUSA_FALLO">
+                                @Html.DropDownListFor(model => model.XID_CAUSA_FALLO_IDS, new SelectList(Model.l_T_MAE_CAUSA_FALLO_IDS, "XID_CAUSA_FALLO_IDS", "DESCRIPCION"), "", new { @class = "form-control fuente", onchange = "activarOtro(this.value , 'DESC_CAUSA_FALLO')" })
+                            </div>
+                            <div class="col-sm-4 divInputDESC_CAUSA_FALLO">
+                                @Html.TextBoxFor(model => model.DESC_CAUSA_FALLO, new { @class = "form-control fuente", @style = "width:100%", @autocomplete = "off", @placeholder = "OTRO" })
+                            </div>
+                        </div>
+                    </div>
+                }
+                
+            </div>
+            <div class="row">
+                <div class="col-sm-12 col-md-12">
+                    <div id="divErrorDatosFalla" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaErrorDatosFalla"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

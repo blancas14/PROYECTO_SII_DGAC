@@ -1,0 +1,115 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades
+@model T_GENM_PROYECTO_CTNED
+
+<style>
+    .k-dropdown {
+        width: 100%;
+    }
+
+    .k-combobox {
+        width: 100%;
+    }
+
+    .k-datepicker {
+        width: 100% !important;
+    }
+</style>
+
+@using (Html.BeginForm("ajax-submit-p"))
+{
+    @Html.HiddenFor(model => model.ID_PROYECTO_CTNED)
+<div class="modal-dialog">
+    <div class="modal-content">
+        <div class="modal-header modal-header-primary" style="cursor: pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title">
+                Proyecto
+            </h4>
+        </div>
+        <div class="modal-body">
+
+            <div>
+                <ul class="nav nav-tabs">
+                    <li role="presentation" class="active"><a href="#datosGenerales" data-toggle="tab">Datos Generales</a></li>
+                </ul>
+
+                <div class="tab-content">
+                    <div role="tabpanel" class="tab-pane active" id="datosGenerales">
+                        <div class="form-horizontal" style="margin-top:20px;">
+                            <div class="row col-md-12">
+                                <div class="form-group">
+                                    <div class="col-md-offset-4 col-md-8"><span class="badge badge-light text-uppercase">@ViewBag.Tipo</span></div>
+                                </div>
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.TITULO, new { @class = "control-label col-md-4" })
+                                    <div class="col-md-8">
+                                        <p class="form-control-static">@Model.TITULO</p>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.DESCRIPCION, new { @class = "control-label col-md-4" })
+                                    <div class="col-md-8">
+                                        <p class="form-control-static">@Model.DESCRIPCION</p>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.INVERSION, new { @class = "control-label col-md-4" })
+                                    <div class="col-md-8">
+                                        <div class="input-group">
+                                            <p class="form-control-static">S/. @Model.INVERSION</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.FECHA_INICIO, new { @class = "control-label col-md-4" })
+                                    <div class="col-md-8">
+                                        <p class="form-control-static">@Model.FECHA_INICIO.ToString("dd/MM/yyyy")</p>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.FECHA_FINAL, new { @class = "control-label col-md-4" })
+                                    <div class="col-md-8">
+                                        <p class="form-control-static">@Model.FECHA_FINAL.ToString("dd/MM/yyyy")</p>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.ID_PRIORIDAD_CTNED, new { @class = "control-label col-md-4" })
+                                    <div class="col-md-8">
+                                        <p class="form-control-static">@Model.PRIORIDAD</p>
+                                    </div>
+                                </div>
+                                <div id="obs" class="form-group @(Model.ID_PRIORIDAD_CTNED == 0 ? "hidden" : "")">
+                                    <div class="col-md-offset-4 col-md-8">
+                                        <p class="form-control-static">@Model.OBSERVACION</p>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.FLG_ESTADO, new { @class = "control-label col-md-4" })
+                                    <div class="col-md-8">
+                                        @Html.CheckBoxFor(model => model.FLG_ESTADO)
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row form-horizontal">
+                <div class="col-md-12">
+                    <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaError"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+}

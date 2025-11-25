@@ -1,0 +1,242 @@
+﻿@using Entidades
+@model T_GENM_HORA
+
+<style>
+    .table {
+        margin-bottom: 0px;
+    }
+
+    .kNumericTextBox {
+        max-width: 100%;
+    }
+
+    #table-custom td {
+        min-width: 60px;
+        text-align: center;
+    }
+
+    .mt {
+        margin-top: 20px;
+    }
+
+    .custom-textarea {
+        min-width: 140px;
+    }
+</style>
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header modal-header-primary">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title">Editar Horas de vuelo</h4>
+        </div>
+        <div class="modal-body">
+            @using (Html.BeginForm("EDITAR_HORAS_CONVALIDACION"))
+            {
+                @Html.HiddenFor(model => model.ID_HORA)
+                @Html.HiddenFor(model => model.ID_PERSONAL_AERONAUTICO)
+                @Html.HiddenFor(model => model.ID_MES)
+                @Html.HiddenFor(model => model.ID_ANO)
+                @Html.HiddenFor(model => model.DESC_ANO)
+                @Html.HiddenFor(model => model.ID_TRIPULACION)
+                <div>
+                    <div class="form-horizontal">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.DESC_TIPO_TRIPULACION, new { @class = "col-sm-4 control-label" })
+                            <div class="col-sm-8">
+                                <p class="form-control-static">@Model.DESC_TIPO_TRIPULACION</p>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.DESC_ANO, new { @class = "col-sm-4 control-label" })
+                            <div class="col-sm-8">
+                                <p class="form-control-static">@Model.DESC_ANO</p>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.USUARIO_REG, new { @class = "col-sm-4 control-label" })
+                            <div class="col-sm-8">
+                                <p class="form-control-static">@Model.USUARIO_REG</p>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.DESC_ULT_VUELO, new { @class = "col-sm-4 control-label" })
+                            <div class="col-sm-8">
+                                @Html.TextBoxFor(model => model.DESC_ULT_VUELO, new { id = "DESC_ULT_VUELO_C", @class = "form-control" })
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.OBSERVACION, new { @class = "col-sm-4 control-label text-uppercase" })
+                            <div class="col-sm-7">
+                                @Html.TextAreaFor(model => model.OBSERVACION, new { id = "OBSERVACION_AA", @class = "form-control custom-textarea" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-striped table-bordered table-condensed table-hover" id="table-custom">
+                            <thead>
+                                <tr style="background:#337ab7; color:#fff">
+                                    <th colspan="2">HORAS</th>
+                                    <th colspan="2">IFR</th>
+                                    <th colspan="2">DIURNO</th>
+                                    <th colspan="2">NOCTURNO</th>
+                                    <th colspan="2">INSTRUCTOR</th>
+                                    <th colspan="2">INSPECTOR</th>
+                                    <th colspan="2">INTERNACIONAL</th>
+                                    @*<th>ULTIMO VUELO</th>*@
+                                    @*<th>OBSERVACION</th>*@
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        @Html.TextBoxFor(model => model.HORAH, new { id = "HORAH_C", @class = "form-control kNumericTextBox" })
+                                    </td>
+                                    <td>
+                                        @Html.TextBoxFor(model => model.HORAM, new { id = "HORAM_C", @class = "form-control kNumericTextBox" })
+                                    </td>
+                                    <td>
+                                        @Html.TextBoxFor(model => model.IFRH, new { id = "IFRH_C", @class = "form-control kNumericTextBox" })
+                                    </td>
+                                    <td>
+                                        @Html.TextBoxFor(model => model.IFRM, new { id = "IFRM_C", @class = "form-control kNumericTextBox" })
+                                    </td>
+                                    <td>
+                                        @Html.TextBoxFor(model => model.DIURH, new { id = "DIURH_C", @class = "form-control kNumericTextBox", @readonly = "readonly" })
+                                    </td>
+                                    <td>
+                                        @Html.TextBoxFor(model => model.DIURM, new { id = "DIURM_C", @class = "form-control kNumericTextBox", @readonly = "readonly" })
+                                    </td>
+                                    <td>
+                                        @Html.TextBoxFor(model => model.NOCTH, new { id = "NOCTH_C", @class = "form-control kNumericTextBox" })
+                                    </td>
+                                    <td>
+                                        @Html.TextBoxFor(model => model.NOCTM, new { id = "NOCTM_C", @class = "form-control kNumericTextBox" })
+                                    </td>
+                                    <td>
+                                        @Html.TextBoxFor(model => model.INSTRUH, new { id = "INSTRUH_C", @class = "form-control kNumericTextBox" })
+                                    </td>
+                                    <td>
+                                        @Html.TextBoxFor(model => model.INSTRUM, new { id = "INSTRUM_C", @class = "form-control kNumericTextBox" })
+                                    </td>
+                                    <td>
+                                        @Html.TextBoxFor(model => model.INSTORH, new { id = "INSTORH_C", @class = "form-control kNumericTextBox" })
+                                    </td>
+                                    <td>
+                                        @Html.TextBoxFor(model => model.INSTORM, new { id = "INSTORM_C", @class = "form-control kNumericTextBox" })
+                                    </td>
+                                    <td>
+                                        @Html.TextBoxFor(model => model.INTERH, new { id = "INTERH_C", @class = "form-control kNumericTextBox" })
+                                    </td>
+                                    <td>
+                                        @Html.TextBoxFor(model => model.INTERM, new { id = "INTERM_C", @class = "form-control kNumericTextBox" })
+                                    </td>
+                                    @*<td class="text-center">
+                                        @Html.TextBoxFor(model => model.DESC_ULT_VUELO, new { id = "DESC_ULT_VUELO_C", @class = "form-control" })
+                                    </td>*@
+                                    @*<td>
+                                        @Html.TextAreaFor(model => model.OBSERVACION, new { id = "OBSERVACION_AA", @class = "form-control custom-textarea" })
+                                    </td>*@
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            }
+            <div class="row">
+                <div class="col-sm-12 mt">
+                    <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaError"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <a id="btnEliminarHorasVueloConvalidacion" class="btn btn-danger btn-md pull-left">Eliminar</a>
+            <div class="btn-group">
+                <button type="submit" class="btn btn-primary btn-md" onclick="$('#EDITAR_HORAS_CONVALIDACION').submit()">Guardar</button>
+                <button id="cerrarEditar" type="button" class="btn btn-md" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    $(function () {
+        var aaaa = "@Model.DESC_ANO";
+        var mm = "@Model.ID_MES";
+
+        $("#DESC_ULT_VUELO_C").css("max-width", "150px").kendoDatePicker({
+            min: new Date(aaaa, parseInt(mm) - 1, 1),
+            max: new Date(aaaa, mm, 0)
+        });
+        
+        $("#DESC_ULT_VUELO_C").attr("readonly", true);
+
+        $("#HORAH_C, #HORAM_C, #NOCTH_C, #NOCTM_C").change(function (e) {
+            var HORAH = parseInt($("#HORAH_C").val()) || 0;
+            var HORAM = parseInt($("#HORAM_C").val()) || 0;
+
+            var T_HORAM = HORAM + HORAH * 60;
+
+            var NOCTH = parseInt($("#NOCTH_C").val()) || 0;
+            var NOCTM = parseInt($("#NOCTM_C").val()) || 0;
+
+            var T_NOCTM = NOCTM + NOCTH * 60;
+
+            var T_DIURM = T_HORAM - T_NOCTM;
+
+            var DIURH = 0;
+            var DIURM = 0;
+
+            if (T_DIURM > 59) {
+                DIURH = parseInt(T_DIURM / 60);
+                DIURM = parseInt(T_DIURM % 60);
+            } else {
+                DIURM = T_DIURM;
+            }
+
+            $("#DIURH_C").val(DIURH);
+            $("#DIURM_C").val(DIURM);
+        });
+
+        $("#EDITAR_HORAS_CONVALIDACION").submit(function (e) {
+            e.preventDefault();
+            $("#HORAH_C, #HORAM_C, #NOCTH_C, #NOCTM_C").change();
+            $.ajax({
+                dataType: "json",
+                url: "/HorasVuelo/GuardarHorasAnosAnteriores",
+                data: $(this).serialize(),
+                success: function (data) {
+                    if (!data.rpta) {
+                        errorAddModelo("divError", "ulListaError", data.errores);
+                    } else {
+                        $("#cerrarEditar").click();
+                        $("#MUESTRA_HORAS_VUELO").submit();
+                    }
+                }
+            });
+        });
+
+        $("#btnEliminarHorasVueloConvalidacion").click(function (e) {
+            e.preventDefault();
+            bootbox.confirm("<b>¿Esta seguro que desea eliminar el registro?. ¡Este procedimiento es irreversible!.</b>", function (res) {
+                if (res) {
+                    $.ajax({
+                        dataType: "json",
+                        url: "/HorasVuelo/EliminarHorasVuelo",
+                        data: { ID_HORA: $("#ID_HORA").val() },
+                        success: function (data) {
+                            if (!data.rpta) {
+                                errorAddModelo("divError", "ulListaError", data.errores);
+                            } else {
+                                $("#cerrarEditar").click();
+                                $("#MUESTRA_HORAS_VUELO").submit();
+                            }
+                        }
+                    });
+                }
+            });
+        });
+    });
+</script>

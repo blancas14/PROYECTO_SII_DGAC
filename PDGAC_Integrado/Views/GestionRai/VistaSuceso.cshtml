@@ -1,0 +1,87 @@
+﻿@model Entidades.T_GENM_DATOS_RAI
+
+@Html.HiddenFor(model => model.XID_DATOS_RAI)
+@Html.HiddenFor(model => model.XID_REPORTE_RAI)
+@Html.HiddenFor(model => model.ID_PERSONA_JURIDICA)
+
+
+<div class="panel panel-info boxes">
+    <div class="panel-heading">
+        <b><i class="fa fa-pencil-square-o"></i> Datos del Suceso </b>
+    </div>
+    <div class="panel-body">
+
+        <div class="col-sm-12 col-md-12">
+            <div class="row">
+                <div class="col-sm-6">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.FECHA_SUCESO, new { @class = "control-label fuente" })
+                        <p class="fuente">@(Model.FECHA_SUCESO.HasValue ? Model.FECHA_SUCESO.Value.ToString("dd/MM/yyyy") : string.Empty)</p>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.HORA_SUCESO, new { @class = "control-label fuente" })
+                        <p class="fuente">@Model.HORA_SUCESO</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-12 col-md-12">
+            <div class="row">
+                <div class="col-sm-6">
+                    <div class="form-group">
+                        <label class="control-label fuente">Descripción del Suceso</label>
+                        <p class="fuente">@Model.OBS_SUCESO</p>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="form-group">
+                        <label class="control-label fuente">Lugar de Ocurrencia</label>
+                        <p class="fuente">@(Model.FLG_OCURRENCIA ? Model.DESC_AERODROMO : Model.LUGAR_OCURRENCIA) </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-12 col-md-12" style="display:none;">
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="form-group">
+                        <label class="control-label fuente">Posible Categoría ADREP</label>
+                        @*<button class="btn btn-primary btn-xs" type="button" id="btnAgregarAdrep" title="Agregar Categoría ADREP"><span class="glyphicon glyphicon-plus"></span></button>*@
+                        @*<button class="btn btn-default btn-xs" type="button" id="btnCancelarAdrep" title="Cancelar Categoría ADREP"><span class="glyphicon glyphicon-ban-circle"></span></button>*@
+                        <button class="btn btn-primary btn-xs" type="button" id="btnGuardarAdrep" title="Agregar Categoría ADREP"><span class="glyphicon glyphicon-floppy-disk"></span></button>
+
+                        @Html.ListBoxFor(model => model.l_ID_TAXONOMIA_SUCESO, new SelectList(Model.l_T_MAE_TAXONOMIA_SUCESO, "ID_TAXONOMIA_SUCESO", "NOMBRE_COMPLETO"), new { @class = "form-control", placeholder = "POSIBLE CATEGORÍA ADREP" })
+                        <p></p>
+                        <p style="margin-left: 22px;"><strong>Categoría ADREP agregadas:</strong></p>
+                        <ul>
+                            @foreach (var item in Model.l_ID_TAXONOMIA_SUCESO)
+                            {
+                                <li class="fuente">
+                                    @item
+                                </li>
+                            }
+                        </ul>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+
+        <div class="row">
+            <div class="col-sm-12 col-md-12">
+                <div id="divErrorDatosSuceso" class="alert alert-warning alert-dismissible fuente" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaErrorDatosSuceso"></ul>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

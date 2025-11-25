@@ -1,0 +1,288 @@
+﻿@using Entidades;
+@model Entidades.T_GENM_PERSONA_JURIDICA
+@Html.HiddenFor(model => model.ID_PERSONA_JURIDICA, new { id = "ID_PERSONA_JURIDICA" })
+@Html.HiddenFor(model => model.ID_USUARIO_REG)
+@Html.HiddenFor(model => model.ID_USUARIO_ACT)
+@Html.HiddenFor(model => model.FEC_ACT)
+@Html.HiddenFor(model => model.FEC_REG)
+@Html.HiddenFor(model => model.XPERSONAJURIDICA, new { id = "XPERSONAJURIDICA" })
+@Html.HiddenFor(model => model.XTIPO_USUARIO, new { id = "XTIPO_USUARIO" })
+@Html.HiddenFor(model => model.XPERSONAJURIDICA_DEPEN, new { id = "XPERSONAJURIDICA_DEPEN" })
+@*@Html.HiddenFor(model => model.XDEPARTAMENTO, new { id = "XDEPARTAMENTO" })
+    @Html.HiddenFor(model => model.XPROVINCIA, new { id = "XPROVINCIA" })
+    @Html.HiddenFor(model => model.XDISTRITO, new { id = "XDISTRITO" })
+*@
+<script src="~/Content/Scripts/Base/PersonaJuridicaCert/js_EditarPersonaJuridica.js"></script>
+<div class="row form-horizontal">
+    <div class="col-md-6">
+        <fieldset class="dhhBorder">
+            <legend class="dhhBorder"><strong>Datos Principales :</strong></legend>
+            <div class="col-md-12">
+                <div class="form-group">
+                    <label class="control-label col-md-3"> Situación Empresa:</label>
+                    <div class="col-md-3">
+                        @*<label><input type="checkbox" name="chbxRuc" id="chbxRuc" checked />&nbsp;Con Ruc</label>*@
+                        <label> @Html.CheckBoxFor(model => model.FLG_RUC)&nbsp;Con Ruc</label>
+                    </div>
+                    <div class="col-md-4">
+                        @Html.TextBoxFor(model => model.RUC, new { @class = "form-control input-sm", placeholder = "Ingrese el RUC", maxlength = "11", @data_valid = "num" })
+                        @Html.ValidationMessageFor(model => model.RUC)
+                    </div>
+                    <div class="col-md-1">
+                        <button id="btnCancelarPorRuc" type="button" class="btn btn-default btn-sm" data-toggle="tooltip" data-placement="bottom" title="Limpiar Campos"><span class="glyphicon glyphicon-repeat"></span></button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12">
+                <div class="form-group">
+                    <label class="control-label col-md-3"> Razon Social:</label>
+                    <div class="col-md-9">
+                        @Html.TextBoxFor(model => model.RAZON_SOCIAL, new { @class = "form-control input-sm", @readonly = "readonly" })
+                        @Html.ValidationMessageFor(model => model.RAZON_SOCIAL)
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12">
+                <div class="form-group">
+                    <label class="control-label col-md-3"> Nombre Comercial:</label>
+                    <div class="col-md-9">
+                        @Html.TextBoxFor(model => model.NOMBRE_COMERCIAL, new { @class = "form-control input-sm" })
+                        @Html.ValidationMessageFor(model => model.NOMBRE_COMERCIAL)
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12">
+                <div class="form-group">
+                    <label class="control-label col-md-3"> Tipo de Contribuyente:</label>
+                    <div class="col-md-9">
+                        @Html.TextBoxFor(model => model.TIPO_CONTRIBUYENTE, new { @class = "form-control input-sm", @readonly = "readonly" })
+                        @Html.ValidationMessageFor(model => model.TIPO_CONTRIBUYENTE)
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12">
+                <div class="form-group">
+                    <label class="control-label col-md-3"> Actividad Económica:</label>
+                    <div class="col-md-9">
+                        @Html.TextBoxFor(model => model.ACTIVIDAD_ECONIMICA, new { @class = "form-control input-sm", @readonly = "readonly" })
+                        @Html.ValidationMessageFor(model => model.ACTIVIDAD_ECONIMICA)
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12">
+                <div class="form-group">
+                    <label class="control-label col-md-3"> Estado:</label>
+                    <div class="col-md-5">
+                        @Html.TextBoxFor(model => model.DESC_ESTADO, new { @class = "form-control input-sm", @readonly = "readonly" })
+                        @Html.ValidationMessageFor(model => model.DESC_ESTADO)
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12">
+                <div class="form-group">
+                    <label class="control-label col-md-3"> Condicion:</label>
+                    <div class="col-md-5">
+                        @Html.TextBoxFor(model => model.DESC_CONDICION, new { @class = "form-control input-sm", @readonly = "readonly" })
+                        @Html.ValidationMessageFor(model => model.DESC_CONDICION)
+                    </div>
+                </div>
+            </div>
+        </fieldset>
+    </div>
+    <div class="col-md-6">
+        <fieldset class="dhhBorder">
+            <legend class="dhhBorder"><strong>Ubicación / Orientación:</strong></legend>
+            @{
+                List<SelectListItem> listItems = new List<SelectListItem>();
+                listItems.Add(new SelectListItem
+                {
+                    Text = "NACIONAL",
+                    Value = "1",
+                    Selected = true
+                });
+                listItems.Add(new SelectListItem
+                {
+                    Text = "INTERNACIONAL",
+                    Value = "0"
+
+                });
+            }
+            <div class="col-md-12">
+                <div class="form-group">
+                    <label class="control-label col-md-3"> Nacionalidad:</label>
+                    <div class="col-md-5">
+                        @if (Model.XTIPO_USUARIO.Equals("DGAC"))
+                        {
+                            @Html.DropDownListFor(model => model.XFLG_NACIONALIDAD , listItems, new { @class = "form-control input-sm KendoCombo ", @id = "XFLG_NACIONALIDAD" })
+                        }
+                        else
+                        {
+                            @Html.DropDownListFor(model => model.XFLG_NACIONALIDAD , listItems, new { @class = "form-control input-sm KendoCombo", @id = "XFLG_NACIONALIDAD", @disabled = "disabled" })
+                        }
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12" id="origen">
+                <div class="form-group">
+                    <label class="control-label col-md-3"> Pais Origen:</label>
+                    <div class="col-md-6">
+                        @Html.DropDownListFor(model => model.XPAIS_ORIGEN , new SelectList((List<T_GENM_PAIS>)ViewBag.ListaPaisOrigen, "XPAIS_ORIGEN", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control input-sm KendoCombo" })
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12">
+                <div class="form-group">
+                    <label class="control-label col-md-3"> Departamento:</label>
+                    <div class="col-md-5">
+                        @Html.TextBoxFor(model => model.DESC_DEPARTAMENTO, new { @class = "form-control input-sm", @readonly = "readonly", @id = "DESC_DEPARTAMENTO" })
+                        @Html.DropDownListFor(model => model.XDEPARTAMENTO, new SelectList((List<T_GENM_DEPARTAMENTO>)ViewBag.ListaDepartamento, "XDEPARTAMENTO", "DESCRIPCION"), "", new { @id = "XDEPARTAMENTO", @placeholder = "[DEPARTAMENTO]" })
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12">
+                <div class="form-group">
+                    <label class="control-label col-md-3"> Provincia:</label>
+                    <div class="col-md-5">
+                        @Html.TextBoxFor(model => model.DESC_PROVINCIA, new { @class = "form-control input-sm", @readonly = "readonly", @id = "DESC_PROVINCIA" })
+                        @Html.DropDownListFor(model => model.XPROVINCIA, new SelectList(ViewBag.ListaProvincia, "XPROVINCIA", "DESCRIPCION"), "", new { @class = "form-control ", @id = "XPROVINCIA", @placeholder = "[PROVINCIA]" })
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12">
+                <div class="form-group">
+                    <label class="control-label col-md-3"> Distrito:</label>
+                    <div class="col-md-5">
+                        @Html.TextBoxFor(model => model.DESC_DISTRITO, new { @class = "form-control input-sm", @readonly = "readonly", @id = "DESC_DISTRITO" })
+                        @Html.DropDownListFor(model => model.XDISTRITO, new SelectList(ViewBag.ListaDistrito, "XDISTRITO", "DESCRIPCION"), "", new { @class = "form-control", @id = "XDISTRITO", @placeholder = "[DISTRITO]" })
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12">
+                <div class="form-group">
+                    <label class="control-label col-md-3"> Domicilio Legal:</label>
+                    <div class="col-md-9">
+                        @Html.TextBoxFor(model => model.DIRECCION, new { @class = "form-control input-sm", @readonly = "readonly", @id = "DIRECCIONPJ" })
+                        @Html.ValidationMessageFor(model => model.DIRECCION)
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12">
+                <div class="form-group">
+                    <label class="control-label col-md-3"> Direción Alternativa:</label>
+                    <div class="col-md-9">
+                        @Html.TextBoxFor(model => model.DIRECCION_ALTERNATIVA, new { @class = "form-control input-sm", @maxlegth = 200 })
+                        @Html.ValidationMessageFor(model => model.DIRECCION_ALTERNATIVA)
+                    </div>
+                </div>
+            </div>
+        </fieldset>
+    </div>
+</div>
+<div class="row form-horizontal">
+    <div class="col-md-6">
+        <fieldset class="dhhBorder">
+            <legend class="dhhBorder"><strong>Datos Adicionales :</strong></legend>
+            <div class="col-md-12">
+                <div class="form-group">
+                    <label class="control-label col-md-3 col-xs-12" style="text-align:left;">Teléfono(1) / Teléfono(2):</label>
+                    <div class="col-md-4 col-xs-5">
+                        @Html.TextBoxFor(model => model.TELEFONO1, new { @class = "form-control input-sm", placeholder = "Ingrese Teléfono", @onkeypress = "return campoNumero(event)", @maxlength = 9 })
+                        @Html.ValidationMessageFor(model => model.TELEFONO1)
+                    </div>
+                    <div class="col-md-1 col-xs-2">
+                        /
+                    </div>
+                    <div class="col-md-4 col-xs-5">
+                        @Html.TextBoxFor(model => model.TELEFONO2, new { @class = "form-control input-sm", placeholder = "Ingrese Teléfono", @onkeypress = "return campoNumero(event)", @maxlength = 9 })
+                        @Html.ValidationMessageFor(model => model.TELEFONO2)
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12">
+                <div class="form-group">
+                    <label class="control-label col-md-3"> Email:</label>
+                    <div class="col-md-9">
+                        @Html.TextBoxFor(model => model.EMAIL, new { @class = "form-control input-sm", @type = "email", placeholder = "Ingrese E-Mail" })
+                        @Html.ValidationMessageFor(model => model.EMAIL)
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12">
+                <div class="form-group">
+                    <label class="control-label col-md-3"> Página Web:</label>
+                    <div class="col-md-9">
+                        @Html.TextBoxFor(model => model.PAGINA_WEB, new { @class = "form-control input-sm", @type = "url", placeholder = "Ingrese Pagina Web" })
+                        @Html.ValidationMessageFor(model => model.PAGINA_WEB)
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12">
+                <div class="form-group">
+                    <label class="control-label col-md-3">Código OACI:</label>
+                    <div class="col-md-9">
+                        @Html.TextBoxFor(model => model.CODIGO_OACI, new { @class = "form-control input-sm", placeholder = "Ingrese el código OACI en caso de operaciones comerciales" })
+                        @Html.ValidationMessageFor(model => model.CODIGO_OACI)
+                    </div>
+                </div>
+            </div>
+        </fieldset>
+    </div>
+    <div class="col-md-6" id="div_dependencia">
+        <fieldset class="dhhBorder">
+            <legend class="dhhBorder"><strong>Dependencia:</strong></legend>
+            <div class="col-md-12">
+                <div class="form-group">
+                    <div class="col-md-3">
+                    </div>
+                    <div class="col-md-9">
+                        @*<label class="control-label"><input type="checkbox" name="chbxDependencia" id="chbxDependencia"  />&nbsp; Presenta Dependencia?</label>*@
+                        <label> @Html.CheckBoxFor(model => model.FLG_DEPENDENCIA)&nbsp;Con Ruc</label>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12">
+                <div class="form-group">
+                    <label class="control-label col-md-3">Razon Social:</label>
+                    <div class="col-md-9">
+                        @*<input type="text" name="txtRazonSocialDep" id="txtRazonSocialDep" class="form-control input-sm" placeholder="Digite la Razon Social" />*@
+                        @Html.TextBoxFor(model => model.RAZON_SOCIAL_DEPEN, new { @class = "form-control input-sm", placeholder = "Razon Social" })
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12">
+                <div class="form-group">
+                    <label class="control-label col-md-3">RUC:</label>
+                    <div class="col-md-9">
+                        <label class="control-label" id="LBLRUC"></label>
+                    </div>
+                </div>
+            </div>
+        </fieldset>
+    </div>
+</div>
+<div class="row form-horizontal">
+    <div class="col-sm-4 col-md-4">
+        <div class="form-group">
+            @Html.LabelFor(model => model.FLG_ESTADO, new { @class = "col-md-3 control-label small" })
+            <div class="col-md-9">
+                @Html.CheckBoxFor(model => model.FLG_ESTADO)
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row form-horizontal">
+    <div class="col-sm-12 col-md-12">
+        <div id="divErrorPersonaJuridica" class="alert alert-warning alert-dismissible" style="display: none">
+            <strong>No se puede grabar</strong>
+            <ul id="ulListaErrorPersonaJuridica"></ul>
+        </div>
+    </div>
+</div>
+<p>
+    <button id="btnGrabarPersonaJuridica" type="button" class="btn btn-primary btn-sm">Guardar</button>
+    @if (Model.XTIPO_USUARIO.Equals("DGAC"))
+    {
+        @Html.ActionLink("< Cancelar", "Index", "PersonaJuridicaCert", null, new { @class = "btn btn-default btn-sm", @id = "BtnCancelarPersonaJuridica" })
+    }
+</p>
+

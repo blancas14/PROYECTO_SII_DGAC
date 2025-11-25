@@ -1,0 +1,261 @@
+﻿@using Entidades
+@model T_GENM_PLAN_VIGILANCIA_DS
+<br />
+<h4 class="text-center fw-semibold">
+    @Model.DES_CT
+</h4>
+<h4 class="text-center fw-semibold">
+    Mes: @Model.TOTAL_MES
+</h4>
+<h4 class="text-center fw-semibold">
+    Fecha del Reporte: @Model.XFECHA_LIMITE_MODIFICACION
+</h4>
+<br />
+<div class="row">
+    <input type="hidden" id="txtCumplido" value="@Model.TOTAL_CUMPLIDO"/>
+    <input type="hidden" id="txtNoCumplido" value="@Model.TOTAL_POR_CUMPLIR" />
+    <input type="hidden" id="txtNoProgramado" value="@Model.TOTAL_NO_PROGRAMADA" />
+    <input type="hidden" id="txtMeses" value="@Model.TOTAL_MES" />
+    <input type="hidden" id="txtMaxValor" value="@Model.MAX_VALOR" />
+    <input type="hidden" id="txtDescripcion" value="@Model.DES_CT" />
+
+    <div class="col-md-12">
+        <div class="table-responsive">
+            <table class="table table-bordered">
+                <thead>
+                    <tr style="background-color:#4F81BD">
+                        <th style="color:#FFFFFF">Nombres y Apellidos</th>
+                        <th style="color:#FFFFFF">Planificadas</th>
+                        <th style="color:#FFFFFF">Insp. Cumplidas</th>
+                        <th style="color:#FFFFFF">Insp. Por Cumplir</th>
+                        <th style="color:#FFFFFF">% Cumplida</th>
+                        <th style="color:#FFFFFF">%por cumplir</th>
+                        <th style="color:#FFFFFF">Insp. No Programadas</th>
+                        <th style="color:#FFFFFF">Plan.cumplidas + No prog</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @{ 
+                        int fila = 0;
+                        string color_fila = "";
+                    }
+
+                    @foreach (var item in Model.l_BEGrafico)
+                    {
+                        ++fila;
+                        color_fila = (fila % 2) == 0 ? "#DCE6F1" : "#B8CCE4";
+                        <tr style="background-color:@color_fila">
+                            <td>@item.NOMBRE_INSPECTOR</td>
+                            <td>@item.PLANIFICADA</td>
+                            <td>@item.CUMPLIDO</td>
+                            <td>@item.POR_CUMPLIR</td>
+                            <td>@item.PORCENTAJE_CUMPLIDO</td>
+                            <td>@item.PORCENTAJE_POR_CUMPLIR</td>
+                            <td>@item.NO_PROGRAMADO</td>
+                            <td>@item.PLANIFI_NO_PROGRAMADO</td>
+                        </tr>
+                    }
+                    <tr style="background-color:#4F81BD">
+                        <th style="color:#FFFFFF">Total</th>
+                        <th style="color:#FFFFFF">@Model.PLANIFICADO_TOTAL</th>
+                        <th style="color:#FFFFFF">@Model.CUMPLIDO_TOTAL</th>
+                        <th style="color:#FFFFFF">@Model.POR_CUMPLIR_TOTAL</th>
+                        <th style="color:#FFFFFF">@Model.PORC_PLANIFICADA_CUMPLIDO</th>
+                        <th style="color:#FFFFFF">@Model.PORC_PLANIFICADA_POR_CUMPLIR</th>
+                        <th style="color:#FFFFFF">@Model.NO_PROGRAMADAS_TOTAL</th>
+                        <th style="color:#FFFFFF">@Model.CUMPLIDO_NO_PROGRAMADAS_TOTAL</th>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-5">
+            <div class="col-md-12">
+                <div class="table-responsive">
+                    <table class="table table-bordered">
+                        <tbody>
+                            <tr>
+                                <th style="background-color:#4F81BD ; color:#FFFFFF"># Inspec. con disccrepancias</th>
+                                <th style="background-color:#DCE6F1">@Model.TOTAL_INSP_CON_DIS</th>
+                            </tr>
+                            <tr>
+                                <th style="background-color:#4F81BD ; color:#FFFFFF"># Inspec. sin disccrepancias</th>
+                                <th style="background-color:#DCE6F1">@Model.TOTAL_INSP_SIN_DIS</th>
+                            </tr>
+                            <tr>
+                                <th style="background-color:#4F81BD ; color:#FFFFFF">% Inspec. con disccrepancias</th>
+                                <th style="background-color:#DCE6F1">@Model.PORC_INSP_CON_DIS</th>
+                            </tr>
+                            <tr>
+                                <th style="background-color:#4F81BD ; color:#FFFFFF">% Inspec. sin disccrepancias</th>
+                                <th style="background-color:#DCE6F1">@Model.PORC_INSP_SIN_DIS</th>
+                            </tr>
+                        </tbody>                        
+                    </table>
+
+                </div>
+            </div>
+            <div class="col-md-12">
+                <div class="table-responsive">
+                    <table class="table table-bordered">
+                        <tbody>
+                            <tr>
+                                <th style="background-color:#4F81BD ; color:#FFFFFF">Insp. Cumplidas</th>
+                                <th style="background-color:#DCE6F1">@Model.CUMPLIDO_TOTAL</th>
+                            </tr>
+                            <tr>
+                                <th style="background-color:#4F81BD ; color:#FFFFFF">Insp. Por Cumplir</th>
+                                <th style="background-color:#DCE6F1">@Model.POR_CUMPLIR_TOTAL</th>
+                            </tr>
+                            <tr>
+                                <th style="background-color:#4F81BD ; color:#FFFFFF">Insp. No Programadas</th>
+                                <th style="background-color:#DCE6F1">@Model.NO_PROGRAMADAS_TOTAL</th>
+                            </tr>
+                            <tr>
+                                <th style="background-color:#4F81BD ; color:#FFFFFF">Plan.cumplidas +No prog</th>
+                                <th style="background-color:#DCE6F1">@Model.CUMPLIDO_NO_PROGRAMADAS_TOTAL</th>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+            </div>
+            <div class="col-md-12" align="center">
+                <div id="chart" style="height: 300px;"></div>
+            </div>
+        </div>
+
+        <div class="col-md-7" align="center">
+            <div class="row">                
+                    <div class="col-md-4" id="apartado1">
+                        <p class="parrafo1"><b># Inspecciones Planificadas</b></p>
+                        <p class="valor1"><b>@Model.PLANIFICADO_TOTAL</b></p>
+                    </div>
+                    <div class="col-md-4" id="apartado1">
+                        <p class="parrafo2"><b># Inspecciones Planif. cumplidas</b></p>
+                        <p class="valor2"><b>@Model.CUMPLIDO_TOTAL</b></p>
+                    </div>
+                    <div class="col-md-4" id="apartado1">
+                        <p class="parrafo3"><b> # Inspecciones por cumplir</b></p>
+                        <p class="valor3"><b>@Model.POR_CUMPLIR_TOTAL</b></p>
+                    </div>                
+            </div>
+            
+            <div class="row">
+                <div class="col-md-4" id="apartado1">
+                    <div class="form-group">
+                        <p class="parrafo1"><b># Inspecciones No programadas</b></p>
+                        <p class="valor1"><b>@Model.NO_PROGRAMADAS_TOTAL</b></p>
+                    </div>
+                    
+                </div>                
+                <div class="col-md-4" id="apartado1">
+                    <div class="form-group">
+                        <p class="parrafo1"><b>% Inspec. Planif . cumplidas</b></p>
+                        <p class="valor1"><b>@Model.PORC_PLANIFICADA_CUMPLIDO</b></p>
+                    </div>
+                </div>
+                <div class="col-md-4" id="apartado2">
+                    <div class="form-group">
+                        <p class="parrafo5"><b>% Inspec. planificadas por cumplir </b></p>
+                        <p class="valor5"><b>@Model.PORC_PLANIFICADA_POR_CUMPLIR</b></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-4" id="apartado3">
+                    <div class="form-group">
+                        <p class="parrafo7"><b># Inspec. Planificadas Cumplidas + No program</b></p>
+                        <p class="valor7"><b>@Model.CUMPLIDO_NO_PROGRAMADAS_TOTAL</b></p>
+                    </div>
+
+                </div>
+                <div class="col-md-4" id="apartado1">
+                    <div class="form-group">
+                        <p class="parrafo8"><b><span class="color1"># Inspecciones con discrepancias</span> / <span class="color2">sin discrepancias</span></b></p>
+                        <p class="valor8"><b><span class="color1">@Model.TOTAL_INSP_CON_DIS</span> / <span class="color2">@Model.TOTAL_INSP_SIN_DIS</span></b></p>
+                    </div>
+                </div>
+                <div class="col-md-4" id="apartado1">
+                    <div class="form-group">
+                        <p class="parrafo8"><b><span class="color1">% Inspecciones con discrepancias</span> / <span class="color2">sin discrepancias</span></b></p>
+                        <p class="valor8"><b><span class="color1">@Model.PORC_INSP_CON_DIS</span> / <span class="color2">@Model.PORC_INSP_SIN_DIS</span></b></p>
+                    </div>
+                </div>
+            </div>
+            
+            
+        </div>
+    </div>
+
+</div>
+
+<script>
+    
+    $(document).ready(function () {
+        var total_meses = $("#txtMeses").val();
+        var total_cumplido = $("#txtCumplido").val();
+        var total_no_cumplido = $("#txtNoCumplido").val();
+        var total_no_programado = $("#txtNoProgramado").val();
+        var max_valor = $("#txtMaxValor").val();
+        var titulo = $("#txtDescripcion").val();
+
+        var serieTotalMes = "[" + total_meses + "]";
+        var serieTotalCumplido = "[" + total_cumplido + "]";        
+        var serieTotalNoCumplido = "[" + total_no_cumplido + "]";
+        var serieTotalNoProgramado = "[" + total_no_programado + "]";
+
+        var dataSerieTotalMes = JSON.parse(serieTotalMes);
+        var dataSerieTotalCumplido = JSON.parse(serieTotalCumplido);
+        var dataSerieNoTotalCumplido = JSON.parse(serieTotalNoCumplido);
+        var dataSerieNoProgramado = JSON.parse(serieTotalNoProgramado);
+
+        $("#chart").kendoChart({
+            title: {
+                text: titulo,
+                background: "#4F81BD",
+                color: "#FFFFFF"
+            },
+            legend: {
+                position: "bottom"
+            },
+            seriesDefaults: {
+                type: "column"
+            },
+            series: [{
+                name: "Insp. Cumplidas",
+                data: dataSerieTotalCumplido
+            }, {
+                name: "Insp. Por Cumplir",
+                data: dataSerieNoTotalCumplido
+            }, {
+                name: "Insp. No Programadas",
+                data: dataSerieNoProgramado
+            }],
+            valueAxis: {
+                min: 0,
+                max: max_valor,
+                line: {
+                    visible: false
+                }
+            },
+            categoryAxis: {
+                categories: dataSerieTotalMes,
+                majorGridLines: {
+                    visible: false
+                }
+            },
+            seriesColors: ["#77933C", "#CC9900", "#4F81BD"],
+            tooltip: {
+                visible: true,
+                format: "{0}"
+            }
+        });
+
+    });
+    
+</script>

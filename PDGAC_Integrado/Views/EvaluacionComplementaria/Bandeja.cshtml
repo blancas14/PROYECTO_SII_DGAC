@@ -1,0 +1,195 @@
+﻿@using Entidades
+@model T_GENM_PROGRAMACION_IDE
+
+<link href="~/Content/EstiloLicencia.css" rel="stylesheet" />
+<script src="~/Content/Scripts/Base/EvaluacionComplementaria/js_Bandeja.js"></script>
+
+<style>
+    .evaluacionProgramada {
+        font-weight: bold;
+        background-color: #D8F781;
+    }
+
+    .evaluacionNoCumplida {
+        font-weight: bold;
+        background-color: #FE2E2E;
+    }
+
+    .evaluacionCumplida {
+        font-weight: bold;
+        background-color: #20B2AA;
+    }
+
+    .evaluacionCancelada {
+        font-weight: bold;
+        background-color: #FFE933;
+    }
+
+    thead th{
+        font-weight:bold !important;
+        text-align:center !important;
+    }
+
+    .k-state-selected {
+        font-weight: bold;
+        color: #092cf5;
+        font-style: oblique;
+    }
+
+</style>
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            <i class="fa fa-bars"></i> Evaluaciones
+        </h3>
+    </div>
+    <div class="panel-body">
+        @using (Html.BeginForm("BusquedaEvaluacion"))
+        {
+            @Html.HiddenFor(model => model.ID_PERSONA_JURIDICA)
+            @Html.HiddenFor(model => model.ID_USUARIO_EVAL)
+            <div class="form-horizontal">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder">Criterios de Búsqueda</legend>
+                    <div class="row">
+                        <div class="col-sm-3">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.FECHA_INICIO, new { @class = "col-sm-4 control-label" })
+                                <div class="col-sm-8">
+                                    @Html.TextBoxFor(model => model.FECHA_INICIO, new { @class = "form-control", @style = "width:100%", @autocomplete = "off" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-3">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.FECHA_FIN, new { @class = "col-sm-4 control-label" })
+                                <div class="col-sm-8">
+                                    @Html.TextBoxFor(model => model.FECHA_FIN, new { @class = "form-control", @style = "width:100%", @autocomplete = "off" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.ID_LISTA_VERIFICACION_DSA, new { @class = "col-sm-4 control-label" })
+                                <div class="col-sm-8">
+                                    @Html.DropDownListFor(model => model.ID_LISTA_VERIFICACION_DSA, new SelectList(Model.l_T_GENM_LISTA_VERIFICACION, "ID_LISTA_VERIFICACION_DSA", "DESCRIPCION"), "", new { @class = "form-control", @id = "ID_LISTA_VERIFICACION" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <input type="hidden" id="txtIdPersonaNatural" name="txtIdPersonaNatural">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.NOMBRE_INSTRUCTOR, new { @class = "col-sm-4 control-label" })
+                                <div class="col-sm-8">
+                                    @Html.TextBoxFor(model => model.NOMBRE_INSTRUCTOR, new { @class = "form-control", placeholder = "Ingrese Nombre", autocomplete = "off" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.ID_INSPECTOR, new { @class = "col-sm-4 control-label" })
+                                <div class="col-sm-8">
+                                    @Html.DropDownListFor(model => model.ID_INSPECTOR, new SelectList(Model.l_T_GENM_INSPECTOR, "ID_INSPECTOR", "XNOMBRECOMPLETO"), "", new { @class = "form-control", @id = "ID_INSPECTORES"  })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.ID_TIPO_CHEQUEO, new { @class = "col-sm-4 control-label" })
+                                <div class="col-sm-8">
+                                    @Html.DropDownListFor(model => model.ID_TIPO_CHEQUEO, new SelectList(Model.l_T_MAE_TIPO_CHEQUEO, "ID_TIPO_CHEQUEO", "DESCRIPCION"), "", new { @class = "form-control", @id = "ID_TIPO_CHEQUEOS" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.ID_ESTADO_PROGRAMACION, new { @class = "col-sm-4 control-label" })
+                                <div class="col-sm-8">
+                                    @Html.DropDownListFor(model => model.ID_ESTADO_PROGRAMACION, new SelectList(Model.l_T_MAE_ESTADO_EVALUACION_IDE, "ID_ESTADO_EVALUACION_IDE", "DESCRIPCION"), "", new { @class = "form-control" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <div class="col-sm-offset-4 col-sm-8">
+                                    <button type="submit" class="btn"><i class="fa fa-search"></i> Buscar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+
+            <div class="col-sm-12 col-md-12">
+                <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaError"></ul>
+                </div>
+            </div>
+
+        }
+
+        <fieldset class="dhhBorder">
+            <legend class="dhhBorder">Acciones</legend>
+            <button type="button" class="btn btn-primary" id="btnRegProgramacion"><i class="fa fa-plus"></i> Registrar Programación</button>
+            <button type="button" class="btn btn-primary" id="btnEditarProgramacion"><i class="fa fa-pencil"></i> Modificar Programación</button>
+            @*<button type="button" class="btn btn-primary" id="btnVerEvaluacion"><i class="fa fa-pencil-square-o"></i> Registrar Evaluación</button>*@
+            <button type="button" class="btn btn-primary" id="btnRegEvaluacion"><i class="fa fa-pencil-square-o"></i> Registrar Evaluación</button>
+            <button type="button" class="btn btn-success" id="btnRptEvaluacion"><i class="fa fa-file-excel-o"></i> Reporte Evaluación</button>
+            <button type="button" class="btn btn-danger" id="btnDeleteEval"><i class="fa fa-trash"></i> Cancelar Evaluación</button>
+            <button type="button" class="btn pull-right" id="btnRepeat"><i class="fa fa-repeat"></i></button>
+        </fieldset>
+
+
+
+        <div id="ajaxDiv"></div>
+        <br />
+
+
+        <fieldset class="dhhBorder">
+            <legend class="dhhBorder"><strong>Leyenda</strong></legend>
+            <div class="row">
+
+                <div class="col-sm-12 col-md-12">
+                    <div class="col-sm-3 col-md-3">
+                        <div class="form-group">
+                            <div class="col-xs-2" style="background-color: #D8F781; width: 40px; height: 30px"></div>
+                            <label class="col-xs-10 control-label" style="font-size:17px">Evaluacion Programada</label>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-3 col-md-3">
+                        <div class="form-group">
+                            <div class="col-xs-2" style="background-color: #FE2E2E; width: 40px; height: 30px"></div>
+                            <label class="col-xs-10 control-label" style="font-size:17px">Evaluación No Cumplida</label>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-3 col-md-3">
+                        <div class="form-group">
+                            <div class="col-xs-2" style="background-color: #20B2AA; width: 40px; height: 30px"></div>
+                            <label class="col-xs-10 control-label" style="font-size:17px">Evaluación Cumplida</label>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-3 col-md-3">
+                        <div class="form-group">
+                            <div class="col-xs-2" style="background-color: #FFE933; width: 40px; height: 30px"></div>
+                            <label class="col-xs-10 control-label" style="font-size:17px">Evaluación Cancelada</label>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </fieldset>
+
+    </div>
+</div>

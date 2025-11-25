@@ -1,0 +1,96 @@
+﻿@using Entidades;
+@model Entidades.T_GENM_FILE_AERODROMO
+
+
+<script src="~/Content/Scripts/Base/Aerodromo/js_FileAerodromo.js" type="text/javascript"></script>
+
+<style>
+    div.file-footer-buttons{
+        display:none !important;
+    }
+</style>
+
+<div class="modal-dialog">
+    <div class="modal-content">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="Prueba13">
+                <strong>
+                    @if (Model.XID_FILE_AERODROMO.Trim().Equals(string.Empty))
+                    { <text>Nuevo Documento</text> }
+                    else
+                    { <text>Editar Doumento</text> }
+                </strong>
+            </h4>
+        </div>
+        @using (Html.BeginForm("FILE_AERODROMO"))
+        {
+            @Html.HiddenFor(model => model.XID_FILE_AERODROMO, new { id = "XID_FILE_AERODROMO" })
+            @Html.HiddenFor(model => model.XID_AERODROMO, new { id = "XID_AERODROMO" })
+            @Html.HiddenFor(model => model.TIPO_FILE, new { id = "TIPO_FILE" })
+
+            <div class="modal-body">
+                <form class="form-horizontal">
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder"><strong>Datos Generales:</strong></legend>
+
+                        <div class="form-horizontal">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <div class="col-md-12 col-xs-12">
+                                            <span><label class="control-label">Documento:</label></span>
+                                            <input id="avatar_foto" name="avatar_foto" type="file">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <div class="col-md-12 col-xs-12">
+                                            <span>@Html.LabelFor(model => model.DESCRIPCION, new { @class = "control-label" })</span>
+                                            @Html.TextAreaFor(model => model.DESCRIPCION, new { @class = "form-control", placeholder = "Ingrese la descripción", @rows = 5, @minlength = "3", @maxlength = "200" ,@id="TXA_DESCRIPCION"})
+                                            <span class="pull-right control-label" id="chars_ES"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                @if (!Model.XID_FILE_AERODROMO.Trim().Equals(string.Empty))
+                                {
+                                    <div class="col-md-12 pull-right">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.FLG_ESTADO, new { @class = "col-md-3 col-xs-4 control-label" })
+                                            <div class="col-md-3 col-xs-6">
+                                                @Html.CheckBoxFor(model => model.FLG_ESTADO)
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+
+                            </div>
+
+                        </div>
+
+                    </fieldset>
+
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div id="divErrorFile" class="alert alert-warning alert-dismissible" style="display: none">
+                                <strong>No se puede grabar</strong>
+                                <ul id="ulListaErrorFile"></ul>
+                            </div>
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+            <div class="modal-footer">
+                <div class="pull-right">
+                    <button type="button" id="btnSaveFile" class="btn btn-primary"><i class="fa fa-save"></i>Guardar</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa fa-close"></i>Cerrar</button>
+                </div>
+            </div>
+        }
+    </div>
+</div>

@@ -1,0 +1,341 @@
+﻿@using Entidades;
+
+
+<div  class="modal-dialog modal-lg">
+    <div class="modal-content" id="modalListaInspecciones">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title"><strong>Listado de Inspecciones</strong></h4>
+        </div>
+
+        <div class="modal-body">
+            @Html.Hidden("txtAeronave", @ViewData["XAERONAVEPA_"], new { @class = "form-control", @readonly = "readonly" })
+            @Html.Hidden("txtContaregistro", @ViewData["XCONTAREGISTRO_"], new { @class = "form-control", @readonly = "readonly" })
+            @Html.Hidden("txtEstadoInspeccion", @ViewData["XESTADOINS_"], new { @class = "form-control", @readonly = "readonly" })
+            @Html.Hidden("txtAsiginspectores", @ViewData["XASIINSPECTS_"], new { @class = "form-control", @readonly = "readonly" })
+            @Html.Hidden("txtAeronavepabandeja", @ViewData["XAERONAVEBANDEJAPA_"], new { @class = "form-control", @readonly = "readonly" })
+            @Html.Hidden("txtPersonaJuridica", @ViewData["XPERSONAJURIDICA_"], new { @class = "form-control", @readonly = "readonly" })
+
+            @Html.Hidden("txtInspectoresx", @ViewData["XINSPECTORES_"], new { @class = "form-control", @readonly = "readonly" })
+            
+            
+
+            <fieldset class="dhhBorder">
+                            
+
+                <legend class="dhhBorder"><strong>Datos de la Aeronave</strong></legend>
+
+                <div class="row">
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="MATRICULA">MATRÍCULA:</label>
+                                    <div class="col-xs-8 control-label"> @ViewData["XMATRICULA_"]</div>
+
+                                </div>
+                            </div>
+
+
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="PROPIETARIO">PROPIETARIO:</label>
+                                    <div class="col-xs-8 control-label" > @ViewData["XRAZONSOCIAL_"]</div>
+
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="SERIE">NÚMERO DE SERIE:</label>
+                                    <div class="col-xs-8 control-label" > @ViewData["XNUMEROSERIE_"]</div>
+
+                                </div>
+                            </div>
+
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="FABRIMODEL">FABRICANTE Y MODELO:</label>
+                                    <div class="col-xs-8 control-label" > @ViewData["XFABRIMODEL_"]</div>
+
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            </fieldset>
+
+            <div class="row">
+                <div class="col-md-12">
+
+                    <button type="button" id="addNewAsigInspeccion" class="btn btn-primary btn-sm "
+                            data-url="@Url.Action("DatosInspecciones", "ConsultaBandejaInspectorPA", new { })"
+                            data-div="divModalDataInspec" data-contenedor="contenedorModalDataInspec">
+                        Registrar Datos de la Inspección
+                    </button>
+
+                    <button type="button" id="verDatosInspeccion" class="btn btn-primary btn-sm verDatosInspeccion"
+                            data-url="@Url.Action("DatosInspecciones", "ConsultaBandejaInspectorPA", new { })"
+                            data-div="divModalDataInspec" data-contenedor="contenedorModalDataInspec">
+                        Visualizar Datos de la Inspección
+                    </button>
+
+                    <div id="gridListaInspecciones">
+
+                    </div>
+                </div>
+            </div>
+
+            <br />
+            
+
+            
+        </div>
+
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button type="button" class="btn btn-default btn-sm " data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+<div id="contenedorModalDataInspec" class="modal fade in">
+    <div id="divModalDataInspec"> </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+
+        cargarGridListaInspecciones();
+
+       
+
+    });
+
+    $("#verDatosInspeccion").click(function () {
+        //alert(00);
+        /*
+        var dataDetalles = $("#gridListaInspecciones").data("kendoGrid");
+        var itemData = dataDetalles.dataItem(dataDetalles.select());
+        if (itemData != null) {
+            console.log(itemData.INFORME);
+            var informe = $("#INFORME").val(itemData.INFORME);
+            alert(informe);
+         */
+       
+
+        var dataDetalle = $("#gridListaInspecciones").data("kendoGrid");
+        var itemData = dataDetalle.dataItem(dataDetalle.select());
+
+        if (itemData != null) {
+
+        //if (cont > 0) {
+
+            var entityGrid = $("#gridListaInspecciones").data("kendoGrid");
+            var selectedItem = entityGrid.dataItem(entityGrid.select());
+
+            var XDATOSINSPECCIONPA = selectedItem.XDATOSINSPECCIONPA;
+
+            console.log(XDATOSINSPECCIONPA);
+
+            var estadoinsp = $('#txtEstadoInspeccion').val();
+            var inspector = $('#txtAsiginspectores').val();
+
+        
+
+            var url = $(this).attr('data-url') + '?XDATOINSPECCIONES=' + XDATOSINSPECCIONPA + '&XESTADO=' + estadoinsp + '&XASIGNACION=' + inspector;
+            var divModal = $(this).attr('data-div');
+            var divContenedor = $(this).attr('data-contenedor');
+
+            var seccionModal = ".seccionModal";
+            var seccionContenedor = ".contenedor";
+
+            if (divModal) {
+                seccionModal = "#" + divModal;
+            }
+
+            if (divContenedor) {
+                seccionContenedor = "#" + divContenedor;
+            }
+
+            $.ajax({
+                url: url,
+                beforeSend: function () {
+                    bloquoteObject();
+                },
+                success: function (data) {
+                    desbloqObject();
+                    $(seccionModal).html(data);
+                    $(seccionContenedor).modal('show');
+                }
+            });
+        }
+        else {
+            bootbox.alert("Seleccione un registro de la tabla");
+        }
+        
+       
+
+    });
+
+
+
+    $("#addNewAsigInspeccion").click(function () {
+       
+        var estadoinsp = $('#txtEstadoInspeccion').val();
+        var inspector = $('#txtAsiginspectores').val();
+        
+
+        var url = $(this).attr('data-url') + '?XESTADO=' + estadoinsp + '&XASIGNACION=' + inspector;
+        var divModal = $(this).attr('data-div');
+        var divContenedor = $(this).attr('data-contenedor');
+
+        var seccionModal = ".seccionModal";
+        var seccionContenedor = ".contenedor";
+
+        if (divModal) {
+            seccionModal = "#" + divModal;
+        }
+
+        if (divContenedor) {
+            seccionContenedor = "#" + divContenedor;
+        }
+
+        $.ajax({
+            url: url,
+            beforeSend: function () {
+                bloquoteObject();
+            },
+            success: function (data) {
+                desbloqObject();
+                $(seccionModal).html(data);
+                $(seccionContenedor).modal('show');
+            }
+        });
+      
+            
+
+
+
+        
+       
+    });
+
+    function cargarGridListaInspecciones() {
+        $("#gridListaInspecciones").html('');
+
+
+      
+
+        $.ajax({
+            datatype: 'json',
+            url: '/ConsultaBandejaInspectorPA/ListarDatosInspecciones',
+            type: 'POST',
+            contentType: "application/json",
+            data: JSON.stringify({ objContaregistro: $('#txtContaregistro').val() }),
+            beforeSend: function () {
+                bloquoteObject();
+            },
+            success: function (JsonResponse) {
+                //console.log(JsonResponse);
+
+                var dataSource = new kendo.data.DataSource({
+                    batch: true,
+                    pageSize: 20,
+                    data: JsonResponse.l_GENM_DATOS_INSPECCION
+                });
+
+                //$('#gridConsultaInspector').data("kendoGrid").destroy();
+                //$('#gridConsultaInspector').empty();
+
+
+                var grid = $("#gridListaInspecciones").kendoGrid({
+
+                    dataSource: dataSource,
+                    //change: onChange,
+                    sortable: true,
+                    pageable: true,
+                    resizable: true,
+                    selectable: "multiple",
+                    //height: 300,
+                    columns: [
+                        {
+                            field: "XCOUNT",
+                            width: 70,
+                            title: "NRO"                            
+                        }, {
+                            field: "XDATOSINSPECCIONPA",
+                            width: 90,
+                            title: "ID_DATOS_INSPECCION_PA",
+                            hidden: true
+                        }, {
+                            field: "XAERONAVEPA",
+                            width: 90,
+                            title: "ID_AERONAVE_PA",
+                            hidden: true
+                        }, {
+                            field: "XCONTREGISTRO",
+                            width: 90,
+                            title: "CONTREGISTRO",
+                            hidden: true
+                        }, {
+                            field: "INFORME",
+                            title: "INFORME",
+                            flex: 1
+                        }, {
+                            field: "FECHA_INFORME",
+                            title: "FECHA INFORME",
+                            hidden: true,
+                            flex: 1
+                        }, {
+                            field: "PAIS",
+                            title: "PAÍS",
+                            flex: 1
+                        }, {
+                            field: "OBSERVACION",
+                            title: "OBSERVACIÓN",
+                            flex: 1
+                        }, {
+                            field: "XESTADOINSPECCIONPA",
+                            title: "ESTADO INSPECCIÓN",
+                            flex: 1
+                        }, {
+                            field: "XESTADOAERONAVE",
+                            width: 90,
+                            title: "ESTADOAERONAVE",
+                            hidden: true
+                        }, {
+                            field: "XAERONAVE_PA_BANDEJA",
+                            width: 90,
+                            title: "ID_AERONAVE_PA_BANDEJA",
+                            hidden: true
+                        }]
+                }).data("kendoGrid");
+
+
+                desbloqObject();
+            }
+        }).fail(function (jqxhr, textStatus, error) {
+            var err = textStatus + ', ' + error;
+            console.log("Request Failed: " + err);
+            desbloqObject();
+        });
+
+    }
+    
+    
+
+</script>
+    

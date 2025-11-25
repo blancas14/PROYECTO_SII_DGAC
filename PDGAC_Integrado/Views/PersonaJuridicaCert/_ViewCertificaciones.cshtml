@@ -1,0 +1,242 @@
+﻿@using UtilFactoria
+@using Entidades
+@model Entidades.T_GENM_CERTIFICACION
+
+@{
+    string mensajeObligatorio = Variables.MensajeObligatorio;
+}
+
+@Html.HiddenFor(model => model.ID_USUARIO_REG)
+@Html.HiddenFor(model => model.ID_USUARIO_ACT)
+@Html.HiddenFor(model => model.FEC_ACT)
+@Html.HiddenFor(model => model.FEC_REG)
+@Html.HiddenFor(model => model.XCERTIFICACION, new { id = "XCERTIFICACION" })
+@Html.HiddenFor(model => model.XPERSONA_JURIDICA, new { id = "XID_PERSONA_JURIDICA" })
+@Html.HiddenFor(model => model.XTIPO_USUARIO, new { id = "XTIPO_USUARIO" })
+
+
+<script src="~/Content/Scripts/Base/Certificaciones/js_EditarCertificacion.js"></script>
+
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="Prueba13">
+                <strong>
+                    DETALLE DEL CERTIFICADO
+                </strong>
+            </h4>
+        </div>
+        <div class="modal-body">
+
+            <div class="row">
+                <input type="hidden" id="hdoculto" value="" />
+                <input type="hidden" id="hdocultoCertificacion" value="" />
+                <div class="col-sm-12 col-md-12">
+                    <div class="row form-horizontal">
+                        <div class="col-sm-4 col-md-4">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.XGIRO, new { @class = "col-md-4 control-label small" })
+                                <div class="col-md-8">
+                                    @*@Html.DropDownListFor(model => model.XGIRO, new SelectList(ViewBag.listaGiro, "XGIRO", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control input-sm selectpicker", @data_width = "100%" })*@
+                                    @Html.DropDownList("XGIRO", new SelectList(ViewBag.listaGiro, "XGIRO", "DESCRIPCION"), new { @class = "form-control input-sm selectpicker", @data_width = "100%", @multiple = "multiple" })
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-4 col-md-4">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.XHABILITACION, new { @class = "col-md-4 control-label small" })
+                                <div class="col-md-8">
+                                    @Html.DropDownList("XHABILITACION", new SelectList(ViewBag.listaHabilitacion, "XHABILITACION", "DESCRIPCION"), new { @class = "form-control input-sm", @data_width = "100%", @multiple = "multiple" })
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-4 col-md-4" id="Ocultar">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.XRAP, new { @class = "col-md-4 control-label small" })
+                                <div class="col-md-8">
+                                    @Html.DropDownList("XRAP", new SelectList(ViewBag.listaRap, "XRAP", "DESCRIPCION"), new { @class = "form-control input-sm", @data_width = "100%", @multiple = "multiple" })
+                                </div>
+                            </div>
+                        </div>
+
+
+
+                    </div>
+
+                    <div class="row form-horizontal">
+                        <div class="col-sm-4 col-md-4">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.XFASE, new { @class = "col-md-4 control-label small" })
+                                <div class="col-md-8">
+                                    @Html.DropDownList("XFASE", new SelectList(new List<Object>{
+                       new { value = 1 , text = "1" },
+                       new { value = 2 , text = "2"},
+                       new { value = 3 , text = "3"},
+                       new { value = 4 , text = "4"},
+                       new { value = 5 , text = "5"}
+                    },
+                  "value",
+                  "text"
+                 ), new { @class = "form-control input-sm selectpicker", @data_width = "100%" })
+
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-4 col-md-4">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.XESTADO_CERTIFICACION, new { @class = "col-md-4 control-label small" })
+                                <div class="col-md-8">
+                                    @*@Html.DropDownListFor(model => model.XESTADO_CERTIFICACION, new SelectList(ViewBag.listaEstado, "XESTADO_AUTO_CERT", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control input-sm selectpicker", @data_width = "100%" })*@
+                                    @Html.DropDownList("XESTADO_CERTIFICACION", new SelectList(ViewBag.listaEstado, "XESTADO_AUTO_CERT", "DESCRIPCION"), new { @class = "form-control input-sm selectpicker", @data_width = "100%", @multiple = "multiple" })
+                                </div>
+                            </div>
+                        </div>
+
+
+
+
+                    </div>
+
+                </div>
+
+                <div class="col-sm-12 col-md-12">
+                    <div class="row form-horizontal">
+                        <div class="col-sm-8 col-md-8">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.RESOLUCION_DIRECTORIAL, new { @class = "col-md-2 control-label small" })
+                                <div class="col-md-10">
+                                    @Html.TextBoxFor(model => model.RESOLUCION_DIRECTORIAL, new { @class = "form-control input-sm" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-12 col-md-12">
+
+                    <div class="row form-horizontal">
+                        <div class="col-sm-4 col-md-4">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.NRO_CERTIFICADO, new { @class = "col-md-4 control-label small" })
+                                <div class="col-md-8">
+                                    @Html.TextBoxFor(model => model.NRO_CERTIFICADO, new { @class = "form-control input-sm" })
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-4 col-md-4">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.FLG_OPSPECS, new { @class = "col-md-3 control-label small" })
+                                <div class="col-md-9">
+                                    @Html.CheckBoxFor(model => model.FLG_OPSPECS)
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-12 col-md-12">
+                    <div class="row form-horizontal">
+                        <div class="col-sm-4 col-md-4">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.FECHA_INICIAL, new { @class = "col-md-4 control-label small" })
+                                <div class="col-md-8">
+                                    @Html.TextBoxFor(model => model.FECHA_INICIAL, "{0:dd/MM/yyyy}", new { @class = "form-control", @disabled = "disabled" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-4 col-md-4">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.FECHA_CERTIFICADO, new { @class = "col-md-4 control-label small" })
+                                <div class="col-md-8">
+                                    @Html.TextBoxFor(model => model.FECHA_CERTIFICADO, "{0:dd/MM/yyyy}", new { @class = "form-control" , @disabled="disabled"})
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-4 col-md-4">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.FECHA_CADUCIDAD, new { @class = "col-md-4 control-label small" })
+                                <div class="col-md-8">
+                                    @Html.TextBoxFor(model => model.FECHA_CADUCIDAD, "{0:dd/MM/yyyy}", new { @class = "form-control", @disabled = "disabled" })
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+
+                <div class="col-sm-12 col-md-12">
+                    <div class="row form-horizontal">
+                        <div class="col-sm-8 col-md-8">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.NOMBRE_BASE_PRINCIPAL, new { @class = "col-md-2 control-label small" })
+                                <div class="col-md-10">
+                                    @Html.TextBoxFor(model => model.NOMBRE_BASE_PRINCIPAL, new { @class = "form-control input-sm" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-12 col-md-12">
+                    <div class="row form-horizontal">
+                        <div class="col-sm-8 col-md-8">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.DIRECCION_CERTIFICACION, new { @class = "col-md-2 control-label small" })
+                                <div class="col-md-10">
+                                    @Html.TextBoxFor(model => model.DIRECCION_CERTIFICACION, new { @class = "form-control input-sm" })
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </div>
+                </div>
+
+                <div class="col-sm-12 col-md-12">
+                    <div class="row form-horizontal">
+                        <div class="col-sm-8 col-md-8">
+                            <div class="form-group">
+                                <label class="col-md-2 control-label small">Observación</label>
+                                <div class="col-md-10">
+                                    @Html.TextAreaFor(model => model.OBS_ACTUALIZACION, new { @class = "form-control" , @rows="4", @disabled="disabled"})
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-12 col-md-12">
+                    <div id="divErrorCertificacion" class="alert alert-warning alert-dismissible" style="display: none">
+                        @*<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>*@
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaErrorCertificacion"></ul>
+
+                    </div>
+                </div>
+
+            </div>
+
+
+
+        </div>
+        <div class="modal-footer">
+            <div align="right">
+                    <button type="button" class="btn btn-default btn-sm" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+    
+
+
+
+
+
+

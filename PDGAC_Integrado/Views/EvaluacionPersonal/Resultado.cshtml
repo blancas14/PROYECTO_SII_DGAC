@@ -1,0 +1,124 @@
+﻿@using Entidades;
+@model T_GENM_RESULTADO_EVAL_PER
+
+<link href="~/Content/EstiloSSP.css" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css?family=DM+Serif+Display&display=swap" rel="stylesheet">
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header modal-header-primary" style="cursor: pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h3 class="panel-title"><i class="fa fa-pencil-square-o"></i>Resultado para la aplicación del formato de supervisión laboral</h3>
+        </div>
+        <div class="modal-body">
+            <div class="form-horizontal">
+                <div class="row">
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.o_T_GENM_EVALUACION_PER.XFECHA_RESULTADO, new { @class = "col-sm-4 control-label fuente" })
+                            <div class="col-sm-8">
+                                <p class="form-control-static fuente">
+                                    @Model.o_T_GENM_EVALUACION_PER.XFECHA_RESULTADO
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="panel panel-info boxes">
+                <div class="panel-heading">
+                    <i class="fa fa-address-card"></i> <b>Resultado de supervisión</b>
+                </div>
+                <div class="panel-body">
+                    <div class="form-horizontal">
+
+                        <div class="row fuente">
+                            <div class="col-sm-12 col-md-12">
+                                <table class="table table-striped table-bordered table-hover table-condensed" id="tblContenido">
+                                    <tbody>
+                                        @{
+                                            int count = 0;
+                                            int count2 = 0;
+                                            int count3 = 0;
+                                            int _colspan = 0;
+
+                                            count = @Model.l_T_MAE_FORMATO_PER.Where(p => p.NUMERO != 0).Count();
+                                            _colspan = count + 1;
+                                        }
+                                        
+                                        <tr>
+                                            <th colspan="@_colspan" style="text-align:center;">Factores de Supervisión</th>
+                                            <th rowspan="2" style="text-align:center;">Total</th>
+                                        </tr>
+                                        <tr>
+                                            <th style="text-align:center;">N°</th>
+                                            @foreach (var item in Model.l_T_MAE_FORMATO_PER.Where(p => p.NUMERO != 0).ToList())
+                                            {
+                                                <th style="text-align:center;">@item.NUMERO</th>
+                                            }
+                                        </tr>
+                                        <tr>
+                                            <td style="text-align:center;">Grado Valorativo - Puntaje</td>
+                                            @foreach (var item in Model.l_T_MAE_FORMATO_PER.Where(p => p.NUMERO != 0).ToList())
+                                            {
+                                                count2 = Model.l_T_MAE_CALIFICACION_PER.Where(p => p.ID_CALIFICACION_PER == item.ID_CALIFICACION_PER).FirstOrDefault().PESO;
+                                                count3 = count3 + count2;
+                                                <td style="text-align:center;">@count2</td>
+                                            }
+                                            <td style="text-align:center;"><b>@count3</b></td>
+                                        </tr>
+                                        @*<tr>
+                                            <td style="text-align:center;">Puntaje</td>
+                                            @foreach (var item in Model.l_T_MAE_FORMATO_PER.Where(p => p.NUMERO != 0).ToList())
+                                            {
+                                                <td style="text-align:center;"></td>
+                                            }
+                                            <td style="text-align:center;"></td>
+                                        </tr>*@
+                                        
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="panel panel-info boxes">
+                <div class="panel-heading">
+                    <b><i class="fa fa-address-card-o"></i> Nivel de valor alcanzado </b>
+                </div>
+                <div class="panel-body">
+                    <div class="form-horizontal">
+                        @{
+                            string texto = "";
+                            texto = Model.l_T_MAE_GRADO_VALOR_PER.Where(p => p.PUNTAJE_MINIMO < count3 && count3 < p.PUNTAJE_MAXIMO).FirstOrDefault().NIVEL_VALORATIVO;
+                        }
+                        <div class="row fuente">
+                            <div class="col-sm-12">
+                                <div class="form-group">
+                                    <div class="col-sm-12">
+                                        <p class="form-control-static">
+                                            El nivel valorativo es <b>@texto</b>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                @*<button type="button" id="btnSaveMeta" class="btn btn-primary"><span class="glyphicon glyphicon-plus"></span> Guardar</button>*@
+                <button type="button" class="btn btn-default" data-dismiss="modal"><span class="glyphicon glyphicon-ban-circle" aria-hidden="true"></span> Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>

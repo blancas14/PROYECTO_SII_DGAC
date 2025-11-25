@@ -1,0 +1,201 @@
+﻿@using Entidades;
+@using Entidades.Helpers;
+@model Entidades.T_GENM_TRABAJADOR_EXPERIENCIA
+
+<script src="~/Content/Scripts/Base/ColorOjo/js_ColorOjo.js"></script>
+
+
+<div class="modal-dialog">
+    <div class="modal-content">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="Prueba13">
+                <strong>
+                    @if (Model.XID_TRABAJADOR_EXPERIENCIA.Trim().Equals(string.Empty))
+                    { <text>Registrar experiencia</text> }
+                    else
+                    { <text>Editar experiencia</text> }
+                </strong>
+            </h4>
+        </div>
+
+        @using (Html.BeginForm("EXPERIENCIA"))
+        { 
+            @Html.HiddenFor(model => model.XID_HTRABAJADOR, new { id = "XID_HTRABAJADOR" })
+            @Html.HiddenFor(model => model.XID_TRABAJADOR, new { id = "XID_TRABAJADOR" })
+            @Html.HiddenFor(model => model.XID_TRABAJADOR_EXPERIENCIA, new { id = "XID_TRABAJADOR_EXPERIENCIA" })
+
+                  
+            <div class="modal-body">
+                <div class="form-horizontal">
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder"><strong>Datos Generales:</strong></legend>
+                            @{
+                                List<SelectListItem> listItems = new List<SelectListItem>();
+                                listItems.Add(new SelectListItem
+                                     {
+                                         Text = "PUBLICO",
+                                         Value = "1"
+                                     });
+                                listItems.Add(new SelectListItem
+                                     {
+                                         Text = "PRIVADO",
+                                         Value = "2"
+                                     });
+                            }
+                        <div class="row form-horizontal">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3 asterisco">Tipo Institución</label>
+                                    <div class="col-md-9">
+                                        @Html.DropDownListFor(model => model.TIPO_INSTITUCION, listItems)
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3 asterisco">Institución</label>
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(model => model.ENTIDAD_CONOCIMIENTO, new { @class="form-control", @maxlength="250", @autocomplete="off"})
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3 asterisco">Cargo</label>
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(model => model.DESC_CARGO, new { @class = "form-control", @maxlength = "250", @autocomplete = "off" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3 asterisco">Fecha Inicio</label>
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(model => model.FECHA_INGRESO, new { @class = "form-control k-datepicker", @autocomplete = "off" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3 asterisco">Fecha Fin</label>
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(model => model.FECHA_TERMINO, new { @class = "form-control k-datepicker", @autocomplete = "off" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">Constancia</label><br>
+                                    <div class="col-md-9">
+                                        <input type="file" name="file_constancia" id="file_constancia" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </fieldset>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12 col-md-12">
+                        <div id="divErrorExperiencia" class="alert alert-warning alert-dismissible" style="display: none">
+                            <strong>No se puede grabar</strong>
+                            <ul id="ulListaErrorExperiencia"></ul>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+            <div class="modal-footer">
+                <div class="btn-group">
+                    @if (Model.XID_TRABAJADOR_EXPERIENCIA.Trim().Equals(string.Empty))
+                    {
+                        <button type="submit" class="btn btn-primary btn-sm" id="btnRegistrarExperiencia">Guardar</button>
+                        <button type="button" class="btn btn-default btn-sm" data-dismiss="modal">Cancelar</button>
+                    }
+                    else
+                    {
+                        <button type="submit" class="btn btn-primary btn-sm" id="btnRegistrarExperiencia">Actualizar</button>
+                        <button type="button" class="btn btn-default btn-sm" data-dismiss="modal">Cerrar</button>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<script>
+    $("#FECHA_INGRESO").kendoDatePicker({
+        change: onChangeInicio
+    });
+    $("#FECHA_TERMINO").kendoDatePicker();
+
+    $("#TIPO_INSTITUCION").css("width", "100%").kendoComboBox({
+        placeholder: "-SELECCIONE-",
+        dataTextField: "text",
+        dataValueField: "value",
+        filter: "contains",
+        change: function () {
+
+            var cmb = this;
+            if (cmb.selectedIndex < 0) {
+                cmb.value('');
+            }
+        },
+    });
+
+    $("#EXPERIENCIA").submit(function (e) {
+
+        var formData = new FormData(document.getElementById("EXPERIENCIA"));
+
+        var totalFile = document.getElementById("file_constancia").files.length;
+
+        for (var i = 0; i < totalFile; i++) {
+            var file = document.getElementById("file_constancia").files[i];
+            formData.append("Constancia_Adjunto", file);
+        }
+
+        e.preventDefault();
+        $.ajax({
+            type: 'POST',
+            url: "/Escalafon/SaveExperiencia",
+            data: formData,
+            dataType: "json",
+            contentType: false,
+            processData: false,
+            beforeSend: function () {
+                bloquoteObject();
+            },
+            success: function (data) {
+                if (!data.rpta) {
+                    errorAddModelo("divErrorExperiencia", "ulListaErrorExperiencia", data.errores);
+                } else {
+                    $("#contenedor").modal('hide');
+                    location.reload();
+                }
+                desbloqObject();
+            }
+        });
+    });
+
+    function onChangeInicio() {
+
+        var _Inicio = $("#FECHA_INGRESO").data("kendoDatePicker").value();
+
+        $("#FECHA_TERMINO").val('');
+
+        if (_Inicio != null) {
+
+            $("#FECHA_TERMINO").css("max-width", "130px;").kendoDatePicker({
+                format: "dd/MM/yyyy",
+                min: _Inicio
+            });
+        }
+        else {
+            $("#FECHA_TERMINO").css("max-width", "130px;").kendoDatePicker();
+        }
+        $(".k-datepicker").removeAttr('style').css("max-width", "130px;");
+
+    }
+
+</script>

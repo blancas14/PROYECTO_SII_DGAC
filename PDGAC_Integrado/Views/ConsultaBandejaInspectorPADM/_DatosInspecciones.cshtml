@@ -1,0 +1,458 @@
+﻿@using Entidades;
+@model Entidades.T_GENM_DATOS_INSPECCION_PA
+
+@Html.HiddenFor(model => model.ID_DATOS_INSPECCION_PA, new { id = "ID_DATOS_INSPECCION_PA" })
+@Html.HiddenFor(model => model.ID_USUARIO_REG)
+@Html.HiddenFor(model => model.ID_USUARIO_ACT)
+@Html.HiddenFor(model => model.FEC_ACT)
+@Html.HiddenFor(model => model.FEC_REG)
+@Html.HiddenFor(model => model.XDATOSINSPECCIONPA, new { id = "XDATOSINSPECCIONPA" })
+
+<style>
+    .k-combobox {
+        width: 100%;
+    }
+</style>
+
+<script src="~/Content/Scripts/Base/ConsultaBandejaInspectorPADM/js_DatosInspecciones.js"></script>
+<div class="modal-dialog modal-lg">
+    <div class="modal-content" id="modalDatosInspecciones">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" id="closeDatosinspecciones" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="Prueba13">
+                <strong>
+                    @if (Model.XDATOSINSPECCIONPA.Trim().Equals(string.Empty))
+                    { <text>Nuevo Registro de Inspección</text> }
+                    else
+                    { <text>Datos de Registro de Inspección</text> }
+                </strong>
+            </h4>
+        </div>
+
+        <div class="modal-body">
+            @Html.Hidden("txtPeru", @ViewData["XPAIS_"], new { @class = "form-control", @readonly = "readonly" })
+            @Html.Hidden("txtAsignaInspeccion", @ViewData["XASIGINSPECCION_"], new { @class = "form-control", @readonly = "readonly" })
+
+
+            @if (Model.XDATOSINSPECCIONPA.Length > 0)
+            {
+                <div class="panel-footer">
+                    <table style="width:100%">
+                        <tr>
+                            <td style="text-align:center;">
+                                <strong> .::&nbsp;@ViewBag.InformacionEmpresa &nbsp;::.</strong>
+                            </td>
+                        </tr>
+                    </table>
+
+                </div>
+            }
+
+            <p></p>
+            <div class="row">
+                <form id="frmRegDatosInspecciones">
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+                            @*<div class="col-sm-4 col-md-4">
+                                    <div class="form-group">
+                                        <label class="col-xs-8 control-label" for="FECHAPROBABLES">Fechas Probables de Auditoría:</label>
+
+                                    </div>
+                                </div>
+                            *@
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-6 control-label" for="DESDE">Fecha de Inicio de Inspección:</label>
+                                    <div class="col-xs-6">
+                                        @Html.TextBoxFor(model => model.FECHA_INICIO_INSPEC, "{0:dd/MM/yyyy}", new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-6 control-label" for="HASTA">Fecha Término de Inspección:</label>
+                                    <div class="col-xs-6">
+                                        @Html.TextBoxFor(model => model.FECHA_FIN_INSPEC, "{0:dd/MM/yyyy}", new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+
+                            <div class="col-sm-4 col-md-4">
+                                <div class="form-group">
+                                    <label class="col-xs-8 control-label" for="LUGARAUDI">Lugar de Auditoría/Inspección:</label>
+
+                                </div>
+                            </div>
+
+
+                            <div class="col-sm-4 col-md-4">
+                                <div class="form-group">
+                                    <label class="col-xs-6 control-label"  >
+                                        @Html.RadioButtonFor(model => model.ID_LUGAR_INSP_PA, "1", new { @id = "nacional", @checked = "checked" }) Nacional
+                                    </label>
+                                    @*Html.TextBoxFor(model => model.FECHA_INICIO_INSPEC, "{0:dd/MM/yyyy}", new { @class = "form-control" })*@
+
+                                </div>
+                            </div>
+
+                            <div class="col-sm-4 col-md-4">
+                                <div class="form-group">
+                                    <label class="col-xs-6 control-label"  >
+                                        @Html.RadioButtonFor(model => model.ID_LUGAR_INSP_PA, "2", new { @id = "internacional" }) Internacional
+                                        @*Html.RadioButton("rdbLugaraudi", "0", new { @id = "internacional" }) Internacional*@
+                                    </label>
+                                </div>
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="ESTAERONAVE">Estado Aeronave:</label>
+                                    <div class="col-xs-8">
+                                        @Html.DropDownListFor(model => model.XID_SITUACION_AERONAVE_PA, new SelectList(ViewBag.ListaSituacionAeronave, "XSITUACION_AERONAVE_PA", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control" })
+                                        @Html.Hidden("txtEstados", @ViewData["XESTADO_"], new { @class = "form-control", @readonly = "readonly" })
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="PAIS">País:</label>
+                                    <div class="col-xs-8">
+                                        @Html.TextBoxFor(model => model.XPAIS, new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+
+                            <div class="col-sm-12 col-md-12">
+                                <div class="form-group">
+                                    <label class="col-xs-2 control-label" for="AERODROMO">Aerodromo:</label>
+                                    <div class="col-xs-10">
+                                        @Html.DropDownListFor(model => model.XID_AERODROMO, new SelectList(ViewBag.ListaAerodromo, "XAERODROMO", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control" })
+                                    </div>
+                                </div>
+
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+
+                            <div class="col-sm-12 col-md-12">
+                                <div class="form-group">
+                                    <label class="col-xs-2 control-label" for="PAIS">Nº Reg. de Inscrip. ORLC:</label>
+                                    <div class="col-xs-10">
+                                        @Html.TextBoxFor(model => model.OBS_REG_INSCRIP_ORLC, new { @class = "form-control", placeholder = "Ingrese Nº Inscripción", data_valid = "", @maxlength = "100", @minlength = "3" })
+                                    </div>
+                                </div>
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="LUGARTRAMO">Lugar/Tramo:</label>
+                                    <div class="col-xs-8">
+                                        @Html.DropDownListFor(model => model.XLUGARTRAMO, new SelectList(ViewBag.ListaLugarTramo, "XLUGARTRAMO", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control" })
+                                        @*Html.ValidationMessageFor(model => model.DESCRIPCION)*@
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="FECHINSCRIP">Fecha Inscripción SUNARP:</label>
+                                    <div class="col-xs-8">
+                                        @Html.TextBoxFor(model => model.FECHA_INSCRIPCION, "{0:dd/MM/yyyy}", new { @class = "form-control" })
+                                        @*Html.ValidationMessageFor(model => model.DESCRIPCION)*@
+                                    </div>
+                                </div>
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="INFORME">Informe:</label>
+                                    <div class="col-xs-8">
+                                        @Html.TextBoxFor(model => model.INFORME, new { @class = "form-control", placeholder = "Ingrese informe", @maxlength = "100", @minlength = "3" })
+                                        @*Html.ValidationMessageFor(model => model.DESCRIPCION)*@
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="FECHA INFORME">Fecha Informe:</label>
+                                    <div class="col-xs-8">
+                                        @Html.TextBoxFor(model => model.FECHA_INFORME, "{0:dd/MM/yyyy}", new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="INSPECTOR1">Inspector 1:</label>
+                                    <div class="col-xs-8">
+                                        @Html.TextBox("txtInspector1", @ViewData["XNOMBREINSPECTORUNO_"], new { @class = "form-control", @readonly = "readonly" })
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="INSPECTOR2">Inspector 2:</label>
+                                    <div class="col-xs-8">
+                                        @Html.TextBox("txtInspector2", @ViewData["XNOMBREINSPECTORDOS_"], new { @class = "form-control", @readonly = "readonly" })
+                                    </div>
+                                </div>
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="FECINSPECCION">Fecha Inspección:</label>
+                                    <div class="col-xs-8">
+                                        @Html.TextBoxFor(model => model.FECHA_INSPECCION, "{0:dd/MM/yyyy}", new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="FECHACERTOTOR">Fecha Certificación Otorgado:</label>
+                                    <div class="col-xs-8">
+                                        @Html.TextBoxFor(model => model.FECHA_CERT_OTOR, "{0:dd/MM/yyyy}", new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="ESTAINSPECCION">Estado Inspección:</label>
+                                    <div class="col-xs-8">
+                                        @Html.DropDownListFor(model => model.XESTADOINSPECCIONPA, new SelectList(ViewBag.ListaEstadoInspeccion, "XESTADOINSPECCIONPA", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control input-sm selectpicker" })
+                                        @*Html.ValidationMessageFor(model => model.DESCRIPCION)*@
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="FECHCERTVENC">Fecha Certificación Vencimiento:</label>
+                                    <div class="col-xs-8">
+                                        @Html.TextBoxFor(model => model.FECHA_CERT_VENC, "{0:dd/MM/yyyy}", new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="FECPESO">Fecha Venc. Peso-Bal:</label>
+                                    <div class="col-xs-8">
+                                        @Html.TextBoxFor(model => model.FEC_VENC_PESO_BAL, "", new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="FECOMPMAG">Fecha Venc. Comp-Mag:</label>
+                                    <div class="col-xs-8">
+                                        @Html.TextBoxFor(model => model.FEC_VENC_COMP_MAG, "", new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+                            
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="FECALTIMERO">Fecha Venc. Altímetros:</label>
+                                    <div class="col-xs-8">
+                                        @Html.TextBoxFor(model => model.FEC_VENC_ALTIMERO, "", new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="FECATC">Fecha Venc. ATC:</label>
+                                    <div class="col-xs-8">
+                                        @Html.TextBoxFor(model => model.FEC_VENC_ATC, "", new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>                                                       
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="FECESTATICA">Fecha Venc. P Estática:</label>
+                                    <div class="col-xs-8">
+                                        @Html.TextBoxFor(model => model.FEC_VENC_ESTATICA, "", new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="FECVELOC">Fecha Venc. Velocímetro:</label>
+                                    <div class="col-xs-8">
+                                        @Html.TextBoxFor(model => model.FEC_VENC_VELOCIMETRO, "", new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+                            
+                        </div>
+
+                    </div>
+
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+                            <div class="col-sm-12 col-md-12">
+                                <div class="form-group">
+                                    <label class="col-xs-2 control-label" for="OBSERVACIONS">Fec. Cancelacion:</label>
+                                    <div class="col-md-10">
+                                        @Html.TextBoxFor(model => model.FEC_CANCELACION, new { @class = "form-control", @id = "FEC_CANCELACION" })
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+                            <div class="col-sm-12 col-md-12">
+                                <div class="form-group">
+                                    <label class="col-xs-2 control-label" for="OBSERVACIONS">Doc. Cancelacion:</label>
+                                    <div class="col-md-10">
+                                        @Html.TextBoxFor(model => model.DOC_CANCELACION, new { @class = "form-control", placeholder = "Documento de Cancelacion", data_valid = "", @maxlength = "100", @id = "DOC_CANCELACION" })
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+                            <div class="col-sm-12 col-md-12">
+                                <div class="form-group">
+                                    <label class="col-xs-2 control-label" for="OBSERVACIONS">Observación:</label>
+                                    <div class="col-md-10">
+                                        @Html.TextBoxFor(model => model.OBSERVACION, new { @class = "form-control", placeholder = "Ingrese la observación", data_valid = "", @maxlength = "100", @minlength = "3" })
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="row form-horizontal">
+                <div class="col-sm-12 col-md-12">
+                    <div id="divErrorDatosInspeccion" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaErrorDatosInspeccion"></ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button type="button" class="btn btn-primary btn-sm" id="btnRegistrarDataInspeccion">Guardar</button>
+                <button type="button" class="btn btn-default btn-sm" id="btnCancelarDatosinspecciones">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,113 @@
+﻿@model Entidades.T_GENM_DATOS_HELICE_NO
+
+<div class="form-horizontal">
+    @Html.HiddenFor(model => model.XID_DATOS_HELICE_NO, new { @class = "form-control", @disabled = "disabled" })
+    <fieldset>
+        <legend class="legenda2 fuente"><strong>Datos de Hélice</strong></legend>
+
+        <div id="HelicesToolbar">
+            <button type="button" id="addHeliceAeronave" class="btn btn-primary addHeliceAeronave"><i class="fa fa fa-plus"></i> Agregar Hélice </button>
+        </div>
+        <p></p>
+        <div id="gridDataHelices" class="table-responsive">
+            <table class='table table-striped table-bordered table-hover table-condensed fuente' id='tblHelice'>
+                <tr>
+                    <th colspan='5' style='text-align: center;'>HELICE</th>
+                    <th colspan='3' style='text-align: center;'>TSN</th>
+                    <th colspan='3' style='text-align: center;'>TSO</th>
+                    <th rowspan='2' style='text-align: center;'>Acciones</th>
+                </tr>
+                <tr>
+                    <th style='text-align: center;display:none;'>XID_HELICE</th>
+                    <th style='text-align: center;'>Item</th>
+                    <th style='text-align: center;'>Posición</th>
+                    <th style='text-align: center;'>Número Serie</th>
+                    <th style='text-align: center;min-width: 200px;'>Fabricante</th>
+                    <th style='text-align: center;min-width: 200px;'>Modelo</th>
+                    <th style='text-align: center;'>Hora</th>
+                    <th style='text-align: center;'>Minuto</th>
+                    <th style='text-align: center;'>Ciclo</th>
+                    <th style='text-align: center;'>Hora</th>
+                    <th style='text-align: center;'>Minuto</th>
+                    <th style='text-align: center;'>Ciclo</th>
+                </tr>
+                @{
+                    var cont = 0;
+                }
+
+                @foreach (var objHelice in Model.l_T_GENM_DATOS_HELICE_NO)
+                {
+                    cont = cont + 1;
+                    <tr class='recorrerfila' id='filaHelice_@cont' identificador='@cont'>
+                        <td style='display:none;'>
+                            <input type='text' class='form-control' id='XID_DATOS_HELICE_NO_@cont' name='XID_DATOS_HELICE_NO_@cont' value='@objHelice.XID_DATOS_HELICE_NO' />
+                        </td>
+                        <td style='text-align: center;'>
+                            @cont
+                        </td>
+                        <td>
+                            <select class='form-control micomboposheli sltchangeposheli_@cont' id='ID_POSICION_HELICE_@cont' name='ID_POSICION_HELICE_@cont'>
+                                <option value='0'></option>
+                                @foreach (var objPosicion in Model.l_T_GEND_POSICION_HELICES_PA)
+                                {
+                                    if (objHelice.ID_POSICION_HELICES_PA == objPosicion.ID_POSICION_HELICES_PA)
+                                    {
+                                        <option value='@objPosicion.ID_POSICION_HELICES_PA' selected='selected'>
+                                            @objPosicion.DESCRIPCION
+                                        </option>
+                                    }
+                                    else
+                                    {
+                                        <option value='@objPosicion.ID_POSICION_HELICES_PA'>
+                                            @objPosicion.DESCRIPCION
+                                        </option>
+                                    }
+                                }
+                            </select>
+                        </td>
+                        <td>
+                            <input type='text' class='form-control' id='NUMERO_SERIE_HELICE_@cont' name='NUMERO_SERIE_HELICE_@cont' value='@objHelice.NUMERO_SERIE' />
+                        </td>
+                        <td>
+                            <input type='text' class='form-control' id='DESC_FABRICANTE_HEL_@cont' name='DESC_FABRICANTE_HEL_@cont' value='@objHelice.DESC_FABRICANTE_HEL' />
+                        </td>
+                        <td>
+                            <input type='text' class='form-control' id='DESC_MODELO_HEL_@cont' name='DESC_MODELO_HEL_@cont' value='@objHelice.DESC_MODELO_HEL' />
+                        </td>
+                        <td>
+                            <input type='text' class='form-control clshora' id='TSN_HORA_HELICE_@cont' name='TSN_HORA_HELICE_@cont' value='@objHelice.TSN_HORA' />
+                        </td>
+                        <td>
+                            <input type='text' class='form-control clsminuto' id='TSN_MINUTO_HELICE_@cont' name='TSN_MINUTO_HELICE_@cont' value='@objHelice.TSN_MINUTO' />
+                        </td>
+                        <td>
+                            <input type='text' class='form-control clsciclo' id='TSN_CICLO_HELICE_@cont' name='TSN_CICLO_HELICE_@cont' value='@objHelice.TSN_CICLOS' />
+                        </td>
+                        <td>
+                            <input type='text' class='form-control clshora' id='TSO_HORA_HELICE_@cont' name='TSO_HORA_HELICE_@cont' value='@objHelice.TSO_HORA' />
+                        </td>
+                        <td>
+                            <input type='text' class='form-control clsminuto' id='TSO_MINUTO_HELICE_@cont' name='TSO_MINUTO_HELICE_@cont' value='@objHelice.TSO_MINUTO' />
+                        </td>
+                        <td>
+                            <input type='text' class='form-control clsciclo' id='TSO_CICLO_HELICE_@cont' name='TSO_CICLO_HELICE_@cont' value='@objHelice.TSO_CICLOS' />
+                        </td>
+                        <td>
+                            <button type='button' id='btnEliminar' class='btn btn-default btn-xs' data-toggle='tooltip' data-placement='top' title='Eliminar Registro' onclick='eliminarfilaHelice(@cont)'> <span class='glyphicon glyphicon-trash'></span></button>
+                        </td>
+                    </tr>
+                }
+
+            </table>
+        </div>
+        <br />
+
+        <div>
+            <div id="divErrorTabHelice" class="alert alert-warning alert-dismissible fuente" style="display: none">
+                <strong>No se puede grabar</strong>
+                <ul id="ulListaErrorTabHelice"></ul>
+            </div>
+        </div>
+
+    </fieldset>
+</div>

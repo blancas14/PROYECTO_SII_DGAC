@@ -1,0 +1,188 @@
+﻿@using Entidades;
+@model Entidades.T_GENM_CAMBIO_PROPIETARIO_PA
+
+<style>
+    .k-combobox {
+        width: 100%;
+    }
+</style>
+
+<script src="~/Content/Scripts/Base/ConsultaCambioAeronavePA/js_Propietario.js"></script>
+
+@Html.Hidden("txtAeronave", @ViewData["XAERONAVEPA_"], new { @class = "form-control", @readonly = "readonly" })
+
+@Html.Hidden("txtContRegistro", @ViewData["XCONTREGISTRO_"], new { @class = "form-control", @readonly = "readonly" })
+
+@Html.HiddenFor(model => model.ID_CAMBIO_PROPIETARIO_PA, new { id = "ID_CAMBIO_PROPIETARIO_PA" })
+@Html.HiddenFor(model => model.ID_USUARIO_REG)
+@Html.HiddenFor(model => model.ID_USUARIO_ACT)
+@Html.HiddenFor(model => model.FEC_ACT)
+@Html.HiddenFor(model => model.FEC_REG)
+@Html.HiddenFor(model => model.XCAMBIOPROPIETARIOPA, new { id = "XCAMBIOPROPIETARIOPA" })
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content" id="modalRegPropietarios">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="Prueba13">
+                <strong>
+                    @if (Model.XCAMBIOPROPIETARIOPA.Trim().Equals(string.Empty))
+                    { <text>Nuevo Cambio de Propietario</text> }
+                    else
+                    { <text>Datos del Cambio de Propietario</text> }
+
+
+                </strong>
+            </h4>
+        </div>
+
+        <div class="modal-body">
+            <div class="row">
+                <form id="frmRegPropietario">
+                    <input type="hidden" id="XMOTOR_AERONAVE_PA" value="" />
+                    <input type="hidden" id="hdActionPropietario" value="" />
+                    @Html.Hidden("txtPersonaJuridicaAnterior", ViewData["XPERSONAJURIDICA_"], new { @class = "form-control", data_valid = "num_car" })
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+                            <div class="col-sm-12 col-md-12">
+                                <div class="form-group">
+                                    <label class="col-xs-5 control-label" for="MATRICULA">Nº Matrícula:</label>
+                                    <div class="col-xs-4">
+                                        @Html.TextBox("txtHisProMatricula", ViewData["XMATRICULA_"], new { @class = "form-control", data_valid = "num_car" })
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="ANTPROPIETARIO">Propietario Anterior:</label>
+                                    <div class="col-xs-8">
+                                        @Html.TextBoxFor(model => model.XRAZON_ANTERIOR, new { @class = "form-control ", @Value = ViewBag.RazonSocial })
+                                        @*Html.TextBox("txtHisAntPropietario", ViewData["XRAZONSOCIAL_"], new { @class = "form-control", data_valid = "" })*@
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="ACTPROPIETARIO">Propietario Actual:</label>
+                                    <div class="col-xs-8">
+                                        @*Html.TextBoxFor(model => model.XPERSONAJURIDICANUEVA, new { @class = "form-control" })*@
+                                        @*Html.TextBox("XPERSONAJURIDICANUEVA", "", new { @class = "form-control", style = "width: 292px;" })*@
+                                        @Html.DropDownListFor(model => model.XPERSONAJURIDICANUEVA, new SelectList(ViewBag.Listatipopersonajuridica, "XPERSONAJURIDICA", "RAZON_SOCIAL"), "[SELECCIONE]", new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="DOCINSCRIP">Documento Inscripción:</label>
+                                    <div class="col-xs-8">
+                                        @Html.DropDownListFor(model => model.ID_TIPO_CAMBIO_PA, new SelectList(ViewBag.Listatipocambio, "ID_TIPO_CAMBIO_PA", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="NTITULO">Nº Título:</label>
+                                    <div class="col-xs-8">
+                                        @Html.TextBoxFor(model => model.NRO_TITULO, new { @class = "form-control", placeholder = "Ingrese el Nro Titulo", data_valid = "num_car", @maxlength = "100", @minlength = "3" })
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="DICTAMEN">Partida:</label>
+                                    <div class="col-xs-8">
+                                        @Html.TextBoxFor(model => model.DICTAMEN, new { @class = "form-control", placeholder = "Ingrese la Partida", data_valid = "num_car", @maxlength = "100", @minlength = "3" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="FECHDOC">Fecha SUNARP:</label>
+                                    <div class="col-xs-8">
+                                        @Html.TextBoxFor(model => model.FECHA_EXPEDICION, "{0:dd/MM/yyyy}", new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="DICTAMEN">Tomo</label>
+                                    <div class="col-xs-8">
+                                        @Html.TextBoxFor(model => model.TOMO, new { @class = "form-control", placeholder = "Ingrese el Tomo", data_valid = "num_car", @maxlength = "100", @minlength = "3" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="FECHDOC">Fecha Vigencia SUNARP:</label>
+                                    <div class="col-xs-8">
+                                        @Html.TextBoxFor(model => model.FECHA_VIGENCIA, "", new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="ASIENTO">Asiento:</label>
+                                    <div class="col-xs-8">
+                                        @Html.TextBoxFor(model => model.ASIENTO, new { @class = "form-control ", placeholder = "Ingrese el Asiento", data_valid = "num_car", @maxlength = "100", @minlength = "3" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="OBSERV">Observación:</label>
+                                    <div class="col-xs-8">
+                                        @Html.TextBoxFor(model => model.OBSERVACION, new { @class = "form-control ", placeholder = "Ingrese la Observación", data_valid = "", @maxlength = "100", @minlength = "3" })
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+
+                    <div class="col-sm-12 col-md-12">
+                        <div id="divErrorPropietario" class="alert alert-warning alert-dismissible" style="display: none">
+                            <strong>No se puede grabar</strong>
+                            <ul id="ulListaErrorPropietario"></ul>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button type="button" class="btn btn-primary btn-sm" id="btnRegistrarRegPropietarios">Guardar</button>
+                <button type="button" class="btn btn-default btn-sm" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>

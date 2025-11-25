@@ -1,0 +1,390 @@
+﻿@using Newtonsoft.Json
+@model PDGAC_Integrado.Models.V_EvaluacionRespuestaViewModel
+
+
+<style>
+</style>
+
+<script src="~/Content/Scripts/Base/PveCalificacionComling/js_MultipleOpenQuestion.js"></script>
+<script>
+    $(document).ready(function () {
+        var respuestas = @Html.Raw(JsonConvert.SerializeObject(ViewBag.Respuestas));
+        var scoreParcial = @Html.Raw(JsonConvert.SerializeObject(ViewBag.ScoreParcial));
+          var respuestaEstado = @Html.Raw(JsonConvert.SerializeObject(ViewBag.Estado));
+        respuestas.forEach(function (item) {
+            switch (item.TIPO_CONTROL) {
+                case "checkbox":
+                    var check = $("input[type='checkbox'][data-tipo-control='checkbox']" +
+                        "[data-name-dim='" + item.ID_DIM_RATING_FORM + "']" +
+                        "[data-id-criterio='" + item.ID_CRITERIO_RATING_FORM + "']");
+                    check.prop("checked", item.VALOR_RESPUESTA === "1");
+                    var targetTextarea = $("textarea[data-tipo-control='comentario']" +
+                        "[data-name-dim='" + item.ID_DIM_RATING_FORM + "']" +
+                        "[data-id-criterio='" + item.ID_CRITERIO_RATING_FORM + "']");
+                    if (check.is(":checked")) {
+                        targetTextarea.prop("readonly", false);
+                    }
+                    break;
+
+                case "choice":
+                    $("select[data-tipo-control='choice']" +
+                        "[data-name-dim='" + item.ID_DIM_RATING_FORM + "']" +
+                        "[data-id-criterio='" + item.ID_CRITERIO_RATING_FORM + "']")
+                        .val(item.VALOR_RESPUESTA);
+                    break;
+
+                case "range":
+                    $("input[type='radio'][data-tipo-control='range']" +
+                        "[data-name-dim='" + item.ID_DIM_RATING_FORM + "']" +
+                        "[data-id-criterio='" + item.ID_CRITERIO_RATING_FORM + "']" +
+                        "[value='" + item.VALOR_RESPUESTA + "']")
+                        .prop("checked", true);
+                    break;
+
+                case "comentario":
+                    $("textarea[data-tipo-control='comentario']" +
+                        "[data-name-dim='" + item.ID_DIM_RATING_FORM + "']" +
+                        "[data-id-criterio='" + item.ID_CRITERIO_RATING_FORM + "']")
+                        .val(item.VALOR_RESPUESTA)
+                        .prop("readonly", false);
+                    break;
+            }
+        });
+
+        scoreParcial.forEach(function (item) {
+            $("select[data-tipo-control='choicescore']" +
+                "[data-name-dim='" + item.ID_DIM_EVALUACION_PVE + "']")
+                .val(item.ID_SCORE_COMLING_PVE);
+        });
+        if (respuestaEstado && respuestaEstado.toUpperCase() === "FINALIZADO") {
+            // Selects
+            $("select").prop("disabled", true);
+            // Checkboxes y radios
+            $("input[type='checkbox'], input[type='radio']").prop("disabled", true);
+            // Textareas
+            $("textarea").prop("readonly", true);
+        }
+        var nroActual = parseInt($("#XNRO_PREGUNTA").val(), 10);
+        $(".wtree li > span").removeClass("seleccionado");
+        $("li.pregunta-clickable[data-nro-pregunta='" + nroActual + "']").children("span").addClass("seleccionado");
+
+    });
+</script>
+
+<main id="main-container-test" class="text-center test-container">
+    <div id="instruction-screen-test-header" class="container-fluid header-blue header-blue-container">
+        <div class="section-header">
+            <h4 id="section-title-left" class="section-title">@Model.EVALUACION.DESC_ESTRUCTURA_PREGUNTA </h4>
+            <h4 id="section-title-right" class="section-title">@Model.EVALUACION.DESC_ESTRUCTURA_PARTE - @Model.EVALUACION.DESC_ESTRUCTURA_SECCION</h4>
+        </div>
+    </div>
+
+    <div id="screen-test-open-question" class="test-container-body">
+
+        @using (Html.BeginForm("SavePreguntaExamLngAudio", "EvaluacionComling", FormMethod.Post, new { id = "frmInitExamenComlingPve", enctype = "multipart/form-data" }))
+        {
+            @Html.AntiForgeryToken()
+
+            <input type="hidden" name="RESPUESTA.NRO_PREGUNTA" id="XNRO_PREGUNTA" value="@Model.EVALUACION.NRO_PREGUNTA " />
+            <input type="hidden" name="RESPUESTA.XID_EVALUACION_COMLING_PVE" id="XID_EVALUACION_COMLING_PVE" value="@Model.EVALUACION.XID_EVALUACION_COMLING_PVE" />
+            <input type="hidden" name="RESPUESTA.NRO_PARTE_PREGUNTA" id="NRO_PARTE_PREG" value="@Model.EVALUACION.List_Parte_Pregunta_Examen[0].NRO_PARTE_PREG" />
+            <input type="file" name="audioFile" id="audioFile" style="display: none;" />
+            <input type="hidden" name="RESPUESTA.URL_AUDIO_RPTA" id="URL_AUDIO_RPTA" value="" />
+            <input type="hidden" name="RESPUESTA.ID_FORMATO_PREGUNTA_PVE" id="ID_FORMATO_PREGUNTA_PVE" value="@Model.EVALUACION.ID_FORMATO_PREGUNTA_PVE" />
+
+            var contado = 0;
+
+            <div class="container">
+
+
+
+            </div>
+
+            <div class="row">
+                <div class="col-md-12">
+                    <!-- Tabs - Pestañas de Preguntas -->
+                    <ul class="nav nav-tabs step-indicator">
+                        @{ int index = 0; }
+                        @foreach (var item in Model.EVALUACION.List_Parte_Pregunta_Examen)
+                        {
+                            <li role="presentation" class="@(index == 0 ? "active" : "")">
+                                <a href="#pregunta-@index" data-toggle="tab">
+                                    <span class="step-number">@(index + 1)</span>  Situación @item.NRO_PARTE_PREG
+                                </a>
+                            </li>
+                            index++;
+                        }
+
+
+                    </ul>
+                    <div class="tab-content well">
+                        @{ index = 0; }
+                        @foreach (var item in Model.EVALUACION.List_Parte_Pregunta_Examen)
+                        {
+                            <div role="tabpanel" class="tab-pane fade @(index == 0 ? "in active" : "")" id="pregunta-@index">
+
+
+                                <input type="hidden" name="TIEMPO_PREPARACION" value="@item.TIEMPO_PREPARACION" />
+                                <input type="hidden" name="TIEMPO_RESPUESTA" value="@item.TIEMPO_RESPUESTA" />
+                                <div class="row" style="margin-bottom: 10px;">
+                                    <div class="col-lg-6 text-left">
+                                        <label class="label label-info">
+                                            <i class="fa fa-clock-o"></i> Tiempo preparación: @item.TIEMPO_PREPARACION seg
+                                        </label>
+                                    </div>
+                                    <div class="col-lg-6 text-right">
+                                        <label class="label label-info" style="margin-left: 10px;">
+                                            <i class="fa fa-hourglass-half"></i> Tiempo respuesta: @item.TIEMPO_RESPUESTA seg
+                                        </label>
+                                    </div>
+
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        @if (!string.IsNullOrEmpty(item.URL_IMAGEN_1))
+                                        {
+                                            <div class="text-center">
+                                                <img src="@Url.Action("DirectDownloadArchivoExamenPve", "PveFileServer", new { URL_ARCHIVO = item.URL_IMAGEN_1 })"
+                                                     class="img-responsive img-thumbnail center-block" alt="Imagen Pregunta">
+                                            </div>
+                                        }
+
+                                        <div class="custom-audio-player">
+                                            @if (!string.IsNullOrEmpty(item.URL_AUDIO_PROBLEMATICA))
+                                            {
+                                                <audio controls>
+
+                                                    <source src="@Url.Action("DirectDownloadArchivoExamenPve", "PveFileServer", new { URL_ARCHIVO = item.URL_AUDIO_PROBLEMATICA })" type="audio/mpeg">
+                                                    Your browser does not support the audio element.
+                                                </audio>
+
+                                            }
+
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6">
+
+                                        <div class="panel panel-warning">
+                                            <div class="panel-heading text-center"><strong>Situación</strong></div>
+                                            <div class="panel-body">
+                                                <p>@item.PROBLEMATICA</p>
+                                            </div>
+                                        </div>
+
+                                        <label>RESPUESTA DEL EVALUADO</label>
+                                        <div class="text-center  recording-section-container mt-2"
+                                             id="recording-section-oral-exchanges">
+                                            <div class="recording-section recording-state-opinion">
+
+                                                @if (!string.IsNullOrEmpty(item.RPTA_URL_AUDIO))
+                                                {
+                                                    <audio controls>
+
+                                                        <source src="@Url.Action("DirectDownloadArchivoExamenPve", "PveFileServer", new { URL_ARCHIVO = item.RPTA_URL_AUDIO })" type="audio/mpeg">
+                                                        Your browser does not support the audio element.
+                                                    </audio>
+
+                                                }
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                            index++;
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-12">
+                    @for (var i = 0; i < Model.ratingform.Count; i++)
+                    {
+                        @*if (Model.ratingform[i].NRO_SECCION == 1)
+                        {
+                            <h4>@Model.ratingform[i].DESC_ESTRUCTURA_PARTE_PVE</h4>
+                        }*@
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-rating">
+                                <thead>
+                                    <tr>
+
+                                        @foreach (var o_Gend_Dim_Rating_Form in Model.ratingform[i].List_Dim_Rating_Form)
+                                        {
+                                            <th colspan="2">@o_Gend_Dim_Rating_Form.DESC_DIM_EVALUACION_PVE</th>
+
+                                        }
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+
+
+                                        @foreach (var o_Gend_Dim_Rating_Form in Model.ratingform[i].List_Dim_Rating_Form)
+                                        {
+
+                                            var index_rating = 0;
+                                            <th colspan="2">
+                                                @foreach (var o_Gend_Criterio_Rating_Form in o_Gend_Dim_Rating_Form.List_Criterio_Rating_Form)
+                                                {
+                                                    index_rating++;
+                                                    <input type="hidden" name="ID_DIM_RATING_FORM_@o_Gend_Dim_Rating_Form.DESC_DIM_EVALUACION_PVE" value="@o_Gend_Criterio_Rating_Form.XID_CRITERIO_RATING_FORM" />
+                                                    <input type="hidden" name="DESC_DIM_EVALUACION_PVE_@o_Gend_Dim_Rating_Form.DESC_DIM_EVALUACION_PVE" value="@o_Gend_Dim_Rating_Form.DESC_DIM_EVALUACION_PVE" />
+
+                                                    switch ((UtilFactoria.EnumControlFormularioPve)o_Gend_Criterio_Rating_Form.ID_CONTROL_FORMULARIO_PVE)
+                                                    {
+                                                        case UtilFactoria.EnumControlFormularioPve.Checkbox:
+                                                            <label class="d-block">
+                                                                <span>@o_Gend_Criterio_Rating_Form.NOMBRE_CRITERIO</span>
+                                                                <input type="checkbox"
+                                                                       name="checkbox_@o_Gend_Criterio_Rating_Form.XID_CRITERIO_RATING_FORM"
+                                                                       data-name-dim="@o_Gend_Dim_Rating_Form.DESC_DIM_EVALUACION_PVE"
+                                                                       data-target="#comentario_@(o_Gend_Dim_Rating_Form.DESC_DIM_EVALUACION_PVE+"_"+index_rating)"
+                                                                       data-id-criterio="@index_rating"
+                                                                       data-tipo-control="checkbox">
+                                                            </label>
+                                                            break;
+                                                        case UtilFactoria.EnumControlFormularioPve.Choice:
+                                                            <label>
+                                                                <span>@o_Gend_Criterio_Rating_Form.NOMBRE_CRITERIO</span>
+                                                            </label>
+                                                            <select name="@("choice_" + o_Gend_Dim_Rating_Form.DESC_DIM_EVALUACION_PVE + "_" + index_rating)" class="form-control mb-1"
+                                                                    data-name-dim="@o_Gend_Dim_Rating_Form.DESC_DIM_EVALUACION_PVE"
+                                                                    data-id-criterio="@index_rating"
+                                                                    data-tipo-control="choice">
+                                                                <option>Select</option>
+                                                                @foreach (var o_Gend_Opcion_Criterio_Eval in o_Gend_Criterio_Rating_Form.List_Opcion_Criterio_Eval)
+                                                                {
+                                                                    <option value="@o_Gend_Opcion_Criterio_Eval.DESCRIPCION">@o_Gend_Opcion_Criterio_Eval.DESCRIPCION</option>
+                                                                }
+                                                            </select>
+                                                            break;
+                                                        case UtilFactoria.EnumControlFormularioPve.Range:
+                                                            <h5><strong>@o_Gend_Criterio_Rating_Form.NOMBRE_CRITERIO</strong></h5>
+                                                            foreach (var o_Gend_Opcion_Criterio_Eval in o_Gend_Criterio_Rating_Form.List_Opcion_Criterio_Eval)
+                                                            {
+                                                                <div class="radio">
+                                                                    <label>
+                                                                        <input type="radio"
+                                                                               name="range_@o_Gend_Criterio_Rating_Form.ID_CRITERIO_RATING_FORM"
+                                                                               value="@o_Gend_Opcion_Criterio_Eval.NRO_OPCION_CRITERIO"
+                                                                               data-name-dim="@o_Gend_Dim_Rating_Form.DESC_DIM_EVALUACION_PVE"
+                                                                               data-id-criterio="@index_rating"
+                                                                               data-tipo-control="range"> @o_Gend_Opcion_Criterio_Eval.DESCRIPCION
+                                                                        </label>
+                                                                    </div>
+                                                                }
+                                                                break;
+                                                            default:
+                                                                break;
+                                                        }
+                                                        if (o_Gend_Criterio_Rating_Form.FLG_COMENTARIO)
+                                                        {
+                                                            <textarea class="form-control" rows="3" readonly
+                                                                      id="comentario_@(o_Gend_Dim_Rating_Form.DESC_DIM_EVALUACION_PVE+"_"+index_rating)"
+                                                                      data-name-dim="@o_Gend_Dim_Rating_Form.DESC_DIM_EVALUACION_PVE"
+                                                                      data-id-criterio="@index_rating"
+                                                                      data-tipo-control="comentario"
+                                                                      placeholder=""></textarea>
+                                                        }
+                                                    }
+
+                                            </th>
+                                        }
+
+                                    </tr>
+                                    @if (Model.ratingform[i].FLG_COMENTARIO && ViewBag.esUltimaPreguntaSeccion)
+                                    {
+                                        <tr>
+
+                                            @if (Model.ratingform[i].List_Dim_Rating_Form.Any())
+                                            {
+                                                <td colspan="@(Model.ratingform[i].List_Dim_Rating_Form.Count()*2)">
+                                                    <label>COMMENTS</label>
+                                                    <textarea class="form-control" rows="3"
+                                                              id="comentario_general"
+                                                              data-tipo-control="comentario_general">@(ViewBag.Comentario ?? "")</textarea>
+                                                </td>
+                                            }
+                                        </tr>
+                                    }
+                                    <tr>
+                                        <td colspan="@(Model.ratingform[i].List_Dim_Rating_Form.Count()*2)">
+                                            @if (Model.ratingform[i].FLG_PARTIAL_SCORE && ViewBag.esUltimaPreguntaSeccion)
+                                            {
+                                                <div class="table-responsive">
+                                                    <table class="table table-bordered table-score">
+                                                        <tbody>
+                                                            <tr style="border: 1px solid #e6e1de !important">
+                                                                <th rowspan="2" class="align-middle text-center" style="border: 1px solid #e6e1de !important">@Model.ratingform[i].NOMBRE_PARTIAL_SCORE</th>
+
+                                                                @foreach (var o_Gend_Dim_Score_Rating in Model.ratingform[i].List_Dim_Score_Rating)
+                                                                {
+                                                                    <th style="border: 1px solid #e6e1de !important">@o_Gend_Dim_Score_Rating.DESC_DIM_EVALUACION_PVE</th>
+                                                                }
+                                                            </tr>
+                                                            <tr style="border: 1px solid red !important">
+
+                                                                @foreach (var o_Gend_Dim_Score_Rating in Model.ratingform[i].List_Dim_Score_Rating)
+                                                                {
+                                                                    <th style="border: 1px solid #e6e1de !important">
+                                                                        <select class="form-control"
+                                                                                name="@("choicescore_" + o_Gend_Dim_Score_Rating.DESC_DIM_EVALUACION_PVE)"
+                                                                                data-name-dim="@o_Gend_Dim_Score_Rating.XID_DIM_SCORE_RATING"
+                                                                                data-id-criterio="@o_Gend_Dim_Score_Rating.DESC_DIM_EVALUACION_PVE"
+                                                                                data-tipo-control="choicescore">
+                                                                            <option value="">select</option>
+                                                                            @foreach (var o_Mae_Score_Comling_Pve in (List<Entidades.T_MAE_SCORE_COMLING_PVE>)ViewBag.SelScoreComlingPve)
+                                                                            {
+                                                                                <option value="@o_Mae_Score_Comling_Pve.XID_SCORE_COMLING_PVE">@o_Mae_Score_Comling_Pve.DESCRIPCION</option>
+                                                                            }
+                                                                        </select>
+                                                                    </th>
+                                                                }
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            }
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                    }
+                </div>
+            </div>
+
+
+            <div class="container-footer">
+                <div class="row">
+                    <!-- Botón a la izquierda -->
+                    <div class="col-xs-4 text-left">
+                        <button id="btnPreviousQuestion" class="btn btn-primary btn-lg" @(ViewBag.PrimeraPregunta == true ? "disabled" : "")>
+                            ANTERIOR
+                        </button>
+                    </div>
+
+                    <div class="col-xs-4 text-center">
+                        @if (ViewBag.Estado != "FINALIZADO")
+                        {
+                            <button id="btnGuardarCalificacion" class="btn btn-primary btn-lg">GUARDAR</button>
+                        }
+                     </div>
+                    <!-- Botón a la derecha -->
+                    <div class="col-xs-4 text-right">
+                        <button id="btnNextQuestion" class="btn btn-primary btn-lg">SIGUIENTE <i class="fa fa-arrow-right"></i></button>
+                    </div>
+                </div>
+            </div>
+        }
+
+    </div>
+</main>
+
+
+
+

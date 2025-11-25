@@ -1,0 +1,326 @@
+﻿@using Entidades;
+@model Entidades.T_GENM_PARTE_AERONAVE_PA
+
+
+<script src="~/Content/Scripts/Base/AeronaveParteMensual/js_DatosParteAeronave.js"></script>
+
+@Html.HiddenFor(model => model.ID_PARTE_AERONAVE_PA, new { id = "ID_PARTE_AERONAVE_PA" })
+@Html.HiddenFor(model => model.ID_USUARIO_REG)
+@Html.HiddenFor(model => model.ID_USUARIO_ACT)
+@Html.HiddenFor(model => model.FEC_ACT)
+@Html.HiddenFor(model => model.FEC_REG)
+@Html.HiddenFor(model => model.XPARTE_AERONAVE_PA, new { id = "XPARTE_AERONAVE_PA" })
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" id="closeParteAeronave" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="Prueba3">
+                <strong>
+                    @if (Model.XPARTE_AERONAVE_PA.Trim().Equals(string.Empty))
+                    { <text>Nuevo Parte Mensual de la Aeronave</text> }
+                    else
+                    { <text>Datos de Parte Mensual de la Aeronave</text> }
+                </strong>
+            </h4>
+        </div>
+        <div class="modal-body">
+            <fieldset class="dhhBorder">
+                <legend class="dhhBorder">
+                    <strong>
+                        Datos del Aeronave
+                    </strong>
+                </legend>
+                <div class="row">
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+                            <div class="col-sm-4 col-md-4">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.MATRICULA, new { @class = "col-md-4 control-label small" })
+                                    <div class="col-md-8">
+                                        @Html.TextBoxFor(model => model.MATRICULA, new { @class = "form-control input-sm", placeholder = "Ingrese la descripción", @maxlength = "100", @minlength = "3", data_valid = "num_car", @readonly = "readonly" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-4 col-md-4">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.MODELO, new { @class = "col-md-4 control-label small" })
+                                    <div class="col-md-8">
+                                        @Html.TextBoxFor(model => model.MODELO, new { @class = "form-control input-sm", placeholder = "Ingrese la descripción", @maxlength = "100", @minlength = "3", data_valid = "num_car", @readonly = "readonly" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-4 col-md-4">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.NUMERO_SERIE, new { @class = "col-md-4 control-label small" })
+                                    <div class="col-md-8">
+                                        @Html.TextBoxFor(model => model.NUMERO_SERIE, new { @class = "form-control input-sm", placeholder = "Ingrese la descripción", @maxlength = "100", @minlength = "3", data_valid = "num_car", @readonly = "readonly" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+                            <div class="col-sm-4 col-md-4">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.ID_TIPO_SITUACION, new { @class = "col-md-4 control-label small" })
+                                    <div class="col-md-8">
+                                        @Html.DropDownListFor(model => model.XTIPO_SITUACION, new SelectList(ViewBag.ListaSituacion, "XSITUACION_AERONAVE_PA", "DESCRIPCION"), "[SELECCIONE]", new { @id = "XTIPO_SITUACION_PARTE", @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-4 col-md-4">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.FECHA_INFORMACION, new { @class = "col-md-4 control-label small" })
+                                    <div class="col-md-8">
+                                        @Html.TextBoxFor(model => model.FECHA_INFORMACION, new { @id = "FECHA_INFORMACION_PARTE", @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-3 col-md-3">
+                                <div class="form-group">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </fieldset>
+
+            <div class="row">
+                <div class="col-sm-12 col-md-12">
+                    <div class="panel-group" id="accordion">
+                        <div class="panel panel-default">
+                            <div class="panel-heading">
+                                <a class="" data-toggle="collapse" data-parent="#accordion"
+                                   href="#collapseDatos">
+                                    <span class="indicador glyphicon glyphicon-chevron-up" aria-hidden="true"></span>  Horas de Aeronave
+                                </a>
+                            </div>
+                            <div style="height: auto;" id="collapseDatos" class="panel-collapse collapse in">
+                                <div class="panel-body">
+                                    <div class="col-sm-12 col-md-12">
+                                        <div class="row form-horizontal">
+                                            <div class="col-sm-6 col-md-6 ">
+                                                <div class="form-group">
+                                                    @Html.LabelFor(model => model.HORA_FECHA_TURM, new { @class = "col-md-4 control-label small" })
+                                                    <div class="col-md-8">
+                                                        @Html.TextBoxFor(model => model.HORA_FECHA_TURM, new { @class = "form-control" })
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-sm-6 col-md-6 ">
+                                                <div class="form-group">
+                                                    @Html.LabelFor(model => model.HORA_TOTAL_ANTERIOR_HORA, new { @class = "col-md-4 control-label small" })
+                                                    <div class="col-md-8">
+                                                        <div class="form-inline">
+                                                            @Html.TextBoxFor(model => model.HORA_TOTAL_ANTERIOR_HORA, new { @class = "form-control evaltotalhora", @style = "width: 100px;" })
+                                                            @Html.TextBoxFor(model => model.HORA_TOTAL_ANTERIOR_MINUTO, new { @class = "form-control evaltotalhora", @style = "width: 100px;" })
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-sm-12 col-md-12">
+                                        <div class="row form-horizontal">
+                                            <div class="col-sm-6 col-md-6 ">
+                                                <div class="form-group">
+                                                    @Html.LabelFor(model => model.HORA_MES_HORA, new { @class = "col-md-4 control-label small" })
+                                                    <div class="col-md-8">
+                                                        <div class="form-inline">
+                                                            @Html.TextBoxFor(model => model.HORA_MES_HORA, new { @class = "form-control evaltotalhora", @style = "width: 100px;" })
+                                                            @Html.TextBoxFor(model => model.HORA_MES_MINUTO, new { @class = "form-control evaltotalhora", @style = "width: 100px;" })
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-sm-6 col-md-6 ">
+                                                <div class="form-group">
+                                                    @Html.LabelFor(model => model.HORA_ACUMULADO_HORA, new { @class = "col-md-4 control-label small" })
+                                                    <div class="col-md-8">
+                                                        <div class="form-inline">
+                                                            @Html.TextBoxFor(model => model.HORA_ACUMULADO_HORA, new { @class = "form-control", @style = "width: 100px;" })
+                                                            @Html.TextBoxFor(model => model.HORA_ACUMULADO_MINUTO, new { @class = "form-control", @style = "width: 100px;" })
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-sm-12 col-md-12">
+                                        <div class="row form-horizontal">
+                                            <div class="col-sm-6 col-md-6 ">
+                                                <div class="form-group">
+                                                    @Html.LabelFor(model => model.HORA_LIMITE_OH_HORA, new { @class = "col-md-4 control-label small" })
+                                                    <div class="col-md-8">
+                                                        <div class="form-inline">
+                                                            @Html.TextBoxFor(model => model.HORA_LIMITE_OH_HORA, new { @class = "form-control evalaeronavehora", @style = "width: 100px;" })
+                                                            @Html.TextBoxFor(model => model.HORA_LIMITE_OH_MINUTO, new { @class = "form-control evalaeronavehora", @style = "width: 100px;" })
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-sm-6 col-md-6 ">
+                                                <div class="form-group form-horizontal">
+                                                    @Html.LabelFor(model => model.HORA_ULTIMO_OH_HORA, new { @class = "col-md-4 control-label small" })
+                                                    <div class="col-md-8">
+                                                        <div class="form-inline">
+                                                            @Html.TextBoxFor(model => model.HORA_ULTIMO_OH_HORA, new { @class = "form-control evalaeronavehora", @style = "width: 100px;" })
+                                                            @Html.TextBoxFor(model => model.HORA_ULTIMO_OH_MINUTO, new { @class = "form-control evalaeronavehora", @style = "width: 100px;" })
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-sm-12 col-md-12">
+                                        <div class="row form-horizontal">
+                                            <div class="col-sm-6 col-md-6">
+                                                <div class="form-group">
+                                                    @Html.LabelFor(model => model.HORA_OPERACION_HORA, new { @class = "col-md-4 control-label small" })
+                                                    <div class="col-md-8">
+                                                        <div class="form-inline">
+                                                            @Html.TextBoxFor(model => model.HORA_OPERACION_HORA, new { @class = "form-control small", @style = "width: 100px;" })
+                                                            @Html.TextBoxFor(model => model.HORA_OPERACION_MINUTO, new { @class = "form-control small", @style = "width: 100px;" })
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-sm-6 col-md-6">
+                                                <div class="form-group">
+                                                    @Html.LabelFor(model => model.HORA_OBSERVACION, new { @class = "col-md-4 control-label small" })
+                                                    <div class="col-md-8">
+                                                        @Html.TextBoxFor(model => model.HORA_OBSERVACION, new { @class = "form-control small", data_valid = "", @maxlength = "100", @minlength = "1" })
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-12 col-md-12">
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            <a class="" data-toggle="collapse" data-parent="#accordion"
+                               href="#collapseTwo">
+                                <span class="indicador glyphicon glyphicon-chevron-down" aria-hidden="true"></span>  Ciclos de Aeronave
+                            </a>
+                        </div>
+                        <div style="height: auto;" id="collapseTwo" class="panel-collapse collapse">
+                            <div class="panel-body">
+                                <div class="col-sm-12 col-md-12">
+                                    <div class="row form-horizontal">
+                                        <div class="col-sm-4 col-md-4">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.CICLO_FECHA_TURM, new { @class = "col-md-4 control-label small" })
+                                                <div class="col-md-8">
+                                                    @Html.TextBoxFor(model => model.CICLO_FECHA_TURM, new { @class = "form-control" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-4 col-md-4">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.CICLO_TOTAL_ANTERIOR, new { @class = "col-md-4 control-label small" })
+                                                <div class="col-md-8">
+                                                    @Html.TextBoxFor(model => model.CICLO_TOTAL_ANTERIOR, new { @class = "form-control evaltotalciclo", @style = "width: 100px;" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-4 col-md-4">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.CICLO_HORA_MES, new { @class = "col-md-4 control-label small" })
+                                                <div class="col-md-8">
+                                                    @Html.TextBoxFor(model => model.CICLO_HORA_MES, new { @class = "form-control evaltotalciclo", @style = "width: 100px;" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-12 col-md-12">
+                                    <div class="row form-horizontal">
+                                        <div class="col-sm-4 col-md-4">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.CICLO_TOTAL_ACUMULADO, new { @class = "col-md-4 control-label small" })
+                                                <div class="col-md-8">
+                                                    @Html.TextBoxFor(model => model.CICLO_TOTAL_ACUMULADO, new { @class = "form-control", @style = "width: 100px;" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-4 col-md-4">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.CICLO_LIMITE_OH, new { @class = "col-md-4 control-label small" })
+                                                <div class="col-md-8">
+                                                    @Html.TextBoxFor(model => model.CICLO_LIMITE_OH, new { @class = "form-control evalaeronaveciclo", @style = "width: 100px;" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-4 col-md-4">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.CICLO_ULTIMO_OH, new { @class = "col-md-4 control-label small" })
+                                                <div class="col-md-8">
+                                                    @Html.TextBoxFor(model => model.CICLO_ULTIMO_OH, new { @class = "form-control evalaeronaveciclo", @style = "width: 100px;" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-12 col-md-12">
+                                    <div class="row form-horizontal">
+                                        <div class="col-sm-4 col-md-4">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.CICLO_OPERACION, new { @class = "col-md-4 control-label small" })
+                                                <div class="col-md-8">
+                                                    @Html.TextBoxFor(model => model.CICLO_OPERACION, new { @class = "form-control", @style = "width: 100px;" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-4 col-md-4">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.CICLO_OBSERVACION, new { @class = "col-md-4 control-label small" })
+                                                <div class="col-md-8">
+                                                    @Html.TextBoxFor(model => model.CICLO_OBSERVACION, new { @class = "form-control", data_valid = "", @maxlength = "100", @minlength = "1" })
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="col-sm-12 col-md-12">
+            <div id="divErrorDatoParte" class="alert alert-warning alert-dismissible" style="display: none">
+                <strong>No se puede grabar</strong>
+                <ul id="ulListaErrorDatoParte"></ul>
+            </div>
+        </div>
+
+
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button id="btnRegistroParteMensualAeronave" type="button" class="btn btn-primary btn-sm">Aceptar</button>
+                <button type="button" class="btn btn-default btn-sm" id="btnCancelarDatosParteAeronave">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>

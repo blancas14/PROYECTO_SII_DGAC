@@ -1,0 +1,105 @@
+﻿@using Entidades
+@model T_GENM_PERSONAL_AERONAUTICO
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="~/Content/EstiloLicencia.css" rel="stylesheet" />
+<script src="~/Content/Scripts/Base/Ciaa/js_Index.js"></script>
+
+<style>
+    .dhhBorder button, a.btn {
+        margin-bottom: 5px;
+    }
+</style>
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            <i class="fa fa-bars"></i> Personal Aeronautico
+        </h3>
+    </div>
+    <div class="panel-body">
+        @using (Html.BeginForm("BUSCAR_PERSONAL_AERONAUTICO"))
+        {
+            <div class="form-horizontal">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder">Criterios de Búsqueda</legend>
+                    
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.ID_PERSONA_JURIDICA, new { @class = "col-sm-4 control-label" })
+                                <div class="col-sm-8">
+                                    @Html.DropDownListFor(model => model.ID_PERSONA_JURIDICA, new SelectList(Model.l_GENM_PERSONA_JURIDICA, "ID_PERSONA_JURIDICA", "RAZON_SOCIAL"), "", new { @class = "kComboBox" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.ID_TIPO_FUNCION, new { @class = "col-sm-4 control-label" })
+                                <div class="col-sm-8">
+                                    @Html.DropDownListFor(model => model.ID_TIPO_FUNCION, new SelectList(Model.l_MAE_TIPO_FUNCION, "ID_TIPO_FUNCION", "DESCRIPCION"), "", new { @class = "kComboBox" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.ID_TIPO_DOCUMENTO, new { @class = "col-sm-4 control-label" })
+                                <div class="col-sm-8">
+                                    @Html.DropDownListFor(model => model.ID_TIPO_DOCUMENTO, new SelectList(Model.l_MAE_TIPO_DOCUMENTO, "ID_TIPO_DOCUMENTO", "DESCRIPCION", Model.ID_TIPO_DOCUMENTO), "", new { @class = "kComboBox" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.NUMERO_DOCUMENTO, new { @class = "col-sm-4 control-label" })
+                                <div class="col-sm-8">
+                                    @Html.TextBoxFor(model => model.NUMERO_DOCUMENTO, new { @class = "form-control", placeholder = "Nº de Documento" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.APELLIDOS, new { @class = "col-sm-4 control-label" })
+                                <div class="col-sm-8">
+                                    @Html.TextBoxFor(model => model.APELLIDOS, new { @class = "form-control", placeholder = "Digite parte del apellido de la Persona" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.NOMBRE_COMPLETO, new { @class = "col-sm-4 control-label" })
+                                <div class="col-sm-8">
+                                    @Html.TextBoxFor(model => model.NOMBRE_COMPLETO, new { @class = "form-control", placeholder = "Digite parte del nombre de la Persona" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <div class="col-sm-offset-4 col-sm-8">
+                                    <button type="submit" class="btn btn-primary"><i class="fa fa-search"></i> Buscar Personal</button>                                    
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        }
+
+        <fieldset class="dhhBorder">
+            <legend class="dhhBorder">Acciones</legend>
+            <button type="button" class="btn btn-primary" id="INDEX_RESUMEN_PERSONAL" disabled><i class="fa fa-search"></i> Consulta de Licencias y Habilitaciones</button>
+            <button type="button" class="btn btn-primary" id="INDEX_EXPEDIENTE_DIG" disabled><i class="fa fa-upload"></i> Expedientes Digitales</button>
+        </fieldset>
+
+        <div id="ajaxDiv"></div>
+    </div>
+</div>

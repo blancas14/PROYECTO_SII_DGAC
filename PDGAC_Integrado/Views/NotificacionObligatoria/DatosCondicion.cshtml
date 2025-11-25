@@ -1,0 +1,69 @@
+﻿@model Entidades.T_GENM_SUCESO_NO
+
+<div class="panel panel-info boxes">
+    <div class="panel-heading">
+        <b><i class="fa fa-pencil-square-o"></i> Condición de la aeronave después del defecto o mal funcionamiento </b>
+    </div>
+    <div class="panel-body">
+        <div class="form-horizontal">
+
+            <div id="gridDataDefecto" class="table-responsive">
+                <table class='table table-striped table-bordered table-hover table-condensed fuente' id='tblDefecto'>
+                    <tr>
+                        <th style='text-align: center;display:none;'>XID_CONDICION_AERONAVE</th>
+                        <th style='text-align: center;display:none;'>XID_CONDICION</th>
+                        <th style='text-align: center;'>Item</th>
+                        <th style='text-align: center;'>Descripción</th>
+                        <th style='text-align: center;'>Estado</th>
+                    </tr>
+                    @{
+                        var cont = 0;
+                    }
+                    @foreach (var objCondicionAer in Model.l_T_GEND_CONDICION_AERONAVE_NO)
+                    {
+                        cont = cont + 1;
+
+                        <tr class='recorrerfila' identificador='@cont'>
+                            <td style='display:none;'>
+                                <input type='text' class='form-control' id='XID_CONDICION_AERONAVE_NO_@cont' name='XID_CONDICION_AERONAVE_NO_@cont' value='@objCondicionAer.XID_CONDICION_AERONAVE_NO' />
+                            </td>
+                            <td style='display:none;'>
+                                <input type='text' class='form-control' id='XID_CONDICION_IDS_@cont' name='XID_CONDICION_IDS_@cont' value='@objCondicionAer.XID_CONDICION_IDS' />
+                            </td>
+                            <td>
+                                @cont
+                            </td>
+                            <td>
+                                @objCondicionAer.DESCRIPCION
+                            </td>
+                            <td>
+                                <select class='form-control micombosituacion' id='XID_SITUACION_IDS_@cont' name='XID_SITUACION_IDS_@cont'>
+                                    <option value='0'></option>
+                                    @foreach (var objSituacion in Model.l_T_MAE_SITUACION_IDS)
+                                    {
+                                        if (objCondicionAer.XID_SITUACION_IDS == objSituacion.XID_SITUACION_IDS)
+                                        {
+                                            <option value='@objSituacion.XID_SITUACION_IDS' selected='selected'>
+                                                @objSituacion.DESCRIPCION
+                                            </option>
+                                        }
+                                        else
+                                        {
+                                            <option value='@objSituacion.XID_SITUACION_IDS'>
+                                                @objSituacion.DESCRIPCION
+                                            </option>
+                                        }
+                                    }
+                                </select>
+                            </td>
+                        </tr>
+
+                    }
+                </table>
+            </div>
+
+
+        </div>
+    </div>
+
+</div>

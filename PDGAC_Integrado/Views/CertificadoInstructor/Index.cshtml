@@ -1,0 +1,172 @@
+﻿@using Entidades;
+@model T_GENM_CERTIFICADO_INSTRUCTOR
+@{
+    ViewBag.Title = "Index";
+}
+
+<style>
+    .mb-0 {
+        margin-bottom: 0;
+    }
+
+    .well {
+        overflow: hidden;
+    }
+
+    .fw-semibold {
+        font-weight: 600;
+    }
+
+    .preview {
+        height: 150px;
+        max-width: 100%;
+    }
+</style>
+
+<script src="~/Content/Scripts/Base/CertificadoInstructor/js_Index.js"></script>
+
+@Html.HiddenFor(model => model.XID_CERTIFICADO_INSTRUCTOR)
+@Html.HiddenFor(model => model.ID_INSTRUCTOR)
+
+<div class="container-fluid">
+    <div class="col-lg-offset-1 col-lg-10">
+        <p></p>
+        <div class="panel panel-primary">
+            <div class="panel-heading">
+                <h3 class="panel-title">
+                    <i class="fa fa-tasks fa"></i> Certificado de Instructor
+                </h3>
+            </div>
+            <div class="panel-body">
+                <h3 style="text-align:center;">CERTIFICADO DE INSTRUCTOR</h3>
+                <div class="row">
+                    <div class="col-md-offset-9 col-md-3">
+                        <div class="well well-sm">
+                            <h5 class="text-center fw-semibold">Foto</h5>
+                            <img src="@Url.Action("foto_percard", "Upload", new { img = Model.ARCHIVO_FOTO })" id="previewArchivoFoto" class="preview">
+                            <hr />
+                            @Html.TextBoxFor(m => m.FILE_ARCHIVO_FOTO, new { @type = "file", accept = "image/x-png,image/gif,image/jpeg", onchange = "previewImage(event, 'previewArchivoFoto')" })
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-12" >
+                        <label class="control-label" style="text-align:justify;" for="ID_PERSONA_JURIDICA">EL &nbsp; DIRECTOR &nbsp; DE &nbsp; SEGURIDAD &nbsp; AERONÁUTICA &nbsp; DE &nbsp; LA &nbsp; DIRECCIÓN &nbsp; GENERAL &nbsp; DE &nbsp; AERONÁUTICA &nbsp; CIVIL &nbsp; CERTIFICA &nbsp; QUE:</label>
+                    </div>
+                </div>
+                
+                <br />
+                <br />
+
+                <div class="row">
+                    <div class="col-sm-2">
+                        @Html.DropDownListFor(m => m.ID_ACRONIMO, new SelectList(Model.l_T_MAE_ACRONIMO, "ID_ACRONIMO", "DESCRIPCION"), new { @class = "form-control", @style = "width:120px;" })
+                    </div>  
+                    <div class="col-sm-7">
+                        <div class="input-group">
+                            @Html.TextBoxFor(model => model.NOMBRE_INSTRUCTOR, new { @class = "form-control", @placeholder = "NOMBRES Y APELLIDOS DEL INSTRUCTOR", @autocomplete = "off", maxlength = 250 })
+                            <div class="input-group-btn">
+                                <button class="btn btn-default" type="button" id="btnRefreshPersonal" title="Limpiar Nombre"><span class="glyphicon glyphicon-refresh"></span></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-3" style="text-align:justify;">
+                        <label class="form-control-static"> (en adelante el Instructor), &nbsp; ha</label>
+                    </div>
+                    <div class="col-sm-12" style="text-align:justify;">
+                        <span style="font-weight:bold;">culminado de forma satisfactoria el proceso de certificación establecido en la Norma Técnica Complementaria 001-2016, por lo que se expide el presente certificado.</span>
+                    </div>
+                </div>
+                
+                <br />
+                <br />
+
+                <div class="row">
+                    <div class="col-sm-12" style="text-align:justify;">
+                        <span style="font-weight:bold;">En&nbsp; atención&nbsp; a&nbsp; lo&nbsp; señalado&nbsp; en&nbsp; el&nbsp; Programa&nbsp; Nacional&nbsp; de&nbsp; Seguridad&nbsp; de&nbsp; la&nbsp; Aviación&nbsp; Civil&nbsp;(PNSAC) vigente, el Instructor puede brindar </span>
+                    </div>
+                    <div class="col-sm-3">
+                        <label class="form-control-static">instrucción &nbsp; en &nbsp; materia &nbsp; de </label>
+                    </div>
+                    <div class="col-sm-5">
+                        @Html.DropDownListFor(m => m.ID_MATERIA_AVSEC, new SelectList(Model.l_T_MATERIA_AVSEC, "ID_MATERIA_AVSEC", "DESCRIPCION"), new { @class = "form-control" })
+                    </div> 
+                    <div class="col-sm-4" style="text-align:justify;">
+                        <label class="form-control-static">, durante el periodo descrito en el presente</label>
+                    </div>
+                    <div class="col-sm-12" style="text-align:justify;">
+                        <span style="font-weight:bold;">certificado , siempre que no se encuentre suspendido o cancelado. </span>
+                    </div>
+                </div>
+
+                <br />
+                <br />
+
+                <p style="text-align:justify;font-weight:bold;">El Instructor está sujeto a los requisitos y condiciones descritas en la NTC 001-2016 y demás normas aeronáuticas aplicables. Del mismo modo, cabe señalar que el Instructor no está autorizado a utilizar el nombre o logo de la Dirección General de Aeronáutica Civil para acreditar representación de la DGAC.</p>
+
+                <br />
+                <br />
+
+                <div class="row">
+                    <div class="col-sm-6" style="text-align:right">
+                        <label class="form-control-static">Fecha Expedición: </label>
+                    </div>
+                    <div class="col-sm-3" style="text-align:left">
+                        <input type="text" id="FEC_EXPEDICION" name="FEC_EXPEDICION" class="form-control" autocomplete="off" value="@ViewBag.fecha1" />
+                    </div>
+                </div>
+
+                <br />
+                
+                <div class="row">
+                    <div class="col-sm-6" style="text-align:right">
+                        <label class="form-control-static">Fecha Vencimiento: </label>
+                    </div>
+                    <div class="col-sm-3" style="text-align:left">
+                        <input type="text" id="FEC_VENCIMIENTO" name="FEC_VENCIMIENTO" class="form-control" autocomplete="off" value="@ViewBag.fecha2" />
+                    </div>
+                </div>
+
+                <br />
+                
+                <div class="row">
+                    <div class="col-md-offset-4 col-md-5">
+                        @Html.DropDownListFor(m => m.ID_PERSONA_NATURAL, new SelectList(Model.l_T_GENM_PERSONA_NATURAL, "ID_PERSONA_NATURAL", "NOMBRE_COMPLETO"), new { @class = "form-control" })
+                    </div>
+                </div>
+
+                <br />
+
+                <div class="row">
+                    <div class="col-md-offset-4 col-md-5">
+                        @Html.DropDownListFor(m => m.ID_CARGO, new SelectList(Model.l_T_GENM_CARGO, "ID_CARGO", "DESCRIPCION"), new { @class = "form-control" })
+                    </div>
+                </div>
+                <br />
+                
+
+                <div class="row">
+                    <div class="col-sm-12 col-md-12">
+                        <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                            <strong>No se puede grabar</strong>
+                            <ul id="ulListaError"></ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="panel-footer">
+                <div class="row">
+                    <div class="col-sm-6" align="left">
+                        <button type="button" class="btn btn-default" id="btnBack"><i class="fa fa-arrow-left"></i> <span class="hidden-xs">Regresar</span></button>
+                    </div>
+                    <div class="col-sm-6" align="right">
+                        <button type="button" class="btn btn-primary" id="btnSave"><i class="glyphicon glyphicon-floppy-save"></i><span class="hidden-xs">Guardar</span></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

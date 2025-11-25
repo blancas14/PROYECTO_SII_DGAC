@@ -1,0 +1,135 @@
+﻿@using Entidades
+@model T_GENM_PERSONAL_AERONAUTICO
+
+<div class="modal-dialog">
+    <div class="modal-content">
+        <div class="modal-header modal-header-primary">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title">Ciudadanía Peruana</h4>
+        </div>
+        <div class="modal-body">
+            @using (Html.BeginForm("CAMBIAR_NACIONALIDAD"))
+            {
+            @Html.HiddenFor(model => model.ID_PERSONA_NATURAL)
+            @Html.HiddenFor(model => model.ID_PERSONAL_AERONAUTICO)
+            @Html.HiddenFor(model => model.ID_NACIONALIDAD)
+            @Html.HiddenFor(model => model.ID_PAIS)
+            @Html.HiddenFor(model => model.ID_TIPO_DOCUMENTO)
+            <div class="form-horizontal">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder">Cambiar Nacionalidad</legend>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.ID_TIPO_DOCUMENTO, new { @class = "col-sm-4 control-label" })
+                                <div class="col-sm-8">
+                                    <p class="form-control-static">D.N.I</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.NUMERO_DOCUMENTO, new { @class = "col-sm-4 control-label" })
+                                <div class="col-sm-8">
+                                    <input type="text" class="form-control" placeholder="Nº de Documento" name="NRO_DOCUMENTO" id="NRO_DOCUMENTO">
+                                    @*<div class="input-group">
+                                        <input type="text" class="form-control" placeholder="Nº de Documento" name="NRO_DOCUMENTO" id="NRO_DOCUMENTO">
+                                        <span class="input-group-btn">
+                                            <button class="btn btn-primary" type="button">
+                                                <i class="fa fa-fw fa-search"></i>
+                                            </button>
+                                        </span>
+                                    </div>*@
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.APELLIDO_PATERNO, new { @class = "col-sm-4 control-label" })
+                                <div class="col-sm-8">
+                                    <input type="text" class="form-control" value="@Model.APELLIDO_PATERNO" name="APELLIDO_PATERNO" id="APELLIDO_PATERNO2" readonly />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.APELLIDO_MATERNO, new { @class = "col-sm-4 control-label" })
+                                <div class="col-sm-8">
+                                    <input type="text" class="form-control" value="@Model.APELLIDO_MATERNO" name="APELLIDO_MATERNO" id="APELLIDO_MATERNO2" readonly />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.NOMBRES, new { @class = "col-sm-4 control-label" })
+                                <div class="col-sm-8">
+                                    <input type="text" class="form-control" value="@Model.NOMBRES" name="NOMBRES" id="NOMBRES2" readonly />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.ID_PAIS, new { @class = "col-sm-4 control-label" })
+                                <div class="col-sm-8">
+                                    <p class="form-control-static">@Model.DESC_PAIS</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.ID_NACIONALIDAD, new { @class = "col-sm-4 control-label" })
+                                <div class="col-sm-8">
+                                    <p class="form-control-static">PERUANO</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="divError2" class="alert alert-warning alert-dismissible" style="display: none">
+                            <strong>No se puede grabar</strong>
+                            <ul id="ulListaError2"></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            }
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button type="submit" class="btn btn-primary btn-md" id="NACIONALIZAR">Guardar</button>
+                <button type="button" class="btn btn-default btn-md" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    $(function () {
+        $("#NACIONALIZAR").on("click", function (e) {
+            bootbox.confirm("¿Esta seguro de cambiar la Nacionalidad del personal?", function (ok) {
+                if (ok) {
+                    $.ajax({
+                        dataType: "json",
+                        url: "/PersonalAeronautico/GuardarNacionalidad",
+                        data: $("#CAMBIAR_NACIONALIDAD").serialize(),
+                        success: function (data) {
+                            if (!data.rpta) {
+                                errorAddModelo("divError2", "ulListaError2", data.errores);
+                            } else {
+                                location.reload();
+                            }
+                        }
+                    });
+                }
+            });
+        });
+    });
+</script>

@@ -1,0 +1,145 @@
+﻿@using Entidades
+@model BEOrdenInspeccion
+@{
+    ViewBag.Title = "Index"; 
+}
+
+<style>
+    .k-combobox {
+        width: 100%;
+    }
+</style>
+
+<script src="~/Content/Scripts/Base/OrdenInspeccion/js_Index.js"></script>
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <i class="fa fa-tasks fa"></i>
+        Gestión de Ordenes Inspección
+    </div>
+    <div class="panel-body">
+
+        <fieldset class="dhhBorder">
+            <legend class="dhhBorder"><strong>Criterios de Búsqueda</strong></legend>
+            <div class="row">
+                <div class="col-sm-12 col-md-12">
+                    <div class="form-horizontal">
+
+                        <div class="col-sm-3 col-md-3">
+                            <div class="form-group">
+                                <label class="col-xs-4 control-label" for="FECHAREGINICIO">Fecha Inicio</label>
+                                <div class="col-xs-8">
+                                    @Html.TextBox("txtFechaRegInicio", "", new { @class = "form-control", data_valid = "" })
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-3 col-md-3">
+                            <div class="form-group">
+                                <label class="col-xs-4 control-label" for="FECHAREGFIN">Fecha Fin</label>
+                                <div class="col-xs-8">
+                                    @Html.TextBox("txtFechaRegFin", "", new { @class = "form-control", data_valid = "" })
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-3 col-md-3">
+                            <div class="form-group">
+                                <label class="col-xs-4 control-label" for="TIPO">Actividad</label>
+                                <div class="col-xs-8">
+
+                                    @Html.DropDownListFor(model => model.T_Genm_Actividad, new SelectList(Model.T_Genm_Actividad, "ID", "DESCRIPCION"), "", new { @placeholder = "Seleccionar opción", @id = "T_Genm_Actividad" })
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-3 col-md-3">
+                            <div class="form-group">
+                                <label class="col-xs-4 control-label" for="INSPECTOR">Inspector</label>
+                                <div class="col-xs-8">
+                                    @Html.DropDownListFor(model => model.T_Genm_Inspector, new SelectList(Model.T_Genm_Inspector, "ID", "DESCRIPCION"), "", new { @placeholder = "Seleccionar opción", @id = "T_Genm_Inspector" })
+                                </div>
+                            </div>
+                        </div>
+
+
+
+                    </div>
+                </div>
+
+                <div class="col-sm-12 col-md-12">
+                    <div class="form-horizontal">
+
+                        <div class="col-sm-3 col-md-3">
+                            <div class="form-group">
+                                <label class="col-xs-4 control-label" for="COMPANIA">Compañía</label>
+                                <div class="col-xs-8">
+                                    @Html.DropDownListFor(model => model.T_Genm_Compania, new SelectList(Model.T_Genm_Compania, "ID", "DESCRIPCION"), "", new { @placeholder = "Seleccionar opción", @id = "T_Genm_Compania" })
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-3 col-md-3">
+                            <div class="form-group">
+                                <label class="col-xs-4 control-label" for="ESTADO">Estado</label>
+                                <div class="col-xs-8">
+                                    @Html.DropDownListFor(model => model.T_Genm_Estado, new SelectList(Model.T_Genm_Estado, "ID", "DESCRIPCION"), "", new { @placeholder = "Seleccionar opción", @id = "T_Genm_Estado" })
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-3 col-md-3">
+                            <div class="form-group">
+                                <label class="col-xs-4 control-label" for="COORDTECNICO">Coordinador Técnico</label>
+                                <div class="col-xs-8">
+                                    @Html.DropDownListFor(model => model.T_Genm_Coordinador_Tecnico, new SelectList(Model.T_Genm_Coordinador_Tecnico, "ID", "DESCRIPCION"), "", new { @placeholder = "Seleccionar opción", @id = "T_Genm_Coordinador_Tecnico" })
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-3 col-md-3">
+                            <div class="form-group">
+                                <label class="col-xs-4 control-label" for="TIPOINSPECCION">Tipo inspección</label>
+                                <div class="col-xs-8">
+                                    @Html.DropDownListFor(model => model.T_Genm_Tipo_Inspeccion, new SelectList(Model.T_Genm_Tipo_Inspeccion, "ID", "DESCRIPCION"), "", new { @placeholder = "Seleccionar opción", @id = "T_Genm_Tipo_Inspeccion" })
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="form-group col-md-12" align="center">
+                    <button type="button"
+                            class="btn btn-default btn-sm"
+                            name="btnBuscar" id="btnBuscar">
+                        <span class="glyphicon glyphicon-search"></span>&nbsp;&nbsp;Buscar
+                    </button>
+
+                    <button id="btnLimpiar" type="button" class="btn btn-default btn-sm"><span class="glyphicon glyphicon-refresh"></span>&nbsp;&nbsp;Limpiar</button>
+
+                </div>
+
+
+            </div>
+        </fieldset>
+
+        <div class="row">
+            <div class="col-md-12">
+                <button type="button" id="addNewOrdenInspeccion" class="btn btn-primary btn-sm">
+                    <span class="fa fa-plus"></span>&nbsp;&nbsp; Registrar
+                </button>
+              
+                <button type="button" id="cargaHistoricaOrdenInspeccion" class="btn btn-primary btn-sm">
+                    <i class="fa fa-upload"></i>&nbsp;&nbsp; Carga Histórica
+                </button>
+                <p></p>
+                <div id="gridOrdenInspeccion">
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+</div>

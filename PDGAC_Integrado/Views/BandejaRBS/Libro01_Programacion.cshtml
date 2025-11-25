@@ -1,0 +1,245 @@
+﻿@using UtilFactoria
+@using Entidades
+
+@model T_MAE_ANIO_SEMANA_RBS
+@{
+    ViewBag.Title = "Libro01";
+}
+
+
+<link href="https://fonts.googleapis.com/css?family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link href="~/Content/EstiloSSP.css" rel="stylesheet" />
+
+<style>
+    .k-combobox {
+        width: 100%;
+    }
+
+    .nav-tabs {
+        cursor: pointer;
+    }
+
+        .nav-tabs > li.active > a, .nav-tabs > li.active > a:focus, .nav-tabs > li.active > a:hover {
+            color: #337ab7;
+            cursor: default;
+            background-color: #fff;
+            border-bottom: 4px solid;
+        }
+
+    .fa-x {
+        font-size: 1.5em;
+        margin-top: 7px;
+    }
+
+    .mitabla {
+        border-collapse: collapse;
+        width: 100%;
+        font-family: Arial Narrow;
+        letter-spacing: 0.0625em;
+    }
+
+        .mitabla th {
+            background-color: #0070C0;
+            font-weight: bold;
+            padding: 5px;
+            border: 0.5px solid black;
+            color: white;            
+        }
+
+        .mitabla td {
+            padding: 5px;
+            border: 0.5px solid black;
+            height: 50px;
+            text-align: center;
+            vertical-align: middle;
+        }
+
+    .no-borders td {
+        border: none;
+    }
+
+    .with-border {
+        border: 1px solid black !important;
+    }
+
+    .letra-size {
+        font-size: 12px;
+    }
+
+    .centrado {
+        text-align: center;
+    }
+
+    .celeste-light {
+        background-color: #BDD7EE;
+    }
+
+    .negrita {
+        font-weight: bold;
+    }
+
+    .punto {
+        font-weight: bold;
+        font-size: 40px;
+        text-align: center;
+    }
+
+    .icono-check {
+        width: 40px; 
+        height: 40px;
+    }
+
+    .rotate-text {
+        writing-mode: vertical-rl;
+        transform: rotate(180deg);
+        text-align: center;
+    }
+
+</style>
+
+
+<script src="~/Content/Scripts/Base/BandejaRBS/js_Programacion.js"></script>
+
+
+<div class="panel panel-primary boxes">
+    <div class="panel-heading clearfix fuente">
+        <i class="fa fa-tasks fa"></i>
+        <b>Libro 01 - Programación </b>
+    </div>
+    <div class="panel-body fuente">
+        @Html.HiddenFor(model => model.XID_VIGILANCIA_RBS)
+
+        <ul class="nav nav-tabs" id="tabs">
+            <li id="tab1">
+                <a data-url="@Url.Action("Libro01", "BandejaRBS", new { Index =Model.XID_VIGILANCIA_RBS})" data-toggle="tab">
+                    <p class="list-group-item-text text-center">
+                        <strong>
+                            <span class="visible-lg visible-md">Perfil de Riesgo (ORP)</span>
+                            <span class="fa fa-user fa-x"></span>&nbsp;&nbsp;
+                        </strong>
+                    </p>
+                </a>
+            </li>
+            <li id="tab1">
+                <a data-url="@Url.Action("Libro01_IDE", "BandejaRBS", new { Index = Model.XID_VIGILANCIA_RBS })" data-toggle="tab">
+                    <p class="list-group-item-text text-center">
+                        <strong>
+                            <span class="visible-lg visible-md">Indicador de Exposición (IdE)</span>
+                            <span class="fa fa-user-circle-o fa-x"></span>&nbsp;&nbsp;
+                        </strong>
+                    </p>
+                </a>
+            </li>
+            <li id="tab1">
+                <a data-url="@Url.Action("Libro01_Matriz", "BandejaRBS", new { Index = Model.XID_VIGILANCIA_RBS })" data-toggle="tab">
+                    <p class="list-group-item-text text-center">
+                        <strong>
+                            <span class="visible-lg visible-md">Matriz de intensidad vigilancia</span>
+                            <span class="fa fa-user-circle-o fa-x"></span>&nbsp;&nbsp;
+                        </strong>
+                    </p>
+                </a>
+            </li>
+            <li id="tab1">
+                <a data-url="@Url.Action("Libro01_DatosEspecificos", "BandejaRBS", new { Index = Model.XID_VIGILANCIA_RBS })" data-toggle="tab">
+                    <p class="list-group-item-text text-center">
+                        <strong>
+                            <span class="visible-lg visible-md">Datos específicos OMA</span>
+                            <span class="fa fa-user-circle-o fa-x"></span>&nbsp;&nbsp;
+                        </strong>
+                    </p>
+                </a>
+            </li>
+            <li id="tab1" class="active">
+                <a data-url="@Url.Action("Libro01_Programacion", "BandejaRBS", new { Index = Model.XID_VIGILANCIA_RBS })" data-toggle="tab">
+                    <p class="list-group-item-text text-center">
+                        <strong>
+                            <span class="visible-lg visible-md">Programación</span>
+                            <span class="fa fa-user-circle-o fa-x"></span>&nbsp;&nbsp;
+                        </strong>
+                    </p>
+                </a>
+            </li>
+        </ul>
+
+        <div class="row">
+            <div class="col-sm-12 col-md-12">
+                <br />
+                <div class="text-center">
+                    <button type="button" class="btn btn-primary" id="btnProgramacion"><span class="glyphicon glyphicon-search" aria-hidden="true"></span> Ver Inspecciones Planificadas</button>
+                </div>
+
+                <div class="table-responsive">
+                    <br>
+                    @{
+                        var punto = "";
+                    }
+                    <table class="mitabla" id="tblSemana">
+                        <tr>
+                            <th class="centrado">Año</th>
+                            <th class="centrado">Quarter</th>
+                            <th class="centrado">Week</th>
+                            @foreach (var item2 in Model.l_T_GENM_LISTA_VERIFICACION_DSA)
+                            {
+                                <th class="letra-size centrado">@item2.NOMBRE_LISTA</th>
+                            }
+
+
+                        </tr>
+                        @foreach (var item in Model.l_T_MAE_ANIO_SEMANA_RBS)
+                        {
+                            <tr>
+                                <td class="celeste-light centrado negrita">@item.ANIO</td>
+                                <td class="celeste-light centrado negrita">@item.TRIMESTRE</td>
+                                <td class="centrado negrita">@item.SEMANA</td>
+                                @foreach (var item2 in Model.l_T_GENM_LISTA_VERIFICACION_DSA)
+                                {
+
+                                    if (Model.l_T_GEND_SEMANA_INSPEC_RBS.Where(p => p.ID_ANIO_SEMANA_RBS == item.ID_ANIO_SEMANA_RBS && p.ID_LISTA_VERIFICACION_DSA == item2.ID_LISTA_VERIFICACION_DSA).Count() > 0)
+                                    {
+                                        <td class="centrado">
+                                            <img src="~/Content/images/wrench.png" class="icono-check" alt="check">
+                                        </td>
+                                    }
+                                    else
+                                    {
+                                        <td class="centrado">
+                                        </td>
+                                    }
+
+                                }
+
+                            </tr>
+                        }
+
+
+
+                    </table>
+                </div>
+            </div>
+
+
+        </div>
+
+        <div class="row fuente">
+            <div class="col-sm-12 col-md-12">
+                <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaError"></ul>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <div class="panel-footer">
+        <div class="row">
+            <div class="col-sm-6" align="left">
+                <button type="button" class="btn btn-default" id="btnBack"><i class="fa fa-arrow-left"></i> <span class="hidden-xs">Regresar</span></button>
+            </div>
+            @*<div class="col-sm-6" align="right">
+                <button type="button" class="btn btn-primary" id="btnSaveRai"><i class="glyphicon glyphicon-floppy-disk"></i><span class="hidden-xs">Guardar</span></button>
+            </div>*@
+
+        </div>
+    </div>
+</div>

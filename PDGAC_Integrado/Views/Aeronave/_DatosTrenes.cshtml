@@ -1,0 +1,307 @@
+﻿@using Entidades
+
+<fieldset id="divDatosTrenes" class="dhhBorder" data-div="obsDatosTrenes" data-hd="crDatosTrenes">
+    <input type="hidden" id="crDatosTrenes" name="crDatosTrenes" value="0" />
+    <legend class="dhhBorder"><strong> Aterrizaje de la Aeronave</strong></legend>
+    <div id="MotoresToolbar">
+        <button type="button" id="addTrenesAeronave" class="btn btn-primary btn-sm addMotorAeronave">Agregar Nuevo </button>
+        <button type="button" id="modifyTrenesAeronave" class="btn btn-default btn-sm ModifyMotorAeronave">Modificar Datos </button>
+    </div>
+    <div id="gridTrenes"></div>
+    <div class="row">
+        <div id="obsDatosTrenes" class="col-sm-12 col-md-12" style="display:none;">
+            <div class="alert alert-danger alert-dismissible fade in" role="alert">
+                <h4>Observación</h4>
+                <p></p>
+            </div>
+        </div>
+        <div class="col-sm-12 col-md-12">
+            <div id="divErrorTrenesGeneral" class="alert alert-warning alert-dismissible" style="display: none">
+                <strong>No se puede grabar</strong>
+                <ul id="ulListaTrenesMotorGeneral"></ul>
+            </div>
+        </div>
+    </div>
+
+    <!--Modal para Helices-->
+    <div id="modalTrenesAeronave" class="modal fade bs-example-modal-lg" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header-primary">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title" id="myModalLabel">Datos de Trenes</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <form id="frmRegTrenes">
+                            <input type="hidden" id="XTRENES_PA" value="" />
+                            <input type="hidden" id="hdActionRegTrenes" value="" />
+                            <div class="col-sm-12 col-md-12">
+                                <div class="form-horizontal">
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label"></label>
+                                            <div class="col-xs-8">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label asterisco" for="POSICION_TRENES">Posición</label>
+                                            <div class="col-xs-8">
+                                                @Html.DropDownList("POSICION_TRENES", new SelectList(ViewBag.ListaPosicionTrenes, "XPOSICIONTRENESPA", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label asterisco" for="NUMERO_SERIE_TRENES">Núm. Serie</label>
+                                            <div class="col-xs-8">
+                                                @Html.TextBox("NUMERO_SERIE_TRENES", "", new { @class = "form-control", data_valid = "num_car_gui", @maxlength = "100", @minlength = "1" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-12 col-md-12">
+                                <div class="form-horizontal">
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label asterisco" for="TIPO_TRENES">Tipo</label>
+                                            <div class="col-xs-8">
+                                                @Html.DropDownList("TIPO_TRENES", new SelectList(ViewBag.ListaTipoTrenes, "XTIPO_TRENES_PA", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label asterisco" for="MODELO_TRENES">Modelo</label>
+                                            <div class="col-xs-8">
+                                                @Html.DropDownList("MODELO_TRENES", new SelectList(ViewBag.ListaModeloTrenes, "XMODELOPA", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label asterisco" for="NUMERO_PARTE_TRENES">Número Parte</label>
+                                            <div class="col-xs-8">
+                                                @Html.TextBox("NUMERO_PARTE_TRENES", "", new { @class = "form-control", data_valid = "num_car_gui", @maxlength = "100", @minlength = "1" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-12 col-md-12">
+                                <div class="form-horizontal">
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label" for="TIPO_TRENES">Vida Límite (Horas)</label>
+                                            <div class="col-xs-8">
+                                                <div class="form-inline">
+                                                    @Html.TextBox("VIDA_LIMITE_HORAS_TRENES", "", new { @class = "form-control", @style = "width: 100px;", @maxlength = "100" }) :
+                                                    @Html.TextBox("VIDA_LIMITE_MINUTO_TRENES", "", new { @class = "form-control", @style = "width: 45px;", @maxlength = "100" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label asterisco" for="MODELO_TRENES">Vida Límite (Ciclo)</label>
+                                            <div class="col-xs-8">
+                                                @Html.TextBox("VIDA_LIMITE_CICLO_TRENES", "", new { @class = "form-control", data_valid = "num_car", @maxlength = "100", @minlength = "1" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label" for="NUMERO_SERIE_TRENES">Fecha Información</label>
+                                            <div class="col-xs-8">
+                                                @Html.TextBox("FECHA_VIDA_LIMITE_TRENES", "", new { @class = "form-control" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-12 col-md-12">
+                                <div class="form-horizontal">
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label" for="TSN_TRENES">T.S.N. (Horas Totales)</label>
+                                            <div class="col-xs-8">
+                                                <div class="form-inline">
+                                                    @Html.TextBox("TSN_TRENES", "", new { @class = "form-control", @style = "width: 100px;", @maxlength = "100" }) :
+                                                    @Html.TextBox("TSN_MINUTO_TRENES", "", new { @class = "form-control", @style = "width: 45px;", @maxlength = "100" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label asterisco" for="CSN_TRENES">C.S.N. (Ciclos Totales)</label>
+                                            <div class="col-xs-8">
+                                                @Html.TextBox("CSN_TRENES", "", new { @class = "form-control", data_valid = "" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label" for="FECHA_LIMITE_SN_TRENES">Vida Útil (Fecha)</label>
+                                            <div class="col-xs-8">
+                                                @Html.TextBox("FECHA_LIMITE_SN_TRENES", "", new { @class = "form-control", data_valid = "" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-12 col-md-12">
+                                <div class="form-horizontal">
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label" for="TBO_TRENES">T.B.O.</label>
+                                            <div class="col-xs-8">
+                                                <div class="form-inline">
+                                                    @Html.TextBox("TBO_TRENES", "", new { @class = "form-control", @style = "width: 100px;", @maxlength = "100" }) :
+                                                    @Html.TextBox("TBO_MINUTO_TRENES", "", new { @class = "form-control", @style = "width: 45px;", @maxlength = "100" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label asterisco" for="CBO_TRENES">C.B.O.</label>
+                                            <div class="col-xs-8">
+                                                @Html.TextBox("CBO_TRENES", "", new { @class = "form-control", data_valid = "" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label" for="FECHA_ULTIMO_OH_TRENES">Fecha Ultimo OH</label>
+                                            <div class="col-xs-8">
+                                                @Html.TextBox("FECHA_ULTIMO_OH_TRENES", "", new { @class = "form-control", data_valid = "" })
+                                            </div>
+                                        </div>
+                                        <div class="form-group" style="display:none;">
+                                            <label class="col-xs-4 control-label" for="FECHA_LIMITE_BO_TRENES">Fecha Próximo OH</label>
+                                            <div class="col-xs-8">
+                                                @Html.TextBox("FECHA_LIMITE_BO_TRENES", "", new { @class = "form-control", data_valid = "" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-12 col-md-12">
+                                <div class="form-horizontal">
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label" for="TSO_TRENES">T.S.O.</label>
+                                            <div class="col-xs-8">
+                                                <div class="form-inline">
+                                                    @Html.TextBox("TSO_TRENES", "", new { @class = "form-control", @style = "width: 100px;", @maxlength = "100" }) :
+                                                    @Html.TextBox("TSO_MINUTO_TRENES", "", new { @class = "form-control", @style = "width: 45px;", @maxlength = "100" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label asterisco" for="CSO_TRENES">C.S.O.</label>
+                                            <div class="col-xs-8">
+                                                @Html.TextBox("CSO_TRENES", "", new { @class = "form-control", data_valid = "" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group" style="display:none;">
+                                            <label class="col-xs-4 control-label" for="FECHA_LIMITE_SO_TRENES" style="display:none;">Fec. Limite</label>
+                                            <div class="col-xs-8">
+                                                @Html.TextBox("FECHA_LIMITE_SO_TRENES", "", new { @class = "form-control", data_valid = "" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-12 col-md-12">
+                                <div class="form-horizontal">
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label" for="VIDA_LIMITE_TRENES">Remanente Prox. OH (Horas)</label>
+                                            <div class="col-xs-8">
+                                                <div class="form-inline">
+                                                    @Html.TextBox("REMANENTE_HORAS_TRENES", "", new { @class = "form-control", @style = "width: 100px;", @maxlength = "100" }) :
+                                                    @Html.TextBox("REMANENTE_MINUTO_TRENES", "", new { @class = "form-control", @style = "width: 45px;", @maxlength = "100" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label asterisco" for="REMANENTE_TRENES">Remanente Prox. OH (Ciclo)</label>
+                                            <div class="col-xs-8">
+                                                @Html.TextBox("REMANENTE_CICLO_TRENES", "", new { @class = "form-control", data_valid = "num_car", @maxlength = "100", @minlength = "1" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label" for="REMANENTE_TRENES">Remanente Prox. OH (Días)</label>
+                                            <div class="col-xs-8">
+                                                @Html.TextBox("REMANENTE_DIAS_TRENES", "", new { @class = "form-control", data_valid = "num_car", @maxlength = "100", @minlength = "1" })
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-12 col-md-12">
+                                <div class="form-horizontal">
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label" for="FECHA_LIMITE_BO_TRENES">Fecha TURM</label>
+                                            <div class="col-xs-8">
+                                                @Html.TextBox("FECHA_TURNM_TRENES", "", new { @class = "form-control", data_valid = "" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label asterisco" for="FECHA_LIMITE_BO_TRENES">Fecha CURM</label>
+                                            <div class="col-xs-8">
+                                                @Html.TextBox("FECHA_CURM_TRENES", "", new { @class = "form-control", data_valid = "" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label" for=""></label>
+                                            <div class="col-xs-8">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-12 col-md-12">
+                                <div id="divErrorTrenes" class="alert alert-warning alert-dismissible" style="display: none">
+                                    <strong>No se puede grabar</strong>
+                                    <ul id="ulListaErrorTrenes"></ul>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default " data-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary" id="btnRegistroModalTrenes">Guardar Datos</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</fieldset>

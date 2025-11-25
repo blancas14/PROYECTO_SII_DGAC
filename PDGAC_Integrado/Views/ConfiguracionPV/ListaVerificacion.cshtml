@@ -1,0 +1,87 @@
+﻿@model Entidades.T_MAE_INICIO_LV
+
+<script src="~/Content/Scripts/Base/ConfiguracionPV/js_ListaVerificacion.js" type="text/javascript"></script>
+
+<style>
+    .mb-0 {
+        margin-bottom: 0;
+    }
+
+    .well {
+        overflow: hidden;
+    }
+
+    .fw-semibold {
+        font-weight: 600;
+    }
+
+    .preview {
+        height: 150px;
+        max-width: 100%;
+    }
+</style>
+
+@using (Html.BeginForm("frmSaveListaVerificacion"))
+{
+    @Html.HiddenFor(m => m.XID_INICIO_LV)
+
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header-primary">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                <h4 class="modal-title" id="Prueba13">
+                    @(string.IsNullOrEmpty(Model.XID_INICIO_LV) ? "Nuevo" : "Editar")
+                </h4>
+            </div>
+            <div class="modal-body">
+                <div class="form-horizontal">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.XID_COORDINACION_TECNICA, new { @class = "col-md-3 control-label" })
+                        <div class="col-md-9">
+                            @Html.DropDownListFor(m => m.XID_COORDINACION_TECNICA, new SelectList(ViewBag.CoordinacionTecnica, "XCOORDINACIONTECNICA", "DESCRIPCION"), "", new { @class = "form-control", placeholder = "[SELECCIONE]" })
+                        </div>
+                    </div>
+
+                        <div class="row form-group">
+                            <div class="col-md-9 col-md-offset-3">
+                                <div class="row">
+                                    <div class="col-xs-4">
+                                        @Html.LabelFor(m => m.DESC_ANIO)
+                                        @Html.TextBoxFor(m => m.DESC_ANIO, new { @type = "number", @class = "form-control", placeholder = "0", min = 0 })
+                                    </div>
+                                    <div class="col-xs-4">
+                                        @Html.LabelFor(m => m.DESC_MES)
+                                        @Html.TextBoxFor(m => m.DESC_MES, new { @type = "number", @class = "form-control", placeholder = "0", min = 0 })
+                                    </div>
+                                    <div class="col-xs-4">
+                                        @Html.LabelFor(m => m.DESC_DIA)
+                                        @Html.TextBoxFor(m => m.DESC_DIA, new { @type = "number", @class = "form-control", placeholder = "0" })
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        </div>
+                        
+
+
+                    <div class="form-group" style="display: @(string.IsNullOrEmpty(Model.XID_INICIO_LV) ? "none": "block");">
+                        @Html.LabelFor(m => m.FLG_ESTADO, new { @class = "col-md-3 control-label" })
+                        <div class="col-md-9">
+                            @Html.CheckBoxFor(m => m.FLG_ESTADO)
+                        </div>
+                    </div>
+                </div>
+
+                <div id="divErrorInicio" class="alert alert-warning" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulErrorInicio"></ul>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="submit" class="btn btn-primary">Guardar</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+}

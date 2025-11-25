@@ -1,0 +1,96 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades
+@model T_GENM_INSPECCION_LISTA_DSA
+@{
+    ViewBag.Title = "IndexOps";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script src="~/Content/Scripts/Base/InspeccionListaDSA/js_Index.js"></script>
+
+
+
+<link href="~/Content/EstiloParqueAereo.css" rel="stylesheet" />
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            <i class="fa fa-tasks fa"></i>
+            Registro de @Model.o_T_GENM_LISTA_VERIFICACION_DSA.DESCRIPCION
+        </h3>
+    </div>
+    <div class="panel-body">
+
+        <div>
+            <ul class="nav nav-pills nav-justified thumbnail setup-panel" id="tabListaInspeccion">
+                <li id="tab1" class="active">
+                    <a data-target="#rpt1" data-toggle="tab">
+                        <h4 class="list-group-item-heading">Datos Inspección</h4>
+                        @*<p class="list-group-item-text">Datos Básicos</p>*@
+                    </a>
+                </li>
+
+                <li id="tab2" class="disabled">
+                    <a data-target="#rpt2" data-toggle="tab">
+                        <h4 class="list-group-item-heading">Datos Discrepancia</h4>
+                        @*<p class="list-group-item-text">Datos del Suceso</p>*@
+                    </a>
+                </li>
+
+
+            </ul>
+
+        </div>
+
+        @Html.HiddenFor(model => model.o_T_GEND_ACTIVIDAD_DS.DESC_ANO)
+        @Html.HiddenFor(model => model.o_T_GEND_ACTIVIDAD_DS.ID_MES)
+        @Html.HiddenFor(model => model.o_T_GEND_ACTIVIDAD_DS.XID_PERSONA_JURIDICA)
+        @Html.HiddenFor(model => model.o_T_GEND_ACTIVIDAD_DS.XID_TIPO_ACTIVIDAD_DS)
+        @Html.HiddenFor(model => model.o_T_GEND_ACTIVIDAD_DS.XID_ACTIVIDAD_DS, new { id = "XID_ACTIVIDAD_DS" })
+        @*Html.HiddenFor(model => model.o_T_GEND_ACTIVIDAD_DS.XID_LISTA_VERIFICACION_DSA, new { id = "XID_LISTA_VERIFICACION_DSA" })*@
+
+        @Html.HiddenFor(model => model.XID_LISTA_VERIFICACION_DSA, new { id = "XID_LISTA_VERIFICACION_DSA" })
+        @Html.HiddenFor(model => model.XID_INSPECCION_LISTA_DSA, new { id = "XID_INSPECCION_LISTA_DSA" })
+        @Html.HiddenFor(model => model.XID_INSPECCION, new { id = "XID_INSPECCION" })
+        @Html.HiddenFor(model => model.o_T_GENM_LISTA_VERIFICACION_DSA.FLG_LUGAR, new { id = "FLG_LUGAR" })
+        @Html.HiddenFor(model => model.o_T_GENM_LISTA_VERIFICACION_DSA.FLG_BASE, new { id = "FLG_BASE" })
+
+
+        <div class="tab-content">
+            <div class="tab-pane active" id="rpt1">
+                @Html.Partial("InspeccionContenido", Model)
+                
+                <div class="modal-footer">
+                    <div class="col-md-6 col-sm-6 col-sm-6" align="left">
+
+                    </div>
+                    <div class="col-md-6 col-sm-6 col-sm-6" align="right">
+                        <button type="button" valida-dato="general" next-tab="discrepancia" class="btn btn-success tabNext"><i class="fa fa-arrow-right "></i><span class="hidden-xs">Siguiente</span></button>
+                    </div>
+                    @*
+    <div class="btn-group">
+        <button id="btnGuardarLista" type="submit" class="btn btn-primary"><span class="glyphicon glyphicon-floppy-disk"></span> Guardar</button>
+        <button type="button" class="btn btn-default" id="btnCancelarLista" data-dismiss="modal"><span class="glyphicon glyphicon-ban-circle"></span> Cancelar</button>
+    </div>
+                    *@
+                </div>
+
+            </div>
+
+            <div class="tab-pane" id="rpt2">
+                @Html.Partial("Discrepancias", Model.o_T_GENM_DISCREPANCIA)
+                <div class="modal-footer">
+                    <div class="col-md-6 col-sm-6 col-sm-6" align="left">
+                        <button type="button" back-tab="general" class="btn btn-default tabBack"><i class="fa fa-arrow-left "></i> <span class="hidden-xs">Atras</span></button>
+                    </div>
+                    <div class="col-md-6 col-sm-6 col-sm-6" align="right">
+                        <button type="button" valida-dato="discrepancia" next-tab="oficio" class="btn btn-success tabNext"><i class="fa fa-arrow-right "></i><span class="hidden-xs">Siguiente</span></button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+
+    </div>
+
+</div>

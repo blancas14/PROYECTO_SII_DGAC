@@ -1,0 +1,77 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades
+@model T_GENM_PLAN_VIGILANCIA_DS
+
+<div class="row">
+    <div class="col-sm-12">
+        <div class="panel panel-primary">
+            <div class="panel-heading">
+                <h3 class="panel-title">
+                    <i class="fa fa-tasks fa"></i>
+                    <b>Inspecciones</b>
+                </h3>
+            </div>
+            <div class="panel-body">
+
+                @foreach (T_GENM_INSPECCION objInspeccion in Model.l_T_Genm_Inspeccion)
+                {
+                    <table>
+                        <tbody>
+                            <tr>
+                                <td colspan='7'>Inspección @objInspeccion.XTIPO_ACTIVIDAD_DS @objInspeccion.DES_RAZON_SOCIAL @objInspeccion.XGIRO  @objInspeccion.XHABILITACION</td>
+                            </tr>
+                            <tr>
+                                <td colspan='3'>@objInspeccion.INSPECTOR_PROGRAMA</td>
+                                <td colspan='2'>@objInspeccion.DES_TIPO_INSPECCION</td>
+                                <td colspan='2'>@objInspeccion.XFECHA_INSPECCION</td>
+                            </tr>
+
+                            @if (Model.l_T_Genm_Oficio_Inspeccion.Where(p => p.ID_INSPECCIONES == objInspeccion.ID_INSPECCION).Count() > 0)
+                            {
+                                foreach (T_GENM_OFICIO_INSPECCION objOficio in Model.l_T_Genm_Oficio_Inspeccion.Where(p => p.ID_INSPECCIONES == objInspeccion.ID_INSPECCION).ToList())
+                                {
+                                    <tr>
+                                        <td colspan = '4'>@objOficio.SIGLAS_OFICIO</td>
+                                        <td colspan = '3'>@objOficio.XFECHA_OFICIO</td>
+                                    </tr>
+                                    <tr>
+                                        <td>N°</td>
+                                        <td>Detalle Discrepancia</td>
+                                        <td>Coordinación</td>
+                                        <td>Sustento</td>
+                                        <td>Criticidad</td>
+                                        <td>Fecha Vencimiento</td>
+                                        <td>Estado Discrepancia</td>
+                                    </tr>
+                                    foreach (T_GENM_DISCREPANCIA objDiscrepancia in Model.l_T_Genm_Discrepancia.Where(p => p.ID_OFICIO_INSPECCION == objOficio.ID_OFICIO_INSPECCION).ToList())
+                                    {
+                                        <tr>
+                                            <td>@objDiscrepancia.NUM_ORDEN</td>
+                                            <td>@objDiscrepancia.OBSERVACION_DISC</td>
+                                            <td>@objDiscrepancia.DESCRIPCION_COORDINACION</td>
+                                            <td>@objDiscrepancia.DESCRIPCION_NORMA @objDiscrepancia.DOCUMENTO_SUSTENTO.ToUpper()</td>
+                                            <td>@objDiscrepancia.DESCRIPCION_CRIPTICIDAD</td>
+                                            <td>@objDiscrepancia.XFECHA_VENCIMIENTO</td>
+                                            <td>@objDiscrepancia.DESCRIPCION_ESTADO_DISC</td>
+                                        </tr>
+                                    }
+                                }
+                            }
+                            <tr>
+                                <td></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                   
+                    
+
+                }
+
+            </div>
+        </div>
+    </div>
+    
+</div>
+
+

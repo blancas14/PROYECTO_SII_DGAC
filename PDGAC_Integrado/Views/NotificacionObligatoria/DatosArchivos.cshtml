@@ -1,0 +1,55 @@
+﻿@model Entidades.T_GENM_SUCESO_NO
+
+<div class="panel panel-info boxes">
+    <div class="panel-heading">
+        <b><i class="fa fa-file-pdf-o"></i> Datos del Archivo</b>
+    </div>
+    <div class="panel-body">
+        <div class="form-horizontal fuente">
+
+
+            <div class="row">
+                <div class="col-sm-12">
+                    <i class="fa fa-file-code-o"></i> <label class="control-label">Adjuntar Archivos (*.PDF, *TXT, *PPT, *XLS, *DOC, *JPEG, *PNG – Tamaño hasta 5 MB)</label>
+                    @Html.TextBoxFor(model => model.file_archivo, new { type = "file", multiple = "multiple" })
+                    <span class="help-block">Mantenga pulsado el botón Ctrl para seleccionar hasta 5 archivos.</span>
+                </div>
+            </div>
+            @if (Model.l_T_GEND_ARCHIVO_SSP.Count() > 0)
+            {
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="form-group">
+                            <div class="col-sm-12">
+                                <p><strong>Archivos Subidos:</strong></p>
+                                <ul>
+                                    @foreach (var item in Model.l_T_GEND_ARCHIVO_SSP)
+                                    {
+                                        <li>
+                                            <a href="javascript:void(0)" onclick="descargarArchivo('@item.ID_ARCHIVO_SSP')">
+                                                <i class="fa fa-download"></i>
+                                                @item.DESCRIPCION
+                                            </a>
+                                        </li>
+                                    }
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+
+            <p></p>
+            <div class="row">
+                <div class="col-sm-12 col-md-12">
+                    <div id="divErrorArchivo" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaErrorArchivo"></ul>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+</div>

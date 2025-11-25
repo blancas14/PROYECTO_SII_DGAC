@@ -1,0 +1,368 @@
+﻿@using Entidades;
+@model Entidades.T_GENM_TRABAJADOR
+
+
+@{
+    ViewBag.Title = "Formacion";
+}
+
+<style>
+    .icon-content{
+        width:21px !important;
+    }
+</style>
+
+<link href="~/Content/EstiloParqueAereo.css" rel="stylesheet" />
+
+@*<script src="~/Content/Scripts/jquery-3.3.1.js"></script>*@
+<script src="~/Content/Scripts/jquery.dataTables.min.js"></script>
+
+<link href="~/Content/css/jquery.dataTables.min.css" rel="stylesheet" />
+<link href="~/Content/css/responsive.dataTables.min.css" rel="stylesheet" />
+<div class="row" style="padding-top:0px;">
+
+    <div class="contornoPA">
+
+        <div class="panel panel-primary">
+            <div class="panel-heading">
+                <i class="fa fa-tasks fa"></i>
+                Registrar Formación Académica - @ViewBag.NombrePersonal
+            </div>
+                <div class="panel-body">
+                    <ul class="nav nav-tabs" id="tabs">
+                        <li id="tab1" >
+                            <a data-url="@Url.Action("General", "Escalafon", new { XID_PERSONA_NATURAL = Model.XID_PERSONA_NATURAL, XID_TRABAJADOR = Model.XID_TRABAJADOR })" data-toggle="tab" title="Datos Generales">
+                                <p class="list-group-item-text text-center">
+                                    <strong>
+                                        <span class="visible-lg visible-md">General</span>
+                                        <span class="fa fa-user fa-x"></span>&nbsp;&nbsp;
+                                    </strong>
+                                </p>
+                            </a>
+                        </li>
+                        <li id="tab1">
+                            <a data-url="@Url.Action("Laboral", "Escalafon", new { XID_PERSONA_NATURAL = Model.XID_PERSONA_NATURAL, XID_TRABAJADOR = Model.XID_TRABAJADOR })" data-toggle="tab" title="Datos Laborales">
+                                <p class="list-group-item-text text-center">
+                                    <strong>
+                                        <span class="visible-lg visible-md">Laboral</span>
+                                        <span class="fa fa-user-circle-o fa-x"></span>&nbsp;&nbsp;
+                                    </strong>
+                                </p>
+                            </a>
+                        </li>
+                        <li id="tab1" class="active">
+                            <a data-url="@Url.Action("Formacion", "Escalafon", new { XID_PERSONA_NATURAL = Model.XID_PERSONA_NATURAL, XID_TRABAJADOR = Model.XID_TRABAJADOR })" data-toggle="tab" title="Form. Laboral">
+                                <p class="list-group-item-text text-center">
+                                    <strong>
+                                        <span class="visible-lg visible-md">Form. Laboral</span>
+                                        <span class="fa fa-tasks fa-x"></span>&nbsp;&nbsp;
+                                    </strong>
+                                </p>
+                            </a>
+                        </li>
+                        <li id="tab1">
+                            <a data-url="@Url.Action("Academica", "Escalafon", new { XID_PERSONA_NATURAL = Model.XID_PERSONA_NATURAL, XID_TRABAJADOR = Model.XID_TRABAJADOR })" data-toggle="tab" title="Form. Académica">
+                                <p class="list-group-item-text text-center">
+                                    <strong>
+                                        <span class="visible-lg visible-md">Form. Académica</span>
+                                        <span class="fa fa-id-card-o fa-x"></span>&nbsp;&nbsp;
+                                    </strong>
+                                </p>
+                            </a>
+                        </li>
+                        <li id="tab1">
+                            <a data-url="@Url.Action("Instruccion", "Escalafon", new { XID_PERSONA_NATURAL = Model.XID_PERSONA_NATURAL, XID_TRABAJADOR = Model.XID_TRABAJADOR })" data-toggle="tab" title="Especializaciones Seminarios y Talleres">
+                                <p class="list-group-item-text text-center">
+                                    <strong>
+                                        <span class="visible-lg visible-md">Instrucción</span>
+                                        <span class="fa fa-mortar-board fa-x"></span>&nbsp;&nbsp;
+                                    </strong>
+                                </p>
+                            </a>
+                        </li>
+                        <li id="tab1">
+                            <a data-url="@Url.Action("Informatica", "Escalafon", new { XID_PERSONA_NATURAL = Model.XID_PERSONA_NATURAL, XID_TRABAJADOR = Model.XID_TRABAJADOR })" data-toggle="tab" title="Informática e Idiomas">
+                                <p class="list-group-item-text text-center">
+                                    <strong>
+                                        <span class="visible-lg visible-md">Informática e Idiomas</span>
+                                        <span class="fa fa-windows fa-x"></span>&nbsp;<span class="fa fa-language fa-x"></span>&nbsp;&nbsp;
+                                    </strong>
+                                </p>
+                            </a>
+                        </li>
+                        <li id="tab1">
+                            <a data-url="@Url.Action("Familia", "Escalafon", new { XID_PERSONA_NATURAL = Model.XID_PERSONA_NATURAL, XID_TRABAJADOR = Model.XID_TRABAJADOR })" data-toggle="tab" title="Familia">
+                                <p class="list-group-item-text text-center">
+                                    <strong>
+                                        <span class="visible-lg visible-md">Familia</span>
+                                        <span class="fa fa-users fa-x"></span>&nbsp;&nbsp;
+                                    </strong>
+                                </p>
+                            </a>
+                        </li>
+                        @*<li id="tab1">
+                            <a data-url="@Url.Action("Otros", "Escalafon", new { XID_PERSONA_NATURAL = Model.XID_PERSONA_NATURAL, XID_TRABAJADOR = Model.XID_TRABAJADOR })" d data-toggle="tab" title="Otros Datos">
+                                <p class="list-group-item-text text-center">
+                                    <strong>
+                                        <span class="visible-lg visible-md">Otros Datos</span>
+                                        <span class="fa fa-folder-open-o fa-x"></span>&nbsp;&nbsp;
+                                    </strong>
+                                </p>
+                            </a>
+                        </li>
+                        <li id="tab1">
+                            <a data-url="@Url.Action("Proyectos", "Escalafon", new { XID_PERSONA_NATURAL = Model.XID_PERSONA_NATURAL, XID_TRABAJADOR = Model.XID_TRABAJADOR })" d data-toggle="tab" title="Proyectos">
+                                <p class="list-group-item-text text-center">
+                                    <strong>
+                                        <span class="visible-lg visible-md">Proyectos</span>
+                                        <span class="fa fa-tags fa-x"></span>&nbsp;&nbsp;
+                                    </strong>
+                                </p>
+                            </a>
+                        </li>*@
+                    </ul>
+                    <div class="row margin-top-md">
+                        <br>
+                        <div class="col-md-12">
+                            <div class="form-horizontal">
+                                <fieldset class="dhhBorder">
+                                    <legend class="dhhBorder">Tiempo de Servicio y Actividades realizadas en la DGAC</legend>
+                                    @*<div class="btn-group margin-bottom-sm">
+                                        <button type="button" class="btn btn-default"><i class="fa fa-file-o"></i></button>
+                                        <button type="button" class="btn btn-default"><i class="fa fa-edit"></i></button>
+                                        <button type="button" class="btn btn-default"><i class="fa fa-print"></i></button>
+                                    </div>*@
+
+                                    <div class="row">
+                                        <p><br /></p>
+                                        <div class="col-md-12 table-responsive">
+                                            <table class="table table-bordered table-condensed table-hover display compact" id="gridServicio">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Tiempo de Servicio</th>
+                                                        <th>Fecha de Ingreso</th>
+                                                        <th>Fecha Termino</th>
+                                                        <th>Dependencia</th>
+                                                        <th>Condición Laboral</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    @if (Model.l_T_GENM_CONTRATO_TRABAJADOR.Count() > 0)
+                                                    {
+                                                        foreach (var item_Servicio in Model.l_T_GENM_CONTRATO_TRABAJADOR)
+                                                        {
+                                                            <tr>
+                                                                <td>@item_Servicio.NUM_MESES</td>
+                                                                <td>@item_Servicio.FECHA_INGRESO</td>
+                                                                <td>@item_Servicio.FECHA_TERMINO</td>
+                                                                <td><p>@item_Servicio.DESC_DIRECCION_MTC<br>@item_Servicio.DESC_COORDINACION</p></td>
+                                                                <td>@item_Servicio.DESC_TIPO_CONTRATO</td>
+                                                            </tr>
+                                                        }
+                                                    }
+                                                </tbody>
+                                            </table>
+                                        </div>
+
+                                        @if (Model.l_T_GENM_CONTRATO_TRABAJADOR.Count() > 0)
+                                        {
+                                            <div class="col-md-12">
+                                                <div class="form-group">
+                                                    <div class="col-md-12">
+
+                                                        @{
+                                                            var _anios_s = Math.Truncate(Model.l_T_GENM_CONTRATO_TRABAJADOR.Select(p => p.CANTIDAD).Sum() / 12);
+                                                            var _meses_s = Model.l_T_GENM_CONTRATO_TRABAJADOR.Select(p => p.CANTIDAD).Sum() - (_anios_s * 12);
+                                                        }
+
+                                                        <span class="resume badge-light"><i class="fa fa-folder"></i> Total experiencia : @_anios_s AÑOS Y @_meses_s MESES</span>
+                                                    </div>
+
+                                                </div>
+
+                                            </div>
+                                        }
+
+                                    </div>
+
+                                    
+                                </fieldset>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <hr />
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-horizontal">
+                                <fieldset class="dhhBorder">
+                                    <legend class="dhhBorder">Experiencia Laboral (antes de la DGAC)</legend>
+                                    <div class="btn-group margin-bottom-sm">
+                                        <button data-url="@Url.Action("Experiencia", "Escalafon", new { XID_TRABAJADOR = Model.XID_TRABAJADOR})" type="button" class="btn btn-primary modalMTC"><i class="fa fa-plus"></i> Agregar Experiencia</button>
+                                    </div>
+                                    <div class="row">
+                                        <p><br /></p>
+                                        <div class="col-md-12 table-responsive">
+                                            <table class="table table-bordered table-condensed table-hover display compact" id="grid_experiencia">
+                                                <thead>
+                                                    <tr>
+                                                        <th class="icon-content"><span class="fa fa-file-pdf-o fa-x" title="CONTANCIA DE TRABAJO"></span></th>
+                                                        <th>Tiempo de Servicio</th>
+                                                        <th>Tipo Institución</th>
+                                                        <th>Fecha de Ingreso</th>
+                                                        <th>Fecha Termino</th>
+                                                        <th>Institución</th>
+                                                        <th>Cargo</th>
+                                                        <th class="icon-content"></th>
+                                                        <th class="icon-content"></th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    @if (Model.l_T_GENM_TRABAJADOR_EXPERIENCIA.Count() > 0)
+                                                    {
+                                                        foreach (var item_Experiencia in Model.l_T_GENM_TRABAJADOR_EXPERIENCIA)
+                                                        {
+                                                            <tr>
+                                                                @if (item_Experiencia.ID_TRABAJADOR_FILE_EXP > 0)
+                                                                {
+                                                                    <td><a role="button" class="btn btn-primary btn-sm" target="_blank" href="@Url.Action("DownloadExperiencia", "Escalafon", new {XID_TRABAJADOR_FILE_EXP = item_Experiencia.XID_TRABAJADOR_FILE_EXP })"><span class="fa fa-download"></span></a></td>
+                                                                }
+                                                                else
+                                                                {
+                                                                    <td></td>
+                                                                }
+
+                                                                <td>@item_Experiencia.NUM_MESES.ToString()</td>
+                                                                <td>@item_Experiencia.DESC_TIPO_INSTITUCION</td>
+                                                                <td>@item_Experiencia.FECHA_INGRESO</td>
+                                                                <td>@item_Experiencia.FECHA_TERMINO</td>
+                                                                <td>@item_Experiencia.ENTIDAD_CONOCIMIENTO.ToUpper()</td>
+                                                                <td>@item_Experiencia.DESC_CARGO.ToUpper()</td>
+                                                                <td><span class="fa fa-trash btn btn-danger btn-ms" id="btnRemoveExperiencia" data-url="@Url.Action("RemoveExperiencia", "Escalafon", new {XID_TRABAJADOR_EXPERIENCIA = item_Experiencia.XID_TRABAJADOR_EXPERIENCIA })" role="button" title="ELIMINAR REGISTRO"></span></td>
+                                                                <td><span class="fa fa-pencil btn btn-primary btn-ms modalMTC" data-url="@Url.Action("Experiencia", "Escalafon", new { XID_TRABAJADOR = Model.XID_TRABAJADOR, XID_TRABAJADOR_EXPERIENCIA = item_Experiencia.XID_TRABAJADOR_EXPERIENCIA })" role="button" title="ACTUALIZAR REGISTRO"></span></td>
+                                                            </tr>
+                                                        }
+                                                    }
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                        @if (Model.l_T_GENM_TRABAJADOR_EXPERIENCIA.Count() > 0)
+                                        {
+                                            <div class="col-md-12">
+                                                <div class="form-group">
+                                                    <div class="col-md-12">
+
+                                                        @{
+                                                            var _anios = Math.Truncate(Model.l_T_GENM_TRABAJADOR_EXPERIENCIA.Select(p => p.CANTIDAD).Sum() / 12);
+                                                            var _meses = Model.l_T_GENM_TRABAJADOR_EXPERIENCIA.Select(p => p.CANTIDAD).Sum() - (_anios*12);
+                                                        }
+
+                                                        <span class="resume badge-light"><i class="fa fa-folder"></i> Total experiencia : @_anios AÑOS Y @_meses MESES</span>
+                                                    </div>
+                                                    
+                                                </div>
+
+                                            </div>
+                                        }
+                                        
+                                    </div>
+                                    
+                                    <div class="row">
+                                        <div class="col-sm-12 col-md-12">
+                                            <div id="divErrorExp" class="alert alert-warning alert-dismissible" style="display: none">
+                                                <strong>No se puede grabar</strong>
+                                                <ul id="ulListaErrorExp"></ul>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </fieldset>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            @*<button type="button" class="btn btn-md btn-primary pull-right">
+                                <span class="fa fa-check"></span>&nbsp;&nbsp; GUARDAR
+                            </button>*@
+                            <button type="button" onclick="window.location.href='/Escalafon/Index'" class="btn btn-md btn-default pull-left">
+                                <span class="fa fa-hand-o-left"></span>&nbsp;&nbsp;CERRAR
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+<script>
+    $(function (e) {
+        $("#tabs a").on("click", function (e) {
+            e.preventDefault();
+            var url = $(this).attr('data-url');
+            $(location).attr("href", url);
+            @*
+                    $.ajax({
+                        url: $(this).attr('href'),
+                        beforeSend: function () {
+                            bloquoteObject();
+                        },
+                        success: function (data) {
+                            desbloqObject();
+                            $(".seccionModal").html(data);
+                            $(".contenedor").modal('show');
+                        }
+                    });
+             *@
+        });
+
+        $('#grid_experiencia').css("width", "100%").DataTable({
+            lengthMenu: [[5, 10, 20], ["5 en 5", "10 en 10", "20 en 20"]],
+        });
+
+        $('#gridServicio').css("width", "100%").DataTable({
+            lengthMenu: [[5, 10, 20], ["5 en 5", "10 en 10", "20 en 20"]],
+        });
+        
+        
+        $("#btnRemoveExperiencia").click(function () {
+            var _url = $(this).attr("data-url");
+            bootbox.confirm("¿Estas seguro de eliminar el registro?", function (result) {
+                if (result) {
+
+                    $.ajax({
+                        datatype: 'json',
+                        contentType: "application/json",
+                        url: _url,
+                        type: 'POST',
+                        //data: JSON.stringify({ objColorOjo: T_MAE_COLOR_OJO }),
+                        beforeSend: function () {
+                            bloquoteObject();
+                        },
+                        success: function (data) {
+
+                            console.log(data);
+                            if (!data.rpta) {
+                                errorAddModelo("divErrorExp", "ulListaErrorExp", data.errores);
+                            } else {
+
+                                $("#contenedor").modal('hide');
+                                location.reload();
+
+                            }
+
+                            desbloqObject();
+
+                        }
+                    }).fail(function (jqxhr, textStatus, error) {
+                        var err = textStatus + ', ' + error;
+                        console.log("Request Failed: " + err);
+                        desbloqObject();
+                    });
+
+                }
+           });
+        });
+
+    });
+</script>

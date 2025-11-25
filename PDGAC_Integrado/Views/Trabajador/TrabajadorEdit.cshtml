@@ -1,0 +1,337 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades
+@model T_GENM_TRABAJADOR
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header modal-header-primary" style="cursor: pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title">Datos Laborales</h4>
+        </div>
+
+        <div class="modal-body">            
+            @using (Html.BeginForm(null, null, FormMethod.Post, new { id = "edit_trabajador", autocomplete = "off" }))
+            {
+                @Html.HiddenFor(model => model.ID_TRABAJADOR)
+                @Html.HiddenFor(model => model.ID_PERSONA_NATURAL)
+
+                <div class="form-horizontal">
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder">Datos Generales</legend>
+
+                        <div class="row col-md-12">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.FULLNAME_PERSONA_NATURAL, new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    <p class="form-control-static"> @Html.DisplayFor(model => model.FULLNAME_PERSONA_NATURAL) </p>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.ID_DIRECCION_MTC, new { @class = "control-label col-md-4 asterisco" })
+                                <div class="col-md-8">
+                                    @Html.DropDownListFor(model => model.ID_DIRECCION_MTC_RRHH, new SelectList(Model.T_GENM_DIRECCIONES_MTC, "ID_DIRECCION_MTC", "DESCRIPCION"), "", new { @class = "form-control", @id = "ID_DIRECCION_MTC" })
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.ID_COORDINACION_TECNICA, new { @class = "control-label col-md-4 asterisco" })
+                                <div class="col-md-8">
+                                    @Html.DropDownListFor(model => model.ID_COORDINACION_TECNICA_RRHH, new SelectList(Model.T_GENM_COORDINACION_TECNICAS, "ID_COORDINACION_TECNICA", "DESCRIPCION"), "", new { @class = "form-control", @id = "ID_COORDINACION_TECNICA" })
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.ID_ESPECIALIDAD, new { @class = "control-label col-md-4 asterisco" })
+                                <div class="col-md-8">
+                                    @Html.DropDownListFor(model => model.ID_ESPECIALIDAD, new SelectList(Model.T_MAE_ESPECIALIDAD, "ID_ESPECIALIDAD", "DESCRIPCION"), "", new { @class = "form-control" })
+                                </div>
+                            </div>
+                            @*
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.ID_CARGO, new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    @Html.DropDownListFor(model => model.ID_CARGO, new SelectList(Model.T_GENM_CARGOS, "ID_CARGO", "DESCRIPCION"), new { @class = "form-control" })
+                                </div>
+                            </div>
+                            *@
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.ID_CARGO_DGAC, new { @class = "control-label col-md-4 asterisco" })
+                                <div class="col-md-8">
+                                    <div class="input-group">
+                                        @*@Html.TextBoxFor(model => model.ID_CARGO_DGAC, new { @class = "form-control" })*@
+                                        @Html.DropDownListFor(model => model.ID_CARGO_DGAC, new SelectList(ViewBag.l_Cargo, "ID_CARGO_DGAC", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control" })
+                                        <div class="input-group-btn">
+                                            <button class="btn btn-sm btn-primary modalMTC2" data-url="@Url.Action("CargoTrabajador", "CargoTrabajador", new { Index = "" })" type="button" id="btnSearchDocumento" title="AGREGAR UN NUEVO CARGO"><span class="glyphicon glyphicon-plus"></span></button>
+                                        </div>
+                                    </div>
+                                    @Html.TextAreaFor(model => model.STR_CARGO_DGAC, new { @class = "form-control", @rows = "4", @disabled = "disabled" })
+                                </div>
+                            </div>
+
+                            
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.ID_TIPO_CONTRATO, new { @class = "control-label col-md-4 asterisco" })
+                                <div class="col-md-8">
+                                    @Html.DropDownListFor(model => model.ID_TIPO_CONTRATO, new SelectList(Model.T_MAE_TIPO_CONTRATO, "ID_TIPO_CONTRATO", "DESCRIPCION"), "", new { @class = "form-control" })
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.NUM_CAS, new { @class = "control-label col-md-4" })
+                                <div class="col-md-3">
+                                    @Html.TextBoxFor(model => model.NUM_CAS, new { @class = "form-control" })
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.FEC_CONTRATO, new { @class = "control-label col-md-4 asterisco" })
+                                <div class="col-md-3">
+                                    @Html.TextBoxFor(model => model.FEC_CONTRATO, new { @class = "form-control" })
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.FEC_FIN, new { @class = "control-label col-md-4" })
+                                <div class="col-md-3">
+                                    @Html.TextBoxFor(model => model.FEC_FIN, new { @class = "form-control" })
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.NUM_CONTRATO, new { @class = "control-label col-md-4" })
+                                <div class="col-md-3">
+                                    @Html.TextBoxFor(model => model.NUM_CONTRATO, new { @class = "form-control" })
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.FLG_ESTADO, new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    @Html.CheckBoxFor(model => model.FLG_ESTADO)
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            }
+            <div class="row form-horizontal">
+                <div class="col-md-12">
+                    <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaError"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button type="submit" class="btn btn-primary btn-md" onclick="SaveTrabajadores('#edit_trabajador')">Guardar</button>
+                <button type="button" class="btn btn-default btn-md" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(function () {
+
+        $('#FLG_ESTADO').bootstrapToggle({
+            on: 'Activo',
+            off: 'Inactivo'
+        });
+
+        var combo = $("#ID_CARGO_DGAC").css("width", "100%").kendoComboBox({
+            dataTextField: "DESCRIPCION",
+            dataValueField: "ID_CARGO_DGAC",
+            placeholder: "INGRESE CARGO..",
+            filter: "contains",
+            minLength: 3,
+            dataBound: function () {
+                var combo = this;
+                if (combo.value() == '')
+                {
+                    $("#STR_CARGO_DGAC").hide("slow");
+                    $("#STR_CARGO_DGAC").val('');
+                }
+            },
+            change: function () {
+                var cmb = this;
+                if (cmb.selectedIndex < 0) {
+                    cmb.value('');
+                }
+                else {
+                    $("#STR_CARGO_DGAC").show("slow");
+                    $("#STR_CARGO_DGAC").val(cmb.text());
+                }
+            }
+        }).data("kendoComboBox");
+
+        var customer_ds = new kendo.data.DataSource({
+            serverFiltering: true,
+            transport: {
+                read: {
+                    type: "POST",
+                    url: "/CargoTrabajador/ListarCargoFull",
+                    contentType: "application/json",
+                    dataType: 'json'
+                },
+                parameterMap: function (options, operation) {
+                    return JSON.stringify({ objDescripcion: combo.text(), page: 1, pageSize: 99999 });
+                }
+            },
+            schema: {
+                data: "l_MAE_CARGO_DGAC",
+                total: "pageSize",
+                type: 'json',
+                model: {
+                    fields: {
+                        XID_CARGO_DGAC: { type: "string" },
+                        ID_CARGO_DGAC: { type: "string" },
+                        DESCRIPCION: { type: "string" },
+                        FLG_ESTADO: { type: "boolean" }
+
+                    }
+                }
+            }
+        });
+
+        $("#ID_CARGO_DGAC").data("kendoComboBox").setDataSource(customer_ds);
+
+        $("#ID_CARGO_DGAC").blur(function () {
+            var combo = $("#ID_CARGO_DGAC").data("kendoComboBox");
+            if (combo.value() == '') {
+                $("#STR_CARGO_DGAC").hide("slow");
+                $("#STR_CARGO_DGAC").val('');
+            }
+        });
+        
+
+        $("#ID_TIPO_CONTRATO").css("width", "100%").kendoComboBox({
+            dataTextField: "DESCRIPCION",
+            dataValueField: "ID_TIPO_CONTRATO",
+            placeholder:"[SELECCIONE]",
+            filter: "contains",
+            change: function () {
+                var cmb = this;
+                if (cmb.selectedIndex < 0) {
+                    cmb.value('');
+                }
+
+                $("#NUM_CAS").val('');
+            }
+        });
+
+        $("#ID_DIRECCION_MTC").css("width", "100%").kendoComboBox({
+            dataTextField: "DESCRIPCION",
+            dataValueField: "ID_DIRECCION_MTC",
+            filter: "contains",
+            change: function () {
+                var cmb = this;
+                if (cmb.selectedIndex < 0) {
+                    cmb.value('');
+                } else {
+                    //var dataItem = this.dataItem(e.item.index());
+                    $.ajax({
+                        dataType: "json",
+                        url: "@Url.Action("ComboCoordinacionTecnicas")",
+                        data: {
+                            ID_DIRECCION_MTC: this.value()
+                            },
+                        success: function (data) {
+                            var options = [{
+                                ID_COORDINACION_TECNICA: "",
+                                DESCRIPCION: "[SELECCIONE]"
+                            }];
+                            $.each(data.T_GENM_COORDINACION_TECNICAS, function (i, item) {
+                                var option = {
+                                    ID_COORDINACION_TECNICA: item.ID_COORDINACION_TECNICA,
+                                    DESCRIPCION: item.DESCRIPCION
+                                }
+                                options.push(option)
+                            });
+                            var select = $("#ID_COORDINACION_TECNICA").data("kendoComboBox");
+                            select.setDataSource(options);
+                            select.value([]);
+
+                            var optionsEsp = [];
+                            var select = $("#ID_ESPECIALIDAD").data("kendoComboBox");
+                            select.setDataSource(optionsEsp);
+                            select.value([]);
+                        }
+                    });
+                }
+            }            
+        });
+
+        $("#ID_COORDINACION_TECNICA").css("width", "100%").kendoComboBox({
+            dataTextField: "DESCRIPCION",
+            dataValueField: "ID_COORDINACION_TECNICA",
+            filter: "contains",
+            placeholder: "SELECCIONE",
+            change: function () {
+                var cmb = this;
+                if (cmb.selectedIndex < 0) {
+                    cmb.value('');
+                }
+                else {
+
+                    var ID_DIRECCION = $.trim($("#ID_DIRECCION_MTC").data("kendoComboBox").value());
+                    var ID_COORDINACION_TECNICA = $.trim($("#ID_COORDINACION_TECNICA").data("kendoComboBox").value());
+                    if (ID_DIRECCION != "" && ID_DIRECCION != null && ID_COORDINACION_TECNICA != "" && ID_COORDINACION_TECNICA != null  )
+                    {
+                        $.ajax({
+                            dataType: "json",
+                            url: "@Url.Action("ComboFunciones")",
+                            data: {
+                            ID_DIRECCION_MTC: ID_DIRECCION,
+                            ID_COORDINACION_TECNICA: ID_COORDINACION_TECNICA
+                            },
+                        success: function (data) {
+                            var options = [{
+                                ID_ESPECIALIDAD: "",
+                                DESCRIPCION: "[SELECCIONE]"
+                            }, {
+                                ID_ESPECIALIDAD: "0",
+                                DESCRIPCION: "SIN ESPECIALIDAD"
+                            }
+                            ];
+                            $.each(data.l_MAE_ESPECIALIDAD, function (i, item) {
+                                var option = {
+                                    ID_ESPECIALIDAD: item.ID_ESPECIALIDAD,
+                                    DESCRIPCION: item.DESCRIPCION
+                                }
+                                options.push(option)
+                            });
+                            var select = $("#ID_ESPECIALIDAD").data("kendoComboBox");
+                            select.setDataSource(options);
+                            select.value([]);
+                        }
+                    });   
+                }
+            }
+        }
+        });
+
+        $("#ID_ESPECIALIDAD").css("width", "100%").kendoComboBox({
+            dataTextField: "DESCRIPCION",
+            dataValueField: "ID_ESPECIALIDAD",
+            filter: "contains",
+            placeholder:"[SELECCIONE]",
+            change: function () {
+                var cmb = this;
+                if (cmb.selectedIndex < 0) {
+                    cmb.value('');
+                }
+            }
+        });
+
+        $("#FEC_CONTRATO").css("width", "100%").kendoDatePicker();
+
+        $("#FEC_FIN").css("width", "100%").kendoDatePicker();
+
+
+    });
+
+    //$("#STR_CARGO_DGAC").show();
+</script>

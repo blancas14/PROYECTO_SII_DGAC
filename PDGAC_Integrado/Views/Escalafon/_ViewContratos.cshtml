@@ -1,0 +1,160 @@
+﻿@using Entidades;
+@model Entidades.T_GENM_TRABAJADOR
+
+<script src="~/Content/Scripts/Base/Escalafon/js_Contrato.js"></script>
+
+@Html.HiddenFor(model => model.ID_USUARIO_REG)
+@Html.HiddenFor(model => model.ID_USUARIO_ACT)
+@Html.HiddenFor(model => model.FEC_ACT)
+@Html.HiddenFor(model => model.FEC_REG)
+
+<link href="~/Content/EstiloParqueAereo.css" rel="stylesheet" />
+
+<style>
+    #treeview .k-sprite {
+        background-image: url("../../Content/images/coloricons-sprite.png");
+    }
+
+    .rootfolder {
+        background-position: 0 0;
+    }
+
+    .folder {
+        background-position: 0 -16px;
+    }
+
+    .pdf {
+        background-position: 0 -32px;
+    }
+
+    .html {
+        background-position: 0 -48px;
+    }
+
+    .image {
+        background-position: 0 -64px;
+    }
+</style>
+
+<div class="modal-reporte">
+    <div class="modal-content modal-content-reporte">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h5 class="modal-title modal-title-reporte" id="Prueba13">
+                <strong>
+                   <fa class="fa fa-clock-o"></fa> Historial de Contratos : @ViewBag.NombrePersonal
+                </strong>
+            </h5>
+        </div>
+
+        <div class="modal-body modal-body-reporte">
+            <did class="form-horizontal" id="divReporte">
+                    <div class="col-md-12">
+                        <p></p>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="form-group">
+
+                            @using (Ajax.BeginForm("ListarContrato", "Escalafon", new AjaxOptions
+                                {
+                                    HttpMethod = "GET",
+                                    InsertionMode = InsertionMode.Replace,
+                                    UpdateTargetId = "div_DetalleContrato",
+                                    OnBegin = "validaSearchContrato();",
+                                    OnSuccess = "$.unblockUI();"
+                                }))
+                            {
+                                <div class="col-md-3">
+                                    <div class="col-md-12">
+                                        <div class="form-group">
+                                            <fieldset class="dhhBorder">
+                                                <legend class="dhhBorder"><strong>Listado de Contratos</strong></legend>
+                                                <div class="col-md-12">
+                                                    <div class="form-group">
+                                                        <button type="button" id="btnAddContrato" class="btn btn-primary btn-sm pull-right" title="AGREGAR NUEVO CONTRATO">
+                                                            <span class="fa fa-plus"></span>&nbsp;
+                                                        </button>
+                                                        <button type="submit" id="btnSearchContrato" class="btn btn-success btn-sm pull-right" style="display:none;" title="VER CONTRATO">
+                                                            <span class="fa fa-search"></span>&nbsp;
+                                                        </button>
+                                                        @Html.HiddenFor(model => model.XID_CONTRATO_TRABAJADOR)
+                                                        <div class="Div_Tree_Periodo">
+                                                            <ul id="treeview">
+                                                                <li data-expanded="true">
+                                                                    <span class="k-sprite folder"></span>
+                                                                    Contratos Registrados
+                                                                    <ul>
+                                                                       @Html.Raw(Model.TREE_VIEW_CONTRATOS)
+                                                                    </ul>
+                                                                </li>
+                                                            </ul>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                            </fieldset>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                            <div class="col-md-9" >
+
+                                <div class="row">
+                                    @*CONSULTA CONTRATO*@
+                                    <div class="col-md-12" id="divConsultaContrato" style="display:none;">
+                                        <div  class="form-group">
+                                            <div id="div_DetalleContrato" class="panel-border" >
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                    @*REGISTRA CONTRATO*@
+                                    <div class="col-md-12" id="divRegistroContrato" style="display:none;">
+                                        <div class="form-group">
+                                            <div id="div_DetalleContrato" class="panel-border">
+                                                @using (Html.BeginForm("DIV_FORMULARIO"))
+                                                {
+                                                    <br />
+                                                    <h4 class="text-primary text-center">NUEVO CONTRATO</h4>
+                                                    @Html.Partial("_DatosLaborales", Model)
+                                                    <br />
+                                                    <div class="row">
+                                                        <div class="col-sm-12" id="div_errorContrato" style="display:none;">
+                                                            <div id="divErrorContrato" class="alert alert-warning alert-dismissible" style="display: none">
+                                                                <strong>No se puede grabar</strong>
+                                                                <ul id="ulListaErrorContrato"></ul>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div>
+                                                        <hr />
+                                                    </div>
+                                                    <div class="row">
+                                                        <div class="col-md-12" align="center">
+                                                            <div class="btn-group">
+                                                                <button class="btn btn-primary btn-lg" type="submit">
+                                                                    <span class="fa fa-check"></span> Generar contrato
+                                                                </button>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                }
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                            </div>
+                        </div>
+                        
+                    </div>
+            </did>
+        </div>
+        <div class="modal-footer modal-footer-reporte">
+            <button type="button" class="btn btn-lg pull-right" data-dismiss="modal">Cerrar</button>
+        </div>
+
+    </div>
+</div>
+

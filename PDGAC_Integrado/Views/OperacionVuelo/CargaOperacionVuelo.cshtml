@@ -1,0 +1,247 @@
+﻿@using Entidades
+@model T_GENM_OPERACION_VUELO_DRP
+@{
+    ViewBag.Title = "CargaOperacion";
+}
+
+<link href="~/Content/EstiloLicencia.css" rel="stylesheet" />
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            Carga de Operaciones de Vuelo
+            @if (Model.FLAG_USUARIO_INTERNO)
+            {
+                <text> - </text> @Html.Raw(Model.RAZON_SOCIAL.Replace("*","&"))
+            }
+        </h3>
+    </div>
+    <div class="panel-body">
+        @using (Html.BeginForm(null, null, FormMethod.Post, new { enctype = "multipart/form-data", id = "CARGA_HORAS", onsubmit = "return validacion()" }))
+        {
+            @Html.ValidationSummary();
+
+            <div class="form-horizontal no-print">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder">Carga de Operaciones de Vuelo</legend>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label for="" class="col-sm-4 control-label">Año</label>
+                                <div class="col-sm-8">
+                                    @Html.DropDownListFor(model => model.ID_ANO, new SelectList(Model.l_MAE_ANO, "ID_ANO", "DESCRIPCION"), new { @class = "kComboBox" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label for="" class="col-sm-4 control-label">Mes</label>
+                                <div class="col-sm-8">
+                                    @Html.DropDownListFor(model => model.ID_MES, new SelectList(Model.l_MAE_MES, "ID_MES", "DESCRIPCION"), new { @class = "kComboBox" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label for="" class="col-sm-4 control-label">Formato</label>
+                                <div class="col-sm-8">
+                                    @Html.DropDownListFor(model => model.ID_FORMATO_OPERACION, new SelectList(Model.l_MAE_FORMATO_OPERACION, "ID_FORMATO_OPERACION", "DESCRIPCION"),"", new { @class = "kComboBox" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label for="" class="col-sm-4 control-label">Archivo</label>
+                                <div class="col-sm-8">
+                                    <input type="file" id="XLSX_OPERACION" name="XLSX_OPERACION" accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <div class="col-sm-offset-4 col-sm-8">
+                                    <button type="submit" class="btn btn-md btn-primary" id="btnProcesar">Procesar</button>
+                                    @if (ViewBag.ErroresCargaHorasVuelo != null || ViewBag.MensajesCargaHorasVuelo != null)
+                                    {
+                                        <button type="button" class="btn btn-md" onclick="window.location.href='@Url.Action("CargaOperacionVuelo","OperacionVuelo")'">Realizar otra Carga</button>
+                                    }
+                                    @if (Model.FLAG_USUARIO_INTERNO)
+                                    {
+                                        <a href="@Url.Action("Index", "EmpresaRegulacion")" class="btn btn-default">Cancelar</a>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        }
+
+
+        @if (ViewBag.ErroresCargaHorasVuelo != null || ViewBag.MensajesCargaHorasVuelo != null)
+        {
+
+            <div class="row">
+                <div class="form-group">
+                    <div class="col-sm-12">
+                        <p>
+                            <a href="javascript:void(0)" onclick="btnImprimir('divError')" class="btn btn-primary"> <i class="fa fa-print" aria-hidden="true"></i>Imprimir</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        }
+
+
+        @if (ViewBag.ErroresCargaHorasVuelo != null)
+        {
+            <div class="row">
+                <div class="col-sm-12">
+                    <div id="divError" class="alert alert-warning alert-dismissible">
+                        <strong>No se cargo el archivo</strong>
+                        <ul id="ulListaError">
+                            @foreach (var item in ViewBag.ErroresCargaHorasVuelo)
+                            {
+                                <li class="Lista">@Html.Raw(item.Value.ToString())</li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        }
+
+        @if (ViewBag.MensajesCargaHorasVuelo != null)
+        {
+            <div class="row" id="divError">
+                <div class="col-sm-12">
+                    <h4 align="center">Se procesó el archivo correctamente, reporte de registros</h4>
+
+                    <div class="form-group" align="left">
+                        <label class="control-label">Nombre del Archivo :</label> @ViewBag.NombreArchivo <br />
+                        <label class="control-label">Fecha de Proceso :</label> @ViewBag.FechaProceso
+                    </div>
+                    <p></p>
+
+                    @if (ViewBag.ExcluidosCargaHorasVuelo != null)
+                    {
+                        <div class="form-group col-md-12 alert alert-warning">
+                            <strong>Los siguientes registros fueron excluidos</strong>
+                            <ul>
+                                @foreach (var item in ViewBag.ExcluidosCargaHorasVuelo)
+                                {
+                                    <li class="Lista">@Html.Raw(item.Value.ToString())</li>
+                                }
+                            </ul>
+                        </div>
+                    }
+                    <h4 class="text-primary">Registros no guardados por presentar problemas.</h4>
+                    <table border="1" class="table table-bordered table-striped table-condensed">
+                        <tr style="background: yellow; font-weight: bold;">
+                            <th>#</th>
+                            <th>Mensaje</th>
+                            @*<th>Cod.</th>
+                            <th>Personal Aeronáutico</th>
+                            <th>Tipo de Aeronave</th>
+                            <th>Función</th>
+                            <th># Horas</th>
+                            <th>Resultado</th>*@
+                        </tr>
+                        @foreach (var item in ViewBag.MensajesCargaHorasVuelo)
+                        {
+                            string[] valor = item.Value.ToString().Split('*');
+                            string background = "";
+
+                            <tr style="@background">
+                                <td>@valor[0]</td>
+                                <td>@valor[1]</td>
+                                @*<td>@valor[2]</td>
+                                <td>@valor[3]</td>
+                                <td>@valor[4]</td>
+                                <td>@valor[5]</td>
+                                <td>@Html.Raw(valor[6].Replace("+", "<br/>"))</td>*@
+                            </tr>
+                        }
+                    </table>
+                    <h4 class="text-primary">Registros guardados con éxito.</h4>
+                    
+                    <span>Se registraron  @ViewBag.RegistrosCargaHorasVuelo de @ViewBag.TotalRegistros Registros.</span>
+
+                    @*<table border="1" class="table table-bordered table-striped table-condensed">
+                        <tr style="background: green; font-weight: bold;">
+                            <th>#</th>
+                            <th>Cod.</th>
+                            <th>Personal Aeronáutico</th>
+                            <th>Tipo de Aeronave</th>
+                            <th>Función</th>
+                            <th># Horas</th>
+                            <th>Resultado</th>
+                        </tr>
+                        @foreach (var item in ViewBag.RegistrosCargaHorasVuelo)
+                        {
+                            string[] valor = item.Value.ToString().Split('*');
+                            string background = "";
+
+                            <tr style="@background">
+                                <td>@valor[0]</td>
+                                <td>@valor[1]</td>
+                                <td>@valor[2]</td>
+                                <td>@valor[3]</td>
+                                <td>@valor[4]</td>
+                                <td>@valor[5]</td>
+                                <td>@valor[6]</td>
+                            </tr>
+                        }
+                    </table>*@
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<script>
+    function btnImprimir(id) {
+        var windowImprimir = window.open();
+        $.get('@Url.Content("~/Content/boostrapTheme/bower_components/bootstrap/dist/css/bootstrap.min.css")', function (data) {
+            windowImprimir.document.write('<html><head><style>');
+            windowImprimir.document.write(data);
+            windowImprimir.document.write('</style></head><body>');
+            windowImprimir.document.write($('#' + id).html());
+            windowImprimir.document.write('</body></html>');
+            windowImprimir.print();
+            windowImprimir.close();
+        });
+    }
+
+    $(function () {
+        $(".kComboBox").css("width", "100%").kendoComboBox({
+            placeholder: "[SELECCIONE]"
+        });
+        $("#ID_ANO").data("kendoComboBox").input.attr("readonly", true);
+        $("#ID_MES").data("kendoComboBox").input.attr("readonly", true);
+    });
+
+    function validacion() {
+        bloquoteObject();
+
+        $("#btnProcesar").prop("disabled", true);
+
+        var totalFile = document.getElementById("XLSX_OPERACION").files.length;
+
+        if ($("#TXT_HORA_EMP").val() == "" || $("#ID_FORMATO").val() == 0 || totalFile == 0 || totalFile == null) {
+
+            bootbox.alert("<b>Todo los campos son obligatorios para la subir el archivo.</b>");
+
+            $("#btnProcesar").prop("disabled", false);
+
+            desbloqObject();
+
+            return false;
+        }
+
+        return true;
+    }
+</script>

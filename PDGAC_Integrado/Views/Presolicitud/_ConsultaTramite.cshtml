@@ -1,0 +1,222 @@
+﻿@using Entidades;
+@model Entidades.T_GEND_PROCESO_CERTIFICACION
+
+@Html.HiddenFor(model => model.XID_PERSONA_JURIDICA, new { id = "XID_PERSONA_JURIDICA" })
+@Html.HiddenFor(model => model.XID_PROCESO_CERTIFICACION, new { id = "XID_PROCESO_CERTIFICACION" })
+
+@Html.HiddenFor(model => model.XRAP, new { id = "XRAP_ID" })
+@Html.HiddenFor(model => model.XHABILITACION, new { id = "XHABILITACION_ID" })
+<input type="hidden" id="XSUBCLASIFICA_CERT_GIRO_ID" value="@ViewBag.XSUBCLASIFICA_CERT_GIRO_ID" />
+<input type="hidden" id="MATRICULA_DE_AERONAVE" value="@ViewBag.MATRICULA_DE_AERONAVE" />
+
+
+<script src="~/Content/Scripts/Base/Presolicitud/js_ProcesoSolicitud.js"></script>
+
+<style>
+    .check-control {
+        width: 20px;
+        height: 20px;
+    }
+</style>
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="Prueba13">
+                <strong>
+                    @if (Model.XID_PROCESO_CERTIFICACION.Equals(string.Empty))
+                    {
+                        <text>NUEVO PROCESO DE CERTIFICACION</text>
+                    }
+                    else
+                    {
+                        <text>EDITAR PROCESO DE CERTIFICACION</text>
+                    }
+                </strong>
+            </h4>
+        </div>
+
+        <div class="modal-body">
+            <form class="form-horizontal">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder"><strong>Datos Generales:</strong></legend>
+                    <div class="row">
+                        <div class="col-md-8" align="center">
+                            <p class="form-control-static">
+                                <strong id="lblNombreDepende"></strong>
+                            </p>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                <label class="col-md-4 control-label" for="DESCRIPCION">RUC :</label>
+                                <div class="col-md-8">
+                                    <p class="form-control-static" id="lblRuc">@Html.DisplayFor(model => model.RUC)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="form-group">
+                                <label class="col-md-3 control-label asterisco" for="DESCRIPCION">Razon Social :</label>
+                                <div class="col-md-9">
+                                    @Html.TextBoxFor(model => model.RAZON_SOCIAL, new { @class = "form-control", placeholder = "SOLICITANTE DEL PROCESO", autocomplete = "off" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-md-2 control-label" for="DESCRIPCION">Dirección :</label>
+                        <div class="col-md-10">
+                            <p class="form-control-static" id="lblDireccion">
+                                @Html.DisplayFor(model => model.DIRECCION)
+                            </p>
+                        </div>
+                    </div>
+
+                    <div id="div_Contactos" style="display:none;">
+                        @*LISTADO DE CONTACTOS*@
+                        <div class="row">
+                            <div class="col-md-8">
+                                <div class="form-group">
+                                    <label class="col-md-3 control-label" for="DESCRIPCION">Contactos  :</label>
+                                    <div class="col-md-9">
+                                        @Html.TextBox("txtcontacto", "", new { @class = "form-control", placeholder = "busqueda de contactos", autocomplete = "off" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                            </div>
+                        </div>
+                        <div>
+                            <p class="text-right">
+                                <a id="btnRemoveInfractor" class='btn btn-primary btn-xs' data-toggle='tooltip' data-placement='bottom' title='Quistar del Listado de Contactos'><span class='glyphicon glyphicon-remove'></span></a>
+                            </p>
+                            <div id="GridContactos"></div>
+                            <div class="text-right">
+                                <br />
+                                <strong><span style="text-align:right;" id="lblCantContactos">0 Contactos Responsables</span></strong>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder"><strong>Datos del Proceso de Certificación:</strong></legend>
+
+                    <div class="form-group">
+                        <label class="col-md-2 control-label asterisco" for="TUPA">TUPA:</label>
+                        <div class="col-md-10">
+                            @Html.DropDownListFor(model => model.XID_TUPA, new SelectList(ViewBag.listaTupa, "XID_TUPA", "DESCRIPCION"), "", new { @class = "form-control selectpicker", placeholder = "[SELECCIONE]", @id = "XID_TUPA" })
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="col-md-2 control-label asterisco" for="Giro">Giro:</label>
+                        <div class="col-md-10">
+                            @Html.DropDownListFor(model => model.XID_GIRO, new SelectList(ViewBag.listaGiro, "XGIRO", "DESCRIPCION"), new { @class = "form-control selectpicker", @data_width = "100%", @multiple = "multiple", @id = "XGIRO" })
+                        </div>
+                    </div>
+
+                    <div class="form-group" id="seccionSubclasificacion">
+                        <label class="col-md-2 control-label asterisco" for="Subclasificacion">Subclasificación:</label>
+                        <div class="col-md-10">
+                            @if (Model.XID_PROCESO_CERTIFICACION.Equals(string.Empty))
+                            {
+                                @Html.DropDownListFor(model => model.XID_SUBCLASIFICA_CERT_GIRO, new SelectList(ViewBag.listaSubclasificacion, "XID_SUBCLASIFICA_CERT_GIRO", "DESCRIPCION"), "", new { @class = "form-control", placeholder = "[SELECCIONE]", @id = "XID_SUBCLASIFICA_CERT_GIRO" })
+                            }
+                        </div>
+                    </div>
+
+                    <div class="form-group" id="seccionMatriculaAeronave">
+                        <label class="col-md-2 control-label asterisco" for="matriculaAeronave">Matrícula de la Aeronave:</label>
+                        <div class="col-md-10">
+                            @Html.TextBoxFor(model => model.MATRICULA_AERONAVE, new { @id = "MATRICULA_AERONAVE", @class = "form-control", @placeholder = "INGRESE LA MATRICULA DE LA AERONAVE" })
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="col-md-4 control-label asterisco" for="Giro">RAP :</label>
+                                <div class="col-md-8">
+                                    @Html.DropDownList("XRAP", new SelectList(ViewBag.listaRap, "XRAP", "DESCRIPCION"), new { @class = "form-control", @data_width = "100%", @multiple = "multiple" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="col-md-4 control-label" for="Giro">Habilitación :</label>
+                                <div class="col-md-8">
+                                    @Html.DropDownList("XHABILITACION", new SelectList(ViewBag.listaHabilitacion, "XHABILITACION", "DESCRIPCION"), new { @class = "form-control", @data_width = "100%", @multiple = "multiple" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-md-2 control-label" for="Giro">Observación :</label>
+                        <div class="col-md-10">
+                            @Html.TextAreaFor(model => model.OBSERVACION_PROCESO, new { @id = "OBSERVACION_PROCESO", @class = "form-control", rows = 5, maxlength = 250 })
+                            <span id="chars"></span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        @if (!Model.XID_PROCESO_CERTIFICACION.Equals(string.Empty))
+                        {
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="col-md-4 control-label" for="Giro">Proceso Activo ?:</label>
+                                    <div class="col-md-8">
+                                        @Html.CheckBoxFor(model => model.FLG_ESTADO, new { @class = "check-control" })
+                                        <span id="chars"></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="col-md-offset-1 col-md-6 col-sm-6 control-label asterisco" for="DESCRIPCION">Fecha de Inicio de Proceso:</label>
+                                    <div class="col-md-5 col-sm-6">
+                                        @Html.TextBoxFor(model => model.FEC_INICIO_PROCESO, new { @id = "FEC_INICIO_PROCESO", @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="col-md-offset-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-md-offset-1 col-md-6 col-sm-6 control-label asterisco" for="DESCRIPCION">Fecha de Inicio de Proceso:</label>
+                                    <div class="col-md-5 col-sm-6">
+                                        @Html.TextBoxFor(model => model.FEC_INICIO_PROCESO, new { @id = "FEC_INICIO_PROCESO", @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </fieldset>
+            </form>
+
+            <div id="divErrorInicioProceso" class="alert alert-warning alert-dismissible" style="display: none">
+                <strong>No se puede grabar</strong>
+                <ul id="ulListaErrorInicioProceso"></ul>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                @if (Model.XID_PROCESO_CERTIFICACION.Equals(string.Empty))
+                {
+                    <button type="button" class="btn btn-primary btn-sm" id="btnRegistrarInicioProceso">Grabar</button>
+                }
+                else
+                {
+                    <button type="button" class="btn btn-primary btn-sm" id="btnUpdateInicioProceso">Actualizar</button>
+                }
+                <button type="button" class="btn btn-default btn-sm" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>
+

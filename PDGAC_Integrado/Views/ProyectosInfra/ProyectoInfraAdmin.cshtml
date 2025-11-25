@@ -1,0 +1,523 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades
+@model T_GENM_CONSOLIDADO_PI
+<style>
+    .k-dropdown {
+        width: 100%;
+    }
+
+    .k-combobox {
+        width: 100%;
+    }
+
+    @@media (min-width: 1002px) {
+        .modal-md {
+            width: 750px;
+        }
+    }
+</style>
+
+@using (Html.BeginForm("saveProyectoInfra"))
+{
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header modal-header-primary" style="cursor: pointer;">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                <h4 class="modal-title">
+                    @(Model.ID_CONSOLIDADO_PI == 0 ? "Nuevo Proyecto" : "Editar Proyecto")
+                </h4>
+            </div>
+
+            <div class="modal-body">
+
+                @Html.HiddenFor(model => model.ID_CONSOLIDADO_PI)
+
+                <div>
+                    <ul class="nav nav-tabs">
+                        <li role="presentation" class="active"><a href="#datosGenerales" data-toggle="tab">Datos Generales</a></li>
+                        <li role="presentation"><a href="#tipoDeProyecto" data-toggle="tab">Proyectos de Infraestructura</a></li>
+                        @if (Model.ID_CONSOLIDADO_PI != 0)
+                        {
+                            <li role="presentation"><a href="#leccionesAprendidas" data-toggle="tab">Lecciones Aprendidas</a></li>
+                        }
+                    </ul>
+
+                    <div class="tab-content">
+                        <div role="tabpanel" class="tab-pane active" id="datosGenerales">
+                            <div class="form-horizontal" style="margin-top:20px;">
+                                <div class="row col-md-12">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.NOMBRE, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.TextAreaFor(model => model.NOMBRE, new { @class = "form-control", placeholder = "Nombre", @style = "width:100%; text-transform: none;" })
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.DESCRIPCION, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.TextAreaFor(model => model.DESCRIPCION, new { @class = "form-control", placeholder = "Descripción", @style = "width:100%; text-transform: none;" })
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.INVERSION, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            <div class="input-group">
+                                                @Html.TextBoxFor(model => model.INVERSION, new { @class = "form-control", placeholder = "Monto de inversión", type = "number" })
+                                                <span class="input-group-addon">S/.</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.ID_TRABAJADOR, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.DropDownListFor(model => model.ID_TRABAJADOR, new SelectList(ViewBag.Trabajadores, "ID_TRABAJADOR", "NOMBRE_COMPLETO"), "", new { @class = "form-control" })
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.ID_EVALUADOR, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.DropDownListFor(model => model.ID_EVALUADOR, new SelectList(ViewBag.Trabajadores, "ID_TRABAJADOR", "NOMBRE_COMPLETO"), "", new { @class = "form-control" })
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.FECHA_INICIO, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.TextBoxFor(model => model.FECHA_INICIO, new { @class = "form-control", autocomplete = "off", @style = "width:100%; text-transform: none;" })
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.FECHA_FINAL, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.TextBoxFor(model => model.FECHA_FINAL, new { @class = "form-control", autocomplete = "off", @style = "width:100%; text-transform: none;" })
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.ID_PRIORIDAD_PI, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.DropDownListFor(model => model.ID_PRIORIDAD_PI, new SelectList(ViewBag.Prioridades, "ID_PRIORIDAD_PI", "DESCRIPCION"), "", new { @class = "form-control" })
+                                        </div>
+                                    </div>
+                                    <div id="divDescPrioridad" class="form-group @(Model.ID_PRIORIDAD_PI == 0 ? "hidden" : "")">
+                                        <div class="col-md-offset-4 col-md-8">
+                                            @Html.TextAreaFor(model => model.OBSERVACION, new { @class = "form-control", placeholder = "Observación", @style = "width:100%; text-transform: none;" })
+                                        </div>
+                                    </div>
+                                    @if (Model.ID_CONSOLIDADO_PI == 0)
+                                    {
+                                        @Html.HiddenFor(model => model.FLG_ESTADO)
+                                    }
+                                    else
+                                    {
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.FLG_ESTADO, new { @class = "control-label col-md-4" })
+                                            <div class="col-md-8">
+                                                @Html.CheckBoxFor(model => model.FLG_ESTADO)
+                                            </div>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                        <div role="tabpanel" class="tab-pane" id="tipoDeProyecto">
+                            <div class="form-horizontal" style="margin-top:20px;">
+                                <div class="row col-md-12">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.ID_DEPARTAMENTO, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.DropDownListFor(model => model.ID_DEPARTAMENTO, new SelectList(ViewBag.Departamentos, "ID_DEPARTAMENTO", "DESCRIPCION"), "", new { @class = "form-control" })
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.MACROREGION, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.TextAreaFor(model => model.MACROREGION, new { @class = "form-control", placeholder = "Lambayeque – Cajamarca - La Libertad", @style = "width:100%; text-transform: none;" })
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.ID_AERODROMO, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.DropDownListFor(model => model.ID_AERODROMO, new SelectList(ViewBag.Aerodromos, "ID_AERODROMO", "DESCRIPCION"), "", new { @class = "form-control" })
+                                        </div>
+                                    </div>
+                                    @if (Model.ID_AERODROMO != 0)
+                                    {
+                                        <div class="form-group" id="UBIGEO">
+                                            @Html.LabelFor(model => model.UBIGEO, new { @class = "control-label col-md-4" })
+                                            <div class="col-md-8">
+                                                <p class="form-control-static">@Model.UBIGEO</p>
+                                            </div>
+                                        </div>
+                                    }
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.ID_PERSONA_JURIDICA, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.DropDownListFor(model => model.ID_PERSONA_JURIDICA, new SelectList(ViewBag.ExplotadorAerodromos, "ID_PERSONA_JURIDICA", "RAZON_SOCIAL"), "", new { @class = "form-control" })
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        @if (Model.ID_CONSOLIDADO_PI != 0)
+                        {
+                            <div role="tabpanel" class="tab-pane" id="leccionesAprendidas">
+                                <div style="margin-top:20px;">
+                                    <div class="form-group">
+                                        @Html.TextAreaFor(model => model.LECCIONES, new { placeholder = "Lecciones Aprendidas", @style = "height:440px; text-transform: none;", aria_label="editor" })
+                                    </div>
+                                </div>
+                            </div>
+                        }  else
+	                    {
+                            @Html.HiddenFor(model => model.LECCIONES)
+	                    }
+                    </div>
+                </div>
+
+                <div class="row form-horizontal">
+                    <div class="col-md-12">
+                        <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                            <strong>No se puede grabar</strong>
+                            <ul id="ulListaError"></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="btn-group">
+                    <button type="submit" class="btn btn-primary">Aceptar</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<script>
+    $(function () {
+        $("#LECCIONES").kendoEditor({
+            encoded: false,
+            resizable: {
+                content: true,
+                toolbar: true
+            }
+        });
+
+        $("#INVERSION").autoNumeric('init', { vMin: '0.00', vMax: '9999999999999999999999999.99', aSep: '', aDec: '.' });
+
+        function startChange() {
+            var startDate = start.value(),
+            endDate = end.value();
+
+            if (startDate) {
+                startDate = new Date(startDate);
+                startDate.setDate(startDate.getDate());
+                end.min(startDate);
+            } else if (endDate) {
+                start.max(new Date(endDate));
+            } else {
+                endDate = new Date();
+                start.max(endDate);
+                end.min(endDate);
+            }
+        }
+
+        function endChange() {
+            var endDate = end.value(),
+            startDate = start.value();
+
+            if (endDate) {
+                endDate = new Date(endDate);
+                endDate.setDate(endDate.getDate());
+                start.max(endDate);
+            } else if (startDate) {
+                end.min(new Date(startDate));
+            } else {
+                endDate = new Date();
+                start.max(endDate);
+                end.min(endDate);
+            }
+        }
+
+        var start = $("#FECHA_INICIO").kendoDatePicker({
+            change: startChange
+        }).data("kendoDatePicker");
+
+        var end = $("#FECHA_FINAL").kendoDatePicker({
+            change: endChange
+        }).data("kendoDatePicker");
+
+        $("#ID_TRABAJADOR").kendoComboBox({
+            placeholder: "[SELECCIONE]",
+            dataTextField: "text",
+            dataValueField: "value",
+            filter: "contains",
+            change: function () {
+                var cmb = this;
+                if (cmb.selectedIndex < 0) {
+                    cmb.value('');
+                }
+            },
+        });
+
+        $("#ID_EVALUADOR").kendoComboBox({
+            placeholder: "[SELECCIONE]",
+            dataTextField: "text",
+            dataValueField: "value",
+            filter: "contains",
+            change: function () {
+                var cmb = this;
+                if (cmb.selectedIndex < 0) {
+                    cmb.value('');
+                }
+            },
+        });
+
+        $("#ID_PRIORIDAD_PI").kendoComboBox({
+            placeholder: "[SELECCIONE]",
+            dataTextField: "text",
+            dataValueField: "value",
+            filter: "contains",
+            change: function () {
+                var cmb = this;
+                if (cmb.selectedIndex < 0) {
+                    cmb.value('');
+                }
+                if (cmb.value() == "") {
+                    $('#divDescPrioridad').addClass('hidden');
+                    $('#OBSERVACION').val('');
+                } else {
+                    $('#divDescPrioridad').removeClass('hidden');
+                }
+            },
+        });
+
+        $("#ID_DEPARTAMENTO").kendoComboBox({
+            placeholder: "[SELECCIONE]",
+            dataTextField: "text",
+            dataValueField: "value",
+            filter: "contains",
+            change: function () {
+                var cmb = this;
+                if (cmb.selectedIndex < 0) {
+                    cmb.value('');
+                } else {
+                    $.ajax({
+                        datatype: 'json',
+                        contentType: "application/json",
+                        url: '@Url.Action("ListarAerodromos")',
+                        type: 'POST',
+                        data: JSON.stringify({
+                            Id_Departamento: $("#ID_DEPARTAMENTO").data("kendoComboBox").value()
+                        }),
+                        beforeSend: function () {
+                            bloquoteObject();
+                        },
+                        success: function (data) {
+                            if (!data.rpta) {
+                                errorAddModelo("divError", "ulListaError", data.errores);
+                            } else {
+                                var lObjeto = [];
+                                lObjeto.push({
+                                    value: "",
+                                    text: ""
+                                });
+                                $("#ID_PERSONA_JURIDICA").data("kendoComboBox").value('');
+                                $("#ID_PERSONA_JURIDICA").data("kendoComboBox").text('');
+                                $("#ID_PERSONA_JURIDICA").data("kendoComboBox").setDataSource(lObjeto);
+                                $.each(data.l_T_MAE_AERODROMO, function (index, value) {
+                                    var Objeto = {
+                                        value: value.ID_AERODROMO,
+                                        text: value.DESCRIPCION
+                                    }
+                                    lObjeto.push(Objeto);
+                                });
+                                $("#ID_AERODROMO").data("kendoComboBox").value('');
+                                $("#ID_AERODROMO").data("kendoComboBox").text('');
+                                $("#ID_AERODROMO").data("kendoComboBox").setDataSource(lObjeto);
+                                $("#UBIGEO").html("");
+                            }
+
+                            desbloqObject();
+
+                        }
+                    }).fail(function (jqxhr, textStatus, error) {
+                        var err = textStatus + ', ' + error;
+                        console.log("Request Failed: " + err);
+                        desbloqObject();
+                    });
+                }
+            },
+        });
+
+        $('#ID_AERODROMO').kendoComboBox({
+            placeholder: "[SELECCIONE]",
+            dataTextField: "text",
+            dataValueField: "value",
+            filter: "contains",
+            change: function () {
+                var cmb = this;
+                if (cmb.selectedIndex < 0) {
+                    cmb.value('');
+                } else {
+                    $.ajax({
+                        datatype: 'json',
+                        contentType: "application/json",
+                        url: '@Url.Action("ListarExplotadorAerodromos")',
+                        type: 'POST',
+                        data: JSON.stringify({
+                            Id_Aerodromo: $("#ID_AERODROMO").data("kendoComboBox").value()
+                        }),
+                        beforeSend: function () {
+                            bloquoteObject();
+                        },
+                        success: function (data) {
+                            if (!data.rpta) {
+                                errorAddModelo("divError", "ulListaError", data.errores);
+                            } else {
+                                var lObjeto = [];
+                                lObjeto.push({
+                                    value: "",
+                                    text: ""
+                                });
+                                $.each(data.l_T_GENM_PERSONA_JURIDICA, function (index, value) {
+                                    var Objeto = {
+                                        value: value.ID_PERSONA_JURIDICA,
+                                        text: value.RAZON_SOCIAL
+                                    }
+                                    lObjeto.push(Objeto);
+                                });
+                                $("#ID_PERSONA_JURIDICA").data("kendoComboBox").value('');
+                                $("#ID_PERSONA_JURIDICA").data("kendoComboBox").text('');
+                                $("#ID_PERSONA_JURIDICA").data("kendoComboBox").setDataSource(lObjeto);
+                                $("#UBIGEO").html("");
+                            }
+
+                            desbloqObject();
+
+                        }
+                    }).fail(function (jqxhr, textStatus, error) {
+                        var err = textStatus + ', ' + error;
+                        console.log("Request Failed: " + err);
+                        desbloqObject();
+                    });
+                }
+            },
+        });
+
+        $('#ID_PERSONA_JURIDICA').kendoComboBox({
+            placeholder: "[SELECCIONE]",
+            dataTextField: "text",
+            dataValueField: "value",
+            filter: "contains",
+            change: function () {
+                var cmb = this;
+                if (cmb.selectedIndex < 0) {
+                    cmb.value('');
+                }
+            },
+        });
+
+        $("#saveProyectoInfra").submit(function (e) {
+            e.preventDefault();
+            if (validDatos()) {
+                var oGenmProyectoInfra = {
+                    ID_CONSOLIDADO_PI: $("#ID_CONSOLIDADO_PI").val(),
+                    NOMBRE: $("#NOMBRE").val(),
+                    DESCRIPCION: $("#DESCRIPCION").val(),
+                    ID_TRABAJADOR: $("#ID_TRABAJADOR").val(),
+                    ID_EVALUADOR: $("#ID_EVALUADOR").val(),
+                    ID_DEPARTAMENTO: $("#ID_DEPARTAMENTO").val() || 0,
+                    MACROREGION: $("#MACROREGION").val(),
+                    FECHA_INICIO: $("#FECHA_INICIO").val(),
+                    FECHA_FINAL: $("#FECHA_FINAL").val(),
+                    ID_PRIORIDAD_PI: $("#ID_PRIORIDAD_PI").val(),
+                    INVERSION: $("#INVERSION").val() || 0,
+                    OBSERVACION: $("#OBSERVACION").val(),
+                    LECCIONES: $("#LECCIONES").val(),
+                    ID_AERODROMO: $("#ID_AERODROMO").val() || 0,
+                    ID_PERSONA_JURIDICA: $("#ID_PERSONA_JURIDICA").val() || 0,
+                    FLG_ESTADO: $('#FLG_ESTADO').is(':checked') == true ? true : false
+                }
+                $.ajax({
+                    datatype: 'json',
+                    contentType: "application/json",
+                    url: '@Url.Action("SaveProyectoInfra")',
+                    type: 'POST',
+                    data: JSON.stringify({ oGenmProyectoInfra: oGenmProyectoInfra }),
+                    beforeSend: function () {
+                        bloquoteObject();
+                    },
+                    success: function (data) {
+
+                        console.log(data);
+                        if (!data.rpta) {
+                            errorAddModelo("divError", "ulListaError", data.errores);
+                        } else {
+
+                            $("#contenedor").modal('hide');
+                            cargarGridProyecto();
+                        }
+
+                        desbloqObject();
+
+                    }
+                }).fail(function (jqxhr, textStatus, error) {
+                    var err = textStatus + ', ' + error;
+                    console.log("Request Failed: " + err);
+                    desbloqObject();
+                });
+            }
+        });
+
+        function validDatos() {
+            $(".valError").removeClass("valError");
+            var objData = [];
+            var flg = true;
+
+            if ($("#NOMBRE").val().trim() == "") {
+                flg = false;
+                objData.push({ "NOMBRE": [{ ErrorMessage: "Debe ingresar el proyecto" }] })
+            }
+
+            if ($("#ID_TRABAJADOR").data("kendoComboBox").value() == null || $("#ID_TRABAJADOR").data("kendoComboBox").value() == "") {
+                flg = false;
+                $('[aria-owns="ID_TRABAJADOR_listbox"]').parents("span").addClass("valError");
+                objData.push({ "ID_TRABAJADOR": [{ ErrorMessage: "Debe seleccionar un responsable" }] })
+            }
+
+            if ($("#ID_EVALUADOR").data("kendoComboBox").value() == null || $("#ID_EVALUADOR").data("kendoComboBox").value() == "") {
+                flg = false;
+                $('[aria-owns="ID_EVALUADOR_listbox"]').parents("span").addClass("valError");
+                objData.push({ "ID_EVALUADOR": [{ ErrorMessage: "Debe seleccionar un evaluador" }] })
+            }
+
+            if ($("#FECHA_INICIO").data("kendoDatePicker").value() == null) {
+                flg = false;
+                $("#FECHA_INICIO").parents("span").addClass("valError");
+                objData.push({ "FECHA_INICIO": [{ ErrorMessage: "Debe ingresar una fecha de inicio valida" }] })
+            }
+
+            if ($("#FECHA_FINAL").data("kendoDatePicker").value() == null) {
+                flg = false;
+                $("#FECHA_FINAL").parents("span").addClass("valError");
+                objData.push({ "FECHA_FINAL": [{ ErrorMessage: "Debe ingresar una fecha de fin valida" }] })
+            }
+
+            if ($("#ID_PRIORIDAD_PI").data("kendoComboBox").value() == null || $("#ID_PRIORIDAD_PI").data("kendoComboBox").value() == "") {
+                flg = false;
+                $('[aria-owns="ID_PRIORIDAD_PI_listbox"]').parents("span").addClass("valError");
+                objData.push({ "ID_PRIORIDAD_PI": [{ ErrorMessage: "Debe seleccionar una prioridad" }] })
+            }
+
+            if (flg) {
+                $("#divError").hide();
+            }
+            else {
+                $("#divError").html('<strong>No se puede grabar</strong><ul id="ulListaError"></ul>');
+                errorAddJS("divError", "ulListaError", objData)
+            }
+
+            return flg;
+        }
+    });
+</script>

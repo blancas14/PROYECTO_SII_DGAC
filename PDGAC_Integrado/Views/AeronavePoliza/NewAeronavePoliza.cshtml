@@ -1,0 +1,132 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades
+@model T_GENM_AERONAVE_POLIZA
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header" style="cursor: pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h5 class="modal-title">Nueva Matricula</h5>
+        </div>
+
+        <div class="modal-body">
+            @using (Html.BeginForm("save_poliza"))
+            {
+
+                <div class="form-horizontal">
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder">Datos Generales</legend>
+
+                        <div class="row">
+                            <div class="col-md-6 form-group">
+                                @Html.LabelFor(model => model.ASEGURADORA, new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    @Html.TextBoxFor(model => model.NUMERO_MATRICULA, new { @class = "form-control", placeholder = "Nº de Matricula" })
+                                    @Html.ValidationMessageFor(model => model.ID_ESTADO_SEGURO)
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 form-group">
+                                @Html.LabelFor(model => model.FEC_VIGENCIA, new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    @Html.TextBoxFor(model => model.FEC_VIGENCIA, new { @class = "form-control", placeholder = "Fecha de Inicio de Vigencia" })
+                                    @Html.ValidationMessageFor(model => model.FEC_VIGENCIA)
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 form-group">
+                                @Html.LabelFor(model => model.FEC_FIN, new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    @Html.TextBoxFor(model => model.FEC_FIN, new { @class = "form-control", placeholder = "Fecha de Fin de Vigencia" })
+                                    @Html.ValidationMessageFor(model => model.FEC_FIN)
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 form-group">
+                                @Html.LabelFor(model => model.ID_ESTADO_SEGURO, new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    <select class="form-control" name="ID_ESTADO_SEGURO" id="ID_ESTADO_SEGURO">
+                                        <option>Vigente</option>
+                                        <option>Vencido</option>
+                                        <option>Suspendido</option>
+                                        <option>Cancelado</option>
+                                    </select>
+                                    @Html.ValidationMessageFor(model => model.ID_ESTADO_SEGURO)
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 form-group">
+                                @Html.LabelFor(model => model.ID_TIPO_COBERTURA, new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    <select class="form-control" name="ID_TIPO_COBERTURA" id="ID_TIPO_COBERTURA">
+                                        <option>Por Responsabilidad Civil de Terceros(Excluyendo pasajeros)</option>
+                                        <option>Por Responsabilidad Civil de Terceros(Incluyendo pasajeros)</option>
+                                        <option>Por Responsabilidad Civil Legal(pasajeros)</option>
+                                        <option>Por Accidentes Personales de Pasajeros</option>
+                                        <option>Por Accidentes Personales de Tripulantes</option>
+                                        <option>Por Responsabilidad Legal de Equipaje</option>
+                                        <option>Por Responsabilidad Legal de Carga</option>
+                                        <option>Por Cobertura de Búsqueda y Rescate</option>
+                                    </select>
+                                    @Html.ValidationMessageFor(model => model.ID_TIPO_COBERTURA)
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 form-group">
+                                <label class="control-label col-md-4">Tipo de Limite Geografico</label>
+                                <div class="col-md-8">
+                                    @Html.RadioButtonFor(model => model.LIMITE_GEO_SEGURO_PAIS, "1") <b>Páis</b>
+                                    @Html.RadioButtonFor(model => model.LIMITE_GEO_SEGURO_HEMISFERIO, "1") <b>Hemisferio</b>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 form-group">
+                                @Html.LabelFor(model => model.ID_LIMITE_GEOGRAFICO, new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    <select class="form-control" name="ID_LIMITE_GEOGRAFICO" id="ID_LIMITE_GEOGRAFICO">
+                                        <option>Perú</option>
+                                        <option>Sudamerica</option>
+                                        <option>Hemisferio Occidental</option>
+                                        <option>Hemisferio Oriental</option>
+                                    </select>
+                                    @Html.ValidationMessageFor(model => model.ID_TIPO_COBERTURA)
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 form-group">
+                                @Html.LabelFor(model => model.ID_TIPO_VENCIMIENTO, new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    <select class="form-control" name="ID_TIPO_VENCIMIENTO" id="ID_TIPO_VENCIMIENTO">
+                                        <option>Suspensión de Seguro</option>
+                                        <option>Vencimiento Póliza</option>
+                                        <option>Cancelación de Seguro</option>
+                                    </select>
+                                    @Html.ValidationMessageFor(model => model.ID_TIPO_VENCIMIENTO)
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            }
+            <div class="form-horizontal">
+                <div class="col-sm-12 col-md-12">
+                    <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaError"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button type="submit" class="btn btn-success btn-md" onclick="SavePoliza('#save_poliza')">Aceptar</button>
+                <button type="button" class="btn btn-default btn-md" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>

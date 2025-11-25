@@ -1,0 +1,140 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades
+@model T_GEND_ACTIVIDAD_DS
+
+<div class="modal-dialog modal-md">
+    <div class="modal-content">
+        <div class="modal-header modal-header-primary" style="cursor: pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="labelVacacion">Registro - Vacación</h4>
+        </div>
+
+        <div class="modal-body">
+            @using (Html.BeginForm("formVacacion"))
+            {
+                <div class="form-horizontal">
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder">Datos Generales</legend>
+
+                        <input type="hidden" name="ID_ACTIVIDAD_DS" value="@Model.ID_ACTIVIDAD_DS">
+                        <input type="hidden" name="XID_PLAN_VIGILANCIA_DS" value="@Model.XID_PLAN_VIGILANCIA_DS">
+                        <input type="hidden" name="XID_GIRO" value="@Model.XID_GIRO">
+                        <input type="hidden" name="XID_DIRECCION_COORDINACION" value="@Model.XID_DIRECCION_COORDINACION">
+                        <input type="hidden" name="ID_HABILITACION" value="@Model.ID_HABILITACION">
+                        <input type="hidden" name="ID_MES" id="hiddenMesVacacion" value="@Model.ID_MES">
+                        <input type="hidden" name="XID_ANO" id="hiddenAnoVacacion" value="@Model.XID_ANO">
+                        <input type="hidden" name="ID_PERSONA_JURIDICA" value="@Model.ID_PERSONA_JURIDICA">
+                        <input type="hidden" name="ID_TIPO_ACTIVIDAD_DS" value="@Model.ID_TIPO_ACTIVIDAD_DS">
+                        <input type="hidden" name="DESC_ANO" id="hiddenDescAnoVacacion" value="@Model.DESC_ANO">
+                        <input type="hidden" name="XCIUDAD" value="@Model.XCIUDAD">
+                        <input type="hidden" name="XID_HABILITACION" value="@Model.XID_HABILITACION">
+
+                        <div class="row col-md-12">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.ID_INSPECTOR, new { @class = "control-label col-md-4 asterisco" })
+                                <div class="col-md-8">
+                                    <select name="ID_INSPECTOR" id="inspectorVacacion" class="form-control">
+                                        <option value="">[SELECCIONE]</option>
+                                        @foreach (var item in @Model.T_GENM_INSPECTORES)
+                                        {
+                                            <option value="@item.ID_INSPECTOR">@item.XNOMBRECOMPLETO</option>
+                                        }
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.FECHA_INICIO, new { @class = "control-label col-md-4 asterisco" })
+                                <div class="col-md-8">
+                                    <input type="text" name="XFECHA_INICIO" value="@Model.FECHA_INICIO" class="form-control datepickerVacacion" onkeypress="return false;" />
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.FECHA_FIN, new { @class = "control-label col-md-4 asterisco" })
+                                <div class="col-md-8">
+                                    <input type="text" name="XFECHA_FIN" value="@Model.FECHA_FIN" class="form-control datepickerVacacion" onkeypress="return false;" />
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.OBSERVACION, new { @class = "control-label col-md-4 asterisco" })
+                                <div class="col-md-8">
+                                    <textarea class="form-control" name="OBSERVACION" maxlength="300">@Model.OBSERVACION</textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            }
+            <div class="row form-horizontal">
+                <div class="col-md-12">
+                    <div id="divErrorVacacion" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaErrorVacacion"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button type="button" class="btn btn-primary btn-md" onclick="$('#formVacacion').submit()">Aceptar</button>
+                <button type="button" class="btn btn-default btn-md" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(function () {
+        var aaaa = $("#hiddenDescAnoVacacion").val();
+        var mm = $("#hiddenMesVacacion").val();
+
+        $(".datepickerVacacion").css("width", "100%").kendoDatePicker({
+            min: new Date(aaaa, parseInt(mm) - 1, 1),
+            max: new Date(aaaa, mm, 0),
+            change: function (e) {
+                var dt = e.sender;
+                var value = dt.value();
+                console.log(value);
+                if (value === null) {
+                    value = kendo.parseDate(dt.element.val(), dt.options.parseFormats);
+                }
+
+                if (value < dt.min()) {
+                    dt.value(dt.min());
+                } else if (value > dt.max()) {
+                    dt.value(dt.max());
+                }
+            }
+        });
+
+        $("#inspectorVacacion").css({ "width": "100%" }).kendoComboBox({
+            filter: "contains",
+            dataTextField: "XNOMBRECOMPLETO",
+            dataValueField: "ID_INSPECTOR"
+        });
+
+        $("#formVacacion").submit(function (e) {
+            e.preventDefault();
+
+            $.ajax({
+                dataType: "json",
+                url: "/PlanVigilanciaDetalleMes/SaveOtroServicioAvsec",
+                data: $(this).serialize(),
+                beforeSend: function (data) {
+
+                },
+                success: function (data) {
+                    if (!data.rpta) {
+                        debugger;
+                        errorAddModeloKendo("divErrorVacacion", "ulListaErrorVacacion", data.errores);
+                    } else {
+                        $("#contenedor").modal('hide');
+                        $("#Calendar").fullCalendar("refetchEvents");
+                    }
+                }
+            });
+        });
+    });
+</script>

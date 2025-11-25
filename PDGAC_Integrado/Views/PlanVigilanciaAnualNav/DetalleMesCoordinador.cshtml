@@ -1,0 +1,118 @@
+﻿@using Entidades
+@using Entidades.Helpers
+@model Entidades.T_GENM_PLAN_VIGI_ANUAL_DS
+@Html.HiddenFor(model => model.XID_ESTADO_PLAN_VIGI_ANUALDS)
+<style>
+    .k-dropdown {
+        width: 100%;
+    }
+
+    .k-combobox {
+        width: 100%;
+    }
+</style>
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header-primary" style="cursor: pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="">
+                Lista de Inspecciones
+            </h4>
+        </div>
+
+        <div class="modal-body">
+            <fieldset class="dhhBorder">
+                <legend class="dhhBorder">
+                    <strong>
+                        Criterios de Busqueda
+                    </strong>
+                </legend>
+                <div class="row">
+                    <div class="form-horizontal">
+                        <div class="col-sm-12 col-md-12">
+                            <div class="col-sm-5 col-md-5">
+                                <div class="form-group">
+                                    <label class="col-xs-3 control-label" for="MATRICULA">Mes:</label>
+                                    <div class="col-sm-9 col-md-9">
+                                        @Html.DropDownListFor(model => model.XID_MES, new SelectList(Model.l_T_Mae_Mes, "XMES", "DESCRIPCION"), "[SELECCIONE]", new { id = "XID_MES_FILTRO_LISTA", @class = "form-control" })
+                                    </div>
+
+                                </div>
+                            </div>
+                            <div class="col-sm-5 col-md-5">
+                                <div class="form-group">
+                                    <label class="col-xs-3 control-label" for="MATRICULA">Tipo de Inspección</label>
+                                    <div class="col-sm-9 col-md-9">
+                                        @Html.DropDownListFor(model => model.XID_TIPO_INSPECCION, new SelectList(Model.l_T_Mae_Tipo_Inspeccion, "XTIPOINSPECCION", "DESCRIPCION"), "[SELECCIONE]", new { id = "XID_TIPO_INSPECCION_FILTRO_LISTA", @class = "form-control" })
+                                    </div>
+
+                                </div>
+                            </div>
+                            <div class="col-sm-2 col-md-2">
+                                <button id="btnFiltroListaInspeccionMes" type="button" class="btn btn-primary btn-sm">Buscar</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+            <div id="modalVerInspeccion" class='modal fade in modalVerInspeccion'>
+                <div id="seccionVerInspeccion">
+                </div>
+            </div>
+
+            <form id="FrmListaInspeccionAnualMes" style="">
+                <p>
+                    <button class="btn btn-primary btn-sm"
+                            type="button"
+                            id="btnVerInspeccion"
+                            data-url="@Url.Action("VerInspeccion", "PlanVigilanciaAnualNav", new { Index = "" })">
+                        Ver Inspección
+                    </button>
+                    <button class="btn btn-primary btn-sm modalMTC"
+                            type="button"
+                            data-url="@Url.Action("RegistroInspeccionCoordinador", "PlanVigilanciaAnualNav", new { Index = "" })">
+                        Registro Inspección
+                    </button>
+                    <button class="btn btn-success btn-sm"
+                            type="button"
+                            id="btnReProgramarInspeccion"
+                            data-url="@Url.Action("ReprogramacionCoordinador", "PlanVigilanciaAnualNav")">
+                        Re Programar
+                    </button>
+                    <button class="btn btn-info btn-sm"
+                            type="button"
+                            id="btnAprobarInspeccion"
+                            data-url="@Url.Action("AprobarInspeccion", "PlanVigilanciaAnualNav")">
+                        Aprobar
+                    </button>
+                    <button class="btn btn-danger btn-sm "
+                            type="button"
+                            id="btnDesaprobarInspeccion"
+                            data-url="@Url.Action("DesaprobarInspeccion", "PlanVigilanciaAnualNav")">
+                        Desaprobar
+                    </button>
+                    <button class="btn btn-default btn-sm"
+                            type="button"
+                            id="btnHistoricoReprogramacion"
+                            data-url="@Url.Action("HistorialReprogramaciones", "PlanVigilanciaAnualNav")">
+                        Ver Reprogramaciones
+                    </button>
+                </p>
+
+                <div id="gridFiltroListaInspeccionMes">
+                </div>
+                <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaError"></ul>
+                </div>
+            </form>
+
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button type="button" class="btn btn-default btn-sm" data-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="@Url.Content("~/Content/Scripts/Base/PlanVigilanciaAnualNav/js_DetalleMesCoordinador.js")"></script>

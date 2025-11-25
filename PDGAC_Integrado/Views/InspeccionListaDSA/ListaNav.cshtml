@@ -1,0 +1,144 @@
+﻿@using Entidades.Helpers;
+@using Entidades
+@model T_GENM_INSPECCION_LISTA_DSA
+
+
+<div class="form-horizontal">
+
+    <fieldset class="dhhBorder">
+        <legend class="dhhBorder"><strong>Datos de la Inspección</strong></legend>
+                
+        @{Html.RenderPartial("_DatosInspeccionNav", Model);}
+
+        <div class="row">
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <label class="col-sm-4 control-label asterisco">Inspector Registra:</label>
+                    <div class="col-sm-8">
+                        @Html.DropDownListFor(model => model.ID_INSPECTOR_REGISTRA, new SelectList(Model.T_GENM_INSPECTOR, "ID_INSPECTOR_USUARIO", "XNOMBRECOMPLETO"), "", new { @class = "form-control" })
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <label class="col-sm-3 control-label asterisco">Orden Inspeccion:</label>
+                    <div class="col-sm-9">
+                        @Html.TextBoxFor(model => model.NUMERO_OI, new { @class = "form-control", @style = "width:100%", @maxlength = "15", @autocomplete = "off" })
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <label class="col-sm-4 control-label asterisco">Latitud/Longitud:</label>
+                    <div class="col-sm-4">
+                        @Html.TextBoxFor(model => model.LATITUD_GD, new { @class = "form-control", @style = "width:100%", @maxlength = "50", @autocomplete = "off", @disabled = "disabled" })
+                        @Html.HiddenFor(model => model.LATITUD_GMS, new { @class = "form-control", @disabled = "disabled" })
+                    </div>
+                    <div class="col-sm-4">
+                        @Html.TextBoxFor(model => model.LONGITUD_GD, new { @class = "form-control", @style = "width:100%", @maxlength = "50", @autocomplete = "off", @disabled = "disabled" })
+                        @Html.HiddenFor(model => model.LONGITUD_GMS, new { @class = "form-control", @disabled = "disabled" })
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @if (@Model.o_T_GENM_LISTA_VERIFICACION_DSA.FLG_LUGAR)
+        {
+        Html.RenderPartial("_LugarVariable", Model);
+        }
+        else
+        {
+        Html.RenderPartial("_LugarFijo", Model);
+        }
+
+        <div class="row">
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <label class="col-sm-4 control-label asterisco">Nro Personal:</label>
+                    <div class="col-sm-8">
+                        @Html.TextBoxFor(model => model.NRO_PERSONAL, new { @class = "form-control", @style = "width:100%", @maxlength = "15", @autocomplete = "off" })
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-4" style="display:none;">
+                <div class="form-group">
+                    <label class="col-sm-3 control-label asterisco">Entrevista:</label>
+                    <div class="col-sm-9">
+                        @Html.DropDownListFor(model => model.ID_TIPO_ENTREVISTA, new SelectList(Model.l_T_MAE_TIPO_ENTREVISTA, "ID_TIPO_ENTREVISTA", "DESCRIPCION"), "", new { @class = "form-control" })
+                    </div>
+                </div>
+            </div>            
+        </div>
+
+
+
+        <div class="row">
+            <div class="col-sm-12 col-md-12">
+                <div id="divErrorDatosInspeccion" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaErrorDatosInspeccion"></ul>
+                </div>
+            </div>
+        </div>
+
+
+    </fieldset>
+
+    <br />
+
+    @foreach (var itemLista in Model.l_T_GENM_DATOS_LISTA_DSA)
+    {
+        <fieldset class="dhhBorder">
+            <legend class="dhhBorder"><strong>@itemLista.DESCRIPCION</strong></legend>
+
+            @{Html.RenderPartial(itemLista.CODNOMBRE, Model);}
+
+            <div class="row">
+                <div class="col-sm-12 col-md-12">
+                    <div id="divError@(itemLista.DIVNOMBRE)" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>Observación</strong>
+                        <ul id="ulListaError@(itemLista.DIVNOMBRE)"></ul>
+                    </div>
+                </div>
+            </div>
+
+        </fieldset>
+
+        <br />
+                }
+
+    <fieldset class="dhhBorder">
+        <legend class="dhhBorder"><strong>Datos del Jefe de Operaciones y/o responsable por cada área / especialidad verificada</strong></legend>
+
+        @{Html.RenderPartial("_DatosResponsableNav", Model);}
+
+        <div class="row">
+            <div class="col-sm-12 col-md-12">
+                <div id="divErrorDatosResponsable" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>Observación</strong>
+                    <ul id="ulListaErrorDatosResponsable"></ul>
+                </div>
+            </div>
+        </div>
+
+    </fieldset>
+
+    <br />
+
+    <fieldset class="dhhBorder">
+        <legend class="dhhBorder"><strong>Datos del Personal que atiende la inspección</strong></legend>
+
+        @{Html.RenderPartial("_DatosPersonal", Model);}
+
+        <div class="row">
+            <div class="col-sm-12 col-md-12">
+                <div id="divErrorDatosPersonal" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>Observación</strong>
+                    <ul id="ulListaErrorDatosPersonal"></ul>
+                </div>
+            </div>
+        </div>
+
+    </fieldset>
+
+</div>

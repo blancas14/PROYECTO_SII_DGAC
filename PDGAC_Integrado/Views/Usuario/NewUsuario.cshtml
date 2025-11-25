@@ -1,0 +1,253 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades
+@model T_GENM_USUARIO
+
+
+<div class="modal-dialog modal-md">
+    <div class="modal-content">
+        <div class="modal-header modal-header-primary" style="cursor: pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title">Nuevo Usuario</h4>
+        </div>
+
+        <div class="modal-body">
+            @Html.HiddenFor(model => model.ID_PERSONA_NATURAL)
+            
+            <div class="form-horizontal">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder">Datos Generales</legend>
+
+                    <div class="row col-md-12">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.FLAG_USUARIO_INTERNO, new { @class = "control-label col-md-4" })
+                            <div class="col-md-8">
+                                @Html.CheckBoxFor(model => model.FLAG_USUARIO_INTERNO)
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.FULLNAME_PERSONA_NATURAL, new { @class = "control-label col-md-4" })
+                            <div class="col-md-8">
+                                <div class="input-group">
+                                    @Html.TextBoxFor(model => model.FULLNAME_PERSONA_NATURAL, new { @class = "form-control", placeholder = "Buscar Persona Natural", data_valid = "", autocomplete = "off" })
+                                    <span class="input-group-btn">
+                                        <button class="btn btn-default" type="button" onclick="ResetTextBox()"><span class="glyphicon glyphicon-pencil"></span></button>
+                                    </span>
+                                </div>    
+                           </div>
+                        </div>
+
+                        @*<div class="form-group">
+                            @Html.LabelFor(model => model.CORREO_USUARIO, new { @class = "control-label col-md-4" })
+                            <div class="col-md-8">
+                                @Html.TextBoxFor(model => model.CORREO_USUARIO, new { @class = "form-control", placeholder = "Correo" })
+                            </div>
+                        </div>*@
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.ID_PERFIL, new { @class = "control-label col-md-4" })
+                            <div class="col-md-8">
+                                @Html.DropDownList("XPERFIL", new SelectList(Model.T_GENM_PERFILES, "XPERFIL", "DESCRIPCION"), new { @class = "form-control", @multiple = "multiple" })
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.LOGIN, new { @class = "control-label col-md-4" })
+                            <div class="col-md-8">
+                                @Html.TextBoxFor(model => model.LOGIN, new { @class = "form-control", placeholder = "Login Usuario", @id = "XLOGIN" , autocomplete="off" })
+                            </div>
+                        </div>
+
+                        <div class="form-group" id="DivPassword">
+                            @Html.LabelFor(model => model.PASSWORD, new { @class = "control-label col-md-4" })
+                            <div class="col-md-8">
+                                @Html.PasswordFor(model => model.PASSWORD, new { @class = "form-control", placeholder = "Clave"})
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        <div class="row form-horizontal" >
+            <div class="col-md-12">
+                <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaError"></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <div class="btn-group">
+                <button type="button" class="btn btn-primary btn-md" id="btnGuardarUsuario">Guardar</button>
+                <button type="button" class="btn btn-default btn-md" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(function () {
+
+        //$("#XLOGIN").val("");
+
+        $("#XPERFIL").css({ "width": "100%", "height": "auto" }).kendoMultiSelect({
+            dataTextField: "DESCRIPCION",
+            dataValueField: "XPERFIL",
+            filter: "contains"
+        });
+
+        $("#FLAG_USUARIO_INTERNO").on("change", function () {
+            $("#FULLNAME_PERSONA_NATURAL").val("");
+            $("#ID_PERSONA_NATURAL").val(0);
+            if ($(this).is(":checked")) {
+                $("#DivPassword").hide();
+            } else {
+                $("#DivPassword").show();
+                $("#PASSWORD").val("");
+                //$("#XLOGIN").val("");
+            }
+        });              
+
+        $("#FULLNAME_PERSONA_NATURAL").typeahead({
+            source: function (query, process) {
+                var esInterno = $("#FLAG_USUARIO_INTERNO").is(":checked");
+                return $.getJSON("@Url.Action("SearchPersonaNatural")?FLAG_USUARIO_INTERNO=" + esInterno + "&NOMBRE_COMPLETO=" + query, function (data) {
+                    return process(data.T_GENM_PERSONA_NATURALES);
+                });
+            },
+            displayText: function (item) {
+                return item.NOMBRE_COMPLETO;
+            },
+            updater: function (item) {
+                $("#ID_PERSONA_NATURAL").val(item.ID_PERSONA_NATURAL);
+                $("#FULLNAME_PERSONA_NATURAL").prop("readonly", true);
+                $("#CORREO_USUARIO").val(item.CORREO);
+
+                return item.NOMBRE_COMPLETO;
+            }
+        });
+
+        $("#btnGuardarUsuario").bind("click", function () {
+            SaveUsuario();
+        });
+
+
+        function SaveUsuario() {
+            if (validDatosUsuario()) {
+                if ($('#FLAG_USUARIO_INTERNO').is(":checked")) {
+
+                    var T_GENM_USUARIO = {
+                        ID_PERSONA_NATURAL: $("#ID_PERSONA_NATURAL").val().trim(),
+                        LOGIN: $("#XLOGIN").val().trim(),
+                        FULLNAME_PERSONA_NATURAL: $("#FULLNAME_PERSONA_NATURAL").val(),
+                        FLAG_USUARIO_INTERNO: $('#FLAG_USUARIO_INTERNO').is(':checked') == true ? true : false,
+                        ID_USUARIO_REG: null,
+                        FEC_REG: null,
+                        ID_USUARIO_ACT: null,
+                        FEC_ACT: null
+
+                    }
+
+                } else {
+
+                    var T_GENM_USUARIO = {
+                        ID_PERSONA_NATURAL: $("#ID_PERSONA_NATURAL").val().trim(),
+                        LOGIN: $("#XLOGIN").val().trim(),
+                        PASSWORD: $("#PASSWORD").val().trim(),
+                        FULLNAME_PERSONA_NATURAL: $("#FULLNAME_PERSONA_NATURAL").val(),
+                        FLAG_USUARIO_INTERNO: $('#FLAG_USUARIO_INTERNO').is(':checked') == true ? true : false,
+                        ID_USUARIO_REG: null,
+                        FEC_REG: null,
+                        ID_USUARIO_ACT: null,
+                        FEC_ACT: null
+                    }
+                }
+
+                var lPerfil = $("#XPERFIL").data('kendoMultiSelect');
+
+                var objPerfil = [];
+                $.each(lPerfil.value(), function (index, value) {
+                    var oDataUtil = {
+                        XID_PERFIL: value
+                    }
+                    objPerfil.push(oDataUtil);
+
+                });
+                console.log(objPerfil);
+
+                $.ajax({
+                    datatype: 'json',
+                    contentType: "application/json",
+                    url: "/Usuario/SaveUsuario",
+                    type: 'POST',
+                    data: JSON.stringify({ Usuario: T_GENM_USUARIO, objPerfil: objPerfil }),
+                    beforeSend: function () {
+                        if ($("#ID_PERSONA_NATURAL").val() == 0) {
+                            $("#FULLNAME_PERSONA_NATURAL").val("");
+                        }
+                        bloquoteObject();
+                    },
+                    success: function (data) {
+
+                        console.log(data);
+                        if (!data.rpta) {
+                            errorAddModelo("divError", "ulListaError", data.errores);
+                        } else {
+                            $("#contenedor").modal('hide');
+                            window.location = data.url;
+
+                        }
+
+                        desbloqObject();
+
+                    }
+                }).fail(function (jqxhr, textStatus, error) {
+                    var err = textStatus + ', ' + error;
+                    console.log("Request Failed: " + err);
+                    desbloqObject();
+                });
+            }
+        }
+
+        function validDatosUsuario() {
+            $(".valError").removeClass("valError");
+            var objData = [];
+            var flg = true;
+
+            if ($("#ID_PERSONA_NATURAL ").val().trim() == "0") {
+                flg = false;
+                objData.push({ "FULLNAME_PERSONA_NATURAL": [{ ErrorMessage: "Seleccione una persona natural" }] })
+            }
+
+            if ($("#XPERFIL").data("kendoMultiSelect").value() == null || $("#XPERFIL").data("kendoMultiSelect").value() == "") {
+                flg = false;
+                $('[aria-owns="XPERFIL_taglist XPERFIL_listbox"]').parent("div").addClass("valError");
+                objData.push({ "XPERFIL": [{ ErrorMessage: "Debe seleccionar un perfil como mínimo" }] })
+            }
+
+            if ($("#XLOGIN").val().trim() == "") {
+                flg = false;
+                objData.push({ "XLOGIN": [{ ErrorMessage: "Debe ingresar un login de usuario" }] })
+            }
+            
+            if (!$('#FLAG_USUARIO_INTERNO').is(":checked")) {
+                if ($("#PASSWORD").val().trim() == "") {
+                    flg = false;
+                    objData.push({ "PASSWORD": [{ ErrorMessage: "Debe ingresar un password" }] })
+                }
+            }
+            
+
+            if (flg) {
+                $("#divError").hide();
+            }
+            else {
+                $("#divError").html('<strong>No se puede grabar</strong><ul id="ulListaError"></ul>');
+                errorAddJS("divError", "ulListaError", objData)
+            }
+
+            return flg;
+        }
+
+    });
+</script>

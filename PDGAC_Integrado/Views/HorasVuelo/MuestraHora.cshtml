@@ -1,0 +1,145 @@
+﻿@using Entidades
+@model T_GENM_HORA
+
+<link href="~/Content/EstiloLicencia.css" rel="stylesheet" />
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">Consulta General de Horas de Vuelo</h3>
+    </div>
+    <div class="panel-body">
+        @using (Html.BeginForm("MUESTRA_HORAS_VUELO"))
+        {
+            @Html.HiddenFor(model => model.ID_PERSONAL_AERONAUTICO)
+            @Html.HiddenFor(model => model.ID_TIPO_LICENCIA)
+            @Html.Hidden("Interno", "1")
+            <div class="form-horizontal">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder">Datos Generales</legend>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="control-label col-md-4">Tripulante Técnico</label>
+                                <div class="col-md-8">
+                                    <p class="form-control-static">@Model.NOMBRE_COMPLETO</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="control-label col-md-4">Tipo Función</label>
+                                <div class="col-md-8">
+                                    <p class="form-control-static">@Model.DESC_TIPO_FUNCION</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="control-label col-md-4">Acumulado al</label>
+                                <div class="col-md-8">
+                                    @Html.DropDownListFor(model => model.ID_ANO, new SelectList(Model.l_MAE_ANO, "ID_ANO", "DESCRIPCION"), "-", new { @class = "kComboBox", placeholder = "Acumulado al" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="control-label col-md-4">Fecha de Emisión</label>
+                                <div class="col-md-8">
+                                    <p class="form-control-static">@DateTime.Now.ToString("dd/MM/yyyy")</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row" id="divConvalidacion">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <div class="col-md-4"></div>
+                                <div class="col-md-8">
+                                    <div class="checkbox">
+                                        <label>
+                                            @Html.CheckBoxFor(model => model.FLG_CONVALIDACION) <b>Convalidacion</b>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="col-md-8 col-md-offset-4">
+                                <button type="submit" class="btn btn-primary">Seleccionar</button>
+                                <a href="javascript:void(0)" onclick="goBack()" class="btn btn-default"><i class="fa fa-arrow-circle-left"></i> Regresar</a>
+                                @*<a href="@Url.Action("Index", "LicenciaHabilitacion")?XID_PERSONAL_AERONAUTICO=@Model.XID_PERSONAL_AERONAUTICO" class="btn btn-default"><i class="fa fa-arrow-circle-left"></i> Regresar</a>*@
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        }
+
+        <div id="ajaxDiv">
+            @Html.Partial("MuestraHorasVuelo", Model)
+        </div>
+    </div>
+
+</div>
+
+
+
+<script>
+    $("#ID_ANO").css("width", "100%").kendoComboBox({
+        select: function (e) {
+            if (e.item.index() == 0) {
+                $('#FLG_CONVALIDACION')
+                    .prop('disabled', false);
+            }
+            else {
+                $('#FLG_CONVALIDACION')
+                    .prop('checked', false)
+                    .prop('disabled', true);
+            }
+        }
+    });
+
+    $("#ID_ANO").data("kendoComboBox").input.attr("readonly", true);
+
+    $("#MUESTRA_HORAS_VUELO").submit(function (e) {
+        e.preventDefault();
+
+        var selectIndex = $("#ID_ANO").data('kendoComboBox').select();
+
+        var URL = "";
+
+        if (selectIndex == 0) {
+            // acumulado global
+            URL = "/HorasVuelo/MuestraHora";
+            
+            if ($("#FLG_CONVALIDACION").is(":checked")) {
+                URL = "/HorasVuelo/MuestraHistoricoHora";
+            }
+        } else {
+            // acumulado por año
+            URL = "/HorasVuelo/AcumuladoHorasVuelo";
+
+            $('#FLG_CONVALIDACION').prop('checked', false);
+        }
+
+        $.ajax({
+            dataType: "html",
+            url: URL,
+            data: $(this).serialize(),
+            beforeSend: function () {
+                $("#ajaxDiv").html("cargando...");
+            },
+            success: function (data) {
+                $("#ajaxDiv").html(data);
+            },
+            error: function (xhr, status) {
+                $("#ajaxDiv").html("");
+            }
+        });
+    });
+</script>

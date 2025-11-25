@@ -1,0 +1,69 @@
+﻿@using Entidades;
+@model Entidades.T_GEND_CALENDARIO_ALERTA_JIAC
+
+<script src="~/Content/Scripts/Base/BandejaInfraccion/js_InsertAlert.js"></script>
+
+@Html.HiddenFor(model => model.FEC_DESDE, new { id = "FEC_DESDE_U" })
+@Html.HiddenFor(model => model.XID_CALENDARIO_ALERTA, new { id = "XID_CALENDARIO_ALERTA" })
+@Html.HiddenFor(model => model.XID_INFRACCION, new { id = "XID_INFRACCION" })
+
+<div class="modal-dialog">
+    <div class="modal-content">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="Prueba13">
+                <strong>
+                    @if (Model.XID_CALENDARIO_ALERTA.Trim().Equals(string.Empty))
+                    { <text>Nueva Alerta</text> }
+                    else
+                    { <text>Editar Alerta</text> }
+                </strong>
+            </h4>
+        </div>
+
+        <div class="modal-body">
+
+            <form class="form-horizontal">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder"><strong>Datos Generales:</strong></legend>
+
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label class="control-label col-md-4"> Tipo Alerta:</label>
+                            <div class="col-md-8">
+                                @Html.DropDownListFor(model => model.XID_ALERTA
+                                                               , new SelectList((List<T_GENM_ALERTA_JIAC>)ViewBag.ListaAlertas, "XID_ALERTA", "DESCRIPCION"), "", new { @data_width = "100%", @id = "l_XID_ALERTA" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.OBSERVACION, new { @class = "control-label col-md-4" })
+                            <div class="col-md-8">
+                                @Html.TextAreaFor(model => model.OBSERVACION, new { @rows = 5 ,@class="form-control",@maxlength=250, @placeholder="DESCRIPCIÓN ADICIONAL"})
+                                <span id="chars"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class=" col-sm-12 col-md-12">
+                        <div id="divErrorSaveAlerta" class="alert alert-warning alert-dismissible" style="display: none">
+                            <strong>No se puede grabar</strong>
+                            <ul id="ulListaErrorSaveAlerta"></ul>
+                        </div>
+                    </div>
+
+                </fieldset>
+            </form>
+
+            
+
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                    <button type="button" class="btn btn-primary btn-sm" id="btnRegistrarAlerta">Guardar</button>
+                    <button type="button" class="btn btn-default btn-sm" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,120 @@
+﻿@using Entidades
+@model BEReporteLicenciaHabilitacion
+@{
+    ViewBag.Title = "TIPOS DE AERONAVE CON SUS RESPECTIVAS FUNCIONES, LICENCIAS Y HABILITACIONES ";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="~/Content/EstiloLicencia.css" rel="stylesheet" />
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            TIPOS DE AERONAVE CON SUS RESPECTIVAS FUNCIONES, LICENCIAS Y HABILITACIONES 
+        </h3>
+    </div>
+    <div class="panel-body">
+        @using (Html.BeginForm("AUXFORM"))
+        {
+            <div class="form-horizontal">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder">Opciones de Filtro</legend>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.l_T_Mae_Tipo_Aeronave_Modelo, new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    @Html.ListBoxFor(model => model.l_T_Mae_Tipo_Aeronave_Modelo, new SelectList(Model.l_T_Mae_Tipo_Aeronave_Modelo, "XID_TIPO_AERONAVE_MODELO", "DESCRIPCION"), new { @class = "form-control", placeholder = "[TIPO AERONAVE]", @id = "Id_Tipo_Aeronave" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <div class="col-sm-offset-4 col-sm-8">
+                                    <button type="button" name="btnReporte2" id="btnReporte2" class="btn btn-primary">Procesar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-12 col-md-12">
+                        <div id="divErrorReporte" class="alert alert-warning alert-dismissible" style="display: none">
+                            <strong>No se puede Mostrar el Reporte</strong>
+                            <ul id="divErrorReporte"></ul>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        }
+        <div id="ajaxDiv">
+
+
+        </div>
+    </div>
+</div>
+
+
+<script>
+    $(function () {
+
+        $("#Id_Tipo_Aeronave").css("width", "100%").kendoComboBox({
+            dataTextField: "text",
+            dataValueField: "value",
+            filter: "contains",
+            change: function () {
+                var cmb = this;
+                if (cmb.selectedIndex < 0) {
+                    cmb.value('');
+                }
+            },
+        });
+
+        $("#btnReporte2").click(function (e) {
+            if (validaReporte()) {
+
+                e.preventDefault();
+                e.preventDefault();
+                    $.ajax({
+                        url: "@Url.Action("rpt_param_RptAeronaveModelo")",
+                        data: { XID_TIPO_AERONAVE_MODELO: $("#Id_Tipo_Aeronave").data("kendoComboBox").value() },
+                    success: function (result) {
+                        $("#ajaxDiv").html("<iframe src='/Content/Reporte/rptInterface.aspx?NOMREPORT=" + result.REPORT_VIEW + "' style='width: 100%; height: 100vh; border: thin;'></iframe>");
+                    }
+                    });
+            }
+            else {
+                $("#ajaxDiv").html("");
+            }
+       
+        });
+
+
+        function validaReporte() {
+
+            $(".valError").removeClass("valError");
+            var objData = [];
+            var flg = true;
+
+            if ($("#Id_Tipo_Aeronave").data("kendoComboBox").value() == null || $("#Id_Tipo_Aeronave").data("kendoComboBox").value() == "") {
+                flg = false;
+                $('[aria-owns="Id_Tipo_Aeronave_listbox"]').parents("span").addClass("valError");
+                objData.push({ "l_T_Mae_Tipo_Aeronave_Modelo": [{ ErrorMessage: "Debe Seleccionar un Tipo de Aeronave" }] })
+            }
+
+            if (flg) {
+                $("#divErrorReporte").hide();
+            }
+            else {
+                $("#divErrorReporte").html('<strong>No se puede Mostrar el Reporte</strong><ul id="ulListaErrorReporte"></ul>');
+                errorAddJS("divErrorReporte", "ulListaErrorReporte", objData)
+            }
+
+            return flg;
+
+        }
+
+
+
+    });
+</script>

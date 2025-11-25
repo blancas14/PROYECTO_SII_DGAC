@@ -1,0 +1,58 @@
+﻿@using Entidades
+@model IEnumerable<Entidades.T_GEND_ITEM_CONFORMIDAD_PA>
+<fieldset id="divDatosDeclaracion" class="dhhBorder" data-div="obsDatosDeclaracion" data-hd="crDatosDeclaracion">
+    <input type="hidden" id="crDatosDeclaracion" name="crDatosDeclaracion" value="0" />
+    <legend class="dhhBorder"><strong>Declaración de Conformidad</strong></legend>
+    <div class="row">
+        <div class="col-sm-12 col-md-12">
+            <table id="tblConformidad" class="table table-striped table-bordered table-hover table-condensed">
+                <thead class="small">
+                    <tr class="text-center">
+                        <th class="col-md-1 text-center">
+                            @Html.DisplayNameFor(model => model.DESCRIPCION)
+                        </th>
+                        <th class="col-md-1 text-center">
+                            Acciones
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @{
+                        int cont = 0;
+                    }
+                    @if (Model.Count() > 0)
+                    {
+
+                        foreach (var item in Model)
+                        {
+                            cont = cont + 1;
+                            <tr>
+                                <td>
+                                    @Html.Label(item.DESCRIPCION)
+                                    @Html.Hidden("hdDecla_" + cont, item.XDECLACONFORMIDADPA, new { @id = "hdDecla_" + cont })
+                                    @Html.Hidden("hdTipoLeyenda_" + cont, item.XTIPO_LEYENDA_PA, new { @id = "hdTipoLeyenda_" + cont })
+                                    @Html.Hidden("hdXITEM_CONFORMIDAD_PA_" + cont, item.XITEM_CONFORMIDAD_PA, new { @id = "hdXITEM_CONFORMIDAD_PA_" + cont })
+                                </td>
+                                <td>
+                                    @Html.DropDownList("cbDecla_" + cont, new SelectList(ViewBag.ListaLeyenda, "XTIPOLEYENDAPA", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control", @id = "cbDecla_" + cont, @identificador = cont })
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+            <div id="obsDatosDeclaracion" class="col-sm-12 col-md-12" style="display:none;">
+                <div class="alert alert-danger alert-dismissible fade in" role="alert">
+                    <h4>Observación</h4>
+                    <p></p>
+                </div>
+            </div>
+            <div class="col-sm-12 col-md-12">
+                <div id="divErrorDeclaracion" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaDeclaracion"></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</fieldset>

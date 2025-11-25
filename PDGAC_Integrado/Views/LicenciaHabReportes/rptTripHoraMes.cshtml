@@ -1,0 +1,158 @@
+﻿@using Entidades
+@model BEReporteLicenciaHabilitacion
+@{
+    ViewBag.Title = "Registro de Horas de Vuelo de Tripulantes por Empresa y por Mes";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="~/Content/EstiloLicencia.css" rel="stylesheet" />
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            Tripulantes con Horas de Vuelo por Mes
+        </h3>
+    </div>
+    <div class="panel-body">
+        @using (Html.BeginForm("AUXFORM"))
+        {
+            <div class="form-horizontal">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder">Opciones de Filtro</legend>
+                    <div class="row">
+                        <div class="col-sm-4">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.l_T_Mae_Mes, new { @class = "control-label col-md-4" })
+                                <div class="col-md-6">
+                                    @Html.DropDownListFor(model => model.l_T_Mae_Mes, new SelectList(Model.l_T_Mae_Mes, "XMES", "DESCRIPCION"), new { @class = "form-control", placeholder = "[MES]", @id = "Id_Mes" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.l_T_Mae_Ano, new { @class = "control-label col-md-4" })
+                                <div class="col-md-6">
+                                    @Html.DropDownListFor(model => model.l_T_Mae_Ano, new SelectList(Model.l_T_Mae_Ano, "XANO", "DESCRIPCION"), new { @class = "form-control", placeholder = "[AÑO]", @id = "Id_anio" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="form-group">
+                                <label for="" class="col-sm-4 control-label">Horas:</label>
+                                <div class="col-sm-4">
+                                    @Html.TextBox("txthoras", null, new { @class = "form-control" })
+                                    <!--<input type="text" name="txthoras" id="txthoras" class="form-control">-->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <div class="col-sm-offset-4 col-sm-8">
+                                    <button type="button" name="btnReporte1" id="btnReporte1" class="btn btn-primary">Seleccionar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-12 col-md-12">
+                        <div id="divErrorReporte" class="alert alert-warning alert-dismissible" style="display: none">
+                            <strong>No se puede Mostrar el Reporte</strong>
+                            <ul id="divErrorReporte"></ul>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        }
+        <div id="ajaxDiv">
+
+
+        </div>
+    </div>
+</div>
+
+<script>
+    $(function () {
+
+        $("#Id_Persona_Juridica").css("width", "100%").kendoComboBox({
+            dataTextField: "text",
+            dataValueField: "value",
+            filter: "contains",
+            change: function () {
+                var cmb = this;
+                if (cmb.selectedIndex < 0) {
+                    cmb.value('');
+                }
+            },
+        });
+
+        $("#Id_Mes").css("width", "100%").kendoComboBox();
+        $("#Id_anio").css("width", "100%").kendoComboBox();
+
+
+        $("#btnReporte1").click(function (e) {
+            if (validaReporte()) {
+
+                e.preventDefault();
+                    $.ajax({
+                        url: "@Url.Action("rpt_param_RptTripHoraMes")",
+                        data: { XIDMES: $("#Id_Mes").val(), XID_ANIO: $("#Id_anio").val(), TXT_HORA: $("#txthoras").val() },
+                    success: function (result) {
+                        $("#ajaxDiv").html("<iframe src='/Content/Reporte/rptInterface.aspx?NOMREPORT=" + result.REPORT_VIEW + "' style='width: 100%; height: 100vh; border: thin;'></iframe>");
+                    }
+                    });
+            }
+            else {
+                $("#ajaxDiv").html("");
+            }
+
+
+
+        });
+
+        function validaReporte() {
+
+            $(".valError").removeClass("valError");
+            var objData = [];
+            var flg = true;
+            var hora = $.trim($("#txthoras").val());
+
+            if ($("#Id_Mes").data("kendoComboBox").value() == null || $("#Id_Mes").data("kendoComboBox").value() == "") {
+                flg = false;
+                $('[aria-owns="Id_Mes_listbox"]').parents("span").addClass("valError");
+                objData.push({ "l_T_Mae_Mes": [{ ErrorMessage: "Debe seleccionar un Mes" }] })
+            }
+
+            if ($("#Id_anio").data("kendoComboBox").value() == null || $("#Id_anio").data("kendoComboBox").value() == "") {
+                flg = false;
+                $('[aria-owns="Id_anio_listbox"]').parents("span").addClass("valError");
+                objData.push({ "l_T_Mae_Ano": [{ ErrorMessage: "Debe seleccionar un Año" }] })
+            }
+
+            if (hora.length==0 ) {
+                flg = false;
+                $("#txthoras").addClass("valError");
+                objData.push({ "txthoras": [{ ErrorMessage: "Debe ingresar las horas de vuelo" }] })
+            }
+
+            if (parseInt(hora)<0) {
+                flg = false;
+                $("#txthoras").addClass("valError");
+                objData.push({ "txthoras": [{ ErrorMessage: "Las horas no deben ser negativas" }] })
+            }
+
+            if (flg) {
+                $("#divErrorReporte").hide();
+            }
+            else {
+                $("#divErrorReporte").html('<strong>No se puede Mostrar el Reporte</strong><ul id="ulListaErrorReporte"></ul>');
+                errorAddJS("divErrorReporte", "ulListaErrorReporte", objData)
+            }
+            console.log(flg);
+            return flg;
+
+        }
+
+
+    });
+</script>

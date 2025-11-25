@@ -1,0 +1,701 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades
+@model T_GENM_PROYECTO_GANTT
+
+<style>
+    .k-dropdown {
+        width: 100%;
+    }
+
+    .k-combobox {
+        width: 100%;
+    }
+
+    .k-datepicker {
+        width: 100% !important;
+    }
+</style>
+
+<script type="text/javascript" src="~/Content/Scripts/sweetalert.min.js"></script>
+
+@using (Html.BeginForm("ajax-submit-p"))
+{
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header modal-header-primary" style="cursor: pointer;">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                <h4 class="modal-title">
+                    @(Model.ID_PROYECTO_GANTT == 0 ? "Nuevo Proyecto" : "Editar Proyecto")
+                </h4>
+            </div>
+
+            @Html.HiddenFor(model => model.ID_PROYECTO_GANTT)
+
+            <div class="modal-body">
+
+                <div>
+                    <ul class="nav nav-tabs">
+                        <li role="presentation" class="active"><a href="#datosGenerales" data-toggle="tab">Datos Generales</a></li>
+                        <li role="presentation"><a href="#notificaciones" data-toggle="tab">Notificaciones</a></li>
+                    </ul>
+
+                    <div class="tab-content">
+                        <div role="tabpanel" class="tab-pane active" id="datosGenerales">
+                            <div class="form-horizontal margin-top-md">
+                                <div class="row col-md-12">
+
+                                    <div class="form-group">
+                                        <label for="cbxProvincia" class="col-sm-4 control-label asterisco">Departamento</label>
+                                        <div class="col-md-8">
+                                            @Html.DropDownListFor(model => model.XDEPARTAMENTO
+                                                         , new SelectList((List<T_GENM_DEPARTAMENTO>)ViewBag.ListaDepartamento, "XDEPARTAMENTO", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control input-sm selectpicker", @data_width = "100%" })
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="cbxProvincia" class="col-sm-4 control-label asterisco">Provincia</label>
+                                        <div class="col-md-8">
+                                            @Html.DropDownListFor(model => model.XPROVINCIA, new SelectList(ViewBag.ListaProvincia, "XPROVINCIA", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control input-sm selectpicker"})
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="cbxDistrito" class="col-sm-4 control-label asterisco">Distrito</label>
+                                        <div class="col-md-8">
+                                            @Html.DropDownListFor(model => model.XDISTRITO, new SelectList(ViewBag.ListaDistrito, "XDISTRITO", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control input-sm selectpicker" })
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="cbxDistrito" class="col-sm-4 control-label">Código O.A.C.I</label>
+                                        <div class="col-md-8">
+                                            @Html.DropDownListFor(model => model.CODIGO_OACI, new SelectList(ViewBag.ListaAerodromo, "OACI", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control input-sm selectpicker" })
+                                            <small style="color: gray;">Aeródromos según departamento</small>
+                                        </div>
+                                    </div>
+
+                                    @*<div class="form-group">
+                                        @Html.LabelFor(model => model.CODIGO_OACI, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.TextBoxFor(model => model.CODIGO_OACI, new { @class = "form-control", placeholder = "Codigo O.A.C.I" })
+                                        </div>
+                                    </div>*@
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.TIPO, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            <select class="form-control" name="TIPO" id="tipo">
+                                                @foreach (var item in (List<string>)ViewBag.Tipos)
+                                                {
+                                                    <option value="@item" @(item == Model.TIPO ? "selected" : "")>@item.ToUpper()</option>
+                                                }
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.TITULO, new { @class = "control-label col-md-4 asterisco" })
+                                        <div class="col-md-8">
+                                            @Html.TextAreaFor(model => model.TITULO, new { @class = "form-control", placeholder = "Nombre" })
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.DESCRIPCION, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.TextAreaFor(model => model.DESCRIPCION, new { @class = "form-control", placeholder = "Descripción" })
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.INVERSION, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            <div class="input-group">
+                                                @Html.TextBoxFor(model => model.INVERSION, new { @class = "form-control", placeholder = "Monto de inversión", type = "number" })
+                                                <span class="input-group-addon">S/.</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.FECHA_INICIO, new { @class = "control-label col-md-4 asterisco" })
+                                        <div class="col-md-8">
+                                            @Html.TextBoxFor(model => model.FECHA_INICIO, "{0:dd/MM/yyyy}", new { @class = "form-control", autocomplete = "off" })
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.FECHA_FINAL, new { @class = "control-label col-md-4 asterisco" })
+                                        <div class="col-md-8">
+                                            @Html.TextBoxFor(model => model.FECHA_FINAL, "{0:dd/MM/yyyy}", new { @class = "form-control", autocomplete = "off" })
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.ID_PRIORIDAD_GANTT, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.DropDownListFor(model => model.ID_PRIORIDAD_GANTT, new SelectList(ViewBag.Prioridades, "ID_PRIORIDAD_GANTT", "DESCRIPCION"), "", new { @class = "form-control" })
+                                        </div>
+                                    </div>
+                                    <div class="form-group @(Model.ID_PRIORIDAD_GANTT == 0 ? "hidden" : "")" id="obs">
+                                        <div class="col-md-offset-4 col-md-8">
+                                            @Html.TextAreaFor(model => model.OBSERVACION, new { @class = "form-control", placeholder = "Observación" })
+                                        </div>
+                                    </div>
+                                    @if (Model.ID_PROYECTO_GANTT == 0)
+                                    {
+                                        @Html.HiddenFor(model => model.FLG_ESTADO)
+                                    }
+                                    else
+                                    {
+                                        <div class="form-group">
+                                            <div class="col-md-offset-4 col-md-8">
+                                                <div class="checkbox">
+                                                    <label>
+                                                        @Html.CheckBoxFor(model => model.FLG_ESTADO) Activo
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                        <div role="tabpanel" class="tab-pane" id="notificaciones">
+                            <div class="form-horizontal margin-top-md">
+                                <div class="row col-md-12">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.TIPO_NOTIFICACION, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            <label class="radio-inline">
+                                                <input type="radio" name="TIPO_NOTIFICACION" value="task" @(Model.TIPO_NOTIFICACION == "task" || Model.ID_PROYECTO_GANTT == 0 ? "checked" : "")> Actividad
+                                            </label>
+                                            <label class="radio-inline">
+                                                <input type="radio" name="TIPO_NOTIFICACION" value="milestone" @(Model.TIPO_NOTIFICACION == "milestone" ? "checked" : "")> Hito
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.DIAS_NOTIFICACION, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.TextBoxFor(model => model.DIAS_NOTIFICACION, new { @class = "form-control", placeholder = "N° Días", type = "number", min = "0" })
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row form-horizontal">
+                    <div class="col-md-12">
+                        <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                            <strong>No se puede grabar</strong>
+                            <ul id="ulListaError"></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+
+                @if(Model.ID_PROYECTO_GANTT != 0)
+                {
+                    <button class="btn btn-danger pull-left" data-url="" id="BtnRemove">
+                        <span class="fa fa-remove"></span> Eliminar el Proyecto
+                    </button>
+                }
+                
+                <div class="btn-group pull-right">
+                    <button type="submit" class="btn btn-primary">
+                        <span class="fa fa-save"></span> Guardar
+                    </button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">
+                        <span class="fa fa-close"></span> Cerrar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<script>
+
+    $("#BtnRemove").click(function () {
+        swal({
+            title: "Estas seguro?",
+            text: "Tu no podrás recuperar despues el proyecto eliminado",
+            icon: "warning",
+            buttons: [
+              'Cancelar',
+              'Si, Estoy seguro!'
+            ],
+            dangerMode: true,
+        }).then(function(isConfirm) {
+            if (isConfirm) {
+
+                $.ajax({
+                    type: 'POST',
+                    dataType: "json",
+                    contentType: "application/json",
+                    url: '/ProyectoChin/DeleteProyect?ID_PROYECTO_GANTT='+@Model.ID_PROYECTO_GANTT,
+                    beforeSend: function () {
+                        bloquoteObject();
+                    },
+                    success: function (data) {
+                        if (!data.rpta) {
+                            errorAddJSToast(data.errores);
+                        } else {
+                            $("#contenedor").modal('hide');
+
+                            desbloqObject();
+
+                            swal({
+                                title: 'Excelente!',
+                                text: 'El proyecto fue eliminado completamente del sistema!',
+                                icon: 'success'
+                            }).then(function() {
+                                $("#gridContainer").data('kendoGrid').dataSource.page(1);
+                                $("#gridContainer").data('kendoGrid').refresh();
+
+                            });
+                            
+                        }
+                        desbloqObject();
+                    }
+                });
+            } else {
+                swal("Cancelado", "Tu operación fue cancelada :)", "error");
+            }
+        })
+    });
+
+    
+
+</script>
+
+
+<script>
+    $(function () {
+        $("#INVERSION").autoNumeric('init', { vMin: '0.00', vMax: '9999999999999999999999999.99', aSep: '', aDec: '.' });
+
+        function startChange() {
+            var startDate = start.value(),
+            endDate = end.value();
+
+            if (startDate) {
+                startDate = new Date(startDate);
+                startDate.setDate(startDate.getDate());
+                end.min(startDate);
+            } else if (endDate) {
+                start.max(new Date(endDate));
+            } else {
+                endDate = new Date();
+                start.max(endDate);
+                end.min(endDate);
+            }
+        }
+
+        function endChange() {
+            var endDate = end.value(),
+            startDate = start.value();
+
+            if (endDate) {
+                endDate = new Date(endDate);
+                endDate.setDate(endDate.getDate());
+                start.max(endDate);
+            } else if (startDate) {
+                end.min(new Date(startDate));
+            } else {
+                endDate = new Date();
+                start.max(endDate);
+                end.min(endDate);
+            }
+        }
+
+        var start = $("#FECHA_INICIO").kendoDatePicker({
+            change: startChange
+        }).data("kendoDatePicker");
+
+        var end = $("#FECHA_FINAL").kendoDatePicker({
+            change: endChange
+        }).data("kendoDatePicker");
+
+        $("#ID_PRIORIDAD_GANTT").kendoComboBox({
+            placeholder: "[SELECCIONE]",
+            dataTextField: "text",
+            dataValueField: "value",
+            filter: "contains",
+            change: function () {
+                var cmb = this;
+                if (cmb.selectedIndex < 0) {
+                    cmb.value('');
+                }
+                if (cmb.value() == "") {
+                    $('#obs').addClass('hidden');
+                    $('#OBSERVACION').val('');
+                } else {
+                    $('#obs').removeClass('hidden');
+                }
+            },
+        });
+
+        $("#ajax-submit-p").submit(function (e) {
+            e.preventDefault();
+            if (validDatos()) {
+                $.ajax({
+                    url: '@Url.Action("SaveProyecto")',
+                    type: 'POST',
+                    data: $(this).serialize(),
+                    beforeSend: function () {
+                        bloquoteObject();
+                    },
+                    success: function (data) {
+                        if (!data.rpta) {
+                            errorAddModelo("divError", "ulListaError", data.errores);
+                        } else {
+                            $("#contenedor").modal('hide');
+                            cargarGridProyecto();
+                        }
+                        desbloqObject();
+                    }
+                }).fail(function (jqxhr, textStatus, error) {
+                    var err = textStatus + ', ' + error;
+                    console.log("Request Failed: " + err);
+                    desbloqObject();
+                });
+            }
+        });
+
+        function validDatos() {
+            $(".valError").removeClass("valError");
+            var objData = [];
+            var flg = true;
+
+            if ($("#XDEPARTAMENTO").val() == null || $("#XDEPARTAMENTO").val() == "") {
+                flg = false;
+                $('#XDEPARTAMENTO').addClass("valError");
+                objData.push({ "XDEPARTAMENTO": [{ ErrorMessage: "Debe seleccionar el departamento" }] })
+            }
+
+            if ($("#XPROVINCIA").val() == null || $("#XPROVINCIA").val() == "") {
+                flg = false;
+                $('#XPROVINCIA').addClass("valError");
+                objData.push({ "XPROVINCIA": [{ ErrorMessage: "Debe seleccionar la provincia" }] })
+            }
+
+            if ($("#XDISTRITO").val() == null || $("#XDISTRITO").val() == "") {
+                flg = false;
+                $('#XDISTRITO').addClass("valError");
+                objData.push({ "XDISTRITO": [{ ErrorMessage: "Debe seleccionar el distrito" }] })
+            }
+
+            if ($("#TITULO").val().trim() == "") {
+                flg = false;
+                objData.push({ "TITULO": [{ ErrorMessage: "Debe ingresar el proyecto" }] })
+            }
+
+            if ($("#FECHA_INICIO").data("kendoDatePicker").value() == null) {
+                flg = false;
+                $("#FECHA_INICIO").parents("span").addClass("valError");
+                objData.push({ "FECHA_INICIO": [{ ErrorMessage: "Debe ingresar una fecha de inicio valida" }] })
+            }
+
+            if ($("#FECHA_FINAL").data("kendoDatePicker").value() == null) {
+                flg = false;
+                $("#FECHA_FINAL").parents("span").addClass("valError");
+                objData.push({ "FECHA_FINAL": [{ ErrorMessage: "Debe ingresar una fecha de final valida" }] })
+            }
+
+            if ($("#ID_PRIORIDAD_GANTT").data("kendoComboBox").value() == null || $("#ID_PRIORIDAD_GANTT").data("kendoComboBox").value() == "") {
+                flg = false;
+                $('[aria-owns="ID_PRIORIDAD_GANTT_listbox"]').parents("span").addClass("valError");
+                objData.push({ "ID_PRIORIDAD_GANTT": [{ ErrorMessage: "Debe seleccionar una prioridad" }] })
+            }
+
+            
+
+            if (flg) {
+                $("#divError").hide();
+            }
+            else {
+                $("#divError").html('<strong>No se puede grabar</strong><ul id="ulListaError"></ul>');
+                errorAddJS("divError", "ulListaError", objData)
+            }
+
+            return flg;
+        }
+
+        getFiles();
+
+
+        $("#XDEPARTAMENTO").change(function () {
+            ChangeDepartamento();
+        });
+        $("#XPROVINCIA").change(function () {
+            ChangeProvincia();
+        });
+
+    });
+
+    //Change Departamento
+    function ChangeDepartamento() {
+        //alert($("#cbxDepartamento").val());
+        CargarProvincia($("#XDEPARTAMENTO").val());
+        CargarAerodromo($("#XDEPARTAMENTO").val());
+    }
+
+    //Change Provincia
+    function ChangeProvincia() {
+        CargarDistrito($("#XPROVINCIA").val());
+    }
+
+    //Cargar Datos de Provincia
+    function CargarProvincia(depart) {
+        var departamento = depart;
+        console.log(departamento);
+        var data;
+        $.ajax({
+            datatype: 'json',
+            contentType: "application/json",
+            url: '/PersonaNatural/CargarProvincia',
+            type: 'POST',
+            data: JSON.stringify({ XDEPARTAMENTO: departamento }),
+            beforeSend: function () {
+                bloquoteObject();
+            },
+            success: function (JsonResponse) {
+
+                data = JsonResponse.l_GENM_PROVINCIA;
+                console.log(data);
+                $("#XPROVINCIA").find('option').remove();
+                $('#XPROVINCIA').append($('<option>', {
+                    value: '',
+                    text: '[SELECCIONE]'
+                }));
+                $("#XDISTRITO").find('option').remove();
+                $('#XDISTRITO').append($('<option>', {
+                    value: '',
+                    text: '[SELECCIONE]'
+                }));
+                $.each(data, function (index, value) {
+                    $('#XPROVINCIA').append($('<option>', {
+                        value: value.XPROVINCIA,
+                        text: value.DESCRIPCION
+                    }));
+                });
+
+                $("#XPROVINCIA").removeAttr("disabled");
+
+                desbloqObject();
+
+            }
+        }).fail(function (jqxhr, textStatus, error) {
+            var err = textStatus + ', ' + error;
+            console.log("Request Failed: " + err);
+            desbloqObject();
+        });
+    }
+
+    //Cargar Datos del Aeródromo
+    function CargarAerodromo(depart) {
+        var departamento = depart;
+        console.log(departamento);
+        var data;
+        $.ajax({
+            datatype: 'json',
+            contentType: "application/json",
+            url: '/ProyectoChin/CargarAerodromo',
+            type: 'POST',
+            data: JSON.stringify({ XDEPARTAMENTO: departamento }),
+            beforeSend: function () {
+                bloquoteObject();
+            },
+            success: function (JsonResponse) {
+
+                data = JsonResponse.l_MAE_AERODROMO;
+                console.log(data);
+                $("#CODIGO_OACI").find('option').remove();
+                $('#CODIGO_OACI').append($('<option>', {
+                    value: '',
+                    text: '[SELECCIONE]'
+                }));
+                $.each(data, function (index, value) {
+                    $('#CODIGO_OACI').append($('<option>', {
+                        value: value.OACI,
+                        text: value.DESCRIPCION
+                    }));
+                });
+
+                $("#CODIGO_OACI").removeAttr("disabled");
+
+                desbloqObject();
+            }
+        }).fail(function (jqxhr, textStatus, error) {
+            var err = textStatus + ', ' + error;
+            console.log("Request Failed: " + err);
+            desbloqObject();
+        });
+    }
+
+    //Cargar Datos de Distrito
+    function CargarDistrito(provin) {
+        var provincia = provin;
+        var data;
+        $.ajax({
+            datatype: 'json',
+            contentType: "application/json",
+            url: '/PersonaNatural/CargarDistrito',
+            type: 'POST',
+            data: JSON.stringify({ XPROVINCIA: provincia }),
+            beforeSend: function () {
+                bloquoteObject();
+            },
+            success: function (JsonResponse) {
+                data = JsonResponse.l_GENM_DISTRITO;
+
+                $("#XDISTRITO").find('option').remove();
+                $('#XDISTRITO').append($('<option>', {
+                    value: '',
+                    text: '[SELECCIONE]'
+                }));
+                $.each(data, function (index, value) {
+                    $('#XDISTRITO').append($('<option>', {
+                        value: value.XDISTRITO,
+                        text: value.DESCRIPCION
+                    }));
+                });
+                $("#XDISTRITO").removeAttr("disabled");
+                desbloqObject();
+            }
+        }).fail(function (jqxhr, textStatus, error) {
+            var err = textStatus + ', ' + error;
+            console.log("Request Failed: " + err);
+            desbloqObject();
+        });
+    }
+
+    function getFiles() {
+        $("#gridContainerFile").html("");
+        var dataSource = new kendo.data.DataSource({
+            transport: {
+                read: {
+                    type: "POST",
+                    url: "@Url.Action("GetArchivos")",
+                    contentType: "application/json",
+                    dataType: 'json'
+                },
+                parameterMap: function (options, operation) {
+                    return JSON.stringify({
+                        id: "@Model.ID_PROYECTO_GANTT",
+                        tipo: "project",
+                        page: options.page,
+                        pageSize: options.pageSize
+                    });
+                }
+            },
+            schema: {
+                data: "data",
+                total: "total",
+                type: 'json',
+                model: {
+                    fields: {
+                        ID_ARCHIVO_GANTT: { type: "string" },
+                        IDENTIFICADOR: { type: "string" },
+                        NOMBRE: { type: "string" },
+                        DESCRIPCION: { type: "string" },
+                        TIPO: { type: "string" },
+                        FECHA_ARCHIVO: { type: "string" }
+                    }
+                }
+            },
+            pageSize: 5,
+            serverPaging: true,
+            serverFiltering: true,
+            serverSorting: true
+        });
+
+        var grid = $("#gridContainerFile").kendoGrid({
+            dataSource: dataSource,
+            scrollable: true,
+            pageable: true,
+            selectable: "single",
+            columns: [
+                {
+                    field: "ID_ARCHIVO_GANTT",
+                    title: "ID_ARCHIVO_GANTT",
+                    hidden: true
+                }, {
+                    field: "IDENTIFICADOR",
+                    title: "IDENTIFICADOR",
+                    hidden: true
+                }, {
+                    field: "FECHA_ARCHIVO",
+                    title: "FECHA",
+                    width: 90
+                }, {
+                    field: "NOMBRE",
+                    title: "NOMBRE"
+                }, {
+                    title: "<div align=center>ACCIONES</div>",
+                    template: "<div align=center> " +
+                              "<a class='btn btn-default k-grid-DescargarArchivo' data-toggle='tooltip' data-placement='bottom' title='Descargar Archivo'><span class='fa fa-cloud-download'></span></a> " +
+                              "<a class='btn btn-danger k-grid-EliminarArchivo' data-toggle='tooltip' data-placement='bottom' title='Eliminar Archivo'><span class='fa fa-trash'></span></a> " +
+                              "</div>",
+                    width: 120
+                }]
+        }).data("kendoGrid");
+
+        $("#gridContainerFile").off("click");
+
+        $("#gridContainerFile").on("click", ".k-grid-DescargarArchivo", function (e) {
+            e.preventDefault();
+            var grid = $("#gridContainerFile").data("kendoGrid");
+            var dataItem = grid.dataItem($(e.currentTarget).closest("tr"));
+
+            var url = "@Url.Action("DonwloadArchivo")?uid=" + dataItem.IDENTIFICADOR + "&filename=" + dataItem.NOMBRE;
+            window.open(url, 'Download');
+        });
+
+        $("#gridContainerFile").on("click", ".k-grid-EliminarArchivo", function (e) {
+            e.preventDefault();
+            var grid = $("#gridContainerFile").data("kendoGrid");
+            var dataItem = grid.dataItem($(e.currentTarget).closest("tr"));
+
+            var res = confirm("El item se borrará definitivamente, ¿continuar?");
+            if (res) {
+                $.ajax({
+                    url: '@Url.Action("EliminarArchivo")',
+                    type: 'POST',
+                    data: { id: dataItem.ID_ARCHIVO_GANTT },
+                    beforeSend: function () {
+                        bloquoteObject();
+                    },
+                    success: function (data) {
+                        desbloqObject();
+                        $("#gridContainerFile").data('kendoGrid').dataSource.page(1);
+                        $("#gridContainerFile").data('kendoGrid').refresh();
+                    }
+                });
+            }
+        });
+
+        fileinput();
+    }
+
+    function fileinput() {
+        var input = '<input type="file" name="fileUpload" id="fileUpload" data-show-preview="false" />';
+        $("#file").html(input);
+        $("#fileUpload").fileinput({
+            language: "es",
+            dropZoneEnabled: false,
+            maxFileSize: 51200,
+            uploadUrl: "@Url.Action("SaveArchivo")",
+            uploadExtraData: function () {
+                return {
+                    id: "@Model.ID_PROYECTO_GANTT",
+                    tipo: "project"
+                }
+            }
+        }).on("fileuploaded", function (event, data, previewId, index) {
+            fileinput();
+            $("#gridContainerFile").data('kendoGrid').dataSource.page(1);
+            $("#gridContainerFile").data('kendoGrid').refresh();
+        });
+    }
+
+
+
+</script>

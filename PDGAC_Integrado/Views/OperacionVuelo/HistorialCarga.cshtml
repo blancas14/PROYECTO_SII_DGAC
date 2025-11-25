@@ -1,0 +1,114 @@
+﻿@using Entidades;
+@model Entidades.T_GENM_OPERACION_VUELO_DRP
+
+<script src="~/Content/Scripts/Base/OperacionVuelo/js_Historial.js"></script>
+
+
+<link href="~/Content/EstiloParqueAereo.css" rel="stylesheet" />
+
+<style>
+    #ajaxDiv{
+        font-size:12.5px;
+    }
+    tr:hover {
+    background-color: #c3d8e6;
+    color: black;
+}
+</style>
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="Prueba13">
+                <strong>
+                    <text><span class="fa fa-clock-o"></span> Historial de Carga</text> 
+                </strong>
+            </h4>
+        </div>
+
+        <div class="modal-body">
+
+@using(Html.BeginForm("BusquedaHistorial"))
+        {
+
+
+            <div class="form-horizontal">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder"><strong>Filtros de Búsqueda</strong></legend>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label class="col-md-12">Razón Social</label><br>
+                                <div class="col-md-12">
+                                    @Html.DropDownList("cbxEmpresa", new SelectList(Model.l_GENM_PERSONA_JURIDICA, "XPERSONAJURIDICA", "RAZON_SOCIAL"), "", new { @class = "form-control KendoCombo", @id = "XPERSONAJURIDICA" })
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-3 col-sm-5 col-xs-5">
+                            <div class="form-group">
+                                <label class="col-md-12">Año</label><br>
+                                <div class="col-md-12">
+                                    @Html.DropDownList("cbxAnio", new SelectList(Model.l_MAE_ANO, "XANO", "DESCRIPCION"), "", new { @class = "form-control KendoCombo", @id = "XANO" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-sm-7 col-xs-7">
+                            <div class="form-group">
+                                <label class="col-md-12">Mes</label><br>
+                                <div class="col-md-12">
+                                    @Html.DropDownList("cbxMes", new SelectList(Model.l_MAE_MES, "XMES", "DESCRIPCION"), "", new { @class = "form-control KendoCombo", @id = "XMES" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-5 col-sm-12 col-xs-12">
+                            <div class="form-group">
+                                <label class="col-md-12">Tipo de Formato</label><br>
+                                <div class="col-md-12">
+                                    @Html.DropDownList("cbxFormato", new SelectList(Model.l_MAE_FORMATO_OPERACION, "XID_FORMATO_OPERACION", "DESCRIPCION"), "", new { @class = "form-control KendoCombo", @id = "XID_FORMATO_OPERACION" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-12" align="center">
+                            <button type="submit" class="btn btn-primary btn-sm">
+                                <span class="fa fa-search"></span> Aplicar Filtros
+                            </button>
+                            <button id="btnClearFilter" type="button" class="btn btn-default btn-sm">
+                                <span class="fa fa-refresh"></span> Limpiar Filtros
+                            </button>
+                        </div>
+                    </div>
+                    
+                    
+                </fieldset>
+
+                
+            </div>
+
+            <div class="col-sm-12 col-md-12">
+                <div id="divErrorHitorial" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaErrorHistorial"></ul>
+                </div>
+            </div>
+}
+
+            <p></p>
+            <div>
+                <div id="ajaxDiv"></div>
+            </div>
+
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                    <button type="button" class="btn btn-default btn-sm" data-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>

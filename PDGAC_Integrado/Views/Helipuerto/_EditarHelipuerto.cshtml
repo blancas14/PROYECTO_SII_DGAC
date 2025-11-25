@@ -1,0 +1,160 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades
+@model T_GENM_HELIPUERTO
+
+<script src="~/Content/Scripts/Base/Helipuerto/js_EditarHelipuerto.js"></script>
+
+<style>
+    .k-dropdown {
+        width: 100%;
+    }
+
+    .k-combobox {
+        width: 100%;
+    }
+</style>
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="Prueba3">
+                @if (Model.XHELIPUERTO == " ")
+                { <text>Nuevo Helipuerto</text> }
+                else
+                { <text>Editar Helipuerto</text> }
+            </h4>
+        </div>
+
+        <div class="modal-body">
+            <div class="row">
+                @Html.HiddenFor(model => model.XHELIPUERTO)
+                @Html.Hidden("txtPeru", @ViewData["XPAIS_"], new { @class = "form-control", @readonly = "readonly" })
+
+                <div class="form-horizontal">
+
+                    <div class="row col-md-12">
+                        <div class="row col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.DESCRIPCION, new { @class = "col-md-3 control-label small" })
+                                <div class="col-md-9">
+                                    @Html.TextBoxFor(model => model.DESCRIPCION, new { @class = "form-control input-sm", placeholder = "Descripción Helipuerto" })
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.OACI, new { @class = "col-md-3 control-label small" })
+                                <div class="col-md-9">
+                                    @Html.TextBoxFor(model => model.OACI, new { @class = "form-control input-sm", placeholder = "Código OACI" })
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="row col-md-12">
+                        <div class="row col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.IATA, new { @class = "col-md-3 control-label small" })
+                                <div class="col-md-9">
+                                    @Html.TextBoxFor(model => model.IATA, new { @class = "form-control input-sm", placeholder = "Código IATA" })
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.XPAIS, new { @class = "col-md-3 control-label small" })
+                                <div class="col-md-9">
+                                    @Html.DropDownListFor(model => model.XPAIS
+                                  , new SelectList((List<T_GENM_PAIS>)ViewBag.ListaPais, "XPAIS", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control input-sm selectpicker" })
+
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="row col-md-12">
+
+                        <div class="row col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.XCIUDAD, new { @class = "col-md-3 control-label small" })
+                                <div class="col-md-9">
+                                    @Html.DropDownListFor(model => model.XCIUDAD
+                                  , new SelectList((List<T_GENM_CIUDAD>)ViewBag.ListaCiudad, "XCIUDAD", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control input-sm selectpicker" })
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row col-md-6" id="DivDepartamento">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.XDEPARTAMENTO, new { @class = "col-md-3 control-label small" })
+                                <div class="col-md-9">
+                                    @Html.DropDownListFor(model => model.XDEPARTAMENTO
+                                           , new SelectList(ViewBag.ListaDepartamento, "XDEPARTAMENTO", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control input-sm selectpicker" })
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row col-md-12">
+                        <div class="row col-md-6" id="DivProvincia">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.XPROVINCIA, new { @class = "col-md-3 control-label small" })
+                                <div class="col-md-9">
+                                    @Html.DropDownListFor(model => model.XPROVINCIA
+                                           , new SelectList(ViewBag.ListaProvincia, "XPROVINCIA", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control input-sm selectpicker" })
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row col-md-6" id="DivDistrito">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.XDISTRITO, new { @class = "col-md-3 control-label small" })
+                                <div class="col-md-9">
+                                    @Html.DropDownListFor(model => model.XDISTRITO
+                                                    , new SelectList(ViewBag.ListaDistrito, "XDISTRITO", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control input-sm selectpicker" })
+
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="row col-md-12">
+                        <div class="col-sm-6 col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.FLG_ESTADO, new { @class = "col-md-3 control-label small" })
+                                <div class="col-xs-8">
+                                    @Html.CheckBoxFor(model => model.FLG_ESTADO)
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-6 col-md-6">
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="col-sm-12 col-md-12">
+                    <div id="divErrorHelipuerto" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaErrorHelipuerto"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button type="button" class="btn btn-primary btn-sm" id="btnRegistrarHelipuerto">Guardar</button>
+                <button type="button" class="btn btn-default btn-sm" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>

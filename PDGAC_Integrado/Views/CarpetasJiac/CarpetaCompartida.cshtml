@@ -1,0 +1,116 @@
+﻿@using Entidades;
+@model Entidades.T_GEND_CARPETA_COMPARTIDA
+
+@Html.HiddenFor(model => model.XID_CARPETA_DGAC, new { id = "XID_CARPETA_DGAC" })
+
+<script src="~/Content/Scripts/Base/CarpetasJiac/js_CarpetaCompartida.js"></script>
+
+<style>
+    .legenda2 {
+        padding: 0;
+        color: #337ab7;
+        border-bottom: #337ab7 2px solid;
+        margin-bottom: 20px;
+        font-size: 14px;
+    }
+
+    thead th {
+        font-weight: bold !important;
+        text-align: center !important;
+    }
+
+    tr:hover {
+        color: black;
+        font-weight: bold;
+        font-style: oblique;
+    }
+</style>
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="Prueba13">
+                <strong>
+                    @ViewBag.Cabecera
+                </strong>
+            </h4>
+        </div>
+
+        <div class="modal-body">
+
+
+            <div class="form-horizontal">
+
+                <fieldset>
+                    <legend class="legenda2"><i class="fa fa-user"></i> <strong>Invitar a colaboradores a esta carpeta (Realice la búsqueda por Apellidos)</strong></legend>
+                    <div class="row">
+
+                        <div class="col-sm-12">
+                            <div class="form-group">
+                                <div class="col-sm-9 col-md-9">
+                                    @Html.TextBoxFor(model => model.FULLNAME_PERSONA_NATURAL, new { @class = "form-control", placeholder = "Escribir Apellidos", autocomplete = "off" })
+                                </div>
+                                <div class="col-sm-3 col-md-3">
+                                    <button type="button" id="addColaborador" class="btn btn-primary">
+                                        <span class="glyphicon glyphicon-plus"></span>&nbsp;&nbsp;Agregar
+                                    </button>
+                                </div>
+                            </div>
+
+                            <input type="hidden" id="txtIdPersonaNatural" name="txtIdPersonaNatural">
+                            <input type="hidden" id="txtNombres" name="txtNombres">
+                            <input type="hidden" id="txtLogin" name="txtLogin">
+
+                        </div>
+
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="form-group">
+                                <label class="col-sm-12 col-md-12 control-label" for="MENSAJEX" style="text-align:left;">Seleccione los permisos</label>
+                                @foreach (var item in Model.l_T_MAE_PERMISO_CARPETA)
+                                {
+                                    <div class="checkbox col-sm-4">
+                                        <label>
+                                            <input type="checkbox" id="chkPermiso[]" name="chkPermiso[]" value="@item.ID_PERMISO_CARPETA"> @item.DESCRIPCION  <a class='@item.CLASE'><span class="@item.ICONO"></span></a>
+                                        </label>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div id="gridCompartidos">
+                            </div>
+                            <p></p>
+                        </div>
+                    </div>
+
+                </fieldset>
+
+
+                <div class="row">
+                    <div class="col-sm-12 col-md-12">
+                        <div id="divErrorColaborador" class="alert alert-warning alert-dismissible" style="display: none">
+                            <strong>No se puede grabar</strong>
+                            <ul id="ulListaErrorColaborador"></ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                @*<button type="button" id="GuardarCompartido" class="btn btn-primary"><span class="glyphicon glyphicon-share"></span>&nbsp;Compartir Carpeta</button>*@
+                <button type="button" class="btn btn-default" data-dismiss="modal"><span class="glyphicon glyphicon-ban-circle"></span>&nbsp;Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>

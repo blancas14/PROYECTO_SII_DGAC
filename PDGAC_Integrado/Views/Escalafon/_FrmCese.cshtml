@@ -1,0 +1,133 @@
+﻿@using Entidades;
+@model Entidades.T_GENM_TRABAJADOR
+
+<div class="modal-dialog">
+    <div class="modal-content">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="Prueba13">
+                <strong>
+                    <text>Cese de Actividades</text>
+                </strong>
+            </h4>
+        </div>
+        @using (Html.BeginForm("CESE_ACTIVIDADES"))
+        {
+        <div class="modal-body">
+            <div class="form-horizontal">
+                
+                    @Html.HiddenFor(model => model.XID_PERSONA_NATURAL, new { id = "XID_PERSONA_NATURAL" })
+                    @Html.HiddenFor(model => model.XID_TRABAJADOR, new { id = "XID_TRABAJADOR" })
+
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder"><strong>Datos Generales:</strong></legend>
+
+                        @if (Model.o_GENM_CONTRATO_TRABAJADOR.FLG_CESE_CONTRATO)
+                        {
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="col-md-4 asterisco">Fecha de Cese</label>
+                                    <div class="col-md-8">
+                                        @Html.DisplayFor(model=>model.o_GENM_CONTRATO_TRABAJADOR.FECHA_CESE)
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="col-md-4 asterisco">Observación</label>
+                                    <div class="col-md-8">
+                                        @Html.DisplayFor(model => model.o_GENM_CONTRATO_TRABAJADOR.OBSERVACION_CESE)
+                                        <span id="chars"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="col-md-4 asterisco">Fecha de Cese</label>
+                                    <div class="col-md-8">
+                                        @Html.TextBoxFor(model => model.FEC_CESE)
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="col-md-4 asterisco">Observación</label>
+                                    <div class="col-md-8">
+                                        @Html.TextAreaFor(model => model.OBSERVACION, new { @rows = "3", @class = "form-control", @maxlength = "350" })
+                                        <span id="chars"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+
+                        
+                    </fieldset>
+
+            </div>
+            <div class="row form-horizontal">
+                <div class="col-sm-12 col-md-12">
+                    <div id="divErrorCese" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaErrorCese"></ul>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+        <div class="modal-footer">
+            @if (!Model.o_GENM_CONTRATO_TRABAJADOR.FLG_CESE_CONTRATO)
+            {
+                <button type="submit" class="btn btn-primary" id="btn_Cesar">Grabar</button>
+            }            
+            <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+        </div>
+      }
+    </div>
+</div>
+
+<script>
+    $(function (e) {
+        $("#FEC_CESE").kendoDatePicker();
+
+        var maxLength = 350;
+        $('#OBSERVACION').keyup(function () {
+            var length = $(this).val().length;
+            var length = maxLength - length;
+            $('#chars').text(length + ' caracteres restantes');
+        });
+
+
+        $("#CESE_ACTIVIDADES").submit(function (e) {
+            $(".valError").removeClass("valError");
+            var formData = new FormData(document.getElementById("CESE_ACTIVIDADES"));
+            formData.append("XID_CONTRATO_TRABAJADOR", $("#XID_CONTRATO_TRABAJADOR").val());
+
+
+            e.preventDefault();
+
+            $.ajax({
+                type: 'POST',
+                url: "/Escalafon/SaveCeseContrato",
+                data: formData,
+                dataType: "json",
+                contentType: false,
+                processData: false,
+                beforeSend: function () {
+                    bloquoteObject();
+                },
+                success: function (data) {
+                    if (!data.rpta) {
+                        errorAddModelo("divErrorCese", "ulListaErrorCese", data.errores);
+                        //bootbox.alert("<div class='row'><div class='col-md-12'><strong>SII-DGAC</strong><hr>" + $("#divErrorLaboral").html() + "</div></div>");
+                    } else {
+                        $(location).attr("href", data.url);
+                    }
+                    desbloqObject();
+                }
+            });
+        });
+    });
+</script>

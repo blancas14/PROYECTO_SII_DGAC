@@ -1,0 +1,274 @@
+﻿@using Entidades.Helpers;
+@using Entidades
+@model T_GENM_INSPECCION_LISTA_DSA
+
+<div class="row">
+
+    <div class="col-sm-4">
+        <div class="form-group">
+            <label class="col-sm-4 control-label asterisco">Lugar Inspección:</label>
+            <div class="col-sm-8">
+                <select name="ID_TIPO_LUGAR" id="ID_TIPO_LUGAR" class="form-control">
+                    <option value=""></option>
+                    @foreach (var item in @Model.T_MAE_TIPO_LUGAR_DS)
+                    {
+                        if (item.ID_TIPO_LUGAR_DS == @Model.ID_TIPO_LUGAR)
+                        {
+                            <option value="@item.ID_TIPO_LUGAR_DS" selected="selected">@item.DESCRIPCION</option>
+                        }
+                        else
+                        {
+                            <option value="@item.ID_TIPO_LUGAR_DS">@item.DESCRIPCION</option>
+
+                        }
+                    }
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <div class="optOrdenInspeccion" id="optAerodromoOrdenInspeccion" style="display: none">
+        <div class="col-sm-4">
+            <div class="form-group">
+                <label class="col-sm-3 control-label asterisco">Aeródromo:</label>
+                <div class="col-sm-9">
+                    <select name="ID_AERODROMO_INICIO" id="ID_AERODROMO_INICIO" class="form-control">
+                        <option value=""></option>
+                        @foreach (var item in @Model.T_MAE_AERODROMO)
+                        {
+                            if (item.ID_AERODROMO == @Model.ID_AERODROMO_INICIO)
+                            {
+                                <option value="@item.ID_AERODROMO" selected="selected">@item.DESCRIPCION</option>
+                            }
+                            else
+                            {
+                                <option value="@item.ID_AERODROMO">@item.DESCRIPCION</option>
+                            }
+
+                        }
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="optOrdenInspeccion" id="optHelipuertoOrdenInspeccion" style="display: none">
+        <div class="col-sm-4">
+            <div class="form-group">
+                <label class="col-sm-3 control-label asterisco">Helipuerto:</label>
+                <div class="col-sm-9">
+                    <select name="ID_HELIPUERTO_INICIO" id="ID_HELIPUERTO_INICIO" class="form-control">
+                        <option value=""></option>
+                        @foreach (var item in @Model.T_GENM_HELIPUERTO)
+                        {
+                            if (item.ID_HELIPUERTO == @Model.ID_HELIPUERTO_INICIO)
+                            {
+                                <option value="@item.ID_HELIPUERTO" selected="selected">@item.DESCRIPCION</option>
+                            }
+                            else
+                            {
+                                <option value="@item.ID_HELIPUERTO">@item.DESCRIPCION</option>
+                            }
+
+                        }
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="optOrdenInspeccion" id="optLugarCiudad" style="display: none">
+        <div class="col-sm-4">
+            <div class="form-group">
+                <label class="col-sm-3 control-label">Ciudad:</label>
+                <div class="col-sm-9">
+                    <p class="form-control-static">
+                        <span>@Html.DisplayFor(model => model.o_T_GEND_ACTIVIDAD_DS.DESC_CIUDAD, new { })</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="optOrdenInspeccion" id="optPaisCiudad" style="display: none">
+        <div class="col-sm-4">
+            <div class="form-group">
+                <label class="col-sm-3 control-label asterisco">País:</label>
+                <div class="col-sm-9">
+                    <select name="XPAIS" id="XPAIS" class="form-control">
+                        <option value=""></option>
+                        @foreach (var item in @Model.T_GENM_PAIS)
+                        {
+                            if (item.XPAIS == @Model.XID_PAIS)
+                            {
+                                <option value="@item.XPAIS" selected="selected">@item.DESCRIPCION</option>
+                            }
+                            else
+                            {
+                                <option value="@item.XPAIS">@item.DESCRIPCION</option>
+                            }
+
+                        }
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        @if (DataUtil.NullString(Model.XID_INSPECCION_LISTA_DSA).Trim().Equals(string.Empty))
+        {
+
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <label class="col-sm-3 control-label asterisco">Ciudad:</label>
+                    <div class="col-sm-9">
+                        <select name="XCIUDAD" id="XCIUDAD" class="form-control">
+                            <option value=""></option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+        }
+        else
+        {
+
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <label class="col-sm-3 control-label asterisco">Ciudad:</label>
+                    <div class="col-sm-9">
+                        <select name="XCIUDAD" id="XCIUDAD" class="form-control">
+                            <option value=""></option>
+                            @foreach (var item in @Model.T_GENM_CIUDAD)
+                            {
+                                if (item.XCIUDAD == @Model.XID_LUGAR_CIUDAD)
+                                {
+                                    <option value="@item.XCIUDAD" selected="selected">@item.DESCRIPCION</option>
+                                }
+                                else
+                                {
+                                    <option value="@item.XCIUDAD">@item.DESCRIPCION</option>
+                                }
+
+                            }
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+        }
+
+
+    </div>
+
+    <div class="optOrdenInspeccion" id="optUbigeoNacionalOrdenInspeccion" style="display: none">
+        <div class="col-sm-4">
+            <div class="form-group">
+                <label class="col-sm-3 control-label asterisco">Departamento:</label>
+                <div class="col-sm-9">
+                    <select name="XDEPARTAMENTO" id="XDEPARTAMENTO" class="form-control">
+                        <option value=""></option>
+                        @foreach (var item in @Model.T_GENM_DEPARTAMENTO)
+                        {
+                            if (item.XDEPARTAMENTO == @Model.XDEPARTAMENTO)
+                            {
+                                <option value="@item.XDEPARTAMENTO" selected="selected">@item.DESCRIPCION</option>
+                            }
+                            else
+                            {
+                                <option value="@item.XDEPARTAMENTO">@item.DESCRIPCION</option>
+                            }
+
+                        }
+                    </select>
+                </div>
+            </div>
+        </div>
+        @if (DataUtil.NullString(Model.XID_INSPECCION_LISTA_DSA).Trim().Equals(string.Empty))
+        {
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <label class="col-sm-4 control-label asterisco">Provincia:</label>
+                    <div class="col-sm-8">
+                        <select name="XPROVINCIA" id="XPROVINCIA" class="form-control">
+                            <option value=""></option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        }
+        else
+        {
+
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <label class="col-sm-4 control-label asterisco">Provincia:</label>
+                    <div class="col-sm-8">
+                        <select name="XPROVINCIA" id="XPROVINCIA" class="form-control">
+                            <option value=""></option>
+                            @foreach (var item in @Model.T_GENM_PROVINCIA)
+                            {
+                                if (item.XPROVINCIA == @Model.XPROVINCIA)
+                                {
+                                    <option value="@item.XPROVINCIA" selected="selected">@item.DESCRIPCION</option>
+                                }
+                                else
+                                {
+                                    <option value="@item.XPROVINCIA">@item.DESCRIPCION</option>
+                                }
+
+                            }
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+        }
+
+
+    </div>
+
+
+</div>
+
+<div class="row optOrdenInspeccion" id="optUbigeoNacionalOrdenInspeccion2" style="display: none">
+
+    @if (DataUtil.NullString(Model.XID_INSPECCION_LISTA_DSA).Trim().Equals(string.Empty))
+    {
+        <div class="col-sm-4">
+            <div class="form-group">
+                <label class="col-sm-4 control-label asterisco">Distrito:</label>
+                <div class="col-sm-8">
+                    <select name="XDISTRITO" id="XDISTRITO" class="form-control">
+                        <option value=""></option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="col-sm-4">
+            <div class="form-group">
+                <label class="col-sm-4 control-label asterisco">Distrito:</label>
+                <div class="col-sm-8">
+                    <select name="XDISTRITO" id="XDISTRITO" class="form-control">
+                        <option value=""></option>
+                        @foreach (var item in @Model.T_GENM_DISTRITO)
+                        {
+                            if (item.XDISTRITO == @Model.XDISTRITO)
+                            {
+                                <option value="@item.XDISTRITO" selected="selected">@item.DESCRIPCION</option>
+                            }
+                            else
+                            {
+                                <option value="@item.XDISTRITO">@item.DESCRIPCION</option>
+                            }
+
+                        }
+                    </select>
+                </div>
+            </div>
+        </div>
+    }
+
+</div>

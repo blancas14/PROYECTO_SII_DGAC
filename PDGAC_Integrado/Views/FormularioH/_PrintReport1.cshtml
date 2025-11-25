@@ -1,0 +1,81 @@
+﻿@using Entidades;
+@model Entidades.T_GENM_AERONAVE_PA
+
+@Html.HiddenFor(model => model.XID_SITUACION, new { id = "XID_SITUACION_PA" })
+@Html.HiddenFor(model => model.XANO, new { id = "XANO_PA" })
+@Html.HiddenFor(model => model.XMES, new { id = "XMES_PA" })
+
+<div class="modal-dialog modal-dialog-reporte">
+    <div class="modal-content modal-content-reporte">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title modal-title-reporte">
+                <strong>
+                    Formato H - Parte 1
+                </strong>
+            </h4>
+        </div>
+        <div class="modal-body modal-body-reporte">
+            <div class="panel-body col-md-12" id="div_Wait">
+            </div>
+            <div id="div_PrintAeronave">
+            </div>
+            <div class="col-sm-12 col-md-12">
+                <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaError"></ul>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer modal-footer-reporte">
+            <div class="btn-group">
+                <button type="button" class="btn btn-default" data-dismiss="modal"><strong>CERRAR</strong></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+
+    $(document).ready(function () {
+        PrintReport();
+    });
+
+    function PrintReport() {
+        $.ajax({
+            datatype: 'json',
+            contentType: "application/json",
+            url: '/FormularioH/VerReporteOACI_1',
+            type: 'POST',
+            data: JSON.stringify({
+                Id_Situacion: $("#XID_SITUACION_PA").val(),
+                Id_Ano: $("#XANO_PA").val(),
+                Id_Mes: $("#XMES_PA").val()
+            }),
+            beforeSend: function () {
+                bloquoteObject();
+                $("#div_Wait").html("<h5><strong>PROCESANDO...</strong></h5>");
+            },
+            success: function (data) {
+                $("#div_Wait").html("");
+                $("#div_Wait").hide();
+                //console.log(data);
+                if (!data.rpta) {
+                    $("#ulListaError").html(data.message);
+                    desbloqObject();
+                } else {
+
+                    ViewReportPDF('div_PrintAeronave', data.beReporte);
+                    desbloqObject();
+                }
+
+                desbloqObject();
+
+            }
+        }).fail(function (jqxhr, textStatus, error) {
+            var err = textStatus + ', ' + error;
+            //console.log("Request Failed: " + err);
+            desbloqObject();
+        });
+    }
+</script>

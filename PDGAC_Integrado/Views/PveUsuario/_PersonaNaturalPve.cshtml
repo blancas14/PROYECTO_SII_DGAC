@@ -1,0 +1,219 @@
+﻿@model Entidades.T_GENM_PERSONA_NATURAL_PVE
+
+<script src="~/Content/Scripts/Base/PveUsuario/js_PersonaNaturalPve.js" type="text/javascript"></script>
+
+@using (Html.BeginForm("frmSavePersonaNaturalPve"))
+{
+    @Html.HiddenFor(m => m.XID_PERSONA_NATURAL_PVE)
+    @Html.HiddenFor(m => m.FLG_REMOVER_FOTOGRAFIA)
+    @Html.HiddenFor(m => m.URL_FOTOGRAFIA)
+
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header-primary" style="cursor:pointer;">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                <h4 class="modal-title">
+                    <strong>
+                        @if (String.IsNullOrEmpty(Model.XID_PERSONA_NATURAL_PVE))
+                        {
+                            <text>Nuevo Usuario</text>
+                        }
+                        else
+                        {
+                            <text>Editar Usuario</text>
+                        }
+                    </strong>
+                </h4>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <fieldset class="dhhBorder">
+                            <legend class="dhhBorder"><strong>Acceso al Sistema</strong></legend>
+                            <div class="form-horizontal">
+                                <div class="form-group">
+                                    <label for="USERNAME" class="col-md-3 control-label">Usuario</label>
+                                    <div class="col-md-9">
+                                        @if (String.IsNullOrEmpty(Model.XID_PERSONA_NATURAL_PVE))
+                                        {
+                                            <p class="form-control-static">U@(DateTime.Now.ToString("yyyy"))????</p>
+                                        }
+                                        else
+                                        {
+                                            <p class="form-control-static">@Html.DisplayFor(m => m.USERNAME)</p>
+                                        }
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="PASSWORD" class="col-md-3 control-label">Contraseña</label>
+                                    <div class="col-md-9">
+                                        <p class="form-control-static">********</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                    <div class="col-md-6">
+                        <fieldset class="dhhBorder">
+                            <legend class="dhhBorder"><strong>Fotografía</strong></legend>
+                            <div class="form-horizontal">
+                                <div class="form-group">
+                                    <label for="XURL_FOTOGRAFIA" class="col-md-3 control-label">Fotografía</label>
+                                    <div class="col-md-9">
+                                        <p class="form-control-static">
+                                            @Html.TextBoxFor(m => m.XURL_FOTOGRAFIA, new { @type = "file", accept = "image/gif, image/jpeg, image/png" })
+                                        </p>
+                                        <div class="holder" style="display: none;">
+                                            <img src="#" alt="" id="imgPreview" class="img-thumbnail avatar" />
+                                            <button type="button" id="btnRemoveFotografiaPersonaNaturalPve" class="btn btn-default" title="Remover Fotografía"><i class="fa fa-close"></i></button>
+                                        </div>
+                                        @if (Model.FLG_FOTOGRAFIA)
+                                        {
+                                            <div id="FLG_FOTOGRAFIA">
+                                                <img src="@Url.Action("DownloadFotografia", new { XID_PERSONA_NATURAL_PVE = Model.XID_PERSONA_NATURAL_PVE, v = DateTime.Now.Ticks })" alt="@Model.NUMERO_DOCUMENTO" class="img-thumbnail avatar" />
+                                                <a href="@Url.Action("DownloadFotografia", new { XID_PERSONA_NATURAL_PVE = Model.XID_PERSONA_NATURAL_PVE })" target="_blank" class="btn btn-primary" title="Descargar Fotografía"><i class="fa fa-file-image-o"></i></a>
+                                                <button type="button" id="btnDeleteFotografiaPersonaNaturalPve" class="btn btn-danger" title="Eliminar Fotografía"><i class="fa fa-remove"></i></button>
+                                            </div>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder"><strong>Datos Generales</strong></legend>
+                    <div class="form-horizontal">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="XID_TIPO_DOCUMENTO" class="col-md-3 control-label asterisco">Tipo de Documento</label>
+                                    <div class="col-md-9">
+                                        @Html.DropDownListFor(m => m.XID_TIPO_DOCUMENTO, new SelectList(ViewBag.SelTipoDocumento, "XTIPODOCUMENTO", "DESCRIPCION"), "-- SELECCIONE --", new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="NUMERO_DOCUMENTO" class="col-md-3 control-label asterisco">Numero de Documento</label>
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(m => m.NUMERO_DOCUMENTO, new { @class = "form-control", placeholder = "NUMERO DE DOCUMENTO", maxlength = "15" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="APELLIDO_PATERNO" class="col-md-3 control-label asterisco">Apellido Paterno</label>
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(m => m.APELLIDO_PATERNO, new { @class = "form-control input-val-name", placeholder = "APELLIDO PATERNO", maxlength = "200" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="APELLIDO_MATERNO" class="col-md-3 control-label">Apellido Materno</label>
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(m => m.APELLIDO_MATERNO, new { @class = "form-control input-val-name", placeholder = "APELLIDO MATERNO", maxlength = "200" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="NOMBRES" class="col-md-3 control-label asterisco">Nombres</label>
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(m => m.NOMBRES, new { @class = "form-control input-val-name", placeholder = "NOMBRES", maxlength = "200" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="FECHA_NACIMIENTO" class="col-md-3 control-label">Fecha Nacimiento</label>
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(m => m.FECHA_NACIMIENTO, new { @class = "form-control", placeholder = "FECHA NACIMIENTO", maxlength = "10" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="XID_PAIS" class="col-md-3 control-label">País</label>
+                                    <div class="col-md-9">
+                                        @Html.DropDownListFor(m => m.XID_PAIS, new SelectList(ViewBag.SelPais, "XPAIS", "DESCRIPCION"), "-- SELECCIONE --", new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="DIRECCION" class="col-md-3 control-label">Dirección</label>
+                                    <div class="col-md-9">
+                                        @Html.TextAreaFor(m => m.DIRECCION, new { @class = "form-control", placeholder = "DIRECCIÓN", rows = "3", maxlength = "500" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="TELEFONO" class="col-md-3 control-label">Teléfono</label>
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(m => m.TELEFONO, new { @class = "form-control", placeholder = "TELÉFONO", maxlength = "15" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="CORREO" class="col-md-3 control-label asterisco">E-Mail</label>
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(m => m.CORREO, new { @class = "form-control text-none input-val-email", placeholder = "CORREO", maxlength = "100" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="XID_PERSONA_JURIDICA" class="col-md-3 control-label">Empresa / Escuela</label>
+                                    <div class="col-md-9">
+                                        @Html.DropDownListFor(m => m.XID_PERSONA_JURIDICA, new SelectList(ViewBag.SelPersonaJuridica, "XPERSONAJURIDICA", "RAZON_SOCIAL"), "-- SELECCIONE --", new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        @if (String.IsNullOrEmpty(Model.XID_PERSONA_NATURAL_PVE))
+                        {
+                            @Html.HiddenFor(m => m.FLG_ESTADO)
+                        }
+                        else
+                        {
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="FLG_ESTADO" class="col-md-3 control-label">Estado</label>
+                                        <div class="col-md-9">
+                                            @Html.CheckBoxFor(m => m.FLG_ESTADO, true) Activo
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </fieldset>
+                <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaError"></ul>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="submit" class="btn btn-primary">Guardar</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+}

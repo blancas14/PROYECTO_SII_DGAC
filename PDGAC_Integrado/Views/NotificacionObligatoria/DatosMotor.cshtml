@@ -1,0 +1,114 @@
+﻿@model Entidades.T_GENM_DATOS_MOTOR_NO
+
+<div class="form-horizontal">
+    @Html.HiddenFor(model => model.XID_DATOS_MOTOR_NO, new { @class = "form-control", @disabled = "disabled" })
+    <fieldset>
+        <legend class="legenda2 fuente"><strong>Datos del Motor</strong></legend>
+
+        <div id="MotoresToolbar">
+            <button type="button" id="addMotorAeronave" class="btn btn-primary addMotorAeronave"><i class="fa fa fa-plus"></i> Agregar Motor </button>
+        </div>
+        <p></p>
+        <div id="gridDataMotores" class="table-responsive">
+            <table class='table table-striped table-bordered table-hover table-condensed fuente' id='tblMotor'>
+                <tr>
+                    <th colspan='5' style='text-align: center;'>MOTOR</th>
+                    <th colspan='3' style='text-align: center;'>TSN</th>
+                    <th colspan='3' style='text-align: center;'>TSO</th>
+                    <th rowspan='2' style='text-align: center;'>Acciones</th>
+                </tr>
+                <tr>
+                    <th style='text-align: center;display:none;'>XID_MOTOR</th>
+                    <th style='text-align: center;'>Item</th>
+                    <th style='text-align: center;'>Posición</th>
+                    <th style='text-align: center;'>Número Serie</th>
+                    <th style='text-align: center;min-width: 200px;'>Fabricante</th>
+                    <th style='text-align: center;min-width: 200px;'>Modelo</th>
+                    <th style='text-align: center;'>Hora</th>
+                    <th style='text-align: center;'>Minuto</th>
+                    <th style='text-align: center;'>Ciclo</th>
+                    <th style='text-align: center;'>Hora</th>
+                    <th style='text-align: center;'>Minuto</th>
+                    <th style='text-align: center;'>Ciclo</th>
+                </tr>
+                @{
+                    var cont = 0;
+                }
+
+                @foreach (var objMotor in Model.l_T_GENM_DATOS_MOTOR_NO)
+                {
+                    cont = cont + 1;
+                    <tr class='recorrerfila' id='filaMotor_@cont' identificador='@cont'>
+                        <td style='display:none;'>
+                            <input type='text' class='form-control' id='XID_DATOS_MOTOR_NO_@cont' name='XID_DATOS_MOTOR_NO_@cont' value='@objMotor.XID_DATOS_MOTOR_NO' />
+                        </td>
+                        <td style='text-align: center;'>
+                            @cont
+                        </td>
+                        <td>
+                            <select class='form-control micomboposmot sltchangeposmot_@cont' id='ID_POSICION_MOTOR_@cont' name='ID_POSICION_MOTOR_@cont'>
+                                <option value='0'></option>
+                                @foreach (var objPosicion in Model.l_T_GEND_POSICION_MOTOR_PA)
+                                {
+                                    if (objMotor.ID_POSICION_MOTOR_PA == objPosicion.ID_POSICION_MOTOR_PA)
+                                    {
+                                        <option value='@objPosicion.ID_POSICION_MOTOR_PA' selected='selected'>
+                                            @objPosicion.DESCRIPCION_POSICION
+                                        </option>
+                                    }
+                                    else
+                                    {
+                                        <option value='@objPosicion.ID_POSICION_MOTOR_PA'>
+                                            @objPosicion.DESCRIPCION_POSICION
+                                        </option>
+                                    }
+                                }
+                            </select>
+                        </td>
+                        <td>
+                            <input type='text' class='form-control' id='NUMERO_SERIE_MOTOR_@cont' name='NUMERO_SERIE_MOTOR_@cont' value='@objMotor.NUMERO_SERIE' />
+                        </td>
+                        <td>
+                            <input type='text' class='form-control' id='DESC_FABRICANTE_MOT_@cont' name='DESC_FABRICANTE_MOT_@cont' value='@objMotor.DESC_FABRICANTE_MOT' />
+                        </td>
+                        <td>
+                            <input type='text' class='form-control' id='DESC_MODELO_MOT_@cont' name='DESC_MODELO_MOT_@cont' value='@objMotor.DESC_MODELO_MOT' />
+                        </td>
+                        <td>
+                            <input type='text' class='form-control clshora' id='TSN_HORA_MOTOR_@cont' name='TSN_HORA_MOTOR_@cont' value='@objMotor.TSN_HORA' />
+                        </td>
+                        <td>
+                            <input type='text' class='form-control clsminuto' id='TSN_MINUTO_MOTOR_@cont' name='TSN_MINUTO_MOTOR_@cont' value='@objMotor.TSN_MINUTO' />
+                        </td>
+                        <td>
+                            <input type='text' class='form-control clsciclo' id='TSN_CICLO_MOTOR_@cont' name='TSN_CICLO_MOTOR_@cont' value='@objMotor.TSN_CICLOS' />
+                        </td>
+                        <td>
+                            <input type='text' class='form-control clshora' id='TSO_HORA_MOTOR_@cont' name='TSO_HORA_MOTOR_@cont' value='@objMotor.TSO_HORA' />
+                        </td>
+                        <td>
+                            <input type='text' class='form-control clsminuto' id='TSO_MINUTO_MOTOR_@cont' name='TSO_MINUTO_MOTOR_@cont' value='@objMotor.TSO_MINUTO' />
+                        </td>
+                        <td>
+                            <input type='text' class='form-control clsciclo' id='TSO_CICLO_MOTOR_@cont' name='TSO_CICLO_MOTOR_@cont' value='@objMotor.TSO_CICLOS' />
+                        </td>
+                        <td>
+                            <button type='button' id='btnEliminar' class='btn btn-default btn-xs' data-toggle='tooltip' data-placement='top' title='Eliminar Registro' onclick='eliminarfilaMotor(@cont)'> <span class='glyphicon glyphicon-trash'></span></button>
+                        </td>
+                    </tr>
+                }
+
+            </table>
+        </div>
+        <br />
+        <div>
+            <div id="divErrorTabMotor" class="alert alert-warning alert-dismissible fuente" style="display: none">
+                <strong>No se puede grabar</strong>
+                <ul id="ulListaErrorTabMotor"></ul>
+            </div>
+        </div>
+
+
+    </fieldset>
+        
+</div>

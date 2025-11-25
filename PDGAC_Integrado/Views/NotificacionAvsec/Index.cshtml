@@ -1,0 +1,110 @@
+﻿@using Entidades;
+@model Entidades.T_GENM_ARCHIVO_EXTRANET
+@{
+    ViewBag.Title = "Index";
+}
+
+<style>
+    .k-combobox {
+        width: 100%;
+    }
+
+    .tableContent td {
+        padding: 3px;
+    }
+
+    .tr_hover:hover {
+        background: #E6E6E6;
+    }
+
+    .tablesize {
+        font-family: "Arial";
+        font-size: 2px;
+    }
+</style>
+
+
+<link href="~/Content/EstiloLicencia.css" rel="stylesheet" />
+<script src="~/Content/Scripts/Base/NotificacionAvsec/js_Index.js"></script>
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            <i class="fa fa-tasks fa"></i>
+            Seguimiento de Usuarios Extranet
+        </h3>
+    </div>
+    <div class="panel-body">
+        <div class="form-horizontal">
+            <fieldset class="dhhBorder">
+                <legend class="dhhBorder"><strong>Criterios de Búsqueda</strong></legend>
+                <div class="row">
+
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label class="control-label col-sm-4">Empresa:</label>
+                            <div class="col-sm-8">
+                                @Html.ListBoxFor(model => model.XPERSONA_JURIDICA, new MultiSelectList(Model.T_Genm_Persona_Jurica, "ID_PERSONA_JURIDICA", "RAZON_SOCIAL"), new { @class = "form-control" })
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label class="control-label col-sm-4">Usuarios:</label>
+                            <div class="col-sm-8">
+                                @Html.ListBoxFor(model => model.XUSUARIO, new MultiSelectList(Model.T_Genm_Usuario, "XUSUARIO", "LOGIN"), new { @class = "form-control" })
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="row">
+
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label class="control-label col-sm-4">Tipo:</label>
+                            <div class="col-md-8">
+                                <select name="TIPOREPORTE" id="TIPOREPORTE" class="form-control">
+                                    <option value=""></option>
+                                    <option value="1">DENTRO DE FECHA</option>
+                                    <option value="2" selected="selected">FUERA DE FECHA</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                            <strong>No se puede grabar</strong>
+                            <ul id="ulListaError"></ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row" align="center">
+                    <div class="col-sm-12">
+                        <button type="button" id="btnGenerarMostrarInsp" class="btn btn-primary" aria-label="Left Align">
+                            <span class="glyphicon glyphicon-search" aria-hidden="true"></span>
+                            Visualizar
+                        </button>
+                    </div>
+                </div>
+
+            </fieldset>
+
+            <div>
+                <div align=center style="overflow:auto;height: 600px;padding:20px 0 0 0">
+                    <div id="div_Reporte"></div>
+                </div>
+            </div>
+
+            
+
+        </div>
+    </div>
+</div>

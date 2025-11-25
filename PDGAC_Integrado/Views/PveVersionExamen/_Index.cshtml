@@ -1,0 +1,66 @@
+﻿@model Entidades.T_GENM_VERSION_EXAMEN_PVE
+
+<ul class="wtree">
+    @foreach (var o_Mae_Estructura_Parte_Pve in (ViewBag.SelEstructuraPartePve as IEnumerable<Entidades.T_MAE_ESTRUCTURA_PARTE_PVE>))
+    {
+        <li>
+            <span class="d-flex justify-content-between align-items-center">
+                <span>@o_Mae_Estructura_Parte_Pve.DESCRIPCION</span>
+                <span class="btn-group">
+                    <button type="button" data-url="@Url.Action("Details", "PveEstructuraParte", new { XID_ESTRUCTURA_PARTE_PVE = o_Mae_Estructura_Parte_Pve.XID_ESTRUCTURA_PARTE_PVE })" class="btn btn-link btn-sm modalMTC" title="VER PARTE"><i class="fa fa-eye"></i></button>
+                </span>
+            </span>
+            <ul>
+                @foreach (var o_Mae_Estructura_Seccion_Pve in o_Mae_Estructura_Parte_Pve.List_Estructura_Seccion_Pve)
+                {
+                    <li>
+                        <span class="d-flex justify-content-between align-items-center">
+                            <span>@o_Mae_Estructura_Seccion_Pve.DESCRIPCION</span>
+                            <span class="btn-group">
+                                <button type="button" data-url="@Url.Action("Details", "PveEstructuraSeccion", new { XID_ESTRUCTURA_SECCION_PVE = o_Mae_Estructura_Seccion_Pve.XID_ESTRUCTURA_SECCION_PVE })" class="btn btn-link btn-sm modalMTC" title="VER SECCIÓN"><i class="fa fa-eye"></i></button>
+                            </span>
+                        </span>
+                        <ul>
+                            @foreach (var o_Mae_Estructura_Pregunta_Pve in o_Mae_Estructura_Seccion_Pve.List_Estructura_Pregunta_Pve)
+                            {
+                                var o_Genm_Pregunta_Examen_Pve = Model.Lista_Genm_Pregunta_Examen_Pve.Where(o => o.XID_ESTRUCTURA_PREGUNTA_PVE == o_Mae_Estructura_Pregunta_Pve.XID_ESTRUCTURA_PREGUNTA_PVE).FirstOrDefault();
+                                <li>
+                                    <span class="d-flex justify-content-between align-items-center">
+                                        <span>
+                                            @o_Mae_Estructura_Pregunta_Pve.DESCRIPCION
+                                            @if (o_Genm_Pregunta_Examen_Pve == null)
+                                            {
+                                                <strong class="text-danger">(Pendiente)</strong>
+                                            }
+                                            <br />
+                                            <small>@o_Mae_Estructura_Pregunta_Pve.DESC_FORMATO_PREGUNTA</small>
+                                        </span>
+                                        @if (!Model.FLG_VALIDADO)
+                                        {
+                                            <span class="btn-group">
+                                                @if (o_Genm_Pregunta_Examen_Pve == null)
+                                                {
+                                                    <button type="button" data-url="@Url.Action("PreguntaExamenPve", "PvePreguntaExamen", new { XID_VERSION_EXAMEN_PVE = Model.XID_VERSION_EXAMEN_PVE, XID_ESTRUCTURA_PREGUNTA_PVE = o_Mae_Estructura_Pregunta_Pve.XID_ESTRUCTURA_PREGUNTA_PVE })" class="btn btn-link btn-sm modalMTC" title="EDITAR PREGUNTA"><i class="fa fa-pencil"></i></button>
+                                                }
+                                                else
+                                                {
+                                                    <button type="button" data-url="@Url.Action("PreguntaExamenPve", "PvePreguntaExamen", new { XID_PREGUNTA_EXAMEN_PVE = o_Genm_Pregunta_Examen_Pve.XID_PREGUNTA_EXAMEN_PVE })" class="btn btn-link btn-sm modalMTC" title="EDITAR PREGUNTA"><i class="fa fa-pencil"></i></button>
+                                                }
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="btn-group">
+                                                <button type="button" data-url="@Url.Action("Preview", "PvePreguntaExamen", new { XID_PREGUNTA_EXAMEN_PVE = o_Genm_Pregunta_Examen_Pve.XID_PREGUNTA_EXAMEN_PVE })" class="btn btn-link btn-sm modalMTC" title="VER PREGUNTA"><i class="fa fa-eye"></i></button>
+                                            </span>
+                                        }
+                                    </span>
+                                </li>
+                            }
+                        </ul>
+                    </li>
+                }
+            </ul>
+        </li>
+    }
+</ul>

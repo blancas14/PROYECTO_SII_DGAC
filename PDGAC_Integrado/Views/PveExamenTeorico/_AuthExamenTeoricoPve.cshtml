@@ -1,0 +1,94 @@
+﻿@model PDGAC_Integrado.Models.V_AUTH_EXAMEN_TEORICO_PVE
+@{
+    var o_Genm_Examen_Teorico_Pve = (Entidades.T_GENM_EXAMEN_TEORICO_PVE)ViewBag.ObjGenmExamenTeoricoPve;
+}
+
+<script src="~/Content/Scripts/Base/PveExamenTeorico/js_AuthExamenTeoricoPve.js" type="text/javascript"></script>
+
+@using (Html.BeginForm("frmAuthExamenTeoricoPve"))
+{
+    @Html.HiddenFor(m => m.XID_EXAMEN_TEORICO_PVE, new { Value = o_Genm_Examen_Teorico_Pve.XID_EXAMEN_TEORICO_PVE })
+    @Html.HiddenFor(m => m.NOTA_ANTERIOR, new { Value = o_Genm_Examen_Teorico_Pve.NOTA })
+
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header-primary" style="cursor:pointer;">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                <h4 class="modal-title">
+                    <strong>Aceptar Reclamo</strong>
+                </h4>
+            </div>
+            <div class="modal-body">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder"><strong>Datos Generales</strong></legend>
+                    <div class="form-horizontal">
+                        <div class="form-group">
+                            <label for="COD_EXAMEN_TEORICO" class="col-md-3 control-label">Código Examen</label>
+                            <div class="col-md-9">
+                                <p class="form-control-static">@o_Genm_Examen_Teorico_Pve.COD_EXAMEN_TEORICO</p>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="XID_PERSONA_NATURAL_PVE" class="col-md-3 control-label">Administrado</label>
+                            <div class="col-md-9">
+                                <p class="form-control-static">@o_Genm_Examen_Teorico_Pve.APE_NOMBRES</p>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="XID_CATEGORIA_PVE" class="col-md-3 control-label">Categoría</label>
+                            <div class="col-md-9">
+                                <p class="form-control-static">@o_Genm_Examen_Teorico_Pve.DESC_CATEGORIA</p>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder"><strong>Datos de Reclamo</strong></legend>
+                    <div class="form-horizontal">
+                        <div class="form-group">
+                            <label for="DOCUMENTO_RECLAMO" class="col-md-3 control-label">Documento de Reclamo</label>
+                            <div class="col-md-9">
+                                @Html.TextBoxFor(m => m.DOCUMENTO_RECLAMO, new { @class = "form-control", placeholder = "DOCUMENTO DE RECLAMO", maxlength = "100" })
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="NOTA_ANTERIOR" class="col-md-6 control-label">Nota Anterior</label>
+                                    <div class="col-md-6">
+                                        <div class="form-control-static">@o_Genm_Examen_Teorico_Pve.NOTA</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="NOTA_ACTUAL" class="col-md-6 control-label asterisco">Nota Actual</label>
+                                    <div class="col-md-6">
+                                        @Html.TextBoxFor(m => m.NOTA_ACTUAL, new { @class = "form-control input-val-number", placeholder = "NOTA ACTUAL", maxlength = "3" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="ANOTACIONES" class="col-md-3 control-label asterisco">Anotaciones</label>
+                            <div class="col-md-9">
+                                @Html.TextAreaFor(m => m.ANOTACIONES, new { @class = "form-control", placeholder = "ANOTACIONES", rows = "5", maxlength = "4000" })
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaError"></ul>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="submit" class="btn btn-primary">Guardar</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+}

@@ -1,0 +1,528 @@
+﻿<div class="col-md-6 col-sm-12">
+    <div class="panel-border" style=" padding-bottom:0px;">
+        <div class="row panel panel-simple">
+            <div class="panel-heading" style="padding:15px 15px;">
+                <i class="fa fa-id-card-o fa-3x"></i>
+                <span style="font-size:16px;">MIS LICENCIAS Y HABILITACIONES</span>
+                <div class="ibox-tools">
+                    <a data-toggle="collapse" href="#collapseLicencias" role="button" aria-expanded="false" aria-controls="collapseLicencias">
+                        <i class="fa fa-chevron-down"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="panel-body collapse" id="collapseLicencias">
+                <div class="div_licencias">
+                </div>
+            </div>
+        </div>
+    </div>
+    <br>
+</div>
+
+<script>
+    $(document).ready(function () {
+        LicenciasCursos();
+    });
+
+    function LicenciasCursos() {
+        $.ajax({
+            datatype: 'json',
+            contentType: "application/json",
+            url: '/Main/ListarLicenciasHtml',
+            type: 'POST',
+            data: JSON.stringify({}),
+            beforeSend: function () {
+                $(".div_licencias").html('<i class="fa fa-spinner fa-spin fa-fw"></i><span>&nbsp;Cargando...');
+                bloquoteObject();
+            },
+            success: function (data) {
+                $(".div_licencias").html(data.String_Licencias);
+                desbloqObject();
+            }
+        }).fail(function (jqxhr, textStatus, error) {
+            var err = textStatus + ', ' + error;
+            $(".div_licencias").html("Request Failed: " + err);
+            desbloqObject();
+        });
+    }
+</script>
+
+
+
+@*
+    <div class="col-lg-12">
+        <div class="panel panel-primary">
+            <div class="panel-heading">
+                <h3 class="panel-title"><i class="fa fa-check"></i> Licencias & Habilitaciones</h3>
+            </div>
+            <div id="gridLicencias"></div>
+        </div>
+    </div>
+
+    <script type="text/x-kendo-template" id="template">
+        <div class="DetalleLicencia">
+            <ul style="list-style:none">
+                # if (OBSERVACION != "") {#
+                <li style="color:red;">#= OBSERVACION #</li> # } #
+                # if (FLG_SIN_RESTRICCION) {#
+                <li style="color:red;">#= TIPO_RESTRICCION #</li> # } #
+                # if (FLG_SUSPENCION) {#
+                <li style="color:red;">SUSPENDIDO : #= XFECHA_SUSPENCION # - #= MOTIVO_SUSPENCION #</li> # } #
+            </ul>
+        </div>
+
+        <div class="tabstrip">
+            <ul>
+                <li class="k-state-active">
+                    Habilitación
+                </li>
+                <li>
+                    Evaluación
+                </li>
+            </ul>
+            <div>
+                <div class="Habilitacion"></div>
+            </div>
+            <div>
+                <div class="Evaluacion"></div>
+            </div>
+        </div>
+    </script>
+
+    <script type="text/x-kendo-template" id="templateHabilitacion">
+        <div class="DetalleHabilitacion">
+            <ul style="list-style:none">
+                # if (OBSERVACION != "") {#
+                <li style="color:red;">#= OBSERVACION #</li> # } #
+                # if (FLG_SUSPENCION) {#
+                <li style="color:red;">SUSPENDIDO : #= XFECHA_SUSPENCION # - #= MOTIVO_SUSPENCION #</li> # } #
+            </ul>
+        </div>
+        <div class="tabstrip">
+            <ul>
+                <li class="k-state-active">
+                    Evaluación
+                </li>
+            </ul>
+            <div>
+                <div class="EvaluacionHabilitacion"></div>
+            </div>
+        </div>
+    </script>
+
+    <script>
+
+        $(document).ready(function () {
+            cargarGridLicencia();
+        });
+
+        function cargarGridLicencia() {
+
+            $("#gridLicencias").html('');
+
+            var dataSource = new kendo.data.DataSource({
+                transport: {
+                    read: {
+                        type: "POST",
+                        url: "/Main/ListarLicencias",
+                        contentType: "application/json",
+                        dataType: 'json'
+                    }
+                },
+                schema: {
+                    data: "l_GENM_LICENCIAS",
+                    total: "pageSize",
+                    type: 'json',
+                    model: {
+                        fields: {
+                            XID_LICENCIA: { type: "string" },
+                            XID_PERSONAL_AERONAUTICO: { type: "string" },
+                            NRO_LICENCIA: { type: "string" },
+                            XID_TIPO_LICENCIA: { type: "string" },
+                            TIPO_LICENCIA: { type: "string" },
+                            XFECHA_EXPEDICION: { type: "string" },
+                            FLG_ESTADO: { type: "boolean" },
+                            FLG_SUSPENCION: { type: "boolean" },
+                            FLG_VENCIMIENTO_APTOMEDICO: { type: "boolean" },
+                            FLG_ACU_HORA: { type: "boolean" },
+                            XFECHA_SUSPENCION: { type: "string" },
+                            MOTIVO_SUSPENCION: { type: "string" }
+                        }
+                    }
+                },
+                serverFiltering: true,
+                serverSorting: true
+            });
+
+            var grid = $("#gridLicencias").kendoGrid({
+
+                dataSource: dataSource,
+                scrollable: true,
+                detailTemplate: kendo.template($("#template").html()),
+                detailInit: detailInit,
+                dataBound: function () {
+                    this.expandRow(this.tbody.find("tr.k-master-row").first());
+                },
+                columns: [
+                    {
+                        field: "XID_LICENCIA",
+                        title: "XID_LICENCIA",
+                        hidden: true
+                    }, {
+                        field: "XID_PERSONAL_AERONAUTICO",
+                        title: "XID_PERSONAL_AERONAUTICO",
+                        hidden: true
+                    }, {
+                        field: "XID_TIPO_LICENCIA",
+                        title: "XID_TIPO_LICENCIA",
+                        hidden: true
+                    }, {
+                        field: "FLG_HISTORICO",
+                        title: "FLG_HISTORICO",
+                        hidden: true
+                    }, {
+                        field: "FLG_VENCIMIENTO_APTOMEDICO",
+                        title: "FLG_VENCIMIENTO_APTOMEDICO",
+                        hidden: true
+                    }, {
+                        field: "FLG_ACU_HORA",
+                        title: "FLG_ACU_HORA",
+                        hidden: true
+                    }, {
+                        field: "ID_EMISION_CARD",
+                        title: "ID_EMISION_CARD",
+                        hidden: true
+                    }, {
+                        field: "NRO_LICENCIA",
+                        title: "<div align=center>NRO. LICENCIA</div>",
+                        template: "# if (FLG_SUSPENCION == true) {# <div align=center style='color:red' >#: NRO_LICENCIA #</div> # } else {# <div align=center>#: NRO_LICENCIA #</div> #}  #",
+                        width: 50
+                    }, {
+                        field: "TIPO_LICENCIA",
+                        title: "<div align=center>TIPO LICENCIA</div>",
+                        template: "# if (FLG_SUSPENCION == true) {# <div align=center style='color:red' >#: TIPO_LICENCIA #</div> # } else {# <div align=center >#: TIPO_LICENCIA #</div> #}  #",
+                        width: 160
+                    }, {
+                        field: "XFECHA_EXPEDICION",
+                        title: "<div align=center>FECHA EXPEDICION</div>",
+                        template: "# if (FLG_SUSPENCION == true) {# <div align=center style='color:red' >#: XFECHA_EXPEDICION #</div> # } else {# <div align=center >#: XFECHA_EXPEDICION #</div> #}  #",
+                        width: 100
+                    }, {
+                        field: "FLG_SUSPENCION",
+                        title: "<div align=center>SUSPENDIDO</div>",
+                        template: "# if (FLG_SUSPENCION == true) {# <div align=center> <input type='checkbox' checked='checked' disabled='disabled'/> </div> # } else {# <div align=center> <input type='checkbox' disabled='disabled'/></div> #} #",
+                        width: 50
+                    }]
+            }).data("kendoGrid");
+        }
+
+        function detailInit(e) {
+            var dataSourceHabilitacion = new kendo.data.DataSource({
+                transport: {
+                    read: {
+                        type: "POST",
+                        url: "/Main/ListarHabilitaciones",
+                        contentType: "application/json",
+                        dataType: 'json'
+                    },
+                    parameterMap: function (options, operation) {
+                        return JSON.stringify({ objId_Licencia: e.data.XID_LICENCIA });
+                    }
+                },
+                schema: {
+                    data: "l_GENM_HABILITACION_LIC",
+                    total: "pageSize",
+                    type: 'json',
+                    model: {
+                        fields: {
+                            XID_HABILITACION_LIC: { type: "string" },
+                            XID_LICENCIA: { type: "string" },
+                            XID_TIPO_HABILITACION_LIC: { type: "string" },
+                            XID_TIPO_LICENCIA: { type: "string" },
+                            TIPO_HABILITACION: { type: "string" },
+                            XFECHA_EXPEDICION: { type: "string" },
+                            FLG_ESTADO: { type: "boolean" },
+                            XFECHA_SUSPENCION: { type: "string" },
+                            MOTIVO_SUSPENCION: { type: "string" }
+
+                        }
+                    }
+                },
+                serverFiltering: true,
+                serverSorting: true
+            });
+
+            var dataSourceEvaluacion = new kendo.data.DataSource({
+                transport: {
+                    read: {
+                        type: "POST",
+                        url: "/Main/ListarEvaluaciones",
+                        contentType: "application/json",
+                        dataType: 'json'
+                    },
+                    parameterMap: function (options, operation) {
+                        return JSON.stringify({ objId_Licencia: e.data.XID_LICENCIA });
+                    }
+                },
+                schema: {
+                    data: "l_GENM_EVALUACION_LIC",
+                    total: "pageSize",
+                    type: 'json',
+                    model: {
+                        fields: {
+                            XID_EVALUACION_LIC: { type: "string" },
+                            ID_EVALUACION_LIC: { type: "int" },
+                            XID_LICENCIA: { type: "string" },
+                            XID_TIPO_EVALUACION_LIC: { type: "string" },
+                            XID_TIPO_LICENCIA: { type: "string" },
+                            TIPO_EVALUACION: { type: "string" },
+                            XFECHA_EXPEDICION: { type: "string" },
+                            XFECHA_VENCIMIENTO: { type: "string" },
+                            XFECHA_PRORROGA: { type: "string" },
+                            NUMERO_CERTIFICADO: { type: "int" },
+                            FLG_ESTADO: { type: "boolean" },
+                            FLG_SUSPENCION: { type: "boolean" },
+                            FLG_CERTIFICADO: { type: "boolean" }
+
+
+                        }
+                    }
+                },
+                serverFiltering: true,
+                serverSorting: true
+            });
+
+
+            var detailRow = e.detailRow;
+            detailRow.find(".tabstrip").kendoTabStrip({
+                animation: {
+                    open: { effects: "fadeIn" }
+                }
+            });
+
+            detailRow.find(".Habilitacion").kendoGrid({
+
+                dataSource: dataSourceHabilitacion,
+                scrollable: false,
+                sortable: true,
+                detailTemplate: kendo.template($("#templateHabilitacion").html()),
+                detailInit: detailInitHabilitacion,
+                dataBound: function () {
+                    this.expandRow(this.tbody.find("tr.k-master-row").first());
+                },
+                columns: [
+                    {
+                        field: "XID_HABILITACION_LIC",
+                        title: "XID_HABILITACION_LIC",
+                        hidden: true
+                    }, {
+                        field: "XID_LICENCIA",
+                        title: "XID_LICENCIA",
+                        hidden: true
+                    }, {
+                        field: "XID_TIPO_HABILITACION_LIC",
+                        title: "XID_TIPO_HABILITACION_LIC",
+                        hidden: true
+                    }, {
+                        field: "XID_TIPO_LICENCIA",
+                        title: "XID_TIPO_LICENCIA",
+                        hidden: true
+                    }, {
+                        field: "NRO_ORDEN",
+                        title: "NRO_ORDEN",
+                        hidden: true
+                    }, {
+                        field: "XNRO_ORDEN",
+                        title: "<div align=center>NRO. ORDEN</div>",
+                        template: "# if (FLG_SUSPENCION == true) {# <div align=center style='color:red' >#: XNRO_ORDEN #</div> # } else {# <div align=center>#: XNRO_ORDEN #</div> #}  #",
+                        width: 40
+                    }, {
+                        field: "TIPO_HABILITACION",
+                        title: "<div align=center>TIPO HABILITACION</div>",
+                        template: "# if (FLG_SUSPENCION == true) {# <div align=center style='color:red' >#: TIPO_HABILITACION #</div> # } else {# <div align=center>#: TIPO_HABILITACION #</div> #}  #",
+                        width: 150
+                    }, {
+                        field: "XFECHA_EXPEDICION",
+                        title: "<div align=center>FECHA EXPEDICION</div>",
+                        template: "# if (FLG_SUSPENCION == true) {# <div align=center style='color:red' >#: XFECHA_EXPEDICION #</div> # } else {# <div align=center>#: XFECHA_EXPEDICION #</div> #}  #",
+                        width: 100
+                    }, {
+                        field: "FLG_SUSPENCION",
+                        title: "<div align=center>SUSPENDIDO</div>",
+                        template: "# if (FLG_SUSPENCION == true) {# <div align=center> <input type='checkbox' checked='checked' disabled='disabled'/> </div> # } else {# <div align=center> <input type='checkbox' disabled='disabled'/></div> #} #",
+                        width: 60
+                    }]
+            });
+
+            var suspencion = e.data.FLG_HISTORICO;
+
+            if (suspencion == true) {
+                var grid = detailRow.find(".Habilitacion").data("kendoGrid");
+            }
+
+            detailRow.find(".Evaluacion").kendoGrid({
+                dataSource: dataSourceEvaluacion,
+                scrollable: false,
+                sortable: true,
+                columns: [
+                    {
+                        field: "XID_EVALUACION_LIC",
+                        title: "XID_EVALUACION_LIC",
+                        hidden: true
+                    }, {
+                        field: "XID_LICENCIA",
+                        title: "XID_LICENCIA",
+                        hidden: true
+                    }, {
+                        field: "XID_TIPO_EVALUACION_LIC",
+                        title: "XID_TIPO_EVALUACION_LIC",
+                        hidden: true
+                    }, {
+                        field: "ID_TIPO_EVALUACION_LIC",
+                        title: "ID_TIPO_EVALUACION_LIC",
+                        hidden: true
+                    }, {
+                        field: "XID_TIPO_LICENCIA",
+                        title: "XID_TIPO_LICENCIA",
+                        hidden: true
+                    }, {
+                        field: "NUMERO_CERTIFICADO",
+                        title: "NUMERO_CERTIFICADO",
+                        hidden: true
+                    }, {
+                        field: "FLG_CERTIFICADO",
+                        title: "FLG_CERTIFICADO",
+                        hidden: true
+                    }, {
+                        field: "TIPO_EVALUACION",
+                        title: "<div align=center> TIPO EVALUACION </div>",
+                        template: "<div align=center>#: TIPO_EVALUACION #</div>",
+                        width: 150
+                    }, {
+                        field: "XFECHA_PROX_EVALUACION",
+                        title: "<div align=center>FECHA EVALUACION</div>",
+                        template: "<div align=center>#: XFECHA_PROX_EVALUACION #</div>",
+                        width: 100
+                    }, {
+                        field: "XFECHA_VENCIMIENTO",
+                        title: "<div align=center>FECHA VENCIMIENTO</div>",
+                        template: "<div align=center>#: XFECHA_VENCIMIENTO #</div>",
+                        width: 100
+                    }, {
+                        field: "XFECHA_PRORROGA",
+                        title: "<div align=center>FECHA PRORROGA</div>",
+                        template: "<div align=center>#: XFECHA_PRORROGA #</div>",
+                        width: 100
+                    }
+                ]
+            });
+        }
+
+        function detailInitHabilitacion(e) {
+            var dataSourceEvaluacion = new kendo.data.DataSource({
+                transport: {
+                    read: {
+                        type: "POST",
+                        url: "/Main/ListarEvaluacionHabilitaciones",
+                        contentType: "application/json",
+                        dataType: 'json'
+                    },
+                    parameterMap: function (options, operation) {
+                        return JSON.stringify({ objId_Habilitacion: e.data.XID_HABILITACION_LIC });
+                    }
+                },
+                schema: {
+                    data: "l_GENM_EVALUACION_HABILITACION",
+                    total: "pageSize",
+                    type: 'json',
+                    model: {
+                        fields: {
+                            XID_EVALUACION_HABILITACION: { type: "string" },
+                            XID_HABILITACION_LIC: { type: "string" },
+                            XID_TIPO_EVALUACION_LIC: { type: "string" },
+                            XID_TIPO_HABILITACION_LIC: { type: "string" },
+                            TIPO_EVALUACION: { type: "string" },
+                            XFECHA_EXPEDICION: { type: "string" },
+                            XFECHA_VENCIMIENTO: { type: "string" },
+                            XFECHA_PRORROGA: { type: "string" },
+                            FLG_ESTADO: { type: "boolean" }
+
+
+                        }
+                    }
+                },
+                serverFiltering: true,
+                serverSorting: true
+            });
+
+
+            var detailRow = e.detailRow;
+            detailRow.find(".tabstrip").kendoTabStrip({
+                animation: {
+                    open: { effects: "fadeIn" }
+                }
+            });
+
+
+
+
+            detailRow.find(".EvaluacionHabilitacion").kendoGrid({
+
+                dataSource: dataSourceEvaluacion,
+                scrollable: false,
+                sortable: true,
+                columns: [
+                    {
+                        field: "XID_EVALUACION_HABILITACION",
+                        title: "XID_EVALUACION_HABILITACION",
+                        hidden: true
+                    }, {
+                        field: "XID_HABILITACION_LIC",
+                        title: "XID_HABILITACION_LIC",
+                        hidden: true
+                    }, {
+                        field: "XID_TIPO_EVALUACION_LIC",
+                        title: "XID_TIPO_EVALUACION_LIC",
+                        hidden: true
+                    }, {
+                        field: "XID_TIPO_HABILITACION_LIC",
+                        title: "XID_TIPO_HABILITACION_LIC",
+                        hidden: true
+                    }, {
+                        field: "TIPO_EVALUACION",
+                        template: "<div align=center>#: TIPO_EVALUACION #</div>",
+                        title: "<div align=center>TIPO EVALUACION</div>",
+                        width: 150
+                    }, {
+                        field: "XFECHA_PROX_EVALUACION",
+                        title: "<div align=center>FECHA EXPEDICION</div>",
+                        template: "<div align=center>#: XFECHA_PROX_EVALUACION #</div>",
+                        width: 100
+                    }, {
+                        field: "XFECHA_VENCIMIENTO",
+                        title: "<div align=center>FECHA VENCIMIENTO</div>",
+                        template: "<div align=center>#: XFECHA_VENCIMIENTO #</div>",
+                        width: 100
+                    }, {
+                        field: "XFECHA_PRORROGA",
+                        title: "<div align=center>FECHA PRORROGA</div>",
+                        template: "<div align=center>#: XFECHA_PRORROGA #</div>",
+                        width: 100
+                    }, {
+                        field: "FLG_ESTADO",
+                        title: "<div align=center>ACTIVO</div>",
+                        template: "# if (FLG_ESTADO == true) {# <div align=center> <input type='checkbox' checked='checked' disabled='disabled'/></div> # } else {# <div align=center> <input type='checkbox' disabled='disabled'/> </div> #} #",
+                        width: 60
+                    }]
+            });
+
+            var suspencion = e.data.FLG_HISTORICO;
+            console.log(suspencion);
+
+            if (suspencion == true) {
+                var grid = detailRow.find(".EvaluacionHabilitacion").data("kendoGrid");
+            }
+        }
+
+    </script>
+*@

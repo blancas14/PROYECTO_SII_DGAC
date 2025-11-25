@@ -1,0 +1,156 @@
+﻿@using Entidades
+@model BEReporteLicenciaHabilitacion
+@{
+    ViewBag.Title = "Registro de Horas de Vuelo de Tripulantes por Empresa y por Mes";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="~/Content/EstiloLicencia.css" rel="stylesheet" />
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            Registro de Horas de Vuelo de Tripulantes por Empresa y por Mes
+        </h3>
+    </div>
+    <div class="panel-body">
+        @using (Html.BeginForm("AUXFORM"))
+        {
+            <div class="form-horizontal">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder">Opciones de Filtro</legend>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.l_T_Genm_Persona_Juridica, new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                       @Html.ListBoxFor(model => model.l_T_Genm_Persona_Juridica, new SelectList(Model.l_T_Genm_Persona_Juridica, "XPERSONAJURIDICA", "RAZON_SOCIAL"), new { @class = "form-control", placeholder = "[RAZON SOCIAL]", @id = "Id_Persona_Juridica" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                               @Html.LabelFor(model => model.l_T_Mae_Mes, new { @class = "control-label col-md-4" })
+                                <div class="col-md-5">
+                                    @Html.DropDownListFor(model => model.l_T_Mae_Mes, new SelectList(Model.l_T_Mae_Mes, "XMES", "DESCRIPCION"), new { @class = "form-control", placeholder = "[MES]", @id = "Id_Mes" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.l_T_Mae_Ano, new { @class = "control-label col-md-4" })
+                                <div class="col-md-3">
+                                    @Html.DropDownListFor(model => model.l_T_Mae_Ano, new SelectList(Model.l_T_Mae_Ano, "XANO", "DESCRIPCION"), new { @class = "form-control", placeholder = "[AÑO]", @id = "Id_anio" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <div class="col-sm-offset-4 col-sm-8">
+                                    <button type="button" name="btnReporte1" id="btnReporte1" class="btn btn-primary">Seleccionar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-12 col-md-12">
+                        <div id="divErrorReporte" class="alert alert-warning alert-dismissible" style="display: none">
+                            <strong>No se puede Mostrar el Reporte</strong>
+                            <ul id="divErrorReporte"></ul>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        }
+        <div id="ajaxDiv">
+
+
+        </div>
+    </div>
+</div>
+
+<script>
+    $(function () {
+
+        $("#Id_Persona_Juridica").css("width", "100%").kendoComboBox({
+            dataTextField: "text",
+            dataValueField: "value",
+            filter: "contains",
+            change: function () {
+                var cmb = this;
+                if (cmb.selectedIndex < 0) {
+                    cmb.value('');
+                }
+            },
+        });
+
+        $("#Id_Mes").css("width", "100%").kendoComboBox();
+        $("#Id_anio").css("width", "100%").kendoComboBox();
+
+
+        $("#btnReporte1").click(function (e) {
+            if (validaReporte()) {
+
+                e.preventDefault();
+                    $.ajax({
+                        url: "@Url.Action("rpt_param_RptTripuEmpresaMes")",
+                        data: { XID_PERSONA_JURIDICA: $("#Id_Persona_Juridica").data("kendoComboBox").value(), XIDMES: $("#Id_Mes").val(), XID_ANIO: $("#Id_anio").val() },
+                    success: function (result) {
+                        $("#ajaxDiv").html("<iframe src='/Content/Reporte/rptInterface.aspx?NOMREPORT=" + result.REPORT_VIEW + "' style='width: 100%; height: 100vh; border: thin;'></iframe>");
+                    }
+                    });
+            }
+            else {
+                $("#ajaxDiv").html("");
+            }
+
+
+
+        });
+
+        function validaReporte() {
+
+            console.log($("#Id_Persona_Juridica").data("kendoComboBox").value());
+
+            $(".valError").removeClass("valError");
+            var objData = [];
+            var flg = true;
+
+            if ($("#Id_Persona_Juridica").data("kendoComboBox").value() == null || $("#Id_Persona_Juridica").data("kendoComboBox").value() == "") {
+                flg = false;
+                $('[aria-owns="Id_Persona_Juridica_listbox"]').parents("span").addClass("valError");
+                objData.push({ "l_T_Genm_Persona_Juridica": [{ ErrorMessage: "Debe seleccionar una Razon Social" }] })
+            }
+
+            if ($("#Id_Mes").data("kendoComboBox").value() == null || $("#Id_Mes").data("kendoComboBox").value() == "") {
+                flg = false;
+                $('[aria-owns="Id_Mes_listbox"]').parents("span").addClass("valError");
+                objData.push({ "l_T_Mae_Mes": [{ ErrorMessage: "Debe seleccionar un Mes" }] })
+            }
+            
+            if ($("#Id_anio").data("kendoComboBox").value() == null || $("#Id_anio").data("kendoComboBox").value() == "") {
+                flg = false;
+                $('[aria-owns="Id_anio_listbox"]').parents("span").addClass("valError");
+                objData.push({ "l_T_Mae_Ano": [{ ErrorMessage: "Debe seleccionar un Año" }] })
+            }
+
+            if (flg) {
+                $("#divErrorReporte").hide();
+            }
+            else {
+                $("#divErrorReporte").html('<strong>No se puede Mostrar el Reporte</strong><ul id="ulListaErrorReporte"></ul>');
+                errorAddJS("divErrorReporte", "ulListaErrorReporte", objData)
+            }
+
+            return flg;
+
+        }
+
+
+    });
+</script>

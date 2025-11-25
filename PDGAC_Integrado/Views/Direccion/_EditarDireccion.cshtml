@@ -1,0 +1,265 @@
+﻿@using UtilFactoria
+@using Entidades
+@model Entidades.T_GENM_DIRECCION
+
+@{
+    string mensajeObligatorio = Variables.MensajeObligatorio;
+}
+
+@Html.HiddenFor(model => model.ID_DIRECCION, new { id = "ID_DIRECCION" })
+@Html.HiddenFor(model => model.TIPO_HU)
+@Html.HiddenFor(model => model.TIPO_VIA)
+@Html.HiddenFor(model => model.XID_PERSONA_NATURAL)
+@Html.HiddenFor(model => model.ID_USUARIO_REG)
+@Html.HiddenFor(model => model.ID_USUARIO_ACT)
+@Html.HiddenFor(model => model.FEC_ACT)
+@Html.HiddenFor(model => model.FEC_REG)
+@Html.HiddenFor(model => model.XID_DIRECCION, new { id = "XID_DIRECCION" })
+@Html.HiddenFor(model => model.XID_PERSONA_NATURAL, new { id = "XID_PERSONA_NATURAL" })
+@Html.HiddenFor(model => model.XID_DIRECCION_PERSONA_NAT, new { id = "XID_DIRECCION_PERSONA_NAT" })
+
+<div class="modal-dialog modal-lg" >
+    <div class="modal-content" id="modalRegistroDireccion">
+        <div class="modal-header" style="cursor: pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h5 class="modal-title" id="Prueba2">
+                @if (!Model.XID_DIRECCION_PERSONA_NAT.Equals(" "))
+                {
+                    <text>Edición de Direccion</text>
+                }
+                else
+                {
+                    <text>Registro de Direccion</text>
+                }
+            </h5>
+        </div>
+        <div class="modal-body">
+            <div class="row">
+
+                <div class="col-sm-12 col-md-12">
+                    <div class="row form-horizontal">
+                        <div class="col-sm-4 col-md-4">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.XID_TIPO_VIA, new { @class = "col-md-4 control-label small" })
+                                <div class="col-md-8">
+                                    @Html.DropDownListFor(model => model.XID_TIPO_VIA
+                                           , new SelectList((List<T_MAE_TIPO_VIA>)ViewBag.ListaTipoVia, "XTIPOVIA", "DESCRIPCION"), "SELECCIONE", new { @class = "form-control input-sm selectpicker", @data_width = "100%" })
+                                    @Html.ValidationMessageFor(model => model.ID_TIPO_VIA)
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-4 col-md-4">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.NOMBRE_VIA, new { @class = "col-md-4 control-label small" })
+                                <div class="col-md-8">
+                                    @if (Model.XID_TIPO_VIA.Equals("SELECCIONE"))
+                                    {
+                                        @Html.TextBoxFor(model => model.NOMBRE_VIA, new { @class = "form-control input-sm", @readonly = "readonly" })
+                                    }
+                                    else
+                                    {
+                                        @Html.TextBoxFor(model => model.NOMBRE_VIA, new { @class = "form-control input-sm", @placeholder = mensajeObligatorio })
+                                    }
+
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-4 col-md-4">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.NRO_PUERTA, new { @class = "col-md-4 control-label small" })
+                                <div class="col-md-8">
+                                    @Html.TextBoxFor(model => model.NRO_PUERTA, new { @class = "form-control input-sm" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="col-sm-12 col-md-12">
+                    <div class="row form-horizontal">
+                        <div class="col-sm-4 col-md-4">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.PISO, new { @class = "col-md-4 control-label small" })
+                                <div class="col-md-8">
+                                    @Html.TextBoxFor(model => model.PISO, new { @class = "form-control input-sm" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-4 col-md-4">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.NRO_INTERIOR, new { @class = "col-md-4 control-label small" })
+                                <div class="col-md-8">
+                                    @Html.TextBoxFor(model => model.NRO_INTERIOR, new { @class = "form-control input-sm" })
+                                    @Html.ValidationMessageFor(model => model.NRO_INTERIOR)
+                                </div>
+                            </div>
+                        </div>
+                        
+
+                    </div>
+                </div>
+
+                <div class="col-sm-12 col-md-12">
+                    <div class="row form-horizontal">
+                        <div class="col-sm-4 col-md-4">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.XID_TIPO_HABILITACION_URBANA, new { @class = "col-md-4 control-label small" })
+                                <div class="col-md-8">
+                                    @Html.DropDownListFor(model => model.XID_TIPO_HABILITACION_URBANA
+                                           , new SelectList((List<T_MAE_TIPO_HAB_URBANA>)ViewBag.ListaTipoHabilitacionUrbana, "XTIPOHABURBANA", "DENOMINACION"), "SELECCIONE", new { @class = "form-control input-sm selectpicker", @data_width = "100%" })
+                                    @Html.ValidationMessageFor(model => model.ID_TIPO_HABILITACION_URBANA)
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-4 col-md-4">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.HABILITACION_URBANA, new { @class = "col-md-4 control-label small" })
+                                <div class="col-md-8">
+                                    @if (Model.XID_TIPO_HABILITACION_URBANA.Equals("SELECCIONE"))
+                                    {
+                                        @Html.TextBoxFor(model => model.HABILITACION_URBANA, new { @class = "form-control input-sm", @readonly = "readonly" })
+                                    }
+                                    else
+                                    {
+                                        @Html.TextBoxFor(model => model.HABILITACION_URBANA, new { @class = "form-control input-sm", @placeholder = mensajeObligatorio })
+                                    }
+
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+                <div class="col-sm-12 col-md-12">
+                    <div class="row form-horizontal">
+                        <div class="col-sm-8 col-md-8">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.OBSERVACION, new { @class = "col-md-2 control-label small" })
+                                <div class="col-md-10">
+                                    @Html.TextAreaFor(model => model.OBSERVACION, new { @class = "form-control input-sm toupper", @rows = "3", @maxlength = "2000" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-4 col-md-4">
+                            <div class="form-group">
+                                <div class="col-md-4">
+
+                                </div>
+                                <div class="col-md-8">
+                                    <div class="checkbox">
+                                        <label class="small">
+                                            @Html.CheckBoxFor(model => model.FLG_ESTADO)
+                                            Estado
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-12 col-md-12">
+                    <div id="divErrorDomicilio" class="alert alert-warning alert-dismissible" style="display: none">
+                        @*<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>*@
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaErrorDomicilio"></ul>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button id="btnAceptar" type="button" class="btn btn-success btn-sm">Aceptar</button>
+                <button type="button" class="btn btn-default btn-sm" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<script>
+    $(document).ready(function () {
+
+        $("#XID_TIPO_VIA").change(function () {
+            var seleccion = $("#XID_TIPO_VIA").val();
+            if (seleccion == "") {
+                $("#NOMBRE_VIA").val("");
+                $("#NOMBRE_VIA").removeAttr("readonly").removeAttr("placeholder").attr("readonly", "readonly");
+            }
+            else {
+                $("#NOMBRE_VIA").removeAttr("readonly").removeAttr("placeholder").attr("placeholder", globalDatoObligatorio);
+            }
+        })
+
+        $("#XID_TIPO_HABILITACION_URBANA").change(function () {
+            var seleccion = $("#XID_TIPO_HABILITACION_URBANA").val();
+            if (seleccion == "") {
+                $("#HABILITACION_URBANA").val("");
+                $("#HABILITACION_URBANA").removeAttr("readonly").removeAttr("placeholder").attr("readonly", "readonly");
+            }
+            else {
+                $("#HABILITACION_URBANA").removeAttr("readonly").removeAttr("placeholder").attr("placeholder", globalDatoObligatorio);
+            }
+        });
+
+        $("#btnAceptar").click(function () {
+
+            bootbox.confirm("¿Desea grabar a la nueva dirección?", function (res) {
+                if (res) {
+                    var oDireccion = {
+                        XID_DIRECCION_PERSONA_NAT: $("#XID_DIRECCION_PERSONA_NAT").val(),
+                        XID_PERSONA_NATURAL: $("#XID_PERSONA_NATURAL").val(),
+                        ID_DIRECCION: $("#ID_DIRECCION").val(),
+                        XID_DIRECCION: $("#XID_DIRECCION").val(),
+                        XID_TIPO_VIA: $("#XID_TIPO_VIA").val(),
+                        NOMBRE_VIA: $("#NOMBRE_VIA").val(),
+                        NRO_PUERTA: $("#NRO_PUERTA").val(),
+                        NRO_INTERIOR: $("#NRO_INTERIOR").val(),
+                        XID_TIPO_HABILITACION_URBANA: $("#XID_TIPO_HABILITACION_URBANA").val(),
+                        HABILITACION_URBANA: $("#HABILITACION_URBANA").val(),
+                        PISO: $("#PISO").val(),
+                        OBSERVACION: $("#OBSERVACION").val(),
+                        FLG_ESTADO: $('#FLG_ESTADO').is(':checked') == true ? true : false,
+                        ID_USUARIO_REG: $("#ID_USUARIO_REG").val(),
+                        FEC_REG: $("#FEC_REG").val(),
+                        ID_USUARIO_ACT: $("#ID_USUARIO_ACT").val(),
+                        FEC_ACT: $("#FEC_ACT").val()
+                    };
+
+                    $.ajax({
+                        datatype: 'json',
+                        contentType: "application/json",
+                        url: '/Direccion/SaveDireccion',
+                        type: 'POST',
+                        data: JSON.stringify({ oDireccion: oDireccion }),
+                        beforeSend: function () {
+
+                        },
+                        success: function (data) {
+                            console.log(data);
+                            if (!data.rpta) {
+                                errorAddModelo("divErrorDomicilio", "ulListaErrorDomicilio", data.errores);
+                            } else {
+                                $("#frmDomicilio").submit();
+                                //$("#modalRegistroDireccion").modal('hide');
+                                $("[data-dismiss=modal]").trigger({ type: "click" });
+                            }
+                        }
+                    }).fail(function (jqxhr, textStatus, error) {
+                        var err = textStatus + ', ' + error;
+                        console.log("Request Failed: " + err);
+                    });
+
+                }
+            });
+        });
+    });
+</script>

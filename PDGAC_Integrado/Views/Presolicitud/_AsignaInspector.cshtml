@@ -1,0 +1,335 @@
+﻿@using UtilFactoria
+@model Entidades.T_GEND_ASIG_INSPECTOR_CERTIF
+
+
+@Html.HiddenFor(model => model.XID_CERTIFICACION, new { @id = "XID_CERTIFICACION" })
+@Html.HiddenFor(model => model.XID_PROCESO_CERTIFICACION, new { @id = "XID_PROCESO_CERTIFICACION" })
+
+<style>
+    .control-check {
+        width: 15px;
+        height: 15px;
+    }
+</style>
+
+<div id="modalInspectores" class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="myModalLabel"><strong>Buscar Inspectores</strong></h4>
+        </div>
+
+        <div class="modal-body">
+            <div class="form-horizontal">
+
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder"><strong>Criterios de Búsqueda</strong></legend>
+
+                    <div class="form-group">
+                        <label for="NCOMPLETO" class="col-md-3 control-label">Nombre Completo:</label>
+                        <div class="col-md-9">
+                            <div class="input-group">
+                                @Html.TextBox("txtBuscarNombreInspector", "", new { @class = "form-control input-sm", data_valid = "" })
+                                <div class="input-group-btn">
+                                    <button id="btnAddInspector" type="button" class="btn btn-primary btn-sm" title="AGREGAR AL LISTADO"><span class="fa fa-check"></span>&nbsp;AGREGAR</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <input type="hidden" id="txtIdinspector" name="txtIdinspector">
+                    <input type="hidden" id="txtNombreinsp" name="txtNombreinsp">
+                    <input type="hidden" id="txtNumerodoc" name="txtNumerodoc">
+                    <input type="hidden" id="txtArea" name="txtArea">
+                </fieldset>
+            </div>
+
+
+            <p class="text-right">
+                <button id="btnDeleteInspector" type="button" class="btn btn-default btn-sm" title="QUITAR DEL LISTADO"><span class="fa fa-close"></span>&nbsp;QUITAR INSPECTOR DEL LISTADO</button>
+            </p>
+
+            <div id="gridInspectores"></div>
+
+            <p></p>
+            <div class="row">
+                <div class="col-sm-12 col-md-12">
+                    <div id="divErrorAsignaInspector" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaErrorAsignaInspector"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal-footer">
+            <button type="button" class="btn btn-primary  btn-sm" id="btnAsignarModalInspector">Guardar</button>
+            <button type="button" class="btn btn-default  btn-sm" data-dismiss="modal">Cancelar</button>
+        </div>
+    </div>
+</div>
+
+
+
+<script>
+    $(document).ready(function () {
+        cargarGridInspectores();
+
+        $("#gridInspectores .k-grid-content").on("change", "input.control-check", function (e) {
+            var grid = $("#gridInspectores").data("kendoGrid");
+            var items = grid.dataSource.data();
+            $.each(items, function (index, item) {
+                item.FLG_JPC = false;
+            });
+            grid.dataItem($(e.target).closest("tr")).set("FLG_JPC", this.checked);
+        });
+    });
+
+    function cargarGridInspectores() {
+
+        $("#gridInspectores").html('');
+
+        var dataSource = new kendo.data.DataSource({
+            transport: {
+                read: {
+                    type: "POST",
+                    url: "/PreSolicitud/ListarGrupoInspector",
+                    contentType: "application/json",
+                    dataType: 'json'
+                },
+                parameterMap: function (options, operation) {
+                    return JSON.stringify({ xid_proceso: $("#XID_PROCESO_CERTIFICACION").val() });
+                }
+            },
+            schema: {
+                data: "l_GEND_ASIG_INSPECTOR_CERTIF",
+                type: 'json',
+                model: {
+                    fields: {
+                        XIDINSPECTOR: { type: "string" },
+                        XNOMBRECOMPLETO: { type: "string" },
+                        XNUMERODOC: { type: "string" },
+                        XDESCOORDINACION: { type: "string" },
+                        FLG_JPC: { type: "boolean" }
+                    }
+                }
+            },
+            serverPaging: false,
+            serverFiltering: false,
+            serverSorting: false
+        });
+
+
+        var grid = $("#gridInspectores").kendoGrid({
+            dataSource: dataSource,
+            scrollable: true,
+            pageable: false,
+            selectable: "simple",
+            columns: [
+                {
+                    field: "XIDINSPECTOR",
+                    hidden: true
+                }, {
+                    field: "XNOMBRECOMPLETO",
+                    title: "APELLIDOS/NOMBRES",
+                    flex: 1
+                }, {
+                    field: "XNUMERODOC",
+                    title: "N° DOCUMENTO",
+                    width: 150
+                }, {
+                    field: "XDESCOORDINACION",
+                    title: "ÁREA",
+                    flex: 1
+                }, {
+                    field: "FLG_JPC",
+                    title: "JPC ?",
+                    template: "# if (FLG_JPC == true) {# <input type='checkbox' class= 'control-check' checked='checked' /> # } else {# <input type='checkbox' class= 'control-check' /> #} #",
+                    width: 60
+                }],
+            dataBound: function () {
+                var grid = this;
+                grid.tbody.find("tr").each(function () {
+                    var dataItem = grid.dataItem(this);
+                    if (dataItem.FLG_JPC) {
+                        $(this).find("td:nth-child(2),td:nth-child(3),td:nth-child(4),td:nth-child(5)").css({ "color": "green", "font-weight": "bold" });
+                    }
+                });
+            }
+        }).data("kendoGrid");
+    }
+
+    //Type Head Contacto
+    $('#txtBuscarNombreInspector').typeahead({
+        source: function (query, process) {
+            return $.getJSON(
+                '/AsignaInspectorPA/ListarNewInspectores',
+                { criterio: query },
+                function (data) {
+                    var dato = [];
+                    $.each(data.l_Autocomplete, function (index, item) {
+                        dato.push({
+                            label: item.label,
+                            value: item.value,
+                            NUMERODOC: item.NUMERODOC,
+                            COORDINACION: item.COORDINACION
+                        });
+                    });
+                    return process(dato);
+                });
+        },
+        displayText: function (item) { return item.label; },
+        updater: function (item) {
+            $("#txtIdinspector").val(item.value);
+            $("#txtNombreinsp").val(item.label);
+            $("#txtNumerodoc").val(item.NUMERODOC);
+            $("#txtArea").val(item.COORDINACION);
+            return item.label;
+        }
+    });
+
+
+    $("#btnAddInspector").click(function () {
+        if ($('#txtBuscarNombreInspector').val() == "") {
+            bootbox.alert("Debe ingresar el nombre del inspector");
+        }
+        else if ($('#txtIdinspector').val() == "") {
+            bootbox.alert("El inspector registrado no existe!!!");
+
+        }
+        else {
+            var gridHelicop = $("#gridInspectores").data("kendoGrid").dataSource.data();
+            var cont = 0;
+            var conta = 0;
+            $.each(gridHelicop, function (index, item) {
+                if ($.trim(item.XIDINSPECTOR) == $.trim($("#txtIdinspector").val())) {
+                    cont = cont + 1;
+                }
+            });
+            $.each(gridHelicop, function (index, item) {
+
+                conta = conta + 1;
+            });
+            if (cont > 0) {
+                bootbox.alert("El inspector ya esta agregado");
+            }
+            else {
+                $("#gridInspectores")
+                    .data("kendoGrid")
+                    .dataSource
+                    .insert({
+                        XIDINSPECTOR: $("#txtIdinspector").val(),
+                        XNOMBRECOMPLETO: $("#txtNombreinsp").val(),
+                        XNUMERODOC: $("#txtNumerodoc").val(),
+                        XDESCOORDINACION: $("#txtArea").val(),
+                        FLG_JPC: false
+                    });
+
+                $('#txtBuscarNombreInspector').val('');
+                $("#txtIdinspector").val('');
+                $("#txtNombreinsp").val('');
+                $("#txtNumerodoc").val('');
+                $("#txtArea").val('');
+
+            }
+        }
+    });
+
+    $("#btnDeleteInspector").click(function () {
+
+        var dataInspectores = $("#gridInspectores").data("kendoGrid");
+        var itemData = dataInspectores.dataItem(dataInspectores.select());
+
+        if (itemData != null) {
+            bootbox.confirm("¿Está seguro de eliminar el registro seleccionado?", function (res) {
+                if (res) {
+
+                    dataInspectores.dataSource.remove(itemData);
+                }
+            });
+        }
+        else {
+            bootbox.alert("Debe seleccionar un registro de la tabla!!");
+        }
+    });
+
+
+    $("#btnAsignarModalInspector").click(function () { actionInspectores(); });
+
+    function actionInspectores() {
+        var cont = 0;
+        var dataGridInspector = $("#gridInspectores").data("kendoGrid").dataSource.data();
+        var conta_jpc = 0;
+        $.each(dataGridInspector, function (index, item) {
+            console.log(item);
+            cont = cont + 1;
+            if (item.FLG_JPC) { conta_jpc = conta_jpc + 1; }
+        });
+
+        if (cont == 0) {
+            bootbox.alert("Debe ingresar un inspector a la tabla!!");
+        }
+        else {
+
+            if (conta_jpc > 1) {
+                bootbox.alert("Solo se debe asignar un JPC!!");
+            }
+            else {
+                bootbox.confirm("¿Está seguro de asignar la inspección a los inspectores mostrados en la tabla?", function (res) {
+                    if (res) {
+
+                        var ListAsigInspector = [];
+                        var gridInspectores = $("#gridInspectores").data("kendoGrid").dataSource.data();
+
+                        $.each(gridInspectores, function (index, item) {
+                            var T_GEND_ASIG_INSPECTOR_CERTIF = {
+                                ID_USUARIO_REG: null,
+                                FEC_REG: null,
+                                ID_USUARIO_ACT: null,
+                                FEC_ACT: null,
+                                XID_CERTIFICACION: $("#XID_CERTIFICACION").val(),
+                                XID_PROCESO_CERTIFICACION: $("#XID_PROCESO_CERTIFICACION").val(),
+                                XID_INSPECTOR: item.XIDINSPECTOR,
+                                FLG_JPC: item.FLG_JPC
+                            }
+
+                            ListAsigInspector.push(T_GEND_ASIG_INSPECTOR_CERTIF);
+                        });
+                        console.log(ListAsigInspector);
+
+                        $.ajax({
+                            datatype: 'json',
+                            contentType: "application/json",
+                            url: '/PreSolicitud/SaveAsignaInspector',
+                            type: 'POST',
+                            data: JSON.stringify({ objAsigInspector: ListAsigInspector }),
+                            beforeSend: function () {
+                                bloquoteObject();
+                            },
+                            success: function (data) {
+
+                                console.log(data);
+                                if (!data.rpta) {
+                                    errorAddModelo("divErrorAsignaInspector", "ulListaErrorAsignaInspector", data.errores);
+                                } else {
+
+                                    $("#contenedor").modal('hide');
+
+                                }
+
+                                desbloqObject();
+                            }
+                        }).fail(function (jqxhr, textStatus, error) {
+                            var err = textStatus + ', ' + error;
+                            console.log("Request Failed: " + err);
+                            desbloqObject();
+                        });
+
+
+                    }
+                });
+            }
+        }
+    }
+
+</script>

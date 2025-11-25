@@ -1,0 +1,399 @@
+﻿@model Entidades.T_GENM_DATOS_RAI
+
+@Html.HiddenFor(model => model.XID_DATOS_RAI)
+
+<div class="panel panel-info boxes">
+    <div class="panel-heading">
+        <b><i class="fa fa-pencil-square-o"></i> Datos de Categorización </b>
+    </div>
+    <div class="panel-body">
+        <div class="form-horizontal">
+            <div class="col-sm-12 col-md-12">
+                <div class="row">
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <div class="col-sm-12">
+                                <label class="control-label asterisco fuente">Área Involucrada <button class="btn btn-default btn-xs" type="button" id="btnClearArea" title="Limpiar Área"><span class="glyphicon glyphicon-erase"></span></button></label>
+                                @Html.ListBoxFor(model => model.l_ID_AREA_RESTRICTIVA_RAI, new MultiSelectList(Model.l_T_MAE_AREA_RESTRICTIVA_RAI, "XID_AREA_CT", "DESCRIPCION"), new { @class = "form-control fuente" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <div class="col-sm-12">
+                                <label class="control-label fuente">Pre Categorización</label>
+                                @Html.DropDownListFor(model => model.XID_PRECATEGORIZACION_RAI, new SelectList(Model.l_T_MAE_PRECATEGORIZACION_RAI, "XID_PRECATEGORIZACION_RAI", "DESCRIPCION"), "", new { @class = "form-control fuente" })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-12 col-md-12">
+                <div class="row">
+
+                    <div class="col-sm-6" style="display:none;">
+                        <div class="form-group">
+                            <label class="col-sm-4 control-label asterisco fuente">
+                                Tipo Ocurrencia
+                                <button class="btn btn-primary btn-xs" data-url="@Url.Action("AddTipoOcurrencia", "TipoOcurrencia", new { })" type="button" id="btnAddOcurrencia" title="Agregar Tipo Ocurrencia"><span class="glyphicon glyphicon-plus"></span></button>
+                            </label>
+                            <div class="col-sm-8">
+                                @Html.ListBoxFor(model => model.l_ID_TIPO_OCURRENCIA_RAI, new MultiSelectList(Model.l_T_MAE_TIPO_OCURRENCIA_RAI, "ID_TIPO_OCURRENCIA_RAI", "DESCRIPCION"), new { @class = "form-control fuente" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <div class="col-sm-12">
+                                <label class="control-label fuente asterisco">Posible Categoría ADREP</label>
+                                @Html.ListBoxFor(model => model.l_ID_TAXONOMIA_SUCESO, new SelectList(Model.l_T_MAE_TAXONOMIA_SUCESO, "ID_TAXONOMIA_SUCESO", "NOMBRE_COMPLETO"), new { @class = "form-control", placeholder = "POSIBLE CATEGORÍA ADREP" })
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <div class="col-sm-12">
+                                <label class="control-label fuente">Fase Vuelo</label>
+                                @Html.DropDownListFor(model => model.XID_FASE_VUELO_RAI, new SelectList(Model.l_T_MAE_FASE_VUELO_RAI, "XID_FASE_VUELO_RAI", "DESCRIPCION"), "", new { @class = "form-control fuente" })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Campos ocultos para los dataSource de cada combo -->
+            <input type="hidden" id="dataSourceRap" value='@Html.Raw(Json.Encode(Model.l_T_MAE_RAP_RAI.Select(r => new { value = r.ID_RAP_RAI, text = r.DESCRIPCION })))' />
+            <input type="hidden" id="dataSourceEdicion" value='@Html.Raw(Json.Encode(Model.l_T_MAE_EDICION_RAP.Select(e => new { value = e.ID_EDICION_RAP, text = e.DESCRIPCION })))' />
+            <input type="hidden" id="dataSourceRevision" value='@Html.Raw(Json.Encode(Model.l_T_MAE_REVISION_RAP.Select(r => new { value = r.ID_REVISION_RAP, text = r.DESCRIPCION })))' />
+            <input type="hidden" id="dataSourceCapitulo" value='@Html.Raw(Json.Encode(Model.l_T_MAE_CAPITULO_RAP.Select(c => new { value = c.ID_CAPITULO_RAP, text = c.DESCRIPCION })))' />
+            <input type="hidden" id="dataSourceNumero" value='@Html.Raw(Json.Encode(Model.l_T_MAE_NUMERO_RAP.Select(n => new { value = n.ID_NUMERO_RAP, text = n.DESCRIPCION })))' />
+            <input type="hidden" id="dataSourceLetra" value='@Html.Raw(Json.Encode(Model.l_T_MAE_LETRA_RAP.Select(l => new { value = l.ID_LETRA_RAP, text = l.DESCRIPCION })))' />
+            <input type="hidden" id="dataSourceSecuencia" value='@Html.Raw(Json.Encode(Model.l_T_MAE_SECUENCIA_RAP.Select(s => new { value = s.ID_SECUENCIA_RAP, text = s.DESCRIPCION })))' />
+
+            <div class="col-sm-12 col-md-12">
+                <fieldset>
+                    <legend class="legenda2 fuente"><i class="fa fa-clone"></i> <strong>Datos Regulación Aeronáutica del Perú (RAP)</strong></legend>
+                    <div class="row">
+                        <div class="col-sm-12 col-md-12">
+                            <button type="button" class="btn btn-primary" id="agregarFila"><i class="glyphicon glyphicon-plus"></i><span class="hidden-xs">Agregar Rap</span></button>
+                            <p></p>
+                            <div id="gridDataComponente" class="table-responsive">
+                                <table class='custom-table' id='tblData'>
+                                    <tr>
+                                        <th style='display: none;'>XID_DET_RAP_RAI</th>
+                                        <th>Nº</th>
+                                        <th>Rap</th>
+                                        <th>Edición</th>
+                                        <th>Revisión</th>
+                                        <th>Capítulo</th>
+                                        <th>Número</th>
+                                        <th style="display:none;">Punto</th>
+                                        <th>Número</th>
+                                        <th>Letra</th>
+                                        <th>Número</th>
+                                        <th>Acciones</th>
+                                    </tr>
+
+                                    @if (Model.l_T_GEND_DET_RAP_RAI != null && Model.l_T_GEND_DET_RAP_RAI.Any())
+                                    {
+                                        var cont = 0;
+
+                                        foreach (var objDatosRap in Model.l_T_GEND_DET_RAP_RAI)
+                                        {
+                                            cont = cont + 1;
+
+                                            <tr class="recorrerfila" identificador="@cont">
+                                                <td style='display: none;'><input type="text" class="form-control" id="txtDetalle_@cont" name="txtDetalle_@cont" value='@objDatosRap.XID_DET_RAP_RAI' /><</td>
+                                                <td>1</td>
+                                                <td>
+                                                    <select class='form-control clscomboRap' id='ID_RAP_RAI_@cont' name='ID_RAP_RAI_@cont'>
+                                                        <option value='0'></option>
+                                                        @foreach (var obj in Model.l_T_MAE_RAP_RAI)
+                                                        {
+                                                            if (objDatosRap.ID_RAP_RAI == obj.ID_RAP_RAI)
+                                                            {
+                                                                <option value='@obj.ID_RAP_RAI' selected='selected'>
+                                                                    @obj.DESCRIPCION
+                                                                </option>
+                                                            }
+                                                            else
+                                                            {
+                                                                <option value='@obj.ID_RAP_RAI'>
+                                                                    @obj.DESCRIPCION
+                                                                </option>
+                                                            }
+                                                        }
+                                                    </select>
+                                                </td>
+                                                <td>
+                                                    <select class='form-control clscomboRap' id='ID_EDICION_RAP_@cont' name='ID_EDICION_RAP_@cont'>
+                                                        <option value='0'></option>
+                                                        @foreach (var obj in Model.l_T_MAE_EDICION_RAP)
+                                                        {
+                                                            if (objDatosRap.ID_EDICION_RAP == obj.ID_EDICION_RAP)
+                                                            {
+                                                                <option value='@obj.ID_EDICION_RAP' selected='selected'>
+                                                                    @obj.DESCRIPCION
+                                                                </option>
+                                                            }
+                                                            else
+                                                            {
+                                                                <option value='@obj.ID_EDICION_RAP'>
+                                                                    @obj.DESCRIPCION
+                                                                </option>
+                                                            }
+
+                                                        }
+                                                    </select>
+                                                </td>
+                                                <td>
+                                                    <select class='form-control clscomboRap' id='ID_REVISION_RAP_@cont' name='ID_REVISION_RAP_@cont'>
+                                                        <option value='0'></option>
+                                                        @foreach (var obj in Model.l_T_MAE_REVISION_RAP)
+                                                        {
+                                                            if (objDatosRap.ID_REVISION_RAP == obj.ID_REVISION_RAP)
+                                                            {
+                                                                <option value='@obj.ID_REVISION_RAP' selected='selected'>
+                                                                    @obj.DESCRIPCION
+                                                                </option>
+                                                            }
+                                                            else
+                                                            {
+                                                                <option value='@obj.ID_REVISION_RAP'>
+                                                                    @obj.DESCRIPCION
+                                                                </option>
+                                                            }
+                                                        }
+                                                    </select>
+                                                </td>
+                                                <td>
+                                                    <select class='form-control clscomboRap' id='ID_CAPITULO_RAP_@cont' name='ID_CAPITULO_RAP_@cont'>
+                                                        <option value='0'></option>
+                                                        @foreach (var obj in Model.l_T_MAE_CAPITULO_RAP)
+                                                        {
+                                                            if (objDatosRap.ID_CAPITULO_RAP == obj.ID_CAPITULO_RAP)
+                                                            {
+                                                                <option value='@obj.ID_CAPITULO_RAP' selected='selected'>
+                                                                    @obj.DESCRIPCION
+                                                                </option>
+                                                            }
+                                                            else
+                                                            {
+                                                                <option value='@obj.ID_CAPITULO_RAP'>
+                                                                    @obj.DESCRIPCION
+                                                                </option>
+                                                            }
+                                                        }
+                                                    </select>
+                                                </td>
+                                                <td>
+                                                    <select class='form-control clscomboRap' id='ID_NUMERO_I_RAP_@cont' name='ID_NUMERO_I_RAP_@cont'>
+                                                        <option value='0'></option>
+                                                        @foreach (var obj in Model.l_T_MAE_NUMERO_RAP)
+                                                        {
+                                                            if (objDatosRap.ID_NUMERO_I_RAP == obj.ID_NUMERO_RAP)
+                                                            {
+                                                                <option value='@obj.ID_NUMERO_RAP' selected='selected'>
+                                                                    @obj.DESCRIPCION
+                                                                </option>
+                                                            }
+                                                            else
+                                                            {
+                                                                <option value='@obj.ID_NUMERO_RAP'>
+                                                                    @obj.DESCRIPCION
+                                                                </option>
+                                                            }
+                                                        }
+                                                    </select>
+                                                </td>
+                                                <td style="display:none;">
+                                                    <input type="text" class="form-control" id="PUNTO_RAP_@cont" name="PUNTO_RAP_@cont" value="." readonly />
+                                                </td>
+                                                <td>
+                                                    <select class='form-control clscomboRap' id='ID_NUMERO_F_RAP_@cont' name='ID_NUMERO_F_RAP_@cont'>
+                                                        <option value='0'></option>
+                                                        @foreach (var obj in Model.l_T_MAE_NUMERO_RAP)
+                                                        {
+                                                            if (objDatosRap.ID_NUMERO_F_RAP == obj.ID_NUMERO_RAP)
+                                                            {
+                                                                <option value='@obj.ID_NUMERO_RAP' selected='selected'>
+                                                                    @obj.DESCRIPCION
+                                                                </option>
+                                                            }
+                                                            else
+                                                            {
+                                                                <option value='@obj.ID_NUMERO_RAP'>
+                                                                    @obj.DESCRIPCION
+                                                                </option>
+                                                            }
+                                                        }
+                                                    </select>
+                                                </td>
+                                                <td>
+                                                    <select class='form-control clscomboRap' id='ID_LETRA_RAP_@cont' name='ID_LETRA_RAP_@cont'>
+                                                        <option value='0'></option>
+                                                        @foreach (var obj in Model.l_T_MAE_LETRA_RAP)
+                                                        {
+                                                            if (objDatosRap.ID_LETRA_RAP == obj.ID_LETRA_RAP)
+                                                            {
+                                                                <option value='@obj.ID_LETRA_RAP' selected='selected'>
+                                                                    @obj.DESCRIPCION
+                                                                </option>
+                                                            }
+                                                            else
+                                                            {
+                                                                <option value='@obj.ID_LETRA_RAP'>
+                                                                    @obj.DESCRIPCION
+                                                                </option>
+                                                            }
+                                                        }
+                                                    </select>
+                                                </td>
+                                                <td>
+                                                    <select class='form-control clscomboRap' id='ID_SECUENCIA_RAP_@cont' name='ID_SECUENCIA_RAP_@cont'>
+                                                        <option value='0'></option>
+                                                        @foreach (var obj in Model.l_T_MAE_SECUENCIA_RAP)
+                                                        {
+                                                            if (objDatosRap.ID_SECUENCIA_RAP == obj.ID_SECUENCIA_RAP)
+                                                            {
+                                                                <option value='@obj.ID_SECUENCIA_RAP' selected='selected'>
+                                                                    @obj.DESCRIPCION
+                                                                </option>
+                                                            }
+                                                            else
+                                                            {
+                                                                <option value='@obj.ID_SECUENCIA_RAP'>
+                                                                    @obj.DESCRIPCION
+                                                                </option>
+                                                            }
+                                                        }
+                                                    </select>
+                                                </td>
+                                                <td><button type="button" class="btn btn-default btn-xs" data-toggle="tooltip" data-placement="top" title="Eliminar Registro" onclick=eliminarfila('@cont')> <span class='glyphicon glyphicon-trash'></span> </button></td>
+                                            </tr>
+
+                                        }
+
+                                    }
+                                    else
+                                    {
+                                        <tr class="recorrerfila" identificador="1">
+                                            <td style='display: none;'><input type="text" class="form-control" id="txtDetalle_1" name="txtDetalle_1" /><</td>
+                                            <td>1</td>
+                                            <td>
+                                                <select class='form-control clscomboRap' id='ID_RAP_RAI_1' name='ID_RAP_RAI_1'>
+                                                    <option value='0'></option>
+                                                    @foreach (var obj in Model.l_T_MAE_RAP_RAI)
+                                                    {
+                                                        <option value='@obj.ID_RAP_RAI'>
+                                                            @obj.DESCRIPCION
+                                                        </option>
+                                                    }
+                                                </select>
+                                            </td>
+                                            <td>
+                                                <select class='form-control clscomboRap' id='ID_EDICION_RAP_1' name='ID_EDICION_RAP_1'>
+                                                    <option value='0'></option>
+                                                    @foreach (var obj in Model.l_T_MAE_EDICION_RAP)
+                                                    {
+                                                        <option value='@obj.ID_EDICION_RAP'>
+                                                            @obj.DESCRIPCION
+                                                        </option>
+                                                    }
+                                                </select>
+                                            </td>
+                                            <td>
+                                                <select class='form-control clscomboRap' id='ID_REVISION_RAP_1' name='ID_REVISION_RAP_1'>
+                                                    <option value='0'></option>
+                                                    @foreach (var obj in Model.l_T_MAE_REVISION_RAP)
+                                                    {
+                                                        <option value='@obj.ID_REVISION_RAP'>
+                                                            @obj.DESCRIPCION
+                                                        </option>
+                                                    }
+                                                </select>
+                                            </td>
+                                            <td>
+                                                <select class='form-control clscomboRap' id='ID_CAPITULO_RAP_1' name='ID_CAPITULO_RAP_1'>
+                                                    <option value='0'></option>
+                                                    @foreach (var obj in Model.l_T_MAE_CAPITULO_RAP)
+                                                    {
+                                                        <option value='@obj.ID_CAPITULO_RAP'>
+                                                            @obj.DESCRIPCION
+                                                        </option>
+                                                    }
+                                                </select>
+                                            </td>
+                                            <td>
+                                                <select class='form-control clscomboRap' id='ID_NUMERO_I_RAP_1' name='ID_NUMERO_I_RAP_1'>
+                                                    <option value='0'></option>
+                                                    @foreach (var obj in Model.l_T_MAE_NUMERO_RAP)
+                                                    {
+                                                        <option value='@obj.ID_NUMERO_RAP'>
+                                                            @obj.DESCRIPCION
+                                                        </option>
+                                                    }
+                                                </select>
+                                            </td>
+                                            <td style="display:none;">
+                                                <input type="text" class="form-control" id="PUNTO_RAP_1" name="PUNTO_RAP_1" value="." readonly />
+                                            </td>
+                                            <td>
+                                                <select class='form-control clscomboRap' id='ID_NUMERO_F_RAP_1' name='ID_NUMERO_F_RAP_1'>
+                                                    <option value='0'></option>
+                                                    @foreach (var obj in Model.l_T_MAE_NUMERO_RAP)
+                                                    {
+                                                        <option value='@obj.ID_NUMERO_RAP'>
+                                                            @obj.DESCRIPCION
+                                                        </option>
+                                                    }
+                                                </select>
+                                            </td>
+                                            <td>
+                                                <select class='form-control clscomboRap' id='ID_LETRA_RAP_1' name='ID_LETRA_RAP_1'>
+                                                    <option value='0'></option>
+                                                    @foreach (var obj in Model.l_T_MAE_LETRA_RAP)
+                                                    {
+                                                        <option value='@obj.ID_LETRA_RAP'>
+                                                            @obj.DESCRIPCION
+                                                        </option>
+                                                    }
+                                                </select>
+                                            </td>
+                                            <td>
+                                                <select class='form-control clscomboRap' id='ID_SECUENCIA_RAP_1' name='ID_SECUENCIA_RAP_1'>
+                                                    <option value='0'></option>
+                                                    @foreach (var obj in Model.l_T_MAE_SECUENCIA_RAP)
+                                                    {
+                                                        <option value='@obj.ID_SECUENCIA_RAP'>
+                                                            @obj.DESCRIPCION
+                                                        </option>
+                                                    }
+                                                </select>
+                                            </td>
+                                            <td><button type="button" class="btn btn-default btn-xs" data-toggle="tooltip" data-placement="top" title="Eliminar Registro" onclick=eliminarfila('1')> <span class='glyphicon glyphicon-trash'></span> </button></td>
+                                        </tr>
+                                    }
+
+                                </table>
+                            </div>
+                        </div>
+
+                    </div>
+                </fieldset>
+            </div>
+
+            <div class="col-sm-12 col-md-12">
+                <div class="row">
+                    <div class="col-sm-12 col-md-12">
+                        <div id="divErrorDatosCategoria" class="alert alert-warning alert-dismissible fuente" style="display: none">
+                            <strong>No se puede grabar</strong>
+                            <ul id="ulListaErrorDatosCategoria"></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

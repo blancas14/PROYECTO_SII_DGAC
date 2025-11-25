@@ -1,0 +1,167 @@
+﻿@using Entidades.Helpers;
+@using Entidades
+@model T_GENM_INSPECCION_LISTA_DSA
+
+<div class="form-horizontal">
+
+    <fieldset class="dhhBorder">
+        <legend class="dhhBorder"><strong>Datos de la Inspección</strong></legend>
+
+        @if (@Model.o_T_GENM_LISTA_VERIFICACION_DSA.FLG_BASE)
+        {
+            Html.RenderPartial("_DatosInspeccionBase", Model);
+        }
+        else
+        {
+            Html.RenderPartial("_DatosInspeccion", Model);
+        }
+
+        <div class="row">
+
+            <div class="col-sm-4 col-md-4">
+                <div class="form-group">
+                    <label class="col-md-4 col-sm-4 control-label asterisco">Tipo Calificación:</label>
+                    <div class="col-sm-8 col-md-8">
+                        <select name="XID_TIPO_CALIFICACION" id="XID_TIPO_CALIFICACION" class="form-control">
+                            <option value="">[SELECCIONE]</option>
+                            @foreach (var item in @Model.T_MAE_TIPO_CALIFICACION)
+                            {
+                                if (item.ID_TIPO_CALIFICACION == @Model.ID_TIPO_CALIFICACION)
+                                {
+                                    <option value="@item.XID_TIPO_CALIFICACION" selected="selected">@item.DESCRIPCION</option>
+                                }
+                                else
+                                {
+                                    <option value="@item.XID_TIPO_CALIFICACION">@item.DESCRIPCION</option>
+                                }
+
+                            }
+                        </select>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-sm-4 col-md-4">
+                <div class="form-group">
+                    <label class="col-md-3 col-sm-3 control-label asterisco">Inspector Registra:</label>
+                    <div class="col-sm-9 col-md-9">
+                        @Html.DropDownListFor(model => model.ID_INSPECTOR_REGISTRA, new SelectList(Model.T_GENM_INSPECTOR, "ID_INSPECTOR_USUARIO", "XNOMBRECOMPLETO"), "", new { @class = "form-control" })
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+
+        @if (@Model.o_T_GENM_LISTA_VERIFICACION_DSA.FLG_LUGAR)
+        {
+            Html.RenderPartial("_LugarVariable", Model);
+        }
+        else
+        {
+            Html.RenderPartial("_LugarFijo", Model);
+        }
+
+        <div class="row">
+            <div class="col-sm-12 col-md-12">
+                <div id="divErrorDatosInspeccion" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaErrorDatosInspeccion"></ul>
+                </div>
+            </div>
+        </div>
+
+
+    </fieldset>
+
+    <br />
+
+    @foreach (var itemLista in Model.l_T_GENM_DATOS_LISTA_DSA)
+    {
+        <fieldset class="dhhBorder">
+            <legend class="dhhBorder"><strong>@itemLista.DESCRIPCION</strong></legend>
+
+            @{Html.RenderPartial(itemLista.CODNOMBRE, Model);}
+
+            @if (itemLista.ID_DATOS_LISTA_DSA == 1)
+            {
+                <div class="row">
+
+                    <div class="col-sm-4 col-md-4">
+                        <div class="form-group">
+                            <label class="col-md-4 col-sm-4 control-label asterisco">N° Vuelo:</label>
+                            <div class="col-sm-8 col-md-8">
+                                @Html.TextBoxFor(model => model.o_GENM_INSPECCION_AERONAVE.NRO_VUELO, new { @class = "form-control", @placeholder = "NRO VUELO", @autocomplete = "off", @id = "NRO_VUELO" })
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            }
+
+            <div class="row">
+                <div class="col-sm-12 col-md-12">
+                    <div id="divError@(itemLista.DIVNOMBRE)" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaError@(itemLista.DIVNOMBRE)"></ul>
+                    </div>
+                </div>
+            </div>
+
+        </fieldset>
+
+        <br />
+    }
+
+    @*
+    <fieldset class="dhhBorder">
+        <legend class="dhhBorder"><strong>Datos de la Aeronave</strong></legend>
+
+        @{Html.RenderPartial("_DatosAeronave", Model);}
+
+        <div class="row">
+
+            <div class="col-sm-4 col-md-4">
+                <div class="form-group">
+                    <label class="col-md-4 col-sm-4 control-label asterisco">N° Vuelo:</label>
+                    <div class="col-sm-8 col-md-8">
+                        @Html.TextBoxFor(model => model.o_GENM_INSPECCION_AERONAVE.NRO_VUELO, new { @class = "form-control", @placeholder = "NRO VUELO", @autocomplete = "off", @id = "NRO_VUELO" })
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="row">
+            <div class="col-sm-12 col-md-12">
+                <div id="divErrorDatosAeronave" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaErrorDatosAeronave"></ul>
+                </div>
+            </div>
+        </div>
+
+    </fieldset>
+
+    <br />
+
+    <fieldset class="dhhBorder">
+        <legend class="dhhBorder"><strong>Datos del Personal Aeronautico</strong></legend>
+
+        @{Html.RenderPartial("_DatosTripulante", Model);}
+
+        <div class="row">
+            <div class="col-sm-12 col-md-12">
+                <div id="divErrorDatosTripulante" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaErrorDatosTripulante"></ul>
+                </div>
+            </div>
+        </div>
+
+    </fieldset>
+
+    <br />
+    *@
+</div>

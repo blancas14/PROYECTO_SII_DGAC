@@ -1,0 +1,163 @@
+﻿@using Entidades
+@model T_GEND_CONCEPTO_PAGO_ONLINE
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script src="~/Content/Scripts/moment.min.js"></script>
+<link href="~/Content/EstiloLicencia.css" rel="stylesheet" />
+<script src="~/Content/bootstrap-daterangepicker/daterangepicker.js"></script>
+<link type="text/css" href="~/Content/bootstrap-daterangepicker/daterangepicker.css" rel="stylesheet" />
+<script src="~/Content/Scripts/Base/HTramiteOnline/js_Index.js"></script>
+
+
+<style type="text/css">
+    .customer-photo {
+        display: inline-block;
+        width: 50px;
+        height: 55px;
+        border-radius: 50%;
+        background-size: 32px 35px;
+        background-position: center center;
+        vertical-align: middle;
+        line-height: 32px;
+        box-shadow: inset 0 0 1px #999, inset 0 0 10px rgba(0,0,0,.2);
+        margin-left: 5px;
+    }
+</style>
+
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            <i class="fa fa-clock-o"></i>Atenciones - Trámites en Línea DGAC
+        </h3>
+    </div>
+    <div class="panel-body">
+        @using (Html.BeginForm("BusquedaConceptoPagoOnline"))
+        {
+            <div class="form-horizontal">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder">Criterios de Búsqueda</legend>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label class="control-label col-sm-4">Rango de Fecha:</label> <span class="glyphicon glyphicon-info-sign" data-toggle="popover" title="Consideraciones" data-content="Seleccionar el recuadro si no desea considerar el rango de fechas."></span>&nbsp;@Html.CheckBoxFor(model => model.FLG_ALL_RANGE)
+                                <div class="col-sm-4">
+                                    @Html.TextBoxFor(model => model.RANGO_FECHA, new { @class = "form-control" ,@autocomplete="off"})
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.PERSONAL_AERONAUTICO, new { @class = "col-sm-4 control-label" })
+                                <div class="col-sm-8">
+                                    @Html.TextBoxFor(model => model.PERSONAL_AERONAUTICO, new { @class = "form-control", placeholder = "Digite parte del nombre de la Persona" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.NUMERO_DOCUMENTO, new { @class = "col-sm-4 control-label" })
+                                <div class="col-sm-8">
+                                    @Html.TextBoxFor(model => model.NUMERO_DOCUMENTO, new { @class = "form-control", placeholder = "Nº de Documento" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label class="control-label col-sm-4">Tipo de Trámite</label>
+                                <div class="col-sm-8">
+                                    @Html.DropDownListFor(model => model.XID_TIPO_TRAMITE_ONLINE, new SelectList(ViewBag.ListaTipoTramite, "XID_TIPO_TRAMITE_ONLINE", "DESCRIPCION"),"", new { @class = "form-control", @id = "XID_TIPO_TRAMITE_ONLINE" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label class="control-label col-sm-4">Tipo de Licencia</label>
+                                <div class="col-sm-8">
+                                    @Html.DropDownListFor(model => model.XID_TIPO_LICENCIA, new SelectList(Enumerable.Empty<SelectListItem>(), "XID_TIPO_LICENCIA", "DESCRIPCION_ESPANOL"), new { @class = "form-control", @id = "XID_TIPO_LICENCIA" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <div class="col-sm-offset-4 col-sm-8">
+                                    <button type="submit" class="btn"><i class="fa fa-search"></i> Buscar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+
+            <div class="col-sm-12 col-md-12">
+                <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaError"></ul>
+                </div>
+            </div>
+
+        }
+
+        <fieldset class="dhhBorder">
+            <legend class="dhhBorder">Acciones</legend>
+            <button type="button" class="btn btn-primary" id="btnExportAtenciones" data-url="@Url.Action("ExportHTramiteOnline", "HTramiteOnline")" ><i class="fa fa-file-excel-o"></i> Exportar</button>
+            <button type="button" class="btn pull-right" id="btnRepeat"><i class="fa fa-repeat"></i></button>
+        </fieldset>
+
+
+
+        <div id="ajaxDiv"></div>
+    </div>
+</div>
+
+<script>
+    $(function () {
+        $('#RANGO_FECHA').daterangepicker({
+            "locale": {
+                "format": "DD/MM/YYYY",
+                "separator": " - ",
+                "applyLabel": "Guardar",
+                "cancelLabel": "Cancelar",
+                "fromLabel": "Desde",
+                "toLabel": "Hasta",
+                "customRangeLabel": "Personalizar",
+                "daysOfWeek": [
+                    "Do",
+                    "Lu",
+                    "Ma",
+                    "Mi",
+                    "Ju",
+                    "Vi",
+                    "Sa"
+                ],
+                "monthNames": [
+                    "Enero",
+                    "Febrero",
+                    "Marzo",
+                    "Abril",
+                    "Mayo",
+                    "Junio",
+                    "Julio",
+                    "Agosto",
+                    "Setiembre",
+                    "Octubre",
+                    "Noviembre",
+                    "Diciembre"
+                ],
+                "firstDay": 1
+            },
+            "startDate": "@ViewBag.FechaInicio",
+            "endDate": "@ViewBag.FechaFin",
+            "opens": "center"
+        });
+    });
+</script>

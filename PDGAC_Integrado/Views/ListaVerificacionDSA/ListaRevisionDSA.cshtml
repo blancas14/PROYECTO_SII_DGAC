@@ -1,0 +1,148 @@
+﻿@model Entidades.T_GENM_LISTA_VERIFICACION_DSA
+
+<script src="~/Content/Scripts/Base/ListaVerificacion/js_ListaVerificacion.js"></script>
+
+<div class="modal-dialog modal-md">
+    <div class="modal-content">
+        <div class="modal-header modal-header-primary" style="cursor: pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title">
+                Nueva Revisión de la Lista Verificación @Model.DESCRIPCION
+            </h4>
+        </div>
+
+        <div class="modal-body">
+            @using (Html.BeginForm("new_tipo"))
+            {
+                @Html.HiddenFor(model => model.XID_LISTA_VERIFICACION_DSA, new { id = "XID_LISTA_VERIFICACION_DSA" })
+                <div class="form-horizontal">
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder">Datos Generales</legend>
+
+                        <div class="row col-md-12">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.DESCRIPCION_LISTA, new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    @Html.TextBoxFor(model => model.DESCRIPCION_LISTA, new { @class = "form-control", placeholder = "Codigo Verificación" })
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.NOMBRE_LISTA, new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    @Html.TextBoxFor(model => model.NOMBRE_LISTA, new { @class = "form-control", placeholder = "Nombre Verificación" })
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.REVISION, new { @class = "control-label col-md-4" })
+                                <div class="col-md-2">
+                                    @Html.TextBoxFor(model => model.REVISION, new { @class = "form-control", placeholder = "N° Revisión", @style = "width:100%; text-transform: none;", @autocomplete = "off", @readonly = "readonly" })
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="checkbox">
+                                        <label>
+                                            @Html.CheckBoxFor(model => model.FLG_REVISION) CARGAR CONTENIDO ANTERIOR
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.FECHA_REVISION, new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    @Html.TextBoxFor(model => model.FECHA_REVISION, new { @class = "form-control", @style = "width:100%", @autocomplete = "off" })
+                                </div>                                
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.ID_TIPO_INSPECCIONES, new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    @Html.ListBoxFor(model => model.ID_TIPO_INSPECCIONES, new MultiSelectList(Model.l_T_MAE_TIPO_INSPECCION, "ID_TIPO_INSPECCION", "DESCRIPCION"), new { @class = "form-control" })
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.ID_TIPO_ACTIVIDADES, new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    @Html.ListBoxFor(model => model.ID_TIPO_ACTIVIDADES, new MultiSelectList(Model.l_T_MAE_TIPO_ACTIVIDAD, "ID_TIPO_ACTIVIDAD_DS", "DESCRIPCION"), new { @class = "form-control" })
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.ID_COORDINACION_TECNICA, new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    @Html.DropDownListFor(model => model.ID_COORDINACION_TECNICA, new SelectList(Model.l_T_GENM_COORDINACION_TECNICA, "ID_COORDINACION_TECNICA", "DESCRIPCION"), "", new { @class = "form-control" })
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.ID_GIROS, new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    @Html.ListBoxFor(model => model.ID_GIROS, new SelectList(Model.l_T_GENM_GIRO, "ID_GIRO", "DESCRIPCION"), new { @class = "form-control" })
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.ID_HABILITACIONES, new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    @Html.ListBoxFor(model => model.ID_HABILITACIONES, new MultiSelectList(Model.l_T_GENM_HABILITACION, "ID_HABILITACION", "DESCRIPCION"), new { @class = "form-control" })
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.FLG_LUGAR, new { @class = "control-label col-md-4" })
+                                <div class="col-md-4">
+                                    <p class="form-control-static">
+                                        @Html.RadioButtonFor(model => model.FLG_LUGAR, "false", new { @checked = "checked" }) Fijo
+                                    </p>
+
+                                </div>
+                                <div class="col-md-4">
+                                    <p class="form-control-static">
+                                        @Html.RadioButtonFor(model => model.FLG_LUGAR, "true") Variable
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.ID_DATO_LISTAS_DSA, new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    @Html.ListBoxFor(model => model.ID_DATO_LISTAS_DSA, new MultiSelectList(Model.l_T_GENM_DATOS_LISTA_DSA, "ID_DATOS_LISTA_DSA", "DESCRIPCION"), new { @class = "form-control" })
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.ID_LISTA_ASOCIADA, new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    @Html.ListBoxFor(model => model.ID_LISTA_ASOCIADA, new MultiSelectList(Model.l_T_GEND_LISTA_ASOCIADA_DSA, "ID_LISTA_ANTERIOR", "DESCRIPCION"), new { @class = "form-control" })
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.FLG_ESTADO, new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    @Html.CheckBoxFor(model => model.FLG_ESTADO)
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            }
+            <div class="row form-horizontal">
+                <div class="col-md-12">
+                    <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaError"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button type="button" class="btn btn-default" id="btnCancelar" data-dismiss="modal"><span class="glyphicon glyphicon-remove-circle"></span> Cancelar</button>
+                <button type="button" class="btn btn-primary" id="btnRegRevision"><span class="glyphicon glyphicon-floppy-disk"></span> Guardar</button>
+            </div>
+        </div>
+    </div>
+</div>

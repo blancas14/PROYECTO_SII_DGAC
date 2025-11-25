@@ -1,0 +1,356 @@
+﻿@model Entidades.T_GENM_ARCHIVO
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link href="~/Content/EstiloLicencia.css?v=2" rel="stylesheet" />
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            COORDINACIÓN TÉCNICA DE SISTEMAS INTEGRADOS DE GESTIÓN
+        </h3>
+    </div>
+    <div class="panel-body">
+        <div class="row margin-bottom-20">
+            @using (Html.BeginForm(null, null, FormMethod.Post, new { id = "formBuscarArchivo" }))
+            {
+                <div class="col-sm-7">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.NOMBRE, new { @class = "control-label" })
+                        @Html.TextBoxFor(model => model.NOMBRE, new { id = "txtNombre", @class = "col-sm-4 form-control", placeholder = "NOMBRE DE ARCHIVO" })
+                    </div>
+                </div>
+                <div class="col-sm-3">
+                    @Html.LabelFor(model => model.ID_MOTIVO_ENVIO_ARCHIVO, new { @class = "control-label" })
+                    @Html.DropDownListFor(model => model.ID_MOTIVO_ENVIO_ARCHIVO, new SelectList(ViewBag.lGenmMovitoEnvioArchivo, "ID_MOTIVO_ENVIO_ARCHIVO", "DESCRIPCION"), "TODOS", new { id = "kcbMotivoEnvioArchivo", @class = "" })
+                </div>
+                <div class="col-sm-2">
+                    <br style="line-height: 1.7;" />
+                    <button type="submit" class="btn">BUSCAR</button>
+                </div>
+            }
+        </div>
+        <div class="row">
+            <div class="col-sm-12 ">
+                <p class="btn-toolbar">
+                    <div class="btn-group pull-right">
+                        <button id="btnDownload" type="button" class="btn btn-default"><span class="fa fa-download"></span> Descargar</button>
+                        <button id="btnShare" type="button" class="btn btn-default"><span class="fa fa-share"></span> Compartir</button>
+                        <button id="btnInbox" type="button" class="btn btn-default"><span class="fa fa-envelope"></span> Inbox <span class="badge" id="badgeInbox">@ViewBag.NumInbox</span></button>
+                        <button id="btnBook" type="button" class="btn btn-default"><span class="fa fa-book"></span> Seguimiento</button>
+                        <button id="btnTrash" type="button" class="btn btn-default"><span class="fa fa-trash"></span> Eliminar</button>
+                    </div>
+                    <div class="btn-group">
+                        <button id="btnFile" type="button" class="btn btn-default">Seleccionar archivo...</button>
+                        <button id="btnUpload" type="button" class="btn" disabled><span class="fa fa-upload"></span> Subir archivo</button>
+                    </div>
+                </p>
+            </div>
+            <div class="hidden">
+                @using (Html.BeginForm(null, null, FormMethod.Post, new { id = "formUploadArchivo", enctype = "multipart/form-data" }))
+                {
+                    @Html.TextBoxFor(model => model.DocumentoAdjunto, new { type = "file", id = "fileArchivo", accept = "application/msword, application/vnd.openxmlformats-officedocument.wordprocessingml.document, application/vnd.ms-excel, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-powerpoint, application/vnd.openxmlformats-officedocument.presentationml.presentation, application/vnd.ms-access, text/plain, application/pdf, image/*", multiple = "multiple" })
+                }
+            </div>
+            <div class="col-sm-12">
+                <div id="grid"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    var grid;
+
+    function badgeInbox() {
+        $.ajax({
+            url: "@Url.Action("ContadorInbox")",
+            data: { badge: true },
+            success: function (data) {
+                $("#badgeInbox").text(data.total);
+            }
+        });
+    }
+
+    $(function () {
+        $("#kcbMotivoEnvioArchivo").kendoComboBox({
+            placeholder: "[SELECCIONE]",
+            dataTextField: "DESCRIPCION",
+            dataValueField: "ID_MOTIVO_ENVIO_ARCHIVO"
+        }).data("kendoComboBox").input.attr("readonly", true);
+
+        $("#formBuscarArchivo").submit(function (e) {
+            e.preventDefault();
+            $("#grid").data("kendoGrid").dataSource.page(1);
+        });
+
+        grid = $("#grid").kendoGrid({
+            dataSource: {
+                transport: {
+                    read: {
+                        url: "@Url.Action("ListarArchivo")",
+                        type: "GET",
+                        data: function () {
+                            return {
+                                NOMBRE: $('#txtNombre').val(),
+                                ID_MOTIVO_ENVIO_ARCHIVO: $("#kcbMotivoEnvioArchivo").val()
+                            };
+                        }
+                    }
+                },
+                schema: {
+                    data: "data",
+                    total: "total",
+                    model: { id: "ID_ARCHIVO" }
+                },
+                serverPaging: true
+            },
+            columns: [
+                { field: "ID_ARCHIVO", hidden: true },
+                { field: "SYS_GUID", hidden: true },
+                { field: "RNUM", title: "Nº", width: "40px" },
+                { field: "NOMBRE", title: "NOMBRE DE ARCHIVO" },
+                { field: "MOTIVO_ENVIO_ARCHIVO", title: "ESTADO ARCHIVO", width: "160px" },
+                { field: "XFEC_REG", title: "FECHA DE REG.", width: "140px" },
+                { field: "XFEC_ACT", title: "FECHA DE ACT.", width: "140px" },
+            ],
+            selectable: "multiple",
+            pageable: {
+                pageSize: 20
+            }
+        });
+
+        $("#fileArchivo").change(function (e) {
+            var input = document.getElementById('fileArchivo');
+            var cnt = input.files.length;
+            switch (cnt) {
+                case 0:
+                    $("#btnFile").text("Seleccionar archivo...");
+                    $("#btnUpload").prop("disabled", true);
+                    break;
+                case 1:
+                    $("#btnFile").text(truncateString(input.files.item(0).name, 40));
+                    $("#btnUpload").prop("disabled", false);
+                    break;
+                default:
+                    $("#btnFile").text(cnt + " archivos seleccionados");
+                    $("#btnUpload").prop("disabled", false);
+                    break;
+            }
+        });
+
+        $("#btnFile").click(function (e) {
+            $("#fileArchivo").trigger("click");
+        });
+
+        $("#btnUpload").click(function (e) {
+            $("#formUploadArchivo").trigger("submit");
+        });
+
+        $("#formUploadArchivo").submit(function (e) {
+            e.preventDefault();
+            var files = document.getElementById('fileArchivo').files;
+            $.each(files, function (key, value) {
+                var data = new FormData();
+                data.append("DocumentoAdjunto", value);
+                $.ajax({
+                    url: '@Url.Action("GuardarArchivo")',
+                    data: data,
+                    method: 'POST',
+                    processData: false,
+                    contentType: false,
+                    beforeSend: function () {
+                        bloquoteObject();
+                    },
+                    success: function (data) {
+                        if (!data.rpta) {
+                            alert("Error");
+                        } else {
+                            if (files.length == (key + 1)) {
+                                $("#btnFile").text("Seleccionar archivo...");
+                                $("#btnUpload").prop("disabled", true);
+                                $("#formUploadArchivo").trigger("reset");
+                                $("#grid").data("kendoGrid").dataSource.page(1);
+                            }
+                        }
+                        desbloqObject();
+                    }
+                });
+            });
+        });
+
+        $("#btnDownload").click(function () {
+            var grid = $("#grid").data("kendoGrid");
+            var selectedItem = grid.dataItem(grid.select());
+            if (selectedItem == null) {
+                bootbox.alert({
+                    size: "small",
+                    message: "Seleccione un registro de la tabla",
+                });
+            }
+            window.open("@Url.Action("ObtenerArchivoFisico")?CARPETA_USUARIO=" + selectedItem.ID_USUARIO_REG + "&NOMBRE_ARCHIVO=" + selectedItem.NOMBRE, "_blank");
+        });
+
+        $("#btnTrash").click(function () {
+            var grid = $("#grid").data("kendoGrid");
+            var cnt = grid.select().length;
+            switch (cnt) {
+                case 0:
+                    bootbox.alert({
+                        size: "small",
+                        message: "Seleccione un registro de la tabla",
+                    });
+                    break;
+                case 1:
+                    var dataItem = grid.dataItem(grid.select()[0]);
+                    bootbox.confirm("¿Esta seguro que desea eliminar '" + dataItem.NOMBRE + "'?.", function (res) {
+                        if (res) {
+                            $.ajax({
+                                url: '@Url.Action("EliminarArchivo")',
+                                type: 'POST',
+                                data: { ID_ARCHIVO: dataItem.ID_ARCHIVO },
+                                beforeSend: function () {
+                                    bloquoteObject();
+                                },
+                                success: function (data) {
+                                    if (!data.rpta) {
+                                        alert("error")
+                                    } else {
+                                        $("#grid").data("kendoGrid").dataSource.page(1);
+                                    }
+                                    desbloqObject();
+                                }
+                            });
+                        }
+                    });
+                    break;
+                default:
+                    bootbox.confirm("¿Esta seguro que desea eliminar " + cnt + " archivos seleccionados?", function (res) {
+                        if (res) {
+                            grid.select().each(function (key, value) {
+                                var dataItem = grid.dataItem($(this));
+                                $.ajax({
+                                    url: '@Url.Action("EliminarArchivo")',
+                                    type: 'POST',
+                                    data: { ID_ARCHIVO: dataItem.ID_ARCHIVO },
+                                    beforeSend: function () {
+                                        bloquoteObject();
+                                    },
+                                    success: function (data) {
+                                        if (!data.rpta) {
+                                            alert("error")
+                                        } else {
+                                            if (cnt == (key + 1)) {
+                                                $("#grid").data("kendoGrid").dataSource.page(1);
+                                            }
+                                        }
+                                        desbloqObject();
+                                    }
+                                });
+                            });
+                        }
+                    });
+                    break;
+            }
+        });
+
+        $("#btnShare").click(function () {
+            var grid = $("#grid").data("kendoGrid");
+            var cnt = grid.select().length;
+            switch (cnt) {
+                case 0:
+                    bootbox.alert({
+                        size: "small",
+                        message: "Seleccione un registro de la tabla",
+                    });
+                    break;
+                case 1:
+                    var dataItem = grid.dataItem(grid.select()[0]);
+                    $.ajax({
+                        url: "@Url.Action("CompartirArchivo")",
+                        method: 'POST',
+                        data: {
+                            ID_ARCHIVO: dataItem.ID_ARCHIVO,
+                            ID_USUARIO_REG: dataItem.ID_USUARIO_REG,
+                            NOMBRE: dataItem.NOMBRE,
+                            XFEC_ACT: dataItem.XFEC_ACT,
+                            XFEC_REG: dataItem.XFEC_REG
+                        },
+                        beforeSend: function () {
+                            bloquoteObject();
+                        },
+                        success: function (data) {
+                            desbloqObject();
+                            $(".seccionModal").html(data);
+                            $("#contenedor").modal('show');
+                        }
+                    });
+                    break;
+                default:
+                    var data = [];
+                    grid.select().each(function (key, value) {
+                        var dataItem = grid.dataItem($(this));
+                        data.push(dataItem.ID_ARCHIVO + "*" + dataItem.NOMBRE + "*");
+                    });
+                    $.ajax({
+                        url: "@Url.Action("CompartirArchivoMultiple")",
+                        method: 'POST',
+                        data: {
+                            strArchivos: data.join("|")
+                        },
+                        beforeSend: function () {
+                            bloquoteObject();
+                        },
+                        success: function (data) {
+                            desbloqObject();
+                            $(".seccionModal").html(data);
+                            $("#contenedor").modal('show');
+                        }
+                    });
+                    break;
+            }
+        });
+
+        $("#btnInbox").click(function () {
+            $.ajax({
+                url: "@Url.Action("InboxArchivo")",
+                beforeSend: function () {
+                    bloquoteObject();
+                },
+                success: function (data) {
+                    desbloqObject();
+                    $(".seccionModal").html(data);
+                    $("#contenedor").modal('show');
+                }
+            });
+        });
+
+        $("#btnBook").click(function () {
+            var grid = $("#grid").data("kendoGrid");
+            var cnt = grid.select().length;
+            if (cnt != 1) {
+                bootbox.alert({
+                    size: "small",
+                    message: "Seleccione 1 registro de la tabla",
+                });
+            } else {
+                var dataItem = grid.dataItem(grid.select()[0]);
+                $.ajax({
+                    url: "@Url.Action("HistorialArchivo")",
+                    data: {
+                        GUID_ARCHIVO: dataItem.SYS_GUID,
+                        NOMBRE_ARCHIVO: dataItem.NOMBRE
+                    },
+                    beforeSend: function () {
+                        bloquoteObject();
+                    },
+                    success: function (data) {
+                        desbloqObject();
+                        $(".seccionModal").html(data);
+                        $("#contenedor").modal('show');
+                    }
+                });
+            }
+        });
+    });
+</script>

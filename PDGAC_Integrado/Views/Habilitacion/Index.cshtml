@@ -1,0 +1,57 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades;
+@model T_MAE_TIPO_AUTORIZACION
+@{
+    ViewBag.Title = "Index";
+}
+
+<link href="~/Content/css/jquery.dataTables.min.css" rel="stylesheet" />
+<script src="~/Content/Scripts/jquery.dataTables.min.js"></script>
+<script src="~/Content/Scripts/Base/Habilitacion/js_Index.js"></script>
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            <i class="fa fa-tasks fa"></i>
+            Gestión de Habilitación
+        </h3>
+    </div>
+    <div class="panel-body">
+        @using (Html.BeginForm("form_habilitacion"))
+        {
+            <div class="form-horizontal">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder">Criterios de Búsqueda</legend>
+
+                    <div class="row col-md-6">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.DESCRIPCION, new { @class = "control-label col-md-4" })
+                            <div class="col-md-8">
+                                @Html.TextBoxFor(model => model.DESCRIPCION, new { @class = "form-control", placeholder = "Buscar Habilitacion" })
+                                @Html.ValidationMessageFor(model => model.DESCRIPCION)
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="col-md-offset-4 col-md-8">
+                                <button type="submit" class="btn btn-default"><span class="glyphicon glyphicon-search" aria-hidden="true"></span> Buscar</button>
+                                <button type="button" class="btn btn-primary modalMTC" data-url="@Url.Action("NewHabilitacion")"><span class=" glyphicon glyphicon-floppy-disk" aria-hidden="true"></span> Nuevo Habilitación</button>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        }
+
+        <table class="table table-striped table-bordered table-hover table-condensed dt-responsive" id="grid_habilitacion">
+            <thead>
+                <tr>
+                    <th>Descripcion</th>
+                    <th>Giro</th>
+                    <th class="text-center">Activo?</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+        </table>
+    </div>
+</div>

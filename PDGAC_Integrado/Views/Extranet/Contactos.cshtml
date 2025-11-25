@@ -1,0 +1,72 @@
+﻿@model IEnumerable<Entidades.Base.BEAutocomplete>
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title">
+                <strong>Contactos</strong>
+            </h4>
+        </div>
+        <div class="modal-body">
+            <table id="contactos">
+                <thead>
+                    <tr>
+                        <th data-field="value"></th>
+                        <th data-field="APELLIDO_PATERNO"></th>
+                        <th data-field="APELLIDO_MATERNO"></th>
+                        <th data-field="NOMBRES"></th>
+                        <th data-field="label">NOMBRE COMPLETO</th>
+                        <th data-field="TIPDOCUMENTO">TIPO DE DOCUMENTO</th>
+                        <th data-field="NUMERODOC">N° DOCUMENTO</th>
+                        <th data-field="XCARGO_DETALLE">CARGO</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var contacto in Model)
+                    {
+                        <tr>
+                            <td>@contacto.value</td>
+                            <td>@contacto.APELLIDO_PATERNO</td>
+                            <td>@contacto.APELLIDO_MATERNO</td>
+                            <td>@contacto.NOMBRES</td>
+                            <td>@contacto.label</td>
+                            <td>@contacto.TIPDOCUMENTO</td>
+                            <td>@contacto.NUMERODOC</td>
+                            <td>@contacto.XCARGO_DETALLE.ToUpper()</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-primary" id="btnSeleccionar">Seleccionar</button>
+            <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        $("#contactos").kendoGrid({
+            selectable: "single"
+        });
+        $("#contactos").data("kendoGrid").hideColumn("value");
+        $("#contactos").data("kendoGrid").hideColumn("APELLIDO_PATERNO");
+        $("#contactos").data("kendoGrid").hideColumn("APELLIDO_MATERNO");
+        $("#contactos").data("kendoGrid").hideColumn("NOMBRES");
+        $("#btnSeleccionar").click(function () {
+            var grid = $("#contactos").data("kendoGrid");
+            var selectedItem = grid.dataItem(grid.select());
+            if (selectedItem) {
+                $("#XID_CONTACTO").val(selectedItem.value);
+                $("#CONTACTO_APELLIDO_PATERNO").text(selectedItem.APELLIDO_PATERNO);
+                $("#CONTACTO_APELLIDO_MATERNO").text(selectedItem.APELLIDO_MATERNO);
+                $("#CONTACTO_NOMBRES").text(selectedItem.NOMBRES);
+                $("#CONTACTO_TIPO_DOCUMENTO").text(selectedItem.NOMBRES);
+                $("#NUMERO_DOCUMENTO").text(selectedItem.NOMBRES);
+                $("#contenedor").modal("hide");
+            }
+        });
+    });
+</script>

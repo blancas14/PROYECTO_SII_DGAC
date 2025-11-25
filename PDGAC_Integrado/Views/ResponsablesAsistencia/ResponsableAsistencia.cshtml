@@ -1,0 +1,316 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades
+@model T_GENM_RESPONSABLE_ASISTENCIA
+<style>
+    .k-dropdown {
+        width: 100%;
+    }
+
+    .k-combobox {
+        width: 100%;
+    }
+
+    @@media (min-width: 1002px) {
+        .modal-md {
+            width: 750px;
+        }
+    }
+</style>
+
+@using (Html.BeginForm("saveResponsable"))
+{
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header modal-header-primary" style="cursor: pointer;">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                <h4 class="modal-title">
+                    @(Model.ID_RESPONSABLE_ASISTENCIA == 0 ? "Nuevo Responsable" : "Editar Responsable")
+                </h4>
+            </div>
+
+            <div class="modal-body">
+                @Html.HiddenFor(model => model.ID_RESPONSABLE_ASISTENCIA)
+                <div class="row">
+                    <div class="col-sm-12 col-md-12">
+                        <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                            <strong>No se puede grabar</strong>
+                            <ul id="ulListaError"></ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-horizontal">
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder">Datos Generales</legend>
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.ID_DIRECCION_MTC, new { @class = "control-label col-md-4" })
+                            <div class="col-md-8">
+                                @if (Model.ID_RESPONSABLE_ASISTENCIA == 0)
+                                {
+                                    @Html.DropDownListFor(model => model.ID_DIRECCION_MTC, new SelectList(ViewBag.Direcciones, "ID_DIRECCION_MTC", "DESCRIPCION"), "", new { @class = "form-control" })
+                                } else {
+                                    @Html.DropDownListFor(model => model.ID_DIRECCION_MTC, new SelectList(ViewBag.Direcciones, "ID_DIRECCION_MTC", "DESCRIPCION"), "", new { @class = "form-control", @disabled = "disabled" })
+                                } 
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.ID_COORDINACION_TECNICA, new { @class = "control-label col-md-4" })
+                            <div class="col-md-8">
+                                @if (Model.ID_RESPONSABLE_ASISTENCIA == 0)
+                                {
+                                    @Html.DropDownListFor(model => model.ID_COORDINACION_TECNICA, new SelectList(ViewBag.Coordinaciones, "ID_COORDINACION_TECNICA", "DESCRIPCION"), "", new { @class = "form-control" })
+                                }
+                                else
+                                {
+                                     @Html.DropDownListFor(model => model.ID_COORDINACION_TECNICA, new SelectList(ViewBag.Coordinaciones, "ID_COORDINACION_TECNICA", "DESCRIPCION"), "", new { @class = "form-control", @disabled = "disabled" })
+                                }
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.ID_TRABAJADOR, new { @class = "control-label col-md-4" })
+                            <div class="col-md-8">
+                                @if (Model.ID_RESPONSABLE_ASISTENCIA == 0)
+                                {
+                                    @Html.DropDownListFor(model => model.ID_TRABAJADOR, new SelectList(ViewBag.Trabajadores, "ID_TRABAJADOR", "NOMBRE_COMPLETO"), "", new { @class = "form-control" })
+                                }
+                                else
+                                {
+                                    @Html.DropDownListFor(model => model.ID_TRABAJADOR, new SelectList(ViewBag.Trabajadores, "ID_TRABAJADOR", "NOMBRE_COMPLETO"), "", new { @class = "form-control", @disabled = "disabled" })
+                                }
+                            </div>
+                        </div>
+
+                        @if (Model.ID_RESPONSABLE_ASISTENCIA == 0)
+                        {
+                            @Html.HiddenFor(model => model.FLG_ESTADO)
+                        }
+                        else
+                        {
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.FLG_ESTADO, new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    @Html.CheckBoxFor(model => model.FLG_ESTADO)
+                                </div>
+                            </div>
+                        }
+                    </fieldset>
+                </div>
+
+                <div id="gridParticipantePI"></div>
+
+            </div>
+            <div class="modal-footer">
+                <div class="btn-group">
+                    <button type="submit" class="btn btn-primary">Aceptar</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<script>
+    $(function () {
+
+        $("#ID_DIRECCION_MTC").kendoComboBox({
+            placeholder: "[SELECCIONE]",
+            dataTextField: "text",
+            dataValueField: "value",
+            filter: "contains",
+            change: function () {
+                var cmb = this;
+                if (cmb.selectedIndex < 0) {
+                    cmb.value('');
+                } else {
+                    $.ajax({
+                        datatype: 'json',
+                        contentType: "application/json",
+                        url: '@Url.Action("ListarCoordinaciones")',
+                        type: 'POST',
+                        data: JSON.stringify({
+                            Id_Direccion_MTC: $("#ID_DIRECCION_MTC").data("kendoComboBox").value()
+                        }),
+                        beforeSend: function () {
+                            bloquoteObject();
+                        },
+                        success: function (data) {
+                            if (!data.rpta) {
+                                errorAddModelo("divError", "ulListaError", data.errores);
+                            } else {
+                                var lObjeto = [];
+                                lObjeto.push({
+                                    value: "",
+                                    text: ""
+                                });
+                                $("#ID_TRABAJADOR").data("kendoComboBox").value('');
+                                $("#ID_TRABAJADOR").data("kendoComboBox").text('');
+                                $("#ID_TRABAJADOR").data("kendoComboBox").setDataSource(lObjeto);
+                                $.each(data.l_T_GENM_COORDINACION_TECNCIA, function (index, value) {
+                                    var Objeto = {
+                                        value: value.ID_COORDINACION_TECNICA,
+                                        text: value.DESCRIPCION
+                                    }
+                                    lObjeto.push(Objeto);
+                                });
+                                $("#ID_COORDINACION_TECNICA").data("kendoComboBox").value('');
+                                $("#ID_COORDINACION_TECNICA").data("kendoComboBox").text('');
+                                $("#ID_COORDINACION_TECNICA").data("kendoComboBox").setDataSource(lObjeto);
+                            }
+
+                            desbloqObject();
+
+                        }
+                    }).fail(function (jqxhr, textStatus, error) {
+                        var err = textStatus + ', ' + error;
+                        console.log("Request Failed: " + err);
+                        desbloqObject();
+                    });
+                }
+            },
+        });
+
+        $('#ID_COORDINACION_TECNICA').kendoComboBox({
+            placeholder: "[SELECCIONE]",
+            dataTextField: "text",
+            dataValueField: "value",
+            filter: "contains",
+            change: function () {
+                var cmb = this;
+                if (cmb.selectedIndex < 0) {
+                    cmb.value('');
+                } else {
+                    $.ajax({
+                        datatype: 'json',
+                        contentType: "application/json",
+                        url: '@Url.Action("ListarTrabajadores")',
+                        type: 'POST',
+                        data: JSON.stringify({
+                            Id_Coordinacion_Tecnica: $("#ID_COORDINACION_TECNICA").data("kendoComboBox").value()
+                        }),
+                        beforeSend: function () {
+                            bloquoteObject();
+                        },
+                        success: function (data) {
+                            if (!data.rpta) {
+                                errorAddModelo("divError", "ulListaError", data.errores);
+                            } else {
+                                var lObjeto = [];
+                                lObjeto.push({
+                                    value: "",
+                                    text: ""
+                                });
+                                $.each(data.l_T_GENM_TRABAJADOR, function (index, value) {
+                                    var Objeto = {
+                                        value: value.ID_TRABAJADOR,
+                                        text: value.NOMBRE_COMPLETO
+                                    }
+                                    lObjeto.push(Objeto);
+                                });
+                                $("#ID_TRABAJADOR").data("kendoComboBox").value('');
+                                $("#ID_TRABAJADOR").data("kendoComboBox").text('');
+                                $("#ID_TRABAJADOR").data("kendoComboBox").setDataSource(lObjeto);
+                            }
+
+                            desbloqObject();
+
+                        }
+                    }).fail(function (jqxhr, textStatus, error) {
+                        var err = textStatus + ', ' + error;
+                        console.log("Request Failed: " + err);
+                        desbloqObject();
+                    });
+                }
+            },
+        });
+
+        $('#ID_TRABAJADOR').kendoComboBox({
+            placeholder: "[SELECCIONE]",
+            dataTextField: "text",
+            dataValueField: "value",
+            filter: "contains",
+            change: function () {
+                var cmb = this;
+                if (cmb.selectedIndex < 0) {
+                    cmb.value('');
+                }
+            },
+        });
+
+        $("#saveResponsable").submit(function (e) {
+            e.preventDefault();
+            if (validDatos()) {
+                var oGenmResponsableAsistencia = {
+                    ID_RESPONSABLE_ASISTENCIA: $("#ID_RESPONSABLE_ASISTENCIA").val(),
+                    ID_DIRECCION_MTC: $("#ID_DIRECCION_MTC").val() || 0,
+                    ID_COORDINACION_TECNICA: $("#ID_COORDINACION_TECNICA").val() || 0,
+                    ID_TRABAJADOR: $("#ID_TRABAJADOR").val() || 0,
+                    FLG_ESTADO: $('#FLG_ESTADO').is(':checked') == true ? true : false
+                }
+                $.ajax({
+                    datatype: 'json',
+                    contentType: "application/json",
+                    url: '@Url.Action("SaveResponsableAsistencia")',
+                    type: 'POST',
+                    data: JSON.stringify({ oGenmResponsableAsistencia: oGenmResponsableAsistencia }),
+                    beforeSend: function () {
+                        bloquoteObject();
+                    },
+                    success: function (data) {
+
+                        console.log(data);
+                        if (!data.rpta) {
+                            errorAddModelo("divError", "ulListaError", data.errores);
+                        } else {
+
+                            $("#contenedor").modal('hide');
+                            cargarGridResponsables();
+                        }
+
+                        desbloqObject();
+
+                    }
+                }).fail(function (jqxhr, textStatus, error) {
+                    var err = textStatus + ', ' + error;
+                    console.log("Request Failed: " + err);
+                    desbloqObject();
+                });
+            }
+        });
+
+        function validDatos() {
+            $(".valError").removeClass("valError");
+            var objData = [];
+            var flg = true;
+
+            if ($("#ID_DIRECCION_MTC").data("kendoComboBox").value() == null || $("#ID_DIRECCION_MTC").data("kendoComboBox").value() == "") {
+                flg = false;
+                $('[aria-owns="ID_DIRECCION_MTC_listbox"]').parents("span").addClass("valError");
+                objData.push({ "ID_DIRECCION_MTC": [{ ErrorMessage: "Debe seleccionar una dirección" }] })
+            }
+
+            if ($("#ID_COORDINACION_TECNICA").data("kendoComboBox").value() == null || $("#ID_COORDINACION_TECNICA").data("kendoComboBox").value() == "") {
+                flg = false;
+                $('[aria-owns="ID_COORDINACION_TECNICA_listbox"]').parents("span").addClass("valError");
+                objData.push({ "ID_COORDINACION_TECNICA": [{ ErrorMessage: "Debe seleccionar una coordinación" }] })
+            }
+
+            if ($("#ID_TRABAJADOR").data("kendoComboBox").value() == null || $("#ID_TRABAJADOR").data("kendoComboBox").value() == "") {
+                flg = false;
+                $('[aria-owns="ID_TRABAJADOR_listbox"]').parents("span").addClass("valError");
+                objData.push({ "ID_TRABAJADOR": [{ ErrorMessage: "Debe seleccionar un trabajador" }] })
+            }
+
+            if (flg) {
+                $("#divError").hide();
+            }
+            else {
+                $("#divError").html('<strong>No se puede grabar</strong><ul id="ulListaError"></ul>');
+                errorAddJS("divError", "ulListaError", objData)
+            }
+
+            return flg;
+        }
+    });
+</script>

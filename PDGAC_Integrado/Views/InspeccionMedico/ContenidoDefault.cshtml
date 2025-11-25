@@ -1,0 +1,759 @@
+﻿@using PDGAC_Integrado.Helper
+@using UtilFactoria
+@using Entidades.Helpers;
+@using Entidades
+@model T_GENM_INSPECCION_MEDICO
+
+@helper CrearListaContenido(IEnumerable<T_GENM_CONTENIDO_LISTA_DSA> contenido, int contenedorId = 0)
+{
+var listaContenido = contenido.Where(o => o.ID_CONTENIDO_ORIGEN == contenedorId).OrderBy(o => o.ORDEN).ToList();
+
+if (listaContenido.Any())
+{
+    int contador = 0;
+    foreach (var item in listaContenido)
+    {
+
+        string deshabilitar = "";
+        string clascombo = "";
+
+        if (item.FLG_TITULO)
+        {
+                <tr class='recorrerfila fila_@item.NOMBRE_LISTA' id='filaContenido_@item.ID_CONTENIDO_LISTA_DSA' identificador='@item.ID_CONTENIDO_LISTA_DSA'>
+                    <td colspan="6">@Html.Raw(item.REFERENCIA)</td>
+                    <td style="display:none;">
+                        @Html.Hidden("XID_CONTENIDO_LISTA_DSA_" + item.ID_CONTENIDO_LISTA_DSA, item.XID_CONTENIDO_LISTA_DSA, new { @id = "XID_CONTENIDO_LISTA_DSA_" + item.ID_CONTENIDO_LISTA_DSA })
+                        @Html.Hidden("XID_ITEM_INSP_LISTA_DSA_" + item.ID_CONTENIDO_LISTA_DSA, item.XID_ITEM_INSP_LISTA_DSA, new { @id = "XID_ITEM_INSP_LISTA_DSA_" + item.ID_CONTENIDO_LISTA_DSA })
+                        @Html.Hidden("ID_RAP_LISTA_DSA_" + item.ID_CONTENIDO_LISTA_DSA, item.ID_RAP_LISTA_DSA, new { @id = "ID_RAP_LISTA_DSA_" + item.ID_CONTENIDO_LISTA_DSA })
+                    </td>
+                </tr>
+        }
+
+        else
+        {
+            if (Model.FLG_HAB_DISCREPANCIA)
+            {
+                deshabilitar = "disabled";
+            }
+
+
+            <tr class='recorrerfila fila_@item.NOMBRE_LISTA' id='filaContenido_@item.ID_CONTENIDO_LISTA_DSA' identificador='@item.ID_CONTENIDO_LISTA_DSA'>
+                <td style="min-width:10px;">@Html.Raw(item.REFERENCIA)</td>
+
+                <td style="display:none;">
+                    @Html.Hidden("ID_RAP_LISTA_DSA_" + item.ID_CONTENIDO_LISTA_DSA, item.ID_RAP_LISTA_DSA, new { @id = "ID_RAP_LISTA_DSA_" + item.ID_CONTENIDO_LISTA_DSA })
+                </td>
+                <td style="min-width:100px;">@item.DESC_RAP_LISTA</td>
+                <td style="display:none;">
+                    @Html.Hidden("DESC_RAP_LISTA_" + item.ID_CONTENIDO_LISTA_DSA, item.DESC_RAP_LISTA, new { @id = "DESC_RAP_LISTA_" + item.ID_CONTENIDO_LISTA_DSA })
+                </td>
+                <td style="display:none;">
+                    @Html.Hidden("XID_TIPO_SUSTENTO_RAP_" + item.ID_CONTENIDO_LISTA_DSA, item.XID_TIPO_SUSTENTO_RAP, new { @id = "XID_TIPO_SUSTENTO_RAP_" + item.ID_CONTENIDO_LISTA_DSA })
+                </td>
+
+                <td style="min-width:300px;">
+                    @Html.Raw(item.DESCRIPCION)
+                </td>
+
+                <td style="display:none;">
+                    @Html.Hidden("XID_CONTENIDO_LISTA_DSA_" + item.ID_CONTENIDO_LISTA_DSA, item.XID_CONTENIDO_LISTA_DSA, new { @id = "XID_CONTENIDO_LISTA_DSA_" + item.ID_CONTENIDO_LISTA_DSA })
+                    @Html.Hidden("XID_ITEM_INSP_LISTA_DSA_" + item.ID_CONTENIDO_LISTA_DSA, item.XID_ITEM_INSP_LISTA_DSA, new { @id = "XID_ITEM_INSP_LISTA_DSA_" + item.ID_CONTENIDO_LISTA_DSA })
+                </td>
+                <td style="min-width:80px;">
+                    @*Html.DropDownList(" cmblistaresutado_" + item.id_contenido_lista_dsa, new selectlist(viewbag.listaresultadodsa, "ID_RESULTADO_LISTA_DSA" , "DESCRIPCION" ), "[SELECCIONE]" , new { @class="form-control" , @id="cmbListaResutado_" + item.id_contenido_lista_dsa, @identificador=item.ID_CONTENIDO_LISTA_DSA })*@
+                    @if (!item.FLG_AYUDA)
+                    {
+                        contador = contador + 1;
+
+                        if (contador == 1 || contador % 5 == 0)
+                        {
+                            clascombo = "cmbListaInspeccion";
+                        }
+                        <select name='cmbListaResutado_@item.ID_CONTENIDO_LISTA_DSA' id='cmbListaResutado_@item.ID_CONTENIDO_LISTA_DSA' identificador='@item.ID_CONTENIDO_LISTA_DSA' class='form-control @clascombo' @deshabilitar>
+                            <option value="">[SELECCIONE]</option>
+                            @foreach (var itemResultado in @Model.l_MAE_RESULTADO_LISTA_DSA)
+                            {
+                                if (itemResultado.ID_RESULTADO_LISTA_DSA == item.ID_RESULTADO_LISTA_DSA)
+                                {
+                                    <option value="@itemResultado.ID_RESULTADO_LISTA_DSA" selected="selected">@itemResultado.ABREVIATURA</option>
+                                }
+                                else
+                                {
+                                    if (itemResultado.ID_RESULTADO_LISTA_DSA == (int)EnumResultadoLista.Satisfactorio)
+                                    {
+                                        <option value="@itemResultado.ID_RESULTADO_LISTA_DSA" selected="selected">@itemResultado.ABREVIATURA</option>
+                                    }
+                                    else
+                                    {
+                                        <option value="@itemResultado.ID_RESULTADO_LISTA_DSA">@itemResultado.ABREVIATURA</option>
+                                    }
+
+                                }
+
+                            }
+                        </select>
+                    }
+
+                </td>
+                <td style="min-width:300px;">
+                    @if (!item.FLG_AYUDA)
+                    {
+                        <textarea name='OBSERVACION_@item.ID_CONTENIDO_LISTA_DSA' id='OBSERVACION_@item.ID_CONTENIDO_LISTA_DSA' identificador='@item.ID_CONTENIDO_LISTA_DSA' class='form-control' placeholder='Ingrese la Discrepancia' style='text-transform: none;' rows='5' maxlength='3900' @deshabilitar>@item.OBSERVACION</textarea>
+                    }
+                </td>
+                <td style="width:90px;">
+                    @if (!item.FLG_AYUDA)
+                    {
+                        <button type="button" class="btn btn-sm btn-primary btnadjuntararchivo" id="btnadjuntar_@item.ID_CONTENIDO_LISTA_DSA" identificador='@item.ID_CONTENIDO_LISTA_DSA' title="Adjuntar Archivo"><i class="fa fa-paperclip"></i>Archivos1</button>
+                    }                    
+                </td>
+                
+            </tr>
+        }
+
+            @CrearListaContenido(contenido, item.ID_CONTENIDO_LISTA_DSA)
+    }
+
+}
+}
+
+@{
+    var lista = @Model.o_T_GENM_LISTA_VERIFICACION_DSA.DESCRIPCION;
+    var boton_valida = "";
+    var boton_no_valida = "";
+}
+
+
+
+<fieldset class="dhhBorder">
+    <legend class="dhhBorder"><strong>Datos de la Inspección</strong></legend>
+
+    <div class="form-horizontal">
+
+
+        <div class="row">
+            <div class="col-sm-4 col-md-4">
+                <div class="form-group">
+                    <label class="col-md-4 col-sm-4 control-label">Empresa:</label>
+                    <div class="col-sm-8 col-md-8">
+                        <p class="form-control-static">
+                            @Model.o_T_GENM_PROGRAMACION_MEDICO.RAZON_SOCIAL
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-sm-4 col-md-4">
+                <div class="form-group">
+                    <label class="col-md-4 col-sm-4 control-label">Giro:</label>
+                    <div class="col-sm-8 col-md-8">
+                        <p class="form-control-static">
+                            @Model.o_T_GENM_PROGRAMACION_MEDICO.DESC_GIRO
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-sm-4 col-md-4">
+                <div class="form-group">
+                    <label class="col-md-4 col-sm-4 control-label">Tipo Inspección:</label>
+                    <div class="col-sm-8 col-md-8" id="divDescTipoInspeccion">
+                        <p class="form-control-static">
+                            @Model.o_T_GENM_PROGRAMACION_MEDICO.DESC_TIPO_INSPECCION_MEDICO
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-4 col-md-4">
+                <div class="form-group">
+                    <label class="col-md-4 col-sm-4 control-label asterisco">Fecha Inspección:</label>
+                    <div class="col-sm-8 col-md-8">
+                        @Html.TextBoxFor(model => model.FECHA_INSPECCION, new { @class = "form-control", @style = "width:100%", @autocomplete = "off", })
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-sm-4 col-md-4">
+                <div class="form-group">
+                    <label class="col-md-4 col-sm-4 control-label">Médico:</label>
+                    <div class="col-sm-8 col-md-8">
+                        @Model.o_T_GENM_PROGRAMACION_MEDICO.NOMBRE_MEDICO
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-sm-4 col-md-4">
+                <div class="form-group">
+                    <label class="col-sm-4 control-label asterisco">Orden Inspección:</label>
+                    <div class="col-sm-8">
+                        @Html.TextBoxFor(model => model.NUMERO_OI, new { @class = "form-control", @style = "width:100%", @maxlength = "15", @autocomplete = "off" })
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+
+        <div class="row" style="display:none;">
+            
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <label class="col-sm-4 control-label asterisco">Lat / Long:</label>
+                    <div class="col-sm-4">
+                        @Html.TextBoxFor(model => model.LATITUD_GD, new { @class = "form-control", @style = "width:100%", @maxlength = "50", @autocomplete = "off", @disabled = "disabled" })
+                        @Html.HiddenFor(model => model.LATITUD_GMS, new { @class = "form-control", @disabled = "disabled" })
+                    </div>
+                    <div class="col-sm-4">
+                        @Html.TextBoxFor(model => model.LONGITUD_GD, new { @class = "form-control", @style = "width:100%", @maxlength = "50", @autocomplete = "off", @disabled = "disabled" })
+                        @Html.HiddenFor(model => model.LONGITUD_GMS, new { @class = "form-control", @disabled = "disabled" })
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="row">
+
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <label class="col-sm-4 control-label asterisco">Lugar Inspección:</label>
+                    <div class="col-sm-8">
+                        <select name="ID_TIPO_LUGAR_DS" id="ID_TIPO_LUGAR_DS" class="form-control">
+                            <option value=""></option>
+                            @foreach (var item in @Model.T_MAE_TIPO_LUGAR_DS)
+                            {
+                                if (item.ID_TIPO_LUGAR_DS == @Model.ID_TIPO_LUGAR_DS)
+                                {
+                                    <option value="@item.ID_TIPO_LUGAR_DS" selected="selected">@item.DESCRIPCION</option>
+                                }
+                                else
+                                {
+                                    <option value="@item.ID_TIPO_LUGAR_DS">@item.DESCRIPCION</option>
+
+                                }
+                            }
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="optOrdenInspeccion" id="optAerodromoOrdenInspeccion" style="display: none">
+                <div class="col-sm-4">
+                    <div class="form-group">
+                        <label class="col-sm-4 control-label asterisco">Aerodromo:</label>
+                        <div class="col-sm-8">
+                            <select name="ID_AERODROMO_INICIO" id="ID_AERODROMO_INICIO" class="form-control">
+                                <option value=""></option>
+                                @foreach (var item in @Model.T_MAE_AERODROMO)
+                                {
+                                    if (item.ID_AERODROMO == @Model.ID_AERODROMO_INICIO)
+                                    {
+                                        <option value="@item.ID_AERODROMO" selected="selected">@item.DESCRIPCION</option>
+                                    }
+                                    else
+                                    {
+                                        <option value="@item.ID_AERODROMO">@item.DESCRIPCION</option>
+                                    }
+
+                                }
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="optOrdenInspeccion" id="optHelipuertoOrdenInspeccion" style="display: none">
+                <div class="col-sm-4">
+                    <div class="form-group">
+                        <label class="col-sm-4 control-label asterisco">Helipuerto:</label>
+                        <div class="col-sm-8">
+                            <select name="ID_HELIPUERTO_INICIO" id="ID_HELIPUERTO_INICIO" class="form-control">
+                                <option value=""></option>
+                                @foreach (var item in @Model.T_GENM_HELIPUERTO)
+                                {
+                                    if (item.ID_HELIPUERTO == @Model.ID_HELIPUERTO_INICIO)
+                                    {
+                                        <option value="@item.ID_HELIPUERTO" selected="selected">@item.DESCRIPCION</option>
+                                    }
+                                    else
+                                    {
+                                        <option value="@item.ID_HELIPUERTO">@item.DESCRIPCION</option>
+                                    }
+
+                                }
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            @*<div class="optOrdenInspeccion" id="optLugarCiudad" style="display: none">
+                <div class="col-sm-4">
+                    <div class="form-group">
+                        <label class="col-sm-4 control-label">Ciudad:</label>
+                        <div class="col-sm-8">
+                            <p class="form-control-static">
+                                <span>@Html.DisplayFor(model => model.o_T_GEND_ACTIVIDAD_DS.DESC_CIUDAD, new { })</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="optOrdenInspeccion" id="optPaisCiudad" style="display: none">
+                <div class="col-sm-4">
+                    <div class="form-group">
+                        <label class="col-sm-4 control-label asterisco">País:</label>
+                        <div class="col-sm-8">
+                            <select name="XPAIS" id="XPAIS" class="form-control">
+                                <option value=""></option>
+                                @foreach (var item in @Model.T_GENM_PAIS)
+                                {
+                                    if (item.XPAIS == @Model.XID_PAIS)
+                                    {
+                                        <option value="@item.XPAIS" selected="selected">@item.DESCRIPCION</option>
+                                    }
+                                    else
+                                    {
+                                        <option value="@item.XPAIS">@item.DESCRIPCION</option>
+                                    }
+
+                                }
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                @if (DataUtil.NullString(Model.XID_INSPECCION_LISTA_DSA).Trim().Equals(string.Empty))
+                {
+
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label class="col-sm-4 control-label asterisco">Ciudad:</label>
+                            <div class="col-sm-8">
+                                <select name="XCIUDAD" id="XCIUDAD" class="form-control">
+                                    <option value=""></option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                }
+                else
+                {
+
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label class="col-sm-4 control-label asterisco">Ciudad:</label>
+                            <div class="col-sm-8">
+                                <select name="XCIUDAD" id="XCIUDAD" class="form-control">
+                                    <option value=""></option>
+                                    @foreach (var item in @Model.T_GENM_CIUDAD)
+                                    {
+                                        if (item.XCIUDAD == @Model.XID_LUGAR_CIUDAD)
+                                        {
+                                            <option value="@item.XCIUDAD" selected="selected">@item.DESCRIPCION</option>
+                                        }
+                                        else
+                                        {
+                                            <option value="@item.XCIUDAD">@item.DESCRIPCION</option>
+                                        }
+
+                                    }
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                }
+
+
+            </div>*@
+
+            <div class="optOrdenInspeccion" id="optUbigeoNacionalOrdenInspeccion" style="display: none">
+                <div class="col-sm-4">
+                    <div class="form-group">
+                        <label class="col-sm-4 control-label asterisco">Departamento:</label>
+                        <div class="col-sm-8">
+                            <select name="XDEPARTAMENTO" id="XDEPARTAMENTO" class="form-control">
+                                <option value=""></option>
+                                @foreach (var item in @Model.T_GENM_DEPARTAMENTO)
+                                {
+                                    if (item.XDEPARTAMENTO == @Model.XDEPARTAMENTO)
+                                    {
+                                        <option value="@item.XDEPARTAMENTO" selected="selected">@item.DESCRIPCION</option>
+                                    }
+                                    else
+                                    {
+                                        <option value="@item.XDEPARTAMENTO">@item.DESCRIPCION</option>
+                                    }
+
+                                }
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                @if (DataUtil.NullString(Model.XID_INSPECCION_MEDICO).Trim().Equals(string.Empty))
+                {
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label class="col-sm-4 control-label asterisco">Provincia:</label>
+                            <div class="col-sm-8">
+                                <select name="XPROVINCIA" id="XPROVINCIA" class="form-control">
+                                    <option value=""></option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                }
+                else
+                {
+
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label class="col-sm-4 control-label asterisco">Provincia:</label>
+                            <div class="col-sm-8">
+                                <select name="XPROVINCIA" id="XPROVINCIA" class="form-control">
+                                    <option value=""></option>
+                                    @foreach (var item in @Model.T_GENM_PROVINCIA)
+                                    {
+                                        if (item.XPROVINCIA == @Model.XPROVINCIA)
+                                        {
+                                            <option value="@item.XPROVINCIA" selected="selected">@item.DESCRIPCION</option>
+                                        }
+                                        else
+                                        {
+                                            <option value="@item.XPROVINCIA">@item.DESCRIPCION</option>
+                                        }
+
+                                    }
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                }
+
+
+            </div>
+
+
+        </div>
+
+        <div class="row optOrdenInspeccion" id="optUbigeoNacionalOrdenInspeccion2" style="display: none">
+
+            @if (DataUtil.NullString(Model.XID_INSPECCION_MEDICO).Trim().Equals(string.Empty))
+            {
+                <div class="col-sm-4">
+                    <div class="form-group">
+                        <label class="col-sm-4 control-label asterisco">Distrito:</label>
+                        <div class="col-sm-8">
+                            <select name="XDISTRITO" id="XDISTRITO" class="form-control">
+                                <option value=""></option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="col-sm-4">
+                    <div class="form-group">
+                        <label class="col-sm-4 control-label asterisco">Distrito:</label>
+                        <div class="col-sm-8">
+                            <select name="XDISTRITO" id="XDISTRITO" class="form-control">
+                                <option value=""></option>
+                                @foreach (var item in @Model.T_GENM_DISTRITO)
+                                {
+                                    if (item.XDISTRITO == @Model.XDISTRITO)
+                                    {
+                                        <option value="@item.XDISTRITO" selected="selected">@item.DESCRIPCION</option>
+                                    }
+                                    else
+                                    {
+                                        <option value="@item.XDISTRITO">@item.DESCRIPCION</option>
+                                    }
+
+                                }
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            }
+
+        </div>
+
+    </div>
+    
+
+    <div class="row">
+        <div class="col-sm-12 col-md-12">
+            <div id="divErrorDatosInspeccion" class="alert alert-warning alert-dismissible" style="display: none">
+                <strong>No se puede grabar</strong>
+                <ul id="ulListaErrorDatosInspeccion"></ul>
+            </div>
+        </div>
+    </div>
+
+
+</fieldset>
+
+<div class="form-horizontal">
+    
+    <fieldset class="dhhBorder">
+        <legend class="dhhBorder"><strong>Datos del Representante</strong></legend>
+
+        @{Html.RenderPartial("_DatosResponsable", Model);}
+
+        <div class="row">
+            <div class="col-sm-12 col-md-12">
+                <div id="divErrorDatosResponsable" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>Observación</strong>
+                    <ul id="ulListaErrorDatosResponsable"></ul>
+                </div>
+            </div>
+        </div>
+
+    </fieldset>
+
+    <br />
+</div>
+
+@if (Model.FLG_HAB_DISCREPANCIA)
+{
+    boton_valida = "";
+    boton_no_valida = "display:none;";
+}
+else
+{
+    boton_valida = "display:none;";
+    boton_no_valida = "";
+}
+
+<div class="panel-group" id="accordion">
+    @{
+        var count = 0;
+    }
+    @foreach (var lista_asociada in Model.l_T_GEND_LISTA_ASOCIADA_DSA)
+    {
+        count = count + 1;
+        <div class="panel panel-default">
+
+            <div class="panel-heading">
+                <a data-toggle="collapse" data-parent="#accordion" href='#@lista_asociada.DESCRIPCION' onclick="descargarLista()">
+                    <span class="glyphicon glyphicon-file"></span> <strong>  @lista_asociada.DESCRIPCION &nbsp; </strong>
+                </a>
+            </div>
+
+
+            @Html.Raw("<div style='height: auto;' id='" + lista_asociada.DESCRIPCION + "' class='panel-collapse collapse listapanel'>")
+
+            <div class="panel-body">
+                <div class="row">
+                    <div class="col-sm-12 col-md-12">
+                        <div class="table-responsive">
+                            <table class="table table-striped table-bordered table-hover table-condensed" id="tblContenido">
+                                <tbody>
+                                    <tr>
+                                        <th style="text-align:center;">ITEM</th>
+                                        <th style="text-align:center;">RAP</th>
+                                        <th style="text-align:center;">ASPECTO A VERIFICAR</th>
+                                        <th style="text-align:center;">N/C</th>
+                                        <th style="text-align:center;">DISCREPANCIA</th>
+                                        <th style="text-align:center;">ARCHIVOS</th>
+                                    </tr>
+                                    @CrearListaContenido(Model.l_T_GENM_CONTENIDO_LISTA_DSA.Where(o => o.ID_LISTA_VERIFICACION_DSA == lista_asociada.ID_LISTA_ASOCIADA_DSA).ToList())
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            @Html.Raw("</div>")
+
+        </div>
+
+    }
+
+</div>
+
+<div class="form-horizontal">
+
+    <div class="row">
+        <div class="col-sm-12 col-md-12">
+            <div class="form-group">
+                <div class="col-sm-12 col-md-12">
+                    @Html.TextAreaFor(model => model.OBSERVACION, new { @class = "form-control", @placeholder = "Describa una observación en caso sea necesario", @maxlength = "3985", @rows = "6", @style = "text-transform: none;", @autocomplete = "off" })
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row" style="display:none;">
+        <div class="col-sm-12 col-md-12">
+            <div class="form-group">
+                @Html.LabelFor(model => model.FLG_SATISFACTORIA, new { @class = "control-label col-sm-6 col-md-6" })
+                <div class="col-sm-6 col-md-6">
+                    @Html.CheckBoxFor(model => model.FLG_SATISFACTORIA)
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+<div class="row">
+    <div class="col-sm-6 col-md-6" style="overflow:auto;">
+
+        <div class="panel panel-primary" id="panelFirmaDiscrepancia">
+            <div class="panel-heading">
+                <h3 class="panel-title"><i class="fa fa-bars"></i> <span id="panelDiscrep"> Conformidad del Inspector Responsable</span></h3>
+            </div>
+            <div class="panel-body">
+                <div class="form-horizontal" style="overflow:auto;">
+
+                    <div style="text-align:center;@(Model.l_GEND_FIRMA_INSP_LISTA_DSA.Count() > 0 ? "display: none" : "")" id="divFirmaNew">
+                        <div>
+                            <div id="signature"></div>
+                        </div>
+
+                        <div>
+                            <button id="btnResetFirma" type="button" class="btn btn-primary"><i class="fa fa-remove"></i><span class="hidden-xs">Limpiar</span></button>
+                            <input type="hidden" id="flgfirma" name="flgfirma" />
+                            @if (@Model.l_GEND_FIRMA_INSP_LISTA_DSA.Count() > 0)
+                            {
+                                <button id="btnCancelFirma" type="button" class="btn btn-default"><i class="fa fa-remove"></i><span class="hidden-xs">Cancelar</span></button>
+                            }
+                        </div>
+                    </div>
+
+                    <div style="text-align:center;@(Model.l_GEND_FIRMA_INSP_LISTA_DSA.Count() == 0 ? "display: none" : "")" id="divFirmaEdit">
+                        <div>
+                            <img style="width: 100%;height: 205px;" id="imgAccount" src="data:image/png;base64,@(Model.l_GEND_FIRMA_INSP_LISTA_DSA.Count() == 0 ? String.Empty : Model.l_GEND_FIRMA_INSP_LISTA_DSA[0].FOTO_INSPECTOR)" />
+                        </div>
+                        <div>
+                            <button id="btnUpdateFirma" type="button" class="btn btn-primary"><i class="fa fa-pencil"></i><span class="hidden-xs">Actualizar</span></button>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="col-sm-6 col-md-6" style="overflow:auto;">
+
+        <div class="panel panel-primary" id="panelFirmaAuditado">
+            <div class="panel-heading">
+                <h3 class="panel-title"><i class="fa fa-bars"></i> <span id="panelDiscrep"> Conformidad del Inspeccionado</span></h3>
+            </div>
+            <div class="panel-body">
+                <div class="row">
+                    <div class="col-lg-12 divDatosInspeccion" style="overflow:auto;">
+                        <div class="row">
+                            <div class="form-group clearfix">
+                                <div class="col-md-12">
+                                    <div class="input-group">
+                                        @Html.DropDownListFor(model => model.o_T_GEND_FIRMA_INSP_MEDICO.l_Inspeccionado_Id, new SelectList(Model.o_T_GEND_FIRMA_INSP_MEDICO.l_T_GEND_FIRMA_INSP_MEDICO, "NUMERO_DOCUMENTO", "NOMBRE_COMPLETO"), "", new { @class = "form-control", id = "cmbInspeccionado" })
+                                        <span class="input-group-btn">
+                                            <button class="btn btn-primary" id="btnUpdateInspeccionado" data-url="@Url.Action("SendMessage", "EvaluacionPractica")" type="button"><span class="glyphicon glyphicon-refresh"></span> Actualizar </button>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            @Html.HiddenFor(model => model.o_T_GEND_FIRMA_INSP_MEDICO.XID_TIPO_DOCUMENTO)
+                            @Html.HiddenFor(model => model.o_T_GEND_FIRMA_INSP_MEDICO.NOMBRE_INSP)
+                            @Html.HiddenFor(model => model.o_T_GEND_FIRMA_INSP_MEDICO.APELLIDO_PATERNO_INSP)
+                            @Html.HiddenFor(model => model.o_T_GEND_FIRMA_INSP_MEDICO.APELLIDO_MATERNO_INSP)
+                            @Html.HiddenFor(model => model.o_T_GEND_FIRMA_INSP_MEDICO.DESC_TIPO_DOCUMENTO)
+                            @Html.HiddenFor(model => model.o_T_GEND_FIRMA_INSP_MEDICO.DESC_CARGO)
+                            @Html.HiddenFor(model => model.o_T_GEND_FIRMA_INSP_MEDICO.NUMERO_DOCUMENTO)
+                            @Html.HiddenFor(model => model.o_T_GEND_FIRMA_INSP_MEDICO.NUMERO_TELEFONO)
+                            <div class="form-group">
+                                <div class="col-md-12">
+                                    @Html.TextAreaFor(model => model.o_T_GEND_FIRMA_INSP_MEDICO.OBSERVACION_INSP, new { @class = "form-control", @placeholder = "Describa una observación en caso sea necesario", @maxlength = "3999", @rows = "5", @style = "text-transform: none;", @autocomplete = "off" })
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="col-md-12">
+                                    <div class="checkbox">
+                                        <label>
+                                            @Html.CheckBoxFor(model => model.o_T_GEND_FIRMA_INSP_MEDICO.FLG_FIRMO_INSPECCION, new { @class = "checkboxFirma" }) ¿Firmó?
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="col-md-12">
+                                    <div class="input-group">
+                                        @*Html.TextBoxFor(model => model.o_T_GEND_FIRMA_INSP_MEDICO.CORREO, new { @class = "form-control", @style = "width:100%; text-transform: none;", @autocomplete = "off", @placeholder = "Ingrese correo" })*@
+                                        @Html.ListBoxFor(model => model.o_T_GEND_FIRMA_INSP_MEDICO.l_Correo_Idx, new MultiSelectList(Model.o_T_GEND_FIRMA_INSP_MEDICO.l_T_CORREO_INSPECCIONADO, "CORREO", "CORREO"), new { @class = "form-control", @id = "l_Correo_Idx" })
+                                        <span class="input-group-btn" style="@boton_no_valida" id="spanMessageIn">
+                                            <button class="btn btn-primary" id="btnSenMessage" type="button"><span class="glyphicon glyphicon-send"></span> Enviar </button>
+                                        </span>
+                                        <span class="input-group-btn " style="@boton_valida" id="spanMessageOut">
+                                            <button class="btn btn-primary" id="btnSenMessageAgain" type="button"><span class="glyphicon glyphicon-send"></span> Enviar </button>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 hidden divFirmaInspeccion" style="overflow:auto;">
+                        <div style="text-align:center;@(Model.o_T_GEND_FIRMA_INSP_MEDICO.l_T_GEND_FIRMA_INSP_MEDICO.Count() > 0 ? "display: none" : "")" id="divFirmaNewInsp">
+                            <div>
+                                <div id="signatureInsp"></div>
+                            </div>
+
+                            <div>
+                                <button id="btnResetFirmaInsp" type="button" class="btn btn-primary"><i class="fa fa-remove"></i><span class="hidden-xs">Limpiar</span></button>
+                                <input type="hidden" id="flgfirmaInsp" name="flgfirmaInsp" />
+                                @if (@Model.l_GEND_FIRMA_INSP_LISTA_DSA.Count() > 0)
+                                {
+                                    <button id="btnCancelFirmaInsp" type="button" class="btn btn-default"><i class="fa fa-remove"></i><span class="hidden-xs">Cancelar</span></button>
+                                }
+                            </div>
+                        </div>
+
+                        <div style="text-align:center;@(Model.o_T_GEND_FIRMA_INSP_MEDICO.l_T_GEND_FIRMA_INSP_MEDICO.Count() == 0 ? "display: none" : "")" id="divFirmaEditInsp">
+                            <div>
+                                <img style="width: 100%;height: 205px;" id="imgAccountInsp" src="data:image/png;base64,@(Model.o_T_GEND_FIRMA_INSP_MEDICO.l_T_GEND_FIRMA_INSP_MEDICO.Count() == 0 ? String.Empty : Model.o_T_GEND_FIRMA_INSP_MEDICO.l_T_GEND_FIRMA_INSP_MEDICO[0].FOTO_INSPECCIONADO)" />
+                            </div>
+
+                            <div>
+                                <button id="btnUpdateFirmaInsp" type="button" class="btn btn-primary"><i class="fa fa-pencil"></i><span class="hidden-xs">Actualizar</span></button>
+                            </div>
+
+                        </div>
+                    </div>
+
+
+                    <div class="col-sm-12 col-md-12">
+                        <div id="divErrorInspeccionado" class="alert alert-warning alert-dismissible" style="display: none">
+                            <strong>No se puede grabar</strong>
+                            <ul id="ulListaErrorInspeccionado"></ul>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<div class="row">
+    <div class="col-sm-12 col-md-12">
+        <div id="divErrorContenido" class="alert alert-warning alert-dismissible" style="display: none">
+            <strong>No se puede grabar</strong>
+            <ul id="ulListaErrorContenido"></ul>
+        </div>
+    </div>
+</div>

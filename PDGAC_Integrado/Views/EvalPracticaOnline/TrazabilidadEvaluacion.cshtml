@@ -1,0 +1,329 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades
+@model T_GENM_PASOS_EVAL_PRACTICA
+
+
+
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true" id="btnCancelarOficio">&times;</button>
+            <h4 class="modal-title" id="Prueba3">
+                Trazabilidad de la Evaluación Práctica
+            </h4>
+        </div>
+
+        <div class="modal-body">
+
+            @Html.HiddenFor(model => model.XID_EVAL_PRACTICA_ONLINE)
+
+            <fieldset class="dhhBorder">
+                <legend class="dhhBorder"><strong><span class="text-primary">Datos del Solicitante</span></strong></legend>
+                <div class="form-horizontal">
+                    <div class="row">
+                        <div class="col-sm-6 col-md-6">
+                            <div class="form-group">
+                                <label class="control-label col-md-4 ">Nombres</label>
+                                <div class="col-md-8">
+                                    <p class="form-control-static">
+                                        @Model.l_T_Pasos_Evaluacion[0].NOMBRE_SOLICITANTE
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-md-6">
+                            <div class="form-group">
+                                <label class="control-label col-md-4 ">Tramite</label>
+                                <div class="col-md-8">
+                                    <p class="form-control-static">
+                                        @Model.l_T_Pasos_Evaluacion[0].DESC_TRAMITE - @Model.l_T_Pasos_Evaluacion[0].DESC_LICENCIA
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </fieldset>
+
+
+
+            <div class="table-responsive">
+                <table class="table table-striped table-bordered table-hover table-condensed">
+                    <thead>
+                        <tr>
+                            <th style="text-align:center;">PASO</th>
+                            <th style="text-align:center;">SITUACIÓN</th>
+                            <th style="text-align:center;">AREA RECEPCIONADA</th>
+                            <th style="text-align:center;">VER DETALLE</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.l_T_Pasos_Evaluacion)
+                        {
+                            <tr>
+                                <td style="text-align:center;">@item.PASO</td>
+                                <td style="text-align:center;">@item.DESC_SITUACION</td>
+                                <td style="text-align:center;">@item.DESC_AREA</td>
+
+                                @if (@item.FLG_SITUACION)
+                                {
+                                    <td style="text-align:center;">
+                                        <a class="btn btn-primary btn-sm" data-toggle="tooltip" data-placement="bottom" title='Ver Detalle' onclick="verDetalle('@item.ID_SITUACION_EVAL_PRACTICA')">
+                                            <i class="fa fa-edit"></i>
+                                        </a>
+                                    </td>
+
+                                }
+                                else
+                                {
+                                    <td></td>
+                                }
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+
+            @if (Model.FLG_PROGRAMADO)
+            {
+                <div id="divProgramacion" style="display:none;">
+
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder"><strong><span class="text-primary">Datos de la Programación</span></strong></legend>
+                        <div class="form-horizontal">
+                            <div class="row">
+                                <div class="col-sm-6 col-md-6">
+                                    <div class="form-group">
+                                        <label class="control-label col-md-4 ">Empresa</label>
+                                        <div class="col-md-8">
+                                            <p class="form-control-static">
+                                                @Model.o_GENM_PROGRAMACION_EVALUACION.RAZON_SOCIAL
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6 col-md-6">
+                                    <div class="form-group">
+                                        <label class="control-label col-md-4 ">Giro</label>
+                                        <div class="col-md-8">
+                                            <p class="form-control-static">
+                                                @Model.o_GENM_PROGRAMACION_EVALUACION.DESCRIPCION_GIRO
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-sm-6 col-md-6">
+                                    <div class="form-group">
+                                        <label class="control-label col-md-4 ">Inspector Evaluador</label>
+                                        <div class="col-md-8">
+                                            <p class="form-control-static">
+                                                @Model.o_GENM_PROGRAMACION_EVALUACION.NOMBRE_INSPECTOR
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6 col-md-6">
+                                    <div class="form-group">
+                                        <label class="control-label col-md-4 ">Programación</label>
+                                        <div class="col-md-8">
+                                            <p class="form-control-static">
+                                                DEL @Model.o_GENM_PROGRAMACION_EVALUACION.XFECHA_INICIO - AL @Model.o_GENM_PROGRAMACION_EVALUACION.XFECHA_FIN
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-sm-6 col-md-6">
+                                    <div class="form-group">
+                                        <label class="control-label col-md-4 ">Tipo Inspección</label>
+                                        <div class="col-md-8">
+                                            <p class="form-control-static">
+                                                @Model.o_GENM_PROGRAMACION_EVALUACION.DESC_TIPO_INSPECCION
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6 col-md-6">
+                                    <div class="form-group">
+                                        <label class="control-label col-md-4 ">Lugar Inspección</label>
+                                        <div class="col-md-8">
+
+                                            @if (Model.o_GENM_PROGRAMACION_EVALUACION.ID_TIPO_LUGAR == 902)
+                                            {
+                                                <p class="form-control-static">
+                                                    @Model.o_GENM_PROGRAMACION_EVALUACION.DESC_DEPARTAMENTO - @Model.o_GENM_PROGRAMACION_EVALUACION.DESC_PROVINCIA - @Model.o_GENM_PROGRAMACION_EVALUACION.DESC_DISTRITO
+                                                </p>
+                                            }
+                                            else
+                                            {
+                                                <p class="form-control-static">
+                                                    @Model.o_GENM_PROGRAMACION_EVALUACION.DESC_LUGAR
+                                                </p>
+                                            }
+
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </fieldset>
+
+                </div>
+
+            }
+
+
+            @if (Model.FLG_INSPECCIONADO)
+            {
+                <div id="divEvaluacion" style="display:none;">
+
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder"><strong><span class="text-primary">Datos de la Evaluación Práctica</span></strong></legend>
+                        <div class="form-horizontal">
+                            <div class="row">
+                                <div class="col-sm-6 col-md-6">
+                                    <div class="form-group">
+                                        <label class="control-label col-md-4 ">Empresa</label>
+                                        <div class="col-md-8">
+                                            <p class="form-control-static">
+                                                @Model.o_GENM_PROGRAMACION_EVALUACION.RAZON_SOCIAL
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6 col-md-6">
+                                    <div class="form-group">
+                                        <label class="control-label col-md-4 ">Giro</label>
+                                        <div class="col-md-8">
+                                            <p class="form-control-static">
+                                                @Model.o_GENM_PROGRAMACION_EVALUACION.DESCRIPCION_GIRO
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-sm-6 col-md-6">
+                                    <div class="form-group">
+                                        <label class="control-label col-md-4 ">Inspector Evaluador</label>
+                                        <div class="col-md-8">
+                                            <p class="form-control-static">
+                                                @Model.o_GENM_PROGRAMACION_EVALUACION.NOMBRE_INSPECTOR
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6 col-md-6">
+                                    <div class="form-group">
+                                        <label class="control-label col-md-4 ">Fecha Inspección</label>
+                                        <div class="col-md-8">
+                                            <p class="form-control-static">
+                                                @Model.o_GENM_INSPECCION_EVALUACION.XFECHA_INSPECCION
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-sm-6 col-md-6">
+                                    <div class="form-group">
+                                        <label class="control-label col-md-4 ">Tipo Inspección</label>
+                                        <div class="col-md-8">
+                                            <p class="form-control-static">
+                                                @Model.o_GENM_PROGRAMACION_EVALUACION.DESC_TIPO_INSPECCION
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6 col-md-6">
+                                    <div class="form-group">
+                                        <label class="control-label col-md-4 ">Lugar Inspección</label>
+                                        <div class="col-md-8">
+
+                                            @if (Model.o_GENM_INSPECCION_EVALUACION.ID_TIPO_LUGAR == 902)
+                                            {
+                                                <p class="form-control-static">
+                                                    @Model.o_GENM_INSPECCION_EVALUACION.DESC_DEPARTAMENTO - @Model.o_GENM_INSPECCION_EVALUACION.DESC_PROVINCIA - @Model.o_GENM_INSPECCION_EVALUACION.DESC_DISTRITO
+                                                </p>
+                                            }
+                                            else
+                                            {
+                                                <p class="form-control-static">
+                                                    DEL @Model.o_GENM_INSPECCION_EVALUACION.LUGAR_INICIO AL @Model.o_GENM_INSPECCION_EVALUACION.LUGAR_FIN
+                                                </p>
+                                            }
+
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-sm-6 col-md-6">
+                                    <div class="form-group">
+                                        <label class="control-label col-md-4 ">Matricula</label>
+                                        <div class="col-md-8">
+                                            <p class="form-control-static">
+                                                @Model.o_GENM_INSPECCION_EVALUACION.XMATRICULA
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-sm-12 col-md-12">
+                                    <div class="form-group">
+                                        <label class="control-label col-md-2">Observación</label>
+                                        <div class="col-md-10">
+                                            <p class="form-control-static">
+                                                @Model.o_GENM_INSPECCION_EVALUACION.OBSERVACION
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </fieldset>
+
+                </div>
+            }
+
+
+            <div class="modal-footer">
+                <div class="btn-group">
+                    <button type="button" class="btn btn-default" id="btnCancelar" data-dismiss="modal"><span class="glyphicon glyphicon-remove-circle"></span> Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+
+    function verDetalle(idx) {
+        console.log(idx);
+
+        if (idx == 5) {
+            $("#divProgramacion").show();
+            $("#divEvaluacion").hide();
+        } else {
+            $("#divProgramacion").hide();
+            $("#divEvaluacion").show();
+        }
+    }
+</script>

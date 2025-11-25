@@ -1,0 +1,66 @@
+﻿@model PDGAC_Integrado.Models.V_RPT_EMISION_CARD
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="~/Content/StylePveDGAC.css" rel="stylesheet" />
+<script src="~/Content/Scripts/Base/ReporteTramiteLicencia/js_EmisionCard.js" type="text/javascript"></script>
+
+<br />
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            <i class="fa fa-tasks fa"></i> <strong>EMISION LICENCIA CARD</strong>
+        </h3>
+    </div>
+    <div class="panel-body">
+        @using (Html.BeginForm("frmSearchRptEmisionCard"))
+        {
+            <fieldset class="dhhBorder">
+                <legend class="dhhBorder fw-semibold">Criterios de Búsqueda</legend>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="XID_TIPO_LICENCIA">Tipo Licencia</label>
+                            @Html.DropDownListFor(m => m.XID_TIPO_LICENCIA, new SelectList(ViewBag.SelTipoLicencia, "XID_TIPO_LICENCIA", "DESCRIPCION_ESPANOL"), "", new { @class = "form-control", placeholder = "-- SELECCIONE --" })
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="XFECHA_EMISION_DESDE">Desde</label>
+                                    @Html.TextBoxFor(m => m.XFECHA_EMISION_DESDE, new { @class = "form-control", placeholder = "DESDE" })
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="XFECHA_EMISION_HASTA">Hasta</label>
+                                    @Html.TextBoxFor(m => m.XFECHA_EMISION_HASTA, new { @class = "form-control", placeholder = "HASTA" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fa fa-search"></i> Buscar
+                    </button>
+                    <button type="reset" class="btn btn-default">
+                        <i class="fa fa-refresh"></i> Reiniciar
+                    </button>
+                </div>
+            </fieldset>
+
+            <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                <strong>No se puede grabar</strong>
+                <ul id="ulListaError"></ul>
+            </div>
+        }
+
+        <div id="partialRptEmisionCard" class="embed-container"></div>
+    </div>
+</div>

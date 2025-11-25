@@ -1,0 +1,317 @@
+﻿@using Entidades
+<fieldset id="divDatosMotores" class="dhhBorder" data-div="obsDatosMotores" data-hd="crDatosMotores">
+    <input type="hidden" id="crDatosMotores" name="crDatosMotores" value="0" />
+    <legend class="dhhBorder"><strong>Motores de la Aeronave</strong></legend>
+    <div id="MotoresToolbar">
+        <button type="button" id="addMotorAeronave" class="btn btn-primary btn-sm addMotorAeronave">Agregar Nuevo</button>
+        <button type="button" id="modifyMotorAeronave" class="btn btn-default btn-sm ModifyMotorAeronave">Modificar Datos</button>
+    </div>
+    <div id="gridMotores"></div>
+    <div class="row">
+        <div id="obsDatosMotores" class="col-sm-12 col-md-12" style="display:none;">
+            <div class="alert alert-danger alert-dismissible fade in" role="alert">
+                <h4>Observación</h4>
+                <p></p>
+            </div>
+        </div>
+        <div class="col-sm-12 col-md-12">
+            <div id="divErrorMotorGeneral" class="alert alert-warning alert-dismissible" style="display: none">
+                <strong>No se puede grabar</strong>
+                <ul id="ulListaErrorMotorGeneral"></ul>
+            </div>
+        </div>
+    </div>
+    <div id="modalMotorAeronave" class="modal fade bs-example-modal-lg" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header-primary">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title" id="myModalLabel">Datos de Motor</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <form id="frmRegMotor">
+                            <input type="hidden" id="XMOTOR_AERONAVE_PA" value="" />
+                            <input type="hidden" id="hdActionRegMotor" value="" />
+                            <div class="col-sm-12 col-md-12">
+                                <div class="form-horizontal">
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label asterisco" for="POSICION_MOTOR">Posición</label>
+                                            <div class="col-xs-8">
+                                                @Html.DropDownList("POSICION_MOTOR", new SelectList(ViewBag.ListaPosicionMotores, "XPOSICIONMOTORPA", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-8 col-md-8">
+                                        <div class="form-group">
+                                            <label class="col-xs-2 control-label asterisco" for="FABRICANTE">Fabricante</label>
+                                            <div class="col-xs-10">
+                                                @Html.DropDownList("FABRICANTE_MOTOR", new SelectList(ViewBag.ListaFabricante, "XFABRICANTEPA", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control" })
+                                            </div>
+                                        </div>
+                                    </div>                                    
+                                </div>
+                            </div>
+                            <div class="col-sm-12 col-md-12">
+                                <div class="form-horizontal">                                    
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label asterisco" for="MODELO_MOTOR">Modelo</label>
+                                            <div class="col-xs-8">
+                                                @Html.DropDownList("MODELO_MOTOR", new SelectList(ViewBag.ListaModeloMotor, "XMODELOPA", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label asterisco" for="NUMERO_SERIE">Número Serie</label>
+                                            <div class="col-xs-8">
+                                                @Html.TextBox("NUMERO_SERIE_MOTOR", "", new { @class = "form-control", data_valid = "num_car_gui", @maxlength = "100", @minlength = "3" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label asterisco" for="NUMERO_PARTE_HELICE">Número Parte</label>
+                                            <div class="col-xs-8">
+                                                @Html.TextBox("NUMERO_PARTE_MOTOR", "", new { @class = "form-control", data_valid = "num_car_gui", @maxlength = "100", @minlength = "3" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-12 col-md-12">
+                                <div class="form-horizontal">
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label asterisco" for="FABRICANTE">Vida Límite (Horas)</label>
+                                            <div class="col-xs-8">
+                                                <div class="form-inline">
+                                                    @Html.TextBox("VIDA_LIMITE_HORAS_MOTOR", "", new { @class = "form-control", @style = "width: 100px;", @maxlength = "100" }) :
+                                                    @Html.TextBox("VIDA_LIMITE_MINUTO_MOTOR", "", new { @class = "form-control", @style = "width: 45px;", @maxlength = "100" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label" for="MODELO_MOTOR">Vida Límite (Ciclos)</label>
+                                            <div class="col-xs-8">
+                                                @Html.TextBox("VIDA_LIMITE_CICLO_MOTOR", "", new { @class = "form-control", data_valid = "num_car", @maxlength = "100", @minlength = "3" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label">Vida Límite (Calendario)</label>
+                                            <div class="input-group dropdown col-xs-8">
+                                                @Html.TextBox("VIDA_LIMITE_CALENDARIO", "", new { @class = "form-control", data_valid = "" })
+                                                @Html.Raw(ViewBag.UMedida_VIDA_LIMITE)
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4" style="display:none">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label" for="NUMERO_SERIE">Fecha Información</label>
+                                            <div class="col-xs-8">
+                                                @Html.TextBox("FECHA_VIDA_LIMITE_MOTOR", "", new { @class = "form-control", data_valid = "num_car", @maxlength = "100", @minlength = "3" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-12 col-md-12">
+                                <div class="form-horizontal">
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label asterisco" for="TSN">T.S.N. (Horas Totales)</label>
+                                            <div class="col-xs-8">
+                                                <div class="form-inline">
+                                                    @Html.TextBox("TSN_MOTOR", "", new { @class = "form-control", @style = "width: 100px;", @maxlength = "100" }) :
+                                                    @Html.TextBox("TSN_MINUTO_MOTOR", "", new { @class = "form-control", @style = "width: 45px;", @maxlength = "100" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label" for="CSN">C.S.N. (Ciclos Totales)</label>
+                                            <div class="col-xs-8">
+                                                @Html.TextBox("CSN_MOTOR", "", new { @class = "form-control", data_valid = "" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label" for="FECHA_LIMITE_SN">Fecha Vida Útil</label>
+                                            <div class="col-xs-8">
+                                                @Html.TextBox("FECHA_LIMITE_SN_MOTOR", "", new { @class = "form-control", data_valid = "" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-12 col-md-12">
+                                <div class="form-horizontal">
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label asterisco" for="TSN">T.B.O.</label>
+                                            <div class="col-xs-8">
+                                                <div class="form-inline">
+                                                    @Html.TextBox("TBO_MOTOR", "", new { @class = "form-control", @style = "width: 100px;", @maxlength = "100" }) :
+                                                    @Html.TextBox("TBO_MINUTO_MOTOR", "", new { @class = "form-control", @style = "width: 45px;", @maxlength = "100" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label" for="CSN">C.B.O.</label>
+                                            <div class="col-xs-8">
+                                                @Html.TextBox("CBO_MOTOR", "", new { @class = "form-control", data_valid = "" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label" for="FECHA_LIMITE_SN">Fecha Último Overhaul</label>
+                                            <div class="col-xs-8">
+                                                @Html.TextBox("FECHA_LIMITE_BO_MOTOR", "", new { @class = "form-control", data_valid = "" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-12 col-md-12">
+                                <div class="form-horizontal">
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label asterisco" for="TSO">T.S.O.</label>
+                                            <div class="col-xs-8">
+                                                <div class="form-inline">
+                                                    @Html.TextBox("TSO_MOTOR", "", new { @class = "form-control", @style = "width: 100px;", @maxlength = "100" }) :
+                                                    @Html.TextBox("TSO_MINUTO_MOTOR", "", new { @class = "form-control", @style = "width: 45px;", @maxlength = "100" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label" for="CSO">C.S.O.</label>
+                                            <div class="col-xs-8">
+                                                @Html.TextBox("CSO_MOTOR", "", new { @class = "form-control", data_valid = "" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label" for="FECHA_INICIAL">Fecha Fabricación</label>
+                                            <div class="col-xs-8">
+                                                @Html.TextBox("FECHA_FABRICACION_MOTOR", "", new { @class = "form-control", data_valid = "" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4" style="display:none;">
+                                        <div class="form-group" style="display:none;">
+                                            <label class="col-xs-4 control-label" for="FECHA_LIMITE_SO">Fec. Inform.</label>
+                                            <div class="col-xs-8">
+                                                @Html.TextBox("FECHA_LIMITE_SO_MOTOR", "", new { @class = "form-control", data_valid = "" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-12 col-md-12">
+                                <div class="form-horizontal">
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label asterisco" for="VIDA_LIMITE">Remanente Prox. OH (Horas)</label>
+                                            <div class="col-xs-8">
+                                                <div class="form-inline">
+                                                    @Html.TextBox("REMANENTE_HORAS_MOTOR", "", new { @class = "form-control", @style = "width: 100px;", @maxlength = "100" }) :
+                                                    @Html.TextBox("REMANENTE_MINUTO_MOTOR", "", new { @class = "form-control", @style = "width: 45px;", @maxlength = "100" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label" for="REMANENTE">Remanente Prox. OH (Ciclos)</label>
+                                            <div class="col-xs-8">
+                                                @Html.TextBox("REMANENTE_CICLOS_MOTOR", "", new { @class = "form-control", data_valid = "" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label" for="REMANENTE">Remanente Prox. OH (Días)</label>
+                                            <div class="col-xs-8">
+                                                @Html.TextBox("REMANENTE_DIAS_MOTOR", "", new { @class = "form-control", data_valid = "" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-12 col-md-12">
+                                <div class="form-horizontal">
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label" for="IDENTIFICADOR_DISCO_LIMITANTE">Identificador Disco Limitante</label>
+                                            <div class="col-xs-8">
+                                                @Html.DropDownList("IDENTIFICADOR_DISCO_LIMITANTE_MOTOR", new SelectList(ViewBag.IdentificadorMotor, "XIDENT_DISCO_LIMITANTE_PA", "DESCRIPCION"), new { @class = "form-control", @multiple = "multiple" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label" for="FECHA_LIMITE_SN">Fecha TURM</label>
+                                            <div class="col-xs-8">
+                                                @Html.TextBox("FECHA_TURNM_MOTOR", "", new { @class = "form-control", data_valid = "" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label" for="FECHA_LIMITE_SN">Fecha CURM</label>
+                                            <div class="col-xs-8">
+                                                @Html.TextBox("FECHA_CURM_MOTOR", "", new { @class = "form-control", data_valid = "" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-12 col-md-12">
+                                <div class="form-horizontal">
+                                        <label class="col-md-6 control-label" for="TIPO_PROPULSION">Tipo Propulsión</label>
+                                        <div class="col-md-6">
+                                            @Html.DropDownList("SISTEMA_PROPULSION", new SelectList(ViewBag.ListaSistemaPropulsion, "XID_SISTEMA_PROPULSION", "DESCRIPCION_ESPECIFICA"), "", new { @class = "form-control" })
+                                        </div>
+                                </div>
+                            </div>
+
+
+                            <div class="col-sm-12 col-md-12">
+                                <div id="divErrorMotor" class="alert alert-warning alert-dismissible" style="display: none">
+                                    <strong>No se puede grabar</strong>
+                                    <ul id="ulListaErrorMotor"></ul>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default " data-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary" id="btnRegistroModalMotor">Guardar Datos</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</fieldset>

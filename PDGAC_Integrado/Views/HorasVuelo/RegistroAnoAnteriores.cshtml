@@ -1,0 +1,105 @@
+﻿@using Entidades
+@model T_GENM_HORA
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    #page-wrapper {
+        padding-top: 20px;
+    }
+
+    legend {
+        font-weight: 600;
+    }
+
+    .dhhBorder > a, .dhhBorder button {
+        margin-bottom: 5px;
+    }
+</style>
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">Registro de Horas de Vuelo de Personal Aeronautico: @Model.NOMBRE_COMPLETO</h3>
+    </div>
+    <div class="panel-body">
+        @using (Html.BeginForm("BUSCAR_HORAS_VUELO"))
+        {
+            @Html.HiddenFor(model => model.ID_PERSONAL_AERONAUTICO)
+            <div class="form-horizontal">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder">Registro de Horas de Vuelo de Personal Aeronautico - Años Anteriores</legend>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label for="" class="col-sm-4 control-label">Tipo Función</label>
+                                <div class="col-sm-8">
+                                    @Html.DropDownListFor(model => model.ID_TRIPULACION, new SelectList(Model.l_MAE_TRIPULACION, "ID_TRIPULACION", "DESCRIPCION"), "-")
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label for="" class="col-sm-4 control-label">Año</label>
+                                <div class="col-sm-8">
+                                    @Html.DropDownListFor(model => model.ID_ANO, new SelectList(Model.l_MAE_ANO, "ID_ANO", "DESCRIPCION"), "-", new { @class = "kComboBox" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label for="" class="col-sm-4 control-label">Mes</label>
+                                <div class="col-sm-8">
+                                    @Html.DropDownListFor(model => model.ID_MES, new SelectList(Model.l_MAE_MES, "ID_MES", "DESCRIPCION"), "-", new { @class = "kComboBox" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <div class="col-sm-offset-4 col-sm-8">
+                                    <button type="submit" class="btn btn-primary">Seleccionar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        }
+        <div id="ajaxDiv">
+
+        </div>
+    </div>
+</div>
+
+<script>
+    $(function () {
+        $(".kComboBox").css("width", "100%").kendoComboBox();
+
+        $("#ID_TRIPULACION").css("width", "100%").kendoComboBox({
+            dataTextField: "DESCRIPCION",
+            dataValueField: "ID_TRIPULACION"
+        });
+
+        $("#BUSCAR_HORAS_VUELO").submit(function (e) {
+            e.preventDefault();
+            $.ajax({
+                dataType: "html",
+                url: "/HorasVuelo/ListahoraAnosAnteriores",
+                data: $(this).serialize(),
+                beforeSend: function () {
+                    $("#ajaxDiv").html("cargando...");
+                },
+                success: function (data) {
+                    $("#ajaxDiv").html(data);
+                },
+                error: function (xhr, status) {
+                    $("#ajaxDiv").html("Todo los campos son obligatorios para la busqueda!");
+                }
+            });
+        });
+    });
+</script>

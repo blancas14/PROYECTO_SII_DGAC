@@ -1,0 +1,289 @@
+﻿@using PDGAC_Integrado.Helper
+@model IEnumerable<Entidades.T_GENM_BANDEJA>
+
+
+<div class="row">
+    <div class="col-md-12">
+        <div id="gridAsignaInspectorPA">
+
+        </div>
+    </div>
+</div>
+<!--
+<script>
+
+    $(document).ready(function () {
+        cargarGridAsignaInspectorPA();
+
+    });
+
+    function cargarGridAsignaInspectorPA() {
+        $("#gridAsignaInspectorPA").html('');
+
+
+        var dataSource = new kendo.data.DataSource({
+            transport: {
+                read: {
+                    type: "POST",
+                    url: "/AsignaInspectorPA/ListarAsigInspector",
+                    contentType: "application/json",
+                    dataType: 'json',
+                    
+
+                },
+                parameterMap: function (options, operation) {
+                    //string txtMatricula, string txtSerie, string XESTADO, int page = 0, int pageSize = 10
+                    return JSON.stringify({ objtxtRazonSocial: $('#txtRazonSocial').val(), objtxtMatricula: $('#txtMatricula').val(), objtxtSerie: $('#txtSerie').val(), objfiltro_Tipo_Aeronave: $('#filtro_Tipo_Aeronave').val(), objfiltro_Tipo_Servicio: $('#filtro_Tipo_Servicio').val(), objfiltro_Tipo_Asignacion: $('#filtro_Tipo_Asignacion').val(), page: options.page, pageSize: options.pageSize });
+                    
+                }
+            },
+            schema: {
+                data: "l_GENM_ASIGINSPECTPA",
+                total: "pageSize",
+                type: 'json',
+                model: {
+                    id: "XAERONAVE_PA_BANDEJA",
+                    fields: {
+                        XAERONAVE_PA_BANDEJA: { editable: false, nullable: true },
+                        XBANDEJA: { type: "string" },
+                        XAERONAVE_PA: { type: "string" },
+                        DESCRIPCION: { type: "string" },
+                        XRAZONSOCIAL: { type: "string" },
+                        MATRICULA: { type: "string" },
+                        NUMERO_SERIE: { type: "string" },
+                        XCATEGORIAAERONAVE: { type: "string" },
+                        XTIPOASIGNACION: { type: "string" },
+                        XINSPECCION: { type: "string" },
+                        XDESCRIPINSPECCION: { type: "string" },
+                        XCONTREGISTRO: { type: "string" }
+
+                    }
+                }
+            },
+            pageSize: 10,
+            serverPaging: true,
+            serverFiltering: true,
+            serverSorting: true
+        });
+
+        
+
+        var grid = $("#gridAsignaInspectorPA").kendoGrid({
+
+            dataSource: dataSource,
+            scrollable: true,
+            pageable: true,
+            //beforeSend: function () {
+            //    bloquoteObject();
+            //},
+            dataBound: function () {
+                bloquoteObject();
+                console.log('Entro');
+                //this.expandRow(this.tbody.find("tr.k-master-row").first());
+            },
+            //selectable: "multiple",
+            columns: [
+                {
+                    title: "MARCAR",
+                    width: 80,
+                    template: "<input type='checkbox' class='checkbox' />"                    
+                }, {
+                    field: "",
+                    width: 180,
+                    title: "ESTADO ASIGNACIÓN",
+                    template: "# if (XTIPOASIGNACION == 2) {# <div style='background-color:LightSeaGreen'>&nbsp;</div> # } else {# <div style='background-color:DodgerBlue'>&nbsp;</div> #} #"                    
+                },
+                {
+                    field: "XAERONAVE_PA_BANDEJA",
+                    width: 90,
+                    title: "ID_AEROPABAN",
+                    hidden: true
+                }, {
+                    field: "XBANDEJA",
+                    width: 90,
+                    title: "ID_BANDEJA",
+                    hidden: true
+                }, {
+                    field: "XAERONAVE_PA",
+                    width: 90,
+                    title: "ID_AERONAVE_PA",
+                    hidden: true
+                }, {
+                    field: "DESCRIPCION",
+                    title: "DESCRIPCION",
+                    flex: 1,
+                    hidden: true
+                }, {
+                    field: "XRAZONSOCIAL",
+                    title: "RAZÓN SOCIAL",
+                    flex: 1
+                }, {
+                    field: "MATRICULA",
+                    title: "MATRÍCULA",
+                    flex: 1
+                }, {
+                    field: "NUMERO_SERIE",
+                    title: "SERIE",
+                    flex: 1
+                }, {
+                    field: "XCATEGORIAAERONAVE",
+                    title: "CATEGORÍA AERONAVE",
+                    flex: 1
+                }, {
+                    field: "XTIPOASIGNACION",
+                    width: 90,
+                    title: "TIPO_ASIGNACION",
+                    hidden: true
+                }, {
+                    field: "XINSPECCION",
+                    width: 90,
+                    title: "ID_INSPECCION",
+                    hidden: true
+                }, {
+                    field: "XDESCRIPINSPECCION",
+                    width: 120,
+                    title: "INSPECCIÓN"
+                }, {
+                    field: "XCONTREGISTRO",
+                    width: 90,
+                    title: "CONTREGISTRO",
+                    hidden: true
+            }]
+        }).data("kendoGrid");
+
+        //bind click event to the checkbox
+        grid.table.on("click", ".checkbox", selectRow);
+
+
+    }
+    /*
+    function cargarGridAsignaInspectorPAdd() {
+        
+        $("#gridAsignaInspectorPA").html('');
+
+        $.ajax({
+            datatype: 'json',
+            url: '/AsignaInspectorPA/ListarAsigInspector',
+            type: 'POST',
+            contentType: "application/json",
+            data: JSON.stringify({ objtxtRazonSocial: $('#txtRazonSocial').val(), objtxtMatricula: $('#txtMatricula').val(), objtxtSerie: $('#txtSerie').val(), objfiltro_Tipo_Aeronave: $('#filtro_Tipo_Aeronave').val(), objfiltro_Tipo_Servicio: $('#filtro_Tipo_Servicio').val(), objfiltro_Tipo_Asignacion: $('#filtro_Tipo_Asignacion').val() }),
+            beforeSend: function () {
+                bloquoteObject();
+            },
+            success: function (JsonResponse) {
+                //console.log(JsonResponse);
+
+                var dataSource = new kendo.data.DataSource({
+                    batch: true,
+                    pageSize: 20,
+                    data: JsonResponse.l_GENM_ASIGINSPECTPA,
+                    schema: {
+                        model: {
+                            id: "XAERONAVE_PA_BANDEJA",
+                            fields: {
+                                XAERONAVE_PA_BANDEJA: { editable: false, nullable: true }
+                            }
+                        }
+                    }
+                });
+
+
+                var grid = $("#gridAsignaInspectorPA").kendoGrid({
+
+                    dataSource: dataSource,
+                    pageable: true,
+                    //dataBound: onDataBound,
+                    //height: 300,
+                    columns: [
+                        {
+                            title: "MARCAR",
+                            width: 80,
+                            template: "<input type='checkbox' class='checkbox' />"
+                            //template: "# if(XTIPOASIGNACION == 1) {# <input type='checkbox' class='checkbox' /> #} #"
+                        }, {
+                            field: "",
+                            width: 150,
+                            title: "ESTADO ASIGNACION",                            
+                            template: "# if (XTIPOASIGNACION == 2) {# <div style='background-color:LightSeaGreen'>&nbsp;</div> # } else {# <div style='background-color:DodgerBlue'>&nbsp;</div> #} #"
+                            //template: "# if (FLG_ESTADO == 0) {# <img src='../Content/images/rectangle_green.png' /> #} else {# <img src='../Content/images/rectangle_blue.png' /> #}  #"
+                            
+                        },
+                        {
+                            field: "XAERONAVE_PA_BANDEJA",
+                            width: 90,
+                            title: "ID_AEROPABAN",
+                            hidden: true
+                        }, {
+                            field: "XBANDEJA",
+                            width: 90,
+                            title: "ID_BANDEJA",
+                            hidden: true
+                        }, {
+                            field: "XAERONAVE_PA",
+                            width: 90,
+                            title: "ID_AERONAVE_PA",
+                            hidden: true
+                        }, {
+                            field: "DESCRIPCION",
+                            title: "DESCRIPCION",
+                            flex: 1,
+                            hidden: true
+                        }, {
+                            field: "XRAZONSOCIAL",
+                            title: "RAZON SOCIAL",
+                            flex: 1
+                        }, {
+                            field: "MATRICULA",
+                            title: "MATRICULA",
+                            flex: 1
+                        }, {
+                            field: "NUMERO_SERIE",
+                            title: "SERIE",
+                            flex: 1
+                        }, {
+                            field: "XCATEGORIAAERONAVE",
+                            title: "CATEGORIA AERONAVE",
+                            flex: 1
+                        }, {
+                            field: "XTIPOASIGNACION",
+                            width: 90,
+                            title: "TIPO_ASIGNACION",
+                            hidden: true
+                        }, {
+                            field: "XINSPECCION",
+                            width: 90,
+                            title: "ID_INSPECCION",
+                            hidden: true
+                        }, {
+                            field: "XDESCRIPINSPECCION",
+                            width: 120,
+                            title: "INSPECCION"
+                        }, {
+                            field: "XCONTREGISTRO",
+                            width: 90,
+                            title: "CONTREGISTRO",
+                            hidden: true
+                        }]
+                }).data("kendoGrid");
+
+                //bind click event to the checkbox
+                grid.table.on("click", ".checkbox", selectRow);
+
+                desbloqObject();
+
+            }
+        }).fail(function (jqxhr, textStatus, error) {
+            var err = textStatus + ', ' + error;
+            console.log("Request Failed: " + err);
+            desbloqObject();
+        });
+
+    }
+    */
+
+   
+
+</script>
+
+
+    -->

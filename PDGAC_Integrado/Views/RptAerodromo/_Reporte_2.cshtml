@@ -1,0 +1,259 @@
+﻿@model Entidades.BEReporteAerodromo
+
+<div class="form-horizontal">
+    <fieldset class="dhhBorder">
+        <legend class="dhhBorder">Criterios de Búsqueda</legend>
+        <div class="row">            
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <label class="control-label col-sm-4">Tipo Ámbito</label>
+                    <div class="col-sm-8">
+                        @Html.DropDownListFor(model => model.ID_TIPO_AMBITO, new SelectList(Model.l_T_Mae_Tipo_Ambito, "ID_PV_TIPO_AMBITO", "DESCRIPCION"), "", new { @class = "form-control", @id = "ID_TIPO_AMBITO_RPT2" })
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <label class="control-label col-sm-4">Año</label>
+                    <div class="col-sm-8">
+                        @Html.ListBoxFor(model => model.l_Ano_Id, new MultiSelectList(Enumerable.Empty<SelectListItem>()), new { @class = "form-control", @id = "l_Ano_Id_RPT2" })
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <label class="control-label col-sm-4">Tipo Operación</label>
+                    <div class="col-sm-8">
+                        @Html.ListBoxFor(model => model.l_ID_FORMATO_OPERACION, new MultiSelectList(Enumerable.Empty<SelectListItem>(), "ID_FORMATO_OPERACION", "DESCRIPCION"), new { @class = "form-control", @id = "l_ID_FORMATO_OPERACION_RPT2" })
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row" id="divNacional" style="display:none;">
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <label class="control-label col-sm-4">Ruta</label>
+                    <div class="col-sm-8">
+                        <select id="ID_RUTA_RPT2" name="ID_RUTA_RPT2" class="form-control">
+                            <option value=""></option>
+                            <option value="1">ORIGEN</option>
+                            <option value="2">DESTINO</option>
+                            <option value="3">ORIGEN - DESTINO</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <label class="control-label col-sm-4">Departamento</label>
+                    <div class="col-sm-8">
+                        @Html.DropDownListFor(model => model.l_ID_DEPARTAMENTO, new MultiSelectList(Enumerable.Empty<SelectListItem>(), "DEPARTAMENTO", "DEPARTAMENTO"), new { @class = "form-control", @id = "l_ID_DEPARTAMENTO_RPT2" })
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <label class="control-label col-sm-4">Ciudad</label>
+                    <div class="col-sm-8">
+                        @Html.DropDownListFor(model => model.l_ID_CIUDAD, new MultiSelectList(Enumerable.Empty<SelectListItem>(), "CIUDAD", "CIUDAD"), new { @class = "form-control", @id = "l_ID_CIUDAD_RPT2" })
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row" id="divInternacional" style="display:none;">
+
+            <div class="col-sm-3">
+                <div class="form-group">
+                    <label class="control-label col-sm-4">Continente</label>
+                    <div class="col-sm-8">
+                        @Html.DropDownListFor(model => model.l_ID_CONTINENTE, new SelectList(Enumerable.Empty<SelectListItem>(), "CONTINENTE", "CONTINENTE"), new { @class = "form-control", @id = "l_ID_CONTINENTE_RPT2" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-sm-3">
+                <div class="form-group">
+                    <label class="control-label col-sm-4">Pais</label>
+                    <div class="col-sm-8">
+                        @Html.DropDownListFor(model => model.l_ID_PAIS, new SelectList(Enumerable.Empty<SelectListItem>(), "Pais", "Pais"), new { @class = "form-control", @id = "l_ID_PAIS_INT_RPT2" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-sm-3">
+                <div class="form-group">
+                    <label class="control-label col-sm-4">Ruta</label>
+                    <div class="col-sm-8">
+                        <select id="ID_RUTA_INT_RPT2" name="ID_RUTA_INT_RPT2" class="form-control">
+                            <option value=""></option>
+                            <option value="1">ORIGEN</option>
+                            <option value="2">DESTINO</option>
+                            <option value="3">ORIGEN - DESTINO</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-sm-3">
+                <div class="form-group">
+                    <label class="control-label col-sm-4">Ciudad</label>
+                    <div class="col-sm-8">
+                        @Html.DropDownListFor(model => model.l_ID_CIUDAD, new MultiSelectList(Enumerable.Empty<SelectListItem>(), "DESCRIPCION", "DESCRIPCION"), new { @class = "form-control", @id = "l_ID_CIUDAD_INT_RPT2" })
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+
+
+        <div class="row">
+            <div class="col-sm-12" style="text-align:center;">
+                <div class="form-group">
+                    <div class="col-sm-12">
+                        <button id="btnGenerarGrafico2" class="btn"><i class="fa fa-search"></i> Buscar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-sm-12 col-md-12">
+                <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaError"></ul>
+                </div>
+            </div>
+        </div>
+        
+    </fieldset>
+
+    <div class="row" id="divRpt1" style="display:none;">
+        <div class="col-md-6">
+            <div class="panel panel-info">
+                <div class="panel-heading">
+                    <h3 class="panel-title">
+                        <i class="fa fa-bar-chart"></i>
+                        <b>Gráfico del Total de Número de Pasajeros</b>
+                    </h3>
+                </div>
+                <div class="panel-body">
+                    <div class="form-horizontal">
+                        <input type="hidden" name="TIPOREPORTE1" id="TIPOREPORTE1" value="1" />
+                        <div id="btnExport1">
+                            <button id="btnExpRpt2_Op_1" class="btn btn-success btn-sm"><i class="fa fa-file-excel-o"></i> Exportar a Excel</button>
+                        </div>
+
+                        <div id="gridGrafico1" style="height: 600px;">
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="panel panel-info">
+                <div class="panel-heading">
+                    <h3 class="panel-title">
+                        <i class="fa fa-bar-chart"></i>
+                        <b>Gráfico del Total de Vuelos Realizados</b>
+                    </h3>
+                </div>
+                <div class="panel-body">
+                    <div class="form-horizontal">
+                        <input type="hidden" name="TIPOREPORTE4" id="TIPOREPORTE4" value="4" />
+                        <div id="btnExport2">
+                            <button id="btnExpRpt2_Op_2" class="btn btn-success btn-sm"><i class="fa fa-file-excel-o"></i> Exportar a Excel</button>
+                        </div>
+
+                        <div id="gridGrafico2" style="height: 600px;">
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+</div>
+
+
+<script>
+    
+    function ReperteGrafico2(data) {
+
+        $("#gridGrafico1").html("");
+        $("#gridGrafico2").html("");
+
+        $("#divRpt1").show();
+
+        $("#gridGrafico1").kendoChart({
+            title: {
+                text: "Procentaje del Total de Pasajeros"
+            },
+            legend: {
+                position: "bottom"
+            },
+            dataSource: {
+                data: data
+            },
+            seriesDefaults: {
+                labels: {
+                    template: "#= category # - #= kendo.format('{0:P}', percentage)#",
+                    position: "outsideEnd",
+                    visible: true,
+                    background: "transparent"
+                }
+            },
+            series: [{
+                type: "pie",
+                field: "PORCENTAJE_PASAJERO",
+                categoryField: "RAZON_SOCIAL"/*,
+                explodeField: "explode"*/
+            }],
+            seriesColors: ["#a0a700", "#ff6600", "#ffb43c", "#678900"],
+            tooltip: {
+                visible: true,
+                template: "${ category } - ${ value }%"
+            }
+        });
+
+        $("#gridGrafico2").kendoChart({
+            title: {
+                text: "Procentaje del Total de Vuelos"
+            },
+            legend: {
+                position: "bottom"
+            },
+            dataSource: {
+                data: data
+            },
+            seriesDefaults: {
+                labels: {
+                    template: "#= category # - #= kendo.format('{0:P}', percentage)#",
+                    position: "outsideEnd",
+                    visible: true,
+                    background: "transparent"
+                }
+            },
+            series: [{
+                type: "pie",
+                field: "PORCENTAJE_VUELO",
+                categoryField: "RAZON_SOCIAL"/*,
+                explodeField: "explode"*/
+            }],
+            seriesColors: ["#a0a700", "#ff6600", "#ffb43c", "#678900"],
+            tooltip: {
+                visible: true,
+                template: "${ category } - ${ value }%"
+            }
+        });
+    }
+    
+
+</script>
+

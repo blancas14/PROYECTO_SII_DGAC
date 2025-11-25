@@ -1,0 +1,79 @@
+﻿@model IEnumerable<Entidades.T_GENM_EXAMEN_TEORICO_RPAS_PVE>
+
+<div class="row grid">
+    @foreach (var o_Genm_Examen_Teorico_Pve in Model)
+    {
+        <div class="col-sm-6 col-lg-4">
+            <div class="well well-sm quiz">
+                <div class="form-horizontal">
+                    <input type="hidden" name="ID_ESTADO_EXAMEN_PVE" value="@o_Genm_Examen_Teorico_Pve.ID_ESTADO_EXAMEN_PVE">
+                    <input type="hidden" name="XFECHA_EVALUACION" value="@DateTime.ParseExact(o_Genm_Examen_Teorico_Pve.XFECHA_EVALUACION, "dd/MM/yyyy HH:mm", System.Globalization.CultureInfo.InvariantCulture).ToString("yyyyMMddHHmm")">
+                    <div class="form-group">
+                        <label for="COD_EXAMEN_TEORICO_RPAS" class="col-md-6 control-label">Código Examen</label>
+                        <div class="col-md-6">
+                            <p class="form-control-static">@o_Genm_Examen_Teorico_Pve.COD_EXAMEN_TEORICO_RPAS</p>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="NOMBRE_COMPLETO" class="col-md-6 control-label">Postulante</label>
+                        <div class="col-md-6">
+                            <p class="form-control-static">@o_Genm_Examen_Teorico_Pve.NOMBRE_COMPLETO</p>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="APE_NOMBRES" class="col-md-6 control-label">Documento</label>
+                        <div class="col-md-6">
+                            <p class="form-control-static">@o_Genm_Examen_Teorico_Pve.NUMERO_DOCUMENTO - @o_Genm_Examen_Teorico_Pve.DESC_TIPO_DOCUMENTO</p>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="DESC_CATEGORIA_RPAS_PVE" class="col-md-6 control-label">Categoría</label>
+                        <div class="col-md-6">
+                            <p class="form-control-static">@o_Genm_Examen_Teorico_Pve.DESC_CATEGORIA_RPAS_PVE</p>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="XFECHA_EVALUACION" class="col-md-6 control-label">Fecha Evaluación</label>
+                        <div class="col-md-6">
+                            <p class="form-control-static">@o_Genm_Examen_Teorico_Pve.XFECHA_EVALUACION</p>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="DESC_ESTADO_EXAMEN_PVE" class="col-md-6 control-label">Estado</label>
+                        <div class="col-md-6">
+                            <p class="form-control-static step">@o_Genm_Examen_Teorico_Pve.DESC_ESTADO_EXAMEN_PVE</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="controls">
+                    @if (o_Genm_Examen_Teorico_Pve.ID_ESTADO_EXAMEN_PVE < (int)UtilFactoria.EnumEstadoExamenPve.Cancelado || o_Genm_Examen_Teorico_Pve.ID_ESTADO_EXAMEN_PVE > (int)UtilFactoria.EnumEstadoExamenPve.Terminado)
+                    {
+                        <hr />
+                        <div class="row">
+                            <div class="col-xs-12">
+                                <button type="button" data-url="@Url.Action("UpdateExamenTeoricoRpasPve", new { XID_EXAMEN_TEORICO_RPAS_PVE = o_Genm_Examen_Teorico_Pve.XID_EXAMEN_TEORICO_RPAS_PVE, ID_EVENTO_EXAMEN_PVE = (Int32)UtilFactoria.EnumEventoExamenPve.Habilitar })" class="btn btn-primary modalMTC" title="HABILITAR EXAMEN"><i class="fa fa-check"></i></button>
+                                <button type="button" data-url="@Url.Action("CancelExamenTeoricoRpasPve", new { XID_EXAMEN_TEORICO_RPAS_PVE = o_Genm_Examen_Teorico_Pve.XID_EXAMEN_TEORICO_RPAS_PVE })" class="btn btn-danger modalMTC" title="CANCELAR EXAMEN"><i class="fa fa-ban"></i></button>
+                                <button type="button" data-url="@Url.Action("UpdateExamenTeoricoRpasPve", new { XID_EXAMEN_TEORICO_RPAS_PVE = o_Genm_Examen_Teorico_Pve.XID_EXAMEN_TEORICO_RPAS_PVE, ID_EVENTO_EXAMEN_PVE = (Int32)UtilFactoria.EnumEventoExamenPve.Terminar })" class="btn btn-success modalMTC" title="TERMINAR EXAMEN"><i class="fa fa-floppy-o"></i></button>
+                            </div>
+                            @*<div class="col-xs-4">
+                                    <div class="indicator text-right text-muted">
+                                        <i class="fa fa-user"></i> <i class="fa fa-circle"></i>
+                                        <br />
+                                        <small>Desconectado</small>
+                                    </div>
+                                </div>*@
+                        </div>
+                    }
+
+                    @if (o_Genm_Examen_Teorico_Pve.ID_ESTADO_EXAMEN_PVE == (int)UtilFactoria.EnumEstadoExamenPve.Terminado)
+                    {
+                        <hr />
+                        <a href="@Url.Action("DownloadExamenTeoricoRpasPve", new { XID_EXAMEN_TEORICO_RPAS_PVE = o_Genm_Examen_Teorico_Pve.XID_EXAMEN_TEORICO_RPAS_PVE })" class="btn btn-danger btn-outline btn-block" target="_blank">
+                            <i class="fa fa-file-pdf-o"></i> DESCARGAR
+                        </a>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+</div>

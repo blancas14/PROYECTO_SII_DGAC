@@ -1,0 +1,176 @@
+﻿@using Entidades
+
+<fieldset id="divDatosRegistradorVuelo" class="dhhBorder" data-div="obsDatosRegistradorVuelo" data-hd="crDatosRegistradorVuelo">
+    <input type="hidden" id="crDatosRegistradorVuelo" name="crDatosRegistradorVuelo" value="0" />
+    <legend class="dhhBorder"><strong> Registradores de Vuelo</strong></legend>
+    <div id="MotoresToolbar">
+        <button type="button" id="addRegistraVueloAeronave" class="btn btn-primary btn-sm addMotorAeronave">Agregar Nuevo </button>
+        <button type="button" id="modifyRegistraVueloAeronave" class="btn btn-default btn-sm ModifyMotorAeronave">Modificar Datos </button>
+    </div>
+    <div id="gridRegistradorVuelo"></div>
+    <div class="row">   
+        <div id="obsDatosRegistradorVuelo" class="col-sm-12 col-md-12" style="display:none;">
+            <div class="alert alert-danger alert-dismissible fade in" role="alert">
+                <h4>Observación</h4>
+                <p>
+                </p>
+            </div>
+        </div>    
+        <div class="col-sm-12 col-md-12">
+            <div id="divErrorRegistradorVueloGeneral" class="alert alert-warning alert-dismissible" style="display: none">
+                <strong>No se puede grabar</strong>
+                <ul id="ulListaRegistradorVueloGeneral"></ul>
+            </div>
+        </div>
+    </div>
+
+    <!--Modal para Registrador Vuelo-->
+    <div id="modalRegistraVueloAeronave" class="modal fade bs-example-modal-lg" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header-primary">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title" id="myModalLabel">Datos de Registrador de Vuelo</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <form id="frmRegRegistraVuelo">
+                            <input type="hidden" id="XID_REGISTRADOR_VUELO" value="" />
+                            <input type="hidden" id="hdActionRegRegistraVuelo" value="" />
+
+                            <div class="col-sm-12 col-md-12">
+                                <div class="form-horizontal"> 
+                                    <div class="col-sm-5 col-md-5">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label asterisco" for="TIPO_VUELOS">Tipo Registrador</label>
+                                            <div class="col-xs-8">
+                                                @Html.DropDownList("TIPO_REGISTRADOR_VUELO", new SelectList(ViewBag.ListaTipoRegistradorVuelo, "XID_TIPO_REGISTRADOR_VUELO", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control" })
+                                            </div>
+                                        </div>
+                                    </div>                                   
+                                    <div class="col-sm-7 col-md-7">
+                                        <div class="form-group">
+                                            <label class="col-xs-2 control-label asterisco" for="TIPO_VUELOS">Fabricante</label>
+                                            <div class="col-xs-10">
+                                                @Html.DropDownList("FABRICANTE_REGISTRADOR_VUELO", new SelectList(ViewBag.ListaFabricante, "XFABRICANTEPA", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control" })
+                                            </div>
+                                        </div>
+                                    </div>                                    
+                                </div>
+                            </div>
+                            <div class="col-sm-12 col-md-12">
+                                <div class="form-horizontal">
+                                    <div class="col-sm-5 col-md-5">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label asterisco" for="TIPO_VUELOS">Modelo</label>
+                                            <div class="col-xs-8">
+                                                @Html.DropDownList("MODELO_REGISTRADOR_VUELO", new SelectList(ViewBag.ListaModeloRegVuelo, "XMODELOPA", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control" })
+                                            </div>
+                                        </div>
+                                    </div>                                    
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label asterisco" for="NUMERO_PARTE_REGISTRADOR_VUELO">Número Parte</label>
+                                            <div class="col-xs-8">
+                                                @Html.TextBox("NUMERO_PARTE_REGISTRADOR_VUELO", "", new { @class = "form-control", data_valid = "num_car_gui", @maxlength = "100", @minlength = "3" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-3 col-md-3">
+                                        <div class="form-group">
+                                            <label class="col-xs-3 control-label asterisco" for="NUMERO_SERIE_REGISTRADOR_VUELO">Número Serie</label>
+                                            <div class="col-xs-9">
+                                                @Html.TextBox("NUMERO_SERIE_REGISTRADOR_VUELO", "", new { @class = "form-control", data_valid = "num_car_gui", @maxlength = "100", @minlength = "3" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-12 col-md-12">
+                                <div class="col-sm-12 col-md-12">                                    
+                                        <button type="button" id="btnAgregarFileRV" class="btn btn-primary">Agregar Archivo</button>
+                                        <button type="button" id="btnEliminarFileD" class="btn btn-danger">Eliminar Archivo</button>
+                                        <button type="button" id="btnDescargarFileD" class="btn btn-default">Descargar Archivo</button>
+                                    <br />
+                                    <div id="gridFilesRegistraVuelo"></div>
+                                </div>
+                            </div>
+
+
+                            <div class="col-sm-12 col-md-12">
+                                <div id="divErrorRegistradorVuelo" class="alert alert-warning alert-dismissible" style="display: none">
+                                    <strong>No se puede grabar</strong>
+                                    <ul id="ulListaErrorRegistradorVuelo"></ul>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default " data-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary" id="btnRegistroModalRegistradorVuelo">Guardar Datos</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modalFileRegistroVuelo" class="modal fade bs-example-modal-lg" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel">
+        <div class="modal-dialog modal-md">
+            <div class="modal-content">
+                <div class="modal-header-primary">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title" id="myModalLabelx"><strong> Registro de Archivo de Vuelo </strong></h4>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-sm-12 col-md-12">
+                            <form id="frmRegFileRegistroVuelo">                                
+                                <input type="hidden" id="XID_ARCHIVO_REGISTRA_VUELO" name="XID_ARCHIVO_REGISTRA_VUELO" />
+                                <input type="hidden" id="hdRegistroFileRegistroVuelo" value="" />
+                                <fieldset id="divDatosFileRegistroVuelo" class="dhhBorder" data-div="obsDatosFileRegistroVuelo" data-hd="crDatosFileRegistroVuelo">
+                                    <legend class="dhhBorder"><strong>Datos de Archivo</strong></legend>
+                                    <div class="col-sm-12 col-md-12">
+                                        <div class="form-horizontal">
+                                            <div class="col-sm-12 col-md-12">
+                                                <div class="form-group">
+                                                    <label class="col-xs-3 control-label">Archivo </label>
+                                                    <div class="col-xs-9">
+                                                        <input type="file" id="ARCHIVO" name="ARCHIVO" />
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-sm-12 col-md-12">                                                
+                                                <div class="form-group">
+                                                    <label class="col-xs-3 control-label">Descripción </label>
+                                                    <div class="col-xs-9">
+                                                        @Html.TextArea("DESCRIPCION_FILE", "", new { id = "DESCRIPCION_FILE", @class = "form-control" })
+                                                    </div>
+                                                </div>                                                
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-12 col-md-12">                                        
+                                        <div id="divErrorFileRegistroVuelo" class="alert alert-warning alert-dismissible" style="display: none">
+                                            <strong>No se puede grabar</strong>
+                                            <ul id="ulListaErrorFileRegistroVuelo"></ul>
+                                        </div>
+                                    </div>
+                                </fieldset>
+
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default " data-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary" id="btnRegistroFileRegistroVuelo">Guardar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</fieldset>
+

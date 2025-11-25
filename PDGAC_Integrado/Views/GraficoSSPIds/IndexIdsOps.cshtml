@@ -1,0 +1,340 @@
+﻿@model Entidades.BEDashboardSSP
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="~/Content/EstiloLicencia.css" rel="stylesheet" />
+<script src="~/Content/Scripts/Base/GraficoSSPIds/js_IndexIdsOps.js" type="text/javascript"></script>
+
+<style>
+    .fw-semibold {
+        font-weight: bolder;
+    }
+
+    .tblTalaContainer {
+        max-height: 100px;
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    .tblTala {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 5px;
+    }
+
+        .tblTala th, .tblTala td {
+            border: 1px solid black;
+            padding: 5px;
+            text-align: center;
+            cursor: pointer;
+            color: #333;
+            font-weight: bold;
+            border-color: #adadad;
+            border-radius: 5px;
+        }
+
+            .tblTala td:hover {
+                color: #333;
+                background-color: #e6e6e6;
+            }
+
+            .tblTala td.clicked01 {
+                background-color: #D7E4BD;
+                color: #77933C;
+            }
+
+    .chart-wrapper {
+        height: 500px;
+        background: #fff;
+    }
+
+    .chart-wrapper2 {
+        height: 500px;
+        background: #fff;
+    }
+
+    .btnColor01 {
+        background-color: #D7E4BD;
+    }
+
+        .btnColor01 .fa {
+            color: #5cb85c;
+        }
+
+    .btnUncolor01 {
+        background-color: #A6A6A6;
+    }
+
+        .btnUncolor01 .fa {
+            color: #D9D9D9;
+        }
+
+    .btn-margin {
+        margin-bottom: 8px;
+    }
+</style>
+
+<input type="hidden" id="txtGiro" name="txtGiro" value="@Model.ID_GIRO" />
+<input type="hidden" id="txtAnio" name="txtAnio" value="0" />
+<input type="hidden" id="txtEmpresa" name="txtTitulo" value="0" />
+<input type="hidden" id="txtFaseVuelo" name="txtFaseVuelo" value="0" />
+<input type="hidden" id="txtCodigoAta" name="txtCodigoAta" value="0" />
+<input type="hidden" id="txtTituloSuceso" name="txtTituloSuceso" value="0" />
+
+<div class="panel panel-primary">
+    <div class="panel-heading clearfix">
+        <i class="fa fa-tasks fa"></i>
+        <b>DASHBOARD SSP - IDS</b>
+        <div class="pull-right">
+            <button type="button" class="btn btn-default" id="btnRegresar" title="Reiniciar">
+                <i class="fa fa-refresh"></i>&nbsp;&nbsp; Reiniciar
+            </button>
+        </div>
+    </div>
+    <div class="panel-body">
+        @using (Html.BeginForm("frmSearchDashboard"))
+        {
+            <div class="row">
+                <div class="col-md-2">
+                    <div class="col-md-12">
+                        <div class="well well-sm">
+                            <label class="fw-semibold">Año</label> <button type="button" id="SelectAllAnio" class="btn btnColor01" data-toggle="tooltip" data-placement="top" title="Marcar Todos"><i class="fa fa-check-circle"></i></button> <button type="button" id="UnselectAllAnio" class="btn btnUncolor01" data-toggle="tooltip" data-placement="top" title="Desmarcar Todos"><i class="fa fa-window-close"></i></button>
+                            <table class="tblTala" id="tblAno">
+                                <tbody>
+                                    @for (int i = 0; i < Model.l_T_Mae_Ano.Count; i += 2)
+                                    {
+                                        <tr>
+                                            <td class="clsYear clicked01" data-id="@Model.l_T_Mae_Ano[i].DESCRIPCION">@Model.l_T_Mae_Ano[i].DESCRIPCION</td>
+                                            @if (i + 1 < Model.l_T_Mae_Ano.Count)
+                                            {
+                                                <td class="clsYear clicked01" data-id="@Model.l_T_Mae_Ano[i + 1].DESCRIPCION">@Model.l_T_Mae_Ano[i + 1].DESCRIPCION</td>
+                                            }
+                                        </tr>
+
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="col-md-12 text-center">
+                        <div class="well well-sm">
+                            <h2 id="TOTAL"></h2>
+                            <p class="fw-semibold">Total Reportes</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-5">
+                    <div class="well well-sm" style="max-height: 400px; overflow-y: auto;">
+                        <label class="fw-semibold">Empresa</label> <button type="button" id="SelectAllEmpresa" class="btn btnColor01" data-toggle="tooltip" data-placement="top" title="Marcar Todos"><i class="fa fa-check-circle"></i></button> <button type="button" id="UnselectAllEmpresa" class="btn btnUncolor01" data-toggle="tooltip" data-placement="top" title="Desmarcar Todos"><i class="fa fa-window-close"></i></button>
+                        <table class="tblTala" id="tblEmpresa">
+                            <tbody>
+                                @for (int i = 0; i < Model.l_T_Persona_Juridica.Count; i += 3)
+                                {
+                                    <tr>
+                                        <td class="clsEmpresa clicked01" data-id="@Model.l_T_Persona_Juridica[i].ID_PERSONA_JURIDICA">@Model.l_T_Persona_Juridica[i].RAZON_SOCIAL</td>
+                                        @if (i + 1 < Model.l_T_Persona_Juridica.Count)
+                                        {
+                                            <td class="clsEmpresa clicked01" data-id="@Model.l_T_Persona_Juridica[i + 1].ID_PERSONA_JURIDICA">@Model.l_T_Persona_Juridica[i + 1].RAZON_SOCIAL</td>
+                                        }
+                                        @if (i + 2 < Model.l_T_Persona_Juridica.Count)
+                                        {
+                                            <td class="clsEmpresa clicked01" data-id="@Model.l_T_Persona_Juridica[i + 2].ID_PERSONA_JURIDICA">@Model.l_T_Persona_Juridica[i + 2].RAZON_SOCIAL</td>
+                                        }
+                                    </tr>
+
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="col-md-5">
+                    <div class="well well-sm">
+                        <label class="fw-semibold">Fase Vuelo</label> <button type="button" id="SelectAllFaseVuelo" class="btn btnColor01" data-toggle="tooltip" data-placement="top" title="Marcar Todos"><i class="fa fa-check-circle"></i></button> <button type="button" id="UnselectAllFaseVuelo" class="btn btnUncolor01" data-toggle="tooltip" data-placement="top" title="Desmarcar Todos"><i class="fa fa-window-close"></i></button>
+                        <table class="tblTala" id="tblFaseVuelo">
+                            <tbody>
+                                @for (int i = 0; i < Model.l_T_Mae_Fase_Vuelo.Count; i += 3)
+                                {
+                                    <tr>
+                                        <td class="clsFaseVuelo clicked01" data-id="@Model.l_T_Mae_Fase_Vuelo[i].ID_FASE_VUELO" data-toggle="tooltip" data-placement="top" title="@Model.l_T_Mae_Fase_Vuelo[i].DESCRIPCION">@Model.l_T_Mae_Fase_Vuelo[i].DESCRIPCION</td>
+                                        @if (i + 1 < Model.l_T_Mae_Fase_Vuelo.Count)
+                                        {
+                                            <td class="clsFaseVuelo clicked01" data-id="@Model.l_T_Mae_Fase_Vuelo[i + 1].ID_FASE_VUELO" data-toggle="tooltip" data-placement="top" title="@Model.l_T_Mae_Fase_Vuelo[i + 1].DESCRIPCION">@Model.l_T_Mae_Fase_Vuelo[i + 1].DESCRIPCION</td>
+                                        }
+                                        @if (i + 2 < Model.l_T_Mae_Fase_Vuelo.Count)
+                                        {
+                                            <td class="clsFaseVuelo clicked01" data-id="@Model.l_T_Mae_Fase_Vuelo[i + 2].ID_FASE_VUELO" data-toggle="tooltip" data-placement="top" title="@Model.l_T_Mae_Fase_Vuelo[i + 2].DESCRIPCION">@Model.l_T_Mae_Fase_Vuelo[i + 2].DESCRIPCION</td>
+                                        }
+                                    </tr>
+
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="well well-sm">
+                        <label class="fw-semibold">Código ATA</label> <button type="button" id="SelectAllAta" class="btn btnColor01" data-toggle="tooltip" data-placement="top" title="Marcar Todos"><i class="fa fa-check-circle"></i></button> <button type="button" id="UnselectAllAta" class="btn btnUncolor01" data-toggle="tooltip" data-placement="top" title="Desmarcar Todos"><i class="fa fa-window-close"></i></button>
+                        <table class="tblTala" id="tblAta">
+                            <tbody>
+                                @for (int i = 0; i < Model.l_T_Mae_Codigo_Ata.Count; i += 20)
+                                {
+                                    <tr>
+                                        <td class="clsAta clicked01" data-id="@Model.l_T_Mae_Codigo_Ata[i].ID_CODIGO_ATA" data-toggle="tooltip" data-placement="top" title="@Model.l_T_Mae_Codigo_Ata[i].DESCRIPCION_SPANISH">@Model.l_T_Mae_Codigo_Ata[i].ABREVIATURA</td>
+                                        @if (i + 1 < Model.l_T_Mae_Codigo_Ata.Count)
+                                        {
+                                            <td class="clsAta clicked01" data-id="@Model.l_T_Mae_Codigo_Ata[i + 1].ID_CODIGO_ATA" data-toggle="tooltip" data-placement="top" title="@Model.l_T_Mae_Codigo_Ata[i + 1].DESCRIPCION_SPANISH">@Model.l_T_Mae_Codigo_Ata[i + 1].ABREVIATURA</td>
+                                        }
+                                        @if (i + 2 < Model.l_T_Mae_Codigo_Ata.Count)
+                                        {
+                                            <td class="clsAta clicked01" data-id="@Model.l_T_Mae_Codigo_Ata[i + 2].ID_CODIGO_ATA" data-toggle="tooltip" data-placement="top" title="@Model.l_T_Mae_Codigo_Ata[i + 2].DESCRIPCION_SPANISH">@Model.l_T_Mae_Codigo_Ata[i + 2].ABREVIATURA</td>
+                                        }
+                                        @if (i + 3 < Model.l_T_Mae_Codigo_Ata.Count)
+                                        {
+                                            <td class="clsAta clicked01" data-id="@Model.l_T_Mae_Codigo_Ata[i + 3].ID_CODIGO_ATA" data-toggle="tooltip" data-placement="top" title="@Model.l_T_Mae_Codigo_Ata[i + 3].DESCRIPCION_SPANISH">@Model.l_T_Mae_Codigo_Ata[i + 3].ABREVIATURA</td>
+                                        }
+                                        @if (i + 4 < Model.l_T_Mae_Codigo_Ata.Count)
+                                        {
+                                            <td class="clsAta clicked01" data-id="@Model.l_T_Mae_Codigo_Ata[i + 4].ID_CODIGO_ATA" data-toggle="tooltip" data-placement="top" title="@Model.l_T_Mae_Codigo_Ata[i + 4].DESCRIPCION_SPANISH">@Model.l_T_Mae_Codigo_Ata[i + 4].ABREVIATURA</td>
+                                        }
+                                        @if (i + 5 < Model.l_T_Mae_Codigo_Ata.Count)
+                                        {
+                                            <td class="clsAta clicked01" data-id="@Model.l_T_Mae_Codigo_Ata[i + 5].ID_CODIGO_ATA" data-toggle="tooltip" data-placement="top" title="@Model.l_T_Mae_Codigo_Ata[i + 5].DESCRIPCION_SPANISH">@Model.l_T_Mae_Codigo_Ata[i + 5].ABREVIATURA</td>
+                                        }
+                                        @if (i + 6 < Model.l_T_Mae_Codigo_Ata.Count)
+                                        {
+                                            <td class="clsAta clicked01" data-id="@Model.l_T_Mae_Codigo_Ata[i + 6].ID_CODIGO_ATA" data-toggle="tooltip" data-placement="top" title="@Model.l_T_Mae_Codigo_Ata[i + 6].DESCRIPCION_SPANISH">@Model.l_T_Mae_Codigo_Ata[i + 6].ABREVIATURA</td>
+                                        }
+                                        @if (i + 7 < Model.l_T_Mae_Codigo_Ata.Count)
+                                        {
+                                            <td class="clsAta clicked01" data-id="@Model.l_T_Mae_Codigo_Ata[i + 7].ID_CODIGO_ATA" data-toggle="tooltip" data-placement="top" title="@Model.l_T_Mae_Codigo_Ata[i + 7].DESCRIPCION_SPANISH">@Model.l_T_Mae_Codigo_Ata[i + 7].ABREVIATURA</td>
+                                        }
+                                        @if (i + 8 < Model.l_T_Mae_Codigo_Ata.Count)
+                                        {
+                                            <td class="clsAta clicked01" data-id="@Model.l_T_Mae_Codigo_Ata[i + 8].ID_CODIGO_ATA" data-toggle="tooltip" data-placement="top" title="@Model.l_T_Mae_Codigo_Ata[i + 8].DESCRIPCION_SPANISH">@Model.l_T_Mae_Codigo_Ata[i + 8].ABREVIATURA</td>
+                                        }
+                                        @if (i + 9 < Model.l_T_Mae_Codigo_Ata.Count)
+                                        {
+                                            <td class="clsAta clicked01" data-id="@Model.l_T_Mae_Codigo_Ata[i + 9].ID_CODIGO_ATA" data-toggle="tooltip" data-placement="top" title="@Model.l_T_Mae_Codigo_Ata[i + 9].DESCRIPCION_SPANISH">@Model.l_T_Mae_Codigo_Ata[i + 9].ABREVIATURA</td>
+                                        }
+                                        @if (i + 10 < Model.l_T_Mae_Codigo_Ata.Count)
+                                        {
+                                            <td class="clsAta clicked01" data-id="@Model.l_T_Mae_Codigo_Ata[i + 10].ID_CODIGO_ATA" data-toggle="tooltip" data-placement="top" title="@Model.l_T_Mae_Codigo_Ata[i + 10].DESCRIPCION_SPANISH">@Model.l_T_Mae_Codigo_Ata[i + 10].ABREVIATURA</td>
+                                        }
+                                        @if (i + 11 < Model.l_T_Mae_Codigo_Ata.Count)
+                                        {
+                                            <td class="clsAta clicked01" data-id="@Model.l_T_Mae_Codigo_Ata[i + 11].ID_CODIGO_ATA" data-toggle="tooltip" data-placement="top" title="@Model.l_T_Mae_Codigo_Ata[i + 11].DESCRIPCION_SPANISH">@Model.l_T_Mae_Codigo_Ata[i + 11].ABREVIATURA</td>
+                                        }
+                                        @if (i + 12 < Model.l_T_Mae_Codigo_Ata.Count)
+                                        {
+                                            <td class="clsAta clicked01" data-id="@Model.l_T_Mae_Codigo_Ata[i + 12].ID_CODIGO_ATA" data-toggle="tooltip" data-placement="top" title="@Model.l_T_Mae_Codigo_Ata[i + 12].DESCRIPCION_SPANISH">@Model.l_T_Mae_Codigo_Ata[i + 12].ABREVIATURA</td>
+                                        }
+                                        @if (i + 13 < Model.l_T_Mae_Codigo_Ata.Count)
+                                        {
+                                            <td class="clsAta clicked01" data-id="@Model.l_T_Mae_Codigo_Ata[i + 13].ID_CODIGO_ATA" data-toggle="tooltip" data-placement="top" title="@Model.l_T_Mae_Codigo_Ata[i + 13].DESCRIPCION_SPANISH">@Model.l_T_Mae_Codigo_Ata[i + 13].ABREVIATURA</td>
+                                        }
+                                        @if (i + 14 < Model.l_T_Mae_Codigo_Ata.Count)
+                                        {
+                                            <td class="clsAta clicked01" data-id="@Model.l_T_Mae_Codigo_Ata[i + 14].ID_CODIGO_ATA" data-toggle="tooltip" data-placement="top" title="@Model.l_T_Mae_Codigo_Ata[i + 14].DESCRIPCION_SPANISH">@Model.l_T_Mae_Codigo_Ata[i + 14].ABREVIATURA</td>
+                                        }
+                                        @if (i + 15 < Model.l_T_Mae_Codigo_Ata.Count)
+                                        {
+                                            <td class="clsAta clicked01" data-id="@Model.l_T_Mae_Codigo_Ata[i + 15].ID_CODIGO_ATA" data-toggle="tooltip" data-placement="top" title="@Model.l_T_Mae_Codigo_Ata[i + 15].DESCRIPCION_SPANISH">@Model.l_T_Mae_Codigo_Ata[i + 15].ABREVIATURA</td>
+                                        }
+                                        @if (i + 16 < Model.l_T_Mae_Codigo_Ata.Count)
+                                        {
+                                            <td class="clsAta clicked01" data-id="@Model.l_T_Mae_Codigo_Ata[i + 16].ID_CODIGO_ATA" data-toggle="tooltip" data-placement="top" title="@Model.l_T_Mae_Codigo_Ata[i + 16].DESCRIPCION_SPANISH">@Model.l_T_Mae_Codigo_Ata[i + 16].ABREVIATURA</td>
+                                        }
+                                        @if (i + 17 < Model.l_T_Mae_Codigo_Ata.Count)
+                                        {
+                                            <td class="clsAta clicked01" data-id="@Model.l_T_Mae_Codigo_Ata[i + 17].ID_CODIGO_ATA" data-toggle="tooltip" data-placement="top" title="@Model.l_T_Mae_Codigo_Ata[i + 17].DESCRIPCION_SPANISH">@Model.l_T_Mae_Codigo_Ata[i + 17].ABREVIATURA</td>
+                                        }
+                                        @if (i + 18 < Model.l_T_Mae_Codigo_Ata.Count)
+                                        {
+                                            <td class="clsAta clicked01" data-id="@Model.l_T_Mae_Codigo_Ata[i + 18].ID_CODIGO_ATA" data-toggle="tooltip" data-placement="top" title="@Model.l_T_Mae_Codigo_Ata[i + 18].DESCRIPCION_SPANISH">@Model.l_T_Mae_Codigo_Ata[i + 18].ABREVIATURA</td>
+                                        }
+                                        @if (i + 19 < Model.l_T_Mae_Codigo_Ata.Count)
+                                        {
+                                            <td class="clsAta clicked01" data-id="@Model.l_T_Mae_Codigo_Ata[i + 19].ID_CODIGO_ATA" data-toggle="tooltip" data-placement="top" title="@Model.l_T_Mae_Codigo_Ata[i + 19].DESCRIPCION_SPANISH">@Model.l_T_Mae_Codigo_Ata[i + 19].ABREVIATURA</td>
+                                        }
+                                    </tr>
+
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="well well-sm">
+                        <label class="fw-semibold">Suceso</label> <button type="button" id="SelectAllSuceso" class="btn btnColor01" data-toggle="tooltip" data-placement="top" title="Marcar Todos"><i class="fa fa-check-circle"></i></button> <button type="button" id="UnselectAllSuceso" class="btn btnUncolor01" data-toggle="tooltip" data-placement="top" title="Desmarcar Todos"><i class="fa fa-window-close"></i></button>
+                        <table class="tblTala" id="tblSuceso">
+                            <tbody>
+                                @for (int i = 0; i < Model.l_T_Titulo_Suceso.Count; i += 3)
+                                {
+                                    <tr>
+                                        <td class="clsSuceso clicked01" data-id="@Model.l_T_Titulo_Suceso[i].ID_TITULO_SUCESO_NO" data-toggle="tooltip" data-placement="top" title="@Model.l_T_Titulo_Suceso[i].DESCRIPCION">@Model.l_T_Titulo_Suceso[i].ABREVIATURA</td>
+                                        @if (i + 1 < Model.l_T_Titulo_Suceso.Count)
+                                        {
+                                            <td class="clsSuceso clicked01" data-id="@Model.l_T_Titulo_Suceso[i + 1].ID_TITULO_SUCESO_NO" data-toggle="tooltip" data-placement="top" title="@Model.l_T_Titulo_Suceso[i + 1].DESCRIPCION">@Model.l_T_Titulo_Suceso[i + 1].ABREVIATURA</td>
+                                        }
+                                        @if (i + 2 < Model.l_T_Titulo_Suceso.Count)
+                                        {
+                                            <td class="clsSuceso clicked01" data-id="@Model.l_T_Titulo_Suceso[i + 2].ID_TITULO_SUCESO_NO" data-toggle="tooltip" data-placement="top" title="@Model.l_T_Titulo_Suceso[i + 2].DESCRIPCION">@Model.l_T_Titulo_Suceso[i + 2].ABREVIATURA</td>
+                                        }
+                                    </tr>
+
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        }
+
+        <div class="row">
+            <div class="col-md-6" id="divChartFaseVuelo">
+                <div class="well well-sm">
+                    <p class="fw-semibold pull-left">Análisis por Fase de Vuelo </p>
+                    <button type="button" id="btnExportarFaseVuelo" class="btn btn-success btn-sm pull-right" style="display:none;">
+                        <i class="fa fa-download"></i> Descargar PDF
+                    </button>
+                    <div class="clearfix"></div>
+                    <div id="chartFaseVuelo" class="chart-wrapper"></div>
+
+                </div>
+            </div>
+
+            <div class="col-md-6" id="divChartCodigoAta">
+                <div class="well well-sm">
+                    <p class="fw-semibold">
+                        Análisis por Código ATA
+                        <button type="button" id="btnExportarCodigoAta" class="btn btn-success btn-sm pull-right" style="display:none;">
+                            <i class="fa fa-download"></i> Descargar PDF
+                        </button>
+                    </p>
+                    <div id="chartCodigoAta" class="chart-wrapper"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12" id="divChartAnioTipoSuceso">
+                <div class="well well-sm">
+                    <p class="fw-semibold">
+                        Análisis por Año y Suceso
+                        <button type="button" id="btnExportarAnioTipoSuceso" class="btn btn-success btn-sm pull-right" style="display:none;">
+                            <i class="fa fa-download"></i> Descargar PDF
+                        </button>
+                    </p>
+                    <div id="chartAnioTipoSuceso" class="chart-wrapper2"></div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

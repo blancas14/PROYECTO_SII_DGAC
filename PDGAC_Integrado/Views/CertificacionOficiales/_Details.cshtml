@@ -1,0 +1,137 @@
+﻿@model Entidades.T_GENM_CERTIFICACION_OFICIALES
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title text-center">
+                <strong>Certificación de Oficiales</strong>
+                <br /> @Model.RAZON_SOCIAL
+                <br /> @Model.COD_CERTIFICACION_OFICIALES
+            </h4>
+        </div>
+        <div class="modal-body">
+            @if (!Model.FLG_ESTADO)
+            {
+                <p class="watermark">Inactivo</p>
+            }
+            <div class="well well-sm">
+                <div class="row">
+                    <div class="col-md-4">
+                        <h4><strong>ENVIADO</strong></h4>
+                        <p>@Model.XFEC_REG</p>
+                    </div>
+                    <div class="col-md-4">
+                        <h4><strong>PROCESADO</strong></h4>
+                        <p>@(String.IsNullOrEmpty(Model.XFEC_ACT) ? Model.DESC_ESTADO_CERTI_OFI : Model.XFEC_ACT)</p>
+                    </div>
+                    <div class="col-md-4">
+                        @switch ((UtilFactoria.EnumEstadoCertiOfi)Model.ID_ESTADO_CERTI_OFI)
+                        {
+                            case UtilFactoria.EnumEstadoCertiOfi.Atendido:
+                                <div>
+                                    <h4><strong>@Model.DESC_ESTADO_CERTI_OFI</strong></h4>
+                                    <p>VIGENCIA: @Model.XFECHA_EXPEDICION - @Model.XFECHA_VENCIMIENTO</p>
+                                </div>
+                                break;
+                            case UtilFactoria.EnumEstadoCertiOfi.Rechazado:
+                                <div>
+                                    <h4><strong>@Model.DESC_ESTADO_CERTI_OFI</strong></h4>
+                                    <p>@Model.OBSERVACION</p>
+                                </div>
+                                break;
+                            case UtilFactoria.EnumEstadoCertiOfi.Cancelado:
+                                <div>
+                                    <h4><strong>@Model.DESC_ESTADO_CERTI_OFI</strong></h4>
+                                    <p>@Model.OBSERVACION</p>
+                                </div>
+                                break;
+                            default:
+                                <div>
+                                    <h4><strong>RESPUESTA</strong></h4>
+                                    <p>@Model.DESC_ESTADO_CERTI_OFI</p>
+                                </div>
+                                break;
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <fieldset class="dhhBorder">
+                <legend class="dhhBorder"><strong>Entrenamiento Práctico en el Trabajo</strong></legend>
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label>RAP</label>
+                            <p class="form-control-static">@Html.DisplayFor(m => m.DESC_RAP_CERTI_OFI)</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label>HABILITACIÓN EPT</label>
+                            <ul>
+                                @foreach (var o_Gend_Certi_Ofi_Hab_EPT in Model.List_Certi_Ofi_Hab_EPT)
+                                {
+                                    <li>@o_Gend_Certi_Ofi_Hab_EPT.DESC_HABILITACION_EPT</li>
+                                }
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label>CIUDAD</label>
+                            <p class="form-control-static">@Html.DisplayFor(m => m.DESC_CIUDAD)</p>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+
+            <h5><strong>Personal de Seguridad</strong></h5>
+
+            <div class="table-wrap">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>TIPO DOC.</th>
+                            <th>Nº DOC.</th>
+                            <th>NOMBRES</th>
+                            <th>APE. PATERNO</th>
+                            <th>APE. MATERNO</th>
+                            <th>RENOVACIÓN</th>
+                            <th>ADJUNTO</th>
+                            @if (Model.List_Certi_Ofi_Personal_Seg.Any(o => o.FLG_REVOCADO))
+                            {
+                                <th>REVOCADO</th>
+                            }
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var o_Gend_Certi_Ofi_Personal_Seg in Model.List_Certi_Ofi_Personal_Seg)
+                        {
+                            <tr class="@(o_Gend_Certi_Ofi_Personal_Seg.FLG_REVOCADO ? "danger" : "")">
+                                <td data-title="TIPO DOCUMENTO">@o_Gend_Certi_Ofi_Personal_Seg.DESC_TIPO_DOCUMENTO</td>
+                                <td data-title="Nº DOCUMENTO">@o_Gend_Certi_Ofi_Personal_Seg.NUMERO_DOCUMENTO</td>
+                                <td data-title="NOMBRES">@o_Gend_Certi_Ofi_Personal_Seg.NOMBRES</td>
+                                <td data-title="APELLIDO PATERNO">@o_Gend_Certi_Ofi_Personal_Seg.APELLIDO_PATERNO</td>
+                                <td data-title="APELLIDO MATERNO">@o_Gend_Certi_Ofi_Personal_Seg.APELLIDO_MATERNO</td>
+                                <td data-title="RENOVACIÓN">@(o_Gend_Certi_Ofi_Personal_Seg.FLG_RENOVACION ? "RENOVACIÓN" : "")</td>
+                                <td data-title="ADJUNTO">
+                                    <button type="button" class="btn btn-primary btn-outline btn-sm downloadMTC" data-url="@Url.Action("DownloadAdjuntoCertiOfiPersonalSeg", new { URL_ADJUNTO_CERTI_OFI = o_Gend_Certi_Ofi_Personal_Seg.URL_ADJUNTO_CERTI_OFI })"><i class="fa fa-download"></i></button>
+                                </td>
+                                @if (o_Gend_Certi_Ofi_Personal_Seg.FLG_REVOCADO)
+                                {
+                                    <td data-title="REVOCADO">
+                                        @o_Gend_Certi_Ofi_Personal_Seg.XFEC_ACT
+                                    </td>
+                                }
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
+        </div>
+    </div>
+</div>

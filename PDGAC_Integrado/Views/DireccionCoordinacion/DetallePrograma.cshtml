@@ -1,0 +1,156 @@
+﻿@using Entidades;
+@model Entidades.T_GENM_PROGRAMA_ESPECIALIDAD
+
+@{
+    ViewBag.Title = "Detalle programa de Capacitación";
+}
+
+@Html.HiddenFor(model => model.XID_DIRECCION_COORDINACION, new { })
+@Html.HiddenFor(model => model.XID_MPROGRAMA_ESPECIALIDAD, new { })
+
+<link href="~/Content/bootstrap-toggle-master/css/bootstrap-toggle.min.css" rel="stylesheet">
+<script src="~/Content/bootstrap-toggle-master/js/bootstrap-toggle.min.js"></script>
+
+
+<script src="~/Content/Scripts/Base/DireccionCoordinacion/js_DetallePrograma.js"></script>
+<link href="~/Content/EstiloParqueAereo.css" rel="stylesheet" />
+
+<style>
+    textarea {
+        text-transform: none !important;
+    }
+
+    input[type=text] {
+        text-transform: none !important;
+    }
+
+    input[type=radio],input[type=checkbox]{
+        -ms-transform: scale(1.5); /* IE 9 */
+    -webkit-transform: scale(1.5); /* Chrome, Safari, Opera */
+    transform: scale(1.5);
+    }
+</style>
+
+<div class="row" style="padding-top:0px;">
+    <div class="contornoPA">
+        <div class="panel panel-primary">
+            <div class="panel-heading">
+                <i class="fa fa-tasks fa"></i>
+                Programa de Capacitación
+            </div>
+            <div class="panel-body">
+                <div class="row">
+                    <div class="col-md-12">
+                        <fieldset class="dhhBorder">
+                            <legend class="dhhBorder"><strong>Datos Generales</strong></legend>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <label class="col-md-1 col-sm-3">Dirección:</label>
+                                        <div class="col-md-10 col-sm-9">
+                                            @ViewBag.Direccion
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <label class="col-md-1 col-sm-3">Coordinación:</label>
+                                        <div class="col-md-10 col-sm-9">
+                                            @ViewBag.Coordinacion
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <button class="btn pull-left" title="REGRESAR AL LISTADO DE AREAS" onclick="goBack();">
+                                        <span class="fa fa-hand-o-left"></span>&nbsp;REGRESAR
+                                    </button>
+                                </div>
+                            </div>
+                            <hr>
+                            <div class="row">
+                                <div class="col-md-4 ">
+
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class="panel-border" style="padding-top:5px; ">
+                                                <span class="text-primary"><b><u>CURSOS</u></b></span>
+                                                <div class="row">
+                                                    <div class="col-md-12">
+                                                        <p class="text-right" style="padding-top:-10px;">
+                                                            <a class="btn btn-primary btn-xs modalMTC" id="btnNewCurso" data-url="@Url.Action("CursoEspecialidad", "DireccionCoordinacion", new {XID_DPROGRAMA_ESPECIALIDAD = ""})" role="button" data-toggle='tooltip' data-placement='bottom' title='AGREGAR CURSO'><span class='fa fa-plus'></span></a>&nbsp;
+                                                            <a class="btn btn-default btn-xs modalMTC" id="btnEditCurso" data-url="" role="button" data-toggle='tooltip' data-placement='bottom' title='EDITAR CURSO'><span class='fa fa-edit'></span></a>&nbsp;
+                                                            <a class="btn btn-default btn-xs" id="btnRemoveCurso" data-url="" role="button" data-toggle='tooltip' data-placement='bottom' title='DESHABILITAR CURSO'><span class='fa fa-trash'></span></a>&nbsp;
+                                                        </p>
+                                                    </div>
+                                                    <div class="col-md-12">
+                                                        <div class="div_cursos">
+
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <br>
+                                        </div>
+                                        <div class="col-md-12 div_funciones" style="display:none;">
+                                            <div class="panel-border" style="padding-top:5px; ">
+                                                <span class="text-primary"><b><u>ESPECIALIDADES ASOCIADAS</u></b></span>
+                                                <div class="row">
+                                                    <div class="col-md-12">
+                                                        <p class="text-right" style="padding-top:-10px;">
+                                                            <a tabindex="0" role="button" class="btn btn-default btn-xs" data-toggle="popover" data-trigger="focus" title=".::Información::." data-content="Listado de Especialidades asociadas a cada curso, con el objetivo de restringir los cursos de capacitacion segun la especialidad">&nbsp;<span class="fa fa-info"></span>&nbsp;</a>
+                                                            <a class="btn btn-primary btn-xs modalMTC" id="btnEditFuncion" data-url="" role="button" data-toggle='tooltip' data-placement='bottom' title='EDITAR FUNCIONES'><span class='fa fa-edit'></span></a>&nbsp;
+                                                        </p>
+                                                    </div>
+                                                    <div class="col-md-12">
+                                                        <div class="div_Datafunciones">
+                                                            <div class="alert alert-info">
+                                                                <p>No existen especialidades asociadas al curso</p>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <br>
+                                        </div>
+
+                                    </div>
+
+                                    
+                                </div>
+                                <div class="col-md-8 div_temario" style="display:none;">
+                                    <div class="panel-border" style="padding-top:15px;">
+                                        <div class="row">
+                                            <div class="div_DataTemario">
+
+                                            </div>
+                                        </div>
+                                        <hr>
+                                        <span class="text-primary"><b><u>TEMARIO</u></b></span>
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <p class="text-right" style="padding-top:-10px;">
+                                                    <a class="btn btn-primary btn-xs modalMTC" data-url="@Url.Action("TemarioCurso", "DireccionCoordinacion", new {XID_DPROGRAMA_ESPECIALIDAD = "", XID_CURSO_ESPECIALIDAD = ""})" id="btnNewTema" role="button" data-toggle='tooltip' data-placement='bottom' title='AGREGAR TEMA'><span class='fa fa-plus'></span></a>&nbsp;
+                                                    <a class="btn btn-default btn-xs modalMTC" data-url="" id="btnEditTema" role="button" data-toggle='tooltip' data-placement='bottom' title='EDITAR TEMA'><span class='fa fa-edit'></span></a>&nbsp;
+                                                    <a class="btn btn-default btn-xs" id="btnRemoveTema" data-url="" role="button" data-toggle='tooltip' data-placement='bottom' title='DESHABILITAR TEMA'><span class='fa fa-trash'></span></a>&nbsp;
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="div_DetailTemario">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                            </div>
+
+                        </fieldset>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+</div>

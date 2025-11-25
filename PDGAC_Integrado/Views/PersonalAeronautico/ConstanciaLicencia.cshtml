@@ -1,0 +1,295 @@
+﻿@using Entidades
+@model T_GENM_LICENCIA
+
+<style>
+    .k-combobox {
+        width: 100%;
+    }
+
+    .divEvaluacionHab {
+        margin-left: 20px;
+    }
+</style>
+
+<div class="modal-dialog modal-dialog-reporte">
+    <div class="modal-content modal-content-reporte">
+        <div class="modal-header-primary">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title modal-title-reporte">Emisión de Certificado de Licencia - @Model.NOMBRE</h4>
+        </div>
+        <div class="modal-body modal-body-reporte">
+            <div class="col-md-4">
+                <form class="form-horizontal" id="CONSTANCIA_LIC">
+                    <input type="hidden" name="ID_LICENCIA" value="@Model.ID_LICENCIA">
+                    @Html.HiddenFor(model => model.FLG_PER_TIERRA)
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder">Datos del Documento</legend>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label for="inputEmail3" class="col-sm-4 control-label">Formato</label>
+                                    <div class="col-sm-8">
+                                        <select id="ID_FORMATO_REP" name="ID_FORMATO_REP">
+                                            <option value="1">CONSTANCIA DE LICENCIA</option>
+                                            <option value="2">CERTIFICADO DE LICENCIA</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label for="inputEmail3" class="col-sm-4 control-label">Licencia</label>
+                                    <div class="col-sm-8">
+                                        <p class="form-control-static">@Model.TIPO_LICENCIA</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row divIngles">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label for="inputEmail3" class="col-sm-4 control-label">Ingles</label>
+                                    <div class="col-sm-8">
+                                        <div class="checkbox">
+                                            <label>
+                                                @Html.CheckBoxFor(model => model.INGLES)
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label for="inputEmail3" class="col-sm-4 control-label">Solicitado por</label>
+                                    <div class="col-sm-8">
+                                        <select id="ID_PERSONA_JURIDICA" name="ID_PERSONA_JURIDICA">
+                                            @foreach (var PERSONA_JURIDICA in Model.l_GENM_PERSONA_JURIDICA)
+                                            {
+                                                if (PERSONA_JURIDICA.ID_OLD == 69)
+                                                {
+                                            <option value="@PERSONA_JURIDICA.ID_PERSONA_JURIDICA" selected="selected">@PERSONA_JURIDICA.RAZON_SOCIAL</option>
+                                                }
+                                                else
+                                                {
+                                            <option value="@PERSONA_JURIDICA.ID_PERSONA_JURIDICA">@PERSONA_JURIDICA.RAZON_SOCIAL</option>
+                                                }
+                                            }
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label for="inputEmail3" class="col-sm-4 control-label">El Interesado</label>
+                                    <div class="col-sm-8">
+                                        <div class="checkbox">
+                                            <label>
+                                                @Html.CheckBoxFor(model => model.EL_INTERESADO)
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row divMostrar">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label for="inputEmail3" class="col-sm-4 control-label">Mostrar</label>
+                                    <div class="col-sm-8">
+                                        @Html.DropDownListFor(model => model.ID_TIPO_CLASE, new SelectList(Model.l_MAE_TIPO_CLASE, "ID_TIPO_CLASE", "DESCRIPCION"), "-", new { @class = "kComboBox", placeholder = "[SELECCIONE]" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-offset-4 col-sm-8">
+                                <div class="checkbox">
+                                    <label>
+                                        <input id="checkedAll" name="checkedAll" type="checkbox" /> <strong>HABILITACIONES</strong>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <input type="hidden" id="IN_CUR_HABILITACION_LIC" name="IN_CUR_HABILITACION_LIC" value="" />
+                        <input type="hidden" id="IN_CUR_EVALUACION_HAB" name="IN_CUR_EVALUACION_HAB" value="" />
+                        @foreach (var HABILITACION_LIC in Model.l_GENM_HABILITACION_LIC)
+                        {
+                            <div class="row">
+                                <div class="col-sm-offset-4 col-sm-8">
+                                    <div class="checkbox">
+                                        <label>
+                                            <input class="checkSingle" name="l_GENM_HABILITACION_LIC[]" type="checkbox" value="@HABILITACION_LIC.ID_HABILITACION_LIC" /> @HABILITACION_LIC.TIPO_HABILITACION
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            foreach (var EVALUACION_HAB in Model.l_GENM_EVALUACION_HAB.Where(x => x.ID_HABILITACION_LIC == HABILITACION_LIC.ID_HABILITACION_LIC))
+                            {
+                                <div class="row">
+                                    <div class="col-sm-offset-4 col-sm-8">
+                                        <div class="divEvaluacionHab">
+                                            <div class="checkbox">
+                                                <label>
+                                                    <input name="l_GENM_EVALUACION_HAB[]" type="checkbox" value="@EVALUACION_HAB.ID_EVALUACION_HABILITACION" /> @EVALUACION_HAB.TIPO_EVALUACION
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        }
+                        <div class="row" style="margin-top:10px;">
+                            <div class="col-md-12">
+                                <button type="submit" class="btn btn-primary btn-lg btn-block">Emitir</button>
+                            </div>
+                        </div>
+                        <div class="checkbox text-right">
+                            <label>
+                                <input name="IN_TABULAR_HV" type="checkbox" value="True" checked /> Tabular horas de vuelo
+                            </label>
+                        </div>
+                        <div class="row" style="margin-top:10px;">
+                            <div class="col-md-12">
+                                <div id="divErrorReporte" class="alert alert-warning alert-dismissible" style="display: none">
+                                    <strong>No se puede Mostrar el Reporte</strong>
+                                    <ul id="divErrorReporte"></ul>
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+                </form>
+            </div>
+            <div class="col-md-8" id="ajaxDiv">
+
+            </div>
+        </div>
+        <div class="modal-footer modal-footer-reporte">
+            <div class="btn-group">
+                <button type="button" class="btn btn-default btn-md" data-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(function () {
+        $("#ID_PERSONA_JURIDICA").kendoComboBox();
+
+        $("#ID_TIPO_CLASE").kendoComboBox();
+
+        $("#ID_FORMATO_REP").kendoComboBox({
+            dataTextField: "DESCRIPCION",
+            dataValueField: "ID_FORMATO_REP",
+            select: function (e) {
+                var dataItem = this.dataItem(e.item.index());
+
+                if (dataItem.ID_FORMATO_REP == "1") {
+                    $(".divIngles").show();
+                    $(".divMostrar").show();
+                    $(".divEvaluacionHab").show();
+                }
+                else {
+                    $(".divIngles").hide();
+                    $(".divMostrar").hide();
+                    $(".divEvaluacionHab").hide();
+                }
+            }
+        });
+
+        $("#checkedAll").change(function () {
+            if (this.checked) {
+                $(".checkSingle").each(function () {
+                    this.checked = true;
+                })
+            } else {
+                $(".checkSingle").each(function () {
+                    this.checked = false;
+                })
+            }
+        });
+
+        $(".checkSingle").click(function () {
+            if ($(this).is(":checked")) {
+                var isAllChecked = 0;
+                $(".checkSingle").each(function () {
+                    if (!this.checked)
+                        isAllChecked = 1;
+                })
+                if (isAllChecked == 0) { $("#checkedAll").prop("checked", true); }
+            }
+            else {
+                $("#checkedAll").prop("checked", false);
+            }
+        });
+
+        $("#CONSTANCIA_LIC").submit(function (e) {
+            e.preventDefault();
+
+            var l_GENM_HABILITACION_LIC = [];
+            var l_GENM_EVALUACION_HAB = [];
+
+            $("input[name='l_GENM_HABILITACION_LIC[]']:checked").each(function () {
+                l_GENM_HABILITACION_LIC.push(parseInt($(this).val()));
+            });
+            
+            $("input[name='l_GENM_EVALUACION_HAB[]']:checked").each(function () {
+                l_GENM_EVALUACION_HAB.push(parseInt($(this).val()));
+            });
+
+            var IN_CUR_HABILITACION_LIC = l_GENM_HABILITACION_LIC.join(",");
+            var IN_CUR_EVALUACION_HAB = l_GENM_EVALUACION_HAB.join(",");
+
+            $("#IN_CUR_HABILITACION_LIC").val(IN_CUR_HABILITACION_LIC);
+            $("#IN_CUR_EVALUACION_HAB").val(IN_CUR_EVALUACION_HAB);
+
+            $("#ajaxDiv").html("");
+            console.log($(this).serializeArray())
+            if (validaReporte()) {
+                $.ajax({
+                    url: "@Url.Action("rptConstanciaLicencia")",
+                    data: $(this).serialize(),
+                    success: function (result) {
+                        $("#ajaxDiv").html("<iframe src='/Content/Reporte/rptInterface.aspx?NOMREPORT=" + result.REPORT_VIEW + "' style='width: 100%; height: 100vh; border: thin;'></iframe>");
+                    }
+                });
+            }
+        });
+
+        function validaReporte() {
+
+            $(".valError").removeClass("valError");
+            var objData = [];
+            var flg = true;
+
+            var l_GENM_HABILITACION_LIC = [];
+
+            $("input[name='l_GENM_HABILITACION_LIC[]']:checked").each(function () {
+                l_GENM_HABILITACION_LIC.push(parseInt($(this).val()));
+            });
+
+            //console.log(l_GENM_HABILITACION_LIC.length);
+
+            if (l_GENM_HABILITACION_LIC.length == 0) {
+                flg = false;
+                $("#l_GENM_HABILITACION_LIC").addClass("valError");
+                objData.push({ "l_GENM_HABILITACION_LIC": [{ ErrorMessage: "Debe seleccionar una habilitacion" }] })
+            }
+
+            if (flg) {
+                $("#divErrorReporte").hide();
+            }
+            else {
+                $("#divErrorReporte").html('<strong>No se puede Mostrar el Reporte</strong><ul id="ulListaErrorReporte"></ul>');
+                errorAddJS("divErrorReporte", "ulListaErrorReporte", objData)
+            }
+
+            return flg;
+        }
+    });
+</script>

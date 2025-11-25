@@ -1,0 +1,66 @@
+﻿@using Entidades;
+@model Entidades.T_GENM_CERTIF_REUNIONES
+
+<script src="~/Content/Scripts/Base/Presolicitud/js_DesignacionTrabajo.js"></script>
+
+@Html.HiddenFor(model => model.ID_USUARIO_REG)
+@Html.HiddenFor(model => model.ID_USUARIO_ACT)
+@Html.HiddenFor(model => model.FEC_ACT)
+@Html.HiddenFor(model => model.FEC_REG)
+@Html.HiddenFor(model => model.XID_CERTIF_REUNINES, new { id = "XID_CERTIF_REUNINES" })
+@*@Html.HiddenFor(model => model.XID_INSPECTOR, new { id = "XID_INSPECTOR" })*@
+
+<div class="modal-dialog">
+    <div class="modal-content">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="Prueba13">
+                <strong>
+                    Designacion de Evento
+                </strong>
+            </h4>
+        </div>
+
+        <div class="modal-body " id="div_datos">
+            <form class="form-horizontal">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder"><strong>Datos Generales:</strong></legend>
+
+                    <div class="form-group">
+                        <label class="control-label col-md-3">Inspector :</label>
+                        <div class="col-md-9">
+                            @*@ViewBag.NombreInspector*@
+                            @Html.DropDownListFor(model => model.XID_INSPECTOR, new SelectList(ViewBag.ListAsigInspectorCertif, "XID_INSPECTOR", "XNOMBRECOMPLETO"), null, new { @class = "form-control", placeholder = "[SELECCIONE]" })
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label col-md-3">Asunto :</label>
+                        <div class="col-md-9">
+                            @Html.DisplayFor(model => model.ASUNTO_DOC_STD, new { @class="form-control" , rows=6})
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label col-md-3">Fecha Designación:</label>
+                        <div class="col-md-9">
+                            @ViewBag.FechaDerivacion
+                        </div>
+                    </div>
+                </fieldset>
+            </form>
+
+            <div id="divErrorDesignar" class="alert alert-warning alert-dismissible" style="display: none">
+                <strong>No se puede grabar</strong>
+                <ul id="ulListaErrorDesignar"></ul>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                @if (!Model.FLG_DESIGNADO)
+                {
+                    <button type="button" class="btn btn-primary btn-sm" id="btnDesignar">Designar</button>
+                }
+                    <button type="button" class="btn btn-default btn-sm" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>

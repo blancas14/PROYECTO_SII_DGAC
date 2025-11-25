@@ -1,0 +1,121 @@
+﻿@using UtilFactoria
+@using Entidades.Helpers
+@model Entidades.T_GENM_SUCESO_NO
+
+
+@{
+    var clase = "";
+    var idx = "";
+    var idx2 = "";
+    var idx3 = "";
+    var clsAccidente = "";
+    var cant = 0;
+}
+<div class="panel panel-info boxes">
+    <div class="panel-heading">
+        <b><i class="fa fa-pencil-square-o"></i> Datos del Tipo de Suceso </b>
+    </div>
+    <div class="panel-body">
+        <div class="form-horizontal">
+            <div class="row">
+                @foreach (var item in Model.l_T_MAE_TITULO_SUCESO_NO.Where(p => p.ID_TITULO_ORIGEN == 0).ToList())
+                {
+                    <div class="col-sm-6 col-md-6" style="overflow:auto;">
+                        <div class="panel panel-default" id="panel_@item.ID_TIPO_SUCESO_NO">
+                            <div class="panel-heading">
+                                <h3 class="panel-title"><i class="fa fa-bars"></i> @item.DESCRIPCION</h3>
+                            </div>
+                            <div class="panel-body">
+                                <div class="form-horizontal fuente">
+                                    @foreach (var item2 in Model.l_T_MAE_TITULO_SUCESO_NO.Where(p => p.ID_TITULO_ORIGEN == item.ID_TITULO_SUCESO_NO).ToList())
+                                    {
+                                        idx = DataUtil.ObjectToStringTryParse(item2.XID_DET_TITULO_SUCESO_NO) + '|' + DataUtil.ObjectToStringTryParse(item2.ID_TITULO_SUCESO_NO);
+                                        clase = (item2.ID_TITULO_SUCESO_NO == (int)EnumTituloSucesoNO.Otro_Suceso_Aga ? "disabled" : "");
+                                        clsAccidente = (item2.ID_TITULO_ORIGEN == (int)EnumTituloSucesoNO.Id_Accidente_Aga ? "slectOne" : "slectTwo");
+                                        
+                                        <div class="col-sm-12 checkbox">
+                                            @if (DataUtil.NullString(item2.XID_DET_TITULO_SUCESO_NO).Equals(string.Empty))
+                                            {
+                                                <label>
+                                                    <input type="checkbox" id="chkTitulo[]" name="chkTitulo[]" value="@idx" @clase class="@clsAccidente" identificador="@item2.ID_TITULO_SUCESO_NO"> @item2.DESCRIPCION
+                                                </label>
+                                            }
+                                            else
+                                            {
+                                                <label>
+                                                    <input type="checkbox" id="chkTitulo[]" name="chkTitulo[]" value="@idx" @clase checked class="@clsAccidente" identificador="@item2.ID_TITULO_SUCESO_NO"> @item2.DESCRIPCION
+                                                </label>
+                                            }
+                                            
+                                        </div>
+                                        
+                                            cant = Model.l_T_MAE_TITULO_SUCESO_NO.Where(p => p.ID_TITULO_ORIGEN == item2.ID_TITULO_SUCESO_NO && p.ID_TITULO_ORIGEN != (int)EnumTituloSucesoNO.Otro_Suceso_Aga).Count();
+
+                                            if (cant > 0)
+                                            {
+                                                <div style="padding-left: 35px;">
+                                                    <select name="ID_DET_TITULO_NO_@item2.ID_TITULO_SUCESO_NO" id="ID_DET_TITULO_NO_@item2.ID_TITULO_SUCESO_NO" class="form-control fuente combotitulo" style="display: none;">
+                                                        @*<option value=""></option>*@
+                                                        @foreach (var itemti in @Model.l_T_MAE_TITULO_SUCESO_NO.Where(p => p.ID_TITULO_ORIGEN == item2.ID_TITULO_SUCESO_NO).ToList())
+                                                        {
+                                                            idx3 = DataUtil.ObjectToStringTryParse(itemti.XID_DET_TITULO_SUCESO_NO) + '|' + DataUtil.ObjectToStringTryParse(itemti.ID_TITULO_SUCESO_NO);
+                                                            if (DataUtil.NullString(itemti.XID_DET_TITULO_SUCESO_NO).Equals(string.Empty))
+                                                            {
+                                                                <option value="@idx3">@itemti.DESCRIPCION</option>
+                                                            }
+                                                            else
+                                                            {
+                                                                <option value="@idx3" selected="selected">@itemti.DESCRIPCION</option>
+                                                            }
+                                                        }
+                                                    </select>
+                                                </div>
+                                            }
+
+                                        
+                                        foreach (var item3 in Model.l_T_MAE_TITULO_SUCESO_NO.Where(p => p.ID_TITULO_ORIGEN == item2.ID_TITULO_SUCESO_NO).ToList())
+                                        {
+                                            if (item3.FLG_VISTA == 1)
+                                            {
+                                                idx2 = DataUtil.ObjectToStringTryParse(item3.XID_DET_TITULO_SUCESO_NO) + '|' + DataUtil.ObjectToStringTryParse(item3.ID_TITULO_SUCESO_NO);
+                                                <div class="col-sm-12 checkbox clscontenedor">
+                                                    @if (DataUtil.NullString(item3.XID_DET_TITULO_SUCESO_NO).Equals(string.Empty))
+                                                    {
+                                                        <label>
+                                                            <input type="checkbox" id="chkTitulo[]" name="chkTitulo[]" value="@idx2" class="@clsAccidente"> @item3.DESCRIPCION
+                                                        </label>
+                                                    }
+                                                    else
+                                                    {
+                                                        <label>
+                                                            <input type="checkbox" id="chkTitulo[]" name="chkTitulo[]" value="@idx2" checked class="@clsAccidente"> @item3.DESCRIPCION
+                                                        </label>
+                                                    }
+
+                                                </div>
+                                            }
+
+                                        }
+
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+
+
+            </div>
+
+            <div class="row">
+                <div class="col-sm-12 col-md-12">
+                    <div id="divErrorDatosTipoSuceso" class="alert alert-warning alert-dismissible fuente" style="display: none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaErrorDatosTipoSuceso"></ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

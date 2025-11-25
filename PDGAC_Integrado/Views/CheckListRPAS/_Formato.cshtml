@@ -1,0 +1,110 @@
+﻿@using Entidades;
+@model Entidades.T_GENM_FORMATO_LISTA_EVA_RPAS
+
+<script src="~/Content/Scripts/Base/CheckListRPAS/js_CheckList.js"></script>
+
+@Html.HiddenFor(model => model.XID_FORMATO_LISTA, new { id = "XID_FORMATO_LISTA" })
+
+
+<div class="modal-dialog">
+    <div class="modal-content">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="Prueba13">
+                <strong>
+                    @if (Model.XID_FORMATO_LISTA.Trim().Equals(string.Empty))
+                    { <text>Nuevo Formato</text> }
+                    else
+                    { <text>Editar Formato</text> }
+                </strong>
+            </h4>
+        </div>
+
+        <div class="modal-body">
+            <form class="form-horizontal">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder"><strong>Datos Generales:</strong></legend>
+                    @if (Model.FLG_ACTIVO)
+                    {
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.CODIGO, new { @class = "col-md-4 col-xs-4 control-label asterisco" })
+                            <div class="col-md-8 col-xs-8">
+                                @Html.TextBoxFor(model => model.CODIGO, new { @class = "form-control", placeholder = "Ingrese el código", @maxlength = "50", @minlength = "3" })
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.NTC, new { @class = "col-md-4 col-xs-4 control-label asterisco" })
+                            <div class="col-md-8 col-xs-8">
+                                @Html.TextBoxFor(model => model.NTC, new { @class = "form-control", placeholder = "Ingrese la NTC", @maxlength = "50", @minlength = "3" })
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.FEC_APRUEBA, new { @class = "col-md-4 col-xs-4 control-label asterisco" })
+                            <div class="col-md-8 col-xs-8">
+                                @Html.TextBoxFor(model => model.FEC_APRUEBA, new { @class = "form-control", @maxlength = "10", @minlength = "3" })
+                            </div>
+                        </div>
+                        if (Model.XID_FORMATO_LISTA.Trim().Equals(string.Empty))
+                        {
+                            <div class=" col-md-12">
+                                <hr />
+                                <div class="checkbox col-md-offset-4">
+                                    <label class="label-option">
+                                        @Html.CheckBoxFor(model => model.FLG_COPIA_FORMATO, new { @clas="form-control"})
+                                        ¿Desea copiar la lista de Verificación del último Formato Vigente?
+                                    </label>
+                                </div>
+                                <p><br /></p>
+                            </div>
+                            
+                        }
+                    }
+                    else
+                    {
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.CODIGO, new { @class = "col-md-4 col-xs-4 control-label asterisco" })
+                            <div class="col-md-8">
+                                <p class="form-control-static"> @Html.DisplayFor(model => model.CODIGO, new { }) </p>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.NTC, new { @class = "col-md-4 col-xs-4 control-label asterisco" })
+                            <div class="col-md-8">
+                                <p class="form-control-static"> @Html.DisplayFor(model => model.NTC, new { }) </p>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.FEC_APRUEBA, new { @class = "col-md-4 col-xs-4 control-label asterisco" })
+                            <div class="col-md-8">
+                                <p class="form-control-static"> @Convert.ToDateTime(Model.FEC_APRUEBA).ToString("dd/MM/yyyy") </p>
+                            </div>
+                        </div>
+                    }
+                    
+                </fieldset>
+
+                
+            </form>
+            <div class="row">
+                <div class="col-sm-12 col-md-12">
+                    <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaError"></ul>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+        <div class="modal-footer">
+                    @if (Model.FLG_ACTIVO)
+                    {
+                        <button type="button" class="btn btn-primary btn-sm" id="btnRegistrar">
+                            <span class="fa fa-save"n></span> Guardar
+                        </button>
+                    }
+                    <button type="button" class="btn btn-default btn-sm" data-dismiss="modal">
+                        <span class="fa fa-close"></span> Cancelar
+                    </button>
+        </div>
+    </div>
+</div>

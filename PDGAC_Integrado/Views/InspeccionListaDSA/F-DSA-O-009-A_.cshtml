@@ -1,0 +1,329 @@
+﻿@using Entidades.Helpers;
+@using Entidades
+@model T_GENM_INSPECCION_LISTA_DSA
+
+
+<div class="form-horizontal">
+
+    <fieldset class="dhhBorder">
+        <legend class="dhhBorder"><strong>Datos de la Inspección</strong></legend>
+                
+        @if (@Model.o_T_GENM_LISTA_VERIFICACION_DSA.FLG_BASE)
+        {
+            Html.RenderPartial("_DatosInspeccionBase", Model);
+        }
+        else
+        {
+            Html.RenderPartial("_DatosInspeccion", Model);
+        }
+
+        <div class="row">
+            <div class="col-sm-4 col-md-4">
+                <div class="form-group">
+                    <label class="col-md-4 col-sm-4 control-label asterisco">Inspector Registra:</label>
+                    <div class="col-sm-8 col-md-8">
+                        @Html.DropDownListFor(model => model.ID_INSPECTOR_REGISTRA, new SelectList(Model.T_GENM_INSPECTOR, "ID_INSPECTOR_USUARIO", "XNOMBRECOMPLETO"), "", new { @class = "form-control" })
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        @if (@Model.o_T_GENM_LISTA_VERIFICACION_DSA.FLG_LUGAR)
+        {
+            Html.RenderPartial("_LugarVariable", Model);
+        }
+        else
+        {
+            Html.RenderPartial("_LugarFijo", Model);
+        }
+
+        <div class="row">
+            <div class="col-sm-12 col-md-12">
+                <div id="divErrorDatosInspeccion" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaErrorDatosInspeccion"></ul>
+                </div>
+            </div>
+        </div>
+
+
+    </fieldset>
+
+    <br />
+
+    @foreach (var itemLista in Model.l_T_GENM_DATOS_LISTA_DSA)
+    {
+        <fieldset class="dhhBorder">
+            <legend class="dhhBorder"><strong>@itemLista.DESCRIPCION</strong></legend>
+
+            @{Html.RenderPartial(itemLista.CODNOMBRE, Model);}
+
+            @if (itemLista.ID_DATOS_LISTA_DSA == 1)
+            {
+                <div class="row">
+
+                    <div class="col-sm-4 col-md-4">
+                        <div class="form-group">
+                            <label class="col-md-4 col-sm-4 control-label asterisco">Hora Salida:</label>
+                            <div class="col-sm-8 col-md-8">
+                                <div class="input-group" id="datetimepickerHoraSalida">
+                                    @Html.TextBoxFor(model => model.o_GENM_INSPECCION_AERONAVE.HORA_SALIDA, new { @class = "form-control", placeholder = "HH:MM", @id = "HORA_SALIDA" })
+                                    <span class="input-group-addon"><i class="glyphicon glyphicon-time"></i></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-4 col-md-4">
+                        <div class="form-group">
+                            <label class="col-md-3 col-sm-3 control-label asterisco">Hora Llegada:</label>
+                            <div class="col-sm-9 col-md-9">
+                                <div class="input-group" id="datetimepickerHoraLlegada">
+                                    @Html.TextBoxFor(model => model.o_GENM_INSPECCION_AERONAVE.HORA_LLEGADA, new { @class = "form-control", placeholder = "HH:MM", @id = "HORA_LLEGADA" })
+                                    <span class="input-group-addon"><i class="glyphicon glyphicon-time"></i></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-4 col-md-4">
+                        <div class="form-group">
+                            <label class="col-md-4 col-sm-4 control-label asterisco">Tiempo Vuelo:</label>
+                            <div class="col-sm-8 col-md-8">
+                                <div class="form-inline">
+                                    @Html.TextBoxFor(model => model.o_GENM_INSPECCION_AERONAVE.HORA_VUELO, new { @class = "form-control", @placeholder = "HORA", @style = "width: 100px;", @id = "HORA_VUELO", @maxlength = "100" }) :
+                                    @Html.TextBoxFor(model => model.o_GENM_INSPECCION_AERONAVE.MINUTO_VUELO, new { @class = "form-control", @placeholder = "MINUTO", @style = "width: 45px;", @id = "MINUTO_VUELO", @maxlength = "100" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="row">
+
+                    <div class="col-sm-4 col-md-4">
+                        <div class="form-group">
+                            <label class="col-md-4 col-sm-4 control-label asterisco">Peso Despegue:</label>
+                            <div class="col-sm-8 col-md-8">
+                                <div class="input-group">
+                                    @Html.TextBoxFor(model => model.o_GENM_INSPECCION_AERONAVE.PESO_DESPEGUE, new { @class = "form-control", @placeholder = "PESO", @autocomplete = "off", @id = "PESO_DESPEGUE" })
+                                    <div class="input-group-btn">
+                                        <select name="ID_UNIDAD_PESO" id="ID_UNIDAD_PESO" class="form-control" style="width:100px;">
+                                            <option value="">------</option>
+                                            @foreach (var item in @Model.o_GENM_INSPECCION_AERONAVE.T_MAE_UNIDAD_PESO)
+                                            {
+                                                if (item.ID_UNIDAD_MEDIDA == @Model.o_GENM_INSPECCION_AERONAVE.ID_UNIDAD_PESO)
+                                                {
+                                                    <option value="@item.ID_UNIDAD_MEDIDA" selected="selected">@item.UNI_MEDIDA</option>
+                                                }
+                                                else
+                                                {
+                                                    <option value="@item.ID_UNIDAD_MEDIDA">@item.UNI_MEDIDA</option>
+                                                }
+
+                                            }
+                                        </select>
+                                    </div>
+                                        
+                                    </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-4 col-md-4">
+                        <div class="form-group">
+                            <label class="col-md-3 col-sm-3 control-label asterisco">Temperatura Despegue:</label>
+                            <div class="col-sm-9 col-md-9">
+                                <div class="input-group">
+                                    @Html.TextBoxFor(model => model.o_GENM_INSPECCION_AERONAVE.TEMPERATURA_DESPEGUE, new { @class = "form-control", @placeholder = "TEMPERATURA", @autocomplete = "off", @id = "TEMPERATURA_DESPEGUE"})
+                                    <div class="input-group-btn">
+                                        <select name="ID_UNIDAD_DESPEGUE" id="ID_UNIDAD_DESPEGUE" class="form-control" style="width:100px;">
+                                            <option value="">------</option>
+                                            @foreach (var item in @Model.o_GENM_INSPECCION_AERONAVE.T_MAE_UNIDAD_TEMPERATURA)
+                                            {
+                                                if (item.ID_UNIDAD_MEDIDA == @Model.o_GENM_INSPECCION_AERONAVE.ID_UNIDAD_DESPEGUE)
+                                                {
+                                                    <option value="@item.ID_UNIDAD_MEDIDA" selected="selected">@item.UNI_MEDIDA</option>
+                                                }
+                                                else
+                                                {
+                                                    <option value="@item.ID_UNIDAD_MEDIDA">@item.UNI_MEDIDA</option>
+                                                }
+
+                                            }
+                                        </select>
+                                    </div>
+                                </div>
+                            </div> 
+                        </div>
+                    </div>
+
+                </div>
+            }
+
+            <div class="row">
+                <div class="col-sm-12 col-md-12">
+                    <div id="divError@(itemLista.DIVNOMBRE)" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaError@(itemLista.DIVNOMBRE)"></ul>
+                    </div>
+                </div>
+            </div>
+
+        </fieldset>
+
+        <br />
+    }
+    
+    @*
+    <fieldset class="dhhBorder">
+        <legend class="dhhBorder"><strong>Datos de la Aeronave</strong></legend>
+
+        @{Html.RenderPartial("_DatosAeronave", Model);}
+
+        <div class="row">
+
+            <div class="col-sm-4 col-md-4">
+                <div class="form-group">
+                    <label class="col-md-4 col-sm-4 control-label asterisco">Hora Salida:</label>
+                    <div class="col-sm-8 col-md-8">
+                        <div class="input-group" id="datetimepickerHoraSalida">
+                            @Html.TextBoxFor(model => model.o_GENM_INSPECCION_AERONAVE.HORA_SALIDA, new { @class = "form-control", placeholder = "HH:MM", @id = "HORA_SALIDA" })
+                            <span class="input-group-addon"><i class="glyphicon glyphicon-time"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-sm-4 col-md-4">
+                <div class="form-group">
+                    <label class="col-md-3 col-sm-3 control-label asterisco">Hora Llegada:</label>
+                    <div class="col-sm-9 col-md-9">
+                        <div class="input-group" id="datetimepickerHoraLlegada">
+                            @Html.TextBoxFor(model => model.o_GENM_INSPECCION_AERONAVE.HORA_LLEGADA, new { @class = "form-control", placeholder = "HH:MM", @id = "HORA_LLEGADA" })
+                            <span class="input-group-addon"><i class="glyphicon glyphicon-time"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-sm-4 col-md-4">
+                <div class="form-group">
+                    <label class="col-md-4 col-sm-4 control-label asterisco">Tiempo Vuelo:</label>
+                    <div class="col-sm-8 col-md-8">
+                        <div class="form-inline">
+                            @Html.TextBoxFor(model => model.o_GENM_INSPECCION_AERONAVE.HORA_VUELO, new { @class = "form-control", @placeholder = "HORA", @style = "width: 100px;", @id = "HORA_VUELO", @maxlength = "100" }) :
+                            @Html.TextBoxFor(model => model.o_GENM_INSPECCION_AERONAVE.MINUTO_VUELO, new { @class = "form-control", @placeholder = "MINUTO", @style = "width: 45px;", @id = "MINUTO_VUELO", @maxlength = "100" })
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="row">
+
+            <div class="col-sm-4 col-md-4">
+                <div class="form-group">
+                    <label class="col-md-4 col-sm-4 control-label asterisco">Peso Despegue:</label>
+                    <div class="input-group col-sm-8 col-md-8">
+                        @Html.TextBoxFor(model => model.o_GENM_INSPECCION_AERONAVE.PESO_DESPEGUE, new { @class = "form-control", @placeholder = "PESO", @autocomplete = "off", @id = "PESO_DESPEGUE", @style = "width:70%" })
+                        <select name="ID_UNIDAD_PESO" id="ID_UNIDAD_PESO" class="form-control" style="width:30%">
+                            <option value="">------</option>
+                            @foreach (var item in @Model.o_GENM_INSPECCION_AERONAVE.T_MAE_UNIDAD_PESO)
+                            {
+                                if (item.ID_UNIDAD_MEDIDA == @Model.o_GENM_INSPECCION_AERONAVE.ID_UNIDAD_PESO)
+                                {
+                                    <option value="@item.ID_UNIDAD_MEDIDA" selected="selected">@item.UNI_MEDIDA</option>
+                                }
+                                else
+                                {
+                                    <option value="@item.ID_UNIDAD_MEDIDA">@item.UNI_MEDIDA</option>
+                                }
+
+                            }
+                        </select>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-sm-4 col-md-4">
+                <div class="form-group">
+                    <label class="col-md-3 col-sm-3 control-label asterisco">Temperatura Despegue:</label>
+                    <div class="input-group col-sm-9 col-md-9">
+                        @Html.TextBoxFor(model => model.o_GENM_INSPECCION_AERONAVE.TEMPERATURA_DESPEGUE, new { @class = "form-control", @placeholder = "TEMPERATURA", @autocomplete = "off", @id = "TEMPERATURA_DESPEGUE", @style = "width:70%" })
+                        <select name="ID_UNIDAD_DESPEGUE" id="ID_UNIDAD_DESPEGUE" class="form-control" style="width:30%">
+                            <option value="">------</option>
+                            @foreach (var item in @Model.o_GENM_INSPECCION_AERONAVE.T_MAE_UNIDAD_TEMPERATURA)
+                            {
+                                if (item.ID_UNIDAD_MEDIDA == @Model.o_GENM_INSPECCION_AERONAVE.ID_UNIDAD_DESPEGUE)
+                                {
+                                    <option value="@item.ID_UNIDAD_MEDIDA" selected="selected">@item.UNI_MEDIDA</option>
+                                }
+                                else
+                                {
+                                    <option value="@item.ID_UNIDAD_MEDIDA">@item.UNI_MEDIDA</option>
+                                }
+
+                            }
+                        </select>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="row">
+            <div class="col-sm-12 col-md-12">
+                <div id="divErrorDatosAeronave" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaErrorDatosAeronave"></ul>
+                </div>
+            </div>
+        </div>
+
+    </fieldset>
+
+    <br />
+
+    <fieldset class="dhhBorder">
+        <legend class="dhhBorder"><strong>Datos del Personal Aeronautico</strong></legend>
+
+        @{Html.RenderPartial("_DatosTripulante", Model);}
+
+        <div class="row">
+            <div class="col-sm-12 col-md-12">
+                <div id="divErrorDatosTripulante" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaErrorDatosTripulante"></ul>
+                </div>
+            </div>
+        </div>
+
+    </fieldset>
+
+    <br />
+    
+    <fieldset class="dhhBorder">
+        <legend class="dhhBorder"><strong>Datos del Representante</strong></legend>
+
+        @{Html.RenderPartial("_DatosResponsable", Model);}
+
+        <div class="row">
+            <div class="col-sm-12 col-md-12">
+                <div id="divErrorDatosResponsable" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaErrorDatosResponsable"></ul>
+                </div>
+            </div>
+        </div>
+
+    </fieldset>
+
+    <br />
+    *@
+</div>

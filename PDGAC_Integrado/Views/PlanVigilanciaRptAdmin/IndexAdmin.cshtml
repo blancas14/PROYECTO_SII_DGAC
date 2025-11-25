@@ -1,0 +1,103 @@
+﻿@using Entidades
+@model BEReporteVigilancia
+
+<style>
+    .k-combobox {
+        width: 100%;
+    }
+</style>
+
+<script src="~/Content/Scripts/Base/PlanVigilanciaRptAdmin/js_IndexAdmin.js"></script>
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            <i class="fa fa-tasks fa"></i>
+            Reportes de Plan de Vigilancia
+        </h3>
+    </div>
+    <div class="panel-body">
+        <div>
+            <ul class="nav nav-tabs" id="tabReporte">
+                <li class="active"><a data-target="#rpt1" data-toggle="tab">Plan de Vigilancia Anual</a></li>                
+            </ul>
+
+            <div class="tab-content">
+                <div class="tab-pane active" id="rpt1">
+                    @using (Html.BeginForm("formRpt1"))
+                    {
+                        <div class="form-horizontal">
+                            <fieldset class="dhhBorder">
+                                <legend class="dhhBorder">Filtros para Reporte de Plan de Vigilancia General</legend>
+                                <div class="row">
+
+                                    <div class="col-xs-6 col-md-6">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.l_T_Genm_Coordinacion_Tecnica, new { @class = "col-xs-4 col-md-4 control-label" })
+                                            <div class="col-xs-8 col-md-8">
+                                                @Html.DropDownListFor(model => model.l_T_Genm_Coordinacion_Tecnica_Id, new SelectList(Model.l_T_Genm_Coordinacion_Tecnica, "XCOORDINACIONTECNICA", "DESCRIPCION"), "", new { @class = "form-control erasetext" })
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-xs-6 col-md-6">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.l_T_Genm_Plan_Vigilancia, new { @class = "col-xs-4 col-md-4 control-label" })
+                                            <div class="col-xs-8 col-md-8">
+                                                @Html.DropDownListFor(model => model.l_T_Genm_Plan_Vigilancia_Id, new SelectList(Enumerable.Empty<SelectListItem>(), "XID_PLAN_VIGILANCIA_DS", "DESCRIPCION_ANO"), "", new { @class = "form-control" })
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <div class="row">
+
+                                    <div class="col-xs-6 col-md-6">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.l_T_Genm_Persona_Juridica, new { @class = "col-xs-4 col-md-4 control-label" })
+                                            <div class="col-xs-8 col-md-8">
+                                                @Html.ListBoxFor(model => model.l_T_Genm_Persona_Juridica_Id_String, new MultiSelectList(Enumerable.Empty<SelectListItem>(), "XPERSONAJURIDICA", "RAZON_SOCIAL"), new { @class = "form-control" })
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-xs-6 col-md-6">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.l_T_Mae_Estado_Plan_Vigi_Anual, new { @class = "col-xs-4 col-md-4 control-label" })
+                                            <div class="col-xs-8 col-md-8">
+                                                @Html.DropDownListFor(model => model.l_T_Mae_Estado_Plan_Vigi_Anual_Id, new SelectList(Model.l_T_Mae_Estado_Plan_Vigi_Anual, "ID_ESTADO_PLAN_VIGI_ANUALDS", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control" })
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                
+                                <div class="col-sm-12 col-md-12">
+                                    <div id="divErrorReporte1" class="alert alert-warning alert-dismissible" style="display: none">
+                                        <strong>No se puede grabar</strong>
+                                        <ul id="ulListaErrorReporte1"></ul>
+                                    </div>
+                                </div>
+
+                                <div class="row col-md-6">
+                                    <div class="form-group">
+                                        <div class="col-md-4">
+                                        </div>
+                                        <div class="col-md-8">
+                                            <button type="button" id="btnGenerarReporteGeneral" class="btn btn-primary" aria-label="Left Align">
+                                                <span class="glyphicon glyphicon-stats" aria-hidden="true"></span>
+                                                Exportar Reporte
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </div>
+                    }
+                </div>
+                
+            </div>
+        </div>
+    </div>
+</div>

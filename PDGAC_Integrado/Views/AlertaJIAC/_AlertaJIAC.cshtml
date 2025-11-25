@@ -1,0 +1,129 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades;
+@model T_GENM_ALERTA_JIAC
+@{
+    ViewBag.Title = "Index";
+}
+
+<script src="~/Content/Scripts/Base/AlertaJIAC/js_AlertaJIAC.js"></script>
+
+@Html.HiddenFor(model => model.ID_ALERTA, new { id = "ID_ALERTA" })
+@Html.HiddenFor(model => model.ID_USUARIO_REG)
+@Html.HiddenFor(model => model.ID_USUARIO_ACT)
+@Html.HiddenFor(model => model.FEC_ACT)
+@Html.HiddenFor(model => model.FEC_REG)
+@Html.HiddenFor(model => model.XID_ALERTA, new { id = "XID_ALERTA" })
+
+<div class="modal-dialog modal-md">
+    <div class="modal-content">
+        <div class="modal-header modal-header-primary" style="cursor: pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title">
+                <strong>
+                    @if (Model.XID_ALERTA.Trim().Equals(string.Empty))
+                    { <text>Nueva Alerta</text> }
+                    else
+                    { <text>Editar Alerta</text> }
+                </strong>
+            </h4>
+        </div>
+        <div class="modal-body">
+            <form class="form-horizontal">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder"><strong>Datos Generales:</strong></legend>
+
+                    @if (Model.XID_ALERTA.Trim().Equals(string.Empty))
+                    {
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.DESCRIPCION, new { @class = "col-md-3 col-xs-3 control-label asterisco" })
+                            <div class="col-md-9 col-xs-9">
+                                @Html.TextBoxFor(model => model.DESCRIPCION, new { @class = "form-control", placeholder = "Ingrese la descripción", @maxlength = "150", @minlength = "3", data_valid = "num_car" })
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.COLOR, new { @class = "col-md-3 col-xs-3 control-label asterisco" })
+                            <div class="col-md-9 col-xs-9">
+                                @Html.TextBoxFor(model => model.COLOR, new { @class = "form-control", placeholder = "Color" })
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.FLG_CORREO, new { @class = "col-md-3 col-xs-3 control-label" })
+                            <div class="col-md-9 col-xs-9">
+                                @Html.CheckBoxFor(model => model.FLG_CORREO)
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
+                        if (Model.FLG_EDITAR == false)
+                        {
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.DESCRIPCION, new { @class = "col-md-3 col-xs-3 control-label asterisco" })
+                                <div class="col-md-9 col-xs-9">
+                                    @Html.TextBoxFor(model => model.DESCRIPCION, new { @class = "form-control", placeholder = "Ingrese la descripción", @maxlength = "100", @minlength = "3", data_valid = "num_car" })
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.COLOR, new { @class = "col-md-3 col-xs-3 control-label asterisco" })
+                                <div class="col-md-9 col-xs-9">
+                                    @Html.TextBoxFor(model => model.COLOR, new { @class = "form-control", placeholder = "Color" })
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.FLG_CORREO, new { @class = "col-md-3 col-xs-3 control-label" })
+                                <div class="col-md-9 col-xs-9">
+                                    @Html.CheckBoxFor(model => model.FLG_CORREO)
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.FLG_ESTADO, new { @class = "col-md-3 col-xs-3 control-label" })
+                                <div class="col-md-9 col-xs-9">
+                                    @Html.CheckBoxFor(model => model.FLG_ESTADO)
+                                </div>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="form-group">
+                                <label class="col-sm-3 control-label">Descripción</label>
+                                <div class="col-md-9">
+                                    <p class="form-control-static"> @Html.DisplayFor(model => model.DESCRIPCION, new { }) </p>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="col-sm-3 control-label">Color</label>
+                                <div class="col-md-9">
+                                    <p class="form-control-static"> @Html.DisplayFor(model => model.COLOR, new { }) </p>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="col-sm-3 control-label">Correo</label>
+                                <div class="col-md-9">
+                                    <p class="form-control-static"> @Html.DisplayFor(model => model.DESCRIPCION_CORREO, new { }) </p>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="col-sm-3 control-label">Estado</label>
+                                <div class="col-md-9">
+                                    <p class="form-control-static">
+                                        <span class="label label-info">@Html.DisplayFor(model => model.DESCRIPCION_ESTADO, new { })</span>
+                                    </p>
+                                </div>
+                            </div>
+                        }
+                    }
+                </fieldset>
+            </form>
+
+            <div id="divErrorAlertaJIAC" class="alert alert-warning alert-dismissible" style="display: none">
+                <strong>No se puede grabar</strong>
+                <ul id="ulListaErrorAlertaJIAC"></ul>
+            </div>
+        </div>
+
+        <div class="modal-footer">
+            <button type="button" class="btn btn-primary btn-sm" id="btnRegistrarAlertaJIAC">Guardar</button>
+            <button type="button" class="btn btn-default btn-sm" data-dismiss="modal">Cancelar</button>
+        </div>
+    </div>
+</div>

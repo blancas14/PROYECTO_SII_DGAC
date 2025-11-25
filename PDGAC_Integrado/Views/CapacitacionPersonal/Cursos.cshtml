@@ -1,0 +1,173 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades
+@model T_GENM_CAPACITACION_PERSONAL
+
+<link href="~/Content/EstiloLicencia.css" rel="stylesheet" />
+<script src="~/Content/Scripts/Base/CapacitacionPersonal/js_Cursos.js"></script>
+
+<style>
+    
+    .k-combobox {
+        width: 100%;
+    }
+
+    #gridCursosDGAC .k-grid-content {
+        height: 280px;
+    }
+
+    
+
+</style>
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title">
+                Registrar Curso - <strong>@Model.NOMBRE_PERSONAL</strong>
+            </h4>
+        </div>
+
+        <div class="modal-body">
+            @Html.HiddenFor(model => model.XID_CAPACITACION_PERSONAL)
+            @Html.HiddenFor(model => model.XID_TRABAJADOR)
+            <div class="form-horizontal">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder">Datos Generales</legend>
+
+                    <div class="row">
+                        <div class="col-sm-6 col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.T_MAE_ANO, new { @class = "control-label col-md-4 asterisco" })
+                                <div class="col-md-8">
+                                    @Html.DropDownListFor(model => model.XID_ANO, new SelectList(Model.T_MAE_ANO, "XANO", "DESCRIPCION"), "", new { @class = "form-control" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.T_MAE_MES, new { @class = "control-label col-md-4 asterisco" })
+                                <div class="col-md-8">
+                                    @Html.DropDownListFor(model => model.XID_MES, new SelectList(Model.T_MAE_MES, "XMES", "DESCRIPCION"), "", new { @class = "form-control" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12 col-md-12">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.T_MAE_CURSO, new { @class = "control-label col-md-2 asterisco" })
+                                <div class="col-md-10">
+                                    @Html.DropDownListFor(model => model.XID_CURSO, new SelectList(Model.T_MAE_CURSO, "XID_CURSO", "DESCRIPCION"), "", new { @class = "form-control" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6 col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.T_MAE_ESFERA_INSTRUCCION, new { @class = "control-label col-md-4 asterisco" })
+                                <div class="col-md-8">
+                                    @Html.DropDownListFor(model => model.XID_ESFERA_INSTRUCCION, new SelectList(Model.T_MAE_ESFERA_INSTRUCCION, "XID_ESFERA_INSTRUCCION", "DESCRIPCION"), "", new { @class = "form-control" })                                    
+                                </div>  
+                                @*<div class="col-md-2">
+                                    <a id='btnRegInstruccion' class='btn btn-primary btn-sm ' data-toggle='tooltip' data-placement='bottom' title='Registrar Instruccion'><span class='glyphicon glyphicon-user'></span></a>
+                                </div> *@                              
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.T_MAE_INSTITUCION, new { @class = "control-label col-md-4 asterisco" })
+                                <div class="col-md-8">
+                                    @Html.DropDownListFor(model => model.XID_INSTITUCION, new SelectList(Model.T_MAE_INSTITUCION, "XID_INSTITUCION", "DESCRIPCION"), "", new { @class = "form-control" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">                        
+                        <div class="col-sm-6 col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.T_GENM_CIUDAD, new { @class = "control-label col-md-4 asterisco" })
+                                <div class="col-md-8">
+                                    @Html.DropDownListFor(model => model.XID_CIUDAD, new SelectList(Model.T_GENM_CIUDAD, "XCIUDAD", "DESCRIPCION"), "", new { @class = "form-control" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.HORAS, new { @class = "control-label col-md-4 asterisco" })
+                                <div class="col-md-4">
+                                    @Html.TextBoxFor(model => model.HORAS, new { @class = "form-control", placeholder = "Horas" , @autocomplete="off"})
+                                </div>
+                                <div class="col-md-4">
+                                    @Html.TextBoxFor(model => model.MINUTOS, new { @class = "form-control", placeholder = "Minutos" , @autocomplete="off"})
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm-12 col-md-12">
+                            <div class="form-group">
+                                <label for="exampleInputFile" class="col-sm-2 control-label">Archivo Digital:</label>
+                                <div class="col-sm-8">
+                                    <input type="file" id="DOCUMENTO_ADJUNTO">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm-6 col-md-6" align="left">
+                            <div id="btnCancelChanges" style="display:none;">
+                                <button type="submit" id="btnModifyCursos" class="btn btn-primary btn-sm">
+                                    <span class="glyphicon glyphicon-saved"></span>&nbsp;Guardar Cambios
+                                </button>
+                                <button type="button" id="btnCancelCursos" class="btn btn-primary btn-sm">
+                                    <span class="glyphicon glyphicon-ban-circle"></span>&nbsp;Cancelar
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-md-6" align="right" id="btnSaveChanges">
+                            <button type="submit" id="btnNewCursos" class="btn btn-primary btn-sm">
+                                <span class="glyphicon glyphicon-floppy-save"></span>&nbsp;Guardar Curso
+                            </button>
+                        </div>
+                    </div>
+
+                </fieldset>
+            </div>
+
+            <div class="form-horizontal">
+                <div class="row">
+                    <div class="col-sm-12 col-md-12">
+                        <div id="divErrorCursos" class="alert alert-warning alert-dismissible" style="display: none">
+                            <a href="#" class="close close-alert">×</a>
+                            <strong>No se puede grabar</strong>
+                            <ul id="ulListaErrorCursos"></ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-12 col-md-12">
+                        <div class="CURSOS_DGAC" id="gridCursosDGAC">
+                        </div>
+                    </div>
+                </div>
+                    
+            </div>
+                
+            
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button type="button" class="btn btn-default btn-sm" id="btnCancelar" data-dismiss="modal">
+                    <span class="glyphicon glyphicon-remove"></span>&nbsp;Cerrar
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

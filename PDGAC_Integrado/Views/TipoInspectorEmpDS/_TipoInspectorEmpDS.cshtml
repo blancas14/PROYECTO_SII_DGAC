@@ -1,0 +1,134 @@
+﻿@using Entidades;
+@model Entidades.T_GENM_TIPO_INSPECTOR_EMP_DS
+
+<script src="~/Content/Scripts/Base/TipoInspectorEmpDS/js_TipoInspectorEmpDS.js"></script>
+
+<style>
+    .k-combobox {
+        width: 100%;
+    }
+</style>
+
+@Html.HiddenFor(model => model.ID_TIPO_INSPECTOR_EMP, new { id = "ID_TIPO_INSPECTOR_EMP" })
+@Html.HiddenFor(model => model.ID_USUARIO_REG)
+@Html.HiddenFor(model => model.ID_USUARIO_ACT)
+@Html.HiddenFor(model => model.FEC_ACT)
+@Html.HiddenFor(model => model.FEC_REG)
+@Html.HiddenFor(model => model.XTIPO_INSPECTOR_EMP_DS, new { id = "XTIPO_INSPECTOR_EMP_DS" })
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content" id="modalRegHelice">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="Prueba13">
+                <strong>
+                    @if (Model.XTIPO_INSPECTOR_EMP_DS == null)
+                    { <text>Nuevo Tipo Inspector Empresa</text> }
+                    else
+                    { <text>Editar Tipo Inspector Empresa</text> }
+                </strong>
+            </h4>
+        </div>
+
+        <div class="modal-body">
+            <div class="row">
+                <form id="frmRegTipoInspectorEmpsDS">
+                    
+
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="FINICIO">Fecha Inicio:</label>
+                                    <div class="col-xs-8">
+                                        @Html.TextBoxFor(model => model.FECHA_INICIO, "{0:dd/MM/yyyy}", new { @class = "form-control" })                                        
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="FFIN">Fecha Fin:</label>
+                                    <div class="col-xs-8">
+                                        @Html.TextBoxFor(model => model.FECHA_FIN, "{0:dd/MM/yyyy}", new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="TINSPECTOR">Tipo Inspector:</label>
+                                    <div class="col-xs-8">
+                                        @Html.DropDownListFor(model => model.XTIPO_INSPECTOR_DS, new SelectList(ViewBag.ListaTipoInspector, "XTIPO_INSPECTOR_DS", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control ", data_valid = "num_car", @maxlength = "100" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="INSPECTOR">Inspector:</label>
+                                    <div class="col-xs-8">
+                                        @Html.DropDownListFor(model => model.XINSPECTOR, new SelectList(ViewBag.ListaInspector, "XIDINSPECTOR", "XNOMBRECOMPLETO"), "[SELECCIONE]", new { @class = "form-control ", data_valid = "num_car", @maxlength = "100" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">  
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="RAZONSOCIAL">Razón Social:</label>
+                                    <div class="col-xs-8">
+                                        @Html.DropDownListFor(model => model.XPERSONA_JURIDICA, new SelectList(ViewBag.ListaPersonaJuridica, "XPERSONAJURIDICA", "RAZON_SOCIAL"), "[SELECCIONE]", new { @class = "form-control ", data_valid = "num_car", @maxlength = "100" })
+                                    </div>
+                                </div>
+                            </div>       
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.FLG_ESTADO, new { @class = "col-xs-4 control-label" })
+                                    <div class="col-xs-8">
+                                        @Html.CheckBoxFor(model => model.FLG_ESTADO)
+                                    </div>
+                                </div>
+                            </div>                                               
+                        </div>
+                    </div>
+
+               
+
+                    <div class="col-sm-12 col-md-12">
+                        <div id="divErrorTipoInspectorEmpDS" class="alert alert-warning alert-dismissible" style="display: none">
+                            <strong>No se puede grabar</strong>
+                            <ul id="ulListaErrorTipoInspectorEmpDS"></ul>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-12 col-md-12">
+                        <div class="col-sm-12 col-md-12">
+
+                            <button type="button" 
+                                    data-url="@Url.Action("DocumentoDiscrepancia", "DocumentoDiscrepancia", new { DocumentoDiscrepancia = " " })"
+                                    class="btn btn-primary btn-sm modalMTC2">
+                                Levantamiento
+                            </button>
+
+
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button type="button" class="btn btn-primary btn-sm" id="btnRegistrarTipoInspectorEmpDS">GuardarS</button>
+                <button type="button" class="btn btn-default btn-sm" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>

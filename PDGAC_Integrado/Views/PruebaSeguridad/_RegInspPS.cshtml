@@ -1,0 +1,89 @@
+﻿@model Entidades.T_GENM_PLAN_PRUEBA_SEGURIDAD
+
+<div role="tabpanel" class="tab-pane active" id="listProgramadas">
+    <br />
+    <div class="panel-group" id="accordion">
+        @{
+            var count = 0;
+            var bg_color = "";
+        }
+
+        @foreach (var itemes in Model.l_T_Mae_Mes.ToList())
+        {
+            count = count + 1;
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <a data-toggle="collapse" data-parent="#accordion" href='#@itemes.DESCRIPCION'>
+                        <span class="glyphicon glyphicon-calendar"></span> <strong>  @itemes.DESCRIPCION </strong>
+                    </a>
+                </div>
+                @if (count == 1)
+                {
+                    @Html.Raw("<div style='height: auto;' id='" + itemes.DESCRIPCION + "' class='panel-collapse collapse in listapanel'>")
+                }
+                else
+                {
+                    @Html.Raw("<div style='height: auto;' id='" + itemes.DESCRIPCION + "' class='panel-collapse collapse listapanel'>")
+                }
+
+                <div class="panel-body">
+                    <div class="row">
+                        <div class="col-sm-12 col-md-12">
+                            <div class="table-responsive">
+                                <table class="table  table-bordered table-condensed" id="tblContenido">
+                                    <thead>
+                                        <tr>
+                                            <th style="text-align:center;display:none;"></th>                                            
+                                            <th style="text-align:center;">CIUDAD</th>
+                                            <th style="text-align:center;">EMPRESA</th>
+                                            <th style="text-align:center;">GIRO</th>
+                                            <th style="text-align:center;">TIPO PRUEBA</th>                                            
+                                            <th style="text-align:center;">ACCIONES</th>
+                                        </tr>
+
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var item in Model.l_T_Plan_Anual_PS.Where(p => p.ID_MES == itemes.ID_MES).ToList())
+                                        {
+                                            if (item.FLG_CUMPLIDO)
+                                            {
+                                                bg_color = "#20FC7A";
+                                            }else{
+                                                bg_color = "#F54944";
+                                            }
+                                            
+                                            <tr bgcolor="@bg_color">
+                                                <td style="display:none;">@item.XID_PLAN_ANUAL_PS</td>
+                                                <td style="text-align:center;">@item.DESC_CIUDAD</td>
+                                                <td style="text-align:center;">@item.DESC_EMPRESA</td>
+                                                <td style="text-align:center;">@item.DESC_GIRO</td>
+                                                <td style="text-align:center;">@item.DESC_TIPO_PRUEBA</td>
+                                                <td style="text-align:center;"><a class='btn btn-primary btn-sm btnRegInspeccion' data-toggle='tooltip' onclick="verInspeccion('@item.XID_PLAN_ANUAL_PS')" data-placement='bottom' title='Ver Inspección'><span class='glyphicon glyphicon-eye-open'></span> Ver Inspección</a></td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                @Html.Raw("</div>")
+
+            </div>
+
+        }
+    </div>
+
+</div>
+
+<script>
+    function verInspeccion(id) {
+        
+        url = "/PruebaSeguridad/PruebaSeguridad?Index=" + id;
+        bloquoteObject();
+        window.location = url;
+        
+    }
+
+</script>

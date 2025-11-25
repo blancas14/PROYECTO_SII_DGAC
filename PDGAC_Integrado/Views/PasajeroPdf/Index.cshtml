@@ -1,0 +1,163 @@
+﻿@using Entidades;
+@model T_GENM_VUELO_PERTUBADOR
+@{
+    ViewBag.Title = "Bandeja";
+}
+<link href="~/Content/bootstrap-toggle-master/css/bootstrap-toggle.min.css" rel="stylesheet">
+<link href="~/Content/EstiloLicencia.css" rel="stylesheet" />
+
+
+<style>
+
+    .item {
+        position: relative;
+        height: 200px;
+        text-align: center;
+        border: 2px solid transparent;
+        overflow: hidden;
+    }
+
+
+        .item .img-wrapper {
+            padding: 10px;
+            height: 100px;
+            width: 100px;
+            display: inline-flex;
+            justify-content: center;
+            align-content: center;
+            align-items: center;
+        }
+
+
+        .item .title-wrapper {
+            position: relative;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            font-weight: bold;
+        }
+
+        .item .download-button {
+            margin-top: 5px;
+        }
+
+        
+
+    img {
+        vertical-align: middle;
+        border-style: none;
+    }
+
+    .img-fluid {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .no-records {
+        text-align: center;
+        padding: 20px;
+        background-color: #fcf8e3;
+        border: 1px solid #d4af37;
+        color: #8b4513; 
+        margin-bottom: 20px;
+        font-size: 16px; 
+    }
+
+    .razon-social strong {
+        display: inline-block; /* Asegura que el icono y el texto se muestren en línea */
+        color: #337ab7; /* Cambia el color del texto */
+        font-size: 1.2em;
+    }
+
+    .razon-social i {
+        margin-right: 3px; /* Espacio entre el icono y el texto */
+        color: #337ab7; /* Cambia el color del icono */
+    }
+
+    .separator {
+        margin-top: 0; /* Ajusta el espacio entre la línea y el texto */
+        border-top: 1px solid #337ab7; /* Cambia el color de la línea */
+        width: 100%; /* Ancho completo */
+    }
+
+
+
+</style>
+<script src="~/Content/bootstrap-toggle-master/js/bootstrap-toggle.min.js"></script>
+<script src="~/Content/Scripts/Base/PasajeroPdf/js_Index.js"></script>
+
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            <i class="fa fa-tasks fa"></i>
+            Bandeja de Pasajero Insubordinados / Perturbadores - Registro Cumplido
+        </h3>
+    </div>
+    <div class="panel-body">
+
+        <div class="row">
+            <div class="col-sm-12">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder">Criterios de Búsqueda</legend>
+                    <div class="row">
+
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label class="control-label" for="ID_PERSONA_JURIDICA">Empresa</label>
+                                @Html.ListBoxFor(model => model.l_T_Genm_Persona_Juridica_Idx, new MultiSelectList(Model.l_T_GENM_PERSONA_JURIDICA, "ID_PERSONA_JURIDICA", "RAZON_SOCIAL"), new { @class = "form-control" }) 
+                            </div>
+                        </div>
+
+                        <div class="col-sm-2">
+                            <div class="form-group">
+                                <label class="control-label" for="txtFechaIni">Año</label>
+                                @Html.DropDownListFor(model => model.ID_ANO_ID, new SelectList(Model.l_T_MAE_ANO, "DESCRIPCION", "DESCRIPCION"), new { @class = "form-control" })
+                            </div>
+                        </div>
+                        <div class="col-sm-2">
+                            <div class="form-group">
+                                <label class="control-label" for="txtFechaFin">Mes Inicial</label>
+                                @Html.DropDownListFor(model => model.ID_MES_INICIO, new SelectList(Model.l_T_MAE_MES, "ID_MES", "DESCRIPCION"), new { @class = "form-control" })
+                            </div>
+                        </div>
+                        <div class="col-sm-2">
+                            <div class="form-group">
+                                <label class="control-label" for="txtFechaFin">Mes Final</label>
+                                @Html.DropDownListFor(model => model.ID_MES_FIN, new SelectList(Model.l_T_MAE_MES, "ID_MES", "DESCRIPCION"), new { @class = "form-control" })
+                            </div>
+                        </div>
+
+
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm-12" style="text-align:center;">
+                            <div class="form-group">
+                                <div class="col-sm-12">
+                                    <button id="btnBuscar" class="btn btn-primary"><i class="fa fa-search"></i> Buscar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm-12 col-md-12">
+                            <div id="divError" class="alert alert-warning alert-dismissible" style="display:none">
+                                <strong>No se puede grabar</strong>
+                                <ul id="ulListaError"></ul>
+                            </div>
+                        </div>
+                    </div>
+
+                </fieldset>
+            </div>
+
+        </div>
+
+
+        <div id="divPDF"></div>
+
+
+    </div>
+</div>

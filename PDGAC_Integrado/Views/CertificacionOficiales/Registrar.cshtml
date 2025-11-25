@@ -1,0 +1,132 @@
+﻿@model Entidades.T_GENM_CERTIFICACION_OFICIALES
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="~/Content/StyleCertiOfi.css" rel="stylesheet" />
+<script src="~/Content/Scripts/Base/CertificacionOficiales/js_Registrar.js"></script>
+
+@using (Html.BeginForm("frmAgregarPersonalSeguridad"))
+{
+    <div class="panel panel-primary">
+        <div class="panel-heading">
+            <h3 class="panel-title text-center fw-semibold">
+                Certificación de Oficiales
+                <br /> @UtilesWeb.VariablesWeb.oT_Genm_Usuario.RAZON_SOCIAL
+            </h3>
+        </div>
+        <div class="panel-body">
+            <fieldset class="dhhBorder">
+                <legend class="dhhBorder">Entrenamiento Práctico en el Trabajo</legend>
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label for="XID_RAP_CERTI_OFI" class="asterisco">RAP</label>
+                            @Html.DropDownListFor(m => m.XID_RAP_CERTI_OFI, new SelectList(ViewBag.SelRapCertiOfi, "XID_RAP_CERTI_OFI", "DESCRIPCION"), "-- SELECCIONE --", new { @class = "form-control", placeholder = "-- RAP --" })
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="XID_HABILITACION_EPT" class="asterisco">HABILITACIÓN EPT</label>
+                            @Html.DropDownListFor(m => m.XIDS_HABILITACION_EPT, Enumerable.Empty<SelectListItem>(), "", new { @class = "form-control", placeholder = "-- HABILITACIóN EPT --" })
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label for="XID_CIUDAD" class="asterisco">ESTACIÓN</label>
+                            @Html.DropDownListFor(m => m.XID_CIUDAD, new SelectList(ViewBag.SelCiudad, "XCIUDAD", "DESCRIPCION"), "", new { @class = "form-control", placeholder = "-- ESTACIÓN --" })
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset class="dhhBorder">
+                <legend class="dhhBorder">Personal de Seguridad</legend>
+                <div id="divErrorPersonalSeguridad" class="alert alert-warning alert-dismissible" style="display:none;">
+                    <strong>No se pudo grabar</strong>
+                    <ul id="ulListaErrorPersonalSeguridad"></ul>
+                </div>
+                <div class="row">
+                    <div class="col-md-10">
+                        <div id="frmAgregarPersonalSeguridad">
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label for="ID_TIPO_DOCUMENTO" class="asterisco">TIPO DOCUMENTO</label>
+                                        @Html.DropDownListFor(m => m.ID_TIPO_DOCUMENTO, new SelectList(ViewBag.SelTipoDocumento, "ID_TIPO_DOCUMENTO", "DESCRIPCION"), "-- SELECCIONE --", new { @class = "form-control", placeholder = "-- TIPO DOCUMENTO --" })
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label for="NUMERO_DOCUMENTO" class="asterisco">NUMERO DOCUMENTO</label>
+                                        @Html.TextBoxFor(model => model.NUMERO_DOCUMENTO, new { @class = "form-control", placeholder = "NUMERO DOCUMENTO", maxlength = "15", disabled = true })
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label for="NOMBRES" class="asterisco">NOMBRES</label>
+                                        @Html.TextBoxFor(model => model.NOMBRES, new { @class = "form-control input-val-name", placeholder = "NOMBRES", maxlength = "100" })
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label for="APELLIDO_PATERNO" class="asterisco">APELLIDO PATERNO</label>
+                                        @Html.TextBoxFor(model => model.APELLIDO_PATERNO, new { @class = "form-control input-val-name", placeholder = "APELLIDO PATERNO", maxlength = "100" })
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label for="APELLIDO_MATERNO" class="asterisco">APELLIDO MATERNO</label>
+                                        @Html.TextBoxFor(model => model.APELLIDO_MATERNO, new { @class = "form-control input-val-name", placeholder = "APELLIDO MATERNO", maxlength = "100" })
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-8">
+                                    <div class="form-group">
+                                        <label for="URL_ADJUNTO_CERTI_OFI" class="asterisco">ADJUNTO (.PDF)</label>
+                                        @Html.TextBoxFor(model => model.URL_ADJUNTO_CERTI_OFI, new { @class = "form-control", @type = "file", accept = "application/pdf", placeholder = "ADJUNTO" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-2 ui-toolbar">
+                        <p><button type="submit" class="btn btn-primary btn-outline btn-block" title="Agregar" id="btnAgregarPersonalSeguridad"><i class="fa fa-plus"></i> Agregar</button></p>
+                        <button type="submit" class="btn btn-default btn-block" title="button" id="btnReiniciarPersonalSeguridad"><i class="fa fa-refresh"></i> Reiniciar</button>
+                    </div>
+                </div>
+
+                <label class="asterisco">PERSONAL DE SEGURIDAD</label>
+                <div id="gridPersonalSeguridad"></div>
+            </fieldset>
+
+            <div id="divError" class="alert alert-warning alert-dismissible" style="display:none;">
+                <strong>No se pudo grabar</strong>
+                <ul id="ulListaError"></ul>
+            </div>
+        </div>
+        <div class="panel-footer">
+            <div class="row">
+                <div class="col-xs-6">
+                    <a href="@Url.Action("Index")" class="btn btn-default ui-linkcancel"><i class="fa fa-arrow-left"></i> CANCELAR</a>
+                </div>
+                <div class="col-xs-6 text-right">
+                    <button type="submit" class="btn btn-primary"><i class="fa fa-save"></i> REGISTRAR TRÁMITE</button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<script id="itemTemplate" type="text/x-kendo-template">
+    <div style="display: flex; justify-content: space-between; align-items: center">
+        <span>#: DESCRIPCION #</span>
+        <span style="min-width: 50px; margin-left: 10px">#: VIGENCIA # años </span>
+    </div>
+</script>

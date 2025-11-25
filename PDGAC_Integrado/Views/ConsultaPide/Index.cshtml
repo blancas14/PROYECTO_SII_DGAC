@@ -1,0 +1,121 @@
+﻿@using Entidades;
+@model List<Entidades.T_GEND_ACCESO_WWSS_SERVICE>
+@{
+    ViewBag.Title = "Index";
+}
+
+<script src="~/Content/Scripts/Base/ConsultaPide/js_Index.js"></script>
+
+<link href="~/Content/EstiloParqueAereo.css" rel="stylesheet" />
+
+<div class="row" style="padding-top:0px;">
+    <div class="contornoPA">
+
+        <div class="panel panel-primary">
+            <div class="panel-heading">
+                <i class="fa fa-tasks fa"></i>
+                PLATAFORMA PIDE
+            </div>
+            <div class="panel-body">
+                <div class="row">
+                    <div class="col-md-12">
+                        @if (ViewBag.FLG_BUSQUEDA)
+                        {
+                            <ul class="nav nav-tabs">
+                                @{
+
+                            var cont = 1;
+                            var href_tab = "";
+                            foreach (T_GEND_ACCESO_WWSS_SERVICE item in Model)
+                            {
+                                href_tab = item.XDESC_SERVICE;
+                                if (cont == 1)
+                                {
+                                    <li role="presentation" class="active"><a href="#@href_tab" role="tab" data-toggle="tab">@item.DESC_SERVICE</a></li>
+                                }
+                                else
+                                {
+                                    <li role="presentation"><a href="#@href_tab" role="tab" data-toggle="tab">@item.DESC_SERVICE</a></li>
+                                }
+                                cont++;
+                            }
+                                }
+
+
+                            </ul>
+
+                            <div class="tab-content">
+
+                                @{
+                            var conts = 1;
+                            foreach (T_GEND_ACCESO_WWSS_SERVICE item in Model)
+                            {
+
+                                if (conts == 1)
+                                {
+                                    <div role="tabpanel" class="tab-pane active" id="@item.XDESC_SERVICE">
+
+                                        @{
+
+                                    Html.RenderPartial("_" + item.DESC_SERVICE, item);
+                                        }
+
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div role="tabpanel" class="tab-pane" id="@item.XDESC_SERVICE">
+
+                                        @{
+                                    Html.RenderPartial("_" + item.DESC_SERVICE, item);
+                                        }
+
+                                    </div>
+                                }
+                                conts++;
+                            }
+                                }
+
+                            </div>
+
+                        }
+                        else
+                        {
+                            <div class="col-md-12">
+                                <div class="alert alert-info">
+                                    <p class="text-justify">Usted no tiene habilitado realizar consulta PIDE. Para mayor información comuníquese con su Coordinador de Área.</p>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                    <div id="div_message" style="display:none;">
+                        <h4>Términos y Condiciones de Uso</h4>
+                        <p>Por medio de la presente reconozco y acepto que:</p>
+                        <ul>
+                            <li>Como Usuario de la Plataforma de Consultas PIDE-SII_DGAC, tendré acceso a la información institucional y de otras entidades públicas, la cual debo proteger y resguardar.</li>
+                            <li>Soy el(a) único(a) responsable de las acciones que se realicen desde mi usuario asignado a los recursos informátcos, por el cual no debo compartir mis contraseñas con ningun tercero</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+@if (ViewBag.FLG_BUSQUEDA)
+{
+    <script>
+        $(function () {
+            bootbox.alert({
+                message: $("#div_message").html(),
+                size: 'large',
+                buttons: {
+                    ok: {
+                        label: '<i class="fa fa-check"></i> Acepto'
+                    }
+                },
+            });
+        });
+    </script>
+}

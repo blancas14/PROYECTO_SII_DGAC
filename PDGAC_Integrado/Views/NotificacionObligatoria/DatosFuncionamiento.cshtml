@@ -1,0 +1,62 @@
+﻿@using UtilFactoria
+@using Entidades.Helpers
+@model Entidades.T_GENM_SUCESO_NO
+
+@{
+
+    var idx = "";
+}
+<div class="panel panel-info boxes">
+    <div class="panel-heading">
+        <b><i class="fa fa-pencil-square-o"></i> Fase de funcionamiento / Mantenimiento </b>
+    </div>
+    <div class="panel-body">
+        <div class="form-horizontal">
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="form-group">
+                        @foreach (var item in Model.o_T_GENM_DATOS_BASICO_NO.l_T_MAE_FASE_VUELO)
+                        {
+                            idx = DataUtil.ObjectToStringTryParse(item.XID_FASE_SUCESO) + '|' + DataUtil.ObjectToStringTryParse(item.ID_FASE_VUELO);
+                            <div class="col-sm-4">
+                                <label class="checkbox-inline fuente">
+                                    @if (DataUtil.NullString(item.XID_FASE_SUCESO).Equals(string.Empty))
+                                    {
+                                        <input type="checkbox" id="chkFuncionamiento[]" name="chkFuncionamiento[]" value="@idx" onchange="activarCheck(this, 'DESC_FASE_SUCESO')"> @item.DESCRIPCION
+                                    }
+                                    else
+                                    {
+                                        <input type="checkbox" id="chkFuncionamiento[]" name="chkFuncionamiento[]" value="@idx" onchange="activarCheck(this, 'DESC_FASE_SUCESO')" checked> @item.DESCRIPCION
+
+                                    }
+                                    @if (item.ID_FASE_VUELO == (int)EnumOtroCampo.Otro)
+                                    {
+                                        if (DataUtil.NullString(item.XID_FASE_SUCESO).Equals(string.Empty))
+                                        {
+                                            @Html.TextBoxFor(model => model.DESC_FASE_SUCESO, new { @class = "form-control fuente hidden", @style = "width:100%;", @autocomplete = "off", @placeholder = "ESPECIFIQUE" })
+                                        }
+                                        else
+                                        {
+                                            @Html.TextBoxFor(model => model.DESC_FASE_SUCESO, new { @class = "form-control fuente", @style = "width:100%;", @autocomplete = "off", @placeholder = "ESPECIFIQUE", @Value = item.DESC_FASE_SUCESO })
+                                        }
+
+                                    }
+                                </label>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-sm-12 col-md-12">
+                    <div id="divErrorDatosFuncionamiento" class="alert alert-warning alert-dismissible fuente" style="display: none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaErrorDatosFuncionamiento"></ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

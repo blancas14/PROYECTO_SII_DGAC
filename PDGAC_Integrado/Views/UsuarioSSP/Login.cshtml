@@ -1,0 +1,227 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades.Helpers
+@using Entidades
+@model T_GENM_USUARIO
+
+
+@Html.HiddenFor(model => model.XUSUARIO, new { id = "XUSUARIO" })
+@Html.HiddenFor(model => model.ID_PERSONA_JURIDICA, new { id = "ID_PERSONA_JURIDICA" })
+@Html.HiddenFor(model => model.ID_PERSONA_NATURAL, new { id = "ID_PERSONA_NATURAL" })
+@Html.HiddenFor(model => model.FLG_CLAVE, new { @id = "FLG_CLAVE" })
+
+<div class="modal-dialog modal-md">
+    <div class="modal-content">
+        <div class="modal-header modal-header-primary" style="cursor: pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title">Datos del Usuario</h4>
+        </div>
+        <div class="modal-body">
+            
+            <div class="panel panel-info boxes">
+                <div class="panel-heading">
+                    <b><i class="fa fa-calendar"></i> Datos de Ingreso </b>
+                </div>
+                <div class="panel-body">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="alert alert-info alert-dismissible">
+                                <strong>NOTA :</strong>
+                                <span>Adicionar al login la abreviatura de la empresa.</span><br>
+                                <span>Ejm:<br> Para el usuario Iván Soto Matos de <b>LAN PERU S.A.</b> corresponderia el login <strong>ISOTO<font color="#AA351C">LP</font>1</strong></span><br>
+                                <span>Usuarios cuyo login no cumplan con lo indicado seran deshabilitados.</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-4">
+                            <div class="form-group">
+                                <label class="control-label asterisco fuente">Usuario</label>
+                                @Html.TextBoxFor(model => model.LOGIN, new { @class = "form-control fuente", @placeholder = "USUARIO", @autocomplete = "off", @id = "LOGINX" })
+                            </div>
+                        </div>
+                        @if (DataUtil.NullString(Model.XUSUARIO).Equals(string.Empty))
+                        {
+                            <div class="col-sm-4">
+                                <div class="form-group">
+                                    <label class="control-label asterisco fuente">Contraseña</label>
+                                    @Html.PasswordFor(model => model.PASSWORD, new { @class = "form-control fuente", @placeholder = "CONTRASEÑA", @autocomplete = "off", @id = "PASSWORD" })
+                                </div>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="col-sm-4">
+                                <div class="form-group">
+                                    <label class="control-label fuente">
+                                        Contraseña
+                                        <button class="btn btn-default btn-xs" type="button" id="btnEdit" title="Actualizar Contraseña"><span class="glyphicon glyphicon-saved"></span></button>
+                                    </label>
+                                    @Html.PasswordFor(model => model.PASSWORD, new { @class = "form-control fuente", @placeholder = "CONTRASEÑA", @autocomplete = "off", @id = "PASSWORD", @disabled = "disabled" })
+                                </div>
+                            </div>
+
+                            <div class="col-sm-4">
+                                <div class="form-group">
+                                    <label class="control-label fuente">Activo?</label>
+                                    @Html.CheckBoxFor(model => model.FLG_ESTADO, new { })
+                                </div>
+                            </div>
+                        }
+
+
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12 col-md-12">
+                            <div id="divErrorUser" class="alert alert-warning alert-dismissible fuente" style="display: none">
+                                <strong>No se puede grabar</strong>
+                                <ul id="ulListaErrorUser"></ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button type="button" class="btn btn-primary btn-md" id="btnGuardarUsuario"><i class="glyphicon glyphicon-floppy-save"></i><span class="hidden-xs">Guardar</span></button>
+                <button type="button" class="btn btn-default btn-md" data-dismiss="modal"><i class="glyphicon glyphicon-ban-circle"></i><span class="hidden-xs">Cancelar</span></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(function () {
+
+        var idx_usuarui = $("#XUSUARIO").val().trim();
+
+        if (idx_usuarui != "")
+        {
+            if ($("#txtFlgUsuario").val() == "1")
+            {
+                $("#DivPassword").hide();
+            }
+
+        }
+
+
+        $("#btnGuardarUsuario").bind("click", function () {
+            SaveUsuario();
+        });
+
+        $("#btnEdit").bind("click", function () {
+            $("#PASSWORD").toggleEnable();
+            $("#FLG_CLAVE").val(1);
+        });
+
+        function SaveUsuario() {
+            if (validDatosUsuario()) {
+
+                var T_GENM_USUARIO = {
+                    LOGIN: $("#LOGINX").val(),
+                    PASSWORD: $("#PASSWORD").val(),
+                    FLG_ESTADO: $('#FLG_ESTADO').is(':checked') == true ? true : false,
+                    ID_PERSONA_JURIDICA: $("#ID_PERSONA_JURIDICA").val(),
+                    ID_PERSONA_NATURAL: $("#ID_PERSONA_NATURAL").val(),
+                    XUSUARIO: $("#XUSUARIO").val(),
+                    FLG_CLAVE: $("#FLG_CLAVE").val(),
+                    ID_TIPO_SUCESO: $("#ID_TIPO_SUCESO").val()
+                }
+                console.log(T_GENM_USUARIO);
+
+                $.ajax({
+                    datatype: 'json',
+                    contentType: "application/json",
+                    url: "/UsuarioSSP/SaveLogin",
+                    type: 'POST',
+                    data: JSON.stringify({ objUsuario: T_GENM_USUARIO }),
+                    beforeSend: function () {                        
+                        bloquoteObject();
+                    },
+                    success: function (data) {
+
+                        console.log(data);
+                        if (!data.rpta) {
+                            errorAddModelo("divErrorUser", "ulListaErrorUser", data.errores);
+                        } else {
+                            $("#contenedor").modal('hide');
+                            $("#grid_usuario").dataTable().fnReloadAjax("/UsuarioSSP/" + data.url + "?" + $(this).serialize());
+
+                        }
+
+                        desbloqObject();
+
+                    }
+                }).fail(function (jqxhr, textStatus, error) {
+                    var err = textStatus + ', ' + error;
+                    console.log("Request Failed: " + err);
+                    desbloqObject();
+                });
+
+
+            }
+        }
+
+        function validDatosUsuario() {
+            $(".valError").removeClass("valError");
+            var objData = [];
+            var flg = true;
+
+            var clave = $("#FLG_CLAVE").val();
+            var user = $("#XUSUARIO").val();
+
+            if (user == "") {
+
+                if ($("#LOGINX").val() == "") {
+                    flg = false;
+                    $("#LOGINX").parents("span").addClass("valError");
+                    objData.push({ "LOGINX": [{ ErrorMessage: "Debe ingresar el usuario" }] })
+                    $("#LOGINX").focus();
+                }
+                if ($("#PASSWORD").val() == "") {
+                    flg = false;
+                    $("#PASSWORD").parents("span").addClass("valError");
+                    objData.push({ "PASSWORD": [{ ErrorMessage: "Debe ingresar la contraseña" }] })
+                    $("#PASSWORD").focus();
+                }
+
+            } else {
+                if (clave == '1') {
+                    if ($("#LOGINX").val() == "") {
+                        flg = false;
+                        $("#LOGIN").parents("span").addClass("valError");
+                        objData.push({ "LOGINX": [{ ErrorMessage: "Debe ingresar el usuario" }] })
+                        $("#LOGINX").focus();
+                    }
+                    if ($("#PASSWORD").val() == "") {
+                        flg = false;
+                        $("#PASSWORD").parents("span").addClass("valError");
+                        objData.push({ "PASSWORD": [{ ErrorMessage: "Debe ingresar la contraseña" }] })
+                        $("#PASSWORD").focus();
+                    }
+                } else {
+                    if ($("#LOGINX").val() == "") {
+                        flg = false;
+                        $("#LOGINX").parents("span").addClass("valError");
+                        objData.push({ "LOGINX": [{ ErrorMessage: "Debe ingresar el usuario" }] })
+                        $("#LOGINX").focus();
+                    }
+                }
+            }
+
+
+            if (flg) {
+                $("#divErrorUser").hide();
+            }
+            else {
+                $("#divErrorUser").html('<strong>No se puede grabar</strong><ul id="ulListaErrorUser"></ul>');
+                errorAddJS("divErrorUser", "ulListaErrorUser", objData)
+            }
+
+            return flg;
+        }
+
+    });
+
+</script>

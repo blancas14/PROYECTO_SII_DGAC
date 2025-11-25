@@ -1,0 +1,88 @@
+﻿@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link href="~/Content/EstiloLicencia.css" rel="stylesheet" />
+
+<script src="~/Content/Scripts/Base/ArchivosExtranet/js_IndexOut.js"></script>
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">Carga de Archivos</h3>
+    </div>
+    <div class="panel-body">
+        <form id="guardarArchivo">
+            <div class="form-horizontal">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder">Carga de Archivos</legend>
+                    <div class="row">
+                        <input type="hidden" id="txtPruebaExtranet" name="txtPruebaExtranet" value="@ViewData["TIPO_PRUEBA_EXT"]" />
+                        <div class="col-sm-2">
+                            <div class="form-group">
+                                <label class="col-md-4 col-xs-4 control-label">Año:</label>
+                                <div class="col-md-8">
+                                    @Html.DropDownList("XID_ANO", new SelectList(ViewBag.Lista_Ano, "XANO", "DESCRIPCION"), new { @class = "form-control erasetext" })
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-4">
+                            <div class="form-group">
+                                <label class="col-md-4 col-xs-4 control-label">Tipo Archivo:</label>                                
+                                <div class="col-md-8">
+                                    @Html.DropDownList("XID_TIPO_ARCHIVO_EXTRANET", new SelectList(ViewBag.ListaTipoArchivo, "XID_TIPO_ARCHIVO_EXTRANET", "DESCRIPCION"),"", new { @class = "form-control erasetext" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="form-group">
+                                <label for="" class="col-sm-4 control-label">&nbsp; <a data-toggle="tooltip" data-placement="right" title='El tamaño máximo del archivo debe ser de 5MB. Archivos Permitidos .PDF'><i class="fa fa-exclamation-circle"></i></a> Adjuntar Archivo</label>
+                                <div class="col-sm-8" style="padding-top:7px;">
+                                    <input type="file" id="ARCHIVO" name="ARCHIVO" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-2">
+                            <button type="button" class="btn btn-md btn-primary" id="btnGestionarArchivos"><i class="fa fa-upload"></i>Subir Archivos</button>
+                        </div>
+                    </div>
+
+                    <div class="row" style="display:none;" id="DivOficioPS">
+                        
+                        <div class="col-sm-2">
+                          
+                        </div>
+
+                        <div class="col-sm-4">
+                            <div class="form-group">
+                                <label class="col-md-4 col-xs-4 control-label">Oficio:</label>
+                                <div class="col-md-8">
+                                    @Html.DropDownList("XID_OFICIO_INSPECCION_PS", new SelectList(Enumerable.Empty<SelectListItem>(), "XID_OFICIO_INSPECCION_PS", "SIGLAS_OFICIO"), "", new { @class = "form-control erasetext" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </fieldset>
+            </div>
+            <div class="row">
+                <div class="col-sm-12 col-md-12">
+                    <div id="divError" class="alert alert-warning alert-dismissible" style="display:none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaError"></ul>
+                    </div>
+                </div>
+            </div>
+        </form>
+        <div class="row">
+            <div class="col-md-7" id="documentos" style="margin-top:10px;">
+                Cargando...
+            </div>
+            <div class="col-md-5" style="margin-top:10px;">
+                <div id="vistaPrevia" style="width: 100%; height: 450px; border: 1px solid #ccc; text-align: center; ">
+                    Seleccione el archivo del que desea obtener la vista previa
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

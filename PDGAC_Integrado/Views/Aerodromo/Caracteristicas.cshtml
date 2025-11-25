@@ -1,0 +1,849 @@
+﻿@using Entidades
+@using Entidades.Helpers
+@model Entidades.T_MAE_AERODROMO
+
+@{
+    ViewBag.Title = "Caracteristicas";
+}
+
+@Html.HiddenFor(model => model.XAERODROMO, new { @id = "XAERODROMO"})
+
+<link href="~/Content/bootstrap-toggle-master/css/bootstrap-toggle.min.css" rel="stylesheet">
+<script src="~/Content/bootstrap-toggle-master/js/bootstrap-toggle.min.js"></script>
+
+<link href="~/Content/EstiloParqueAereo.css" rel="stylesheet" />
+<script src="~/Content/Scripts/Base/Aerodromo/js_GeneralAerodromo.js"></script>
+<script src="~/Content/Scripts/Base/Aerodromo/js_Caracteristica_Aerodromo.js"></script>
+
+<style>
+    .k-content {
+        height: 100px !important;
+    }
+    iframe {
+        width: 100%;
+        min-height: 100px;
+    }
+</style>
+
+
+
+<style>
+    .sexagesimal {
+    width: 40px;
+}
+.sexagesimal, .sexagesimalsec {
+    display: inline-block;
+    padding: 6px;
+}
+.sexagesimalsec {
+    width: 70px;
+}
+.k-grid-content {
+   max-height: 300px;
+}
+input[type=checkbox]{
+    width:17px;
+    height:17px;
+    cursor:pointer;
+}
+
+.btn>.fa{
+    margin-top:0px !important;
+}
+
+.texto-file{
+    font-size: 11px;
+    color: #0f52a5;
+    font-weight: 600;
+    line-height: 1;
+}
+
+</style>
+
+<div class="row" style="padding-top:0px;">
+    <div class="contornoPA">
+
+        <div class="panel panel-primary">
+            <div class="panel-heading">
+                <i class="fa fa-tasks fa"></i>
+                Caracteristicas del Aerodrómo : @Model.DESCRIPCION
+            </div>
+            <div class="panel-body">
+                <div class="row">
+                    <div class="form-group col-md-12">
+                        <button type="button" class="btn btn-sm btn-default" onclick="location.href='@Url.Action("IndexAerodromo", "Aerodromo")' ">
+                            <span class=" fa fa-arrow-left">
+                            </span>&nbsp; REGRESAR AL MAPA
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="form-group ">
+                        <div class="form-group col-md-4">
+                            @if (DataUtil.NullString(Model.XAERODROMO).Length == 0)
+                            {
+                                <text>LISTADO DE IMAGENES</text>
+                            }
+                            else
+                            {
+                                <button title="Adjuntar" class="btn-AddFile btn btn-block modalMTC" data-url="@Url.Action("Carrusel", "Aerodromo", new { XID_AERODROMO = @Model.XAERODROMO })">
+                                    <span class="fa fa-picture-o fa-x"></span> &nbsp;<div><u>Agregar Imagen del Aerodromo</u><br />(Habilitado para formato .jpg)</div>
+                                </button>
+                            }
+                            
+                            <p></p>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div id="divImage">
+                                    </div>
+                                </div>
+                            </div>
+                            <hr />
+                            @if (DataUtil.NullString(Model.XAERODROMO).Length == 0)
+                            {
+                                <text>LISTADO DE DOCUMENTOS</text>
+                            }
+                            else
+                            {
+                                <button title="Adjuntar" class="btn-AddFile btn btn-block modalMTC" data-url="@Url.Action("FileAerodromo", "Aerodromo", new { XID_AERODROMO = @Model.XAERODROMO })">
+                                    <span class="fa fa-file fa-x"></span> &nbsp;<div><u>Adjuntar Documentacion Complementaria</u> <br />(Habilitado para formato .pdf, .docx, .xlsx)</div>
+                                </button>
+                            }
+                            
+                            <p></p>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div id="divFileAerodromo">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                        </div>
+                        <div class="form-group col-md-8">
+                            @{
+                                string disable = "disabled";
+                                if(DataUtil.NullString(Model.XAERODROMO).Length>0)
+                                {
+                                    disable = "";
+                                }
+                                
+                            }
+                            <ul class="nav nav-tabs">
+                                <li role="presentation" class="active"><a href="#DATOS_AERODROMO" role="tab" data-toggle="tab"><span class="fa fa-plane">&nbsp;</span><span class="fa fa-building-o fa-x"></span> &nbsp;Datos del Aeródromo</a></li>
+                                <li role="presentation" class="@disable"><a href="#SERVICIO" role="tab" data-toggle="tab"><span class="fa fa-list fa-x"></span>&nbsp; Servicios</a></li>
+                                @*<li role="presentation" class="@disable"><a href="#AYUDA_VISUAL" role="tab" data-toggle="tab"><span class="fa fa-th-list fa-x"></span>&nbsp; Ayudas Visuales</a></li>*@
+                                <li role="presentation" class="@disable"><a href="#ADMINISTRADOR" role="tab" data-toggle="tab"><span class="fa fa-building-o fa-x"></span>&nbsp; Administrador</a></li>
+                            </ul>
+                            <div class="tab-content">
+                                <div role="tabpanel" class="tab-pane active" id="DATOS_AERODROMO">
+                                    <div class="panel panel-border">
+                                        
+                                        <div class="row">
+                                            <div class="col-md-12">
+
+                                                @*INICIO UBICACION*@
+                                                <br />
+                                                <div class="panel panel-default">
+                                                    <div class="panel-heading">
+                                                        UBICACIÓN
+                                                    </div>
+                                                    <div class="panel-body">
+
+                                                        <div class="form-group">
+                                                            <did class="col-md-12">
+                                                                <span class="list-group-item-heading text-primary"><strong>A) DATOS GENERALES</strong></span>
+                                                            </did>
+                                                        </div>
+
+                                                        <div class="row">
+                                                            @Html.Hidden("txtPeru", @ViewData["XPAIS_"], new { @class = "form-control", @readonly = "readonly" })
+
+                                                            <div class="col-sm-12 col-md-12">
+                                                                <div class="form-horizontal">
+                                                                    <div class="col-sm-8 col-md-8">
+                                                                        <div class="form-group">
+                                                                            <label class="col-xs-12 control-label asterisco" for="DEPARTA" style="text-align:left;">Nombre del Aeródromo:</label>
+                                                                            <div class="col-xs-12">
+                                                                                @Html.TextBoxFor(model => model.DESCRIPCION, new { @class = "form-control", placeholder = "Ingrese la descripción", @maxlength = "100", @minlength = "3", data_valid = "num_car" })
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-sm-4 col-md-4">
+                                                                        <div class="form-group">
+                                                                            @Html.LabelFor(model => model.XTIPOAERODROMO, new { @class = "col-xs-12 control-label asterisco", @style = "text-align:left;" })
+                                                                            <div class="col-xs-12">
+                                                                                @Html.DropDownListFor(model => model.XTIPOAERODROMO, new SelectList(ViewBag.ListaTipoAerodromo, "XID_TIPO_AERODROMO", "DESCRIPCION"), "", new { @class = "form-control", @id = "XID_TIPO_AERODROMO" })
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-sm-12 col-md-12">
+                                                                <div class="form-horizontal">
+                                                                    <div class="col-sm-4 col-md-4">
+                                                                        <div class="form-group">
+                                                                            <label class="col-xs-12 control-label asterisco" for="PAIS" style="text-align:left;">País</label>
+                                                                            <div class="col-xs-12">
+                                                                                @Html.DropDownListFor(model => model.XPAIS, new SelectList(ViewBag.ListaPais, "XPAIS", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control ", data_valid = "num_car", @maxlength = "100" })
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-sm-4 col-md-4">
+                                                                        <div class="form-group">
+                                                                            @Html.LabelFor(model => model.OACI, new { @class = "col-xs-12 control-label asterisco", @style = "text-align:left;" })
+                                                                            <div class="col-xs-12">
+                                                                                @Html.TextBoxFor(model => model.OACI, new { @class = "form-control", placeholder = "Ingrese código OACI", @maxlength = "100", @minlength = "3", data_valid = "num_car" })
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-sm-4 col-md-4">
+                                                                        <div class="form-group">
+                                                                            @Html.LabelFor(model => model.IATA, new { @class = "col-xs-12 control-label", @style = "text-align:left;" })
+                                                                            <div class="col-xs-12">
+                                                                                @Html.TextBoxFor(model => model.IATA, new { @class = "form-control", placeholder = "Ingrese código IATA", @maxlength = "100", @minlength = "3", data_valid = "num_car" })
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+
+                                                            <div class="col-sm-12 col-md-12">
+                                                                <div class="form-horizontal">
+                                                                    <div class="col-sm-4 col-md-4">
+                                                                        <div class="form-group">
+                                                                            <label class="col-xs-12 control-label" for="DEPARTA" style="text-align:left;">Departamento</label>
+                                                                            <div class="col-xs-12">
+                                                                                @Html.DropDownListFor(model => model.XDEPARTAMENTO, new SelectList(ViewBag.ListaDepartamento, "XDEPARTAMENTO", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control ", data_valid = "num_car", @maxlength = "100", @disabled = "disabled" })
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-sm-4 col-md-4">
+                                                                        <div class="form-group">
+                                                                            <label class="col-xs-12 control-label" for="DEPARTA" style="text-align:left;">Provincia</label>
+                                                                            <div class="col-xs-12">
+                                                                                @Html.DropDownListFor(model => model.XPROVINCIA, new SelectList(ViewBag.ListaProvincia, "XPROVINCIA", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control ", data_valid = "num_car", @maxlength = "100", @disabled = "disabled" })
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-sm-4 col-md-4">
+                                                                        <div class="form-group">
+                                                                            <label class="col-xs-12 control-label" for="DISTRITO" style="text-align:left;">Distrito</label>
+                                                                            <div class="col-xs-12">
+                                                                                @Html.DropDownListFor(model => model.XDISTRITO, new SelectList(ViewBag.ListaDistrito, "XDISTRITO", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control ", data_valid = "num_car", @maxlength = "100", @disabled = "disabled" })
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+
+
+                                                                </div>
+                                                            </div>
+
+                                                            <div class="col-sm-12 col-md-12">
+                                                                <div class="form-horizontal">
+                                                                    <div class="col-sm-4 col-md-4">
+                                                                        <div class="form-group">
+                                                                            <label class="col-xs-12 control-label asterisco" for="DEPARTA" style="text-align:left;">Ciudad</label>
+                                                                            <div class="col-xs-12">
+                                                                                @Html.DropDownListFor(model => model.XCIUDAD, new SelectList(ViewBag.ListaCiudad, "XCIUDAD", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control ", data_valid = "num_car", @maxlength = "100" })
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-sm-4 col-md-4">
+                                                                        <div class="form-group">
+                                                                            @Html.LabelFor(model => model.FLG_ESTADO, new { @class = "col-xs-12 control-label", @style = "text-align:left;" })
+                                                                            <div class="col-xs-12">
+                                                                                @Html.CheckBoxFor(model => model.FLG_ESTADO)
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <hr />
+                                                        <div class="form-group">
+                                                            <did class="col-md-12">
+                                                                <span class="list-group-item-heading text-primary"><strong>B) DATOS GEOGRAFICOS</strong></span>
+                                                            </did>
+                                                        </div>
+
+                                                        <div class="row">
+                                                            <div class="form-group col-md-12">
+                                                                <label class="col-xs-12 control-label" for="DEPARTA" style="text-align:left;">Punto de Referencia del Aeródromo (ARP):</label>
+                                                            </div>
+                                                            <div class="form-group col-md-12">
+                                                                <div class="form-horizontal">
+                                                                    <div class="form-group">
+                                                                        <div class="col-md-12">
+                                                                            <label class="col-md-3 control-label asterisco" for="latitude">Latitud</label>
+                                                                            <div class="col-md-9">
+                                                                                <label class="radio-inline">
+                                                                                    @Html.RadioButtonFor(model => model.LAT_ORIENTACION, "N",new { @id="RbtnLatitudNorte" })
+                                                                                    N
+                                                                                </label>
+                                                                                <label class="radio-inline">
+                                                                                    @Html.RadioButtonFor(model => model.LAT_ORIENTACION, "S", new { @id = "RbtnLatitudSur" })
+                                                                                    S
+                                                                                </label>
+
+                                                                                @Html.TextBoxFor(model => model.LAT_GRADO, new { @class = "form-control sexagesimal", @data_valid = "num" ,@maxlength="3"})
+                                                                                <label for="latitude_degres">°</label>
+                                                                                @Html.TextBoxFor(model => model.LAT_MIN, new { @class = "form-control sexagesimal", @data_valid = "num", @maxlength = "3" })
+                                                                                <label for="latitude_minutes">'</label>
+                                                                                @Html.TextBoxFor(model => model.LAT_SEG, new { @class = "form-control sexagesimalsec", @data_valid = "decimales", @maxlength = "5" })
+                                                                                <label for="latitude_secondes">''</label>
+                                                                            </div>
+                                                                        </div>
+
+                                                                    </div>
+
+                                                                    <div class="form-group">
+                                                                        <div class="col-md-12">
+                                                                            <label class="col-md-3 control-label asterisco" for="longitude">Longitud</label>
+                                                                            <div class="col-md-9">
+                                                                                <label class="radio-inline">
+                                                                                    @Html.RadioButtonFor(model => model.LONG_ORIENTACION, "E", new { @id = "RbtnLongitudEste" })
+                                                                                    E
+                                                                                </label>
+                                                                                <label class="radio-inline">
+                                                                                    @Html.RadioButtonFor(model => model.LONG_ORIENTACION, "O", new { @id = "RbtnLongitudOeste" })
+                                                                                    O
+                                                                                </label>
+
+                                                                                @Html.TextBoxFor(model => model.LONG_GRADO, new { @class = "form-control sexagesimal", @data_valid = "num", @maxlength = "3" })
+                                                                                <label for="longitude_degres">°</label>
+                                                                                @Html.TextBoxFor(model => model.LONG_MIN, new { @class = "form-control sexagesimal", @data_valid = "num", @maxlength = "3" })
+                                                                                <label for="longitude_minutes">'</label>
+                                                                                @Html.TextBoxFor(model => model.LONG_SEG, new { @class = "form-control sexagesimalsec", @data_valid = "decimales", @maxlength = "5" })
+                                                                                <label for="longitude_secondes">''</label>
+                                                                            </div>
+                                                                        </div>
+
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+
+                                                        </div>
+                                                        <div class="row">
+                                                            <div class="col-sm-12 col-md-12">
+                                                                <div class="form-horizontal">
+                                                                    <div class="col-sm-4 col-md-4">
+                                                                        <div class="form-group">
+                                                                            <label class="col-xs-12 control-label asterisco" for="DEPARTA" style="text-align:left;">Elevación :</label>
+                                                                            <div class="col-xs-12">
+                                                                                @Html.TextBoxFor(model => model.DESC_ELEVACION, new { @class = "form-control", @maxlength = "100" })
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-sm-4 col-md-4">
+                                                                        <div class="form-group">
+                                                                            <label class="col-xs-12 control-label asterisco" for="DEPARTA" style="text-align:left;">Temperatura de Referencia:</label>
+                                                                            <div class="col-xs-12">
+                                                                                @Html.TextBoxFor(model => model.DESC_TEMPERATURA, new { @class = "form-control", @maxlength = "100" })
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="col-sm-4 col-md-4">
+                                                                        <div class="form-group">
+                                                                            <label class="col-xs-12 control-label asterisco" for="DEPARTA" style="text-align:left;">Horas de Funcionamiento:</label>
+                                                                            <div class="col-xs-12">
+                                                                                @Html.TextBoxFor(model => model.DESC_HORAS_FUNC, new { @class = "form-control", @maxlength = "100" })
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+
+
+                                                    </div>
+                                                </div>
+
+                                                @*FIN UBICACION*@
+
+                                                @*INICIO CARACTERISTICAS*@
+                                                <div class="panel panel-default">
+                                                    <div class=" panel-heading">
+                                                        CARACTERISTICAS FISICAS DE LAS PISTAS
+                                                    </div>
+                                                    <div class=" panel-body">
+                                                        <div class="form-group">
+                                                            <did class="col-md-12">
+                                                                <span class="list-group-item-heading text-primary"><strong>A) CARACTERISTICAS FISICAS</strong></span>
+                                                            </did>
+                                                        </div>
+                                                        <div class="form-group col-md-12">
+                                                            <p></p>
+                                                            <div id="div_pistas"></div>
+                                                        </div>
+                                                        <div class="form-group col-md-12">
+                                                            <label class="control-label fuente">Observación</label>
+                                                            @Html.TextAreaFor(model => model.SECCION_CARACTERISTICA, new { @class = "form-control fuente cls-seccion", @style = "width:100%; text-transform: none;", @maxlength = "4000", @rows = "2", @placeholder = "Ingrese una observación adicional de ser el caso", @autocomplete = "off", data_identificador = "1"})     
+                                                        </div>
+                                                        <hr />
+                                                        <div class="form-group">
+                                                            <did class="col-md-12">
+                                                                <span class="list-group-item-heading text-primary"><strong>B) DISTANCIAS DECLARADAS</strong></span>
+                                                            </did>
+                                                        </div>
+                                                        <div class="form-group col-md-12">
+                                                            <p></p>
+                                                            <div id="div_distancias"></div>
+                                                        </div>
+                                                        <div class="form-group col-md-12">
+                                                            <label class="control-label fuente">Observación</label>
+                                                            @Html.TextAreaFor(model => model.SECCION_DISTANCIAS, new { @class = "form-control fuente cls-seccion", @style = "width:100%; text-transform: none;", @maxlength = "4000", @rows = "2", @placeholder = "Ingrese una observación adicional de ser el caso", @autocomplete = "off", data_identificador = "2" })
+                                                        </div>
+                                                    </div>
+
+
+                                                </div>
+                                                @*FIN CARACTERISTICAS*@
+
+                                                @*INICIO PLATAFORMA*@
+                                                <div class="panel panel-default">
+                                                    <div class=" panel-heading">
+                                                        DATOS SOBRE PLATAFORMA, CALLES DE RODAJE
+                                                    </div>
+                                                    <div class=" panel-body">
+                                                        <div class="row">
+                                                            <div class="col-md-12">
+                                                                <div class="form-group">
+                                                                    <did class="col-md-12">
+                                                                        <span class="list-group-item-heading text-primary"><strong>A) PLATAFORMA</strong></span>
+                                                                    </did>
+                                                                    
+                                                                </div>
+                                                                <br />
+                                                                <div class="form-group col-md-12">
+                                                                    <div id="div_Plataforma"></div>
+                                                                </div>
+                                                                <div class="form-group col-md-12">
+                                                                    <label class="control-label fuente">Observación</label>
+                                                                    @Html.TextAreaFor(model => model.SECCION_PLATAFORMA, new { @class = "form-control fuente cls-seccion", @style = "width:100%; text-transform: none;", @maxlength = "4000", @rows = "2", @placeholder = "Ingrese una observación adicional de ser el caso", @autocomplete = "off", data_identificador = "3" })
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-md-12">
+                                                                <div class="form-group">
+                                                                    <did class="col-md-12">
+                                                                        <span class="list-group-item-heading text-primary"><strong>B) CALLES DE RODAJE</strong></span>
+                                                                    </did>
+                                                                    <br />
+                                                                    
+                                                                </div>
+                                                                <div class="form-group col-md-12">
+                                                                    <div id="div_Rodaje"></div>
+                                                                </div>
+                                                                <div class="form-group col-md-12">
+                                                                    <label class="control-label fuente">Observación</label>
+                                                                    @Html.TextAreaFor(model => model.SECCION_CALLES, new { @class = "form-control fuente cls-seccion", @style = "width:100%; text-transform: none;", @maxlength = "4000", @rows = "2", @placeholder = "Ingrese una observación adicional de ser el caso", @autocomplete = "off", data_identificador = "4" })
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                @*FIN PLATAFORMA*@
+
+                                                @*INICIO RADIOAYUDA*@
+
+                                                <div class="panel panel-default">
+                                                    <div class=" panel-heading">
+                                                        RADIOAYUDAS PARA LA NAVEGACION
+                                                    </div>
+                                                    <div class=" panel-body">
+                                                        <div class="form-group col-md-12">
+                                                            <p></p>
+                                                            <div id="div_RadioAyuda"></div>
+                                                        </div>
+                                                        <div class="form-group col-md-12">
+                                                            <label class="control-label fuente">Observación</label>
+                                                            @Html.TextAreaFor(model => model.SECCION_RADIOAYUDA, new { @class = "form-control fuente cls-seccion", @style = "width:100%; text-transform: none;", @maxlength = "4000", @rows = "2", @placeholder = "Ingrese una observación adicional de ser el caso", @autocomplete = "off", data_identificador = "5" })
+                                                        </div>
+                                                    </div>
+
+
+                                                </div>
+
+                                                @*FIN RADIOAYUDA*@
+
+                                                @*INICIO ATERRIZAJE HELICOPTEROS*@
+
+                                                <div class="panel panel-default">
+                                                    <div class=" panel-heading">
+                                                        ÁREA DE ATERRIZAJE DE HELICOPTEROS
+                                                    </div>
+                                                    <div class=" panel-body">
+                                                        <div class="form-group col-md-12">
+                                                            <div class="row">
+                                                                <div class="form-group col-md-12">
+                                                                    <div class="form-horizontal">
+                                                                        <div class="form-group">
+                                                                            <div class="col-md-12">
+                                                                                <label class="col-md-6 control-label" for="latitude">Coordenadas TLOF o THR de FATO</label>
+                                                                                <div class="col-md-4">
+                                                                                    @Html.TextBoxFor(model => model.DESC_COOR_AREA_HELICOP, new { @class = "form-control", @maxlength = "100" })
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+
+                                                                        <div class="form-group">
+                                                                            <div class="col-md-12">
+                                                                                <label class="col-md-6 control-label" for="longitude">Elevación de TLOF y/o FATO M/FT</label>
+                                                                                <div class="col-md-4">
+                                                                                    @Html.TextBoxFor(model => model.DESC_ELEV_AREA_HELICOP, new { @class = "form-control", @maxlength = "100" })
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+
+                                                                        <div class="form-group">
+                                                                            <div class="col-md-12">
+                                                                                <label class="col-md-6 control-label" for="longitude">Dimensiones, superficie, resistencia, señales de las areas TLOF y FATO</label>
+                                                                                <div class="col-md-4">
+                                                                                    @Html.TextBoxFor(model => model.DESC_DIMEN_AREA_HELICOP, new { @class = "form-control", @maxlength = "100" })
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+
+                                                            </div>
+                                                        </div>
+                                                        <div class="form-group col-md-12">
+                                                            <label class="control-label fuente">Observación</label>
+                                                            @Html.TextAreaFor(model => model.SECCION_ATERRIZAJE, new { @class = "form-control fuente cls-seccion", @style = "width:100%; text-transform: none;", @maxlength = "4000", @rows = "2", @placeholder = "Ingrese una observación adicional de ser el caso", @autocomplete = "off", data_identificador = "6" })
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                @*FIN ATERRIZAJE HELICOPTEROS*@
+
+
+                                                <div class="form-group col-sm-12 col-md-12">
+                                                    <div id="divErrorAerodromo" class="alert alert-warning alert-dismissible" style="display: none">
+                                                        <strong>No se puede grabar</strong>
+                                                        <ul id="ulListaErrorAerodromo"></ul>
+                                                    </div>
+                                                </div>
+
+                                                <div class="form-group col-md-12" align="center">
+                                                    <button class="btn btn-primary btn-lg" id="btnRegistrarAerodromo">
+                                                        <span class="fa fa-save"></span>&nbsp; Confirmar Cambios
+                                                    </button>
+                                                </div>
+
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                                
+                                <div role="tabpanel" class="tab-pane" id="SERVICIO">
+                                    <div class="panel panel-border">
+                                        <div class="panel-body">
+                                            <br />
+                                            <div class="row form-horizontal">
+                                                <div class="form-group col-md-12">
+                                                    <p></p>
+                                                    <div id="div_Servicio"></div>
+                                                </div>
+
+                                                <div class="form-group col-sm-12 col-md-12">
+                                                    <div id="divErrorServicio" class="alert alert-warning alert-dismissible" style="display: none">
+                                                        <strong>No se puede grabar</strong>
+                                                        <ul id="ulListaErrorServicio"></ul>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                            <div class="form-group col-md-12" align="center">
+                                                <button class="btn btn-primary btn-lg" id="btnServicio">
+                                                    <span class="fa fa-save"></span>&nbsp; Confirmar Cambios
+                                                </button>
+                                            </div>
+                                        </div>
+
+                                        
+                                    </div>
+                                </div>
+                                <div role="tabpanel" class="tab-pane" id="AYUDA_VISUAL">
+                                    <div class="panel panel-border">
+                                        <div class="panel-body">
+                                            <br />
+                                            <div class="row form-horizontal">
+                                                <div class="form-group col-md-12">
+                                                    <button class="btn btn-primary btn-sm modalMTC" id="btnAyudaVisual" data-url="@Url.Action("AyudaVisual", "Aerodromo", new { XID_AERODROMO = @Model.XAERODROMO })">
+                                                        <span class="fa fa-plus"></span>&nbsp; Agregar Ayuda Visual
+                                                    </button>
+                                                </div>
+                                                <div class="form-group col-md-12">
+                                                    <div id="div_AyudaVisual"></div>
+                                                </div>
+
+                                                <div class="form-group col-sm-12 col-md-12">
+                                                    <div id="divErrorAyuda" class="alert alert-warning alert-dismissible" style="display: none">
+                                                        <strong>No se puede grabar</strong>
+                                                        <ul id="ulListaErrorAyuda"></ul>
+                                                    </div>
+                                                </div>
+                                                <div class=" col-md-12">
+                                                    <hr>
+                                                </div>
+                                                
+                                                <div class="form-group">
+                                                    <did class="col-md-12">
+                                                        <span class="list-group-item-heading text-primary"><strong>LUCES DE APROXIMACIÓN Y DE PISTA</strong></span>
+                                                    </did>
+                                                </div>
+                                                <div class="form-group col-md-12">
+                                                    <p></p>
+                                                    <div id="div_Luz"></div>
+                                                </div>
+                                                <div class="form-group col-sm-12 col-md-12">
+                                                    <div id="divErrorLuz" class="alert alert-warning alert-dismissible" style="display: none">
+                                                        <strong>No se puede grabar</strong>
+                                                        <ul id="ulListaErrorLuz"></ul>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            @*INICIO PRUEBA*@
+                                            @*
+                                                <div class="row form-horizontal">
+                                                    <div id="main">
+                                                        <div id="div_prueba"></div>
+                                                    </div>
+                                                    <p></p>
+                                                    <button id="BtnPrueba" class="btn btn-primary btn-sm">
+                                                        <span class="fa fa-check"></span> Mostrar Data
+                                                    </button>
+                                                </div>
+                                            *@
+                                            @*FIN PRUEBA*@
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <div role="tabpanel" class="tab-pane" id="ADMINISTRADOR">
+                                    <div class="panel panel-border">
+                                        <div class="panel-body">
+
+                                                @using (Html.BeginForm("OPERADOR"))
+                                                {
+                                                    <br />
+                                                    <div class="row form-horizontal">
+                                                        <div class="form-group col-md-12">
+                                                            <label class="col-md-3 asterisco control-label">Administrador:</label>
+                                                            <div class="col-md-9">
+                                                                @Html.DropDownListFor(model => model.o_GENM_OPERADOR_AERODROMO.XID_PERSONA_JURIDICA, new SelectList(ViewBag.ListadoPJ, "XPERSONAJURIDICA", "RAZON_SOCIAL"), "", new { @class = "form-control", @data_width = "100%", @id = "XPERSONAJURIDICA" })
+                                                            </div>
+                                                        </div>
+                                                        <div class="form-group col-md-12">
+                                                            <label class="col-md-3 asterisco control-label">Titularidad:</label>
+                                                            <div class="col-md-9">
+                                                                @Html.DropDownListFor(model => model.o_GENM_OPERADOR_AERODROMO.XID_TITULARIDAD, new SelectList(ViewBag.ListaTitularidad, "XID_TITULARIDAD", "DESCRIPCION"), "", new { @class = "form-control", @data_width = "100%", @id = "XID_TITULARIDAD" })
+                                                            </div>
+                                                        </div>
+                                                        <div class="form-group col-md-12">
+                                                            <label class="col-md-3 asterisco control-label">Uso:</label>
+                                                            <div class="col-md-9">
+                                                                @Html.DropDownListFor(model => model.o_GENM_OPERADOR_AERODROMO.XID_USO, new SelectList(ViewBag.ListaUso, "XID_USO", "DESCRIPCION"), "", new { @class = "form-control", @data_width = "100%", @id = "XID_USO" })
+                                                            </div>
+                                                        </div>
+                                                        <div class="form-group col-md-12">
+                                                            <label class="col-md-3 asterisco control-label">Estado:</label>
+                                                            <div class="col-md-3">
+                                                                @Html.DropDownListFor(model => model.o_GENM_OPERADOR_AERODROMO.XID_ESTADO_AUTO_CERT, new SelectList(ViewBag.listaEstado, "XESTADO_AUTO_CERT", "DESCRIPCION"), "", new { @class = "form-control", @data_width = "100%", @id = "XESTADO_AUTO_CERT" })
+                                                            </div>
+                                                        </div>
+
+                                                        @if (Model.NameRD != null)
+                                                        {
+                                                            <div class="form-group col-md-12">
+                                                                <label class="col-md-3 control-label">Resolución Directoral</label>
+                                                                <div class="col-md-9">
+                                                                    <div class="input-group">
+                                                                        @Html.TextBoxFor(model => model.o_GENM_OPERADOR_AERODROMO.RD, new { @class = "form-control", @maxlength = "75", @id = "RD" })
+                                                                        <div class="input-group-btn">
+                                                                            <button type="button" class="btn dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><span class="fa fa-clock-o"></span> Historial de RD <span class="caret"></span></button>
+                                                                            <ul class="dropdown-menu dropdown-menu-right">
+
+                                                                                @{
+                                                            var cont = 1;
+                                                            foreach (var ItemFile in Model.NameRD)
+                                                            {
+                                                                var array_Dato = ItemFile.Split('|');
+                                                                if (cont == 1)
+                                                                {
+                                                                    <li><a target="_blank" href="@Url.Action("File_Aerodromo", "Upload", new { FILE = array_Dato[1].ToString() })"><span class="fa fa-download"></span> @array_Dato[0].ToString() <span class="text-success">(vigente)</span>
+                                                                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  <i class="fa fa-close" onclick="eliminarArchivo('@array_Dato[1].ToString()')"></i>         
+                                                                       </a></li>
+                                                                }
+                                                                else
+                                                                {
+                                                                    <li><a target="_blank" href="@Url.Action("File_Aerodromo", "Upload", new { FILE = array_Dato[1].ToString() })"><span class="fa fa-download"></span> @array_Dato[0].ToString()</a></li>
+                                                                }
+
+                                                                cont++;
+                                                            }
+                                                    }
+
+                                                                                
+                                                                            </ul>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="input-group">
+                                                                        <label>@Html.CheckBox("CbxFile") Adjuntar Resolucion</label>
+                                                                    </div>
+                                                                    <div class="input-group" style="display:none;" id="div_file">
+                                                                        <input type="file" name="ARCHIVO_AERODROMO" id="ARCHIVO_AERODROMO" class="" />
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        }
+                                                        else
+                                                        {
+                                                            <div class="form-group col-md-12">
+                                                                <label class="col-md-3 control-label">Resolución Directoral</label>
+                                                                <div class="col-md-9">
+                                                                        @Html.TextBoxFor(model => model.o_GENM_OPERADOR_AERODROMO.RD, new { @class = "form-control", @maxlength = "75", @id = "RD" })
+                                                                </div>
+                                                            </div>
+                                                        }
+
+                                                        
+                                                        
+
+                                                        <div class="form-group col-md-12">
+                                                            <label class="col-md-3 control-label">Fecha de la Resolución</label>
+                                                            <div class="col-md-3">
+                                                                @Html.TextBoxFor(model => model.o_GENM_OPERADOR_AERODROMO.FEC_RD, "{0:dd/MM/yyyy}", new { @class = "form-control", @id = "FEC_RD" })
+                                                            </div>
+                                                        </div>
+                                                        <div class="form-group col-md-12">
+                                                            <label class="col-md-3 asterisco control-label">Fecha de Inicio</label>
+                                                            <div class="col-md-3">
+                                                                @Html.TextBoxFor(model => model.o_GENM_OPERADOR_AERODROMO.FEC_INICIO, "{0:dd/MM/yyyy}" , new { @class = "form-control", @id = "FEC_INICIO" })
+                                                            </div>
+                                                        </div>
+                                                        <div class="form-group col-md-12">
+                                                            <label class="col-md-3 control-label">Fecha de Vencimiento</label>
+                                                            <div class="col-md-3">
+                                                                @Html.TextBoxFor(model => model.o_GENM_OPERADOR_AERODROMO.FEC_VENCIMIENTO, "{0:dd/MM/yyyy}", new { @class = "form-control", @id = "FEC_VENCIMIENTO" })
+                                                            </div>
+                                                        </div>
+                                                        <div class="form-group col-md-12">
+                                                            <label class="col-md-3 control-label">Observación</label>
+                                                            <div class="col-md-9">
+                                                                @Html.TextAreaFor(model => model.o_GENM_OPERADOR_AERODROMO.OBSERVACION, new { @class = "form-control", @rows = "5", @id = "OBSERVACION", @maxlength = "150" })
+                                                            </div>
+                                                        </div>
+                                                        
+                                                        <div class="form-group col-sm-12 col-md-12">
+                                                            <div id="divErrorOperador" class="alert alert-warning alert-dismissible" style="display: none">
+                                                                <strong>No se puede grabar</strong>
+                                                                <ul id="ulListaErrorOperador"></ul>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="form-group col-md-12" align="center">
+                                                        <button type="submit" class="btn btn-primary btn-lg">
+                                                            <span class="fa fa-save"></span>&nbsp; Confirmar Cambios
+                                                        </button>
+                                                    </div>
+                                                }
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+<script>
+    $("#FEC_INICIO").kendoDatePicker();
+    $("#FEC_INICIO").kendoMaskedTextBox({
+        mask: "00/00/0000"
+    });
+    $("#FEC_VENCIMIENTO").kendoDatePicker();
+    $("#FEC_VENCIMIENTO").kendoMaskedTextBox({
+        mask: "00/00/0000"
+    });
+    $("#FEC_RD").kendoDatePicker();
+    $("#FEC_RD").kendoMaskedTextBox({
+        mask: "00/00/0000"
+    });
+
+    /*
+    $('body').on("click", "#BtnPrueba", function () {
+        var ObjPregunta = {};
+        ObjPregunta.TM_ACTIVIDAD_ID = 1;
+        ObjPregunta.OpcionesA = [];
+        ObjPregunta.OpcionesB = {};
+        $.each($("#div_prueba").data().kendoGrid.dataSource.view(), function (key, value) {
+
+            var Listado = []
+
+            $('li', $(value.OPCIONES)).each(function () {
+                Listado.push({
+                    texto: $(this).text()
+                });
+            });
+
+
+            ObjPregunta.OpcionesA.push({
+                CAMPO: value.CAMPO,
+                //OPCIONES: value.OPCIONES,
+                Listado: Listado
+            });
+
+        });
+
+        console.log(JSON.stringify(ObjPregunta));
+    });
+    */
+
+    function eliminarArchivo(name_file) {
+        
+        bootbox.confirm("¿Esta seguro que desea eliminar el archivo?.", function (res) {
+            if (res) {
+                $.ajax({
+                    datatype: 'json',
+                    contentType: "application/json",
+                    url: '@Url.Action("EliminarArchivo")',
+                    type: 'POST',
+                    data: JSON.stringify({ Index: name_file, Id: $("#XAERODROMO").val().trim() }),
+                    beforeSend: function () {
+                        bloquoteObject();
+                    },
+                    success: function (data) {
+                        if (!data.rpta) {
+                            errorAddModelo("divError", "ulListaError", data.errores);
+                        } else {
+                            $(location).attr("href", data.url);
+                        }
+
+                        desbloqObject();
+                    }
+                }).fail(function (jqxhr, textStatus, error) {
+                    var err = textStatus + ', ' + error;
+                    console.log("Request Failed: " + err);
+                    desbloqObject();
+                });
+            }
+        });
+    }
+
+</script>

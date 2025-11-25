@@ -1,0 +1,92 @@
+﻿@using Entidades;
+@model Entidades.T_GEND_DIRECCION_COORDINACION
+@{
+    ViewBag.Title = "Index";
+}
+
+<link href="~/Content/bootstrap-toggle-master/css/bootstrap-toggle.min.css" rel="stylesheet">
+<script src="~/Content/bootstrap-toggle-master/js/bootstrap-toggle.min.js"></script>
+
+<script src="~/Content/Scripts/Base/DireccionCoordinacion/js_Index.js"></script>
+<link href="~/Content/EstiloParqueAereo.css" rel="stylesheet" />
+
+<style>
+    textarea {
+        text-transform: none !important;
+    }
+
+    input[type=text] {
+        text-transform: none !important;
+    }
+</style>
+
+<div class="row" style="padding-top:0px;">
+    <div class="contornoPA">
+
+        <div class="panel panel-primary">
+            <div class="panel-heading">
+                <i class="fa fa-tasks fa"></i>
+                Direcciones y coordinaciones
+            </div>
+            <div class="panel-body">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder"><strong>Criterios de Búsqueda</strong></legend>
+                    <div class="row form-horizontal">
+                        <div class="col-md-10 col-md-offset-1">
+                            <div class="form-group">
+                                <label class="control-label col-md-3">Direcciones:</label>
+                                <div class="col-md-8">
+                                    @Html.DropDownListFor(model => model.ID_DIRECCION_MTC, new SelectList(@ViewBag.l_DireccionMTC, "ID_DIRECCION_MTC", "DESCRIPCION"), "", new { @class = "form-control input-sm", @id = "ID_DIRECCION_MTC" })
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label col-md-3">Coordinaciones:</label>
+                                <div class="col-md-8">
+                                    @Html.DropDownListFor(model => model.ID_COORDINACION_TECNICA, new SelectList(Enumerable.Empty<SelectListItem>(), "ID_DIRECCION_MTC", "DESCRIPCION"), "", new { @class = "form-control input-sm", @id = "ID_COORDINACION_TECNICA" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12" align="center">
+                            <button type="button"
+                                    class="btn btn-default btn-sm"
+                                    name="btnBuscar" id="btnBuscar"
+                                    onclick="CargaDireccionCoordinaciones();">
+                                <span class="glyphicon glyphicon-search"></span>&nbsp;Buscar
+                            </button> &nbsp;&nbsp;
+                            <button id="btnLimpiar" type="button" class="btn btn-default btn-sm"><span class="glyphicon glyphicon-refresh"></span>&nbsp;&nbsp;Limpiar</button>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <button type="button" id="addUpdateEspecialidad" class="btn btn-primary btn-sm "
+                                data-url="@Url.Action("Especialidad", "DireccionCoordinacion", new { })">
+                            <span class="glyphicon glyphicon-plus"></span>&nbsp;&nbsp; Control de Especialidades
+                        </button>
+
+                        <button type="button" id="addPrograma" class="btn btn-sm "
+                                data-url="@Url.Action("ProgramaCapacitacion", "DireccionCoordinacion", new { })">
+                            <span class="glyphicon glyphicon-pencil"></span>&nbsp;&nbsp;Programa de capacitación
+                        </button>
+                        @if (ViewBag.ViewJefatura)
+                        {
+                            <button type="button" id="addJefatura" class="btn btn-default btn-sm"
+                                    data-url="@Url.Action("Jefatura", "DireccionCoordinacion", new { })">
+                                <span class="fa fa-users"></span>&nbsp;&nbsp;Jefatura
+                            </button>
+                        }
+                        
+
+                        <p></p>
+                        <div id="gridDireccionCoordinacion">
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+
+    </div>
+</div>

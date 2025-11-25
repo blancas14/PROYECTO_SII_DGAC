@@ -1,0 +1,62 @@
+﻿@model Entidades.T_GENM_EXAMEN_TEORICO_RPAS_PVE
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="~/Content/StylePveDGAC.css" rel="stylesheet" />
+
+<script type="text/javascript">
+    var USERNAME = "@UtilesWeb.VariablesWeb.oT_Genm_Usuario.LOGIN";
+</script>
+<script src="~/Scripts/moment-with-locales.min.js"></script>
+<script src="~/Scripts/jquery.signalR-2.4.3.min.js"></script>
+<script src="~/signalr/hubs"></script>
+<script src="~/Content/Scripts/Base/PveMonitoreoExamTeoricoRPAS/js_Index.js?t=202506031724" type="text/javascript"></script>
+
+<br />
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            <i class="fa fa-tasks fa"></i> <strong>MONITOREO EXAMEN TEÓRICO RPAS</strong>
+        </h3>
+    </div>
+    <div class="panel-body">
+        <fieldset class="dhhBorder">
+            <legend class="dhhBorder fw-semibold">Criterios de Búsqueda</legend>
+            @using (Html.BeginForm("frmSearchExamenTeoricoRpasPve"))
+            {
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="XID_USUARIO_PVE">Administrado</label>
+                            @Html.DropDownListFor(m => m.XID_USUARIO_PVE, new SelectList(ViewBag.SelUsuarioPve, "XID_USUARIO_PVE", "NOMBRE_COMPLETO"), "", new { @class = "form-control", placeholder = "-- SELECCIONE --" })
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="XID_CATEGORIA_RPAS_PVE">Categoría</label>
+                            @Html.DropDownListFor(m => m.XID_CATEGORIA_RPAS_PVE, new SelectList(ViewBag.SelCategoriaRpasPve, "XID_CATEGORIA_RPAS_PVE", "DESCRIPCION"), "", new { @class = "form-control", placeholder = "-- SELECCIONE --" })
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <button type="submit" class="btn btn-primary" title="Buscar">
+                        <i class="fa fa-search"></i> Buscar
+                    </button>
+                    <button type="reset" class="btn btn-default" title="Reiniciar">
+                        <i class="fa fa-refresh"></i> Reiniciar
+                    </button>
+                </div>
+            }
+        </fieldset>
+
+        @*<p id="divEvaluadorExamenPve">
+                <strong>Evaluadores Conectados: </strong>
+            </p>*@
+
+        <div id="partialExamenTeoricoRpasPve"></div>
+    </div>
+</div>

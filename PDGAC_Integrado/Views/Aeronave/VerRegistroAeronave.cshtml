@@ -1,0 +1,400 @@
+﻿@using Entidades;
+@model Entidades.T_GENM_AERONAVE_PA
+@{
+    ViewBag.Title = "Registro de Aeronave";
+}
+<style>
+    .k-dropdown {
+        width: 100%;
+    }
+
+    .k-combobox {
+        width: 100%;
+    }
+
+    .asterisco:after {
+        content: "(*)";
+        font-weight: bold;
+        color: rgba(205,0,0,1);
+    }
+</style>
+<script src="~/Content/Scripts/Base/Aeronave/js_RegistroAeronave.js"></script>
+@if (Model.XAERONAVE_PA.Equals(string.Empty))
+{
+    <h3>Registro de Aeronave <small class="clsSituacion"></small></h3>
+}
+else
+{
+    <h3>Actualización de Aeronave <small class="clsSituacion"></small></h3>
+}
+
+<div class="row">
+    <div class="col-md-12">
+
+        <div>
+            <ul id="tabRegAeronave" class="nav nav-tabs">
+                <li class="active"><a data-target="#general" data-toggle="tab" href="#general">Datos Generales</a></li>
+                <li><a data-target="#tecnicos" data-toggle="tab" href="#tecnicos">Datos Técnicos I</a></li>
+                <li><a data-target="#tecnicos_second" data-toggle="tab" href="#tecnicos_second">Datos Técnicos II</a></li>
+                <li><a data-target="#motores" data-toggle="tab" href="#motores">Motores</a></li>
+                <li><a data-target="#helices" data-toggle="tab" href="#helices">Hélices</a></li>
+                <li><a data-target="#trenes" data-toggle="tab" href="#trenes">Trenes</a></li>
+                <li><a data-target="#helicopteros" data-toggle="tab" class="datoElicoptero" href="#helicopteros">Helicópteros</a></li>
+                <li><a data-target="#declaracion" data-toggle="tab" href="#declaracion">Declaración de Conformidad</a></li>
+            </ul>
+            @Html.HiddenFor(model => model.XAERONAVE_PA)
+            @Html.HiddenFor(model => model.ID_ESTADO_AERONAVE_PA)
+            @Html.Hidden("XVALIDHELICOPTERO", (object)ViewBag.DatoHelicoptero)
+            <div class="tab-content">
+                <div id="general" class="tab-pane fade in active">
+                    <fieldset id="divGeneral" class="dhhBorder" data-div="obsGeneral" data-hd="crGeneral">
+                        <input type="hidden" id="crGeneral" name="crGeneral" value="0" />
+                        <legend class="dhhBorder"><strong>Tipo de la Aeronave y Solicitud</strong></legend>
+                        <div class="row">
+                            <div class="col-sm-12 col-md-12">
+                                <div class="form-horizontal">
+                                       @*
+                                        <div class="col-sm-3 col-md-3">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label asterisco" for="RAZONSOCIAL">Razón Social</label>
+                                            <div class="col-xs-8">
+                                                @Html.DropDownListFor(model => model.XPERSONAJURIDICA, new SelectList(ViewBag.ListaRazonSocial, "XPERSONAJURIDICA", "RAZON_SOCIAL"), "[SELECCIONE]", new { @class = "form-control" })
+                                            </div>
+                                        </div>
+                                        </div>
+                                        *@
+                                    <div class="col-sm-3 col-md-3">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.XSOLICITUD_AERONAVE_PA, new { @class = "col-xs-4 control-label asterisco" })
+                                            <div class="col-xs-8">
+                                                @Html.DropDownListFor(model => model.XSOLICITUD_AERONAVE_PA, new SelectList(ViewBag.ListaSolicitud, "XSOLICITUD_AERONAVE_PA", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-3 col-md-3">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.XTIPO_AERONAVE_PA, new { @class = "col-xs-4 control-label asterisco" })
+                                            <div class="col-xs-8">
+                                                @Html.DropDownListFor(model => model.XTIPO_AERONAVE_PA, new SelectList(ViewBag.ListaTipoAeronave, "XTIPOAERONAVEPA", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-3 col-md-3">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.FECHA_INFORMACION, new { @class = "col-xs-4 control-label" })
+                                            <div class="col-xs-8">
+                                                @Html.TextBoxFor(model => model.FECHA_INFORMACION, "{0:dd/MM/yyyy}", new { @class = "form-control" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="obsGeneral" class="col-sm-12 col-md-12" style="display:none;">
+                                <div class="alert alert-danger alert-dismissible fade in" role="alert">
+                                    <h4>Observación</h4>
+                                    <p></p>
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <!--Datos Generales-->
+                    <fieldset id="divDatosAeronave" class="dhhBorder" data-div="obsDatosAeronave" data-hd="crDatosAeronave">
+                        <input type="hidden" id="crDatosAeronave" name="crDatosAeronave" value="0" />
+                        <legend class="dhhBorder"><strong>Datos Aeronave</strong></legend>
+                        <div class="row">
+                            <div class="col-sm-12 col-md-12">
+                                <div class="form-horizontal">
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.MATRICULA, new { @class = "col-xs-4 control-label asterisco" })
+
+                                            <div class="col-xs-8">
+                                                @Html.TextBoxFor(model => model.MATRICULA, new { @class = "form-control", data_valid = "num_car", @maxlength = "100", @minlength = "3" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.XFABRICANTE_PA, new { @class = "col-xs-4 control-label asterisco" })
+                                            <div class="col-xs-8">
+                                                @Html.DropDownListFor(model => model.XFABRICANTE_PA, new SelectList(ViewBag.ListaFabricante, "XFABRICANTEPA", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.NUMERO_SERIE, new { @class = "col-xs-4 control-label asterisco" })
+                                            <div class="col-xs-8">
+                                                @Html.TextBoxFor(model => model.NUMERO_SERIE, new { @class = "form-control", data_valid = "num_car", @maxlength = "100", @minlength = "3" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-12 col-md-12">
+                                <div class="form-horizontal">
+
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.XMODELO_PA, new { @class = "col-xs-4 control-label asterisco" })
+                                            <div class="col-xs-8">
+                                                @Html.DropDownListFor(model => model.XMODELO_PA, new SelectList(ViewBag.ListaModelo, "XTIPOMODELOPA", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.FECHA_FABRICACION, new { @class = "col-xs-4 control-label" })
+                                            <div class="col-xs-8">
+                                                @Html.TextBoxFor(model => model.FECHA_FABRICACION, "{0:dd/MM/yyyy}", new { @class = "form-control" })
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.HORAS_AERONAVE, new { @class = "col-xs-4 control-label asterisco" })
+                                            <div class="col-xs-8">
+                                                <div class="form-inline">
+                                                    @Html.TextBoxFor(model => model.HORAS_VUELO, new { @class = "form-control", @style = "width: 100px;", @maxlength = "100" }) :
+                                                    @Html.TextBoxFor(model => model.MINUTOS_VUELO, new { @class = "form-control", @style = "width: 45px;", @maxlength = "100" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-12 col-md-12">
+                                <div class="form-horizontal">
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.CICLOS_AERONAVE, new { @class = "col-xs-4 control-label asterisco" })
+                                            <div class="col-xs-8">
+                                                @Html.TextBoxFor(model => model.CICLOS_VUELO, new { @class = "form-control", data_valid = "", @maxlength = "100", @minlength = "3" })
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <div class="col-sm-12 col-md-12">
+                                <div class="form-horizontal">
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.FECHA_TURNM, new { @class = "col-xs-4 control-label" })
+                                            <div class="col-xs-8">
+                                                @Html.TextBoxFor(model => model.FECHA_TURNM, "", new { @class = "form-control" })
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.TBO_HORA, new { @class = "col-xs-4 control-label asterisco" })
+                                            <div class="col-xs-8">
+                                                <div class="form-inline">
+                                                    @Html.TextBoxFor(model => model.TBO_HORA, new { @class = "form-control evalaeronavehora", @style = "width: 100px;", @maxlength = "100" }) :
+                                                    @Html.TextBoxFor(model => model.TBO_MINUTO, new { @class = "form-control evalaeronavehora", @style = "width: 45px;", @maxlength = "100" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.TSO_HORA, new { @class = "col-xs-4 control-label asterisco" })
+                                            <div class="col-xs-8">
+                                                <div class="form-inline">
+                                                    @Html.TextBoxFor(model => model.TSO_HORA, new { @class = "form-control evalaeronavehora", @style = "width: 100px;", @maxlength = "100" }) :
+                                                    @Html.TextBoxFor(model => model.TSO_MINUTO, new { @class = "form-control evalaeronavehora", @style = "width: 45px;", @maxlength = "100" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                            <div class="col-sm-12 col-md-12">
+                                <div class="form-horizontal">
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.REMANENTE_TOH_HORA, new { @class = "col-xs-4 control-label" })
+                                            <div class="col-xs-8">
+                                                <div class="form-inline">
+                                                    @Html.TextBoxFor(model => model.REMANENTE_TOH_HORA, new { @class = "form-control", @style = "width: 100px;", @maxlength = "100", @readonly = "readonly" }) :
+                                                    @Html.TextBoxFor(model => model.REMANENTE_TOH_MINUTO, new { @class = "form-control", @style = "width: 45px;", @maxlength = "100", @readonly = "readonly" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-12 col-md-12">
+                                <div class="form-horizontal">
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.FECHA_CURM, new { @class = "col-xs-4 control-label" })
+                                            <div class="col-xs-8">
+                                                @Html.TextBoxFor(model => model.FECHA_CURM, "", new { @class = "form-control" })
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.CBO_HORA, new { @class = "col-xs-4 control-label asterisco" })
+                                            <div class="col-xs-8">
+                                                <div class="form-inline">
+                                                    @Html.TextBoxFor(model => model.CBO_HORA, new { @class = "form-control evalaeronaveciclo", @style = "width: 100px;", @maxlength = "100" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.CSO_HORA, new { @class = "col-xs-4 control-label asterisco" })
+                                            <div class="col-xs-8">
+                                                <div class="form-inline">
+                                                    @Html.TextBoxFor(model => model.CSO_HORA, new { @class = "form-control evalaeronaveciclo", @style = "width: 100px;", @maxlength = "100" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                            <div class="col-sm-12 col-md-12">
+                                <div class="form-horizontal">
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.REMANENTE_COH_HORA, new { @class = "col-xs-4 control-label" })
+                                            <div class="col-xs-8">
+                                                @Html.TextBoxFor(model => model.REMANENTE_COH_HORA, new { @class = "form-control", @style = "width: 100px;", @maxlength = "100", @readonly = "readonly" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <div class="col-sm-12 col-md-12">
+                                <div id="divErrorAeronave" class="alert alert-warning alert-dismissible" style="display: none">
+                                    <strong>No se puede grabar</strong>
+                                    <ul id="ulListaErrorAeronave"></ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="obsDatosAeronave" class="col-sm-12 col-md-12" style="display:none;">
+                            <div class="alert alert-danger alert-dismissible fade in" role="alert">
+                                <h4>Observación</h4>
+                                <p></p>
+                            </div>
+                        </div>
+                    </fieldset>
+                    <!--Datos del Solicitante-->
+                    @Html.Partial("_DatosSolicitante", Model.datosSolicitante)
+                    <div class="col-sm-12 col-md-12">
+                        <div id="divErrorDatosGeneralesAjax" class="alert alert-warning alert-dismissible" style="display: none">
+                            <strong>No se puede grabar</strong>
+                            <ul id="ulListaErrorDatosGeneralesAjax"></ul>
+                        </div>
+                    </div>
+                    @*
+                        <div class=text-right>
+                            <button type="button" valida-dato="general" next-tab="tecnicos" class="btn btn-success tabNext">Siguiente</button>
+                            <button type="button" class="btn btn-default btnCancelarAeronave">Cancelar</button>
+                        </div>
+                    *@
+                </div>
+
+                <div id="tecnicos" class="tab-pane fade">
+                    <!--Datos de Datos  Tecnicos-->
+                    @Html.Partial("_DatosTecnicos", Model.datosTecnicos)
+                    @*
+                        <div class=text-right>
+                            <button type="button" back-tab="general" class="btn btn-primary tabBack">Anterior</button>
+                            <button type="button" valida-dato="tecnicos" next-tab="tecnicos_second" class="btn btn-success tabNext">Siguiente</button>
+                            <button type="button" class="btn btn-default btnCancelarAeronave">Cancelar</button>
+                        </div>
+                    *@
+                </div>
+
+                <div id="tecnicos_second" class="tab-pane fade">
+                    <!--Datos de Datos  Tecnicos-->
+                    @Html.Partial("_DatosTanques", Model.datosTanques)
+                    @Html.Partial("_DatosAvionica", Model.datoAvionica)
+                    @Html.Partial("_DatosOperaciones", Model.datoOperaciones)
+                    @*
+                        <div class=text-right>
+                            <button type="button" back-tab="tecnicos" class="btn btn-primary tabBack">Anterior</button>
+                            <button type="button" valida-dato="tecnicos_second" next-tab="motores" class="btn btn-success tabNext">Siguiente</button>
+                            <button type="button" class="btn btn-default btnCancelarAeronave">Cancelar</button>
+                        </div>
+                    *@
+                </div>
+
+                <div id="motores" class="tab-pane fade">
+                    <!--Datos de Motor-->
+                    @Html.Partial("_DatosMotores", Model.listaMotores)
+                    @*
+                        <div class=text-right>
+                            <button type="button" back-tab="tecnicos_second" class="btn btn-primary tabBack">Anterior</button>
+                            <button type="button" valida-dato="motores" next-tab="helices" class="btn btn-success tabNext">Siguiente</button>
+                            <button type="button" class="btn btn-default btnCancelarAeronave">Cancelar</button>
+                        </div>
+                    *@
+                </div>
+                <div id="helices" class="tab-pane fade">
+                    <!--Datos de Helice-->
+                    @Html.Partial("_DatosHelices", Model.listaHelices)
+                    @*
+                        <div class=text-right>
+                            <button type="button" back-tab="motores" class="btn btn-primary tabBack">Anterior</button>
+                            <button type="button" valida-dato="helices" next-tab="trenes" class="btn btn-success tabNext">Siguiente</button>
+                            <button type="button" class="btn btn-default btnCancelarAeronave">Cancelar</button>
+                        </div>
+                    *@
+                </div>
+                <div id="trenes" class="tab-pane fade">
+                    <!--Datos de Trenes de aterrizaje-->
+                    @Html.Partial("_DatosTrenes", Model.listaTrenes)
+                    @*
+                        <div class=text-right>
+                            <button type="button" back-tab="helices" class="btn btn-primary tabBack">Anterior</button>
+                            <button type="button" valida-dato="trenes" next-tab="helicopteros" class="btn btn-success tabNext">Siguiente</button>
+                            <button type="button" class="btn btn-default btnCancelarAeronave">Cancelar</button>
+                        </div>
+                    *@
+                </div>
+                <div id="helicopteros" class="tab-pane fade">
+                    <!--Datos de Helicoptero-->
+                    @Html.Partial("_DatosHelicopteros", Model.listaHelicoptero)
+                    @*
+                        <div class=text-right>
+                            <button type="button" back-tab="trenes" class="btn btn-primary tabBack">Anterior</button>
+                            <button type="button" valida-dato="helicopteros" next-tab="declaracion" class="btn btn-success tabNext">Siguiente</button>
+                            <button type="button" class="btn btn-default btnCancelarAeronave">Cancelar</button>
+                        </div>
+                    *@
+                </div>
+
+                <div id="declaracion" class="tab-pane fade">
+                    @Html.Partial("_DatosDeclaracion", Model.listaDeclaracionConformidad)
+                    @*
+                        <div class=text-right>
+                            <button type="button" back-tab="helicopteros" class="btn btn-primary tabBack">Anterior</button>
+                            <button id="btnGuardarAeronave" type="button" valida-dato="declaracion" class="btn btn-success ">Guardar</button>
+                            <button type="button" class="btn btn-default btnCancelarAeronave">Cancelar</button>
+                        </div>
+                    *@
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+<!---->

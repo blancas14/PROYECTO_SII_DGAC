@@ -1,0 +1,374 @@
+﻿@using PDGAC_Integrado.Helper
+@using UtilFactoria
+@using Entidades
+@model T_GENM_INSPECCION_LISTA_DSA
+
+
+@{
+    var lista = @Model.o_T_GENM_LISTA_VERIFICACION_DSA.DESCRIPCION;
+    int contador = 0;
+    string clascombo = "";
+}
+
+@if (@Model.o_T_GENM_LISTA_VERIFICACION_DSA.FLG_CREADO)
+{
+    Html.RenderPartial(lista, Model);
+}
+else
+{
+    Html.RenderPartial("ListaDefault", Model);
+}
+
+
+<div class="panel-group" id="accordion">
+
+    @foreach (var lista_asociada in Model.l_T_GEND_LISTA_ASOCIADA_DSA)
+    {
+
+        var listaContenido1 = Model.l_T_GENM_CONTENIDO_LISTA_DSA.Where(o => o.ID_LISTA_VERIFICACION_DSA == lista_asociada.ID_LISTA_ASOCIADA_DSA && o.ID_CONTENIDO_ORIGEN == 0).ToList();
+
+        var listaContenido2 = Model.l_T_GENM_CONTENIDO_LISTA_DSA.Where(o => o.ID_LISTA_VERIFICACION_DSA == lista_asociada.ID_LISTA_ASOCIADA_DSA && o.ID_CONTENIDO_ORIGEN != 0).ToList();
+
+
+        <div class="panel panel-default">
+
+            <div class="panel-heading">
+                <a data-toggle="collapse" data-parent="#accordion" href='#@lista_asociada.DESCRIPCION' onclick="descargarLista()">
+                    <span class="glyphicon glyphicon-file"></span> <strong>  @lista_asociada.DESCRIPCION &nbsp; </strong>
+                </a>
+            </div>
+
+
+            @Html.Raw("<div style='height: auto;' id='" + lista_asociada.DESCRIPCION + "' class='panel-collapse collapse listapanel'>")
+
+            <div class="panel-body">
+                <div class="row">
+                    <div class="col-sm-12 col-md-12">
+                        <div class="table-responsive">
+                            @foreach (var item1 in listaContenido1)
+                            {
+                                <table class="tborder">
+                                    <tr class='recorrerfila fila_@item1.NOMBRE_LISTA' id='filaContenido_@item1.ID_CONTENIDO_LISTA_DSA' identificador='@item1.ID_CONTENIDO_LISTA_DSA'>
+                                        <td colspan="13" style="background-color: whitesmoke; font-weight:bold; font-family: Arial; padding: 5px;">@Html.Raw(item1.REFERENCIA)</td>
+                                        <td style="display:none;">
+                                            @Html.Hidden("XID_CONTENIDO_LISTA_DSA_" + item1.ID_CONTENIDO_LISTA_DSA, item1.XID_CONTENIDO_LISTA_DSA, new { @id = "XID_CONTENIDO_LISTA_DSA_" + item1.ID_CONTENIDO_LISTA_DSA })
+                                            @Html.Hidden("XID_ITEM_INSP_LISTA_DSA_" + item1.ID_CONTENIDO_LISTA_DSA, item1.XID_ITEM_INSP_LISTA_DSA, new { @id = "XID_ITEM_INSP_LISTA_DSA_" + item1.ID_CONTENIDO_LISTA_DSA })
+                                            @Html.Hidden("ID_RAP_LISTA_DSA_" + item1.ID_CONTENIDO_LISTA_DSA, item1.ID_RAP_LISTA_DSA, new { @id = "ID_RAP_LISTA_DSA_" + item1.ID_CONTENIDO_LISTA_DSA })
+                                        </td>
+                                    </tr>
+                                </table>
+                                foreach (var item2 in listaContenido2.Where(p => p.ID_CONTENIDO_ORIGEN == item1.ID_CONTENIDO_LISTA_DSA).ToList())
+                                {
+                                    <table class="tborder">
+                                        <tr class='recorrerfila fila_@item2.NOMBRE_LISTA' id='filaContenido_@item2.ID_CONTENIDO_LISTA_DSA' identificador='@item2.ID_CONTENIDO_LISTA_DSA'>
+                                            <td colspan="13" style="background-color: whitesmoke; font-weight:bold; font-family: Arial; padding: 5px;">@Html.Raw(item2.REFERENCIA)</td>
+                                            <td style="display:none;">
+                                                @Html.Hidden("XID_CONTENIDO_LISTA_DSA_" + item2.ID_CONTENIDO_LISTA_DSA, item2.XID_CONTENIDO_LISTA_DSA, new { @id = "XID_CONTENIDO_LISTA_DSA_" + item2.ID_CONTENIDO_LISTA_DSA })
+                                                @Html.Hidden("XID_ITEM_INSP_LISTA_DSA_" + item2.ID_CONTENIDO_LISTA_DSA, item2.XID_ITEM_INSP_LISTA_DSA, new { @id = "XID_ITEM_INSP_LISTA_DSA_" + item2.ID_CONTENIDO_LISTA_DSA })
+                                                @Html.Hidden("ID_RAP_LISTA_DSA_" + item2.ID_CONTENIDO_LISTA_DSA, item2.ID_RAP_LISTA_DSA, new { @id = "ID_RAP_LISTA_DSA_" + item2.ID_CONTENIDO_LISTA_DSA })
+                                            </td>
+                                        </tr>
+                                    </table>
+
+                                    foreach (var item3 in listaContenido2.Where(p => p.ID_CONTENIDO_ORIGEN == item2.ID_CONTENIDO_LISTA_DSA && p.FLG_ORIENTACION == true).ToList())
+                                    {
+                                        int rowspan = listaContenido2.Where(p => p.ID_CONTENIDO_ORIGEN == item3.ID_CONTENIDO_LISTA_DSA).Count() + 1;
+
+                                        <table class="tborder" id="tblContenido">
+                                            <tr>
+                                                <td rowspan="@rowspan" style="background-color: whitesmoke;font-size:12px;" class="rotate rotcabecera"><div>Evaluación</div></td>
+                                                <td class="tdcabecera" colspan="3">Indicadores de cumplimiento y rendimiento</td>
+                                                <td class="tdcabecera">Eficacia</td>
+                                                <td class="tdcabecera" style="display:none;">Peso</td>
+                                                <td class="tdcabecera" style="display:none;">Puntos</td>
+                                                <td class="tdcabecera">¿Cómo se logra?</td>
+                                                <td class="tdcabecera">Comentarios</td>
+                                            </tr>
+
+                                            @foreach (var item4 in listaContenido2.Where(p => p.ID_CONTENIDO_ORIGEN == item3.ID_CONTENIDO_LISTA_DSA).ToList())
+                                            {
+                                                contador = contador + 1;
+                                                <tr class='recorrerfila fila_@item4.NOMBRE_LISTA' id='filaContenido_@item4.ID_CONTENIDO_LISTA_DSA' identificador='@item4.ID_CONTENIDO_LISTA_DSA'>
+                                                    <td class="td2text">@Html.Raw(item4.REFERENCIA)</td>
+
+                                                    <td style="display:none;">
+                                                        @Html.Hidden("ID_RAP_LISTA_DSA_" + item4.ID_CONTENIDO_LISTA_DSA, item4.ID_RAP_LISTA_DSA, new { @id = "ID_RAP_LISTA_DSA_" + item4.ID_CONTENIDO_LISTA_DSA })
+                                                    </td>
+                                                    <td class="td2text">@item4.DESC_RAP_LISTA</td>
+                                                    <td style="display:none;">
+                                                        @Html.Hidden("DESC_RAP_LISTA_" + item4.ID_CONTENIDO_LISTA_DSA, item4.DESC_RAP_LISTA, new { @id = "DESC_RAP_LISTA_" + item4.ID_CONTENIDO_LISTA_DSA })
+                                                    </td>
+                                                    <td style="display:none;">
+                                                        @Html.Hidden("XID_TIPO_SUSTENTO_RAP_" + item4.ID_CONTENIDO_LISTA_DSA, item4.XID_TIPO_SUSTENTO_RAP, new { @id = "XID_TIPO_SUSTENTO_RAP_" + item4.ID_CONTENIDO_LISTA_DSA })
+                                                    </td>
+
+
+                                                    <td class="td2text">
+                                                        @Html.Raw(item4.DESCRIPCION)
+                                                    </td>
+
+                                                    <td style="display:none;">
+                                                        @Html.Hidden("XID_CONTENIDO_LISTA_DSA_" + item4.ID_CONTENIDO_LISTA_DSA, item4.XID_CONTENIDO_LISTA_DSA, new { @id = "XID_CONTENIDO_LISTA_DSA_" + item4.ID_CONTENIDO_LISTA_DSA })
+                                                        @Html.Hidden("XID_ITEM_INSP_LISTA_DSA_" + item4.ID_CONTENIDO_LISTA_DSA, item4.XID_ITEM_INSP_LISTA_DSA, new { @id = "XID_ITEM_INSP_LISTA_DSA_" + item4.ID_CONTENIDO_LISTA_DSA })
+                                                    </td>
+
+                                                    <td class="td2text">
+
+                                                        @if (contador == 1 || contador % 5 == 0)
+                                                        {
+                                                            clascombo = "cmbListaInspeccion";
+                                                        }
+                                                        <select name='cmbListaResutado_@item4.ID_CONTENIDO_LISTA_DSA' id='cmbListaResutado_@item4.ID_CONTENIDO_LISTA_DSA' identificador='@item4.ID_CONTENIDO_LISTA_DSA' class='form-control @clascombo'>
+                                                            <option value="">[SELECCIONE]</option>
+                                                            @foreach (var itemResultado in @Model.l_T_MAE_NIVEL_SMS)
+                                                            {
+                                                                if (itemResultado.ID_NIVEL_SMS == item4.ID_NIVEL_SMS)
+                                                                {
+                                                                    <option value="@itemResultado.ID_NIVEL_SMS" selected="selected">@itemResultado.ABREVIATURA</option>
+                                                                }
+                                                                else
+                                                                {
+
+                                                                    <option value="@itemResultado.ID_NIVEL_SMS">@itemResultado.ABREVIATURA</option>
+
+                                                                }
+
+                                                            }
+                                                        </select>
+
+                                                    </td>
+
+                                                    <td class="td2text" style="display:none;">
+                                                        <input type="text" name='PESO_@item4.ID_CONTENIDO_LISTA_DSA' identificador='@item4.ID_CONTENIDO_LISTA_DSA' id='PESO_@item4.ID_CONTENIDO_LISTA_DSA' class="form-control clspeso" value="@item4.PESO" placeholder='W' data-valid="decimales" />
+                                                    </td>
+                                                    <td class="td2text" style="display:none;">
+                                                        <input type="text" name='PUNTOS_@item4.ID_CONTENIDO_LISTA_DSA' identificador='@item4.ID_CONTENIDO_LISTA_DSA' id='PUNTOS_@item4.ID_CONTENIDO_LISTA_DSA' class="form-control clspeso" value="@item4.PUNTOS" placeholder='P' data-valid="decimales" />
+                                                    </td>
+                                                    <td class="td2text" style="min-width:150px;">
+                                                        <textarea name='OBS_LOGRO_@item4.ID_CONTENIDO_LISTA_DSA' id='OBS_LOGRO_@item4.ID_CONTENIDO_LISTA_DSA' identificador='@item4.ID_CONTENIDO_LISTA_DSA' class='form-control' placeholder='¿Cómo se logra?' style='text-transform: none;' rows='5' maxlength='3900'>@item4.OBS_LOGRO</textarea>
+                                                    </td>
+                                                    <td class="td2text" style="min-width:150px;">
+                                                        <textarea name='OBSERVACION_@item4.ID_CONTENIDO_LISTA_DSA' id='OBSERVACION_@item4.ID_CONTENIDO_LISTA_DSA' identificador='@item4.ID_CONTENIDO_LISTA_DSA' class='form-control' placeholder='Comentarios / observaciones' style='text-transform: none;' rows='5' maxlength='3900'>@item4.OBSERVACION</textarea>
+                                                    </td>
+
+                                                </tr>
+                                            }
+
+                                        </table>
+
+                                        var texto_busqueda = Model.l_T_MAE_BUSQUEDA_LV.Where(o => o.ID_CONTENIDO_LISTA_DSA == item3.ID_CONTENIDO_LISTA_DSA).Count() == 0 ? "" : Model.l_T_MAE_BUSQUEDA_LV.Where(o => o.ID_CONTENIDO_LISTA_DSA == item3.ID_CONTENIDO_LISTA_DSA).FirstOrDefault().DESCRIPCION;
+
+                                        <table class="tborder">
+                                            <tr>
+                                                <td rowspan="4" style="background-color: whitesmoke;font-size:12px;" class="rotate rotcabecera"><div>Orientación</div></td>
+                                                <td class="tdcabecera" colspan="12">¿Qué buscar?</td>
+                                            </tr>
+                                            <tr>
+                                                <td colspan="12" class="td2text">@Html.Raw(texto_busqueda)</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="tdcabecera" colspan="3">Prepsente (P)</td>
+                                                <td class="tdcabecera" colspan="3">Adecuado (A)</td>
+                                                <td class="tdcabecera" colspan="3">Operativo (O)</td>
+                                                <td class="tdcabecera" colspan="3">Eficaz (E)</td>
+                                            </tr>
+                                            <tr>
+
+                                                @foreach (var orientacion in Model.l_T_GENM_ORIENTACION_LV.Where(o => o.ID_CONTENIDO_LISTA_DSA == item3.ID_CONTENIDO_LISTA_DSA).ToList())
+                                                {
+
+                                                    <td colspan="3" class="td2text">@Html.Raw(texto_busqueda)</td>
+                                                }
+
+                                            </tr>
+                                        </table>
+                                    }
+                                }
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            @Html.Raw("</div>")
+
+        </div>
+
+    }
+
+</div>
+
+<div class="form-horizontal">
+
+    <div class="row">
+        <div class="col-sm-12 col-md-12">
+            <div class="form-group">
+                <div class="col-sm-12 col-md-12">
+                    @Html.TextAreaFor(model => model.OBSERVACION_INSPECCION, new { @class = "form-control", @placeholder = "Describa una observación en caso sea necesario", @maxlength = "3985", @rows = "6", @style = "text-transform: none;", @autocomplete = "off" })
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row" style="display:none;">
+        <div class="col-sm-12 col-md-12">
+            <div class="form-group">
+                @Html.LabelFor(model => model.FLG_SATISFACTORIA, new { @class = "control-label col-sm-6 col-md-6" })
+                <div class="col-sm-6 col-md-6">
+                    @Html.CheckBoxFor(model => model.FLG_SATISFACTORIA)
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+<div class="row">
+    <div class="col-sm-6 col-md-6" style="overflow:auto;">
+
+        <div class="panel panel-primary" id="panelFirmaDiscrepancia">
+            <div class="panel-heading">
+                <h3 class="panel-title"><i class="fa fa-bars"></i> <span id="panelDiscrep"> Conformidad del Inspector Responsable</span></h3>
+            </div>
+            <div class="panel-body">
+                <div class="form-horizontal" style="overflow:auto;">
+
+                    <div style="text-align:center;@(Model.l_GEND_FIRMA_INSP_LISTA_DSA.Count() > 0 ? "display: none" : "")" id="divFirmaNew">
+                        <div>
+                            <div id="signature"></div>
+                        </div>
+
+                        <div>
+                            <button id="btnResetFirma" type="button" class="btn btn-primary"><i class="fa fa-remove"></i><span class="hidden-xs">Limpiar</span></button>
+                            <input type="hidden" id="flgfirma" name="flgfirma" />
+                            @if (@Model.l_GEND_FIRMA_INSP_LISTA_DSA.Count() > 0)
+                            {
+                                <button id="btnCancelFirma" type="button" class="btn btn-default"><i class="fa fa-remove"></i><span class="hidden-xs">Cancelar</span></button>
+                            }
+                        </div>
+                    </div>
+
+                    <div style="text-align:center;@(Model.l_GEND_FIRMA_INSP_LISTA_DSA.Count() == 0 ? "display: none" : "")" id="divFirmaEdit">
+                        <div>
+                            <img style="width: 100%;height: 205px;" id="imgAccount" src="data:image/png;base64,@(Model.l_GEND_FIRMA_INSP_LISTA_DSA.Count() == 0 ? String.Empty : Model.l_GEND_FIRMA_INSP_LISTA_DSA[0].FOTO_INSPECTOR)" />
+                        </div>
+                        <div>
+                            <button id="btnUpdateFirma" type="button" class="btn btn-primary"><i class="fa fa-pencil"></i><span class="hidden-xs">Actualizar</span></button>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="col-sm-6 col-md-6" style="overflow:auto;">
+
+        <div class="panel panel-primary" id="panelFirmaAuditado">
+            <div class="panel-heading">
+                <h3 class="panel-title"><i class="fa fa-bars"></i> <span id="panelDiscrep"> Conformidad del Inspeccionado</span></h3>
+            </div>
+            <div class="panel-body">
+                <div class="row">
+                    <div class="col-lg-12 divDatosInspeccion" style="overflow:auto;">
+                        <div class="row">
+                            <div class="form-group clearfix">
+                                <div class="col-md-12">
+                                    <div class="input-group">
+                                        @Html.DropDownListFor(model => model.o_T_GEND_FIRMA_INSPECCIONADO.l_Inspeccionado_Id, new SelectList(Model.o_T_GEND_FIRMA_INSPECCIONADO.l_T_GEND_FIRMA_INSPECCIONADO, "NUMERO_DOCUMENTO", "NOMBRE_COMPLETO"), "", new { @class = "form-control", id = "cmbInspeccionado" })
+                                        <span class="input-group-btn">
+                                            <button class="btn btn-primary" id="btnUpdateInspeccionado" data-url="@Url.Action("SendMessage", "EvaluacionPractica")" type="button"><span class="glyphicon glyphicon-refresh"></span> Actualizar </button>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            @Html.HiddenFor(model => model.o_T_GEND_FIRMA_INSPECCIONADO.XID_TIPO_DOCUMENTO)
+                            @Html.HiddenFor(model => model.o_T_GEND_FIRMA_INSPECCIONADO.NOMBRE_INSP)
+                            @Html.HiddenFor(model => model.o_T_GEND_FIRMA_INSPECCIONADO.APELLIDO_PATERNO_INSP)
+                            @Html.HiddenFor(model => model.o_T_GEND_FIRMA_INSPECCIONADO.APELLIDO_MATERNO_INSP)
+                            @Html.HiddenFor(model => model.o_T_GEND_FIRMA_INSPECCIONADO.DESC_TIPO_DOCUMENTO)
+                            @Html.HiddenFor(model => model.o_T_GEND_FIRMA_INSPECCIONADO.DESC_CARGO)
+                            @Html.HiddenFor(model => model.o_T_GEND_FIRMA_INSPECCIONADO.NUMERO_DOCUMENTO)
+                            @Html.HiddenFor(model => model.o_T_GEND_FIRMA_INSPECCIONADO.NUMERO_TELEFONO)
+                            <div class="form-group">
+                                <div class="col-md-12">
+                                    @Html.TextAreaFor(model => model.o_T_GEND_FIRMA_INSPECCIONADO.OBSERVACION_INSP, new { @class = "form-control", @placeholder = "Describa una observación en caso sea necesario", @maxlength = "3999", @rows = "5", @style = "text-transform: none;", @autocomplete = "off" })
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="col-md-12">
+                                    <div class="checkbox">
+                                        <label>
+                                            @Html.CheckBoxFor(model => model.o_T_GEND_FIRMA_INSPECCIONADO.FLG_FIRMO_INSPECCION, new { @class = "checkboxFirma" }) ¿Firmó?
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div class="col-md-12">
+                                    <div class="input-group">
+                                        @*Html.TextBoxFor(model => model.o_T_GEND_FIRMA_INSPECCIONADO.CORREO, new { @class = "form-control", @style = "width:100%; text-transform: none;", @autocomplete = "off", @placeholder = "Ingrese correo" })*@
+                                        @Html.ListBoxFor(model => model.o_T_GEND_FIRMA_INSPECCIONADO.l_Correo_Idx, new MultiSelectList(Model.o_T_GEND_FIRMA_INSPECCIONADO.l_T_CORREO_INSPECCIONADO, "CORREO", "CORREO"), new { @class = "form-control", @id = "l_Correo_Idx" })
+                                        <span class="input-group-btn" id="spanMessageIn">
+                                            <button class="btn btn-primary" id="btnSenMessage" type="button"><span class="glyphicon glyphicon-send"></span> Enviar </button>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 hidden divFirmaInspeccion" style="overflow:auto;">
+                        <div style="text-align:center;@(Model.o_T_GEND_FIRMA_INSPECCIONADO.l_T_GEND_FIRMA_INSPECCIONADO.Count() > 0 ? "display: none" : "")" id="divFirmaNewInsp">
+                            <div>
+                                <div id="signatureInsp"></div>
+                            </div>
+
+                            <div>
+                                <button id="btnResetFirmaInsp" type="button" class="btn btn-primary"><i class="fa fa-remove"></i><span class="hidden-xs">Limpiar</span></button>
+                                <input type="hidden" id="flgfirmaInsp" name="flgfirmaInsp" />
+                                @if (@Model.l_GEND_FIRMA_INSP_LISTA_DSA.Count() > 0)
+                                {
+                                    <button id="btnCancelFirmaInsp" type="button" class="btn btn-default"><i class="fa fa-remove"></i><span class="hidden-xs">Cancelar</span></button>
+                                }
+                            </div>
+                        </div>
+
+                        <div style="text-align:center;@(Model.o_T_GEND_FIRMA_INSPECCIONADO.l_T_GEND_FIRMA_INSPECCIONADO.Count() == 0 ? "display: none" : "")" id="divFirmaEditInsp">
+                            <div>
+                                <img style="width: 100%;height: 205px;" id="imgAccountInsp" src="data:image/png;base64,@(Model.o_T_GEND_FIRMA_INSPECCIONADO.l_T_GEND_FIRMA_INSPECCIONADO.Count() == 0 ? String.Empty : Model.o_T_GEND_FIRMA_INSPECCIONADO.l_T_GEND_FIRMA_INSPECCIONADO[0].FOTO_INSPECCIONADO)" />
+                            </div>
+
+                            <div>
+                                <button id="btnUpdateFirmaInsp" type="button" class="btn btn-primary"><i class="fa fa-pencil"></i><span class="hidden-xs">Actualizar</span></button>
+                            </div>
+
+                        </div>
+                    </div>
+
+
+                    <div class="col-sm-12 col-md-12">
+                        <div id="divErrorInspeccionado" class="alert alert-warning alert-dismissible" style="display: none">
+                            <strong>No se puede grabar</strong>
+                            <ul id="ulListaErrorInspeccionado"></ul>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<div class="row">
+    <div class="col-sm-12 col-md-12">
+        <div id="divErrorContenido" class="alert alert-warning alert-dismissible" style="display: none">
+            <strong>No se puede grabar</strong>
+            <ul id="ulListaErrorContenido"></ul>
+        </div>
+    </div>
+</div>

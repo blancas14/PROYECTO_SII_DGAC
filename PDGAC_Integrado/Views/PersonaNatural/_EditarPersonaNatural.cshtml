@@ -1,0 +1,387 @@
+﻿@using UtilFactoria
+@using Entidades;
+@model Entidades.T_GENM_PERSONA_NATURAL
+
+@{
+    string mensajeObligatorio = Variables.MensajeObligatorio;
+}
+
+@Html.HiddenFor(model => model.ID_PERSONA_NATURAL, new { id = "ID_PERSONA_NATURAL" })
+@Html.HiddenFor(model => model.ID_USUARIO_REG)
+@Html.HiddenFor(model => model.ID_USUARIO_ACT)
+@Html.HiddenFor(model => model.FEC_ACT)
+@Html.HiddenFor(model => model.FEC_REG)
+@Html.HiddenFor(model => model.XPERSONANATURAL, new { id = "XPERSONANATURAL" })
+
+<script src="~/Content/Scripts/Base/PersonaNatural/js_PersonaNatural.js"></script>
+
+<style>
+    #page-wrapper {
+        padding-top: 20px;
+    }
+
+    .panel-title, .btn {
+        font-weight: 600;
+    }
+
+    legend {
+        font-weight: 600;
+    }
+
+    .dhhBorder > a, .dhhBorder button {
+        margin-bottom: 5px;
+    }
+
+    .tab-content {
+        padding-top: 15px;
+    }
+</style>
+
+<div class="row">
+    <div class="col-md-12">
+
+        <div class="panel-group" id="accordion">
+
+            <div class="panel panel-default">
+
+                <div class="panel-heading">
+                    <a class="" data-toggle="collapse"
+                       href="#collapseDatos">
+                        <span class="indicador glyphicon glyphicon-chevron-up" aria-hidden="true"></span>  <b>DATOS PRINCIPALES</b>
+                    </a>
+                </div>
+                <div style="height: auto;" id="collapseDatos" class="panel-collapse collapse in">
+                    <div class="panel-body">
+                        <div class="row">
+                            <div class="col-md-12 ">
+                                <div id="div_error_RENIEC" class="alert alert-warning div_reniec" style="display:none;">
+                                    <a href="#" class="close" data-dismiss="alert">&times;</a>
+                                    <p id="mesage_RENIEC"></p>
+                                </div>
+                            </div>
+                        </div>
+                        <br>
+                        <div class="row">                            
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.XID_TIPO_DOCUMENTO, new { @class = "col-sm-4 control-label" })
+                                    <div class="col-md-8">
+                                        @Html.DropDownListFor(model => model.XID_TIPO_DOCUMENTO
+                                            , new SelectList((List<T_MAE_TIPO_DOCUMENTO>)ViewBag.ListaTipoDocumento, "XTIPODOCUMENTO", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control input-sm selectpicker", @data_width = "100%" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.NUMERO_DOCUMENTO, new { @class = "col-sm-4 control-label" })
+                                    <div class="col-md-8">
+                                        <div class="input-group">
+                                            @Html.TextBoxFor(model => model.NUMERO_DOCUMENTO, new { @class = "form-control", @placeholder = mensajeObligatorio, @autocomplete = "off" })
+                                            <div class="input-group-btn">
+                                                <buton class="btn btn-primary" type="button" id="ConsultaDNI" title="CONSULTA DNI"><span class="fa fa-search"></span></buton>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <br>
+                        <div class="row ">
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.APELLIDO_PATERNO, new { @class = "col-sm-4 control-label emailname" })
+                                    <div class="col-md-8">
+                                        @Html.TextBoxFor(model => model.APELLIDO_PATERNO, new { @class = "form-control input-sm", @placeholder = mensajeObligatorio, @autocomplete = "off", @readonly = "readonly" })
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.APELLIDO_MATERNO, new { @class = "col-sm-4 control-label emailname" })
+                                    <div class="col-md-8">
+                                        @Html.TextBoxFor(model => model.APELLIDO_MATERNO, new { @class = "form-control input-sm", @placeholder = mensajeObligatorio, @autocomplete = "off", @readonly = "readonly" })
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <br>
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.NOMBRE, new { @class = "col-sm-4 control-label emailname" })
+                                    <div class="col-md-8">
+                                        @Html.TextBoxFor(model => model.NOMBRE, new { @class = "form-control input-sm", @placeholder = mensajeObligatorio, @autocomplete = "off", @readonly = "readonly" })
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.XTIPOGENERO, new { @class = "col-sm-4 control-label" })
+                                    <div class="col-md-8">
+                                        @Html.DropDownListFor(model => model.XTIPOGENERO
+                                                  , new SelectList((List<T_MAE_TIPO_GENERO>)ViewBag.ListaTipoGenero, "XTIPOGENERO", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control input-sm selectpicker", @data_width = "100%" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <br>
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.XTIPOESTADOCIVIL, new { @class = "col-sm-4 control-label" })
+                                    <div class="col-md-8">
+                                        @Html.DropDownListFor(model => model.XTIPOESTADOCIVIL
+                                                , new SelectList((List<T_MAE_TIPO_ESTADO_CIVIL>)ViewBag.ListaTipoEstado, "XTIPOESTADOCIVIL", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control input-sm selectpicker", @data_width = "100%" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.TELEFONO, new { @class = "col-sm-4 control-label" })
+                                    <div class="col-md-8">
+                                        @Html.TextBoxFor(model => model.TELEFONO, new { @class = "form-control input-sm", @placeholder = mensajeObligatorio })
+                                    </div>
+                                </div>
+                            </div>
+                            
+                        </div>                        
+                        <br>
+                        <div class="row ">
+                            
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.TELEFONO_ADICIONAL, new { @class = "col-sm-4 control-label" })
+                                    <div class="col-md-8">
+                                        @Html.TextBoxFor(model => model.TELEFONO_ADICIONAL, new { @class = "form-control input-sm" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.CORREO, new { @class = "col-sm-4 control-label" })
+                                    <div class="col-md-8">
+                                        @Html.TextBoxFor(model => model.CORREO, new { @class = "form-control input-sm", @type = "email", @placeholder = mensajeObligatorio })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <br>
+                        
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.DIRECCION, new { @class = "col-sm-4 control-label" })
+                                    <div class="col-md-8">
+                                        @Html.TextBoxFor(model => model.DIRECCION, new { @class = "form-control input-sm", @placeholder = mensajeObligatorio })
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.FECHA_NACIMIENTO, new { @class = "col-sm-4 control-label" })
+                                    <div class="col-md-8">
+                                        @Html.TextBoxFor(model => model.FECHA_NACIMIENTO, new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <br>
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.FLG_ESTADO, new { @class = "col-sm-4 control-label" })
+                                    <div class="col-md-8">
+
+                                        @Html.CheckBoxFor(model => model.FLG_ESTADO)
+
+                                        @Html.ValidationMessageFor(model => model.FLG_ESTADO)
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                     </div>
+                </div>
+                <br>
+                <div class="panel panel-default">
+                    <div class="panel-heading">
+                        <a class="" data-toggle="collapse"
+                           href="#collapseUbicacion">
+                            <span class="indicador glyphicon glyphicon-chevron-up" aria-hidden="true"></span>  <b>LUGAR DE NACIMIENTO :</b>
+                        </a>
+                    </div>
+                        <div style="height: auto;" id="collapseUbicacion" class="panel-collapse collapse in">
+                            <div class="panel-body">
+
+                                <div class="row ">
+                                    <div class="col-sm-6">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.XPAIS, new { @class = "col-sm-4 control-label" })
+                                            <div class="col-md-8">
+                                                @Html.DropDownListFor(model => model.XPAIS
+                                                          , new SelectList((List<T_GENM_PAIS>)ViewBag.ListaPaisOrigen, "XPAIS", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control input-sm selectpicker" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.XID_NACIONALIDAD, new { @class = "col-sm-4 control-label" })
+                                                <div class="col-md-8">
+                                                    @Html.DropDownListFor(model => model.XID_NACIONALIDAD
+                                                                             , new SelectList((List<T_MAE_NACIONALIDAD>)ViewBag.ListaNacionalidad, "XID_NACIONALIDAD", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control input-sm selectpicker" })
+                                                </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <br>
+                                <div class="row">
+                                    <div class="col-sm-6">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.XDEPARTAMENTO, new { @class = "col-sm-4 control-label" })
+                                            <div class="col-md-8">
+                                                @Html.DropDownListFor(model => model.XDEPARTAMENTO
+                                                         , new SelectList((List<T_GENM_DEPARTAMENTO>)ViewBag.ListaDepartamento, "XDEPARTAMENTO", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control input-sm selectpicker", @data_width = "100%" })
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <div class="form-group">
+                                            <label for="cbxProvincia" class="col-sm-4 control-label">Provincia</label>
+                                                <div class="col-md-8">
+                                                    @Html.DropDownList("XPROVINCIA", new SelectList(ViewBag.ListaProvincia, "XPROVINCIA", "DESCRIPCION"), "[SELECCIONE]", new { id = "XPROVINCIA", @class = "form-control input-sm selectpicker", data_valid = "num_car", @maxlength = "100" })
+                                                </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <br>
+                                <div class="row">
+                                    <div class="col-sm-6">
+                                        <div class="form-group">
+                                            <label for="cbxDistrito" class="col-sm-4 control-label">Distrito</label>
+                                            <div class="col-md-8">
+                                                @Html.DropDownList("XDISTRITO", new SelectList(ViewBag.ListaDistrito, "XDISTRITO", "DESCRIPCION"), "[SELECCIONE]", new { id = "XDISTRITO", @class = "form-control input-sm selectpicker", data_valid = "num_car", @maxlength = "100" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                </div>
+
+
+
+                            </div>
+                        </div>
+
+
+                        </div>
+
+                    </div>
+                </div>
+
+    </div>
+</div>
+
+
+
+
+
+<div class="row form-horizontal">
+    <div class="col-sm-12 col-md-12">
+        <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+            <strong>No se puede grabar</strong>
+            <ul id="ulListaError"></ul>
+        </div>
+    </div>
+</div>
+
+<div class="row form-horizontal">
+    <div class="col-sm-12 col-md-12">
+        <button id="btnGrabarAvance"
+                type="button"
+                class="btn btn-primary btn-sm">
+            <span class="glyphicon glyphicon-floppy-disk"></span>&nbsp;&nbsp;Guardar
+        </button>
+
+        @Html.ActionLink("Cancelar", "Index", "PersonaNatural", null, new { @class = "btn btn-default btn-sm" })
+    </div>
+</div>
+
+
+
+
+<script>
+    $(document).ready(function () {
+
+        $("#FECHA_NACIMIENTO").kendoDatePicker();
+
+        $(".datepicker").css("width", "100%").kendoDatePicker();
+
+        $("#btnGrabarAvance").click(function (e) {
+            bootbox.confirm("¿Desea grabar a la nueva persona?", function (res) {
+                if (res) {
+                    var oPersonaNatural = {
+                        ID_PERSONA_NATURAL: $("#ID_PERSONA_NATURAL").val(),
+                        XPERSONANATURAL: $("#XPERSONANATURAL").val(),
+                        NOMBRE: $("#NOMBRE").val(),
+                        APELLIDO_PATERNO: $("#APELLIDO_PATERNO").val(),
+                        APELLIDO_MATERNO: $("#APELLIDO_MATERNO").val(),
+                        XID_TIPO_DOCUMENTO: $("#XID_TIPO_DOCUMENTO").val(),
+                        NUMERO_DOCUMENTO: $("#NUMERO_DOCUMENTO").val(),
+                        TELEFONO: $("#TELEFONO").val(),
+                        DIRECCION: $("#DIRECCION").val(),
+                        CORREO: $("#CORREO").val(),
+                        FLG_ESTADO: $('#FLG_ESTADO').is(':checked') == true ? true : false,
+                        ID_USUARIO_REG: $("#ID_USUARIO_REG").val(),
+                        FEC_REG: $("#FEC_REG").val(),
+                        ID_USUARIO_ACT: $("#ID_USUARIO_ACT").val(),
+                        FEC_ACT: $("#FEC_ACT").val(),
+                        TELEFONO_ADICIONAL: $("#TELEFONO_ADICIONAL").val(),
+                        FECHA_NACIMIENTO: $("#FECHA_NACIMIENTO").val(),
+
+                        //CAMPOS ADICIONALES
+                        XTIPOGENERO: $("#XTIPOGENERO").val(),
+                        XTIPOESTADOCIVIL: $("#XTIPOESTADOCIVIL").val(),
+                        XPAIS: $("#XPAIS").val(),
+                        XID_NACIONALIDAD: $("#XID_NACIONALIDAD").val(),
+
+                        XDEPARTAMENTO: $("#XDEPARTAMENTO").val(),
+                        XPROVINCIA: $("#XPROVINCIA").val(),
+                        XDISTRITO: $("#XDISTRITO").val()
+
+
+
+                    };
+
+                    $.ajax({
+                        datatype: 'json',
+                        contentType: "application/json",
+                        url: '/PersonaNatural/SavePersonaNatural',
+                        type: 'POST',
+                        data: JSON.stringify({ oPersonaNatural: oPersonaNatural }),
+                        beforeSend: function () {
+
+                        },
+                        success: function (data) {
+                            console.log(data);
+                            if (!data.rpta) {
+                                errorAddModelo("divError", "ulListaError", data.errores);
+                            } else {
+                                window.location = data.url;
+                            }
+                        }
+                    }).fail(function (jqxhr, textStatus, error) {
+                        var err = textStatus + ', ' + error;
+                        console.log("Request Failed: " + err);
+                    });
+
+                }
+            });
+        });
+
+
+    });
+</script>

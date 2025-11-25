@@ -1,0 +1,40 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Runtime.Serialization;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Entidades
+{
+    public partial class T_GEND_CARPETA_COMPARTE_AMB
+    {
+        public T_GEND_CARPETA_COMPARTE_AMB()
+        {
+        }
+
+        [DataMember]
+        public string XID_CARPETA_COMPARTIDA { get; set; }
+
+        [DataMember]
+        public string XID_CARPETA_DGAC { get; set; }
+
+        [DataMember]
+        public string DESCRIPCION { get; set; }
+
+        [DataMember]
+        public List<T_GENM_USUARIO> T_Genm_Usuario { get; set; }
+
+        [DataMember]
+        public List<T_GENM_PERSONA_NATURAL> T_Genm_Persona_Natural { get; set; }
+
+        [DataMember]
+        public string FULLNAME_PERSONA_NATURAL { get; set; }
+
+        [DataMember]
+        public int ID_PERSONA_NATURAL { get; set; }
+
+        [DataMember]
+        public string LOGIN { get; set; }
+    }
+}

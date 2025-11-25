@@ -1,0 +1,389 @@
+﻿@{
+    ViewBag.Title = "Gestion de Propietario de las Aeronaves";
+}
+<script src="~/Content/Scripts/Base/ConsultaCambioAeronavePA/js_ListaCambioMotor.js"></script>
+@Html.Hidden("txtAeronave", @ViewData["XAERONAVEPA_"], new { @class = "form-control", @readonly = "readonly" })
+@Html.Hidden("txtContReg", @ViewData["CONTREGISTRO"], new { @class = "form-control", @readonly = "readonly" })
+
+
+<link href="~/Content/EstiloParqueAereo.css" rel="stylesheet" />
+
+<div class="row" style="padding-top:0px;">
+    <div class="contornoPA">
+
+
+
+        <div class="panel panel-primary">
+            <div class="panel-heading">
+                <i class="fa fa-tasks fa"></i>
+                Lista Motores
+            </div>
+            <!-- /.panel-heading -->
+            <div class="panel-body">
+                <div class="row">
+                    <div class="col-sm-12 col-md-12">
+
+                        <div class="row" style="padding-bottom:10px;">
+                            <div class="col-md-12">
+                                <div class="btn-group">
+                                    <button type="button" class="btn pull-left btn-sm " id="btnCancelarCambioMotor">
+                                        <i class="glyphicon glyphicon-hand-left"></i>REGRESAR
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <fieldset class="dhhBorder">
+                            <legend class="dhhBorder">
+                                <strong>
+                                    Datos de la Aeronave
+                                </strong>
+                            </legend>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="form-horizontal">
+                                        <div class="col-md-6">
+                                            <div class="row">
+                                                <div class="col-md-12">
+                                                    <label class="col-md-4 control-label" for="MATRICULA">MATRÍCULA:</label>
+                                                    <div class="col-md-8 control-label" style="text-align:left;">@ViewData["XMATRICULA_"]</div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-12">
+                                                    <label class="col-md-4 control-label" for="PROPIETARIO">PROPIETARIO:</label>
+                                                    <div class="col-md-8 control-label" style="text-align:left;">@ViewData["XRAZONSOCIAL_"]</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="row">
+                                                <div class="col-md-12">
+                                                    <label class="col-md-6 control-label" for="SERIE">NÚMERO DE SERIE:</label>
+                                                    <div class="col-md-6 control-label" style="text-align:left;">@ViewData["XNUMEROSERIE_"]</div>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-12">
+                                                    <label class="col-md-6 control-label" for="FABRIMODEL">FABRICANTE Y MODELO:</label>
+                                                    <div class="col-md-6 control-label" style="text-align:left;">@ViewData["XFABRIMODEL_"]</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </fieldset>
+
+
+
+
+                        <fieldset class="dhhBorder">
+                            <legend class="dhhBorder">Criterios de Búsqueda</legend>
+                            <div class="form-horizontal">
+                                <div class="col-sm-4 col-md-4">
+                                    <div class="form-group">
+                                        <label class="col-xs-4 control-label" for="txtMatriculaMotor">Nº Matricula</label>
+                                        <div class="col-xs-8">
+                                            @Html.TextBox("txtMatriculaMotor", @ViewData["XMATRICULA_"], new { @class = "form-control input-sm", data_valid = "num_car_gui", @readonly = "readonly" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-4 col-md-4">
+                                    <div class="form-group">
+                                        <label class="col-xs-4 control-label" for="txtPorSerieAnterior">Número de Serie</label>
+                                        <div class="col-xs-8">
+                                            @Html.TextBox("txtSerieMotor", "", new { @class = "form-control input-sm", data_valid = "" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-1 col-md-1">
+                                    <div class="col-xs-12">
+                                        <button type="button"
+                                                class="btn btn-default btn-sm"
+                                                name="btnBuscarCambiosAeronave" id="btnBuscarMotor">
+                                            <span class="glyphicon glyphicon-search"></span>&nbsp;Buscar
+                                        </button> &nbsp;&nbsp;
+                                    </div>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+
+
+                <div class="row">
+                    <div class="col-sm-12 col-md-12">
+                        <button type="button" id="btnConsultaMotor" class="btn btn-primary btn-sm addHistoricoPropietario">Registrar Cambio Motor </button>
+                    </div>
+                </div>
+                <p></p>
+                <div class="row">
+                    <div class="col-sm-12 col-md-12">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div id="griListaMotor">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+
+
+        <div id="modalConsultaMotor" class="modal fade bs-example-modal-lg" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header-primary">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                        <h4>Consulta Cambio Motor</h4>
+                    </div>
+                    <div class="modal-body">
+
+
+
+                        @Html.Hidden("txtSituacionBandeja", @ViewData["XSITUACIONBANDEJA"], new { @class = "form-control", @readonly = "readonly" })
+                        <div class="row">
+                            <div class="col-sm-12 col-md-12">
+                                <fieldset class="dhhBorder">
+
+                                    <legend class="dhhBorder">Criterios de Búsqueda</legend>
+                                    <div class="row">
+                                        <div class="col-sm-12 col-md-12">
+                                            <div class="form-horizontal">
+                                                <div class="col-sm-12 col-md-12">
+                                                    <div class="form-group">
+                                                        <label class="col-xs-5 control-label" for="NMATRICULA">Nº Matricula</label>
+                                                        <div class="col-xs-4">
+                                                            @Html.TextBox("txtPorMatriucla", @ViewData["XMATRICULA_"], new { @class = "form-control input-sm", data_valid = "", @readonly = "readonly" })
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-12 col-md-12">
+                                            <div class="form-horizontal">
+                                                <div class="col-sm-5 col-md-5">
+                                                    <div class="form-group">
+                                                        <label class="col-xs-4 control-label" for="FECHAVIGENCIADES">Fecha  de Vigencia:</label>
+                                                        <div class="col-xs-8">
+                                                            @Html.TextBox("txtFechaDesde", "", new { @class = "form-control" })
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-sm-5 col-md-5">
+                                                    <div class="form-group">
+                                                        <label class="col-xs-4 control-label" for="FECHAVIGENCIAHAS">a:</label>
+                                                        <div class="col-xs-8">
+                                                            @Html.TextBox("txtFechaHasta", "", new { @class = "form-control" })
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-sm-1 col-md-1">
+                                                    <button type="button"
+                                                            class="btn btn-default btn-sm"
+                                                            name="btnBuscarCambiosAeronave" id="btnBuscarCambiosMotor">
+                                                        <span class="glyphicon glyphicon-search"></span>&nbsp;Buscar
+                                                    </button> &nbsp;&nbsp;
+                                                </div>
+
+                                            </div>
+                                        </div>
+
+                                        <div class="col-sm-12 col-md-12">
+                                            <div class="form-horizontal">
+
+                                                <div class="col-sm-5 col-md-5">
+                                                    <div class="form-group">
+                                                        <label class="col-xs-4 control-label" for="txtPorSerieAnterior">Serie Anterior:</label>
+                                                        <div class="col-xs-8">
+                                                            @Html.TextBox("txtPorSerieAnterior", "", new { @class = "form-control input-sm", data_valid = "" })
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-sm-5 col-md-5">
+                                                    <div class="form-group">
+                                                        <label class="col-xs-4 control-label" for="MOTIVo">Nuevo Serie:</label>
+                                                        <div class="col-xs-8">
+                                                            @Html.TextBox("txtPorNuevaSerie", "", new { @class = "form-control input-sm", data_valid = "" })
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+
+                                                <div class="col-sm-1 col-md-1">
+                                                    <button type="button"
+                                                            class="btn btn-default btn-sm"
+                                                            name="btnBuscarCambiosAeronave" id="btnLimpiarCambiosMotor">
+                                                        Limpiar
+                                                    </button> &nbsp;&nbsp;
+                                                </div>
+
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </fieldset>
+                            </div>
+                            <div class="col-sm-12 col-md-12">
+
+                                <button type="button"
+                                        class="btn btn-primary btn-sm"
+                                        name="btnBuscarCambiosAeronave" id="addHistoricoMotor">
+                                    &nbsp;Registrar Cambio Motor
+                                </button> &nbsp;&nbsp;
+
+
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div id="gridHistoricoMotor">
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default btn-sm " id="btnCancelarConsultaMotor">Cancelar</button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <div id="modalMotor" class="modal fade bs-example-modal-lg" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header-primary">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                        <h4 class="modal-title" id="myModalLabel">Cambio de Motor</h4>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row">
+                            <form id="frmRegMotor">
+                                <input type="hidden" id="XMOTOR_AERONAVE_PA" value="" />
+                                <input type="hidden" id="XITEM" value="" />
+                                <input type="hidden" id="hdActionMotor" value="" />
+                                @Html.Hidden("XMATRICULA_SAVE", @ViewData["XMATRICULA_"], new { @class = "form-control input-sm", data_valid = "" })
+                                <input type="hidden" id="" value="" />
+                                <div class="col-sm-12 col-md-12">
+                                    <div class="form-horizontal">
+                                        <div class="col-sm-12 col-md-12">
+                                            <div class="form-group" id="divMatriculaNuevo">
+                                                <label class="col-md-5 control-label" for="txtHisMatricula">Nº Matricula</label>
+                                                <div class="col-md-4">
+                                                    @Html.TextBox("txtHisMatricula", @ViewData["XMATRICULA_"], new { @class = "form-control input-sm", data_valid = "", @readonly = "readonly" })
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group" id="divMatriculaData">
+                                                <label class="col-md-5 control-label" for="txtHisMatricula">Nº Matricula</label>
+                                                <div class="col-md-4">
+                                                    @Html.TextBox("txtHisMatriculaData", "", new { @class = "form-control input-sm", data_valid = "", @readonly = "readonly" })
+                                                </div>
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-12 col-md-12">
+                                    <div class="form-horizontal">
+                                        <div class="col-sm-6 col-md-6">
+                                            <div class="form-group" id="divSerieAnteriorNuevo">
+                                                <label class="col-md-5 control-label" for="txtHisAnteriorSerie">Anterior Nº Serie</label>
+                                                <div class="col-md-7">
+                                                    @Html.TextBox("txtHisAntSerie", "", new { @class = "form-control input-sm", data_valid = "", @readonly = "readonly" })
+                                                </div>
+                                            </div>
+                                            <div class="form-group" id="divSerieAnteriorData">
+                                                <label class="col-md-5 control-label" for="txtHisAnteriorSerie">Anterior Nº Serie</label>
+                                                <div class="col-md-7">
+                                                    @Html.TextBox("txtHisAntSerieData", "", new { @class = "form-control input-sm", data_valid = "", @readonly = "readonly" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-6 col-md-6">
+                                            <div class="form-group">
+                                                <label class="col-md-5 control-label" for="txtHisActSerie">Nuevo Nº Serie</label>
+                                                <div class="col-md-7">
+                                                    @Html.TextBox("txtHisActSerie", "", new { @class = "form-control input-sm", data_valid = "" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-12 col-md-12">
+                                    <div class="form-horizontal">
+                                        <div class="col-sm-6 col-md-6">
+                                            <div class="form-group">
+                                                <label class="col-md-5 control-label" for="txtHisDocumento">Documento Inscripción</label>
+                                                <div class="col-md-7">
+                                                    @Html.TextBox("txtHisDocumento", "", new { @class = "form-control input-sm", data_valid = "" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-6 col-md-6">
+                                            <div class="form-group">
+                                                <label class="col-md-5 control-label" for="txtHisFechaDocumento">Fecha de Documento</label>
+                                                <div class="col-md-7">
+                                                    @Html.TextBox("txtHisFechaDocumento", "", new { @class = "form-control", data_valid = "" })
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+
+
+                                <div class="col-sm-12 col-md-12">
+                                    <div class="form-horizontal">
+                                        <div class="col-sm-6 col-md-6">
+                                            <div class="form-group">
+                                                <label class="col-md-5 control-label" for="txtHisFechaCambioMotor">Fecha Cambio de Motor</label>
+                                                <div class="col-md-7">
+                                                    @Html.TextBox("txtHisFechaCambioMotor", "", new { @class = "form-control", data_valid = "" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-6 col-md-6">
+                                            <div class="form-group">
+                                                <label class="col-md-5 control-label" for="txtHisObservacion">Observación</label>
+                                                <div class="col-md-7">
+                                                    @Html.TextBox("txtHisObservacion", "", new { @class = "form-control input-sm", data_valid = "" })
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="col-sm-12 col-md-12">
+                                    <div id="divErrorMotor" class="alert alert-warning alert-dismissible" style="display: none">
+                                        <strong>No se puede grabar</strong>
+                                        <ul id="ulListaErrorMotor"></ul>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-default btn-sm " id="btnCancelarModalMotor">Cancelar</button>
+                        <button type="button" class="btn btn-primary btn-sm" id="btnRegistroModalMotor">Guardar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        </div>
+    </div>
+

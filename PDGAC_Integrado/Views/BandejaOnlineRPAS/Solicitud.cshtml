@@ -1,0 +1,148 @@
+﻿@using Entidades
+@model Entidades.T_GEND_SOLICITUD_RPAS
+@{
+    ViewBag.Title = "Solicitud RPAS";
+}
+
+@Html.HiddenFor(model => model.XCONT_SOLICITUD, new { id = "XCONT_SOLICITUD" })
+@Html.HiddenFor(model => model.XID_SOLICITUD_RPAS, new { id = "XID_SOLICITUD_RPAS" })
+
+<link href="~/Content/EstiloParqueAereo.css" rel="stylesheet" />
+<link href="~/Content/EstiloLicencia.css" rel="stylesheet" />
+
+<link href="~/Content/bootstrap-toggle-master/css/bootstrap-toggle.min.css" rel="stylesheet">
+<script src="~/Content/bootstrap-toggle-master/js/bootstrap-toggle.min.js"></script>
+
+
+<style>
+    table{
+        font-style:italic;
+        font-size:initial;
+    }
+    table tr.trCalifica:hover{
+        background-color:#e1e1e1;
+    }
+    table th, td{
+        padding:3px;
+    }
+    .tdOption{
+        width:30px;
+        align-content:center;
+    }
+    td.tdNegrita {
+        font-weight:600;
+        color:#337ab7;
+    }
+    tr.tdNegrita {
+        font-weight:600;
+        background-color: #d7d6d7;
+    }
+    input[type=checkbox]{
+        width:17px;
+        height:17px;
+        cursor:pointer;
+    }
+</style>
+
+<script src="~/Content/Scripts/Base/BandejaOnlineRPAS/js_Solicitud.js"></script>
+
+<div class="row" style="padding-top:0px;">
+    <div class="contornoPA">
+
+        <div class="panel panel-primary">
+            <div class="panel-heading">
+                <i class="fa fa-tasks fa"></i>
+                Solicitud RPAS (@Model.STR_EXPEDIENTE)
+            </div>
+            <div class="panel-body">
+                <div class="row form-horizontal">
+                    <div class="col-md-12">
+                        <div class="col-md-3 ">
+                             <div class="form-group">
+                                 <button title="Vista Anterior" data-url="@Url.Action("Index","BandejaOnlineRPAS")" class="btn btnReturn">
+                                     <i class="fa fa-hand-o-left"></i> 
+                                 </button>
+                                 <button title="Refrescar Vista" id="btnRefresh" class="btn btn-default">
+                                     <i class="fa fa-refresh"></i> Refrescar
+                                 </button>
+                             </div>
+                        </div>
+                        <div class="col-md-9 ">
+                            <div class="form-group" align="right">
+                                <button title="Nueva Notificación" class="btn btn-primary  modalMTC" data-url="@Url.Action("Notificar", "BandejaOnlineRPAS", new { XCONT_SOLICITUD = @Model.XCONT_SOLICITUD })">
+                                    <span class="fa fa-send"></span> Notificar
+                                </button>
+
+                                <button title="Historial de Notificaciones" class="btn btn-tumblr  modalMTC" data-url="@Url.Action("HNotificacion", "BandejaOnlineRPAS", new { XCONT_SOLICITUD = @Model.XCONT_SOLICITUD })">
+                                    <span class="fa fa-clock-o"></span> Notificaciones
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-12" align="right">
+                       <label>Estado :</label> <span class="badge" style="background-color:@Model.COLOR_ESTADO">@Model.DESC_ESTADO</span> 
+                    </div>
+                    <div class="col-md-12 col-sm-12 col-xs-12">
+                        <hr />
+                    </div>
+                    
+                    <div class="col-md-12">
+                        <div class="form-inline">
+
+                            @Html.DropDownListFor(model => model.lVersiones, new SelectList(Model.lVersiones, "description", "title"), new { @class = "form-control KendoComboBox", @style = "display:inline-block;" })
+
+                            <button class="btn btn-info" id="btnAdjuntoRPAS" data-url="@Url.Action("Documento","BandejaOnlineRPAS")">
+                                <span class="fa fa-clipboard"></span> Ver Documentos Adjuntos
+                            </button>
+                        </div>
+                        
+                        <p></p>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="panel panel-default">
+                            <h4 style="font-weight: 600;letter-spacing: .5em;" class="text-primary text-center">SOLICITUD DIGITAL</h4>
+                        </div>
+                        <div class="panel panel-default">
+                            <div id="DivReport">
+                                <div class="div_Wait">
+
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <p><br /></p>
+                    </div>
+                    <div class="col-md-6">
+
+                        @using (Ajax.BeginForm("MakeListRPAS", "BandejaOnlineRPAS", new AjaxOptions
+                        {
+                            HttpMethod = "GET",
+                            InsertionMode = InsertionMode.Replace,
+                            UpdateTargetId = "div_Informacion",
+                            OnBegin = "validaSearchForm();",
+                            OnSuccess = "$.unblockUI();"
+                        }))
+                        {
+                            <div class="form-group" style="display:none;">
+                                @Html.TextBoxFor(model => model.XID_SOLICITUD_RPAS, new { @id = "XID_SOLICITUD_RPAS_VERSION" })
+                                <input type="submit" id="btnSelectVersion" value="consultar" class="btn btn-primary" />
+                            </div>
+                        }
+                        <div id="div_Informacion">
+
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="alert alert-secundary">
+                                        <strong><span class="fa fa-info-circle"></span> Area Importante</strong>
+                                        <p>Destinado para el área de trabajo y tramiento de la Lista de Verificación</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,190 @@
+﻿@using Entidades
+@model T_GENM_HORA
+
+<style>
+    .kNumericTextBox {
+        max-width: 100%;
+    }
+
+    #TBL_HORAS td {
+        min-width: 60px;
+        text-align: center;
+    }
+</style>
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header modal-header-primary">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title">Registro de Horas de Vuelo</h4>
+        </div>
+        <div class="modal-body">
+            @using (Html.BeginForm("REGISTRA_HORAS"))
+            {
+                @Html.HiddenFor(model => model.ID_MES)
+                @Html.HiddenFor(model => model.ID_ANO)
+                @Html.HiddenFor(model => model.DESC_ANO)
+                @Html.HiddenFor(model => model.ID_PERSONA_JURIDICA)
+                @Html.HiddenFor(model => model.ID_TRIPULACION)
+                @Html.HiddenFor(model => model.ID_TIPO_AERONAVE_MODELO)
+                @Html.HiddenFor(model => model.DIURH)
+                @Html.HiddenFor(model => model.DIURM)
+                <div class="form-horizontal">
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder">Registro de Horas de Vuelo</legend>
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.ID_PERSONAL_AERONAUTICO, new { @class = "col-sm-4 control-label" })
+                                    <div class="col-sm-6">
+                                        @Html.DropDownListFor(model => model.ID_PERSONAL_AERONAUTICO, new SelectList(Model.l_GENM_PERSONAL_AERONAUTICO, "ID_PERSONAL_AERONAUTICO", "NOMBRE_COMPLETO"), "[SELECCIONE]")
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+                    <div class="table-responsive">
+                        <table class="table table-striped table-bordered table-condensed table-hover" id="TBL_HORAS">
+                            <thead>
+                                <tr>
+                                    <th colspan="2">HORAS</th>
+                                    <th colspan="2">IFR</th>
+                                    @*<th colspan="2">DIURNO</th>*@
+                                    <th colspan="2">NOCTURNO</th>
+                                    <th colspan="2">INSTRUCTOR</th>
+                                    <th colspan="2">INTERNACIONAL</th>
+                                    <th colspan="2">REFORZADA</th>
+                                    <th>OBSERVACION</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        @Html.TextBoxFor(model => model.HORAH, new { @class = "form-control kNumericTextBox" })
+                                    </td>
+                                    <td>
+                                        @Html.TextBoxFor(model => model.HORAM, new { @class = "form-control kNumericTextBox" })
+                                    </td>
+                                    <td>
+                                        @Html.TextBoxFor(model => model.IFRH, new { @class = "form-control kNumericTextBox" })
+                                    </td>
+                                    <td>
+                                        @Html.TextBoxFor(model => model.IFRM, new { @class = "form-control kNumericTextBox" })
+                                    </td>
+                                    @*<td>
+                                        @Html.TextBoxFor(model => model.DIURH, new { @class = "form-control kNumericTextBox" })
+                                    </td>
+                                    <td>
+                                        @Html.TextBoxFor(model => model.DIURM, new { @class = "form-control kNumericTextBox" })
+                                    </td>*@
+                                    <td>
+                                        @Html.TextBoxFor(model => model.NOCTH, new { @class = "form-control kNumericTextBox" })
+                                    </td>
+                                    <td>
+                                        @Html.TextBoxFor(model => model.NOCTM, new { @class = "form-control kNumericTextBox" })
+                                    </td>
+                                    <td>
+                                        @Html.TextBoxFor(model => model.INSTRUH, new { @class = "form-control kNumericTextBox" })
+                                    </td>
+                                    <td>
+                                        @Html.TextBoxFor(model => model.INSTRUM, new { @class = "form-control kNumericTextBox" })
+                                    </td>
+                                    <td>
+                                        @Html.TextBoxFor(model => model.INTERH, new { @class = "form-control kNumericTextBox" })
+                                    </td>
+                                    <td>
+                                        @Html.TextBoxFor(model => model.INTERM, new { @class = "form-control kNumericTextBox" })
+                                    </td>
+                                    <td>
+                                        @Html.TextBoxFor(model => model.REFORH, new { @class = "form-control kNumericTextBox" })
+                                    </td>
+                                    <td>
+                                        @Html.TextBoxFor(model => model.REFORM, new { @class = "form-control kNumericTextBox" })
+                                    </td>
+                                    <td>
+                                        @Html.TextAreaFor(model => model.OBSERVACION, new { @class = "form-control" })
+                                    </td>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            }
+            <div class="row">
+                <div class="col-sm-12">
+                    <div id="divErrorEditar" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaErrorEditar"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button type="submit" class="btn btn-primary btn-md" onclick="$('#REGISTRA_HORAS').submit()">Guardar</button>
+                <button id="cerrarRegistro" type="button" class="btn btn-default btn-md" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function calcularHoraDiurno() {
+        var HORAH = parseInt($("#HORAH").val()) || 0;
+        var HORAM = parseInt($("#HORAM").val()) || 0;
+
+        var T_HORAM = HORAM + (HORAH * 60);
+
+        var NOCTH = parseInt($("#NOCTH").val()) || 0;
+        var NOCTM = parseInt($("#NOCTM").val()) || 0;
+
+        var T_NOCTM = NOCTM + (NOCTH * 60);
+
+        var T_DIURM = T_HORAM - T_NOCTM;
+
+        var DIURH = 0;
+        var DIURM = 0;
+
+        if (T_DIURM > 59) {
+            DIURH = parseInt(T_DIURM / 60);
+            DIURM = parseInt(T_DIURM % 60);
+        } else {
+            DIURM = T_DIURM;
+        }
+
+        $("#DIURH").val(DIURH);
+        $("#DIURM").val(DIURM);
+    }
+
+    $(function () {
+        $("#ID_PERSONAL_AERONAUTICO").css("width", "100%").kendoComboBox({
+            filter: "contains"
+        });
+
+        $("#REGISTRA_HORAS").submit(function (e) {
+            e.preventDefault();
+
+            calcularHoraDiurno();
+
+            $.ajax({
+                dataType: "json",
+                url: "/HorasVuelo/GuardarHoras",
+                data: $(this).serialize(),
+                success: function (data) {
+                    if (!data.rpta) {
+                        errorAddModelo("divErrorEditar", "ulListaErrorEditar", data.errores);
+                    } else {
+                        $.notify({
+                            title: '<strong>Resultado del Registro de Horas de Vuelo</strong>',
+                            message: '<< Se ha ingresado un nuevo registro de horas >>.'
+                        }, {
+                            type: 'success'
+                        });
+
+                        $("#cerrarRegistro").click();
+                        $("#MUESTRA_HORAS_VUELO").submit();
+                    }
+                }
+            });
+        });
+    });
+</script>

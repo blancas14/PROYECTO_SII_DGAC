@@ -1,0 +1,145 @@
+﻿@using Entidades
+@model T_GENM_PROGRAMACION_IDE
+
+<script src="~/Content/Scripts/Base/RegistrarIDE/js_ProgramarIDE.js"></script>
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header modal-header-primary" style="cursor: pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title"><i class="fa fa-pencil-square-o"></i>Programar Inspecciones</h4>
+        </div>
+        
+        @Html.HiddenFor(model => model.ID_PERSONA_NATURAL, new { @id = "ID_PERSONA_NATURAL" })
+        @Html.HiddenFor(model => model.XID_PROGRAMACION_IDE, new { @id = "XID_PROGRAMACION_IDE" })
+        <div class="modal-body">
+                        
+            <div class="panel panel-info">
+                <div class="panel-heading">
+                    <i class="fa fa-address-card"></i> <span id="spanUsuario">Programar Inspecciones IDE</span>
+                </div>
+                <div class="panel-body">
+                    <div class="form-horizontal">
+                        <div class="row">                            
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.ID_PERSONA_JURIDICA, new { @class = "col-sm-4 control-label asterisco" })
+                                    <div class="col-sm-8">
+                                        @Html.DropDownListFor(model => model.ID_PERSONA_JURIDICA, new SelectList(Model.l_T_GENM_PERSONA_JURIDICA, "ID_PERSONA_JURIDICA", "RAZON_SOCIAL"), "", new { @class = "form-control", @data_width = "100%", @id = "ID_PERSONA_JURIDICA" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.ID_LISTA_VERIFICACION_DSA, new { @class = "col-sm-4 control-label asterisco" })
+                                    <div class="col-sm-8">
+                                        @Html.DropDownListFor(model => model.ID_LISTA_VERIFICACION_DSA, new SelectList(Model.l_T_GENM_LISTA_VERIFICACION, "ID_LISTA_VERIFICACION_DSA", "DESCRIPCION"), "", new { @class = "form-control", @data_width = "100%", @id = "ID_LISTA_VERIFICACION_DSA" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">                            
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.ID_TIPO_INSPECCION, new { @class = "col-sm-4 control-label asterisco" })
+                                    <div class="col-sm-8">
+                                        @Html.DropDownListFor(model => model.ID_TIPO_INSPECCION, new SelectList(Enumerable.Empty<SelectListItem>(), "ID_TIPO_INSPECCION", "DESCRIPCION"), "", new { @class = "form-control", @data_width = "100%", @id = "ID_TIPO_INSPECCION" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.ID_GIRO, new { @class = "col-sm-4 control-label asterisco" })
+                                    <div class="col-sm-8">
+                                        @Html.DropDownListFor(model => model.ID_GIRO, new SelectList(Enumerable.Empty<SelectListItem>(), "ID_GIRO", "DESCRIPCION"), "", new { @class = "form-control", @data_width = "100%", @id = "ID_GIRO" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">                            
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.ID_HABILITACION, new { @class = "col-sm-4 control-label asterisco" })
+                                    <div class="col-sm-8">
+                                        @Html.DropDownListFor(model => model.ID_HABILITACION, new SelectList(Enumerable.Empty<SelectListItem>(), "ID_HABILITACION", "DESCRIPCION"), "", new { @class = "form-control", @data_width = "100%", @id = "ID_HABILITACION" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.ID_MES, new { @class = "col-sm-4 control-label asterisco" })
+                                    <div class="col-sm-8">
+                                        @Html.DropDownListFor(model => model.ID_MES, new SelectList(Model.l_T_MAE_MES, "ID_MES", "DESCRIPCION"), "", new { @class = "form-control", @data_width = "100%", @id = "ID_MES" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.ID_INSPECTOR, new { @class = "col-sm-4 control-label asterisco" })
+                                    <div class="col-sm-8">
+                                        @Html.DropDownListFor(model => model.ID_INSPECTOR, new SelectList(Enumerable.Empty<SelectListItem>(), "ID_INSPECTOR", "XNOMBRECOMPLETO"), new { @class = "form-control", @data_width = "100%", @id = "ID_INSPECTOR" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div class="row">
+                            <div class="col-sm-6" align="left">
+                                <div id="btnCancelChanges" style="display:none;">
+                                    <button type="button" id="btnModifyProgramacion" class="btn btn-primary">
+                                        <span class="glyphicon glyphicon-saved"></span>&nbsp;Actualizar Cambios
+                                    </button>
+                                    <button type="button" id="btnCancelProgramacion" class="btn btn-primary">
+                                        <span class="glyphicon glyphicon-ban-circle"></span>&nbsp;Cancelar
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="col-sm-6" align="right" id="btnSaveChanges">
+                                <button type="button" id="btnSaveProgramacion" class="btn btn-primary">
+                                    <span class="glyphicon glyphicon-floppy-save"></span>&nbsp;Guardar
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <br />
+                    <div class="form-horizontal">
+                        <div class="row">
+                            <div class="col-sm-12 col-md-12">
+                                <div id="divErrorProgramar" class="alert alert-warning alert-dismissible" style="display: none">
+                                    <a href="#" class="close close-alert">×</a>
+                                    <strong>No se puede grabar</strong>
+                                    <ul id="ulListaErrorProgramar"></ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-sm-12 col-md-12">
+                                <div id="gridProgramacion">
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button type="button" class="btn btn-default" data-dismiss="modal"><span class="glyphicon glyphicon-ban-circle" aria-hidden="true"></span> Cancelar</button>
+            </div>
+        </div>
+
+    </div>
+
+</div>

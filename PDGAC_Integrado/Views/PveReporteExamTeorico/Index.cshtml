@@ -1,0 +1,76 @@
+﻿@model PDGAC_Integrado.Models.V_RPT_CONSULTAS_2
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="~/Content/StylePveDGAC.css" rel="stylesheet" />
+<script src="~/Content/Scripts/Base/PveReporteExamTeorico/js_Index.js" type="text/javascript"></script>
+
+<br />
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            <i class="fa fa-tasks fa"></i> <strong>REPORTE DE EXAMENES TEORICOS</strong>
+        </h3>
+    </div>
+    <div class="panel-body">
+        @using (Html.BeginForm("frmSearchRptConsultas2"))
+        {
+            <fieldset class="dhhBorder">
+                <legend class="dhhBorder fw-semibold">Criterios de Búsqueda</legend>
+                <div class="form-group">
+                    <div>
+                        <label class="radio-inline">
+                            @Html.RadioButtonFor(m => m.FLG_RPT_CONSULTAS_2, true, new { @checked = "checked", id = "FLG_RPT_CONSULTAS_2_OP1" }) Exámenes efectuados por categoría
+                        </label>
+                        <label class="radio-inline">
+                            @Html.RadioButtonFor(m => m.FLG_RPT_CONSULTAS_2, false, new { id = "FLG_RPT_CONSULTAS_2_OP2" }) Control de exámenes escritos
+                        </label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="XID_CATEGORIA_PVE">Categoría</label>
+                            @Html.DropDownListFor(m => m.XID_CATEGORIA_PVE, new SelectList(ViewBag.SelCategoriaPve, "XID_CATEGORIA_PVE", "DESCRIPCION"), "", new { @class = "form-control", placeholder = "-- SELECCIONE --" })
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="XFECHA_DESDE">Desde</label>
+                                    @Html.TextBoxFor(m => m.XFECHA_DESDE, new { @class = "form-control", placeholder = "DESDE" })
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="XFECHA_HASTA">Hasta</label>
+                                    @Html.TextBoxFor(m => m.XFECHA_HASTA, new { @class = "form-control", placeholder = "HASTA" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <button type="submit" class="btn btn-primary" title="Buscar">
+                        <i class="fa fa-search"></i> Buscar
+                    </button>
+                    <button type="reset" class="btn btn-default" title="Reiniciar">
+                        <i class="fa fa-refresh"></i> Reiniciar
+                    </button>
+                </div>
+            </fieldset>
+
+            <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                <strong>No se puede grabar</strong>
+                <ul id="ulListaError"></ul>
+            </div>
+        }
+
+        <div id="partialRptConsultas2" class="embed-container"></div>
+    </div>
+</div>

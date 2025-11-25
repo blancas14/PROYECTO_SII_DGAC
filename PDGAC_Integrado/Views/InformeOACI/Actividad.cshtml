@@ -1,0 +1,285 @@
+﻿@using UtilFactoria;
+@using Entidades;
+@using Entidades.Helpers
+
+@model T_GEND_ACTIVIDAD_OACI
+
+<script src="~/Content/Scripts/Base/InformeOACI/js_Actividad.js"></script>
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header modal-header-primary" style="cursor: pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title"><i class="fa fa-pencil-square-o"></i>Agregar Actividad</h4>
+        </div>
+        @Html.HiddenFor(model => model.XID_ACTIVIDAD_OACI, new { @id = "XID_ACTIVIDAD_OACI" })
+        @Html.HiddenFor(model => model.ID_OTRA_DIFICULTAD, new { @id = "ID_OTRA_DIFICULTAD" })
+        @Html.HiddenFor(model => model.FLG_MODIFICAR, new { @id = "FLG_MODIFICAR" })
+        @Html.HiddenFor(model => model.XID_META_OACI, new { @id = "XID_META_OACI" })
+        @Html.HiddenFor(model => model.ANIO_MES_META, new { @id = "ANIO_MES_META" })
+
+
+        <div class="modal-body">
+            <div class="panel panel-info">
+                <div class="panel-heading">
+                    <i class="fa fa-address-card"></i> <b>Distribución de actividades programdas</b>
+                </div>
+                <div class="panel-body">
+                    <div class="form-horizontal">
+                        @if (DataUtil.NullString(Model.XID_ACTIVIDAD_OACI).Trim().Equals(string.Empty))
+                        {
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    @Html.LabelFor(model => model.META, new { @class = "control-label asterisco" })
+                                    @Html.TextAreaFor(model => model.META, new { @class = "form-control", @style = "width:100%; text-transform: none;", @maxlength = "4000", @rows = "2", @placeholder = "Ingrese la meta", @autocomplete = "off", @readonly = "readonly" })
+                                    <span id="charsMeta"></span>
+                                </div>
+                                <div class="col-sm-6">
+                                    @Html.LabelFor(model => model.ACTIVIDAD, new { @class = "control-label asterisco" })
+                                    @Html.TextAreaFor(model => model.ACTIVIDAD, new { @class = "form-control", @style = "width:100%; text-transform: none;", @maxlength = "4000", @rows = "2", @placeholder = "Ingrese la actividad", @autocomplete = "off" })
+                                    <span id="charsActividad"></span>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    @Html.LabelFor(model => model.ENTREGABLE, new { @class = "control-label asterisco" })
+                                    @Html.TextAreaFor(model => model.ENTREGABLE, new { @class = "form-control", @style = "width:100%; text-transform: none;", @maxlength = "4000", @rows = "2", @placeholder = "Ingrese el entregable", @autocomplete = "off" })
+                                    <span id="charsEntregable"></span>
+                                </div>
+                                <div class="col-sm-3">
+                                    @Html.LabelFor(model => model.FECHA_PROGRAMA_INICIO, new { @class = "control-label asterisco" })
+                                    @Html.TextBoxFor(model => model.FECHA_PROGRAMA_INICIO, new { @class = "form-control", @style = "width:100%", @autocomplete = "off" })
+                                </div>
+                                <div class="col-sm-3">
+                                    @Html.LabelFor(model => model.FECHA_PROGRAMA_FINAL, new { @class = "control-label asterisco" })
+                                    @Html.TextBoxFor(model => model.FECHA_PROGRAMA_FINAL, new { @class = "form-control", @style = "width:100%", @autocomplete = "off" })
+                                </div>
+                            </div>
+                        }
+                        else
+                        {
+                            if (Model.FLG_COORDINADOR == "1")
+                            {
+                                <div class="row">
+                                    <div class="col-sm-6">
+                                        @Html.LabelFor(model => model.META, new { @class = "control-label asterisco" })
+                                        @Html.TextAreaFor(model => model.META, new { @class = "form-control", @style = "width:100%; text-transform: none;", @maxlength = "4000", @rows = "2", @placeholder = "Ingrese la meta", @autocomplete = "off", @readonly = "readonly" })
+                                        <span id="charsMeta"></span>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        @Html.LabelFor(model => model.ACTIVIDAD, new { @class = "control-label asterisco" })
+                                        @Html.TextAreaFor(model => model.ACTIVIDAD, new { @class = "form-control", @style = "width:100%; text-transform: none;", @maxlength = "4000", @rows = "2", @placeholder = "Ingrese la actividad", @autocomplete = "off" })
+                                        <span id="charsActividad"></span>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-sm-6">
+                                        @Html.LabelFor(model => model.ENTREGABLE, new { @class = "control-label asterisco" })
+                                        @Html.TextAreaFor(model => model.ENTREGABLE, new { @class = "form-control", @style = "width:100%; text-transform: none;", @maxlength = "4000", @rows = "2", @placeholder = "Ingrese el entregable", @autocomplete = "off" })
+                                        <span id="charsEntregable"></span>
+                                    </div>
+                                    <div class="col-sm-3">
+                                        @Html.LabelFor(model => model.FECHA_PROGRAMA_INICIO, new { @class = "control-label asterisco" })
+                                        @Html.TextBoxFor(model => model.FECHA_PROGRAMA_INICIO, new { @class = "form-control", @style = "width:100%", @autocomplete = "off" })
+                                    </div>
+                                    <div class="col-sm-3">
+                                        @Html.LabelFor(model => model.FECHA_PROGRAMA_FINAL, new { @class = "control-label asterisco" })
+                                        @Html.TextBoxFor(model => model.FECHA_PROGRAMA_FINAL, new { @class = "form-control", @style = "width:100%", @autocomplete = "off" })
+                                    </div>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="row">
+                                    <div class="col-sm-6">
+                                        @Html.LabelFor(model => model.META, new { @class = "control-label asterisco" })
+                                        @Html.TextAreaFor(model => model.META, new { @class = "form-control", @style = "width:100%; text-transform: none;", @maxlength = "4000", @rows = "2", @placeholder = "Ingrese la meta", @autocomplete = "off", @readonly = "readonly" })
+                                        <span id="charsMeta"></span>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        @Html.LabelFor(model => model.ACTIVIDAD, new { @class = "control-label asterisco" })
+                                        @Html.TextAreaFor(model => model.ACTIVIDAD, new { @class = "form-control", @style = "width:100%; text-transform: none;", @maxlength = "4000", @rows = "2", @placeholder = "Ingrese la actividad", @autocomplete = "off", @readonly = "readonly" })
+                                        <span id="charsActividad"></span>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-sm-6">
+                                        @Html.LabelFor(model => model.ENTREGABLE, new { @class = "control-label asterisco" })
+                                        @Html.TextAreaFor(model => model.ENTREGABLE, new { @class = "form-control", @style = "width:100%; text-transform: none;", @maxlength = "4000", @rows = "2", @placeholder = "Ingrese el entregable", @autocomplete = "off", @readonly = "readonly" })
+                                        <span id="charsEntregable"></span>
+                                    </div>
+                                    <div class="col-sm-3">
+                                        @Html.LabelFor(model => model.FECHA_PROGRAMA_INICIO, new { @class = "control-label asterisco" })
+                                        @Html.TextBoxFor(model => model.FECHA_PROGRAMA_INICIO, new { @class = "form-control", @style = "width:100%", @autocomplete = "off", @disabled = "disabled" })
+                                    </div>
+                                    <div class="col-sm-3">
+                                        @Html.LabelFor(model => model.FECHA_PROGRAMA_FINAL, new { @class = "control-label asterisco" })
+                                        @Html.TextBoxFor(model => model.FECHA_PROGRAMA_FINAL, new { @class = "form-control", @style = "width:100%", @autocomplete = "off", @disabled = "disabled" })
+                                    </div>
+                                </div>
+                            }
+                        }
+
+
+
+                    </div>
+
+                    <br />
+                    <div class="form-horizontal">
+                        <div class="row">
+                            <div class="col-sm-12 col-md-12">
+                                <div id="divErrorProgramar" class="alert alert-warning alert-dismissible" style="display: none">
+                                    <a href="#" class="close close-alert">×</a>
+                                    <strong>No se puede grabar</strong>
+                                    <ul id="ulListaErrorProgramar"></ul>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="panel panel-info">
+                <div class="panel-heading">
+                    <i class="fa fa-users"></i> <b>Cumplimiento de actividades</b>
+                </div>
+                <div class="panel-body">
+
+                    <div class="form-horizontal">
+
+                        <div class="row">
+                            <div class="col-sm-6">
+                                @Html.LabelFor(model => model.FECHA_CUMPLIDO, new { @class = "control-label" })
+                                @Html.TextBoxFor(model => model.FECHA_CUMPLIDO, new { @class = "form-control", @style = "width:100%", @autocomplete = "off" })
+                            </div>
+                            <div class="col-sm-6">
+                                @Html.LabelFor(model => model.ID_EST_ACTIVIDAD_OACI, new { @class = "control-label" })
+                                @Html.DropDownListFor(model => model.ID_EST_ACTIVIDAD_OACI, new SelectList(Model.l_T_MAE_EST_ACTIVIDAD_OACI, "ID_EST_ACTIVIDAD_OACI", "DESCRIPCION"), "", new { @class = "form-control" })
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-sm-6">
+                                @Html.LabelFor(model => model.EVIDENCIA, new { @class = "control-label" })
+                                @Html.TextAreaFor(model => model.EVIDENCIA, new { @class = "form-control", @style = "width:100%; text-transform: none;", @maxlength = "4000", @rows = "2", @placeholder = "Ingrese el medio utilizado / evidencia", @autocomplete = "off" })
+                                <span id="charsEvidencia"></span>
+                            </div>
+                            <div class="col-sm-6">
+                                @Html.LabelFor(model => model.COMENTARIO, new { @class = "control-label" })
+                                @Html.TextAreaFor(model => model.COMENTARIO, new { @class = "form-control", @style = "width:100%; text-transform: none;", @maxlength = "4000", @rows = "2", @placeholder = "Ingrese el comentario", @autocomplete = "off" })
+                                <span id="charsComentario"></span>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-sm-6">
+                                @Html.LabelFor(model => model.ID_DIFICULTAD_OACI, new { @class = "control-label" })
+                                @Html.DropDownListFor(model => model.ID_DIFICULTAD_OACI, new SelectList(Model.l_T_MAE_DIFICULTAD_OACI, "ID_DIFICULTAD_OACI", "DESCRIPCION"), "", new { @class = "form-control" })
+                            </div>
+                            @{
+                                var otroStyle = Model.ID_DIFICULTAD_OACI == (int)EnumOtroCampo.Otro ? "" : "display:none;";
+                            }
+                            <div class="col-sm-6" style="@otroStyle" id="divOtro">
+                                @Html.LabelFor(model => model.DESC_DIFICULTAD, new { @class = "control-label" })
+                                @Html.TextAreaFor(model => model.DESC_DIFICULTAD, new { @class = "form-control", @style = "width:100%; text-transform: none;", @maxlength = "4000", @rows = "2", @placeholder = "Ingrese la dificultad", @autocomplete = "off" })
+                                <span id="charsDificultad"></span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <br />
+                    <div class="form-horizontal">
+                        <div class="row">
+                            <div class="col-sm-12 col-md-12">
+                                <div id="divErrorCumple" class="alert alert-warning alert-dismissible" style="display: none">
+                                    <a href="#" class="close close-alert">×</a>
+                                    <strong>Observación</strong>
+                                    <ul id="ulListaErrorCumple"></ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            @*@if (Model.ID_ESTADO_SEGUIMIENTO == 2)
+                {
+                    <div class="panel panel-info">
+                        <div class="panel-heading">
+                            <i class="fa fa-address-card"></i> <b>Observación del Jefe</b>
+                        </div>
+                        <div class="panel-body">
+                            <div class="form-horizontal">
+
+                                <div class="row">
+                                    <div class="col-sm-12">
+                                        @Html.LabelFor(model => model.OBS_JEFE, new { @class = "control-label" })
+                                        @Html.TextAreaFor(model => model.OBS_JEFE, new { @class = "form-control", @style = "width:100%; text-transform: none;", @maxlength = "4000", @rows = "2", @placeholder = "Ingrese observación", @autocomplete = "off" })
+                                        <span id="charsJefe"></span>
+                                    </div>
+                                </div>
+
+                            </div>
+
+
+
+                        </div>
+                    </div>
+                }*@
+
+
+            <div class="row">
+                <div class="col-sm-12 col-md-12">
+                    <div id="divErrorSubActividad" class="alert alert-warning alert-dismissible" style="display: none">
+                        <a href="#" class="close close-alert">×</a>
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaErrorSubActividad"></ul>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                @if (Model.XID_ACTIVIDAD_OACI.Trim().Equals(string.Empty))
+                {
+                    <button type="button" id="btnSaveActividad" class="btn btn-primary"><span class="glyphicon glyphicon-plus"></span> Agregar</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal"><span class="glyphicon glyphicon-ban-circle" aria-hidden="true"></span> Cancelar</button>
+                }
+                else
+                {
+                    if (Model.ID_SEGUIMIENTO == (int)EnumSeguimientoOaci.Enviado)
+                    {
+                        <button type="button" class="btn btn-default" data-dismiss="modal"><span class="glyphicon glyphicon-ban-circle" aria-hidden="true"></span> Cancelar</button>
+                    }
+                    else
+                    {
+                        if (Model.FLG_PROCESO)
+                        {
+                            <button type="button" class="btn btn-default" data-dismiss="modal"><span class="glyphicon glyphicon-ban-circle" aria-hidden="true"></span> Cancelar</button>
+                        }
+                        else
+                        {
+                            <button type="button" id="btnSaveActividad" class="btn btn-primary"><span class="glyphicon glyphicon-pencil"></span> Modificar</button>
+                            <button type="button" class="btn btn-default" data-dismiss="modal"><span class="glyphicon glyphicon-ban-circle" aria-hidden="true"></span> Cancelar</button>
+                        }
+
+                    }
+
+
+
+                }
+
+
+            </div>
+        </div>
+    </div>
+</div>

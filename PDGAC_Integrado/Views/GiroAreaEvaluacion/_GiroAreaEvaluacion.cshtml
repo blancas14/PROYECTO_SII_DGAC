@@ -1,0 +1,66 @@
+﻿@using Entidades;
+@model Entidades.T_GENM_GIRO_AREA_EVALUACION
+
+<script src="~/Content/Scripts/Base/GiroAreaEvaluacion/js_GiroAreaEvaluacion.js"></script>
+
+@Html.HiddenFor(model => model.ID_GIRO_AREA_EVALUACION, new { id = "ID_GIRO_AREA_EVALUACION" })
+@Html.HiddenFor(model => model.ID_USUARIO_REG)
+@Html.HiddenFor(model => model.ID_USUARIO_ACT)
+@Html.HiddenFor(model => model.FEC_ACT)
+@Html.HiddenFor(model => model.FEC_REG)
+@Html.HiddenFor(model => model.XID_GIRO_AREA_EVALUACION, new { id = "XID_GIRO_AREA_EVALUACION" })
+
+<div class="modal-dialog">
+    <div class="modal-content">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="Prueba13">
+                <strong>
+                    @if (Model.XID_GIRO_AREA_EVALUACION.Trim().Equals(string.Empty))
+                    { <text>Nueva Giro - Area de Evaluacion</text> }
+                    else
+                    { <text>Editar Giro - Area de Evaluacion</text> }
+                </strong>
+            </h4>
+        </div>
+
+        <div class="modal-body">
+            <form class="form-horizontal">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder"><strong>Datos Generales:</strong></legend>
+                        <div class="form-group">
+                            <label class="control-label col-md-3">Giro :</label>
+                            <div class="col-md-9">
+                                @Html.DropDownListFor(model => model.XID_GIRO, new SelectList(Model.l_GenmGiro, "XGIRO", "DESCRIPCION"), "", new { @class = "form-control", @id = "_XID_GIRO" })
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="control-label col-md-3">Area :</label>
+                            <div class="col-md-9 col-xs-9">
+                                @Html.DropDownListFor(model => model.XID_AREA_EVALUACION, new SelectList(Model.l_Mae_AreaEvaluacion, "XID_AREA_EVALUACION", "DESCRIPCION"), "", new { @class = "form-control", @id = "_XID_AREA_EVALUACION" })
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.FLG_ESTADO, new { @class = "col-md-3 col-xs-3 control-label" })
+                            <div class="col-md-9 col-xs-9">
+                                @Html.CheckBoxFor(model => model.FLG_ESTADO)
+                            </div>
+                        </div>
+                </fieldset>
+            </form>
+
+            <div class="col-sm-12 col-md-12">
+                <div id="divErrorGiroAreaEvaluacion" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaErrorGiroAreaEvaluacion"></ul>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                    <button type="button" class="btn btn-primary btn-sm" id="btnRegistrarGiroAreaEvaluacion">Guardar</button>
+                    <button type="button" class="btn btn-default btn-sm" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>

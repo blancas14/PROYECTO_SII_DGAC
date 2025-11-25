@@ -1,0 +1,125 @@
+﻿@using PDGAC_Integrado.Helper
+@using UtilFactoria
+@using Entidades
+@model T_GENM_DOCUMENTO_AMBIENTAL
+
+
+<div class="panel-group" id="accordion">
+    @*@{
+            var count = 0;
+        }*@
+
+    <div class="panel panel-info">
+        <div class="panel-heading">
+            <a data-toggle="collapse" data-parent="#accordion" href='#@Model.o_T_GENM_FORMATO_AMBIENTAL.ID_FORMATO_AMBIENTAL'>
+                <span class="glyphicon glyphicon-file"></span> <strong>  @Model.o_T_GENM_FORMATO_AMBIENTAL.NOMBRE_FORMATO &nbsp; </strong>
+            </a>
+        </div>
+
+        @Html.Raw("<div style='height: auto;' id='" + Model.o_T_GENM_FORMATO_AMBIENTAL.ID_FORMATO_AMBIENTAL + "' class='panel-collapse collapse in listapanel'>")
+
+        <div class="panel-body">
+            <div class="row">
+                <div class="col-sm-12 col-md-12">
+                    <div class="table-responsive">
+                        <table class="table table-striped table-bordered table-hover table-condensed" id="tblContenido">
+                            <tbody>
+                                @{
+                                    int count = 0;
+                                }
+
+
+                                @foreach (var item in Model.l_T_GENM_CONTENIDO_FORMATO.Where(p => p.ID_CONTENIDO_ORIGEN == 0).OrderBy(p => p.ORDEN).ToList())
+                                {
+
+                                    count = Model.l_T_GEND_CONTENIDO_FORMATO.Where(p => p.ID_CONTENIDO_ORIGEN == item.ID_CONTENIDO_FORMATO).Count();
+
+                                    @Html.Raw("<tr class='recorrerfila'>")
+
+                                    @Html.Raw("<td valign='midle' rowspan='" + count + "'>" + item.DESCRIPCION + "</td>")
+
+                                    foreach (var item2 in Model.l_T_GENM_CONTENIDO_FORMATO.Where(p => p.ID_CONTENIDO_ORIGEN == item.ID_CONTENIDO_FORMATO).OrderBy(p => p.ORDEN).ToList())
+                                    {
+                                        count = Model.l_T_GEND_CONTENIDO_FORMATO.Where(p => p.ID_CONTENIDO_FORMATO == item2.ID_CONTENIDO_FORMATO).Count();
+
+                                        @Html.Raw("<td valign='midle' rowspan='" + count + "'>" + item2.DESCRIPCION + "</td>")
+
+                                        foreach (var item3 in Model.l_T_GENM_CONTENIDO_FORMATO.Where(p => p.ID_CONTENIDO_ORIGEN == item2.ID_CONTENIDO_FORMATO).OrderBy(p => p.ORDEN).ToList())
+                                        {
+                                            @Html.Raw("<td>" + item3.DESCRIPCION + "</td>")
+
+                                            @Html.Raw("<td class='recorrer' identificador = '" + item3.ID_CONTENIDO_FORMATO + "' >")
+                                            @Html.Raw("<select name='ID_TIPO_IMPACTO_AMBIENTAL_" + item3.ID_CONTENIDO_FORMATO + "' id='ID_TIPO_IMPACTO_AMBIENTAL_" + item3.ID_CONTENIDO_FORMATO + "' data-identificador = '" + item3.ID_CONTENIDO_FORMATO + "'  class='form-control recorrertipo' >")
+                                            @Html.Raw("<option value=''></option>")
+                                            foreach (var objTipoImapcto in Model.l_T_MAE_TIPO_IMPACTO_AMBIENTAL)
+                                            {
+                                                if (objTipoImapcto.ID_TIPO_IMPACTO_AMBIENTAL == item3.ID_TIPO_IMPACTO_AMBIENTAL)
+                                                {                                                    
+                                                    @Html.Raw("<option value='" + objTipoImapcto.ID_TIPO_IMPACTO_AMBIENTAL + "' selected='selected'>" + objTipoImapcto.DESCRIPCION + "</option>")
+                                                }
+                                                else
+                                                {
+                                                    @Html.Raw("<option value='" + objTipoImapcto.ID_TIPO_IMPACTO_AMBIENTAL + "'>" + objTipoImapcto.DESCRIPCION + "</option>")
+                                                }
+
+                                            }
+                                            @Html.Raw("</select>")
+
+                                            @Html.Raw("</td>")
+
+                                            @Html.Raw("<td class='recorrer'>")
+                                            @Html.Raw("<select name='ID_GRADO_AMBIENTAL_" + item3.ID_CONTENIDO_FORMATO + "' id='ID_GRADO_AMBIENTAL_" + item3.ID_CONTENIDO_FORMATO + "' data-identificador = '" + item3.ID_CONTENIDO_FORMATO + "'  class='form-control recorrergrado' >")
+                                            @Html.Raw("<option value=''></option>")
+                                            foreach (var objGrado in Model.l_T_MAE_GRADO_AMBIENTAL)
+                                            {
+                                                if (objGrado.ID_GRADO_AMBIENTAL == item3.ID_GRADO_AMBIENTAL)
+                                                {
+                                                    @Html.Raw("<option value='" + objGrado.ID_GRADO_AMBIENTAL + "' selected='selected'>" + objGrado.DESCRIPCION + "</option>")
+                                                }
+                                                else
+                                                {
+                                                    @Html.Raw("<option value='" + objGrado.ID_GRADO_AMBIENTAL + "'>" + objGrado.DESCRIPCION + "</option>")
+                                                }
+
+                                            }
+                                            @Html.Raw("</select>")
+
+                                            @Html.Raw("</td>")
+
+                                            @Html.Raw("<td class='recorrer' style='display:none;'>")
+                                            @Html.Raw("<input type='text' name='" + item3.ID_CONTENIDO_FORMATO + "' data-ident='" + item3.ID_CONTENIDO_FORMATO + "' data-tipo='" + item3.ID_TIPO_IMPACTO_AMBIENTAL + "' data-grado='" + item3.ID_GRADO_AMBIENTAL +"' >")
+
+                                            @Html.Raw("</td>")
+
+
+                                            @Html.Raw("</tr>")
+                                        }
+                                    }
+
+
+
+                                }
+
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @Html.Raw("</div>")
+
+    </div>
+
+
+
+</div>
+
+<div class="row">
+    <div class="col-sm-12 col-md-12">
+        <div id="divErrorContenido" class="alert alert-warning alert-dismissible" style="display: none">
+            <strong>No se puede grabar</strong>
+            <ul id="ulListaErrorContenido"></ul>
+        </div>
+    </div>
+</div>

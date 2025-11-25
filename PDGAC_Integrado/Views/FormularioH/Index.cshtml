@@ -1,0 +1,225 @@
+﻿@using Entidades
+@model BEReporteParqueAereo
+
+
+@{
+    ViewBag.Title = "Index";
+}
+
+<script src="~/Content/Scripts/Base/FormularioH/js_Index.js"></script>
+
+<style>
+    .tableContent td {
+        padding: 3px;
+    }
+
+    .tr_hover:hover {
+        background: #E6E6E6;
+    }
+</style>
+
+<link href="~/Content/EstiloParqueAereo.css" rel="stylesheet" />
+
+<div class="row" style="padding-top:0px;">
+    <div class="contornoPA">
+
+        <div class="panel panel-primary">
+            <div class="panel-heading">
+                <h3 class="panel-title">
+                    <i class="fa fa-tasks fa"></i>&nbsp;
+                    Reporte de Parque Aéreo - Formatos OACI
+                </h3>
+            </div>
+            <div class="pannel panel-body">
+                <!--cabeceras-->
+                <div>
+                    <ul class="nav nav-tabs" id="tabReporte">
+                        <li class="active"><a data-target="#rpt1" data-toggle="tab">1.- Formulario H</a></li>
+                        @*<li><a data-target="#rpt2" data-toggle="tab">2.- Formulario H - Parte 2</a></li>*@
+                    </ul>
+                </div>
+
+                <!--detalles-->
+                <div class="tab-content">
+                    <div class="tab-pane active" id="rpt1">
+                        @using (Html.BeginForm("FormRpt1"))
+                        {
+                            <div class="form-horizontal">
+                                <fieldset class="dhhBorder">
+                                    <legend class="dhhBorder"><span class="text-primary">Filtros del Reporte</span></legend>
+
+                                    <p>Listado de tipos de aeronave segun fecha de Inscripcion sea menor o igual a la fecha Indicada  </p>
+                                    <div class="row col-md-12">
+                                        <div class="form-group">
+                                            <div class="row col-md-4">
+                                                <label class="control-label col-md-4">Situación:</label>
+                                                <div class="col-md-8">
+                                                    <select id="CmbSituacion" class="KCombo">
+                                                        <option value="0">TODOS</option>
+                                                        <option value="1">OPERATIVO</option>
+                                                        <option value="99">INOPERATIVO</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="row col-md-4">
+                                                <label class="control-label col-md-4">Año:</label>
+                                                <div class="col-md-8">
+                                                    @Html.DropDownListFor(model => model.T_Mae_Ano, new SelectList(Model.T_Mae_Ano, "DESCRIPCION", "DESCRIPCION"), "", new { @placeholder = "[SELECCIONE]", @id = "T_Mae_AnoRPT1" })
+                                                </div>
+                                            </div>
+                                            <div class="row col-md-4">
+                                                <label class="control-label col-md-4">Mes:</label>
+                                                <div class="col-md-8">
+                                                    @Html.DropDownListFor(model => model.T_Mae_Mes, new SelectList(Model.T_Mae_Mes, "XMES", "DESCRIPCION"), "", new { @placeholder = "[SELECCIONE]", @id = "T_Mae_Mes_RPT1" })
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-sm-12 col-md-12" style="padding-bottom:5px;">
+                                            <div id="divErrorReporte1" class="alert alert-warning alert-dismissible" style="display: none">
+                                                <strong>No se puede mostrar el reporte</strong>
+                                                <ul id="ulListaErrorReporte1"></ul>
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+
+                                    <div class="row col-md-12" align="center">
+                                        <button type="button" class="btn btn-primary btn-sm" name="btnMostrar" id="btnMostrarRpt1" value="btnMostrar">
+                                            <span class="glyphicon glyphicon-search"></span>&nbsp;Mostrar
+                                        </button>
+                                        <button type="button" class="btn btn-default btn-sm" name="btnLimpiar" id="btnLimpiarRpt1" value="Limpiar">
+                                            <span class="glyphicon glyphicon-refresh"></span>&nbsp;Limpiar
+                                        </button>
+                                        @*
+                                            <button type="button" class="btn btn-primary btn-sm" name="btnExportar" id="btnExportarRpt1" value="Exportar">
+                                                <span class="glyphicon glyphicon-export"></span>&nbsp;Exportar
+                                            </button>
+                                        *@
+
+                                        @*
+                                            <button type="button" class="btn btn-primary btn-sm" name="btnExportar" id="btnPrintPart1" value="Imprimir" data-url="@Url.Action("PrintReportPart1", "FormularioH", new {})">
+                                                <span class="glyphicon glyphicon-print"></span>&nbsp;Reporte 1
+                                            </button>
+                                            <button type="button" class="btn btn-primary btn-sm" name="btnExportar" id="btnPrintPart2" value="Imprimir" data-url="@Url.Action("PrintReportPart2", "FormularioH", new {})">
+                                                <span class="glyphicon glyphicon-print"></span>&nbsp;Reporte 2
+                                            </button>
+                                        *@
+                                        <div class="btn-group">
+                                            <button type="button" class="btn btn-primary btn-sm dropdown-toggle" data-toggle="dropdown">
+                                                <i class="glyphicon glyphicon-print"></i>&nbsp; REPORTE 1
+                                                <i class="caret"></i>
+                                            </button>
+                                            <ul class="dropdown-menu dropdown-menu-right">
+                                                <li class="UserAccountInfo" id="btnPrintPart1" data-url="@Url.Action("PrintReportPart1", "FormularioH", new {})">
+                                                    <a href="#">PDF</a>
+                                                </li>
+                                                <li id="btnPrintPart1O1">
+                                                    <a href="#">EXCEL</a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <div class="btn-group">
+                                            <button type="button" class="btn btn-primary btn-sm dropdown-toggle" data-toggle="dropdown">
+                                                <i class="glyphicon glyphicon-print"></i>&nbsp;REPORTE 2
+                                                <i class="caret"></i>
+                                            </button>
+                                            <ul class="dropdown-menu dropdown-menu-right">
+                                                <li class="UserAccountInfo" id="btnPrintPart2" data-url="@Url.Action("PrintReportPart2", "FormularioH", new {})">
+                                                    <a href="#">PDF</a>
+                                                </li>
+                                                <li id="btnPrintPart2O2">
+                                                    <a href="#">EXCEL</a>
+                                                </li>
+                                            </ul>
+                                        </div>
+
+                                    </div>
+
+                                </fieldset>
+
+                                <div class="row col-md-12">
+                                    <div align=center style="font-family: Arial Narrow;overflow:auto;height: 650px;padding:20px 0 0 0">
+                                        <div id="div_Report1"></div>
+                                    </div>
+                                </div>
+
+
+                            </div>
+                        }
+                    </div>
+                    @*
+                        <div class="tab-pane" id="rpt2">
+                            @using (Html.BeginForm("FormRpt1"))
+                            {
+                                <div class="form-horizontal">
+                                    <fieldset class="dhhBorder">
+                                        <legend class="dhhBorder"><span class="text-primary">Filtros del Reporte</span></legend>
+
+                                        <p>Listado de tipos de aeronave segun fecha de Inscripcion sea menor o igual a la fecha Indicada  <br>Tipo de Propulsion</p>
+                                        <div class="row col-md-12">
+                                            <div class="form-group">
+                                                <div class="row col-md-4">
+                                                    <label class="control-label col-md-4">Situación:</label>
+                                                    <div class="col-md-8">
+                                                        <select id="CmbSituacion2" class="KCombo">
+                                                            <option value="0">TODOS</option>
+                                                            <option value="1">OPERATIVO</option>
+                                                            <option value="99">INOPERATIVO</option>
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="row col-md-4">
+                                                    <label class="control-label col-md-4">Año:</label>
+                                                    <div class="col-md-8">
+                                                        @Html.DropDownListFor(model => model.T_Mae_Ano, new SelectList(Model.T_Mae_Ano, "DESCRIPCION", "DESCRIPCION"), "", new { @placeholder = "[SELECCIONE]", @id = "T_Mae_AnoRPT2" })
+                                                    </div>
+                                                </div>
+                                                <div class="row col-md-4">
+                                                    <label class="control-label col-md-4">Mes:</label>
+                                                    <div class="col-md-8">
+                                                        @Html.DropDownListFor(model => model.T_Mae_Mes, new SelectList(Model.T_Mae_Mes, "XMES", "DESCRIPCION"), "", new { @placeholder = "[SELECCIONE]", @id = "T_Mae_Mes_RPT2" })
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-sm-12 col-md-12" style="padding-bottom:5px;">
+                                                <div id="divErrorReporte2" class="alert alert-warning alert-dismissible" style="display: none">
+                                                    <strong>No se puede mostrar el reporte</strong>
+                                                    <ul id="ulListaErrorReporte2"></ul>
+                                                </div>
+                                            </div>
+
+                                        </div>
+
+
+                                        <div class="row col-md-12" align="center">
+                                            <button type="button" class="btn btn-primary btn-sm" name="btnExportar" id="btnPrintPart2" value="Imprimir" data-url="@Url.Action("PrintReportPart2", "FormularioH", new {})">
+                                                <span class="glyphicon glyphicon-print"></span>&nbsp;Imprimir
+                                            </button>
+                                        </div>
+
+                                    </fieldset>
+
+                                    <div class="row col-md-12">
+                                        <div align=center style="font-family: Arial Narrow;overflow:auto;height: 650px;padding:20px 0 0 0">
+                                            <div id="div_Report2"></div>
+                                        </div>
+                                    </div>
+
+
+                                </div>
+                            }
+                        </div>
+                    *@
+
+                </div>
+
+
+            </div>
+
+        </div>
+    </div>
+
+</div>

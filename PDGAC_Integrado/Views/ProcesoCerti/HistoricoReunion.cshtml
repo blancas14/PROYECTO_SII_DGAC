@@ -1,0 +1,250 @@
+﻿@using Entidades;
+@model Entidades.T_GEND_PROCESO_CERTIFICACION
+@{
+    ViewBag.Title = ".:Fase 1 - historial de Reuniones:.";
+}
+
+<style>
+    .tableContent td {
+        padding: 3px;
+    }
+</style>
+
+@Html.HiddenFor(model => model.XID_PERSONA_JURIDICA, new { id = "XID_PERSONA_JURIDICA" })
+@Html.HiddenFor(model => model.XID_CETIFICACION, new { id = "XID_CETIFICACION" })
+@Html.HiddenFor(model => model.XID_PROCESO_CERTIFICACION, new { id = "XID_PROCESO_CERTIFICACION" })
+
+<script src="~/Content/Scripts/Base/ProcesoCerti/js_HistorialReuniones.js"></script>
+
+<link href="~/Content/EstiloParqueAereo.css" rel="stylesheet" />
+
+<div class="row" style="padding-top:0px;">
+    <div class="contornoPA">
+
+        <div class="panel panel-primary">
+            <div class="panel-heading">
+                <i class="fa fa-tasks fa"></i>
+                <b>PROCESO DE CERTIFICACIÓN</b>
+            </div>
+            <div class="panel-body">
+                <form class="form-horizontal">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <button type="button"
+                                    class="btn btn-bitbucket btn-sm"
+                                    onclick="window.location.href = '@Url.Action("Index", "ProcesoCerti", new { })'">
+                                <span class="glyphicon glyphicon-backward"></span>&nbsp;<strong>REGRESAR</strong>
+                            </button>
+                            <button type="button" id="btnExportProceso" name="btnExportProceso"
+                                    data-url="@Url.Action("ExportarProceso", "ProcesoCerti", new { })"
+                                    class="btn btn-outline btn-success btn-sm">
+                                <span class="fa fa-file-excel-o"></span>&nbsp;<strong>EXPORTAR</strong>
+                            </button>
+                            @*
+                            <button type="button" id="btnViewTime" name="btnViewTime"
+                                    data-url="@Url.Action("LineaTiempoProceso", "ProcesoCerti", new { XID_CERTIDICACION = Model.XID_CETIFICACION })"
+                                    class="btn btn-default btn-sm">
+                                <span class="fa fa-clock-o"></span>&nbsp;<strong>TIEMPO</strong>
+                            </button>
+                            *@
+                        </div>
+
+                        <div class="col-sm-12 col-md-12">
+                            <div id="divErrorProceso" class="alert alert-warning alert-dismissible" style="display: none">
+                                <strong>No se puede grabar</strong>
+                                <ul id="ulListaErrorProceso"></ul>
+                            </div>
+                        </div>
+                    </div>
+                    <br>
+                    
+
+                    @*Datos de la Empresa y del Proceso*@
+                    <fieldset class="dhhBorder">
+
+                        <legend class="dhhBorder"><strong><span class="fa fa-address-book-o"></span>&nbsp;Datos Generales del Proceso :</strong></legend>
+                        
+                        <div class="form-horizontal">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <label class="control-label col-sm-2">RUC:</label>
+                                    <div class="col-sm-10">
+                                        <p class="form-control-static">
+                                            @Html.DisplayFor(model => model.RUC, new { })
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label class="control-label col-sm-4">Razón Social:</label>
+                                    <div class="col-sm-8">
+                                        <p class="form-control-static">
+                                            @Html.DisplayFor(model => model.RAZON_SOCIAL, new { })
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="control-label col-sm-4">Nombre Comercial:</label>
+                                    <div class="col-sm-8">
+                                        <p class="form-control-static">
+                                            @Html.DisplayFor(model => model.NOMBRE_COMERCIAL, new { })
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label class="control-label col-sm-4">Direccion Legal:</label>
+                                    <div class="col-sm-8">
+                                        <p class="form-control-static">
+                                            @Html.DisplayFor(model => model.DIRECCION, new { })
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="control-label col-sm-4">Direccion Alternativa:</label>
+                                    <div class="col-sm-8">
+                                        <p class="form-control-static">
+                                            @Html.DisplayFor(model => model.DIRECCION_ALTERNATIVA, new { })
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label class="control-label col-sm-4">Correo:</label>
+                                    <div class="col-sm-8">
+                                        <p class="form-control-static">
+                                            @Html.DisplayFor(model => model.EMAIL, new { })
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="control-label col-sm-4">Teléfono:</label>
+                                    <div class="col-sm-8">
+                                        <p class="form-control-static">
+                                            @Html.DisplayFor(model => model.TELEFONO1, new { }) <font color="red">/</font> @Html.DisplayFor(model => model.TELEFONO2, new { })
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <label class="control-label col-sm-2">Proceso / Habilitacion / RAP:</label>
+                                    <div class="col-sm-10">
+                                        <p class="form-control-static">
+                                            @Html.DisplayFor(model => model.DESC_GIRO, new { }) <font color="red"><strong>/</strong></font> @Html.DisplayFor(model => model.XHABILITACION, new { }) <font color="red"><strong>/</strong></font> @Html.DisplayFor(model => model.XRAP, new { })
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                            </div>
+                        </div>
+                        <br>
+                    </fieldset>
+                    <div class="row">
+
+                        <div class="col-md-6">
+                            <fieldset class="dhhBorder">
+                                <legend class="dhhBorder"><strong><span class="fa fa-user"></span>&nbsp;Contactos Responsables : </strong>
+                                    <span id="btnViewContactos" role="button" title="EDITAR LISTADO DE CONTACTOS" class="glyphicon glyphicon-edit btn-default btn btn-xs" data-url="@Url.Action("AsignaContacto", "ProcesoCerti", new { })"></span>
+                                </legend>
+
+                                <table class="tableContent" border="1" style="width:100%;">
+                                    <thead>
+                                        <tr style="background-color:lightgray">
+                                            <th style="text-align:center;" width="50%">NOMBRE</th>
+                                            <th style="text-align:center;" width="50%">CARGO</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var item1 in Model.l_GEND_CONTATO_PROCESO)
+                                        {
+                                            <tr>
+                                                <td>@item1.NOMBRE_CONTACTO</td>
+                                                <td>@item1.CARGO</td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </fieldset>
+                        </div>
+                        <div class="col-md-6">
+                            <fieldset class="dhhBorder">
+                                <legend class="dhhBorder"><strong><span class="fa fa-users"></span>&nbsp;Grupo de Inspectores Asignado :</strong>
+                                    <span id="btnViewInspectores" role="button" title="EDITAR LISTADO DE INSPECTORES" class="glyphicon glyphicon-edit  btn-default btn btn-xs" data-url="@Url.Action("AsignaInspector", "PreSolicitud", new { })"></span>
+                                </legend>
+                                <table class="tableContent" border="1" style="width:100%;">
+                                    <thead>
+                                        <tr style="background-color:lightgray">
+                                            <th style="text-align:center;" width="50%">NOMBRE</th>
+                                            <th style="text-align:center;" width="40%">COORDINACION</th>
+                                            <th style="text-align:center;" width="10%">JPC ?</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var item2 in Model.l_GEND_ASIG_INSPECTOR_CERTIF)
+                                        {
+                                            <tr>
+                                                <td>@item2.XNOMBRECOMPLETO</td>
+                                                <td>@item2.XDESCOORDINACION</td>
+                                                <td>@item2.STR_FLG_JPC</td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </fieldset>
+                        </div>
+                    </div>
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder"><strong><span class="fa fa-calendar"></span>&nbsp;Listado de Reuniones :</strong></legend>
+
+                        <div class="row">
+                            <div class="col-md-6">
+
+                                <button type="button"
+                                        class="btn btn-default btn-sm"
+                                        data-url="@Url.Action("NuevaActividad", "PreSolicitud", new { })"
+                                        name="btnUpdateActividad" id="btnUpdateActividad">
+                                    <span class="glyphicon glyphicon-eye-open"></span>&nbsp;VER ACTIVIDAD
+                                </button>&nbsp;&nbsp;
+                                <button type="button"
+                                        class="btn btn-bitbucket btn-sm"
+                                        data-url="@Url.Action("AdjuntarFile", "PreSolicitud", new { })"
+                                        name="btnAdjuntarDocumentos" id="btnAdjuntarDocumentos">
+                                    <span class="glyphicon glyphicon-paperclip"></span>&nbsp;VER RESPUESTA ACTIVIDADES
+                                </button>&nbsp;&nbsp;
+                                <button type="button"
+                                        class="btn btn-bitbucket btn-sm"
+                                        data-url="@Url.Action("HRespuestasXItem", "PreSolicitud", new { })"
+                                        name="btnAdjuntarDocumentosItems" id="btnAdjuntarDocumentosItems">
+                                    <span class="glyphicon glyphicon-paperclip"></span>&nbsp;VER RESPUESTA ITEMS
+                                </button>&nbsp;&nbsp;
+                            </div>
+                            <div class="col-md-6" style="text-align:right;">
+                                <label class="control-label  col-md-5">FASE DE CERTIFICACIÓN:</label>
+                                <div class="col-md-7 ">
+                                    <select id="cmbFase" class="kendoCombo">
+                                        @foreach (var item3 in Model.l_Orden_Fase)
+                                        {
+                                            <option value="@item3.XID_FASE_CERTIFICACION">@item3.DESCRIPCION</option>
+                                        }
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-12" style="padding-top:10px;">
+                                <div id="gridReuniones">
+                                </div>
+                            </div>
+                        </div>
+
+                    </fieldset>
+
+                </form>
+
+
+            </div>
+        </div>
+</div>
+</div>

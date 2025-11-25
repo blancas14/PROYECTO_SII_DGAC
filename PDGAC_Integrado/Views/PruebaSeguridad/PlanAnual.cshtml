@@ -1,0 +1,131 @@
+﻿@using Entidades
+@model Entidades.T_GENM_PLAN_ANUAL_PS
+
+<link href="~/Content/EstiloLicencia.css" rel="stylesheet" />
+<script src="~/Content/Scripts/Base/PruebaSeguridad/js_PlanAnual.js"></script>
+
+@Html.HiddenFor(model => model.XID_PLAN_PRUEBA_SEGURIDAD)
+@Html.HiddenFor(model => model.XID_ANO)
+@Html.HiddenFor(model => model.DESCRIPCION_ANO)
+
+<style>
+    .k-dropdown {
+        width: 100%;
+    }
+
+    .k-combobox {
+        width: 100%;
+    }
+    
+</style>
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <i class="fa fa-tasks fa"></i>
+        <b>PLAN ANUAL DE PRUEBAS DE SEGURIDAD @Html.ValueFor(model => model.DESCRIPCION_ANO) - </b> @Html.Label(UtilesWeb.VariablesWeb.oT_Genm_Usuario.DE_COORDINACION_TECNICA)
+    </div>
+
+    <div class="panel-body">
+        <div class="form-horizontal">
+            <div class="row">
+                <div class="col-sm-12">
+                    <button type="button" class="btn" id="btnRegresar">
+                        <span class="fa fa-hand-o-left"></span>&nbsp;&nbsp; REGRESAR
+                    </button>
+                </div>                
+            </div>
+            <p></p>
+            <fieldset class="dhhBorder">
+                <legend class="dhhBorder"><strong>Criterios de Busqueda</strong></legend>
+                <div class="row">
+                    <div class="col-sm-10">
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label" for="MATRICULA">Lugar:</label>
+                            <div class="col-sm-10">
+                                @Html.DropDownListFor(model => model.XID_CIUDAD, new SelectList(Model.l_T_Genm_Ciudad, "XCIUDAD", "DESCRIPCION"), "", new { @class = "form-control erasetext" })
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-2">
+                        <button id="btnBuscarPlanAnual" type="button" class="btn btn-primary"><i class="fa fa-search"></i> Buscar</button>
+                    </div>
+                </div>
+                <div class="row">
+                    
+                    <div class="col-sm-10">
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label" for="MATRICULA">Empresa:</label>
+                            <div class="col-sm-10">
+                                @Html.ListBoxFor(model => model.l_Idx_Empresa, new MultiSelectList(Enumerable.Empty<SelectListItem>(), "XPERSONAJURIDICA", "RAZON_SOCIAL"), new { @class = "form-control" })
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+            </fieldset>
+        </div>
+        <div class="form-horizontal">
+            <div class="row">
+                <div class="col-sm-12">
+                    <div id="divErrorPlanAnual" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>Error</strong>
+                        <ul id="ulListaErrorPlanAnual"></ul>
+                    </div>
+                </div>
+            </div>            
+        </div>
+
+        <div class="form-horizontal">
+            <div class="row">
+                <form id="FrmPlanVigilanciaAnual" style="display:none;">
+                    
+                    <div class="col-sm-3">
+                        <div class="form-group">
+                            <div class="col-sm-12">
+                                <button class="btn btn-primary"
+                                        type="button"
+                                        id="btnRegistrarPlanAnual"
+                                        data-url="@Url.Action("RegPlanAnual", "PruebaSeguridad")">
+                                    <span class="glyphicon glyphicon-pencil"></span>
+                                    Registrar Prueba
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label class="col-sm-4 control-label " for="Estado">Estado</label>
+                            <div class="col-sm-8">
+                                @Html.DropDownListFor(model => model.ID_ESTADO_PRUEBA_SEGURIDAD, new SelectList(Model.l_T_Mae_Estado_Prueba, "ID_ESTADO_PRUEBA_SEGURIDAD", "DESCRIPCION"), new { @class = "form-control erasetext" })
+                            </div>
+                        </div>                        
+                    </div>
+
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label class="col-sm-4 control-label " for="Inspector">Inspector</label>
+                            <div class="col-sm-8">
+                                @Html.DropDownListFor(model => model.ID_INSPECTOR, new SelectList(Model.l_T_Genm_Inspector, "ID_INSPECTOR", "XNOMBRECOMPLETO"), "", new { @class = "form-control erasetext" })
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <br /><br />
+                    <div id="HtmlWrap" class="col-sm-12 col-md-12">
+
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+            
+        
+    </div>
+</div>
+
+<div id="modalListaInspeccionesContenedor" class='modal fade in '>
+    <div id="seccionListaInspecciones">
+    </div>
+</div>

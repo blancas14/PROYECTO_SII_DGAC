@@ -1,0 +1,70 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades
+@model T_GENM_RAP
+
+<div class="modal-dialog modal-md">
+    <div class="modal-content">
+        <div class="modal-header modal-header-primary" style="cursor: pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title">Nuevo Rap</h4>
+        </div>
+
+        <div class="modal-body">
+            @using (Html.BeginForm("edit_rap"))
+            {
+                @Html.HiddenFor(model => model.ID_RAP)
+                
+                <div class="form-horizontal">
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder">Datos Generales</legend>
+
+                        <div class="row col-md-12">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.DESCRIPCION, new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    @Html.TextBoxFor(model => model.DESCRIPCION, new { @class = "form-control", placeholder = "Rap" })
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.DESCRIPCION_DETALLADA, new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    @Html.TextAreaFor(model => model.DESCRIPCION_DETALLADA, new { @class = "form-control", placeholder = "Descripción" })
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.ID_GIROS, new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    @Html.ListBoxFor(model => model.ID_GIROS, new MultiSelectList(Model.T_GENM_GIROS, "ID_GIRO", "DESCRIPCION"), new { @class = "form-control", @readonly = "readonly" })
+                                    <span class="help-block">Mantenga pulsado el botón Ctrl para seleccionar varias opciones.</span>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.FLG_ESTADO, new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    @Html.CheckBoxFor(model => model.FLG_ESTADO)
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            }
+            <div class="row form-horizontal">
+                <div class="col-md-12">
+                    <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaError"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button type="submit" class="btn btn-primary btn-md" onclick="SaveRap('#edit_rap')">Aceptar</button>
+                <button type="button" class="btn btn-default btn-md" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>

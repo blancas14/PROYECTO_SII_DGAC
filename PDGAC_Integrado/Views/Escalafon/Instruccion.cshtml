@@ -1,0 +1,625 @@
+﻿@using Entidades;
+@using UtilFactoria;
+@model Entidades.T_GENM_TRABAJADOR
+
+
+
+@{
+    ViewBag.Title = "Instruccion";
+}
+
+<link href="~/Content/EstiloParqueAereo.css" rel="stylesheet" />
+<script src="~/Content/Scripts/jquery.dataTables.min.js"></script>
+
+<link href="~/Content/css/jquery.dataTables.min.css" rel="stylesheet" />
+<link href="~/Content/css/responsive.dataTables.min.css" rel="stylesheet" />
+
+<style>
+    .icon-content {
+        width: 21px !important;
+    }
+
+    .tr_select {
+        background-color: #d3e0e9;
+    }
+</style>
+
+<div class="row" style="padding-top:0px;">
+    <div class="contornoPA">
+
+        <div class="panel panel-primary">
+            <div class="panel-heading">
+                <i class="fa fa-tasks fa"></i>
+                Registrar Datos de Instrucción - @ViewBag.NombrePersonal
+            </div>
+            <div class="panel-body">
+                <ul class="nav nav-tabs" id="tabs">
+                    <li id="tab1" >
+                        <a data-url="@Url.Action("General", "Escalafon", new { XID_PERSONA_NATURAL = Model.XID_PERSONA_NATURAL, XID_TRABAJADOR = Model.XID_TRABAJADOR })" data-toggle="tab" title="Datos Generales">
+                            <p class="list-group-item-text text-center">
+                                <strong>
+                                    <span class="visible-lg visible-md">General</span>
+                                    <span class="fa fa-user fa-x"></span>&nbsp;&nbsp;
+                                </strong>
+                            </p>
+                        </a>
+                    </li>
+                    <li id="tab1">
+                        <a data-url="@Url.Action("Laboral", "Escalafon", new { XID_PERSONA_NATURAL = Model.XID_PERSONA_NATURAL, XID_TRABAJADOR = Model.XID_TRABAJADOR })" data-toggle="tab" title="Datos Laborales">
+                            <p class="list-group-item-text text-center">
+                                <strong>
+                                    <span class="visible-lg visible-md">Laboral</span>
+                                    <span class="fa fa-user-circle-o fa-x"></span>&nbsp;&nbsp;
+                                </strong>
+                            </p>
+                        </a>
+                    </li>
+                    <li id="tab1">
+                        <a data-url="@Url.Action("Formacion", "Escalafon", new { XID_PERSONA_NATURAL = Model.XID_PERSONA_NATURAL, XID_TRABAJADOR = Model.XID_TRABAJADOR })" data-toggle="tab" title="Form. Laboral">
+                            <p class="list-group-item-text text-center">
+                                <strong>
+                                    <span class="visible-lg visible-md">Form. Laboral</span>
+                                    <span class="fa fa-tasks fa-x"></span>&nbsp;&nbsp;
+                                </strong>
+                            </p>
+                        </a>
+                    </li>
+                    <li id="tab1">
+                        <a data-url="@Url.Action("Academica", "Escalafon", new { XID_PERSONA_NATURAL = Model.XID_PERSONA_NATURAL, XID_TRABAJADOR = Model.XID_TRABAJADOR })" data-toggle="tab" title="Form. Académica">
+                            <p class="list-group-item-text text-center">
+                                <strong>
+                                    <span class="visible-lg visible-md">Form. Académica</span>
+                                    <span class="fa fa-id-card-o fa-x"></span>&nbsp;&nbsp;
+                                </strong>
+                            </p>
+                        </a>
+                    </li>
+                    <li id="tab1" class="active">
+                        <a data-url="@Url.Action("Instruccion", "Escalafon", new { XID_PERSONA_NATURAL = Model.XID_PERSONA_NATURAL, XID_TRABAJADOR = Model.XID_TRABAJADOR })" data-toggle="tab" title="Especializaciones Seminarios y Talleres">
+                            <p class="list-group-item-text text-center">
+                                <strong>
+                                    <span class="visible-lg visible-md">Instrucción</span>
+                                    <span class="fa fa-mortar-board fa-x"></span>&nbsp;&nbsp;
+                                </strong>
+                            </p>
+                        </a>
+                    </li>
+                    <li id="tab1">
+                        <a data-url="@Url.Action("Informatica", "Escalafon", new { XID_PERSONA_NATURAL = Model.XID_PERSONA_NATURAL, XID_TRABAJADOR = Model.XID_TRABAJADOR })" data-toggle="tab" title="Informática e Idiomas">
+                            <p class="list-group-item-text text-center">
+                                <strong>
+                                    <span class="visible-lg visible-md">Informática e Idiomas</span>
+                                    <span class="fa fa-windows fa-x"></span>&nbsp;<span class="fa fa-language fa-x"></span>&nbsp;&nbsp;
+                                </strong>
+                            </p>
+                        </a>
+                    </li>
+                    <li id="tab1">
+                        <a data-url="@Url.Action("Familia", "Escalafon", new { XID_PERSONA_NATURAL = Model.XID_PERSONA_NATURAL, XID_TRABAJADOR = Model.XID_TRABAJADOR })" data-toggle="tab" title="Familia">
+                            <p class="list-group-item-text text-center">
+                                <strong>
+                                    <span class="visible-lg visible-md">Familia</span>
+                                    <span class="fa fa-users fa-x"></span>&nbsp;&nbsp;
+                                </strong>
+                            </p>
+                        </a>
+                    </li>
+                    @*<li id="tab1">
+                        <a data-url="@Url.Action("Otros", "Escalafon", new { XID_PERSONA_NATURAL = Model.XID_PERSONA_NATURAL, XID_TRABAJADOR = Model.XID_TRABAJADOR })" d data-toggle="tab" title="Otros Datos">
+                            <p class="list-group-item-text text-center">
+                                <strong>
+                                    <span class="visible-lg visible-md">Otros Datos</span>
+                                    <span class="fa fa-folder-open-o fa-x"></span>&nbsp;&nbsp;
+                                </strong>
+                            </p>
+                        </a>
+                    </li>
+                    <li id="tab1">
+                        <a data-url="@Url.Action("Proyectos", "Escalafon", new { XID_PERSONA_NATURAL = Model.XID_PERSONA_NATURAL, XID_TRABAJADOR = Model.XID_TRABAJADOR })" d data-toggle="tab" title="Proyectos">
+                            <p class="list-group-item-text text-center">
+                                <strong>
+                                    <span class="visible-lg visible-md">Proyectos</span>
+                                    <span class="fa fa-tags fa-x"></span>&nbsp;&nbsp;
+                                </strong>
+                            </p>
+                        </a>
+                    </li>*@
+                </ul>
+                <div class="row margin-top-md">
+                    <br>
+                    <div class="col-md-12">
+                        <div class="form-horizontal">
+                            <fieldset class="dhhBorder">
+                                <legend class="dhhBorder">Especializaciones</legend>
+
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <ul class="nav nav-tabs">
+                                            <li role="presentation" class="active"><a href="#ESPECIALIZACION_PERSONAL" role="tab" data-toggle="tab">1.- Especialización Personal</a></li>
+                                            @if (ViewBag.FLG_INSPECTOR)
+                                            {
+                                                <li role="presentation"><a href="#ESPECIALIZACION_DGAC" role="tab" data-toggle="tab">2.- Especialización DGAC</a></li>
+                                            }
+                                        </ul>
+
+                                        <div class="tab-content">
+                                            <div role="tabpanel" class="tab-pane active" id="ESPECIALIZACION_PERSONAL">
+                                                <div class="btn-group margin-bottom-sm">
+                                                    <button data-url="@Url.Action("Especializacion", "Escalafon", new { XID_TRABAJADOR = Model.XID_TRABAJADOR, XID_TIPO_CONOCIMIENTO = (int)EnumTipoConocimiento.ESPECIALIZACIONES })" type="button" class="btn btn-ms btn-primary modalMTC"><i class="fa fa-plus"></i> Agregar Especialización</button>
+                                                </div>
+                                                <div class="row">
+                                                    <p></p>
+                                                    <div class="col-md-12 table-responsive">
+                                                        <table class="table table-bordered table-condensed table-hover display compact" id="gridKnowEspec">
+                                                            <thead>
+                                                                <tr >
+                                                                    <th class="icon-content"><span class="fa fa-file-pdf-o fa-x" title="CONSTANCIA"></span></th>
+                                                                    <th>Fecha de Inicio</th>
+                                                                    <th>Fecha Fin</th>
+                                                                    <th>Especialidad</th>
+                                                                    <th>Institución</th>
+                                                                    <th class="icon-content"></th>
+                                                                    <th class="icon-content"></th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody>
+                                                                @if (Model.l_GENM_TRABAJADOR_CONOCIMIENTO.Where(p => p.ID_TIPO_CONOCIMIENTO == (int)EnumTipoConocimiento.ESPECIALIZACIONES).Count() > 0)
+                                                                {
+                                                                    foreach (var item_Know_Espec in Model.l_GENM_TRABAJADOR_CONOCIMIENTO.Where(p => p.ID_TIPO_CONOCIMIENTO == (int)EnumTipoConocimiento.ESPECIALIZACIONES))
+                                                                    {
+                                                                        <tr>
+                                                                            @if (item_Know_Espec.ID_TRABAJADOR_FILE_CONOCIMIENT > 0)
+                                                                            {
+                                                                                <td><a role="button" class="btn btn-primary btn-ms" target="_blank" href="@Url.Action("DownloadKnow", "Escalafon", new { XID_TRABAJADOR_FILE_KNOW = item_Know_Espec.XID_TRABAJADOR_FILE_CONOCIMIENT })"><span class="fa fa-download"></span></a></td>
+                                                                            }
+                                                                            else
+                                                                            {
+                                                                                <td></td>
+                                                                            }
+                                                                            <td>@item_Know_Espec.FECHA_INICIO</td>
+                                                                            <td>@item_Know_Espec.FECHA_FIN</td>
+                                                                            <td>@item_Know_Espec.NOMBRE_CARRERA</td>
+                                                                            <td>@item_Know_Espec.ENTIDAD_CONOCIMIENTO</td>
+                                                                            <td>
+                                                                                <span class="fa fa-trash btn btn-danger btn-ms btnRemoveConocimiento" data-url="@Url.Action("RemoveConocimiento", "Escalafon", new { XID_TRABAJADOR_CONOCIMIENTO = item_Know_Espec.XID_TRABAJADOR_CONOCIMIENTO })" role="button" title="ELIMINAR REGISTRO"></span>
+                                                                            </td>
+                                                                            <td>
+                                                                                <span class="fa fa-pencil btn btn-primary btn-ms modalMTC" data-url="@Url.Action("Especializacion", "Escalafon", new { XID_TRABAJADOR = Model.XID_TRABAJADOR, XID_TRABAJADOR_CONOCIMIENTO = item_Know_Espec.XID_TRABAJADOR_CONOCIMIENTO })" role="button" title="EDITAR REGISTRO"></span>
+                                                                            </td>
+                                                                        </tr>
+                                                                    }
+                                                                }
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            @if (ViewBag.FLG_INSPECTOR)
+                                            {
+                                                <div role="tabpanel" class="tab-pane" id="ESPECIALIZACION_DGAC">
+
+                                                    <div class="row form-horizontal">
+                                                        <div class="col-md-12">
+                                                            <p>
+                                                                <a class="btn btn-primary" data-toggle="collapse" href="#collapseExample" role="button" aria-expanded="false" aria-controls="collapseExample">
+                                                                    <span class="fa fa-eye"></span> &nbsp; Ver Leyenda
+                                                                </a>
+                                                            </p>
+                                                            <div class="collapse panel panel-body" id="collapseExample">
+                                                                <div class="card card-body">
+                                                                    <p><span style="background-color:#d3e0e9;">[Nombre Categoria / Especialidad]</span>  : Categoria / Especialidad Obligatoria </p>
+                                                                    <p><span class="fa fa-tachometer"></span>&nbsp;<span class="badge" style="background-color:#95cd95">&nbsp;&nbsp;</span> : Categoria / Especialidad Conforme</p>
+                                                                    @{var num_meses = ((int)EnumNotificacionCurso.PLAZO_NOTIFICACION).ToString();}
+                                                                    <p><span class="fa fa-tachometer"></span>&nbsp;<span class="badge" style="background-color:#ee9851">&nbsp;&nbsp;</span> : Categoria / Especialidad próxima a vencer (dentro de @num_meses meses)</p>
+                                                                    <p><span class="fa fa-tachometer"></span>&nbsp;<span class="badge" style="background-color:#ec3f51">&nbsp;&nbsp;</span> : Categoria / Especialidad Vencida</p>
+
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="row form-horizontal">
+                                                        <div class="col-md-12">
+                                                            <div class="panel">
+                                                                <div class="panel-heading">
+                                                                    <h3 class="panel-title"><i class="fa fa-graduation-cap"></i> <b>Especialización : </b>&nbsp;(<b><span class="text-primary">@ViewBag.Especialidad</span></b>)</h3>
+                                                                </div>
+                                                                <div id="div_GridEspec"></div>
+                                                                <div class="panel-footer">
+                                                                    <button type="button" class="btn btn-default btn-xs" id="btnRepeatEspec"><i class="fa fa-refresh"></i> Recargar Registros </button>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            }
+                                        </div>
+
+                                    </div>
+                                </div>
+
+
+                                
+                            </fieldset>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="form-horizontal">
+                            <fieldset class="dhhBorder">
+                                <legend class="dhhBorder">Seminarios y Talleres</legend>
+                                <div class="btn-group margin-bottom-sm">
+                                    <button data-url="@Url.Action("Seminario", "Escalafon", new { XID_TRABAJADOR = Model.XID_TRABAJADOR, XID_TIPO_CONOCIMIENTO = (int)EnumTipoConocimiento.SEMINARIOS_TALLERES })" type="button" class="btn btn-ms btn-primary modalMTC"><i class="fa fa-plus"></i> Agregar Seminario</button>
+                                </div>
+                                <div class="row">
+                                    <p></p>
+                                    <div class="col-md-12 table-responsive">
+                                        <table class="table table-bordered table-condensed table-hover display compact" id="gridSeminario">
+                                            <thead>
+                                                <tr>
+                                                    <th class="icon-content"><span class="fa fa-file-pdf-o fa-x" title="CONSTANCIA"></span></th>
+                                                    <th>Modalidad</th>
+                                                    <th>Institución</th>
+                                                    <th>Nombre del Evento</th>
+                                                    <th>Fec Inicio</th>
+                                                    <th>Fecha Final</th>
+                                                    <th class="icon-content"></th>
+                                                    <th class="icon-content"></th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                @if (Model.l_GENM_TRABAJADOR_CONOCIMIENTO.Where(p => p.ID_TIPO_CONOCIMIENTO == (int)EnumTipoConocimiento.SEMINARIOS_TALLERES).Count() > 0)
+                                                {
+                                                    foreach (var item_Know_Seminario in Model.l_GENM_TRABAJADOR_CONOCIMIENTO.Where(p => p.ID_TIPO_CONOCIMIENTO == (int)EnumTipoConocimiento.SEMINARIOS_TALLERES))
+                                                    {
+                                                        <tr>
+                                                            @if (item_Know_Seminario.ID_TRABAJADOR_FILE_CONOCIMIENT > 0)
+                                                            {
+                                                                <td><a role="button" class="btn btn-primary btn-ms" target="_blank" href="@Url.Action("DownloadKnow", "Escalafon", new { XID_TRABAJADOR_FILE_KNOW = item_Know_Seminario.XID_TRABAJADOR_FILE_CONOCIMIENT })"><span class="fa fa-download"></span></a></td>
+                                                            }
+                                                            else
+                                                            {
+                                                                <td></td>
+                                                            }
+                                                            <td>@item_Know_Seminario.DESC_TIPO_PARTICIPACION</td>
+                                                            <td>@item_Know_Seminario.ENTIDAD_CONOCIMIENTO</td>
+                                                            <td>@item_Know_Seminario.NOMBRE_CARRERA</td>
+                                                            <td>@item_Know_Seminario.FECHA_INICIO</td>
+                                                            <td>@item_Know_Seminario.FECHA_FIN</td>
+                                                            <td>
+                                                                <span class="fa fa-trash btn btn-danger btn-ms btnRemoveConocimiento" data-url="@Url.Action("RemoveConocimiento", "Escalafon", new { XID_TRABAJADOR_CONOCIMIENTO = item_Know_Seminario.XID_TRABAJADOR_CONOCIMIENTO })" role="button" title="ELIMINAR REGISTRO"></span>
+                                                            </td>
+                                                            <td>
+                                                                <span class="fa fa-pencil btn btn-primary btn-ms modalMTC" data-url="@Url.Action("Seminario", "Escalafon", new { XID_TRABAJADOR = Model.XID_TRABAJADOR, XID_TRABAJADOR_CONOCIMIENTO = item_Know_Seminario.XID_TRABAJADOR_CONOCIMIENTO })" role="button" title="EDITAR REGISTRO"></span>
+                                                            </td>
+                                                        </tr>
+                                                    }
+                                                }
+                                            </tbody>
+
+                                        </table>
+                                    </div>
+                                </div>
+                                
+                            </fieldset>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="form-horizontal">
+                            <fieldset class="dhhBorder">
+                                <legend class="dhhBorder">Publicaciones</legend>
+                                <div class="btn-group margin-bottom-sm">
+                                    <button data-url="@Url.Action("Publicacion", "Escalafon", new { XID_TRABAJADOR = Model.XID_TRABAJADOR, XID_TIPO_CONOCIMIENTO = (int)EnumTipoConocimiento.PUBLICACIONES })" type="button" class="btn btn-ms btn-primary modalMTC"><i class="fa fa-plus"></i> Agregar Seminario</button>
+                                </div>
+                                <div class="row">
+                                    <p><br /></p>
+                                    <div class="col-md-12 table-responsive">
+                                        <table class="table table-bordered table-condensed table-hover display compact" id="gridPublicacion">
+                                            <thead>
+                                                <tr>
+                                                    <th class="icon-content"><span class="fa fa-file-pdf-o fa-x" title="CONSTANCIA"></span></th>
+                                                    <th>Título</th>
+                                                    <th>Fecha</th>
+                                                    <th>Medio de Publicación</th>
+                                                    <th>Registro</th>
+                                                    <th class="icon-content"></th>
+                                                    <th class="icon-content"></th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                @if (Model.l_GENM_TRABAJADOR_CONOCIMIENTO.Where(p => p.ID_TIPO_CONOCIMIENTO == (int)EnumTipoConocimiento.PUBLICACIONES).Count() > 0)
+                                                {
+                                                    foreach (var item_Know_Publicacion in Model.l_GENM_TRABAJADOR_CONOCIMIENTO.Where(p => p.ID_TIPO_CONOCIMIENTO == (int)EnumTipoConocimiento.PUBLICACIONES))
+                                                    {
+                                                        <tr>
+                                                            @if (item_Know_Publicacion.ID_TRABAJADOR_FILE_CONOCIMIENT > 0)
+                                                            {
+                                                                <td><a role="button" class="btn btn-primary btn-ms" target="_blank" href="@Url.Action("DownloadKnow", "Escalafon", new { XID_TRABAJADOR_FILE_KNOW = item_Know_Publicacion.XID_TRABAJADOR_FILE_CONOCIMIENT })"><span class="fa fa-download"></span></a></td>
+                                                            }
+                                                            else
+                                                            {
+                                                                <td></td>
+                                                            }
+                                                            <td>@item_Know_Publicacion.NOMBRE_CARRERA</td>
+                                                            <td>@item_Know_Publicacion.FECHA_INICIO</td>
+                                                            <td>@item_Know_Publicacion.DESC_MODALIDAD</td>
+                                                            <td>@item_Know_Publicacion.REG_TITULO</td>
+                                                            <td>
+                                                                <span class="fa fa-trash btn btn-danger btn-ms btnRemoveConocimiento" data-url="@Url.Action("RemoveConocimiento", "Escalafon", new { XID_TRABAJADOR_CONOCIMIENTO = item_Know_Publicacion.XID_TRABAJADOR_CONOCIMIENTO })" role="button" title="ELIMINAR REGISTRO"></span>
+                                                            </td>
+                                                            <td>
+                                                                <span class="fa fa-pencil btn btn-primary btn-ms modalMTC" data-url="@Url.Action("Publicacion", "Escalafon", new { XID_TRABAJADOR = Model.XID_TRABAJADOR, XID_TRABAJADOR_CONOCIMIENTO = item_Know_Publicacion.XID_TRABAJADOR_CONOCIMIENTO })" role="button" title="EDITAR REGISTRO"></span>
+                                                            </td>
+                                                        </tr>
+                                                    }
+                                                }
+                                            </tbody>
+
+                                        </table>
+                                    </div>
+                                </div>
+                                
+                            </fieldset>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12 col-md-12">
+                        <div id="divErrorKnow" class="alert alert-warning alert-dismissible" style="display: none">
+                            <strong>No se puede grabar</strong>
+                            <ul id="ulListaErrorKnow"></ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        @*<button type="button" class="btn btn-md btn-primary pull-right">
+                            <span class="fa fa-check"></span>&nbsp;&nbsp; GUARDAR
+                        </button>*@
+                        <button type="button" onclick="window.location.href='/Escalafon/Index'" class="btn btn-md btn-default pull-left">
+                            <span class="fa fa-hand-o-left"></span>&nbsp;&nbsp;CERRAR
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+    <script>
+
+        /*INICIO GRID ESPECIALIZACION*/
+        var total = 0;
+        var total_Espec = 0;
+        var ajaxGrid_Espec = function () {
+            var initialize = function () {
+                var container = $("#div_GridEspec").html("<div></div>");
+                var grid = $("div", container);
+
+                var columnOptions = [
+                    { field: "XID_DPROGRAMA_ESPECIALIDAD", hidden: true },
+                    { field: "NOMBRE_ESPECIALIDAD", width: "280px", title: "Especialidad" },
+                    { field: "FRECUENCIA", width: "70px", title: "Frec. <br> (Meses)", template: '<div class="text-center">#:FRECUENCIA #</div>' },
+                    { field: "FLG_REQUISITO", title: "Requisito", width: "70px", template: '# if (FLG_REQUISITO == true) {# <div class="text-center text-primary"><b>SI</b></div> # } else {# <div class="text-center">NO</div> #} #' },
+                    { field: "ID_CAPACITACION_PERSONAL", hidden: true },
+                    {
+                        field: "XID_CAPACITACION_PERSONAL",
+                        title: "<span role='button' class='fa fa-graduation-cap' title='Ultima capacitación' ></span>",
+                        width: "40px",
+                        template: "<div align=center> " +
+                                    "# if (ID_CAPACITACION_PERSONAL > 0) {#" +
+                                    "<a class='btn btn-primary btn-xs k-grid-LastCap' data-toggle='tooltip' data-placement='bottom' title='Ver su última Capacitación'><span class='fa fa-search'></span></a>" +
+                                    "# } #" +
+                                    "</div>",
+                    },
+                    {
+                        field: "SEMAFORO", width: "40px", title: "<span role='button' class='fa fa-tachometer' title='Condición' ></span>",
+                        template: "<div align=center> " +
+                                  '<span class="badge" style="background-color:#:SEMAFORO #">&nbsp;&nbsp;</span>' +
+                                  "</div>",
+                    },
+                    { field: "STR_FEC_CAPACITACION", width: "85px", title: "Ultima <br>capacitacion", template: '<div class="text-center">#:STR_FEC_CAPACITACION #</div>' },
+                    { field: "STR_FEC_VIGENCIA_CAPACITACION", width: "85px", title: "Vigencia", template: '<div class="text-center">#:STR_FEC_VIGENCIA_CAPACITACION #</div>' }
+
+
+
+                ];
+
+                var gridOptions = {
+                    dataSource: {
+                        transport: {
+                            read: {
+                                url: "/ProgramaCapacitacion/ViewProgramaEspecialización",
+                                type: "GET",
+                                data: function () {
+                                    return {
+                                        XID_TRABAJADOR: '@Model.XID_TRABAJADOR'
+                                    };
+                                }
+                            }
+                        },
+                        schema: {
+                            data: "DATA",
+                            total: "TOTAL"
+                        },
+                        requestStart: function () {
+                            if (!total) kendo.ui.progress(grid, true);
+                        },
+                        requestEnd: function () {
+                            if (!total) kendo.ui.progress(grid, false);
+                        },
+                        serverPaging: true
+                    },
+                    dataBound: function (e) {
+                        var items = this._data;
+                        var tableRows = $(this.table).find("tr");
+                        tableRows.each(function (index) {
+                            var row = $(this);
+                            var Item = items[index];
+                            if (Item.FLG_REQUISITO) {
+                                row.addClass("tr_select");
+                            }
+                        });
+                    },
+                    columns: columnOptions
+
+                };
+
+                grid.kendoGrid(gridOptions);
+            };
+
+            var refresh = function () {
+                var grid = $("#div_GridEspec>div");
+
+                if (grid.length < 1) {
+                    return;
+                }
+
+                var records = grid.data("kendoGrid").dataSource;
+
+                total_Espec = records.total();
+
+                records.page(1);
+            };
+
+            return {
+                Initialize: initialize,
+                Refresh: refresh
+            }
+        }();
+
+
+        /*FIN ESPECIALIZACION*/
+
+        
+
+        $(function (e) {
+            $("#tabs a").on("click", function (e) {
+                e.preventDefault();
+                var url = $(this).attr('data-url');
+                $(location).attr("href", url);
+                @*
+            $.ajax({
+                url: $(this).attr('href'),
+                beforeSend: function () {
+                    bloquoteObject();
+                },
+                success: function (data) {
+                    desbloqObject();
+                    $(".seccionModal").html(data);
+                    $(".contenedor").modal('show');
+                }
+            });
+            *@
+            });
+
+            $('#gridKnowEspec').css("width", "100%").DataTable({
+                lengthMenu: [[5, 10, 20], ["5 en 5", "10 en 10", "20 en 20"]],
+            });
+            $('#gridSeminario').css("width", "100%").DataTable({
+                lengthMenu: [[5, 10, 20], ["5 en 5", "10 en 10", "20 en 20"]],
+            });
+            $('#gridPublicacion').css("width", "100%").DataTable({
+                lengthMenu: [[5, 10, 20], ["5 en 5", "10 en 10", "20 en 20"]],
+            });
+            
+
+            $(".btnRemoveConocimiento").click(function () {
+                var _url = $(this).attr("data-url");
+                bootbox.confirm("¿Estas seguro de eliminar el registro?", function (result) {
+                    if (result) {
+
+                        $.ajax({
+                            datatype: 'json',
+                            contentType: "application/json",
+                            url: _url,
+                            type: 'POST',
+                            beforeSend: function () {
+                                bloquoteObject();
+                            },
+                            success: function (data) {
+
+                                console.log(data);
+                                if (!data.rpta) {
+                                    errorAddModelo("divErrorKnow", "ulListaErrorKnow", data.errores);
+                                } else {
+
+                                    $("#contenedor").modal('hide');
+                                    location.reload();
+
+                                }
+
+                                desbloqObject();
+
+                            }
+                        }).fail(function (jqxhr, textStatus, error) {
+                            var err = textStatus + ', ' + error;
+                            console.log("Request Failed: " + err);
+                            desbloqObject();
+                        });
+
+                    }
+                });
+            });
+
+            ajaxGrid_Espec.Initialize();
+            var gridProgEspec = $("#div_GridEspec>div").data("kendoGrid");
+
+            gridProgEspec.table.on("click", ".k-grid-LastCap", function (e) {
+                e.preventDefault();
+                var row = $(this).closest("tr");
+                var grid = $("#div_GridEspec>div").data("kendoGrid");
+                var selectedItem = grid.dataItem(row);
+
+                if (selectedItem != null) {
+                    var url = '/ProgramaCapacitacion/DetalleCurso?XID_CAPACITACION_PERSONAL=' + selectedItem.XID_CAPACITACION_PERSONAL;
+                    var divModal = $(this).attr('data-div');
+                    var divContenedor = $(this).attr('data-contenedor');
+
+                    var seccionModal = ".seccionModal";
+                    var seccionContenedor = ".contenedor";
+
+                    if (divModal) {
+                        seccionModal = "#" + divModal;
+                    }
+
+                    if (divContenedor) {
+                        seccionContenedor = "#" + divContenedor;
+                    }
+
+                    $.ajax({
+                        url: url,
+                        beforeSend: function () {
+                            bloquoteObject();
+                        },
+                        success: function (data) {
+                            desbloqObject();
+                            $(seccionModal).html(data);
+                            $(seccionContenedor).modal('show');
+                        }
+                    });
+                }
+                else {
+                    bootbox.alert("Debe seleccionar un curso");
+                }
+
+            });
+
+            $("#btnRepeatEspec").on("click", function (e) {
+                e.preventDefault();
+
+                $.ajax({
+                    dataType: "json",
+                    url: "/ProgramaCapacitacion/TestConnection",
+                    success: function (data) {
+                        ajaxGrid_Espec.Refresh();
+                    }
+                });
+            });
+
+
+        });
+    </script>

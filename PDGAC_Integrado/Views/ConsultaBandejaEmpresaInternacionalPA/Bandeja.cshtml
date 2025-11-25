@@ -1,0 +1,313 @@
+﻿@using UtilFactoria
+@using Entidades
+@model IEnumerable<Entidades.T_GENM_BANDEJA>
+@using System.Web.Mvc
+@{
+    ViewBag.Title = "Index";
+}
+<style>
+    .k-dropdown {
+        width: 100%;
+    }
+</style>
+<div class="col-lg-12">
+    <div class="panel panel-primary">
+        <div class="panel-heading">
+            <i class="fa fa-tasks fa"></i>
+            Consulta de Aeronaves Internacionales
+        </div>
+
+        <div class="panel-body">
+
+            <fieldset class="dhhBorder">
+                <legend class="dhhBorder"><strong>Criterios de Búsqueda</strong></legend>
+                <div class="row">
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+
+                            <div class="col-sm-3 col-md-3">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="N_MATRICULA">Razón Social</label>
+                                    <div class="col-xs-8">
+                                        @Html.DropDownList("filtro_Tipo_PersonaNatural", new SelectList(ViewBag.ListaPersonaJuridica, "XPERSONAJURIDICA", "RAZON_SOCIAL"), "[SELECCIONE]", new { id = "filtro_Tipo_PersonaNatural", @class = "form-control input-sm selectpicker" })
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-3 col-md-3">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="N_MATRICULA">Nº Matricula</label>
+                                    <div class="col-xs-8">
+                                        @Html.TextBox("txtMatricula", "", new { @class = "form-control", data_valid = "" })
+                                    </div>
+                                </div>
+                            </div>
+
+
+
+                            <div class="col-sm-3 col-md-3">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="TIPO_AERONAVE">Tipo Aeronave</label>
+                                    <div class="col-xs-8">
+                                        @Html.DropDownList("filtro_Tipo_Aeronave", new SelectList(ViewBag.Listatipoaeronavepa, "XTIPOAERONAVEPA", "DESCRIPCION"), "[SELECCIONE]", new { id = "filtro_Tipo_Aeronave", @class = "form-control input-sm selectpicker" })
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-3 col-md-3">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="TIPO_SERVICIO">Estado Aeronave</label>
+                                    <div class="col-xs-8">
+                                        @Html.DropDownList("filtro_Estado_Aeronave", new SelectList(ViewBag.Listaestadoaeronave, "XESTADO_BANDEJA_INTER_PA", "DESCRIPCION"), "[SELECCIONE]", new { id = "filtro_Estado_Aeronave", @class = "form-control input-sm selectpicker" })
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button type="button"
+                                    class="btn btn-default btn-sm"
+                                    name="btnBuscar" value="btnBuscar" id="btnBuscarBandejaEmpresa">
+                                <span class="glyphicon glyphicon-search"></span>&nbsp;Buscar
+
+                            </button> &nbsp;&nbsp;
+                            <button id="btnLimpiarConsulEmpresa" type="button" class="btn btn-default btn-sm">Limpiar</button>&nbsp;&nbsp;&nbsp;&nbsp;
+                            <button type="button" id="addEditarAeronave" class="btn btn-primary btn-sm "
+                                    data-url="@Url.Action("RevisionAeronave", "AeronaveInternacional", new { })">
+                                Ver Registro
+                            </button>
+
+
+
+                        </div>
+                    </div>
+
+                </div>
+            </fieldset>
+            <div id="seccionDetalle">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div id="gridConsultaBandejaEmpresa">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <br />
+            <div class="panel-body">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder"><strong>Leyenda</strong></legend>
+                    <div class="row">
+
+                        <div class="col-sm-12 col-md-12">
+                            <div class="col-sm-3 col-md-3">
+                                <div class="form-group">
+                                    <div class="col-xs-2" style="background-color: lightseagreen; width: 40px; height: 30px"></div>
+                                    <label class="col-xs-6 control-label" style="font-size:17px">En Evaluación</label>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-3 col-md-3">
+                                <div class="form-group">
+
+                                    <div class="col-xs-2" style="background-color: crimson; width: 40px; height: 30px"></div>
+                                    <label class="col-xs-10 control-label" style="font-size:17px">Observado</label>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-3 col-md-3">
+                                <div class="form-group">
+
+                                    <div class="col-xs-2" style="background-color: dodgerblue; width: 40px; height: 30px"></div>
+                                    <label class="col-xs-10 control-label" style="font-size:17px">Aprobado</label>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<script>
+
+    $(document).ready(function () {
+        cargarGridConsultaBandejaEmpresa();
+    });
+
+    $("#filtro_Tipo_PersonaNatural").kendoDropDownList({
+        placeholder: "[SELECCIONE]",
+        dataTextField: "text",
+        dataValueField: "value",
+        filter: "contains",
+        change: function () {
+            var cmb = this;
+            // selectedIndex of -1 indicates custom value
+            if (cmb.selectedIndex < 0) {
+                cmb.value('');
+            }
+        },
+    });
+
+    var checkedIds = {};
+
+    //on click of the checkbox:
+    function selectRow() {
+        var checked = this.checked,
+        row = $(this).closest("tr"),
+        grid = $("#gridConsultaBandejaEmpresa").data("kendoGrid"),
+        dataItem = grid.dataItem(row);
+
+
+        if (checked) {
+            //-select the row
+            row.addClass("k-state-selected");
+            checkedIds[dataItem.id] = { "ID_AERONAVE_PA": dataItem.XAERONAVE_PA };
+
+        } else {
+            //-remove selection
+            delete checkedIds[dataItem.id];
+            row.removeClass("k-state-selected");
+        }
+    }
+
+    $("#btnBuscarBandejaEmpresa").click(function () {
+        cargarGridConsultaBandejaEmpresa();
+        //$('#gridConsultaBandejaEmpresa').data('kendoGrid').dataSource.read();
+        //$('#gridConsultaBandejaEmpresa').data('kendoGrid').refresh();
+    });
+
+    $("#btnLimpiarConsulEmpresa").click(function () {
+        $("#txtRazonSocial").val('');
+        $("#txtMatricula").val('');
+        $("#txtSerie").val('');
+        $("#filtro_Tipo_Aeronave").val('');
+        $("#filtro_Tipo_Servicio").val('');
+        $("#filtro_Estado_Aeronave").val('');
+
+
+        checkedIds = {};
+        $(".k-state-selected input[type=checkbox]").each(function () {
+            if (typeof this.checked != "undefined") {
+                if (this.checked) {
+                    this.checked = false;
+                }
+            }
+        });
+        $(".k-state-selected").removeClass("k-state-selected");
+
+        cargarGridConsultaBandejaEmpresa();
+    });
+
+    $("#addEditarAeronave").click(function () {
+        var grid = $("#gridConsultaBandejaEmpresa").data("kendoGrid");
+
+        var itemData = grid.dataItem(grid.select());
+        if (itemData != null) {
+
+            var url = $(this).attr('data-url') + '?Index=' + itemData.XAERONAVE_PA;
+            window.location = url;
+        }
+        else {
+            bootbox.alert("Seleccione un registro de la tabla");
+        }
+    });
+
+    function cargarGridConsultaBandejaEmpresa() {
+        bloquoteObject();
+        $("#gridConsultaBandejaEmpresa").html('');
+
+
+        var dataSource = new kendo.data.DataSource({
+            transport: {
+                read: {
+                    type: "POST",
+                    url: "/ConsultaBandejaEmpresaInternacionalPA/ListarConsultaBandeja",
+                    contentType: "application/json",
+                    dataType: 'json'
+                },
+                parameterMap: function (options, operation) {
+                    //string txtMatricula, string txtSerie, string XESTADO, int page = 0, int pageSize = 10
+                    return JSON.stringify({ RazonSocial: $("#filtro_Tipo_PersonaNatural").data("kendoDropDownList").value(), txtMatricula: $('#txtMatricula').val(), In_TipoAeronave: $('#filtro_Tipo_Aeronave').val(), txtSerie: "", XESTADO: $('#filtro_Estado_Aeronave').val(), page: options.page, pageSize: options.pageSize });
+                }
+            },
+            schema: {
+                data: "l_GENM_CONSULBANDEJAEMPRESA",
+                total: "pageSize",
+                type: 'json',
+                model: {
+                    fields: {
+                        XBANDEJA_INTER_PA: { type: "string" },
+                        XAERONAVE_PA: { type: "string" },
+                        RAZON_SOCIAL: { type: "string" },
+                        MATRICULA: { type: "string" },
+                        ESTADO_BANDEJA: { type: "string" },
+                        DESCRIPCION_TIPO_AERONAVE: { type: "string" },
+                        DESCRIPCION_SOLICITUD: { type: "string" },
+                        RAZON_SOCIAL: { type: "string" }
+                    }
+                }
+            },
+            pageSize: 10,
+            serverPaging: true,
+            serverFiltering: true,
+            serverSorting: true
+        });
+
+        var grid = $("#gridConsultaBandejaEmpresa").kendoGrid({
+            dataSource: dataSource,
+            scrollable: true,
+            pageable: true,
+            dataBound: function () {
+                $.unblockUI();
+
+                var count = grid.dataSource.total();
+                if (count == 0) {
+                    bootbox.alert("No se encontraron datos");
+                }
+            },
+            selectable: "multiple",
+            columns: [
+                {
+                    field: "MATRICULA",
+                    width: 90,
+                    title: "ID_BANDEJA",
+                    hidden: true
+                }, {
+                    field: "XAERONAVE_PA",
+                    width: 90,
+                    title: "ID_AERONAVE_PA",
+                    hidden: true
+                }, {
+                    field: "ESTADO_BANDEJA",
+                    title: "ESTADO ",
+                    flex: 1,
+                    hidden: true
+                }, {
+                    field: "",
+                    width: 150,
+                    title: "ESTADO",
+                    template: "# if (XESTADO_BANDEJA_INTER_PA == 1) {# <div style='background-color:lightseagreen'>&nbsp;</div> # } else if (XESTADO_BANDEJA_INTER_PA == 2) {# <div style='background-color:crimson'>&nbsp;</div> # } else if (XESTADO_BANDEJA_INTER_PA == 3) {# <div style='background-color:dodgerblue'>&nbsp;</div> # } #"
+                }, {
+                    field: "RAZON_SOCIAL",
+                    title: "RAZON_SOCIAL",
+                    flex: 1
+                }, {
+                    field: "MATRICULA",
+                    title: "MATRICULA",
+                    flex: 1
+                }, {
+                    field: "DESCRIPCION_TIPO_AERONAVE",
+                    title: "TIPO AERONAVE",
+                    flex: 1
+                }, {
+                    field: "DESCRIPCION_SOLICITUD",
+                    title: "TIPO DE SOLICITUD",
+                    flex: 1
+                }]
+        }).data("kendoGrid");
+
+    }
+</script>

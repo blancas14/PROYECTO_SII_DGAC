@@ -1,0 +1,223 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades;
+@model T_GEND_ACTIVIDAD_DS
+@{
+    ViewBag.Title = "Index";
+}
+
+<div class="modal-dialog modal-md">
+    <div class="modal-content">
+        <div class="modal-header modal-header-primary" style="cursor: pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title">Inspecciones del Plan de Vigilancia Programadas</h4>
+        </div>
+
+        <div class="modal-body">
+            @using (Html.BeginForm("formInspeccionesPlanVigiProgramadas"))
+            {
+                <div class="form-horizontal">
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder">Criterios de Búsqueda</legend>
+
+                        <input type="hidden" name="XID_PLAN_VIGILANCIA_DS" value="@Model.XID_PLAN_VIGILANCIA_DS">
+                        <input type="hidden" name="ID_MES" value="@Model.ID_MES">
+                        <input type="hidden" name="XID_ANO" value="@Model.XID_ANO">
+                        @*<input type="hidden" name="XID_PERSONA_JURIDICA" value="@Model.XID_PERSONA_JURIDICA">*@
+                        <input type="hidden" name="XID_AERODROMO" value="@Model.XID_AERODROMO">
+                        <input type="hidden" name="XID_HELIPUERTO" value="@Model.XID_HELIPUERTO">
+                        <input type="hidden" name="XID_GIROS" value="@Model.XID_GIROS">
+                        <input type="hidden" name="XID_HABILITACIONES" value="@Model.XID_HABILITACIONES">
+
+                        <div class="row col-md-12">
+                            @*
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.XID_GIRO, new { @class = "control-label col-md-4" })
+                                    <div class="col-md-8">
+                                        <select name="XID_GIRO" id="giroInspPlanVigiProg" class="form-control">
+                                            <option value="">[SELECCIONE]</option>
+                                            @foreach (var item in @Model.T_GENM_GIRO)
+                                            {
+                                                <option value="@item.XGIRO">@item.DESCRIPCION</option>
+                                            }
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    @Html.Label("Razon Social", new { @class = "control-label col-md-4" })
+                                    <div class="col-md-8">
+                                        <select name="XID_PERSONA_JURIDICA_AERO" id="personaJuridicaInspPlanVigiProg" class="form-control">
+                                            <option value="0">[SELECCIONE]</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            *@
+                            <div class="form-group">
+                                @Html.Label("Razon Social", new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    <select name="XID_PERSONA_JURIDICA_AERO" id="personaJuridicaInspPlanVigiProg" class="form-control">
+                                        <!--<option value="">[SELECCIONE]</option>-->
+                                        @foreach (var item in @Model.T_GENM_PERSONA_JURIDICAS)
+                                        {
+                                            <option value="@item.XPERSONAJURIDICA">@item.RAZON_SOCIAL</option>
+                                        }
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.XID_GIRO, new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    <select name="XID_GIRO" id="giroInspPlanVigiProg" class="form-control">
+                                        <option value="0">[SELECCIONE]</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                        </div>
+                    </fieldset>
+                </div>
+            }
+            <div>
+                <ul class="nav nav-tabs nav-justified" style="font-weight:700">
+                    <li role="presentation" class="active"><a href="#tabInspeccionesPlanVigiProgramadas" role="tab" data-toggle="tab">Inspecciones Programadas</a></li>
+                    <li role="presentation"><a href="#tabInspectorResponsable" role="tab" data-toggle="tab">Inspectores Responsables</a></li>
+                </ul>
+
+                <div class="tab-content">
+                    <div role="tabpanel" id="tabInspeccionesPlanVigiProgramadas" class="tab-pane fade in active">
+                        <div style="max-height:350px;overflow-y:auto;">
+                            <table class="table table-striped table-bordered table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Tipo Inspección/Auditoria</th>
+                                        <th>Planificado</th>
+                                        <th>Programado</th>
+                                        <th>Cumplido</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="procesando" id="dataInspeccionesPlanVigiProgramadas"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div role="tabpanel" id="tabInspectorResponsable" class="tab-pane fade in">
+                        <table class="table table-striped table-bordered table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Inspector</th>
+                                    <th>Tipo Inspector</th>
+                                    <th>Fecha Inicio</th>
+                                    <th>Fecha Fin</th>
+                                </tr>
+                            </thead>
+                            <tbody class="procesando" id="dataInspectorResponsable"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button type="button" class="btn btn-default btn-md" data-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(function () {
+        $("#giroInspPlanVigiProg").css("width", "100%").kendoComboBox({
+            dataTextField: "DESCRIPCION",
+            dataValueField: "XID_GIRO",
+            change: function (e) {
+                if (this.value() && this.value().trim().length > 0) {
+
+                    $.ajax({
+                        url: "@Url.Action("GetInspecCumpliProgramadasAirOpe")",
+                        data: $("#formInspeccionesPlanVigiProgramadas").serialize(),
+                    beforeSend: function () {
+                        $(".procesando").html('<tr style="font-weight:700; text-align:center"><td colspan="4">Procesando...</td></tr>');
+                    },
+                    success: function (data) {
+                        var rows = "";
+                        $.each(data.T_MAE_TIPO_INSPECCION, function (index, item) {
+                            rows += "<tr style='background-color:" + item.COLOR + "'>" +
+                                "<td>" + item.DESCRIPCION + "</td>" +
+                                "<td>" + item.T_PROGRAMADO + "</td>" +
+                                "<td>" + item.T_PLANIFICADO + "</td>" +
+                                "<td>" + item.T_CUMPLIDO + "</td>" +
+                                "</tr>";
+                        });
+                        $("#dataInspeccionesPlanVigiProgramadas").html(rows);
+
+                        var rows = "";
+                        $.each(data.T_GENM_INSPECTOR, function (index, item) {
+                            rows += "<tr>" +
+                                "<td>" + item.XNOMBRECOMPLETO + "</td>" +
+                                "<td>" + item.TIPO_INSPECTOR + "</td>" +
+                                "<td>" + moment(item.FECHA_INICIO).format('DD/MM/YYYY') + "</td>" +
+                                "<td>" + moment(item.FECHA_FIN).format('DD/MM/YYYY') + "</td>" +
+                                "</tr>";
+                        });
+                        $("#dataInspectorResponsable").html(rows);
+                    }
+                });
+
+                } else {
+                    $("#dataInspectorResponsable").html('');
+                    $("#dataInspeccionesPlanVigiProgramadas").html('');
+                }
+
+            }
+        });
+
+        $("#personaJuridicaInspPlanVigiProg").css("width", "100%").kendoComboBox({
+            dataTextField: "RAZON_SOCIAL",
+            dataValueField: "XPERSONAJURIDICA",
+            change: function (e) {
+                if (this.value() && this.value().trim().length > 0)
+                {
+                    var url = "@Url.Action("ComboPersonaJuridicaXGiroAirOpe")?XID_GIRO=@Model.XID_GIROS&XID_PERSONA_JURIDICA=" + this.value() + "&XID_AERODROMO=@Model.XID_AERODROMO" + "&XID_HELIPUERTO=@Model.XID_HELIPUERTO" + "&XID_HABILITACIONES=@Model.XID_HABILITACIONES";
+                    $.getJSON(url, function (data) {
+                        /*
+                        var options = [{
+                            XID_GIRO: "",
+                            DESCRIPCION: "[SELECCIONE]"
+                        }];
+                        */
+                        var options = [];
+
+                        //console.log(data.T_GENM_GIRO);
+                        $.each(data.T_GENM_GIRO, function (i, item) {
+                            options.push({
+                                XID_GIRO: item.XGIRO,
+                                DESCRIPCION: item.DESCRIPCION
+                            });
+                        });
+                        var select = $("#giroInspPlanVigiProg").data("kendoComboBox");
+                        select.setDataSource(options);
+                        select.value([]);
+                        select.select(0);
+                        select.trigger("change");
+                        //console.log(options);
+                    });
+
+                } else {
+                    var select = $("#giroInspPlanVigiProg").data("kendoComboBox");
+                    select.setDataSource([]);
+                    select.value([]);
+
+                    $("#dataInspectorResponsable").html('');
+                    $("#dataInspeccionesPlanVigiProgramadas").html('');
+                }
+
+
+            }
+        });
+
+        var pj_air_ope = $("#personaJuridicaInspPlanVigiProg").data("kendoComboBox");
+        pj_air_ope.trigger("change");
+
+    });
+</script>

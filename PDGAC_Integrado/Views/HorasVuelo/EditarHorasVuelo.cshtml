@@ -1,0 +1,290 @@
+﻿@using Entidades
+@model T_GENM_HORA
+
+<style>
+    .kNumericTextBox {
+        max-width: 100%;
+    }
+
+    #table-custom td {
+        min-width: 60px;
+        text-align: center;
+    }
+</style>
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header modal-header-primary">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title">Editar Horas de vuelo</h4>
+        </div>
+        <div class="modal-body">
+            @using (Html.BeginForm("EDITAR_HORAS"))
+            {
+                @Html.HiddenFor(model => model.ID_HORA)
+                @Html.HiddenFor(model => model.ID_MES)
+                @Html.HiddenFor(model => model.ID_ANO)
+                @Html.HiddenFor(model => model.DESC_ANO)
+                @Html.HiddenFor(model => model.ID_PERSONA_JURIDICA)
+                @Html.HiddenFor(model => model.ID_TRIPULACION)
+                @Html.HiddenFor(model => model.ID_TIPO_AERONAVE_MODELO)
+                @Html.HiddenFor(model => model.ID_PERSONAL_AERONAUTICO)
+                <div>
+                    <div class="form-horizontal">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.DESC_TIPO_TRIPULACION, new { @class = "col-sm-4 control-label" })
+                            <div class="col-sm-8">
+                                <p class="form-control-static">@Model.DESC_TIPO_TRIPULACION</p>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.DESC_TIPO_AERONAVE_MODELO, new { @class = "col-sm-4 control-label" })
+                            <div class="col-sm-8">
+                                <p class="form-control-static">@Model.DESC_TIPO_AERONAVE_MODELO</p>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.DESC_MES, new { @class = "col-sm-4 control-label" })
+                            <div class="col-sm-8">
+                                <p class="form-control-static">@Model.DESC_MES</p>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.RAZON_SOCIAL, new { @class = "col-sm-4 control-label" })
+                            <div class="col-sm-8">
+                                <p class="form-control-static">@Model.RAZON_SOCIAL</p>
+                            </div>
+                        </div>
+                        @*<div class="form-group">
+                                @Html.LabelFor(model => model.NOMBRE_COMERCIAL, new { @class = "col-sm-4 control-label" })
+                                <div class="col-sm-8">
+                                    <p class="form-control-static text-uppercase">@Model.NOMBRE_COMERCIAL</p>
+                                </div>
+                            </div>*@
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.USUARIO_REG, new { @class = "col-sm-4 control-label" })
+                            <div class="col-sm-8">
+                                <p class="form-control-static">@Model.USUARIO_REG</p>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.FLG_PARTE_MENSUAL, new { @class = "col-sm-4 control-label" })
+                            <div class="col-sm-8">
+                                <p class="form-control-static">
+                                    @if (Model.FLG_PARTE_MENSUAL)
+                                    {
+                                        <text>PARTE MENSUAL</text>
+                                    }
+                                    else
+                                    {
+                                        <text>SISTEMA</text>
+                                    }
+                                </p>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.OBSERVACION, new { @class = "col-sm-4 control-label text-uppercase" })
+                            @if (UtilesWeb.VariablesWeb.oT_Genm_Usuario.l_GEND_PERFIL_URL.Any(o => o.DESCRIPCION == Url.Action("GuardarHoras")))
+                            {
+                                <div class="col-sm-7">
+                                    @Html.TextAreaFor(model => model.OBSERVACION, new { id = "OBSERVACION_E", @class = "form-control" })
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="col-sm-7">
+                                    @Html.HiddenFor(model => model.OBSERVACION)
+                                    <p class="form-control-static text-uppercase">@Model.OBSERVACION</p>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-striped table-bordered table-condensed table-hover" id="table-custom">
+                            <thead>
+                                <tr style="background:#337ab7; color:#fff">
+                                    <th colspan="2">HORAS</th>
+                                    <th colspan="2">IFR</th>
+                                    <th colspan="2">DIURNO</th>
+                                    <th colspan="2">NOCTURNO</th>
+                                    <th colspan="2">INSTRUCTOR</th>
+                                    <th colspan="2">INTERNACIONAL</th>
+                                    <th colspan="2">REFORZADA</th>
+                                    @*<th>OBSERVACION</th>*@
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (!UtilesWeb.VariablesWeb.oT_Genm_Usuario.l_GEND_PERFIL_URL.Any(o => o.DESCRIPCION == Url.Action("GuardarHoras")))
+                                {
+                                    <tr>
+                                        <td>@Model.HORAH</td>
+                                        <td>@Model.HORAM</td>
+                                        <td>@Model.IFRH</td>
+                                        <td>@Model.IFRM</td>
+                                        <td>@Model.DIURH</td>
+                                        <td>@Model.DIURM</td>
+                                        <td>@Model.NOCTH</td>
+                                        <td>@Model.NOCTM</td>
+                                        <td>@Model.INSTRUH</td>
+                                        <td>@Model.INSTRUM</td>
+                                        <td>@Model.INTERH</td>
+                                        <td>@Model.INTERM</td>
+                                        <td>@Model.REFORH</td>
+                                        <td>@Model.REFORM</td>
+                                    </tr>
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td>
+                                            @Html.TextBoxFor(model => model.HORAH, new { id = "HORAH_E", @class = "form-control kNumericTextBox" })
+                                        </td>
+                                        <td>
+                                            @Html.TextBoxFor(model => model.HORAM, new { id = "HORAM_E", @class = "form-control kNumericTextBox" })
+                                        </td>
+                                        <td>
+                                            @Html.TextBoxFor(model => model.IFRH, new { id = "IFRH_E", @class = "form-control kNumericTextBox" })
+                                        </td>
+                                        <td>
+                                            @Html.TextBoxFor(model => model.IFRM, new { id = "IFRM_E", @class = "form-control kNumericTextBox" })
+                                        </td>
+                                        <td>
+                                            @Html.TextBoxFor(model => model.DIURH, new { id = "DIURH_E", @class = "form-control kNumericTextBox", @readonly = "readonly" })
+                                        </td>
+                                        <td>
+                                            @Html.TextBoxFor(model => model.DIURM, new { id = "DIURM_E", @class = "form-control kNumericTextBox", @readonly = "readonly" })
+                                        </td>
+                                        <td>
+                                            @Html.TextBoxFor(model => model.NOCTH, new { id = "NOCTH_E", @class = "form-control kNumericTextBox" })
+                                        </td>
+                                        <td>
+                                            @Html.TextBoxFor(model => model.NOCTM, new { id = "NOCTM_E", @class = "form-control kNumericTextBox" })
+                                        </td>
+                                        <td>
+                                            @Html.TextBoxFor(model => model.INSTRUH, new { id = "INSTRUH_E", @class = "form-control kNumericTextBox" })
+                                        </td>
+                                        <td>
+                                            @Html.TextBoxFor(model => model.INSTRUM, new { id = "INSTRUM_E", @class = "form-control kNumericTextBox" })
+                                        </td>
+                                        <td>
+                                            @Html.TextBoxFor(model => model.INTERH, new { id = "INTERH_E", @class = "form-control kNumericTextBox" })
+                                        </td>
+                                        <td>
+                                            @Html.TextBoxFor(model => model.INTERM, new { id = "INTERM_E", @class = "form-control kNumericTextBox" })
+                                        </td>
+                                        <td>
+                                            @Html.TextBoxFor(model => model.REFORH, new { id = "REFORH_E", @class = "form-control kNumericTextBox" })
+                                        </td>
+                                        <td>
+                                            @Html.TextBoxFor(model => model.REFORM, new { id = "REFORM_E", @class = "form-control kNumericTextBox" })
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            }
+            <div class="row">
+                <div class="col-sm-12">
+                    <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaError"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            @if (UtilesWeb.VariablesWeb.oT_Genm_Usuario.l_GEND_PERFIL_URL.Any(o => o.DESCRIPCION == Url.Action("EliminarHorasVuelo")))
+            {
+                <a href="javascript:void(0)" id="btnEliminarHorasVuelo" class="btn btn-danger btn-md pull-left">Eliminar</a>
+            }
+            <div class="btn-group">
+                @if (UtilesWeb.VariablesWeb.oT_Genm_Usuario.l_GEND_PERFIL_URL.Any(o => o.DESCRIPCION == Url.Action("GuardarHoras")))
+                {
+                    <button type="submit" class="btn btn-primary btn-md" onclick="$('#EDITAR_HORAS').submit()">Guardar</button>
+                }
+                <button id="cerrarEditar" type="button" class="btn btn-md" data-dismiss="modal">
+                    @(UtilesWeb.VariablesWeb.oT_Genm_Usuario.l_GEND_PERFIL_URL.Any(o => o.DESCRIPCION == Url.Action("GuardarHoras")) ? "Cancelar" : "Cerrar")
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    $(function () {
+        $("#HORAH_E, #HORAM_E, #NOCTH_E, #NOCTM_E").change(function (e) {
+            var HORAH = parseInt($("#HORAH_E").val()) || 0;
+            var HORAM = parseInt($("#HORAM_E").val()) || 0;
+
+            var T_HORAM = HORAM + (HORAH * 60);
+
+            var NOCTH = parseInt($("#NOCTH_E").val()) || 0;
+            var NOCTM = parseInt($("#NOCTM_E").val()) || 0;
+
+            var T_NOCTM = NOCTM + (NOCTH * 60);
+
+            var T_DIURM = T_HORAM - T_NOCTM;
+
+            var DIURH = 0;
+            var DIURM = 0;
+
+            if (T_DIURM > 59) {
+                DIURH = parseInt(T_DIURM / 60);
+                DIURM = parseInt(T_DIURM % 60);
+            } else {
+                DIURM = T_DIURM;
+            }
+
+            $("#DIURH_E").val(DIURH);
+            $("#DIURM_E").val(DIURM);
+        });
+
+        $("#EDITAR_HORAS").submit(function (e) {
+            e.preventDefault();
+            $("#HORAH_E, #HORAM_E, #NOCTH_E, #NOCTM_E").change();
+            $.ajax({
+                dataType: "json",
+                url: "/HorasVuelo/GuardarHoras",
+                data: $(this).serialize(),
+                success: function (data) {
+                    if (!data.rpta) {
+                        var strErrors = data.errores["*"];
+                        if (typeof strErrors != 'undefined') {
+                            strErrors = strErrors.replaceAll("*", "<br/>");
+                            strErrors = strErrors.replaceAll("+", "<br/>");
+                            data.errores["*"] = strErrors;
+                        }
+                        errorAddModelo("divError", "ulListaError", data.errores);
+                    } else {
+                        $("#cerrarEditar").click();
+                        $("#MUESTRA_HORAS_VUELO").submit();
+                    }
+                }
+            });
+        });
+
+        $("#btnEliminarHorasVuelo").click(function (e) {
+            e.preventDefault();
+            bootbox.confirm("<b>¿Esta seguro que desea eliminar el registro?. ¡Este procedimiento es irreversible!.</b>", function (res) {
+                if (res) {
+                    $.ajax({
+                        dataType: "json",
+                        url: "/HorasVuelo/EliminarHorasVuelo",
+                        data: { ID_HORA: $("#ID_HORA").val() },
+                        success: function (data) {
+                            if (!data.rpta) {
+                                errorAddModelo("divError", "ulListaError", data.errores);
+                            } else {
+                                $("#cerrarEditar").click();
+                                $("#MUESTRA_HORAS_VUELO").submit();
+                            }
+                        }
+                    });
+                }
+            });
+        });
+
+    });
+</script>

@@ -1,0 +1,541 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades
+@model T_GENM_TRABAJADOR
+
+
+<script src="~/Content/Scripts/Base/Trabajador/js_DatosTrabajador.js"></script>
+
+@Html.HiddenFor(model => model.XID_TRABAJADOR, new { @id="XID_TRABAJADOR"})
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header modal-header-primary" style="cursor: pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title">Nuevo Trabajador</h4>
+        </div>
+
+        <div class="modal-body">
+
+            <ul class="nav nav-tabs disabled">
+                <li role="presentation" class="active "><a href="#DATOS_PERSONALES" role="tab" data-toggle="tab">1.- Datos Personales</a></li>
+                <li role="presentation" ><a href="#DATOS_COLABORADOR" role="tab" data-toggle="tab">2.- Datos del Colaborador</a></li>
+            </ul>
+            <p style="padding:5px 0px 0px 0px;" align="right">
+                <span class="asterisco">Datos Obligatorios</span>
+            </p>
+            
+            <div class="row form-horizontal">
+                <div class="col-sm-12 col-md-12">
+                    <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                        <a href="#" class="close close-alert">×</a>
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaError"></ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" style="padding-top:0px;">
+                <div role="tabpanel" class="tab-pane active" id="DATOS_PERSONALES">
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder">Datos Personales:</legend>
+                        <div class="row form-horizontal">
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.o_Contactro_PN.XID_CTDOCUMENTO, new { @class = "col-md-3 control-label small asterisco" })
+                                    <div class="col-md-9">
+                                        @Html.DropDownListFor(model => model.o_Contactro_PN.XID_CTDOCUMENTO
+                                           , new SelectList((List<T_MAE_TIPO_DOCUMENTO>)ViewBag.ListaTipoDocumento, "XID_CTDOCUMENTO", "DESCRIPCION"), "", new { @class = "form-control input-sm selectpicker", @data_width = "100%", @id = "XID_CTDOCUMENTO" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.o_Contactro_PN.NUMERO_DOCUMENTO_C, new { @class = "col-md-3 control-label small asterisco" })
+                                    <div class="col-md-9">
+                                        <div class="input-group">
+                                            @Html.TextBoxFor(model => model.o_Contactro_PN.NUMERO_DOCUMENTO_C, new { @id = "NUMERO_DOCUMENTO_C", @class = "form-control input-sm", @data_valid = "num", @maxlength = "8", @minlength = "8", @autocomplete = "off" })
+                                                <div class="input-group-btn">
+                                                    <buton class="btn btn-primary btn-sm" id="ConsultaDNI" title="CONSULTA CON RENIEC"><span class="fa fa-search"></span></buton>
+                                                    <buton class="btn btn-default btn-sm" id="RefreshConsulta" title="NUEVA CONSULTA"><span class="fa fa-refresh"></span></buton>
+                                                </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row form-horizontal">
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.o_Contactro_PN.XID_CGENERO, new { @class = "col-md-3 control-label small asterisco" })
+                                    <div class="col-md-9">
+                                        @Html.DropDownListFor(model => model.o_Contactro_PN.XID_CGENERO
+                                                         , new SelectList((List<T_MAE_TIPO_GENERO>)ViewBag.ListaTipoGenero, "XID_CGENERO", "DESCRIPCION"), "", new { @class = "form-control input-sm selectKombo", @data_width = "100%", @id = "XID_CGENERO" })
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.o_Contactro_PN.XID_CESTADOCIVIL, new { @class = "col-md-3 control-label small asterisco" })
+                                    <div class="col-md-9">
+                                        @Html.DropDownListFor(model => model.o_Contactro_PN.XID_CESTADOCIVIL
+                                                 , new SelectList((List<T_MAE_TIPO_ESTADO_CIVIL>)ViewBag.ListaTipoEstado, "XTIPOESTADOCIVIL", "DESCRIPCION"), "", new { @class = "form-control input-sm selectKombo", @data_width = "100%", @id = "XID_CESTADOCIVIL" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row form-horizontal">
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.o_Contactro_PN.APELLIDO_PATERNO_C, new { @class = "col-md-3 control-label small asterisco" })
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(model => model.o_Contactro_PN.APELLIDO_PATERNO_C, new { id = "APELLIDO_PATERNO_C", @class = "form-control input-sm", @placeholder = "apellido paterno", @onkeypress = "return validaTeclas(event,'text')", @maxlength = 150 })
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.o_Contactro_PN.APELLIDO_MATERNO_C, new { @class = "col-md-3 control-label small asterisco" })
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(model => model.o_Contactro_PN.APELLIDO_MATERNO_C, new { id = "APELLIDO_MATERNO_C", @class = "form-control input-sm", @placeholder = "apellido materno", @onkeypress = "return validaTeclas(event,'text')", @maxlength = 150 })
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row form-horizontal">
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.o_Contactro_PN.NOMBRES_C, new { @class = "col-md-3 control-label small asterisco" })
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(model => model.o_Contactro_PN.NOMBRES_C, new { @class = "form-control input-sm", @placeholder = "nombre", @onkeypress = "return validaTeclas(event,'text')", @maxlength = 150, @id = "NOMBRES_C" })
+
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.o_Contactro_PN.DIRECCION_C, new { @class = "col-md-3 control-label small asterisco" })
+                                    <div class="col-md-9">
+                                        @Html.TextAreaFor(model => model.o_Contactro_PN.DIRECCION_C, new { @class = "form-control input-sm", @placeholder = "direción", @id = "DIRECCION_C", @maxlength = 300 , @rows=3})
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+
+                        <div class="row form-horizontal">
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.o_Contactro_PN.TELEFONO_C, new { @class = "col-md-3 control-label small asterisco" })
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(model => model.o_Contactro_PN.TELEFONO_C, new { @class = "form-control input-sm", @onkeypress = "return validaTeclas(event,'telefono')", @maxlength = 15, @id = "TELEFONO_C" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.o_Contactro_PN.TELEFONO_ADICIONAL_C, new { @class = "col-md-3 control-label small" })
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(model => model.o_Contactro_PN.TELEFONO_ADICIONAL_C, new { @class = "form-control input-sm", @onkeypress = "return validaTeclas(event,'telefono')", @maxlength = 15, @id = "TELEFONO_ADICIONAL_C" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div class="row form-horizontal">
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.o_Contactro_PN.CORREO_C, new { @class = "col-md-3 control-label small asterisco" })
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(model => model.o_Contactro_PN.CORREO_C, new { @class = "form-control input-sm", @placeholder = "micorreo@dominio", @type = "email", @id = "CORREO_C" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.o_Contactro_PN.FECHA_NACIMIENTO_C, new { @class = "col-md-3 control-label small asterisco" })
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(model => model.o_Contactro_PN.FECHA_NACIMIENTO_C, new { @class = "form-control", @id = "FECHA_NACIMIENTO_C" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row form-horizontal">
+                            <div class="col-sm-6 col-md-6" id="div_EstCivil" style="display:none;">
+                                <div class="form-group">
+                                    <label class="col-md-3 control-label small">Estado Civil:</label>
+                                    <div class="col-md-9">
+                                        <p class="form-control-static text-primary" id="data_EstCivil"></p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-6 col-md-6" id="div_UBIGEO" style="display:none;">
+                                <div class="form-group">
+                                    <label class="col-md-3 control-label small">Ubigeo:</label>
+                                    <div class="col-md-9">
+                                        <p class="form-control-static text-primary" id="data_UBIGEO"></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr>
+
+                        <div class="row form-horizontal">
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.o_Contactro_PN.XID_CPAIS, new { @class = "col-md-3 control-label small asterisco" })
+                                    <div class="col-md-9">
+                                        @Html.DropDownListFor(model => model.o_Contactro_PN.XID_CPAIS
+                                                         , new SelectList((List<T_GENM_PAIS>)ViewBag.ListaPaisOrigen, "XID_CPAIS", "DESCRIPCION"), "", new { @id = "XID_CPAIS", @class = "form-control input-sm selectKombo" })
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.o_Contactro_PN.XID_CNACIONALIDAD, new { @class = "col-md-3 control-label small asterisco" })
+                                    <div class="col-md-9">
+                                        @Html.DropDownListFor(model => model.o_Contactro_PN.XID_CNACIONALIDAD
+                                                       , new SelectList((List<T_MAE_NACIONALIDAD>)ViewBag.ListaNacionalidad, "XID_CNACIONALIDAD", "DESCRIPCION"), "", new { @id = "XID_CNACIONALIDAD", @class = "form-control input-sm selectKombo" })
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div class="row form-horizontal">
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.o_Contactro_PN.XID_CDEPARTAMENTO, new { @class = "col-md-3 control-label small" })
+                                    <div class="col-md-9">
+                                        @Html.DropDownListFor(model => model.o_Contactro_PN.XID_CDEPARTAMENTO
+                                                      , new SelectList((List<T_GENM_DEPARTAMENTO>)ViewBag.ListaDepartamento, "XID_CDEPARTAMENTO", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control input-sm selectpicker", @data_width = "100%", @id = "XID_CDEPARTAMENTO" })
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.o_Contactro_PN.XID_CPROVINCIA, new { @class = "col-md-3 control-label small" })
+                                    <div class="col-md-9">
+                                        @Html.DropDownList("XID_CPROVINCIA", new SelectList(ViewBag.ListaProvincia, "XID_CPROVINCIA", "DESCRIPCION"), "[SELECCIONE]", new { @id = "XID_CPROVINCIA", @class = "form-control input-sm selectpicker", data_valid = "num_car", @maxlength = "100" })
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row form-horizontal">
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.o_Contactro_PN.XID_CDISTRITO, new { @class = "col-md-3 control-label small" })
+                                    <div class="col-md-9">
+                                        @Html.DropDownList("XID_CDISTRITO", new SelectList(ViewBag.ListaDistrito, "XID_CDISTRITO", "DESCRIPCION"), "[SELECCIONE]", new { @id = "XID_CDISTRITO", @class = "form-control input-sm selectpicker", data_valid = "num_car", @maxlength = "100" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        
+
+                    </fieldset>
+                </div>
+                <div role="tabpanel" class="tab-pane" id="DATOS_COLABORADOR">
+
+                        <div class="form-horizontal">
+                            <fieldset class="dhhBorder">
+                                <legend class="dhhBorder">Datos Generales</legend>
+
+                                <div class="row col-md-12">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.ID_DIRECCION_MTC, new { @class = "control-label small col-md-4 asterisco" })
+                                        <div class="col-md-8">
+                                            @Html.DropDownListFor(model => model.ID_DIRECCION_MTC, new SelectList(Model.T_GENM_DIRECCIONES_MTC, "ID_DIRECCION_MTC", "DESCRIPCION"), "", new { @class = "form-control" })
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.ID_COORDINACION_TECNICA, new { @class = "control-label small col-md-4 asterisco" })
+                                        <div class="col-md-8">
+                                            @Html.DropDownListFor(model => model.ID_COORDINACION_TECNICA, new SelectList(Enumerable.Empty<SelectListItem>()), "", new { @class = "form-control" })
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.ID_ESPECIALIDAD, new { @class = "control-label small col-md-4 asterisco" })
+                                        <div class="col-md-8">
+                                            @Html.DropDownListFor(model => model.ID_ESPECIALIDAD, new SelectList(Enumerable.Empty<SelectListItem>(), "ID_ESPECIALIDAD", "DESCRIPCION"), "", new { @class = "form-control" })
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.ID_CARGO_DGAC, new { @class = "control-label small col-md-4 asterisco" })
+                                        <div class="col-md-8">
+                                            <div class="input-group">
+                                                @Html.TextBoxFor(model => model.ID_CARGO_DGAC, new { @class="form-control"})
+                                                <div class="input-group-btn">
+                                                    <button class="btn btn-sm btn-primary modalMTC2" data-url="@Url.Action("CargoTrabajador", "CargoTrabajador", new { Index = "" })" type="button" id="btnSearchDocumento" title="AGREGAR UN NUEVO CARGO"><span class="glyphicon glyphicon-plus"></span></button>
+                                                </div>
+                                            </div>
+                                            @Html.TextAreaFor(model=> model.STR_CARGO_DGAC, new {@class="form-control", @rows="4" , @disabled="disabled"})
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.ID_TIPO_CONTRATO, new { @class = "control-label small col-md-4 asterisco" })
+                                        <div class="col-md-4">
+                                            @Html.DropDownListFor(model => model.ID_TIPO_CONTRATO, new SelectList(Model.T_MAE_TIPO_CONTRATO, "ID_TIPO_CONTRATO", "DESCRIPCION"), "", new { @class = "form-control" })
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.NUM_CAS, new { @class = "control-label small col-md-4" })
+                                        <div class="col-md-3">
+                                            @Html.TextBoxFor(model => model.NUM_CAS, new { @class = "form-control" })
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.FEC_CONTRATO, new { @class = "control-label small col-md-4 asterisco" })
+                                        <div class="col-md-3">
+                                            @Html.TextBoxFor(model => model.FEC_CONTRATO, new { @class = "form-control" })
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.FEC_FIN, new { @class = "control-label small col-md-4" })
+                                        <div class="col-md-3">
+                                            @Html.TextBoxFor(model => model.FEC_FIN, new { @class = "form-control" })
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.NUM_CONTRATO, new { @class = "control-label small col-md-4" })
+                                        <div class="col-md-3">
+                                            @Html.TextBoxFor(model => model.NUM_CONTRATO, new { @class = "form-control" })
+                                        </div>
+                                    </div>
+                                </div>
+                            </fieldset>
+
+                            <div class="row" align="right">
+                                <div class="col-md-12">
+                                    <button type="button" class="btn btn-primary btn-sm" id="btnGrabarTrabajador">
+                                        <span class="fa fa-check"></span>&nbsp;Guardar Contacto
+                                    </button>
+
+                                    <button type="button" class="btn btn-default btn-sm" data-dismiss="modal">
+                                        <span class="fa fa-close"></span>&nbsp;Cancelar Registro
+                                    </button>            
+                                </div>
+
+                            </div>
+
+                        </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+<script>
+    $(function () {
+
+        var combo = $("#ID_CARGO_DGAC").css("width", "100%").kendoComboBox({
+            dataTextField: "DESCRIPCION",
+            dataValueField: "ID_CARGO_DGAC",
+            placeholder:"INGRESE CARGO..",
+            filter: "contains",
+            minLength: 3,
+            dataBound: function (e) {
+                $("#STR_CARGO_DGAC").hide("slow");
+                $("#STR_CARGO_DGAC").val('');
+
+            },
+            change: function () {
+                var cmb = this;
+                if (cmb.selectedIndex < 0) {
+                    cmb.value('');
+                }
+                else {
+                    $("#STR_CARGO_DGAC").show("slow");
+                        $("#STR_CARGO_DGAC").val(cmb.text());
+                }
+            }
+        }).data("kendoComboBox");
+
+        var customer_ds = new kendo.data.DataSource({
+            serverFiltering: true,
+            transport: {
+                read: {
+                    type: "POST",
+                    url: "/CargoTrabajador/ListarCargoFull",
+                    contentType: "application/json",
+                    dataType: 'json'
+                },
+                parameterMap: function (options, operation) {
+                    return JSON.stringify({ objDescripcion: combo.text(), page: 1, pageSize: 99999 });
+                }
+            },
+            schema: {
+                data: "l_MAE_CARGO_DGAC",
+                total: "pageSize",
+                type: 'json',
+                model: {
+                    fields: {
+                        XID_CARGO_DGAC: { type: "string" },
+                        ID_CARGO_DGAC: { type: "string" },
+                        DESCRIPCION: { type: "string" },
+                        FLG_ESTADO: { type: "boolean" }
+
+                    }
+                }
+            }
+        });
+
+        $("#ID_CARGO_DGAC").data("kendoComboBox").setDataSource(customer_ds);
+
+        $("#ID_TIPO_CONTRATO").css("width", "100%").kendoComboBox({
+            dataTextField: "DESCRIPCION",
+            dataValueField: "ID_TIPO_CONTRATO",
+            filter: "contains",
+            placeholder: "SELECCIONE",
+            change: function () {
+                var cmb = this;
+                if (cmb.selectedIndex < 0) {
+                    cmb.value('');
+                }
+
+                $("#NUM_CAS").val('');
+            }
+        });
+
+        $("#ID_DIRECCION_MTC").css("width", "100%").kendoComboBox({
+            dataTextField: "DESCRIPCION",
+            dataValueField: "ID_DIRECCION_MTC",
+            filter: "contains",
+            placeholder:"SELECCIONE",
+            change: function () {
+                var cmb = this;
+                if (cmb.selectedIndex < 0) {
+                    cmb.value('');
+                } else {
+
+                    $.ajax({
+                        dataType: "json",
+                        url: "@Url.Action("ComboCoordinacionTecnicas")",
+                        data: {
+                            ID_DIRECCION_MTC: this.value()
+                        },
+                        success: function (data) {
+                            var options = [{
+                                ID_COORDINACION_TECNICA: "",
+                                DESCRIPCION: "[SELECCIONE]"
+                            }];
+                            $.each(data.T_GENM_COORDINACION_TECNICAS, function (i, item) {
+                                var option = {
+                                    ID_COORDINACION_TECNICA: item.ID_COORDINACION_TECNICA,
+                                    DESCRIPCION: item.DESCRIPCION
+                                }
+                                options.push(option)
+                            });
+                            var select = $("#ID_COORDINACION_TECNICA").data("kendoComboBox");
+                            select.setDataSource(options);
+                            select.value([]);
+
+                            var optionsEsp = [];
+                            var select = $("#ID_ESPECIALIDAD").data("kendoComboBox");
+                            select.setDataSource(optionsEsp);
+                            select.value([]);
+                        }
+                    });
+                }
+            }
+        });
+
+        $("#ID_COORDINACION_TECNICA").css("width", "100%").kendoComboBox({
+            dataTextField: "DESCRIPCION",
+            dataValueField: "ID_COORDINACION_TECNICA",
+            filter: "contains",
+            placeholder: "SELECCIONE",
+            change: function () {
+                var cmb = this;
+                if (cmb.selectedIndex < 0) {
+                    cmb.value('');
+                }
+                else {
+
+                    var ID_DIRECCION = $.trim($("#ID_DIRECCION_MTC").data("kendoComboBox").value());
+                    var ID_COORDINACION_TECNICA = $.trim($("#ID_COORDINACION_TECNICA").data("kendoComboBox").value());
+                    if (ID_DIRECCION != "" && ID_DIRECCION != null && ID_COORDINACION_TECNICA != "" && ID_COORDINACION_TECNICA != null  )
+                     {
+                        $.ajax({
+                            dataType: "json",
+                            url: "@Url.Action("ComboFunciones")",
+                            data: {
+                                ID_DIRECCION_MTC: ID_DIRECCION,
+                                ID_COORDINACION_TECNICA: ID_COORDINACION_TECNICA
+                            },
+                        success: function (data) {
+                            var options = [{
+                                ID_ESPECIALIDAD: "",
+                                DESCRIPCION: "[SELECCIONE]"
+                                }, {
+                                    ID_ESPECIALIDAD: "0",
+                                    DESCRIPCION: "SIN ESPECIALIDAD"
+                                }
+                            ];
+                            $.each(data.l_MAE_ESPECIALIDAD, function (i, item) {
+                                var option = {
+                                    ID_ESPECIALIDAD: item.ID_ESPECIALIDAD,
+                                    DESCRIPCION: item.DESCRIPCION
+                                }
+                                options.push(option)
+                            });
+                            var select = $("#ID_ESPECIALIDAD").data("kendoComboBox");
+                            select.setDataSource(options);
+                            select.value([]);
+                        }
+                    });   
+                     }
+                }
+            }
+        });
+
+        $("#ID_ESPECIALIDAD").css("width", "100%").kendoComboBox({
+            dataTextField: "DESCRIPCION",
+            dataValueField: "ID_ESPECIALIDAD",
+            filter: "contains",
+            placeholder: "SELECCIONE",
+            change: function () {
+                var cmb = this;
+                if (cmb.selectedIndex < 0) {
+                    cmb.value('');
+                }
+            }
+        });
+
+        $("#FEC_CONTRATO").css("width", "100%").kendoDatePicker({
+            value: new Date()
+        });
+
+        $("#FEC_FIN").css("width", "100%").kendoDatePicker({
+            value: new Date()
+        });
+
+    });
+
+
+</script>

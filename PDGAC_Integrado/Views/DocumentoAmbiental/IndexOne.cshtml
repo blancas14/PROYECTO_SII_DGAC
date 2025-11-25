@@ -1,0 +1,55 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades
+@model T_GENM_DOCUMENTO_AMBIENTAL
+@{
+    ViewBag.Title = "IndexOne";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="~/Content/EstiloParqueAereo.css" rel="stylesheet" />
+<style>
+    .borderpanel {
+        background-color: #ff6a00;
+        border: 1px solid transparent;
+    }
+</style>
+
+<script src="~/Content/Scripts/Base/DocumentoAmbiental/js_IndexOne.js"></script>
+
+@Html.HiddenFor(model => model.XID_DOCUMENTO_AMBIENTAL, new { id = "XID_DOCUMENTO_AMBIENTAL" })
+@Html.HiddenFor(model => model.o_T_GENM_FORMATO_AMBIENTAL.ID_FORMATO_AMBIENTAL, new { id = "ID_FORMATO_AMBIENTAL" })
+@Html.HiddenFor(model => model.o_T_GENM_FORMATO_AMBIENTAL.ID_TIPO_FORMATO_AMBIENTAL, new { id = "ID_TIPO_FORMATO_AMBIENTAL" })
+@Html.HiddenFor(model => model.FLG_EMPRESA, new { id = "FLG_EMPRESA" })
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            <i class="fa fa-tasks fa"></i>
+            Registro del @Model.o_T_GENM_FORMATO_AMBIENTAL.NOMBRE_FORMATO  @(Model.NUMERO_GEN.Equals(string.Empty) ? "": " - " + Model.NUMERO_GEN)
+        </h3>
+    </div>
+    <div class="panel-body">
+
+        @Html.Partial("_Cabecera", Model)
+                
+        <div class="row">
+            <div class="col-sm-12">
+                @Html.Partial("Formato_" + Model.o_T_GENM_FORMATO_AMBIENTAL.ID_TIPO_FORMATO_AMBIENTAL, Model)
+            </div>
+        </div>
+
+    </div>
+    <div class="panel-footer">
+        <div class="row">
+            <div class="col-sm-6" align="left">
+                <button type="button" class="btn btn-default" id="btnBack"><i class="fa fa-arrow-left"></i> <span class="hidden-xs">Cancelar</span></button>
+            </div>
+            @if (!Model.FLG_EDITAR)
+            {
+                <div class="col-sm-6" align="right">
+                    <button type="button" class="btn btn-primary" id="btnSave"><i class="glyphicon glyphicon-floppy-save"></i><span class="hidden-xs">Guardar</span></button>
+                </div>
+            }            
+        </div>
+    </div>
+</div>

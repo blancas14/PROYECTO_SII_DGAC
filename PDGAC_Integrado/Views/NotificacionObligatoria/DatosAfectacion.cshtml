@@ -1,0 +1,158 @@
+﻿@using UtilFactoria
+@using Entidades.Helpers
+@model Entidades.T_GENM_AFECTACION
+
+@{
+
+    var idx = "";
+}
+
+<div class="panel panel-info boxes">
+    <div class="panel-heading">
+        <b><i class="fa fa-pencil-square-o"></i> Afectación </b>
+    </div>
+    <div class="panel-body">
+
+        <div class="row">
+            <div class="col-sm-9">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder fuente">Partes de la aeronave</legend>
+                    <div class="row">
+                        @Html.HiddenFor(model => model.XID_AFECTACION, new { @class = "form-control", @disabled = "disabled" })
+                        <div class="col-sm-12">
+                            <div class="form-group">
+                                @foreach (var item in Model.T_MAE_PARTE_AERONAVE)
+                                {
+                                    idx = DataUtil.ObjectToStringTryParse(item.XID_AERONAVE_AFECTADA) + '|' + DataUtil.ObjectToStringTryParse(item.ID_PARTE_AERONAVE);
+                                    <div class="col-sm-4">
+                                        <label class="checkbox-inline fuente">
+                                            @if (DataUtil.NullString(item.XID_AERONAVE_AFECTADA).Equals(string.Empty))
+                                            {
+                                                <input type="checkbox" id="chkParteAeronave[]" name="chkParteAeronave[]" value="@idx" onchange="activarCheck(this, 'DESC_OTRA_PARTE')"> @item.DESCRIPCION
+                                            }
+                                            else
+                                            {
+                                                <input type="checkbox" id="chkParteAeronave[]" name="chkParteAeronave[]" value="@idx" onchange="activarCheck(this, 'DESC_OTRA_PARTE')" checked> @item.DESCRIPCION
+
+                                            }
+                                            @if (item.ID_PARTE_AERONAVE == (int)EnumOtroCampo.Otro)
+                                            {
+                                                if (DataUtil.NullString(item.XID_AERONAVE_AFECTADA).Equals(string.Empty))
+                                                {
+                                                    @Html.TextBoxFor(model => model.DESC_OTRA_PARTE, new { @class = "form-control fuente hidden", @style = "width:100%;", @autocomplete = "off", @placeholder = "ESPECIFIQUE" })
+                                                }
+                                                else
+                                                {
+                                                    @Html.TextBoxFor(model => model.DESC_OTRA_PARTE, new { @class = "form-control fuente", @style = "width:100%;", @autocomplete = "off", @placeholder = "ESPECIFIQUE", @Value = item.DESC_OTRA_PARTE })
+                                                }
+
+                                            }
+                                        </label>
+                                    </div>
+
+
+                                }
+                                
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+            <div class="col-sm-3">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder fuente">La tripulación fue notificada de la presencia de Aves</legend>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="form-group">
+                                <label class="radio-inline fuente">
+                                    @Html.RadioButtonFor(model => model.FLG_TRIP_NOTIFICADA, "true") SI
+                                </label>
+                                <label class="radio-inline fuente">
+                                    @Html.RadioButtonFor(model => model.FLG_TRIP_NOTIFICADA, "false") NO
+                                </label>
+
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+
+        @*<div class="row">
+            <div class="col-sm-6">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder fuente">La tripulación fue notificada de la presencia de Aves</legend>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="form-group">
+                                <label class="radio-inline fuente">
+                                    @Html.RadioButtonFor(model => model.FLG_TRIP_NOTIFICADA, "true") SI
+                                </label>
+                                <label class="radio-inline fuente">
+                                    @Html.RadioButtonFor(model => model.FLG_TRIP_NOTIFICADA, "false") NO
+                                </label>
+
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        </div>*@
+
+        <div class="row">
+            <div class="col-sm-12">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder fuente">Consecuencias para el vuelo</legend>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="form-group">
+                                @foreach (var item in Model.T_MAE_CONSECUENCIA_VUELO)
+                                {
+                                    idx = DataUtil.ObjectToStringTryParse(item.XID_CONSE_AFECTADA) + '|' + DataUtil.ObjectToStringTryParse(item.ID_CONSECUENCIA_VUELO);
+                                    <div class="col-sm-4">
+                                        <label class="checkbox-inline fuente">
+                                            @if (DataUtil.NullString(item.XID_CONSE_AFECTADA).Equals(string.Empty))
+                                            {
+                                                <input type="checkbox" id="chkConsecuencia[]" name="chkConsecuencia[]" value="@idx" onchange="activarCheck(this, 'DESC_OTRO')"> @item.DESCRIPCION
+                                            }
+                                            else
+                                            {
+                                                <input type="checkbox" id="chkConsecuencia[]" name="chkConsecuencia[]" value="@idx" onchange="activarCheck(this, 'DESC_OTRO')" checked> @item.DESCRIPCION
+
+                                            }
+                                            @if (item.ID_CONSECUENCIA_VUELO == (int)EnumOtroCampo.Otro)
+                                            {                                                
+                                                if (DataUtil.NullString(item.XID_CONSE_AFECTADA).Equals(string.Empty))
+                                                {
+                                                    @Html.TextBoxFor(model => model.DESC_OTRO, new { @class = "form-control fuente hidden", @style = "width:100%;", @autocomplete = "off", @placeholder = "ESPECIFIQUE" })
+                                                }
+                                                else
+                                                {
+                                                    @Html.TextBoxFor(model => model.DESC_OTRO, new { @class = "form-control fuente", @style = "width:100%;", @autocomplete = "off", @placeholder = "ESPECIFIQUE", @Value = item.DESC_OTRO })
+                                                }
+
+                                            }                                            
+                                        </label>                                            
+                                    </div>
+
+
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-12 col-md-12">
+                <div id="divErrorDatosAfecta" class="alert alert-warning alert-dismissible fuente" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaErrorDatosAfecta"></ul>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>

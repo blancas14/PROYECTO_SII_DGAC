@@ -1,0 +1,113 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades;
+@model T_GENM_SUCESO_NO
+@{
+    ViewBag.Title = "Index";
+}
+
+
+<link href="~/Content/EstiloSSP.css" rel="stylesheet" />
+
+<style>
+    #grid thead th {
+        font-weight: bold !important;
+        text-align: center !important;
+        font-family: 'Arial Narrow';
+        letter-spacing: 0.0625em;
+    }
+
+    #grid tr {
+        font-family: 'Arial Narrow';
+        letter-spacing: 0.0625em;
+    }
+</style>
+
+
+
+<script src="~/Content/Scripts/Base/BandejaSucesoNO/js_Index.js"></script>
+
+
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            <i class="fa fa-tasks fa"></i>
+            Bandeja de Sucesos OPS
+        </h3>
+    </div>
+    <div class="panel-body fuente">
+
+        <div class="row">
+            <div class="col-sm-12">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder">Criterios de Búsqueda</legend>
+                    <div class="row">
+                        @Html.HiddenFor(model => model.ID_TIPO_SUCESO_NO)
+                        
+                        <div class="col-sm-3">
+                            <div class="form-group">
+                                <label class="control-label" for="ID_PERSONA_JURIDICA">Empresa</label>
+                                @Html.DropDownListFor(model => model.ID_PERSONA_JURIDICA, new SelectList(@ViewBag.PersonaJuridica, "ID_PERSONA_JURIDICA", "RAZON_SOCIAL"), "", new { @class = "form-control", @id = "txtPersonaJuridica" })
+                            </div>
+                        </div>
+                        
+                        <div class="col-sm-3">
+                            <div class="form-group">
+                                <label class="control-label" for="ID_TIPO_SUCESO">Tipo Suceso</label>
+                                <div style="display:none;">
+                                    <input type="text" id="txtTipoSuceso" name="txtTipoSuceso" value="@Model.ID_TIPO_SUCESO_NO" />
+                                </div>                                
+                                <p class="form-control-static">
+                                    @ViewBag.Tipo_Suceso
+                                </p>
+                            </div>
+                        </div>
+                        <div class="col-sm-3">
+                            <div class="form-group">
+                                <label class="control-label" for="txtFechaIni">Fecha Suceso Inicial</label>
+                                <input type="text" id="txtFechaIni" name="txtFechaIni" class="form-control" autocomplete="off" value="@ViewBag.fecha1" />
+                            </div>
+                        </div>
+                        <div class="col-sm-3">
+                            <div class="form-group">
+                                <label class="control-label" for="txtFechaFin">Fecha Suceso Final</label>
+                                <input type="text" id="txtFechaFin" name="txtFechaFin" class="form-control" autocomplete="off" value="@ViewBag.fecha2" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm-12" style="text-align:center;">
+                            <div class="form-group">
+                                <div class="col-sm-12">
+                                    <button id="btnBuscar" class="btn btn-primary"><i class="fa fa-search"></i> Buscar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm-12 col-md-12">
+                            <div id="divError" class="alert alert-warning alert-dismissible" style="display:none">
+                                <strong>No se puede grabar</strong>
+                                <ul id="ulListaError"></ul>
+                            </div>
+                        </div>
+                    </div>
+
+                </fieldset>
+            </div>
+
+        </div>
+
+
+
+        <fieldset class="dhhBorder">
+            <legend class="dhhBorder">Acciones</legend>
+            <button type="button" class="btn btn-primary" id="btnVerSuceso"><span class="glyphicon glyphicon-eye-open" aria-hidden="true"></span> Ver Notificación</button>
+            <button type="button" class="btn btn-success pull-right" id="btnExcelNotificacion"><i class="fa fa-file-excel-o"></i> Descargar Notificación</button>
+        </fieldset>
+
+        <div id="grid"></div>
+    </div>
+</div>

@@ -1,0 +1,98 @@
+﻿@using Entidades
+@model T_GENM_RES_EVAL_EXAMEN
+
+<style>
+    .k-combobox {
+        width: 100%;
+    }
+</style>
+<script src="~/Content/Scripts/Base/AsociarEvalMedica/js_AsociarEvalOtraLicencia.js"></script>
+
+@Html.HiddenFor(model => model.XNUMERO_DOCUMENTO, new { id = "XNUMERO_DOCUMENTO" })
+@Html.HiddenFor(model => model.XID_TIPO_LICENCIA, new { id = "XID_TIPO_LICENCIA" })
+@Html.HiddenFor(model => model.XID_LICENCIA, new { id = "XID_LICENCIA" })
+
+<div class="modal-dialog modal-iv">
+    <div class="modal-content">
+        <div class="modal-header modal-header-primary">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title">Asociar Evaluacion Medica a una Licencia</h4>
+        </div>
+        <div class="modal-body">
+            <form class="form-horizontal">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder">Asociar Evaluación Medica</legend>
+                    <div class="col-sm-12 col-md-12">
+                        <div class="col-sm-6 col-md-6">
+                            <div class="form-group">
+                                <label for="inputEmail3" class="col-sm-3 control-label">Licencia</label>
+                                <div class="col-sm-9">
+                                    <p class="form-control-static">@ViewData["XDESTIPLICENCIA"]</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-md-6">
+                            <div class="form-group">
+                                <label for="inputEmail3" class="col-sm-5 control-label">Tipo Trámite</label>
+                                <div class="col-sm-7">
+                                    @Html.DropDownListFor(model => model.XID_TIPO_TRAMITE, new SelectList(ViewBag.ListaTipoTramite, "XID_TRAMITE_EVALUACION", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control", @id = "XID_TIPO_TRAMITE" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+            </form>
+
+            <input type="hidden" id="txtSinAsociar" value="@ViewData["XSINASOCIADO"]" />
+
+            <div id="gridEvaluacionSinAsociar" style="margin-bottom:10px;">
+            </div>
+
+            <div id="reporteOtraEvalSinAsociar" style="width: 100%; height: 100%; margin-bottom: 10px; ">
+            </div>
+
+            @*<input type="hidden" id="txtAsociacion" value="1" />
+            <div id="idtabs">
+            <ul class="nav nav-tabs">
+                <li role="presentation" class="active" ><a href="#EvalSinAsociadas" data-toggle="tab" class="positave" >Evaluaciones No Asociadas</a></li>
+                <li role="presentation"><a href="#EvalAsociadas" data-toggle="tab" class="positava">Evaluaciones ya Asociadas a otra Licencia</a></li>
+            </ul>
+
+            <div class="tab-content">
+                <!-- SIN ASOCIAR A UNA LICENCIA-->
+                <div role="tabpanel" class="tab-pane active" id="EvalSinAsociadas">
+                    <input type="hidden" id="txtSinAsociar" value="@ViewData["XSINASOCIADO"]" />
+                    <div id="gridEvaluacionSinAsociar"></div>
+                    <br>
+                    <div id="reporteOtraEvalSinAsociar" style="width: 100%; height: 100%; ">
+                    </div>
+
+                </div>
+                <!-- ASOCIADAS A UNA LICENCIA -->
+                <div role="tabpanel" class="tab-pane" id="EvalAsociadas">
+                    <input type="hidden" id="txtAsociado" value="@ViewData["XASOCIADO"]" />
+                    <div id="gridEvaluacionAsociada"></div>
+                    <br>
+                    <div id="reporteOtroAsociadoLic" style="width: 100%; height: 100%; ">
+                    </div>
+                </div>
+            </div>
+            </div>*@
+            <div class="row">
+                <div class="col-sm-12 col-md-12" style="margin-bottom: -20px;">
+                    <div id="divErrorAsociarEvalLicencia" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaErrorAsociarEvalLicencia"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button type="button" class="btn btn-primary btn-md" id="btnRegistrarAsociarEvalMed">Guardar</button>
+                <button type="button" class="btn btn-default btn-md" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>

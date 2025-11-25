@@ -1,0 +1,1156 @@
+﻿@model Entidades.T_GENM_EVALUACION_CLINICA
+<link href="~/Content/bootstrap-fileinput-master/css/fileinput.css" media="all" rel="stylesheet" />
+<script src="~/Content/bootstrap-fileinput-master/js/fileinput.js" type="text/javascript"></script>
+<script src="~/Content/bootstrap-fileinput-master/js/locales/es.js" type="text/javascript"></script>
+<fieldset class="dhhBorder">
+    <legend class="dhhBorder fw-semibold">Evaluación Clínica</legend>
+    <div class="row">
+        <div class="col-md-3">
+            <div class="form-group">
+                @Html.LabelFor(model => model.TALLA)
+                @Html.TextBoxFor(model => model.TALLA, new { @class = "form-control autoNumeric", maxlength = 7 })
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="form-group">
+                @Html.LabelFor(model => model.PESO)
+                @Html.TextBoxFor(model => model.PESO, new { @class = "form-control autoNumeric", maxlength = 7 })
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="form-group">
+                @Html.LabelFor(model => model.IMC)
+                @Html.TextBoxFor(model => model.IMC, new { @class = "form-control autoNumeric", @readonly = "readonly" })
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="form-group">
+                @Html.LabelFor(model => model.TEMPERATURA)
+                @Html.TextBoxFor(model => model.TEMPERATURA, new { @class = "form-control autoNumeric", maxlength = 7 })
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12">
+            <div class="table-responsive">
+                <table class="table table-bordered" id='tblItemEvaluacion'>
+                    <thead>
+                        <tr>
+                            <th>@Html.Raw("&nbsp; CHEQUEE CADA NUMERO EN LA COLUMNA CORRESPONDIENTE, ANOTE 'NE' SI NO ES EVALUADO &nbsp; ")</th>
+                            <th>@Html.Raw("&nbsp; EVALUACION &nbsp; ")</th>
+                            <th>@Html.Raw("&nbsp; OBSERVACION &nbsp; ")</th>
+                            <th>@Html.Raw("&nbsp; CONTROL &nbsp; ")</th>
+                            <th>@Html.Raw("&nbsp; FIRMA &nbsp; ")</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.l_T_GEND_ITEM_EVAL_CLINICA_FICHA)
+                        {
+                            if (item.ORDEN > 0 && item.ORDEN <= 7)
+                            {
+                                <tr class="recorrerItemEval" identificador="@item.ID_ITEM_EVALUACION_CLINICA">
+                                    <th>@(item.ORDEN + 40). @item.DESCRIPCION</th>
+                                    <td style='display:none;'>
+                                        <input type='text' class='form-control' id='XID_ITEM_EVALUACION_CLINICA_@item.ID_ITEM_EVALUACION_CLINICA' name='XID_ITEM_EVALUACION_CLINICA_@item.ID_ITEM_EVALUACION_CLINICA' value='@item.ID_ITEM_EVALUACION_CLINICA' />
+                                    </td>
+                                    <td>
+                                        <select class='form-group kComboBox' id='XID_TIPO_RESULTADO_EXAMEN_@item.ID_ITEM_EVALUACION_CLINICA' name='XID_TIPO_RESULTADO_EXAMEN_@item.ID_ITEM_EVALUACION_CLINICA'>
+                                            @foreach (var obj in Model.l_T_MAE_TIPO_RESULTADO_EXAMEN_OPC1)
+                                            {
+                                                if (obj.ID_TIPO_RESULTADO_EXAMEN == item.ID_TIPO_RESULTADO_EXAMEN)
+                                                {
+                                                    <option value='@obj.XID_TIPO_RESULTADO_EXAMEN' selected="selected">@obj.DESCRIPCION</option>
+                                                }
+                                                else
+                                                {
+                                                    <option value='@obj.XID_TIPO_RESULTADO_EXAMEN'>@obj.DESCRIPCION</option>
+                                                }
+                                            }
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <textarea class='form-control text-normal' id='OBSERVACIONES_@item.ID_ITEM_EVALUACION_CLINICA' name='OBSERVACIONES_@item.ID_ITEM_EVALUACION_CLINICA' rows='1' maxlength='500' onkeyup='countChar(this, 500)' autocomplete='off' placeholder='OBSERVACIONES'>@item.OBSERVACIONES</textarea>
+                                        <span><span class="char-num"> 500</span> caracteres</span>
+                                    </td>
+                                    <td>
+                                        <select class='form-group kComboBox' id='XID_TIPO_CONTROL_MEDICO_@item.ID_ITEM_EVALUACION_CLINICA' name='XID_TIPO_CONTROL_MEDICO_@item.ID_ITEM_EVALUACION_CLINICA'>
+                                            <option value="">-- SELECCIONE --</option>
+                                            @foreach (var obj in Model.l_T_MAE_TIPO_CONTROL_MEDICO)
+                                            {
+                                                if (obj.ID_TIPO_CONTROL_MEDICO == item.ID_TIPO_CONTROL_MEDICO)
+                                                {
+                                                    <option value='@obj.XID_TIPO_CONTROL_MEDICO' selected="selected">@obj.DESCRIPCION</option>
+                                                }
+                                                else
+                                                {
+                                                    <option value='@obj.XID_TIPO_CONTROL_MEDICO'>@obj.DESCRIPCION</option>
+                                                }
+                                            }
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <select class='form-group kComboBox' id='XID_MEDICO_EXA_ESP_@item.ID_ITEM_EVALUACION_CLINICA' name='XID_MEDICO_EXA_ESP_@item.ID_ITEM_EVALUACION_CLINICA'>
+                                            <option value="">-- SELECCIONE --</option>
+                                            @foreach (var obj in Model.l_T_MAE_MEDICO_EXA_ESP)
+                                            {
+                                                if (obj.ID_MEDICO == item.ID_MEDICO_EXA_ESP)
+                                                {
+                                                    <option value='@obj.XID_MEDICO' selected="selected">@obj.DESCRIPCION</option>
+                                                }
+                                                else
+                                                {
+                                                    <option value='@obj.XID_MEDICO'>@obj.DESCRIPCION</option>
+                                                }
+                                            }
+                                        </select>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        <tr>
+                            <th>@Html.Raw("&nbsp; DETALLE AUDIOMETRIA &nbsp; ")</th>
+                            <th>@Html.Raw("&nbsp; 500 &nbsp; ")</th>
+                            <th>@Html.Raw("&nbsp; 1000 &nbsp; ")</th>
+                            <th>@Html.Raw("&nbsp; 2000 &nbsp; ")</th>
+                            <th>@Html.Raw("&nbsp; 3000 &nbsp; ")</th>
+                        </tr>
+                        <tr>
+                            <td><strong>Derecho</strong></td>
+                            <td><div class="form-group">@Html.TextBoxFor(model => model.AD_500, new { @class = "form-control", placeholder = "DER 500", maxlength = 40 })</div></td>
+                            <td><div class="form-group">@Html.TextBoxFor(model => model.AD_1000, new { @class = "form-control", placeholder = "DER 1000", maxlength = 40 })</div></td>
+                            <td><div class="form-group">@Html.TextBoxFor(model => model.AD_2000, new { @class = "form-control", placeholder = "DER 2000", maxlength = 40 })</div></td>
+                            <td><div class="form-group">@Html.TextBoxFor(model => model.AD_3000, new { @class = "form-control", placeholder = "DER 3000", maxlength = 40 })</div></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Izquierdo</strong></td>
+                            <td><div class="form-group">@Html.TextBoxFor(model => model.AI_500, new { @class = "form-control", placeholder = "IZQ 500", maxlength = 40 })</div></td>
+                            <td><div class="form-group">@Html.TextBoxFor(model => model.AI_1000, new { @class = "form-control", placeholder = "IZQ 1000", maxlength = 40 })</div></td>
+                            <td><div class="form-group">@Html.TextBoxFor(model => model.AI_2000, new { @class = "form-control", placeholder = "IZQ 2000", maxlength = 40 })</div></td>
+                            <td><div class="form-group">@Html.TextBoxFor(model => model.AI_3000, new { @class = "form-control", placeholder = "IZQ 3000", maxlength = 40 })</div></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <table class="table table-bordered" id='tblItemEvaluacion'>
+                    <thead>
+                        <tr>
+                            <th>@Html.Raw("&nbsp; CHEQUEE CADA NUMERO EN LA COLUMNA CORRESPONDIENTE, ANOTE 'NE' SI NO ES EVALUADO &nbsp; ")</th>
+                            <th>@Html.Raw("&nbsp; EVALUACION>&nbsp; ")</th>
+                            <th>@Html.Raw("&nbsp; OBSERVACION &nbsp; ")</th>
+                            <th>@Html.Raw("&nbsp; CONTROL &nbsp; ")</th>
+                            <th>@Html.Raw("&nbsp; FIRMA &nbsp; ")</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.l_T_GEND_ITEM_EVAL_CLINICA_FICHA)
+                        {
+                            if (item.ORDEN >= 8 && item.ORDEN <= 11)
+                            {
+                                <tr class="recorrerItemEval" identificador="@item.ID_ITEM_EVALUACION_CLINICA">
+                                    <th>@(item.ORDEN + 40). @item.DESCRIPCION</th>
+                                    <td style='display:none;'>
+                                        <input type='text' class='form-control' id='XID_ITEM_EVALUACION_CLINICA_@item.ID_ITEM_EVALUACION_CLINICA' name='XID_ITEM_EVALUACION_CLINICA_@item.ID_ITEM_EVALUACION_CLINICA' value='@item.ID_ITEM_EVALUACION_CLINICA' />
+                                    </td>
+                                    <td>
+                                        <select class='form-group kComboBox' id='XID_TIPO_RESULTADO_EXAMEN_@item.ID_ITEM_EVALUACION_CLINICA' name='XID_TIPO_RESULTADO_EXAMEN_@item.ID_ITEM_EVALUACION_CLINICA'>
+                                            @foreach (var obj in Model.l_T_MAE_TIPO_RESULTADO_EXAMEN_OPC1)
+                                            {
+                                                if (obj.ID_TIPO_RESULTADO_EXAMEN == item.ID_TIPO_RESULTADO_EXAMEN)
+                                                {
+                                                    <option value='@obj.XID_TIPO_RESULTADO_EXAMEN' selected="selected">@obj.DESCRIPCION</option>
+                                                }
+                                                else
+                                                {
+                                                    <option value='@obj.XID_TIPO_RESULTADO_EXAMEN'>@obj.DESCRIPCION</option>
+                                                }
+                                            }
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <textarea class='form-control text-normal' id='OBSERVACIONES_@item.ID_ITEM_EVALUACION_CLINICA' name='OBSERVACIONES_@item.ID_ITEM_EVALUACION_CLINICA' rows='1' maxlength='500' onkeyup='countChar(this, 500)' autocomplete='off' placeholder='OBSERVACIONES'>@item.OBSERVACIONES</textarea>
+                                        <span><span class="char-num"> 500</span> caracteres</span>
+                                    </td>
+                                    <td>
+                                        <select class='form-group kComboBox' id='XID_TIPO_CONTROL_MEDICO_@item.ID_ITEM_EVALUACION_CLINICA' name='XID_TIPO_CONTROL_MEDICO_@item.ID_ITEM_EVALUACION_CLINICA'>
+                                            <option value="">-- SELECCIONE --</option>
+                                            @foreach (var obj in Model.l_T_MAE_TIPO_CONTROL_MEDICO)
+                                            {
+                                                if (obj.ID_TIPO_CONTROL_MEDICO == item.ID_TIPO_CONTROL_MEDICO)
+                                                {
+                                                    <option value='@obj.XID_TIPO_CONTROL_MEDICO' selected="selected">@obj.DESCRIPCION</option>
+                                                }
+                                                else
+                                                {
+                                                    <option value='@obj.XID_TIPO_CONTROL_MEDICO'>@obj.DESCRIPCION</option>
+                                                }
+                                            }
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <select class='form-group kComboBox' id='XID_MEDICO_EXA_ESP_@item.ID_ITEM_EVALUACION_CLINICA' name='XID_MEDICO_EXA_ESP_@item.ID_ITEM_EVALUACION_CLINICA'>
+                                            <option value="">-- SELECCIONE --</option>
+                                            @foreach (var obj in Model.l_T_MAE_MEDICO_EXA_ESP)
+                                            {
+                                                if (obj.ID_MEDICO == item.ID_MEDICO_EXA_ESP)
+                                                {
+                                                    <option value='@obj.XID_MEDICO' selected="selected">@obj.DESCRIPCION</option>
+                                                }
+                                                else
+                                                {
+                                                    <option value='@obj.XID_MEDICO'>@obj.DESCRIPCION</option>
+                                                }
+                                            }
+                                        </select>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-4">
+            <fieldset class="dhhBorder">
+                <legend class="dhhBorder fw-semibold">52. Visión de lejos</legend>
+                <div class="form-horizontal">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.VL_OD, new { @class = "col-sm-5 control-label" })
+                                <div class="col-sm-7">
+                                    @Html.TextBoxFor(model => model.VL_OD, new { @class = "form-control", placeholder = "O D", maxlength = 40 })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.VL_CORR_D, new { @class = "col-sm-5 control-label" })
+                                <div class="col-sm-7">
+                                    @Html.TextBoxFor(model => model.VL_CORR_D, new { @class = "form-control", placeholder = "CORR D", maxlength = 40 })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.VL_OI, new { @class = "col-sm-5 control-label" })
+                                <div class="col-sm-7">
+                                    @Html.TextBoxFor(model => model.VL_OI, new { @class = "form-control", placeholder = "O D", maxlength = 40 })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.VL_CORR_I, new { @class = "col-sm-5 control-label" })
+                                <div class="col-sm-7">
+                                    @Html.TextBoxFor(model => model.VL_CORR_I, new { @class = "form-control", placeholder = "CORR I", maxlength = 40 })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+        <div class="col-md-4">
+            <fieldset class="dhhBorder">
+                <legend class="dhhBorder fw-semibold">53. Refracción</legend>
+                <div class="form-horizontal">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.RE_D, new { @class = "col-sm-2 control-label" })
+                                <div class="col-sm-10">
+                                    @Html.TextBoxFor(model => model.RE_D, new { @class = "form-control", placeholder = "RE D", maxlength = 40 })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.RE_I, new { @class = "col-sm-2 control-label" })
+                                <div class="col-sm-10">
+                                    @Html.TextBoxFor(model => model.RE_I, new { @class = "form-control", placeholder = "RE I", maxlength = 40 })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+        <div class="col-md-4">
+            <fieldset class="dhhBorder">
+                <legend class="dhhBorder fw-semibold">54. Visión de cerca</legend>
+                <div class="form-horizontal">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.VC_CX_D, new { @class = "col-sm-5 control-label" })
+                                <div class="col-sm-7">
+                                    @Html.TextBoxFor(model => model.VC_CX_D, new { @class = "form-control", placeholder = "CX D", maxlength = 40 })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.VC_CORR_D, new { @class = "col-sm-5 control-label" })
+                                <div class="col-sm-7">
+                                    @Html.TextBoxFor(model => model.VC_CORR_D, new { @class = "form-control", placeholder = "CORR D", maxlength = 40 })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.VC_CX_I, new { @class = "col-sm-5 control-label" })
+                                <div class="col-sm-7">
+                                    @Html.TextBoxFor(model => model.VC_CX_I, new { @class = "form-control", placeholder = "CX I", maxlength = 40 })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.VC_CORR_I, new { @class = "col-sm-5 control-label" })
+                                <div class="col-sm-7">
+                                    @Html.TextBoxFor(model => model.VC_CORR_I, new { @class = "form-control", placeholder = "CORR I", maxlength = 40 })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12">
+            <div class="table-responsive">
+                <table class="table table-bordered" id='tblItemEvaluacion'>
+                    <thead>
+                        <tr>
+                            <th>@Html.Raw("&nbsp; CHEQUEE CADA NUMERO EN LA COLUMNA CORRESPONDIENTE, ANOTE 'NE' SI NO ES EVALUADO &nbsp; ")</th>
+                            <th>@Html.Raw("&nbsp; EVALUACION &nbsp; ")</th>
+                            <th>@Html.Raw("&nbsp; OBSERVACION &nbsp; ")</th>
+                            <th>@Html.Raw("&nbsp; CONTROL &nbsp; ")</th>
+                            <th>@Html.Raw("&nbsp; FIRMA &nbsp; ")</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.l_T_GEND_ITEM_EVAL_CLINICA_FICHA)
+                        {
+                            if (item.ORDEN >= 12 && item.ORDEN <= 15)
+                            {
+                                <tr class="recorrerItemEval" identificador="@item.ID_ITEM_EVALUACION_CLINICA">
+                                    <th>@(item.ORDEN + 43). @item.DESCRIPCION</th>
+                                    <td style='display:none;'>
+                                        <input type='text' class='form-control' id='XID_ITEM_EVALUACION_CLINICA_@item.ID_ITEM_EVALUACION_CLINICA' name='XID_ITEM_EVALUACION_CLINICA_@item.ID_ITEM_EVALUACION_CLINICA' value='@item.ID_ITEM_EVALUACION_CLINICA' />
+                                    </td>
+                                    <td>
+                                        <select class='form-group kComboBox' id='XID_TIPO_RESULTADO_EXAMEN_@item.ID_ITEM_EVALUACION_CLINICA' name='XID_TIPO_RESULTADO_EXAMEN_@item.ID_ITEM_EVALUACION_CLINICA'>
+                                            @foreach (var obj in Model.l_T_MAE_TIPO_RESULTADO_EXAMEN_OPC1)
+                                            {
+                                                if (obj.ID_TIPO_RESULTADO_EXAMEN == item.ID_TIPO_RESULTADO_EXAMEN)
+                                                {
+                                                    <option value='@obj.XID_TIPO_RESULTADO_EXAMEN' selected="selected">@obj.DESCRIPCION</option>
+                                                }
+                                                else
+                                                {
+                                                    <option value='@obj.XID_TIPO_RESULTADO_EXAMEN'>@obj.DESCRIPCION</option>
+                                                }
+                                            }
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <textarea class='form-control text-normal' id='OBSERVACIONES_@item.ID_ITEM_EVALUACION_CLINICA' name='OBSERVACIONES_@item.ID_ITEM_EVALUACION_CLINICA' rows='1' maxlength='500' onkeyup='countChar(this, 500)' autocomplete='off' placeholder='OBSERVACIONES'>@item.OBSERVACIONES</textarea>
+                                        <span><span class="char-num"> 500</span> caracteres</span>
+                                    </td>
+                                    <td>
+                                        <select class='form-group kComboBox' id='XID_TIPO_CONTROL_MEDICO_@item.ID_ITEM_EVALUACION_CLINICA' name='XID_TIPO_CONTROL_MEDICO_@item.ID_ITEM_EVALUACION_CLINICA'>
+                                            <option value="">-- SELECCIONE --</option>
+                                            @foreach (var obj in Model.l_T_MAE_TIPO_CONTROL_MEDICO)
+                                            {
+                                                if (obj.ID_TIPO_CONTROL_MEDICO == item.ID_TIPO_CONTROL_MEDICO)
+                                                {
+                                                    <option value='@obj.XID_TIPO_CONTROL_MEDICO' selected="selected">@obj.DESCRIPCION</option>
+                                                }
+                                                else
+                                                {
+                                                    <option value='@obj.XID_TIPO_CONTROL_MEDICO'>@obj.DESCRIPCION</option>
+                                                }
+                                            }
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <select class='form-group kComboBox' id='XID_MEDICO_EXA_ESP_@item.ID_ITEM_EVALUACION_CLINICA' name='XID_MEDICO_EXA_ESP_@item.ID_ITEM_EVALUACION_CLINICA'>
+                                            <option value="">-- SELECCIONE --</option>
+                                            @foreach (var obj in Model.l_T_MAE_MEDICO_EXA_ESP)
+                                            {
+                                                if (obj.ID_MEDICO == item.ID_MEDICO_EXA_ESP)
+                                                {
+                                                    <option value='@obj.XID_MEDICO' selected="selected">@obj.DESCRIPCION</option>
+                                                }
+                                                else
+                                                {
+                                                    <option value='@obj.XID_MEDICO'>@obj.DESCRIPCION</option>
+                                                }
+                                            }
+                                        </select>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        <tr>
+                            <td><strong>Con corrección</strong></td>
+                            <td colspan="4"><div class="form-group">@Html.TextBoxFor(model => model.VP_C_CORR, new { @class = "form-control", placeholder = "CON CORRECCIÓN", maxlength = 40 })</div></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sin corrección</strong></td>
+                            <td colspan="4"><div class="form-group">@Html.TextBoxFor(model => model.VP_S_CORR, new { @class = "form-control", placeholder = "CON CORRECCIÓN", maxlength = 40 })</div></td>
+                        </tr>
+                        @foreach (var item in Model.l_T_GEND_ITEM_EVAL_CLINICA_FICHA)
+                        {
+                            if (item.ORDEN >= 16 && item.ORDEN <= 17)
+                            {
+                                <tr class="recorrerItemEval" identificador="@item.ID_ITEM_EVALUACION_CLINICA">
+                                    <th>@(item.ORDEN + 43). @item.DESCRIPCION</th>
+                                    <td style='display:none;'>
+                                        <input type='text' class='form-control' id='XID_ITEM_EVALUACION_CLINICA_@item.ID_ITEM_EVALUACION_CLINICA' name='XID_ITEM_EVALUACION_CLINICA_@item.ID_ITEM_EVALUACION_CLINICA' value='@item.ID_ITEM_EVALUACION_CLINICA' />
+                                    </td>
+                                    <td>
+                                        <select class='form-group kComboBox' id='XID_TIPO_RESULTADO_EXAMEN_@item.ID_ITEM_EVALUACION_CLINICA' name='XID_TIPO_RESULTADO_EXAMEN_@item.ID_ITEM_EVALUACION_CLINICA'>
+                                            @foreach (var obj in Model.l_T_MAE_TIPO_RESULTADO_EXAMEN_OPC1)
+                                            {
+                                                if (obj.ID_TIPO_RESULTADO_EXAMEN == item.ID_TIPO_RESULTADO_EXAMEN)
+                                                {
+                                                    <option value='@obj.XID_TIPO_RESULTADO_EXAMEN' selected="selected">@obj.DESCRIPCION</option>
+                                                }
+                                                else
+                                                {
+                                                    <option value='@obj.XID_TIPO_RESULTADO_EXAMEN'>@obj.DESCRIPCION</option>
+                                                }
+                                            }
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <textarea class='form-control text-normal' id='OBSERVACIONES_@item.ID_ITEM_EVALUACION_CLINICA' name='OBSERVACIONES_@item.ID_ITEM_EVALUACION_CLINICA' rows='1' maxlength='500' onkeyup='countChar(this, 500)' autocomplete='off' placeholder='OBSERVACIONES'>@item.OBSERVACIONES</textarea>
+                                        <span><span class="char-num"> 500</span> caracteres</span>
+                                    </td>
+                                    <td>
+                                        <select class='form-group kComboBox' id='XID_TIPO_CONTROL_MEDICO_@item.ID_ITEM_EVALUACION_CLINICA' name='XID_TIPO_CONTROL_MEDICO_@item.ID_ITEM_EVALUACION_CLINICA'>
+                                            <option value="">-- SELECCIONE --</option>
+                                            @foreach (var obj in Model.l_T_MAE_TIPO_CONTROL_MEDICO)
+                                            {
+                                                if (obj.ID_TIPO_CONTROL_MEDICO == item.ID_TIPO_CONTROL_MEDICO)
+                                                {
+                                                    <option value='@obj.XID_TIPO_CONTROL_MEDICO' selected="selected">@obj.DESCRIPCION</option>
+                                                }
+                                                else
+                                                {
+                                                    <option value='@obj.XID_TIPO_CONTROL_MEDICO'>@obj.DESCRIPCION</option>
+                                                }
+                                            }
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <select class='form-group kComboBox' id='XID_MEDICO_EXA_ESP_@item.ID_ITEM_EVALUACION_CLINICA' name='XID_MEDICO_EXA_ESP_@item.ID_ITEM_EVALUACION_CLINICA'>
+                                            <option value="">-- SELECCIONE --</option>
+                                            @foreach (var obj in Model.l_T_MAE_MEDICO_EXA_ESP)
+                                            {
+                                                if (obj.ID_MEDICO == item.ID_MEDICO_EXA_ESP)
+                                                {
+                                                    <option value='@obj.XID_MEDICO' selected="selected">@obj.DESCRIPCION</option>
+                                                }
+                                                else
+                                                {
+                                                    <option value='@obj.XID_MEDICO'>@obj.DESCRIPCION</option>
+                                                }
+                                            }
+                                        </select>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        <tr>
+                            <td>
+                                @Html.Raw("<strong>61. OBSERVACIONES</strong>")
+                            </td>
+                            <td colspan="4">
+                                @Html.TextBoxFor(model => model.OBS_GEN_OFTALMOLOGIA, new { @class = "form-control", placeholder = "OBSERVACIONES", maxlength = 1900 })
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12">
+            <div class="table-responsive">
+                <table class="table table-bordered" id='tblItemEvaluacion'>
+                    <thead>
+                        <tr>
+                            <th>@Html.Raw("&nbsp; CHEQUEE CADA NUMERO EN LA COLUMNA CORRESPONDIENTE, ANOTE 'NE' SI NO ES EVALUADO &nbsp; ")</th>
+                            <th>@Html.Raw("&nbsp; EVALUACION &nbsp; ")</th>
+                            <th>@Html.Raw("&nbsp; OBSERVACION &nbsp; ")</th>
+                            <th>@Html.Raw("&nbsp; CONTROL &nbsp; ")</th>
+                            <th>@Html.Raw("&nbsp; FIRMA &nbsp; ")</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.l_T_GEND_ITEM_EVAL_CLINICA_FICHA)
+                        {
+                            if (item.ORDEN >= 18 && item.ORDEN <= 22)
+                            {
+                                <tr class="recorrerItemEval" identificador="@item.ID_ITEM_EVALUACION_CLINICA">
+                                    <th>@(item.ORDEN + 44). @item.DESCRIPCION</th>
+                                    <td style='display:none;'>
+                                        <input type='text' class='form-control' id='XID_ITEM_EVALUACION_CLINICA_@item.ID_ITEM_EVALUACION_CLINICA' name='XID_ITEM_EVALUACION_CLINICA_@item.ID_ITEM_EVALUACION_CLINICA' value='@item.ID_ITEM_EVALUACION_CLINICA' />
+                                    </td>
+                                    <td>
+                                        <select class='form-group kComboBox' id='XID_TIPO_RESULTADO_EXAMEN_@item.ID_ITEM_EVALUACION_CLINICA' name='XID_TIPO_RESULTADO_EXAMEN_@item.ID_ITEM_EVALUACION_CLINICA'>
+                                            @foreach (var obj in Model.l_T_MAE_TIPO_RESULTADO_EXAMEN_OPC1)
+                                            {
+                                                if (obj.ID_TIPO_RESULTADO_EXAMEN == item.ID_TIPO_RESULTADO_EXAMEN)
+                                                {
+                                                    <option value='@obj.XID_TIPO_RESULTADO_EXAMEN' selected="selected">@obj.DESCRIPCION</option>
+                                                }
+                                                else
+                                                {
+                                                    <option value='@obj.XID_TIPO_RESULTADO_EXAMEN'>@obj.DESCRIPCION</option>
+                                                }
+                                            }
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <textarea class='form-control text-normal' id='OBSERVACIONES_@item.ID_ITEM_EVALUACION_CLINICA' name='OBSERVACIONES_@item.ID_ITEM_EVALUACION_CLINICA' rows='1' maxlength='500' onkeyup='countChar(this, 500)' autocomplete='off' placeholder='OBSERVACIONES'>@item.OBSERVACIONES</textarea>
+                                        <span><span class="char-num"> 500</span> caracteres</span>
+                                    </td>
+                                    <td>
+                                        <select class='form-group kComboBox' id='XID_TIPO_CONTROL_MEDICO_@item.ID_ITEM_EVALUACION_CLINICA' name='XID_TIPO_CONTROL_MEDICO_@item.ID_ITEM_EVALUACION_CLINICA'>
+                                            <option value="">-- SELECCIONE --</option>
+                                            @foreach (var obj in Model.l_T_MAE_TIPO_CONTROL_MEDICO)
+                                            {
+                                                if (obj.ID_TIPO_CONTROL_MEDICO == item.ID_TIPO_CONTROL_MEDICO)
+                                                {
+                                                    <option value='@obj.XID_TIPO_CONTROL_MEDICO' selected="selected">@obj.DESCRIPCION</option>
+                                                }
+                                                else
+                                                {
+                                                    <option value='@obj.XID_TIPO_CONTROL_MEDICO'>@obj.DESCRIPCION</option>
+                                                }
+                                            }
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <select class='form-group kComboBox' id='XID_MEDICO_EXA_ESP_@item.ID_ITEM_EVALUACION_CLINICA' name='XID_MEDICO_EXA_ESP_@item.ID_ITEM_EVALUACION_CLINICA'>
+                                            <option value="">-- SELECCIONE --</option>
+                                            @foreach (var obj in Model.l_T_MAE_MEDICO_EXA_ESP)
+                                            {
+                                                if (obj.ID_MEDICO == item.ID_MEDICO_EXA_ESP)
+                                                {
+                                                    <option value='@obj.XID_MEDICO' selected="selected">@obj.DESCRIPCION</option>
+                                                }
+                                                else
+                                                {
+                                                    <option value='@obj.XID_MEDICO'>@obj.DESCRIPCION</option>
+                                                }
+                                            }
+                                        </select>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        <tr>
+                            <th>@Html.Raw("&nbsp; SENTADO &nbsp; ")</th>
+                            <th colspan="4">@Html.Raw("&nbsp; DE CUBITO &nbsp; ")</th>
+                        </tr>
+                        <tr>
+                            <td><div class="form-group">@Html.TextBoxFor(model => model.PA_S_SIS, new { @class = "form-control autoNumericPresionArterial", placeholder = "SISTOLE", maxlength = 8 })</div></td>
+                            <td colspan=4"><div class="form-group">@Html.TextBoxFor(model => model.PA_DC_SIS, new { @class = "form-control autoNumericPresionArterial", placeholder = "SISTOLE", maxlength = 8 })</div></td>
+                        </tr>
+                        <tr>
+                            <td><div class="form-group">@Html.TextBoxFor(model => model.PA_S_DIA, new { @class = "form-control autoNumericPresionArterial", placeholder = "DIASTOLE", maxlength = 8 })</div></td>
+                            <td colspan="4"><div class="form-group">@Html.TextBoxFor(model => model.PA_DC_DIA, new { @class = "form-control autoNumericPresionArterial", placeholder = "DIASTOLE", maxlength = 8 })</div></td>
+                        </tr>
+                        @foreach (var item in Model.l_T_GEND_ITEM_EVAL_CLINICA_FICHA)
+                        {
+                            if (item.ORDEN >= 23 && item.ORDEN <= 24)
+                            {
+                                <tr class="recorrerItemEval" identificador="@item.ID_ITEM_EVALUACION_CLINICA">
+                                    <th>@(item.ORDEN + 44). @item.DESCRIPCION</th>
+                                    <td style='display:none;'>
+                                        <input type='text' class='form-control' id='XID_ITEM_EVALUACION_CLINICA_@item.ID_ITEM_EVALUACION_CLINICA' name='XID_ITEM_EVALUACION_CLINICA_@item.ID_ITEM_EVALUACION_CLINICA' value='@item.ID_ITEM_EVALUACION_CLINICA' />
+                                    </td>
+                                    <td>
+                                        <select class='form-group kComboBox' id='XID_TIPO_RESULTADO_EXAMEN_@item.ID_ITEM_EVALUACION_CLINICA' name='XID_TIPO_RESULTADO_EXAMEN_@item.ID_ITEM_EVALUACION_CLINICA'>
+                                            @foreach (var obj in Model.l_T_MAE_TIPO_RESULTADO_EXAMEN_OPC1)
+                                            {
+                                                if (obj.ID_TIPO_RESULTADO_EXAMEN == item.ID_TIPO_RESULTADO_EXAMEN)
+                                                {
+                                                    <option value='@obj.XID_TIPO_RESULTADO_EXAMEN' selected="selected">@obj.DESCRIPCION</option>
+                                                }
+                                                else
+                                                {
+                                                    <option value='@obj.XID_TIPO_RESULTADO_EXAMEN'>@obj.DESCRIPCION</option>
+                                                }
+                                            }
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <textarea class='form-control text-normal' id='OBSERVACIONES_@item.ID_ITEM_EVALUACION_CLINICA' name='OBSERVACIONES_@item.ID_ITEM_EVALUACION_CLINICA' rows='1' maxlength='500' onkeyup='countChar(this, 500)' autocomplete='off' placeholder='OBSERVACIONES'>@item.OBSERVACIONES</textarea>
+                                        <span><span class="char-num"> 500</span> caracteres</span>
+                                    </td>
+                                    <td>
+                                        <select class='form-group kComboBox' id='XID_TIPO_CONTROL_MEDICO_@item.ID_ITEM_EVALUACION_CLINICA' name='XID_TIPO_CONTROL_MEDICO_@item.ID_ITEM_EVALUACION_CLINICA'>
+                                            <option value="">-- SELECCIONE --</option>
+                                            @foreach (var obj in Model.l_T_MAE_TIPO_CONTROL_MEDICO)
+                                            {
+                                                if (obj.ID_TIPO_CONTROL_MEDICO == item.ID_TIPO_CONTROL_MEDICO)
+                                                {
+                                                    <option value='@obj.XID_TIPO_CONTROL_MEDICO' selected="selected">@obj.DESCRIPCION</option>
+                                                }
+                                                else
+                                                {
+                                                    <option value='@obj.XID_TIPO_CONTROL_MEDICO'>@obj.DESCRIPCION</option>
+                                                }
+                                            }
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <select class='form-group kComboBox' id='XID_MEDICO_EXA_ESP_@item.ID_ITEM_EVALUACION_CLINICA' name='XID_MEDICO_EXA_ESP_@item.ID_ITEM_EVALUACION_CLINICA'>
+                                            <option value="">-- SELECCIONE --</option>
+                                            @foreach (var obj in Model.l_T_MAE_MEDICO_EXA_ESP)
+                                            {
+                                                if (obj.ID_MEDICO == item.ID_MEDICO_EXA_ESP)
+                                                {
+                                                    <option value='@obj.XID_MEDICO' selected="selected">@obj.DESCRIPCION</option>
+                                                }
+                                                else
+                                                {
+                                                    <option value='@obj.XID_MEDICO'>@obj.DESCRIPCION</option>
+                                                }
+                                            }
+                                        </select>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+                <table class="table table-bordered" id='tblItemEvaluacion'>
+                    <thead>
+                        <tr>
+                            <th>@Html.Raw("&nbsp; CHEQUEE CADA NUMERO EN LA COLUMNA CORRESPONDIENTE, ANOTE 'NE' SI NO ES EVALUADO &nbsp; ")</th>
+                            <th>@Html.Raw("&nbsp; EVALUACION &nbsp; ")</th>
+                            <th>@Html.Raw("&nbsp; OBSERVACION &nbsp; ")</th>
+                            <th>@Html.Raw("&nbsp; CONTROL &nbsp; ")</th>
+                            <th>@Html.Raw("&nbsp; FIRMA &nbsp; ")</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.l_T_GEND_ITEM_EVAL_CLINICA_FICHA)
+                        {
+                            if (item.ORDEN >= 25 && item.ORDEN <= 40)
+                            {
+                                <tr class="recorrerItemEval" identificador="@item.ID_ITEM_EVALUACION_CLINICA">
+                                    <th>@(item.ORDEN + 44). @item.DESCRIPCION @if (item.ORDEN + 44 == 84)
+                                    {<p>La información odontológica es registrada por el médico examinador. La información se encuentra sustentado en el odontograma.</p>}</th>
+                                    <td style='display:none;'>
+                                        <input type='text' class='form-control' id='XID_ITEM_EVALUACION_CLINICA_@item.ID_ITEM_EVALUACION_CLINICA' name='XID_ITEM_EVALUACION_CLINICA_@item.ID_ITEM_EVALUACION_CLINICA' value='@item.ID_ITEM_EVALUACION_CLINICA' />
+                                    </td>
+                                    <td>
+                                        <select class='form-group kComboBox' id='XID_TIPO_RESULTADO_EXAMEN_@item.ID_ITEM_EVALUACION_CLINICA' name='XID_TIPO_RESULTADO_EXAMEN_@item.ID_ITEM_EVALUACION_CLINICA'>
+                                            @foreach (var obj in Model.l_T_MAE_TIPO_RESULTADO_EXAMEN_OPC1)
+                                            {
+                                                if (obj.ID_TIPO_RESULTADO_EXAMEN == item.ID_TIPO_RESULTADO_EXAMEN)
+                                                {
+                                                    <option value='@obj.XID_TIPO_RESULTADO_EXAMEN' selected="selected">@obj.DESCRIPCION</option>
+                                                }
+                                                else
+                                                {
+                                                    <option value='@obj.XID_TIPO_RESULTADO_EXAMEN'>@obj.DESCRIPCION</option>
+                                                }
+                                            }
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <textarea class='form-control text-normal' id='OBSERVACIONES_@item.ID_ITEM_EVALUACION_CLINICA' name='OBSERVACIONES_@item.ID_ITEM_EVALUACION_CLINICA' rows='1' maxlength='500' onkeyup='countChar(this, 500)' autocomplete='off' placeholder='OBSERVACIONES'>@item.OBSERVACIONES</textarea>
+                                        <span><span class="char-num"> 500</span> caracteres</span>
+                                    </td>
+                                    <td>
+                                        <select class='form-group kComboBox' id='XID_TIPO_CONTROL_MEDICO_@item.ID_ITEM_EVALUACION_CLINICA' name='XID_TIPO_CONTROL_MEDICO_@item.ID_ITEM_EVALUACION_CLINICA'>
+                                            <option value="">-- SELECCIONE --</option>
+                                            @foreach (var obj in Model.l_T_MAE_TIPO_CONTROL_MEDICO)
+                                            {
+                                                if (obj.ID_TIPO_CONTROL_MEDICO == item.ID_TIPO_CONTROL_MEDICO)
+                                                {
+                                                    <option value='@obj.XID_TIPO_CONTROL_MEDICO' selected="selected">@obj.DESCRIPCION</option>
+                                                }
+                                                else
+                                                {
+                                                    <option value='@obj.XID_TIPO_CONTROL_MEDICO'>@obj.DESCRIPCION</option>
+                                                }
+                                            }
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <select class='form-group kComboBox' id='XID_MEDICO_EXA_ESP_@item.ID_ITEM_EVALUACION_CLINICA' name='XID_MEDICO_EXA_ESP_@item.ID_ITEM_EVALUACION_CLINICA'>
+                                            <option value="">-- SELECCIONE --</option>
+                                            @foreach (var obj in Model.l_T_MAE_MEDICO_EXA_ESP)
+                                            {
+                                                if (obj.ID_MEDICO == item.ID_MEDICO_EXA_ESP)
+                                                {
+                                                    <option value='@obj.XID_MEDICO' selected="selected">@obj.DESCRIPCION</option>
+                                                }
+                                                else
+                                                {
+                                                    <option value='@obj.XID_MEDICO'>@obj.DESCRIPCION</option>
+                                                }
+                                            }
+                                        </select>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+                <table class="table table-bordered" id='tblDientePaciente'>
+                    <thead>
+                        <tr>
+                            <th colspan="9">@Html.Raw("SI EN EL SIGUIENTE APARTADO DE DETALLE DENTAL VISUALIZA DATOS, SOLO ACTUALICELO EN CASO DE SER NECESARIO")</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th><strong>DERECHA</strong></th>
+                            @foreach (var item in Model.l_T_GEND_DIENTE_PACIENTE)
+                            {
+                                if (item.ID_DIENTE >= 1 && item.ID_DIENTE <= 8)
+                                {
+                                    <td class="recorrerDientePaciente" identificador="@item.ID_DIENTE">
+                                        <input style='display:none;' type='text' class='form-control' id='XID_DIENTE_@item.ID_DIENTE' name='XID_DIENTE_@item.ID_DIENTE' value='@item.ID_DIENTE' />
+                                        <select class='form-group kComboBox' id='XID_ESTADO_DIENTE_@item.ID_DIENTE' name='XID_ESTADO_DIENTE_@item.ID_DIENTE'>
+                                            <option value="">-- SELECCIONE --</option>
+                                            @foreach (var obj in Model.l_T_MAE_ESTADO_DIENTE)
+                                            {
+                                                if (obj.ID_ESTADO_DIENTE == item.ID_ESTADO_DIENTE)
+                                                {
+                                                    <option value='@obj.XID_ESTADO_DIENTE' selected="selected">@obj.DESCRIPCION</option>
+                                                }
+                                                else
+                                                {
+                                                    <option value='@obj.XID_ESTADO_DIENTE'>@obj.DESCRIPCION</option>
+                                                }
+                                            }
+                                        </select>
+                                    </td>
+                                }
+                            }
+                        </tr>
+                        <tr>
+                            <th><strong>DERECHA</strong></th>
+                            @foreach (var item in Model.l_T_GEND_DIENTE_PACIENTE)
+                            {
+                                if (item.ID_DIENTE >= 1 && item.ID_DIENTE <= 8)
+                                {
+                                    <td class="text-center"><strong>@item.DESCRIPCION</strong></td>
+                                }
+                            }
+                        </tr>
+                        <tr>
+                            <th><strong>DERECHA</strong></th>
+                            @foreach (var item in Model.l_T_GEND_DIENTE_PACIENTE)
+                            {
+                                if (item.ID_DIENTE >= 17 && item.ID_DIENTE <= 24)
+                                {
+                                    <td class="text-center"><strong>@item.DESCRIPCION</strong></td>
+                                }
+                            }
+                        </tr>
+                        <tr>
+                            <th><strong>DERECHA</strong></th>
+                            @foreach (var item in Model.l_T_GEND_DIENTE_PACIENTE)
+                            {
+                                if (item.ID_DIENTE >= 17 && item.ID_DIENTE <= 24)
+                                {
+                                    <td class="recorrerDientePaciente" identificador="@item.ID_DIENTE">
+                                        <input style='display:none;' type='text' class='form-control' id='XID_DIENTE_@item.ID_DIENTE' name='XID_DIENTE_@item.ID_DIENTE' value='@item.ID_DIENTE' />
+                                        <select class='form-group kComboBox' id='XID_ESTADO_DIENTE_@item.ID_DIENTE' name='XID_ESTADO_DIENTE_@item.ID_DIENTE'>
+                                            <option value="">-- SELECCIONE --</option>
+                                            @foreach (var obj in Model.l_T_MAE_ESTADO_DIENTE)
+                                            {
+                                                if (obj.ID_ESTADO_DIENTE == item.ID_ESTADO_DIENTE)
+                                                {
+                                                    <option value='@obj.XID_ESTADO_DIENTE' selected="selected">@obj.DESCRIPCION</option>
+                                                }
+                                                else
+                                                {
+                                                    <option value='@obj.XID_ESTADO_DIENTE'>@obj.DESCRIPCION</option>
+                                                }
+                                            }
+                                        </select>
+                                    </td>
+                                }
+                            }
+                        </tr>
+                        <tr>
+                            <th><strong>IZQUIERDA</strong></th>
+                            @foreach (var item in Model.l_T_GEND_DIENTE_PACIENTE)
+                            {
+                                if (item.ID_DIENTE >= 9 && item.ID_DIENTE <= 16)
+                                {
+                                    <td class="recorrerDientePaciente" identificador="@item.ID_DIENTE">
+                                        <input style='display:none;' type='text' class='form-control' id='XID_DIENTE_@item.ID_DIENTE' name='XID_DIENTE_@item.ID_DIENTE' value='@item.ID_DIENTE' />
+                                        <select class='form-group kComboBox' id='XID_ESTADO_DIENTE_@item.ID_DIENTE' name='XID_ESTADO_DIENTE_@item.ID_DIENTE'>
+                                            <option value="">-- SELECCIONE --</option>
+                                            @foreach (var obj in Model.l_T_MAE_ESTADO_DIENTE)
+                                            {
+                                                if (obj.ID_ESTADO_DIENTE == item.ID_ESTADO_DIENTE)
+                                                {
+                                                    <option value='@obj.XID_ESTADO_DIENTE' selected="selected">@obj.DESCRIPCION</option>
+                                                }
+                                                else
+                                                {
+                                                    <option value='@obj.XID_ESTADO_DIENTE'>@obj.DESCRIPCION</option>
+                                                }
+                                            }
+                                        </select>
+                                    </td>
+                                }
+                            }
+                        </tr>
+                        <tr>
+                            <th><strong>IZQUIERDA</strong></th>
+                            @foreach (var item in Model.l_T_GEND_DIENTE_PACIENTE)
+                            {
+                                if (item.ID_DIENTE >= 9 && item.ID_DIENTE <= 16)
+                                {
+                                    <td class="text-center"><strong>@item.DESCRIPCION</strong></td>
+                                }
+                            }
+                        </tr>
+                        <tr>
+                            <th><strong>IZQUIERDA</strong></th>
+                            @foreach (var item in Model.l_T_GEND_DIENTE_PACIENTE)
+                            {
+                                if (item.ID_DIENTE >= 25 && item.ID_DIENTE <= 32)
+                                {
+                                    <td class="text-center"><strong>@item.DESCRIPCION</strong></td>
+                                }
+                            }
+                        </tr>
+                        <tr>
+                            <th><strong>IZQUIERDA</strong></th>
+                            @foreach (var item in Model.l_T_GEND_DIENTE_PACIENTE)
+                            {
+                                if (item.ID_DIENTE >= 25 && item.ID_DIENTE <= 32)
+                                {
+                                    <td class="recorrerDientePaciente" identificador="@item.ID_DIENTE">
+                                        <input style='display:none;' type='text' class='form-control' id='XID_DIENTE_@item.ID_DIENTE' name='XID_DIENTE_@item.ID_DIENTE' value='@item.ID_DIENTE' />
+                                        <select class='form-group kComboBox' id='XID_ESTADO_DIENTE_@item.ID_DIENTE' name='XID_ESTADO_DIENTE_@item.ID_DIENTE'>
+                                            <option value="">-- SELECCIONE --</option>
+                                            @foreach (var obj in Model.l_T_MAE_ESTADO_DIENTE)
+                                            {
+                                                if (obj.ID_ESTADO_DIENTE == item.ID_ESTADO_DIENTE)
+                                                {
+                                                    <option value='@obj.XID_ESTADO_DIENTE' selected="selected">@obj.DESCRIPCION</option>
+                                                }
+                                                else
+                                                {
+                                                    <option value='@obj.XID_ESTADO_DIENTE'>@obj.DESCRIPCION</option>
+                                                }
+                                            }
+                                        </select>
+                                    </td>
+                                }
+                            }
+                        </tr>
+                    </tbody>
+                </table>
+                <table class="table table-bordered" id='tblItemEvaluacion'>
+                    <thead>
+                        <tr>
+                            <th>@Html.Raw(" EXAMENES AUXILIARES ")</th>
+                            <th>@Html.Raw(" EVALUACION ")</th>
+                            <th>@Html.Raw(" OBSERVACION ")</th>
+                            <th>@Html.Raw(" CONTROL ")</th>
+                            <th>@Html.Raw(" ADJUNTO ")</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.l_T_GEND_ITEM_EVAL_CLINICA_FICHA)
+                        {
+                            if (item.ORDEN >= 41 && item.ID_ITEM_EVALUACION_CLINICA <= 47)
+                            {
+                                <tr class="recorrerItemEval" identificador="@item.ID_ITEM_EVALUACION_CLINICA">
+                                    <th>@(item.ORDEN + 44). @item.DESCRIPCION</th>
+                                    <td style='display:none;'>
+                                        <input type='text' class='form-control' id='XID_ITEM_EVALUACION_CLINICA_@item.ID_ITEM_EVALUACION_CLINICA' name='XID_ITEM_EVALUACION_CLINICA_@item.ID_ITEM_EVALUACION_CLINICA' value='@item.ID_ITEM_EVALUACION_CLINICA' />
+                                    </td>
+                                    <td>
+                                        <select class='form-group kComboBox' id='XID_TIPO_RESULTADO_EXAMEN_@item.ID_ITEM_EVALUACION_CLINICA' name='XID_TIPO_RESULTADO_EXAMEN_@item.ID_ITEM_EVALUACION_CLINICA'>
+                                            @if (item.ID_ITEM_EVALUACION_CLINICA == 42 || item.ID_ITEM_EVALUACION_CLINICA == 47)
+                                            {
+                                                foreach (var obj in Model.l_T_MAE_TIPO_RESULTADO_EXAMEN_OPC2)
+                                                {
+                                                    if (obj.ID_TIPO_RESULTADO_EXAMEN == item.ID_TIPO_RESULTADO_EXAMEN)
+                                                    {
+                                                        <option value='@obj.XID_TIPO_RESULTADO_EXAMEN' selected="selected">@obj.DESCRIPCION</option>
+                                                    }
+                                                    else
+                                                    {
+                                                        <option value='@obj.XID_TIPO_RESULTADO_EXAMEN'>@obj.DESCRIPCION</option>
+                                                    }
+                                                }
+                                            }
+                                            else
+                                            {
+                                                foreach (var obj in Model.l_T_MAE_TIPO_RESULTADO_EXAMEN_OPC1)
+                                                {
+                                                    if (obj.ID_TIPO_RESULTADO_EXAMEN == item.ID_TIPO_RESULTADO_EXAMEN)
+                                                    {
+                                                        <option value='@obj.XID_TIPO_RESULTADO_EXAMEN' selected="selected">@obj.DESCRIPCION</option>
+                                                    }
+                                                    else
+                                                    {
+                                                        <option value='@obj.XID_TIPO_RESULTADO_EXAMEN'>@obj.DESCRIPCION</option>
+                                                    }
+                                                }
+                                            }
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <textarea class='form-control text-normal' id='OBSERVACIONES_@item.ID_ITEM_EVALUACION_CLINICA' name='OBSERVACIONES_@item.ID_ITEM_EVALUACION_CLINICA' rows='1' maxlength='500' onkeyup='countChar(this, 500)' autocomplete='off' placeholder='OBSERVACIONES'>@item.OBSERVACIONES</textarea>
+                                        <span><span class="char-num"> 500</span> caracteres</span>
+                                    </td>
+                                    <td>
+                                        <select class='form-group kComboBox' id='XID_TIPO_CONTROL_MEDICO_@item.ID_ITEM_EVALUACION_CLINICA' name='XID_TIPO_CONTROL_MEDICO_@item.ID_ITEM_EVALUACION_CLINICA'>
+                                            <option value="">-- SELECCIONE --</option>
+                                            @foreach (var obj in Model.l_T_MAE_TIPO_CONTROL_MEDICO)
+                                            {
+                                                if (obj.ID_TIPO_CONTROL_MEDICO == item.ID_TIPO_CONTROL_MEDICO)
+                                                {
+                                                    <option value='@obj.XID_TIPO_CONTROL_MEDICO' selected="selected">@obj.DESCRIPCION</option>
+                                                }
+                                                else
+                                                {
+                                                    <option value='@obj.XID_TIPO_CONTROL_MEDICO'>@obj.DESCRIPCION</option>
+                                                }
+                                            }
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <div class="kv-avatar center-block text-center" style="width:100%">
+                                            @if (string.IsNullOrEmpty(Model.XID_EVALUACION_CLINICA))
+                                            {
+                                                <input type="file" name="DOCUMENTO_ADJUNTO_@item.ID_ITEM_EVALUACION_CLINICA" id="DOCUMENTO_ADJUNTO_@item.ID_ITEM_EVALUACION_CLINICA" class="file-loading">
+                                                <div id="kv-avatar-errors-2_@item.ID_ITEM_EVALUACION_CLINICA" class="center-block" style="width:100%;display:none"></div>
+                                            }
+                                            else
+                                            {
+                                                if (Model.FLG_FICHA_INCOMPLETA || Model.FLG_CORRIGIENDO)
+                                                {
+                                                    if (Model.FLG_PERFIL_MEDICO_EXAMINADOR && !Model.FLG_REVISADO_EXAM)
+                                                    {
+                                                        if (string.IsNullOrEmpty(item.NOMBRE_REFERENCIAL))
+                                                        {
+                                                            <input type="file" name="DOCUMENTO_ADJUNTO_@item.ID_ITEM_EVALUACION_CLINICA" id="DOCUMENTO_ADJUNTO_@item.ID_ITEM_EVALUACION_CLINICA" class="file-loading">
+                                                            <div id="kv-avatar-errors-2_@item.ID_ITEM_EVALUACION_CLINICA" class="center-block" style="width:100%;display:none"></div>
+                                                            <div id="FlgActualizaAdjunto_@item.ID_ITEM_EVALUACION_CLINICA" style="display:none">1</div>
+                                                        }
+                                                        else
+                                                        {
+                                                            <button type="button" id="docAdjunto_@item.ID_ITEM_EVALUACION_CLINICA" class="btn btn-primary btn-sm" style="width:100%" data-url="@Url.Action("DescargarAdjunto", "FichaExamen", new { })" data-nombre-file="@item.NOMBRE_FILE"><span class="fa fa-file-pdf-o fa-1x"></span>&nbsp;&nbsp;@item.NOMBRE_REFERENCIAL</button>
+                                                            <div id="contenedorAdjunto_@item.ID_ITEM_EVALUACION_CLINICA" style="display:none;">
+                                                                <input type="file" name="DOCUMENTO_ADJUNTO_@item.ID_ITEM_EVALUACION_CLINICA" id="DOCUMENTO_ADJUNTO_@item.ID_ITEM_EVALUACION_CLINICA" class="file-loading">
+                                                            </div>
+                                                            <div id="kv-avatar-errors-2_@item.ID_ITEM_EVALUACION_CLINICA" class="center-block" style="width:100%;display:none"></div>
+                                                            <button type="button" id="BtnActualizarAdjunto_@item.ID_ITEM_EVALUACION_CLINICA" class="btn btn-primary btn-sm"><span class="fa fa-file-pdf-o fa-1x"></span>&nbsp;&nbsp;ACTUALIZAR</button>
+                                                            <div id="FlgActualizaAdjunto_@item.ID_ITEM_EVALUACION_CLINICA" style="display:none">0</div>
+                                                        }
+                                                    }
+                                                    else
+                                                    {
+                                                        if (string.IsNullOrEmpty(item.NOMBRE_REFERENCIAL))
+                                                        {
+                                                            <div>SIN ARCHIVO ADJUNTO</div>
+                                                        }
+                                                        else
+                                                        {
+                                                            <button type="button" id="docAdjunto_@item.ID_ITEM_EVALUACION_CLINICA" class="btn btn-primary btn-sm" data-url="@Url.Action("DescargarAdjunto", "FichaExamen", new { })" data-nombre-file="@item.NOMBRE_FILE"><span class="fa fa-file-pdf-o fa-1x"></span>&nbsp;&nbsp;@item.NOMBRE_REFERENCIAL</button>
+                                                        }
+                                                    }
+                                                }
+                                                else
+                                                {
+                                                    if (string.IsNullOrEmpty(item.NOMBRE_REFERENCIAL))
+                                                    {
+                                                        <div>SIN ARCHIVO ADJUNTO</div>
+                                                    }
+                                                    else
+                                                    {
+                                                        <button type="button" id="docAdjunto_@item.ID_ITEM_EVALUACION_CLINICA" class="btn btn-primary btn-sm" data-url="@Url.Action("DescargarAdjunto", "FichaExamen", new { })" data-nombre-file="@item.NOMBRE_FILE"><span class="fa fa-file-pdf-o fa-1x"></span>&nbsp;&nbsp;@item.NOMBRE_REFERENCIAL</button>
+                                                    }
+                                                }
+                                            }
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        <tr>
+                            <th>@Html.Raw("92. GRUPO DE SANGRE Y FACTOR RH")</th>
+                            <td colspan="4">
+                                <div class="form-group">
+                                    @Html.DropDownListFor(model => model.XID_TIPO_SANGRE, new SelectList(Model.l_T_MAE_TIPO_SANGRE, "XID_TIPO_SANGRE", "DESCRIPCION"), "-- SELECCIONE --", new { @class = "form-control kDropDownList" })
+                                </div>
+                            </td>
+                        </tr>
+                        @foreach (var item in Model.l_T_GEND_ITEM_EVAL_CLINICA_FICHA)
+                        {
+                            if (item.ORDEN >= 48 && item.ORDEN <= 50)
+                            {
+                                <tr class="recorrerItemEval" identificador="@item.ID_ITEM_EVALUACION_CLINICA">
+                                    <th>@(item.ORDEN + 45). @item.DESCRIPCION</th>
+                                    <td style='display:none;'>
+                                        <input type='text' class='form-control' id='XID_ITEM_EVALUACION_CLINICA_@item.ID_ITEM_EVALUACION_CLINICA' name='XID_ITEM_EVALUACION_CLINICA_@item.ID_ITEM_EVALUACION_CLINICA' value='@item.ID_ITEM_EVALUACION_CLINICA' />
+                                    </td>
+                                    <td>
+                                        <select class='form-group kComboBox' id='XID_TIPO_RESULTADO_EXAMEN_@item.ID_ITEM_EVALUACION_CLINICA' name='XID_TIPO_RESULTADO_EXAMEN_@item.ID_ITEM_EVALUACION_CLINICA'>
+                                            @foreach (var obj in Model.l_T_MAE_TIPO_RESULTADO_EXAMEN_OPC1)
+                                            {
+                                                if (obj.ID_TIPO_RESULTADO_EXAMEN == item.ID_TIPO_RESULTADO_EXAMEN)
+                                                {
+                                                    <option value='@obj.XID_TIPO_RESULTADO_EXAMEN' selected="selected">@obj.DESCRIPCION</option>
+                                                }
+                                                else
+                                                {
+                                                    <option value='@obj.XID_TIPO_RESULTADO_EXAMEN'>@obj.DESCRIPCION</option>
+                                                }
+                                            }
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <textarea class='form-control text-normal' id='OBSERVACIONES_@item.ID_ITEM_EVALUACION_CLINICA' name='OBSERVACIONES_@item.ID_ITEM_EVALUACION_CLINICA' rows='1' maxlength='500' onkeyup='countChar(this, 500)' autocomplete='off' placeholder='OBSERVACIONES'>@item.OBSERVACIONES</textarea>
+                                        <span><span class="char-num"> 500</span> caracteres</span>
+                                    </td>
+                                    <td>
+                                        <select class='form-group kComboBox' id='XID_TIPO_CONTROL_MEDICO_@item.ID_ITEM_EVALUACION_CLINICA' name='XID_TIPO_CONTROL_MEDICO_@item.ID_ITEM_EVALUACION_CLINICA'>
+                                            <option value="">-- SELECCIONE --</option>
+
+                                            @foreach (var obj in Model.l_T_MAE_TIPO_CONTROL_MEDICO)
+                                            {
+                                                if (obj.ID_TIPO_CONTROL_MEDICO == item.ID_TIPO_CONTROL_MEDICO)
+                                                {
+                                                    <option value='@obj.XID_TIPO_CONTROL_MEDICO' selected="selected">@obj.DESCRIPCION</option>
+                                                }
+                                                else
+                                                {
+                                                    <option value='@obj.XID_TIPO_CONTROL_MEDICO'>@obj.DESCRIPCION</option>
+                                                }
+                                            }
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <div class="kv-avatar center-block text-center" style="width:100%">
+                                            @if (string.IsNullOrEmpty(Model.XID_EVALUACION_CLINICA))
+                                            {
+                                                <input type="file" name="DOCUMENTO_ADJUNTO_@item.ID_ITEM_EVALUACION_CLINICA" id="DOCUMENTO_ADJUNTO_@item.ID_ITEM_EVALUACION_CLINICA" class="file-loading">
+                                                <div id="kv-avatar-errors-2_@item.ID_ITEM_EVALUACION_CLINICA" class="center-block" style="width:100%;display:none"></div>
+                                            }
+                                            else
+                                            {
+                                                if (Model.FLG_FICHA_INCOMPLETA || Model.FLG_CORRIGIENDO)
+                                                {
+                                                    if (Model.FLG_PERFIL_MEDICO_EXAMINADOR && !Model.FLG_REVISADO_EXAM)
+                                                    {
+                                                        if (string.IsNullOrEmpty(item.NOMBRE_REFERENCIAL))
+                                                        {
+                                                            <input type="file" name="DOCUMENTO_ADJUNTO_@item.ID_ITEM_EVALUACION_CLINICA" id="DOCUMENTO_ADJUNTO_@item.ID_ITEM_EVALUACION_CLINICA" class="file-loading">
+                                                            <div id="kv-avatar-errors-2_@item.ID_ITEM_EVALUACION_CLINICA" class="center-block" style="width:100%;display:none"></div>
+                                                            <div id="FlgActualizaAdjunto_@item.ID_ITEM_EVALUACION_CLINICA" style="display:none">1</div>
+                                                        }
+                                                        else
+                                                        {
+                                                            <button type="button" id="docAdjunto_@item.ID_ITEM_EVALUACION_CLINICA" class="btn btn-primary btn-sm" style="width:100%" data-url="@Url.Action("DescargarAdjunto", "FichaExamen", new { })" data-nombre-file="@item.NOMBRE_FILE"><span class="fa fa-file-pdf-o fa-1x"></span>&nbsp;&nbsp;@item.NOMBRE_REFERENCIAL</button>
+                                                            <div id="contenedorAdjunto_@item.ID_ITEM_EVALUACION_CLINICA" style="display:none;">
+                                                                <input type="file" name="DOCUMENTO_ADJUNTO_@item.ID_ITEM_EVALUACION_CLINICA" id="DOCUMENTO_ADJUNTO_@item.ID_ITEM_EVALUACION_CLINICA" class="file-loading">
+                                                            </div>
+                                                            <div id="kv-avatar-errors-2_@item.ID_ITEM_EVALUACION_CLINICA" class="center-block" style="width:100%;display:none"></div>
+                                                            <button type="button" id="BtnActualizarAdjunto_@item.ID_ITEM_EVALUACION_CLINICA" class="btn btn-primary btn-sm"><span class="fa fa-file-pdf-o fa-1x"></span>&nbsp;&nbsp;ACTUALIZAR</button>
+                                                            <div id="FlgActualizaAdjunto_@item.ID_ITEM_EVALUACION_CLINICA" style="display:none">0</div>
+                                                        }
+                                                    }
+                                                    else
+                                                    {
+                                                        if (string.IsNullOrEmpty(item.NOMBRE_REFERENCIAL))
+                                                        {
+                                                            <div>SIN ARCHIVO ADJUNTO</div>
+                                                        }
+                                                        else
+                                                        {
+                                                            <button type="button" id="docAdjunto_@item.ID_ITEM_EVALUACION_CLINICA" class="btn btn-primary btn-sm" data-url="@Url.Action("DescargarAdjunto", "FichaExamen", new { })" data-nombre-file="@item.NOMBRE_FILE"><span class="fa fa-file-pdf-o fa-1x"></span>&nbsp;&nbsp;@item.NOMBRE_REFERENCIAL</button>
+                                                        }
+                                                    }
+                                                }
+                                                else
+                                                {
+                                                    if (string.IsNullOrEmpty(item.NOMBRE_REFERENCIAL))
+                                                    {
+                                                        <div>SIN ARCHIVO ADJUNTO</div>
+                                                    }
+                                                    else
+                                                    {
+                                                        <button type="button" id="docAdjunto_@item.ID_ITEM_EVALUACION_CLINICA" class="btn btn-primary btn-sm" data-url="@Url.Action("DescargarAdjunto", "FichaExamen", new { })" data-nombre-file="@item.NOMBRE_FILE"><span class="fa fa-file-pdf-o fa-1x"></span>&nbsp;&nbsp;@item.NOMBRE_REFERENCIAL</button>
+                                                    }
+                                                }
+                                            }
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6">
+            <fieldset class="dhhBorder">
+                <legend class="dhhBorder fw-semibold">96. Examenes Especiales adicionales indicados</legend>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            @Html.TextAreaFor(model => model.EXAM_ESPE_ADICIONALES, new { @class = "form-control text-normal", rows = 3, maxlength = 2000, onkeyup = "countChar(this, 2000)", @autocomplete = "off", @placeholder = "INGRESE SOLO LOS NUMERALES" })
+                            <div><span class="char-num">2000</span> caracteres</div>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+        <div class="col-md-6">
+            <fieldset class="dhhBorder">
+                <legend class="dhhBorder fw-semibold">97. Observaciones</legend>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            @Html.TextAreaFor(model => model.OBSERVACIONES_GENERALES, new { @class = "form-control text-normal", rows = 3, maxlength = 2000, onkeyup = "countChar(this, 2000)", @autocomplete = "off", @placeholder = "INGRESE SOLO LOS NUMERALES" })
+                            <div><span class="char-num">2000</span> caracteres</div>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+</fieldset>
+<script>
+    var resultadosExamen1 = @Html.Raw(Json.Encode(Model.l_T_MAE_TIPO_RESULTADO_EXAMEN_OPC1.Select(x => x.XID_TIPO_RESULTADO_EXAMEN)));
+    var resultadosExamen2 = @Html.Raw(Json.Encode(Model.l_T_MAE_TIPO_RESULTADO_EXAMEN_OPC2.Select(x => x.XID_TIPO_RESULTADO_EXAMEN)));
+    var listaControl = @Html.Raw(Json.Encode(Model.l_T_MAE_TIPO_CONTROL_MEDICO.Select(x => x.XID_TIPO_CONTROL_MEDICO)));
+    var listaMedicos = @Html.Raw(Json.Encode(Model.l_T_MAE_MEDICO_EXA_ESP.Select(x => x.XID_MEDICO)));
+    var listaEstadoDiente = @Html.Raw(Json.Encode(Model.l_T_MAE_ESTADO_DIENTE.Select(x => x.XID_ESTADO_DIENTE)));
+</script>

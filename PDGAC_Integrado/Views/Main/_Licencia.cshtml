@@ -1,0 +1,246 @@
+﻿@using Entidades;
+@using Entidades.Helpers
+@model Entidades.T_GENM_PERSONAL_AERONAUTICO
+
+<style>
+    .text-negrita {
+        font-weight: 600;
+    }
+</style>
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+
+        <div class="modal-header-primary">
+            <strong>
+                LICENCIA AERONÁUTICA - DGAC PERU
+            </strong>
+        </div>
+        <div class="modal-body" >
+            <form class="form-horizontal">
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="row" style="text-align:center;">
+                            <img id="foto_percard2" src="@Url.Action("foto_percard", "Upload")?img=@Model.ARCHIVO_FOTO" width="140" height="160" />
+                        </div>
+                        @if (Model.o_Genm_Licencia.FLG_HISTORICO)
+                        {
+                            <div class="col-md-12" style="padding-top:10px;">
+                                <div class="alert alert-info" role="alert">
+                                    <span class="glyphicon glyphicon-info-sign"></span> Los datos brindados forman parte de un registro historico.
+                                </div>
+                            </div>
+                            
+                        }
+
+                        <br />
+                    </div>
+                    <div class="col-md-9">
+                        <fieldset class="dhhBorder">
+                            <legend class="dhhBorder text-primary"><span class="glyphicon glyphicon-user"></span>&nbsp;Datos Personales</legend>
+                            <div class="row">
+                                <div class="row">
+                                    <div class="col-md-8">
+                                        <label class="control-label">&nbsp;&nbsp;&nbsp;&nbsp;Nombre y Apellidos:</label>
+                                        <div class="col-md-12">
+                                            @Model.NOMBRE_COMPLETO
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="control-label">&nbsp;&nbsp;&nbsp;&nbsp;Nacionalidad:</label>
+                                        <div class="col-md-12">
+                                            @Model.DESC_NACIONALIDAD
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-8">
+                                        <label class="control-label">&nbsp;&nbsp;&nbsp;&nbsp;Licencia:</label>
+                                        <div class="col-md-12">
+                                            @Model.o_Genm_Licencia.TIPO_LICENCIA
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="control-label">&nbsp;&nbsp;&nbsp;&nbsp;Numero Licencia:</label>
+                                        <div class="col-md-12">
+                                            @Model.o_Genm_Licencia.NRO_LICENCIA
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <label class="control-label">&nbsp;&nbsp;&nbsp;&nbsp;Fecha Expedición:</label>
+                                        <div class="col-md-12">
+                                            @Model.o_Genm_Licencia.FECHA_EXPEDICION
+                                        </div>
+                                    </div>
+                                    @*NO MOSTRAMOS VENCIMIENTO DE LICENCIA A AQUELLOS QUE TIENEN VENCIMIENTO DE APTO MEDICO*@
+                                    @if (!Model.l_EvaluacionApto.Any())
+                                    {
+                                        <div class="col-md-4">
+                                            <label class="control-label">&nbsp;&nbsp;&nbsp;&nbsp;Fec.Vence/Prox. Eval.:</label>
+                                            <div class="col-md-12">
+                                                @Model.o_Genm_Licencia.XFEC_VENCIMIENTO
+                                            </div>
+                                        </div>
+                                        var _dayDiffVencimiento = (DataUtil.ObjectToDateTime(Model.o_Genm_Licencia.XFEC_VENCIMIENTO) - DateTime.Now.Date).TotalDays;
+                                        if (_dayDiffVencimiento < 0)
+                                        {
+                                            if (Model.o_Genm_Licencia.XFEC_PRORROGA.Length > 1)
+                                            {
+                                                <div class="col-md-4">
+                                                    <label class="control-label">&nbsp;&nbsp;&nbsp;&nbsp;F. Prorroga:</label>
+                                                    <div class="col-md-12">
+                                                        <span class="text-primary text-negrita">@DataUtil.ObjectToDateTime(Model.o_Genm_Licencia.XFEC_PRORROGA).ToString("dd-MM-yyyy")</span>
+                                                    </div>
+                                                </div>
+                                            }
+                                            else
+                                            {
+                                                <div class="col-md-4">
+                                                    <label class="control-label">&nbsp;&nbsp;&nbsp;&nbsp;F. Prorroga:</label>
+                                                    <div class="col-md-12">
+                                                        <span class="text-primary text-negrita">-</span>
+                                                    </div>
+                                                </div>
+                                            }
+
+                                        }
+                                    }
+
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <label class="control-label">&nbsp;&nbsp;&nbsp;&nbsp;Restricción:</label>
+                                        <div class="col-md-12">
+                                            @Model.o_Genm_Licencia.OBSERVACION
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <br>
+                            <br>
+
+                        </fieldset>
+                        @if (Model.l_Genm_habilitacion.Count() > 0)
+                        {
+                            <fieldset class="dhhBorder">
+                                <legend class="dhhBorder text-primary"><span class="glyphicon glyphicon-credit-card"></span>&nbsp;Habilitaciones</legend>
+                                <div class="table-responsive">
+
+                                    <table class="table table-bordered table-condensed table-hover table-striped" style="width:100%;border-collapse:collapse;">
+                                        <thead>
+                                            <tr style="background:#ddd">
+                                                <th>Habilitación</th>
+                                                <th>Fecha Otorgamiento</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach (var item in Model.l_Genm_habilitacion)
+                                            {
+                                                <tr>
+                                                    <td>@item.TIPO_HABILITACION</td>
+                                                    <td>@item.XFECHA_EXPEDICION</td>
+                                                </tr>
+                                            }
+
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </fieldset>
+                        }
+
+                        @if (Model.l_EvaluacionOACI.Count() > 0)
+                        {
+                            <fieldset class="dhhBorder">
+                                <legend class="dhhBorder text-primary"><span class="glyphicon glyphicon-file"></span>&nbsp;Competencia Linguistica OACI</legend>
+                                <div class="table-responsive">
+                                    <table class="table table-bordered table-condensed table-hover table-striped" style="width:100%;border-collapse:collapse;">
+                                        <thead>
+                                            <tr style="background:#ddd">
+                                                <th>Evaluación</th>
+                                                <th>Fecha Otorgamiento</th>
+                                                <th>Fecha Vencimiento</th>
+                                                <th>Estado</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach (var item in Model.l_EvaluacionOACI)
+                                            {
+                                                <tr>
+                                                    <td>@item.TIPO_EVALUACION</td>
+                                                    <td>@item.XFECHA_EXPEDICION</td>
+                                                    <td>@item.XFECHA_VENCIMIENTO</td>
+                                                    <td>
+                                                        @if (@item.DESC_SIT_APTO)
+                                                        { <strong><font color="green">vigente</font></strong>}
+                                                        else
+                                                        { <strong><font color="red">vencido</font></strong>}
+                                                    </td>
+                                                </tr>
+                                            }
+
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </fieldset>
+                        }
+
+                        @if (Model.l_EvaluacionApto.Count() > 0)
+                        {
+                            <fieldset class="dhhBorder">
+                                <legend class="dhhBorder text-primary"><span class="glyphicon glyphicon-list-alt"></span>&nbsp;Apto Médico</legend>
+                                <div class="table-responsive">
+                                    <table class="table table-bordered table-condensed table-hover table-striped" style="width:100%;border-collapse:collapse;">
+                                        <thead>
+                                            <tr style="background:#ddd">
+                                                <th>Clase</th>
+                                                <th>Fecha Otorgamiento</th>
+                                                <th>Fecha Vencimiento</th>
+                                                <th>Fecha Prorroga</th>
+                                                <th>Estado</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach (var item in Model.l_EvaluacionApto)
+                                            {
+                                                <tr>
+                                                    <td>@item.TIPO_CLASE</td>
+                                                    <td>@item.XFECHA_EXPEDICION</td>
+                                                    <td>@item.XFECHA_VENCIMIENTO</td>
+                                                    <td>@item.XFECHA_PRORROGA</td>
+                                                    <td>
+                                                        @if (@item.DESC_SIT_APTO)
+                                                        { <strong><font color="green">vigente</font></strong>}
+                                                        else
+                                                        { <strong><font color="red">vencido</font></strong>}
+                                                    </td>
+                                                </tr>
+                                            }
+
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </fieldset>
+                        }
+
+                    </div>
+                </div>
+
+
+            </form>
+
+            <div class="col-sm-12 col-md-12">
+                <div id="divErrorPersonal" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaErrorPersonal"></ul>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <div>
+                <button type="button" class="btn btn-default btn-sm" data-dismiss="modal"><span class="glyphicon glyphicon-log-out"></span>&nbsp;Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>

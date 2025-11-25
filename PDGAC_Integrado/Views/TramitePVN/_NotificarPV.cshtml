@@ -1,0 +1,165 @@
+﻿@using Entidades;
+@model Entidades.BETramitePVN
+
+@Html.HiddenFor(model => model.XID_PERMISO_VUELO, new { @id = "XID_PERMISO_VUELO" })
+
+<style>
+    textarea {
+        text-transform: none !important;
+    }
+
+    .vertical-align {
+        display: flex;
+        align-items: center;
+    }
+    .chbxFile{
+        width:1.3em;
+        height:1.3em;
+        cursor:pointer;
+    }
+
+    .alert-secundary{
+        color: #000000;
+        background-color: #e4e4e4;
+        border-color: #474747;
+    }
+</style>
+
+<script src="~/Content/Scripts/Base/TramitePVN/js_NotificarPV.js"></script>
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="Prueba13">
+                <i class="fa fa-envelope-o" aria-hidden="true"></i>
+                <strong>
+                    Notificar
+                </strong>
+            </h4>
+        </div>
+
+        <div class="modal-body">
+            <fieldset class="dhhBorder">
+                <div class="row form-horizontal" style="padding-top:10px;">
+                    <div class="col-md-5">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label class="control-label col-md-2">Para: </label>
+                                <div class="col-md-10">
+                                    <div class="panel-border" style="padding-top:10px;">
+                                        <div class="pull-right">
+                                            <a title="Agregar correo" href="#" role="button" class="btn-xs btn btn-success fa fa-plus-circle modalMTC2" data-url="@Url.Action("AddEmail", "TramitePVN", new { table = "tbl_Para" })"></a>
+                                        </div>
+                                        <table id="tbl_Para" style="width:100%;">
+                                            @foreach (var item in ViewBag.L_CorreoSolicitante)
+                                            {
+                                                <tr>
+                                                    <td><span class='btnRemoveEmail btn-xs btn btn-danger fa fa-minus-circle' title='Quitar correo'></span>&nbsp;&nbsp;<span class='correo'>@item.CORREO</span></td>
+                                                </tr>
+                                            }
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label class="control-label col-md-2">CC: </label>
+                                <div class="col-md-10">
+                                    <div class="panel-border" style="padding-top:10px;">
+                                        <div class="pull-right">
+                                            <a title="Agregar correo" href="#" role="button" class="btn-xs btn btn-success fa fa-plus-circle modalMTC2" data-url="@Url.Action("AddEmail", "TramitePVN", new { table = "tbl_CC" })"></a>
+                                        </div>
+                                        <table id="tbl_CC" style="width:100%;">
+                                            <tr>
+                                                <td><span class='correo' style="padding-left:33px;">@ViewBag.Correo</span></td>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-12">
+                            <div class="">
+                                <div class="" role="alert">
+                                    <div class="row vertical-align">
+                                        <div class="col-xs-2 text-center">
+                                            <i class="fa fa-paperclip fa-2x"></i>
+                                        </div>
+                                        <div class="col-xs-10 alert alert-secundary">
+                                            <label>Adjuntar : </label><br>
+                                            <span class="form-control-static">@Html.CheckBox("chbxAddSolicitud", false, new { @class = "chbxFile" })&nbsp;Solicitud de permiso de vuelo.</span><br>
+                                            
+                                            @if (ViewBag.FLG_EMITIDO)
+                                            {
+                                                <span class="form-control-static">@Html.CheckBox("chbxAddTransmisionAMHS", false, new { @class = "chbxFile" })&nbsp;Transmisión AMHS.</span><br>
+                                                <span class="form-control-static">@Html.CheckBox("chbxAddConstanciaPV", false, new { @class = "chbxFile" })&nbsp;Constancia de permiso de vuelo.</span>
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        @if (ViewBag.FLG_APROBADO || ViewBag.FLG_DESAPROBADO || ViewBag.FLG_EMITIDO || ViewBag.FLG_EN_MODIFICACION)
+                        {
+                            <div class="col-md-12">
+                                <div class="">
+                                    <div class="" role="alert">
+                                        <div class="row vertical-align">
+                                            <div class="col-xs-2 text-center">
+                                                <i class="fa fa-list-ol fa-2x"></i>
+                                            </div>
+                                            <div class="col-xs-10 alert alert-secundary">
+                                                <label class="form-control-static">Observacion :</label><br>
+                                                <span>@Html.CheckBox("chbxAddComents", false, new { @class = "chbxFile" }) &nbsp;Incluir las observaciones de la situacion actual del permiso de vuelo.</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+
+                    </div>
+                    <div class="col-md-7">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label class="control-label col-md-3">Asunto :</label>
+                                <div class="col-md-9">
+                                    <p class="form-control-static">@ViewBag.Asunto</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label class="control-label col-md-3">Mensaje :</label>
+                                <div class="col-md-9">
+                                    <p class="form-control-static">@Html.Raw(ViewBag.Cuerpo)</p>
+                                    @Html.TextArea("txa_Cuerpo", "", new { @class = "form-control", @rows = "5", @maxlength = "350" })
+                                    <span id="chars_Cuerpo"></span>
+                                    <p class="form-control-static">@Html.Raw(ViewBag.Pie)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+            
+            <div class="row">
+                <div class="col-sm-12 col-md-12">
+                    <div id="divErrorNotificacion" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaErrorNotificacion"></ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="modal-footer">
+                <button type="button" class="btn btn-primary" id="btnSendNotificacion"><span class="fa fa-check"></span>&nbsp;Enviar Notificación</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+        </div>
+    </div>
+</div>

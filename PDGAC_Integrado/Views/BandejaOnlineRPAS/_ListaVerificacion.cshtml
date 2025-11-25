@@ -1,0 +1,114 @@
+﻿@using Entidades
+@model Entidades.T_GEND_SOLICITUD_RPAS
+
+<link href="~/Content/iCheck/css/custom.css" rel="stylesheet">
+
+@Html.HiddenFor(model => model.o_INFORME_LISTA_EVA_RPAS.XID_INFORME_LISTA_EVA_RPAS, new { @id = "XID_INFORME_LISTA_EVA_RPAS_CL" })
+
+<div class="row">
+    <div class="col-md-6 col-sm-6 col-xs-6">
+        <div class="alert alert-info">
+            <strong style="font-style: italic;">INICIALIZADO POR:</strong><br />
+            <span class="fa fa-user fa-x"></span> <span>@Model.o_INFORME_LISTA_EVA_RPAS.NOM_TRABAJADOR_CREA</span> <br />
+            <span class="fa fa-calendar fa-x"></span> <span>@Model.o_INFORME_LISTA_EVA_RPAS.FEC_GENERA_LISTA.ToString()</span>
+        </div>
+    </div>
+    <div class="col-md-6 col-sm-6 col-xs-6">
+        <div class="alert alert-warning">
+            <strong style="font-style: italic;">ÚLTIMA MODIFICACIÓN:</strong><br />
+            <span class="fa fa-user fa-x"></span> <span id="lblNomInspector">@Model.o_INFORME_LISTA_EVA_RPAS.NOM_TRABAJADOR_MOD</span> <br />
+            <span class="fa fa-calendar fa-x"></span> <span id="lblFecMod">@Model.o_INFORME_LISTA_EVA_RPAS.FEC_MODIFICA_LISTA.ToString()</span>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-12" id="divDetalleLista">
+        <table border="1" id="tblLista">
+            <thead>
+                <tr class="tdNegrita">
+                    <th colspan="3">RPAS - NTC:@Model.o_INFORME_LISTA_EVA_RPAS.NTC_FORMATO </th>
+                    <th colspan="3">Calificación</th>
+                </tr>
+                <tr class="tdNegrita">
+                    <th>ITEM</th>
+                    <th>Punto de la Norma</th>
+                    <th>Detalle de la Norma</th>
+                    <th>SI</th>
+                    <th>NO</th>
+                    <th>N/A</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.o_INFORME_LISTA_EVA_RPAS.l_LISTA_EVA_RPAS)
+                {
+                    var _califica = item.FLG_CALIFICACION == true ? "trCalifica" : "";
+                    var _ChbxSi = "ChbxSi_" + item.XID_ITEM_LISTA_EVA_RPAS;
+                    var _ChbxNo = "ChbxNo_" + item.XID_ITEM_LISTA_EVA_RPAS;
+                    var _ChbxNa = "ChbxNa_" + item.XID_ITEM_LISTA_EVA_RPAS;
+
+
+                    <tr class="@_califica" data-input="@item.XID_ITEM_LISTA_EVA_RPAS">
+                        <td>@item.ITEM</td>
+                        <td>@item.NORMA</td>
+                        @if (item.FLG_CALIFICACION)
+                        {
+                            <td>@item.DETALLE</td>
+                            <td class="tdOption">@Html.CheckBoxFor(model => item.FLG_SI, new { @id = _ChbxSi, @class = "i-checks", @data_select = item.XID_ITEM_LISTA_EVA_RPAS })</td>
+                            <td class="tdOption">@Html.CheckBoxFor(model => item.FLG_NO, new { @id = _ChbxNo, @class = "i-checks", @data_select = item.XID_ITEM_LISTA_EVA_RPAS })</td>
+                            <td class="tdOption">@Html.CheckBoxFor(model => item.FLG_NA, new { @id = _ChbxNa, @class = "i-checks", @data_select = item.XID_ITEM_LISTA_EVA_RPAS })</td>
+                        }
+                        else
+                        {
+                            <td colspan="4" class="tdNegrita">@item.DETALLE</td>
+                        }
+
+                    </tr>
+
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div id="divErrorLista" class="alert alert-warning alert-dismissible" style="display: none">
+            <strong>No se puede grabar</strong>
+            <ul id="ulListaErrorLista"></ul>
+        </div>
+    </div>
+</div>
+
+<script src="~/Content/iCheck/js/icheck.min.js"></script>
+<script>
+    $(document).ready(function () {
+        $('.i-checks').iCheck({
+            checkboxClass: 'icheckbox_square-green',
+            radioClass: 'iradio_square-green',
+        });
+    });
+
+    $('input[type=checkbox]').on("ifClicked", function (event) {
+        var _data_input = $(this).parents("tr").attr("data-input");
+        
+        $("input[type='checkbox'][data-select='" + _data_input + "']").each(function () {
+            $(this).iCheck('uncheck');
+        });
+    });
+
+    /*
+       
+    */
+
+</script>
+
+@if(Model.o_INFORME_LISTA_EVA_RPAS.FLG_APROBADO_LISTA)
+{
+    <script>
+        $(document).ready(function () {
+
+            disableDiv('divDetalleLista');
+        });
+    </script>
+    
+}

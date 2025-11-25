@@ -1,0 +1,128 @@
+﻿@{
+    ViewBag.Title = "Index";
+}
+
+<link href="~/Content/EstiloParqueAereo.css" rel="stylesheet" />
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <i class="fa fa-tasks fa"></i>
+        Registrar Asistencia
+    </div>
+    <div class="panel-body">
+        <fieldset class="dhhBorder">
+            <legend class="dhhBorder"><strong>Criterios de Búsqueda</strong></legend>
+            <div class="row">
+                <div class="col-sm-12 col-md-12">
+                    <div class="form-horizontal">
+
+                        <div class="col-sm-8 col-md-8">
+                            <div class="form-group">
+                                <label class="col-sm-4 control-label small">Archivo </label>
+                                <div class="col-sm-8">
+                                    <input type="file" id="ARCHIVO" name="ARCHIVO" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="button" class="btn btn-primary" id="btnProcesarDatas" style="margin-top: -6px;">Procesar</button>
+                        <a href="@Url.Action("IndexTrabajadorContrato", "Trabajador")" class="btn btn-default" style="margin-top: -6px;">Cancelar</a>
+
+                    </div>
+                </div>
+
+                <div class="col-sm-12 col-md-12">
+                    <div id="divErrorAsistencia" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaErrorAsistencia"></ul>
+                    </div>
+                </div>
+            </div>
+        </fieldset>
+
+        <div id="ajaxDiv">
+
+        </div>
+
+        <br />
+
+        <div class="row">
+
+            <div id="HtmlAsistencia" class="col-md-12">
+
+            </div>
+        </div>
+
+
+
+    </div>
+</div>
+
+<script>
+    $(function () {
+        $("#btnProcesarDatas").click(function () {
+
+            if (validaFile()) {
+                var formData = new FormData();
+
+                var totalFiles = document.getElementById("ARCHIVO").files.length;
+
+                for (var i = 0; i < totalFiles; i++) {
+                    var file = document.getElementById("ARCHIVO").files[i];
+                    formData.append("Documento_Adjunto", file);
+                }
+                
+                $.ajax({
+                    type: 'POST',
+                    url: '@Url.Action("FileData", "Asistencia")',
+                    data: formData,
+                    datatype: 'json',
+                    contentType: false,
+                    processData: false,
+                    beforeSend: function () {
+                        bloquoteObject();
+                    },
+                    success: function (data) {
+                        $("#HtmlAsistencia").html('');
+
+                        if (!data.rpta) {
+                            errorAddModelo("divErrorAsistencia", "ulListaErrorAsistencia", data.errores);
+                        } else {
+                            $("#HtmlAsistencia").html(data.Str);
+                            $("#ARCHIVO").val('');
+                        }
+
+                        desbloqObject();
+                    }
+                });
+
+            }
+        });
+    });
+
+    function validaFile() {
+        var objData = [];
+        var flg = true;
+        $(".valError").removeClass("valError");
+
+        if ($("#ARCHIVO").val().trim() == "") {
+            flg = false;
+            objData.push({ "ARCHIVO": [{ ErrorMessage: "Debe seleccionar un archivo" }] })
+        }
+        if (!$('#ARCHIVO').val().match(/.(txt)|(TXT)$/)) {
+            flg = false;
+            objData.push({ "ARCHIVO": [{ ErrorMessage: "Debe adjuntar un archivo en formato txt" }] })
+        }
+
+
+        if (flg) {
+            $("#divErrorAsistencia").hide();
+        }
+        else {
+            $("#divErrorAsistencia").html('<strong>No se puede grabar</strong><ul id="ulListaErrorAsistencia"></ul>');
+            errorAddJS("divErrorAsistencia", "ulListaErrorAsistencia", objData)
+        }
+
+        return flg;
+    }
+</script>

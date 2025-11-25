@@ -1,0 +1,296 @@
+﻿@model Entidades.T_GENM_BANCO_PREG_COMLING_PVE
+@{ 
+    var COUNT_1 = Model.XML_OPCION_01.List_Opcion_Parte_Pregunta.Count;
+    for (int i = 0; i < (4 - COUNT_1); i++)
+    {
+        Model.XML_OPCION_01.List_Opcion_Parte_Pregunta.Add(new Entidades.Base.T_GEND_OPCION_PARTE_PREGUNTA());
+    }
+
+    var COUNT_2 = Model.XML_OPCION_02.List_Opcion_Parte_Pregunta.Count;
+    for (int i = 0; i < (4 - COUNT_2); i++)
+    {
+        Model.XML_OPCION_02.List_Opcion_Parte_Pregunta.Add(new Entidades.Base.T_GEND_OPCION_PARTE_PREGUNTA());
+    }
+
+    var COUNT_3 = Model.XML_OPCION_03.List_Opcion_Parte_Pregunta.Count;
+    for (int i = 0; i < (4 - COUNT_3); i++)
+    {
+        Model.XML_OPCION_03.List_Opcion_Parte_Pregunta.Add(new Entidades.Base.T_GEND_OPCION_PARTE_PREGUNTA());
+    }
+
+    var COUNT_4 = Model.XML_OPCION_04.List_Opcion_Parte_Pregunta.Count;
+    for (int i = 0; i < (4 - COUNT_4); i++)
+    {
+        Model.XML_OPCION_04.List_Opcion_Parte_Pregunta.Add(new Entidades.Base.T_GEND_OPCION_PARTE_PREGUNTA());
+    }
+}
+
+<script src="~/Content/Scripts/Base/PveBancoPregComling/js_BancoPregComlingPve.js" type="text/javascript"></script>
+
+@using (Html.BeginForm("frmSaveBancoPregComlingPve"))
+{
+    @Html.HiddenFor(m => m.XID_BANCO_PREG_COMLING_PVE)
+    @Html.HiddenFor(m => m.URL_AUDIO_ENUNCIADO)
+
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header-primary" style="cursor:pointer;">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                <h4 class="modal-title">
+                    <strong>
+                        @if (String.IsNullOrEmpty(Model.XID_BANCO_PREG_COMLING_PVE))
+                        {
+                            <text>Nueva Pregunta de Examen</text>
+                        }
+                        else
+                        {
+                            <text>Editar Pregunta de Examen</text>
+                        }
+                    </strong>
+                </h4>
+            </div>
+            <div class="modal-body">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder"><strong>Registro de Pregunta</strong></legend>
+                    <div class="form-group">
+                        <label for="AUDIO_ENUNCIADO" class="asterisco">Audio Enunciado</label>
+                        <div data-for="URL_AUDIO_ENUNCIADO">
+                            @if (Model.FLG_AUDIO_ENUNCIADO)
+                            {
+                                <div>
+                                    <audio src="@Url.Action("DirectDownloadArchivoExamenPve", "PveFileServer", new { URL_ARCHIVO = Model.URL_AUDIO_ENUNCIADO })" preload="none" controls>
+                                        Your browser does not support the audio element.
+                                    </audio>
+                                </div>
+                            }
+                        </div>
+                        <div class="input-group">
+                            @Html.TextBoxFor(m => m.AUDIO_ENUNCIADO, new { @class = "form-control bg-white", placeholder = "", @readonly = true })
+                            <span class="input-group-btn">
+                                <button type="button" data-url="/PveFileServer/FileManager?INPUT_TARGET=URL_AUDIO_ENUNCIADO&OUTPUT_TARGET=frmSaveBancoPregComlingPve&ID_TIPO_ARCHIVO_PVE=@Convert.ToInt32(UtilFactoria.EnumTipoArchivoPve.Audio)" class="btn btn-primary modalMTC2">
+                                    <i class="glyphicon glyphicon-folder-open"></i><span class="hidden-xs">Examinar …</span>
+                                </button>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group mb-1">
+                                <label for="PREGUNTA_1" class="asterisco">Pregunta 1</label>
+                                @Html.TextAreaFor(m => m.PREGUNTA_1, new { @class = "form-control text-none", placeholder = "PREGUNTA 1", rows = "5", maxlength = "4000" })
+                            </div>
+                            <div class="form-group">
+                                <label for="XML_OPCION_1" class="sr-only">Opción 1</label>
+                                <div class="input-group mb-1">
+                                    <span class="input-group-addon">A. </span>
+                                    @Html.TextBox("XML_OPCION_1", Model.XML_OPCION_01.List_Opcion_Parte_Pregunta[0].DESCRIPCION, new { @class = "form-control text-none", placeholder = "OPCIÓN A", maxlength = "4000", data_val = "1", @id = "" })
+                                    <span class="input-group-addon">
+                                        @Html.CheckBox("FLG_RPTA_CORRECTA_1", Model.XML_OPCION_01.List_Opcion_Parte_Pregunta[0].FLG_RPTA_CORRECTA, new { @id = "" })
+                                    </span>
+                                </div>
+                                <div class="input-group mb-1">
+                                    <span class="input-group-addon">B. </span>
+                                    @Html.TextBox("XML_OPCION_1", Model.XML_OPCION_01.List_Opcion_Parte_Pregunta[1].DESCRIPCION, new { @class = "form-control text-none", placeholder = "OPCIÓN B", maxlength = "4000", data_val = "2", @id = "" })
+                                    <span class="input-group-addon">
+                                        @Html.CheckBox("FLG_RPTA_CORRECTA_1", Model.XML_OPCION_01.List_Opcion_Parte_Pregunta[1].FLG_RPTA_CORRECTA, new { @id = "" })
+                                    </span>
+                                </div>
+                                <div class="input-group mb-1">
+                                    <span class="input-group-addon">C. </span>
+                                    @Html.TextBox("XML_OPCION_1", Model.XML_OPCION_01.List_Opcion_Parte_Pregunta[2].DESCRIPCION, new { @class = "form-control text-none", placeholder = "OPCIÓN C", maxlength = "4000", data_val = "3", @id = "" })
+                                    <span class="input-group-addon">
+                                        @Html.CheckBox("FLG_RPTA_CORRECTA_1", Model.XML_OPCION_01.List_Opcion_Parte_Pregunta[2].FLG_RPTA_CORRECTA, new { @id = "" })
+                                    </span>
+                                </div>
+                                <div class="input-group">
+                                    <span class="input-group-addon">D. </span>
+                                    @Html.TextBox("XML_OPCION_1", Model.XML_OPCION_01.List_Opcion_Parte_Pregunta[3].DESCRIPCION, new { @class = "form-control text-none", placeholder = "OPCIÓN D", maxlength = "4000", data_val = "4", @id = "" })
+                                    <span class="input-group-addon">
+                                        @Html.CheckBox("FLG_RPTA_CORRECTA_1", Model.XML_OPCION_01.List_Opcion_Parte_Pregunta[3].FLG_RPTA_CORRECTA, new { @id = "" })
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group mb-1">
+                                <label for="PREGUNTA_2">Pregunta 2</label>
+                                @Html.TextAreaFor(m => m.PREGUNTA_2, new { @class = "form-control text-none", placeholder = "PREGUNTA 2", rows = "5", maxlength = "4000" })
+                            </div>
+                            <div class="form-group">
+                                <label for="XML_OPCION_2" class="sr-only">Opción 2</label>
+                                <div class="input-group mb-1">
+                                    <span class="input-group-addon">A. </span>
+                                    @Html.TextBox("XML_OPCION_2", Model.XML_OPCION_02.List_Opcion_Parte_Pregunta[0].DESCRIPCION, new { @class = "form-control text-none", placeholder = "OPCIÓN A", maxlength = "4000", data_val = "1", @id = "" })
+                                    <span class="input-group-addon">
+                                        @Html.CheckBox("FLG_RPTA_CORRECTA_2", Model.XML_OPCION_02.List_Opcion_Parte_Pregunta[0].FLG_RPTA_CORRECTA, new { @id = "" })
+                                    </span>
+                                </div>
+                                <div class="input-group mb-1">
+                                    <span class="input-group-addon">B. </span>
+                                    @Html.TextBox("XML_OPCION_2", Model.XML_OPCION_02.List_Opcion_Parte_Pregunta[1].DESCRIPCION, new { @class = "form-control text-none", placeholder = "OPCIÓN B", maxlength = "4000", data_val = "2", @id = "" })
+                                    <span class="input-group-addon">
+                                        @Html.CheckBox("FLG_RPTA_CORRECTA_2", Model.XML_OPCION_02.List_Opcion_Parte_Pregunta[1].FLG_RPTA_CORRECTA, new { @id = "" })
+                                    </span>
+                                </div>
+                                <div class="input-group mb-1">
+                                    <span class="input-group-addon">C. </span>
+                                    @Html.TextBox("XML_OPCION_2", Model.XML_OPCION_02.List_Opcion_Parte_Pregunta[2].DESCRIPCION, new { @class = "form-control text-none", placeholder = "OPCIÓN C", maxlength = "4000", data_val = "3", @id = "" })
+                                    <span class="input-group-addon">
+                                        @Html.CheckBox("FLG_RPTA_CORRECTA_2", Model.XML_OPCION_02.List_Opcion_Parte_Pregunta[2].FLG_RPTA_CORRECTA, new { @id = "" })
+                                    </span>
+                                </div>
+                                <div class="input-group">
+                                    <span class="input-group-addon">D. </span>
+                                    @Html.TextBox("XML_OPCION_2", Model.XML_OPCION_02.List_Opcion_Parte_Pregunta[3].DESCRIPCION, new { @class = "form-control text-none", placeholder = "OPCIÓN D", maxlength = "4000", data_val = "4", @id = "" })
+                                    <span class="input-group-addon">
+                                        @Html.CheckBox("FLG_RPTA_CORRECTA_2", Model.XML_OPCION_02.List_Opcion_Parte_Pregunta[3].FLG_RPTA_CORRECTA, new { @id = "" })
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group mb-1">
+                                <label for="PREGUNTA_3">Pregunta 3</label>
+                                @Html.TextAreaFor(m => m.PREGUNTA_3, new { @class = "form-control text-none", placeholder = "PREGUNTA 3", rows = "5", maxlength = "4000" })
+                            </div>
+                            <div class="form-group">
+                                <label for="XML_OPCION_3" class="sr-only">Opción 3</label>
+                                <div class="input-group mb-1">
+                                    <span class="input-group-addon">A. </span>
+                                    @Html.TextBox("XML_OPCION_3", Model.XML_OPCION_03.List_Opcion_Parte_Pregunta[0].DESCRIPCION, new { @class = "form-control text-none", placeholder = "OPCIÓN A", maxlength = "4000", data_val = "1", @id = "" })
+                                    <span class="input-group-addon">
+                                        @Html.CheckBox("FLG_RPTA_CORRECTA_3", Model.XML_OPCION_03.List_Opcion_Parte_Pregunta[0].FLG_RPTA_CORRECTA, new { @id = "" })
+                                    </span>
+                                </div>
+                                <div class="input-group mb-1">
+                                    <span class="input-group-addon">B. </span>
+                                    @Html.TextBox("XML_OPCION_3", Model.XML_OPCION_03.List_Opcion_Parte_Pregunta[1].DESCRIPCION, new { @class = "form-control text-none", placeholder = "OPCIÓN B", maxlength = "4000", data_val = "2", @id = "" })
+                                    <span class="input-group-addon">
+                                        @Html.CheckBox("FLG_RPTA_CORRECTA_3", Model.XML_OPCION_03.List_Opcion_Parte_Pregunta[1].FLG_RPTA_CORRECTA, new { @id = "" })
+                                    </span>
+                                </div>
+                                <div class="input-group mb-1">
+                                    <span class="input-group-addon">C. </span>
+                                    @Html.TextBox("XML_OPCION_3", Model.XML_OPCION_03.List_Opcion_Parte_Pregunta[2].DESCRIPCION, new { @class = "form-control text-none", placeholder = "OPCIÓN C", maxlength = "4000", data_val = "3", @id = "" })
+                                    <span class="input-group-addon">
+                                        @Html.CheckBox("FLG_RPTA_CORRECTA_3", Model.XML_OPCION_03.List_Opcion_Parte_Pregunta[2].FLG_RPTA_CORRECTA, new { @id = "" })
+                                    </span>
+                                </div>
+                                <div class="input-group">
+                                    <span class="input-group-addon">D. </span>
+                                    @Html.TextBox("XML_OPCION_3", Model.XML_OPCION_03.List_Opcion_Parte_Pregunta[3].DESCRIPCION, new { @class = "form-control text-none", placeholder = "OPCIÓN D", maxlength = "4000", data_val = "4", @id = "" })
+                                    <span class="input-group-addon">
+                                        @Html.CheckBox("FLG_RPTA_CORRECTA_3", Model.XML_OPCION_03.List_Opcion_Parte_Pregunta[3].FLG_RPTA_CORRECTA, new { @id = "" })
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group mb-1">
+                                <label for="PREGUNTA_4">Pregunta 4</label>
+                                @Html.TextAreaFor(m => m.PREGUNTA_4, new { @class = "form-control text-none", placeholder = "PREGUNTA 4", rows = "5", maxlength = "4000" })
+                            </div>
+                            <div class="form-group">
+                                <label for="XML_OPCION_4" class="sr-only">Opción 4</label>
+                                <div class="input-group mb-1">
+                                    <span class="input-group-addon">A. </span>
+                                    @Html.TextBox("XML_OPCION_4", Model.XML_OPCION_04.List_Opcion_Parte_Pregunta[0].DESCRIPCION, new { @class = "form-control text-none", placeholder = "OPCIÓN A", maxlength = "4000", data_val = "1", @id = "" })
+                                    <span class="input-group-addon">
+                                        @Html.CheckBox("FLG_RPTA_CORRECTA_4", Model.XML_OPCION_04.List_Opcion_Parte_Pregunta[0].FLG_RPTA_CORRECTA, new { @id = "" })
+                                    </span>
+                                </div>
+                                <div class="input-group mb-1">
+                                    <span class="input-group-addon">B. </span>
+                                    @Html.TextBox("XML_OPCION_4", Model.XML_OPCION_04.List_Opcion_Parte_Pregunta[1].DESCRIPCION, new { @class = "form-control text-none", placeholder = "OPCIÓN B", maxlength = "4000", data_val = "2", @id = "" })
+                                    <span class="input-group-addon">
+                                        @Html.CheckBox("FLG_RPTA_CORRECTA_4", Model.XML_OPCION_04.List_Opcion_Parte_Pregunta[1].FLG_RPTA_CORRECTA, new { @id = "" })
+                                    </span>
+                                </div>
+                                <div class="input-group mb-1">
+                                    <span class="input-group-addon">C. </span>
+                                    @Html.TextBox("XML_OPCION_4", Model.XML_OPCION_04.List_Opcion_Parte_Pregunta[2].DESCRIPCION, new { @class = "form-control text-none", placeholder = "OPCIÓN C", maxlength = "4000", data_val = "3", @id = "" })
+                                    <span class="input-group-addon">
+                                        @Html.CheckBox("FLG_RPTA_CORRECTA_4", Model.XML_OPCION_04.List_Opcion_Parte_Pregunta[2].FLG_RPTA_CORRECTA, new { @id = "" })
+                                    </span>
+                                </div>
+                                <div class="input-group">
+                                    <span class="input-group-addon">D. </span>
+                                    @Html.TextBox("XML_OPCION_4", Model.XML_OPCION_04.List_Opcion_Parte_Pregunta[3].DESCRIPCION, new { @class = "form-control text-none", placeholder = "OPCIÓN D", maxlength = "4000", data_val = "4", @id = "" })
+                                    <span class="input-group-addon">
+                                        @Html.CheckBox("FLG_RPTA_CORRECTA_4", Model.XML_OPCION_04.List_Opcion_Parte_Pregunta[3].FLG_RPTA_CORRECTA, new { @id = "" })
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="PUNTAJE" class="asterisco">Puntaje</label>
+                                <div class="input-group">
+                                    @Html.TextBoxFor(m => m.PUNTAJE, new { @class = "form-control input-val-number", placeholder = "PUNTAJE", maxlength = "2" })
+                                    <span class="input-group-addon">123</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="TIEMPO_RESPUESTA" class="asterisco">Tiempo de Respuesta</label>
+                                <div class="input-group">
+                                    @Html.TextBoxFor(m => m.TIEMPO_RESPUESTA, new { @class = "form-control input-val-number", placeholder = "TIEMPO DE RESPUESTA", maxlength = "4" })
+                                    <span class="input-group-addon">seg.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    @if (String.IsNullOrEmpty(Model.XID_BANCO_PREG_COMLING_PVE))
+                    {
+                        @Html.HiddenFor(m => m.FLG_ESTADO)
+                    }
+                    else
+                    {
+                        <div class="form-group">
+                            <label for="FLG_ESTADO">Estado</label>
+                            <div class="checkbox">
+                                <label>@Html.CheckBoxFor(m => m.FLG_ESTADO, true) Activo</label>
+                            </div>
+                        </div>
+                    }
+                </fieldset>
+                <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaError"></ul>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="submit" class="btn btn-primary">Guardar</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+}
+
+<script id="templateArchivoExamenPve" type="text/x-kendo-tmpl">
+    <div>
+        #if(ID_TIPO_ARCHIVO_PVE == 3) {#
+            <img src="/PveFileServer/DirectDownloadArchivoExamenPve?URL_ARCHIVO=#=URL_ARCHIVO#" alt="#=DESCRIPCION#" class="img-thumbnail center-block" style="height: 180px;">
+        #}#
+
+        #if(ID_TIPO_ARCHIVO_PVE == 4) {#
+            <video src="/PveFileServer/DirectDownloadArchivoExamenPve?URL_ARCHIVO=#=URL_ARCHIVO#" preload="none" controls>
+                Your browser does not support the video tag.
+            </video>
+        #}#
+
+        #if(ID_TIPO_ARCHIVO_PVE == 5) {#
+            <audio src="/PveFileServer/DirectDownloadArchivoExamenPve?URL_ARCHIVO=#=URL_ARCHIVO#" preload="none" controls>
+                Your browser does not support the audio element.
+            </audio>
+        #}#
+    </div>
+</script>

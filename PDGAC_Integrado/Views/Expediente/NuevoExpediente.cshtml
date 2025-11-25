@@ -1,0 +1,66 @@
+﻿@using Entidades; 
+@model T_GENM_EXPEDIENTE_LICENCIA
+
+<script src="~/Content/Scripts/Base/Expediente/js_NuevoExpediente.js"></script>
+
+@Html.HiddenFor(model => model.XID_PERSONAL_AERONAUTICO)
+@Html.HiddenFor(model => model.NRO_LEGAJO)
+@Html.HiddenFor(model => model.XID_LICENCIA)
+@Html.HiddenFor(model => model.XID_TIPO_LICENCIA)
+@Html.HiddenFor(model => model.XID_EXPEDIENTE_LICENCIA)
+
+<div class="modal-dialog">
+    <div class="modal-content">
+        <div class="modal-header modal-header-primary">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title">Registro de Expedientes Digitales</h4>
+        </div>
+                
+        <div class="modal-body">
+            <form class="form-horizontal">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder">Datos Generales</legend>
+                    <div class="form-group">
+                        <label class="col-sm-4 control-label">Licencia</label>
+                        <div class="col-md-8">
+                            <p class="form-control-static"> @Html.DisplayFor(model => model.TIPO_LICENCIA, new { }) </p>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.ID_TIPO_EXPEDIENTE_LIC, new { @class = "col-md-4 col-xs-4 control-label asterisco" })
+                        <div class="col-md-8 col-xs-8">
+                            @Html.DropDownList("XID_TIPO_EXPEDIENTE_LIC", new SelectList(ViewBag.ListarTipoExpediente, "XID_TIPO_EXPEDIENTE_LIC", "DESCRIPCION"), new { @class = "form-control", @data_width = "100%", @multiple = "multiple" })
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.OBSERVACION, new { @class = "col-md-4 col-xs-4 control-label" })
+                        <div class="col-sm-8">
+                            @Html.TextAreaFor(model => model.OBSERVACION, new { @class = "form-control" })
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="exampleInputFile" class="col-sm-4 control-label"></label>
+                        <div class="col-sm-8">
+                            <input type="file" id="DOCUMENTO_ADJUNTO">
+                        </div>
+                    </div>
+                
+                </fieldset>
+            </form>
+            <div class="col-sm-12 col-md-12">
+                <div id="divErrorExpediente" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaErrorExpediente"></ul>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button type="submit" class="btn btn-primary btn-md" id="GuardarExpediente">Aceptar</button>
+                <button type="button" class="btn btn-default btn-md" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>

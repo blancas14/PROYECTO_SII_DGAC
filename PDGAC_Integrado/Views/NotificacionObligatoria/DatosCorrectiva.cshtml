@@ -1,0 +1,215 @@
+﻿@model Entidades.T_GENM_ACCION_CORRECTIVA_NO
+
+@Html.HiddenFor(model => model.XID_ACCION_CORRECTIVA_NO)
+@Html.HiddenFor(model => model.XID_PERSONAL_AERONAUTICO, new { @id="XID_PERSONAL_AERONAUTICO_CORREC"})
+<div class="panel panel-info boxes">
+    <div class="panel-heading">
+        <b><i class="fa fa-pencil-square-o"></i> Datos Acción Correctiva </b>
+    </div>
+    <div class="panel-body">
+        <div class="form-horizontal">
+            <div class="row">
+                <div class="col-sm-6">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.ID_CARGO_IDS, new { @class = "col-sm-4 control-label fuente" })
+                        <div class="col-sm-8">
+                            @Html.DropDownListFor(model => model.XID_CARGO_IDS, new SelectList(Model.l_T_MAE_CARGO_IDS, "XID_CARGO_IDS", "DESCRIPCION"), "", new { @class = "form-control fuente", @id = "ID_CARGO_IDS_CORREC" })
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6" id="divNombreCorrec">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.NOMBRE, new { @class = "col-sm-4 control-label fuente" })
+                        <div class="col-sm-8">
+                            @Html.TextBoxFor(model => model.NOMBRE, new { @class = "form-control fuente", @style = "width:100%", @autocomplete = "off", @id = "NOMBRE_CORREC", placeholder = "NOMBRES Y APELLIDOS" })
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6" id="divOmaCorrec" style="display:none;">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.ID_PERSONA_JURIDICA, new { @class = "col-sm-4 control-label fuente" })
+                        <div class="col-sm-8">
+                            @Html.DropDownListFor(model => model.XID_PERSONA_JURIDICA, new SelectList(Model.l_T_GENM_PERSONA_JURIDICA, "XPERSONAJURIDICA", "RAZON_SOCIAL"), "", new { @class = "form-control fuente", @id = "ID_PERSONA_JURIDICA_CORREC" })
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-sm-6" id="divNumCorrec">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.NRO_LICENCIA, new { @class = "col-sm-4 control-label fuente" })
+                        <div class="col-sm-8">
+                            @Html.TextBoxFor(model => model.NUM_LICENCIA_CORREC, new { @class = "form-control fuente", @style = "width:100%", @autocomplete = "off", placeholder = "Nro Licencia", @id = "NUM_LICENCIA_CORREC" })
+                        </div>
+                    </div>
+                </div>
+                <div id="divLicCorrec" style="display:none;">
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label class="col-sm-3 control-label fuente">Tipo Lic.</label>
+                            <div class="col-sm-9">
+                                @Html.DropDownListFor(model => model.XID_TIPO_LICENCIA, new SelectList(Model.l_T_MAE_TIPO_LICENCIA, "XID_TIPO_LICENCIA", "DESCRIPCION_ESPANOL"), "", new { @class = "form-control fuente", @id = "XID_TIPO_LICENCIA_CORREC" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-2">
+                        <div class="form-group">
+                            <label class="col-sm-3 control-label fuente">Nro.</label>
+                            <div class="col-sm-9">
+                                <div class="input-group">
+                                    @Html.TextBoxFor(model => model.NRO_LICENCIA, new { @class = "form-control fuente", @placeholder = "NRO LICENCIA", @autocomplete = "off", @id = "NRO_LICENCIA_CORREC" })
+                                    <div class="input-group-btn">
+                                        <button class="btn btn-primary" type="button" id="btnSearchPerCorrec" title="BUSCAR LICENCIA"><span class="glyphicon glyphicon-search"></span></button>
+                                        <button class="btn btn-default" type="button" id="btnRefreshPerCorrec" title="REFRESCAR"><span class="glyphicon glyphicon-refresh"></span></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>                
+                <div class="col-sm-6">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.CERTIFICADO, new { @class = "col-sm-4 control-label fuente" })
+                        <div class="col-sm-8">
+                            @Html.TextBoxFor(model => model.CERTIFICADO, new { @class = "form-control fuente", @style = "width:100%", @autocomplete = "off", placeholder = "Certificado", @id = "CERTIFICADO_CORREC" })
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="form-group">
+                        <div class="col-sm-12">
+                            <label class="control-label asterisco fuente">Descripción de la Acción Correctiva</label>
+                            @Html.TextAreaFor(model => model.OBS_CORRECTIVA, new { @class = "form-control fuente", @style = "width:100%; text-transform: none;", @maxlength = "4000", @rows = "8", @placeholder = "Descripción de la Acción Correctiva (Comentarios).", @autocomplete = "off" })
+                            <span id="charsCorrectiva"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-sm-6">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.DOCUMENTO_REFERENCIA, new { @class = "col-sm-4 control-label fuente" })
+                        <div class="col-sm-8">
+                            @Html.TextBoxFor(model => model.DOCUMENTO_REFERENCIA, new { @class = "form-control fuente", @style = "width:100%", @autocomplete = "off", placeholder = "Documento", @id = "DOCUMENTO_REFERENCIA_CORREC" })
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.ID_SITUACION_IDS, new { @class = "col-sm-4 control-label fuente" })
+                        <div class="col-sm-8">
+                            @Html.DropDownListFor(model => model.XID_SITUACION_IDS, new SelectList(Model.l_T_MAE_SITUACION_IDS, "XID_SITUACION_IDS", "DESCRIPCION"), "", new { @class = "form-control fuente" })
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="DivComponenteCorrectiva" style="display:none;">
+                <div id="FallaToolbar">
+                    <button type="button" id="addComponenteAeronaveCorrectiva" class="btn btn-primary addComponenteAeronaveCorrectiva"><i class="fa fa fa-plus"></i>Agregar Componente / Parte </button>
+                </div>
+                <p></p>
+                <div id="gridDataComponenteCorrectiva" class="table-responsive">
+                    <table class='table table-striped table-bordered table-hover table-condensed fuente' id='tblComponenteCorrectiva'>
+                        <tr>
+                            <th style='display: none;'>XID_COMPONENTE_CORRECTIVA</th>
+                            <th style='text-align: center;'>Item</th>
+                            <th style='text-align: center;'>Nombre</th>
+                            <th style='text-align: center;'>Fabricante</th>
+                            <th style='text-align: center;'>Modelo</th>                            
+                            <th style='text-align: center;'>Número Parte</th>
+                            <th style='text-align: center;'>Número Serie</th>
+                            <th style='text-align: center;'>TSN Hora</th>
+                            <th style='text-align: center;'>TSN Minuto</th>
+                            <th style='text-align: center;'>TSO Hora</th>
+                            <th style='text-align: center;'>TSO Minuto</th>
+                            <th style='text-align: center;'>Estado</th>
+                            <th style='text-align: center;'>Acciones</th>
+                        </tr>
+                        @{
+                            var cont = 0;
+                        }
+                        @foreach (var objComponente in Model.l_T_GEND_COMPO_CORRECTIVA_NO)
+                        {
+                            cont = cont + 1;
+                            <tr class='recorrerfila' id='filaComponenteCorrectiva_@cont' identificador='@cont'>
+                                <td style='display:none;'>
+                                    <input type='text' class='form-control' id='CORRECTIVA_XID_COMPO_CORRECTIVA_NO_@cont' name='CORRECTIVA_XID_COMPO_CORRECTIVA_NO_@cont' value='@objComponente.XID_COMPO_CORRECTIVA_NO' />
+                                </td>
+                                <td style='text-align: center;'>
+                                    @cont
+                                </td>
+                                <td>
+                                    <input type='text' class='form-control' id='CORRECTIVA_NOMBRE_@cont' name='CORRECTIVA_NOMBRE_@cont' value='@objComponente.NOMBRE' />
+                                </td>
+                                <td>
+                                    <input type='text' class='form-control' id='CORRECTIVA_FABRICANTE_@cont' name='CORRECTIVA_FABRICANTE_@cont' value='@objComponente.FABRICANTE' />
+                                </td>
+                                <td>
+                                    <input type='text' class='form-control' id='CORRECTIVA_MODELO_@cont' name='CORRECTIVA_MODELO_@cont' value='@objComponente.MODELO' />
+                                </td>
+                                <td>
+                                    <input type='text' class='form-control' id='CORRECTIVA_NUMERO_PARTE_@cont' name='CORRECTIVA_NUMERO_PARTE_@cont' value='@objComponente.NUMERO_PARTE' />
+                                </td>
+                                <td>
+                                    <input type='text' class='form-control' id='CORRECTIVA_NUMERO_SERIE_@cont' name='CORRECTIVA_NUMERO_SERIE_@cont' value='@objComponente.NUMERO_SERIE' />
+                                </td>                                
+                                <td>
+                                    <input type='text' class='form-control clshora' id='CORRECTIVA_TSN_HORA_@cont' name='CORRECTIVA_TSN_HORA_@cont' value='@objComponente.TSN_HORA' />
+                                </td>
+                                <td>
+                                    <input type='text' class='form-control clsminuto' id='CORRECTIVA_TSN_MINUTO_@cont' name='CORRECTIVA_TSN_MINUTO_@cont' value='@objComponente.TSN_MINUTO' />
+                                </td>
+                                <td>
+                                    <input type='text' class='form-control clshora' id='CORRECTIVA_TSO_HORA_@cont' name='CORRECTIVA_TSO_HORA_@cont' value='@objComponente.TSO_HORA' />
+                                </td>
+                                <td>
+                                    <input type='text' class='form-control clsminuto' id='CORRECTIVA_TSO_MINUTO_@cont' name='CORRECTIVA_TSO_MINUTO_@cont' value='@objComponente.TSO_MINUTO' />
+                                </td>
+                                <td>
+                                    <select class='form-control micombocomponentecorrec' id='CORRECTIVA_XID_COMPONENTE_PARTE_IDS_@cont' name='CORRECTIVA_XID_COMPONENTE_PARTE_IDS_@cont'>
+                                        <option value='0'></option>
+                                        @foreach (var objParte in Model.l_T_MAE_COMPONENTE_PARTE_IDS)
+                                        {
+                                            if (objComponente.XID_COMPONENTE_PARTE_IDS == objParte.XID_COMPONENTE_PARTE_IDS)
+                                            {
+                                                <option value='@objParte.XID_COMPONENTE_PARTE_IDS' selected='selected'>
+                                                    @objParte.DESCRIPCION
+                                                </option>
+                                            }
+                                            else
+                                            {
+                                                <option value='@objParte.XID_COMPONENTE_PARTE_IDS'>
+                                                    @objParte.DESCRIPCION
+                                                </option>
+                                            }
+                                        }
+                                    </select>
+                                </td>
+                                <td>
+                                    <button type='button' id='btnEliminar' class='btn btn-default btn-xs' data-toggle='tooltip' data-placement='top' title='Eliminar Registro' onclick='eliminarfilaComponenteCorrectiva(@cont)'> <span class='glyphicon glyphicon-trash'></span></button>
+                                </td>
+                            </tr>
+                        }
+
+
+                    </table>
+                </div>
+            </div>
+
+            <div>
+                <div id="divErrorTabCorrectiva" class="alert alert-warning alert-dismissible fuente" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaErrorTabCorrectiva"></ul>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>

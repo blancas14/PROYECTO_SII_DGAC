@@ -1,0 +1,166 @@
+﻿@model Entidades.T_GENM_SUCESO_NO
+
+<div class="panel panel-info boxes">
+    <div class="panel-heading">
+        <b><i class="fa fa-pencil-square-o"></i> Datos de las instalaciones o elementos afectados </b>
+    </div>
+    <div class="panel-body">
+        <div class="form-horizontal">
+
+            <fieldset>
+                <legend class="legenda2 fuente"><i class="fa fa-plane"></i> <strong>Datos de la Aeronave</strong></legend>
+                <div class="row">
+                    @Html.HiddenFor(model => model.o_T_GENM_DATOS_BASICO_NO.XID_DATOS_BASICO_NO, new { @class = "form-control fuente", @id = "XID_DATOS_BASICO_NO", @disabled = "disabled" })
+                    @Html.HiddenFor(model => model.o_T_GENM_DATOS_BASICO_NO.ID_AERONAVE_PA, new { @class = "form-control", @id = "ID_AERONAVE_PA", @disabled = "disabled" })
+                    <div class="col-md-12" style="display:none;">
+                        @Html.CheckBoxFor(model => model.FLG_MATRICULA_DGAC, new { @class = "toggles" })
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.o_T_GENM_DATOS_BASICO_NO.MATRICULA, new { @class = "col-sm-4 control-label fuente" })
+                            <div class="col-sm-8">
+                                <div class="input-group">
+                                    @Html.TextBoxFor(model => model.o_T_GENM_DATOS_BASICO_NO.MATRICULA, new { @class = "form-control fuente", @placeholder = "MATRICULA", @autocomplete = "off", @id = "MATRICULA", data_valid = "num_car" })
+                                    <div class="input-group-btn">
+                                        <button class="btn btn-primary" type="button" id="btnAddMatricula" title="Agregar Matricula"><span class="glyphicon glyphicon-plus"></span>&nbsp;Agregar Matrícula</button>
+                                        <button class="btn btn-default" type="button" id="btnRefreshMatricula" title="Limpiar Matricula"><span class="glyphicon glyphicon-refresh"></span></button>
+                                    </div>
+                                </div>                                
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label class="col-sm-4 control-label fuente">Tipo de Aeronave</label>
+                            <div class="col-sm-8">
+                                @Html.HiddenFor(model => model.o_T_GENM_DATOS_BASICO_NO.XID_MODELO_PA, new { @class = "form-control fuente", @id = "XID_MODELO_PA", @autocomplete = "off", @disabled = "disabled" })
+                                @Html.TextBoxFor(model => model.o_T_GENM_DATOS_BASICO_NO.DESC_MODELO, new { @class = "form-control fuente", @id = "DESC_MODELO", @style = "width:100%", @autocomplete = "off", @placeholder = "TIPO AERONAVE" })
+                            </div>
+                        </div>
+                    </div>
+
+                    <label class="col-sm-2 control-label" for="N_MATRICULA"></label>
+                    <div class="col-sm-10">
+                        <p id="matTrue" style="color:green;font-weight: bold;display:none;">La matrícula pertenece al parque aéreo de la DGAC</p>
+                        <p id="matFalse" style="color:red;font-weight: bold;display:none;">La matrícula no pertenece al parque aéreo de la DGAC</p>
+                    </div> 
+
+                    <div class="col-sm-4" style="display:none;">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.o_T_GENM_DATOS_BASICO_NO.ID_FABRICANTE_PA, new { @class = "col-sm-4 control-label fuente" })
+                            <div class="col-sm-8">
+                                @Html.HiddenFor(model => model.o_T_GENM_DATOS_BASICO_NO.XID_FABRICANTE_PA, new { @class = "form-control", @id = "XID_FABRICANTE_PA", @autocomplete = "off", @disabled = "disabled" })
+                                @Html.TextBoxFor(model => model.o_T_GENM_DATOS_BASICO_NO.DESC_FABRICANTE, new { @class = "form-control fuente", @id = "DESC_FABRICANTE", @style = "width:100%", @autocomplete = "off", @placeholder = "FABRICANTE", @disabled = "disabled" })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.o_T_GENM_DATOS_BASICO_NO.NRO_SERIE, new { @class = "col-sm-4 control-label fuente" })
+                            <div class="col-sm-8">
+                                @Html.TextBoxFor(model => model.o_T_GENM_DATOS_BASICO_NO.NRO_SERIE, new { @class = "form-control fuente", @id = "NRO_SERIE", @style = "width:100%", @autocomplete = "off", @placeholder = "SERIE" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.o_T_GENM_DATOS_BASICO_NO.DESC_EMPRESA, new { @class = "col-sm-4 control-label fuente" })
+                            <div class="col-sm-8">
+                                @Html.TextBoxFor(model => model.o_T_GENM_DATOS_BASICO_NO.DESC_EMPRESA, new { @class = "form-control fuente", @id = "DESC_EMPRESA", @style = "width:100%", @autocomplete = "off", @placeholder = "EXPLOTADOR AEREO" })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-12 col-md-12">
+                        <div id="divErrorAeronave" class="alert alert-warning alert-dismissible fuente" style="display: none">
+                            <strong>No se puede grabar</strong>
+                            <ul id="ulListaErrorAeronave"></ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-12 col-md-12">
+                        <div id="gridDatosBasico">
+                        </div>
+                    </div>
+                </div>
+
+            </fieldset>
+
+            <br />
+
+
+            <fieldset>
+                <legend class="legenda2 fuente"><i class="fa fa-automobile"></i> <strong>Datos del Vehículo</strong></legend>
+                <div class="row">
+                    @Html.HiddenFor(model => model.o_T_GENM_DATOS_VEHICULO_NO.XID_DATOS_VEHICULO_NO, new { @class = "form-control fuente", @id = "XID_DATOS_VEHICULO_NO", @disabled = "disabled" })
+                    
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.o_T_GENM_DATOS_VEHICULO_NO.VEHICULO, new { @class = "col-sm-4 control-label fuente" })
+                            <div class="col-sm-8">
+                                <div class="input-group">
+                                    @Html.TextBoxFor(model => model.o_T_GENM_DATOS_VEHICULO_NO.VEHICULO, new { @class = "form-control fuente", @id = "VEHICULO", @style = "width:100%", @autocomplete = "off", @placeholder = "VEHICULO" })
+                                    <div class="input-group-btn">
+                                        <button class="btn btn-primary" type="button" id="btnAddVehiculo" title="Agregar Vehiculo"><span class="glyphicon glyphicon-plus"></span>&nbsp;Agregar Vehículo</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.o_T_GENM_DATOS_VEHICULO_NO.PLACA_RODAJE, new { @class = "col-sm-4 control-label fuente" })
+                            <div class="col-sm-8">
+                                @Html.TextBoxFor(model => model.o_T_GENM_DATOS_VEHICULO_NO.PLACA_RODAJE, new { @class = "form-control fuente", @id = "PLACA_RODAJE", @style = "width:100%", @autocomplete = "off" })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.o_T_GENM_DATOS_VEHICULO_NO.CODIGO_AD, new { @class = "col-sm-4 control-label fuente" })
+                            <div class="col-sm-8">
+                                @Html.TextBoxFor(model => model.o_T_GENM_DATOS_VEHICULO_NO.CODIGO_AD, new { @class = "form-control fuente", @id = "CODIGO_AD", @style = "width:100%", @autocomplete = "off", @placeholder = "CÓDIGO ASIGNADO VEHÍCULO" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.o_T_GENM_DATOS_VEHICULO_NO.PROPIETARIO, new { @class = "col-sm-4 control-label fuente" })
+                            <div class="col-sm-8">
+                                @Html.TextBoxFor(model => model.o_T_GENM_DATOS_VEHICULO_NO.PROPIETARIO, new { @class = "form-control fuente", @id = "PROPIETARIO", @style = "width:100%", @autocomplete = "off", @placeholder = "PROPIETARIO" })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12 col-md-12">
+                        <div id="divErrorVehiculo" class="alert alert-warning alert-dismissible fuente" style="display: none">
+                            <strong>No se puede grabar</strong>
+                            <ul id="ulListaErrorVehiculo"></ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-12 col-md-12">
+                        <div id="gridDatosVehiculo">
+                        </div>
+                    </div>
+                </div>
+
+            </fieldset>
+
+
+        </div>
+    </div>
+
+</div>

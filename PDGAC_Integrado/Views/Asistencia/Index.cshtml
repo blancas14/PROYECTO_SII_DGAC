@@ -1,0 +1,229 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades
+@model T_GENM_ASISTENCIA
+
+<link href="~/Content/EstiloLicencia.css" rel="stylesheet" />
+
+<style>
+    .k-combobox {
+        width: 100%;
+    }
+
+    #gridAsistenciaDGAC .k-grid-content {
+        text-align: center;
+    }
+</style>
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title">
+                Asistencia - <strong>@ViewBag.Trabajador.FULLNAME_PERSONA_NATURAL</strong>
+            </h4>
+        </div>
+
+        <div class="modal-body">
+            @Html.HiddenFor(model => model.XID_TRABAJADOR)
+            <div class="form-horizontal">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder">Datos Generales</legend>
+
+                    <div class="row">
+                        <div class="col-sm-6 col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.XANO, new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    @Html.DropDownListFor(model => model.XANO, new SelectList(ViewBag.Anos, "XANO", "DESCRIPCION"), "", new { @class = "form-control" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.XMES, new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    @Html.DropDownListFor(model => model.XMES, new SelectList(ViewBag.Meses, "XMES", "DESCRIPCION"), "", new { @class = "form-control" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-12" align="center">
+                            <button type="button" id="btnBuscarAsistenciaDGAC" class="btn"><span class="glyphicon glyphicon-search" aria-hidden="true"></span> Buscar</button>
+                        </div>
+                    </div>
+
+                </fieldset>
+            </div>
+
+            <div class="form-horizontal">
+                <div class="row">
+                    <div class="col-sm-12 col-md-12">
+                        <div id="divErrorAsistencia" class="alert alert-warning alert-dismissible" style="display: none">
+                            <strong>No se puede grabar</strong>
+                            <ul id="ulListaErrorAsistencia"></ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-12 col-md-12">
+                        <div id="gridAsistenciaDGAC">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button type="button" class="btn btn-default btn-sm" data-dismiss="modal"><span class="glyphicon glyphicon-remove"></span>&nbsp;Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(function () {
+
+        $("#XANO").kendoComboBox({
+            placeholder: "[SELECCIONE]",
+            dataTextField: "text",
+            dataValueField: "value",
+            filter: "contains",
+            change: function () {
+                var cmb = this;
+                if (cmb.selectedIndex < 0) {
+                    cmb.value('');
+                }
+            },
+        });
+
+        $("#XMES").kendoComboBox({
+            placeholder: "[SELECCIONE]",
+            dataTextField: "text",
+            dataValueField: "value",
+            filter: "contains",
+            change: function () {
+                var cmb = this;
+                if (cmb.selectedIndex < 0) {
+                    cmb.value('');
+                }
+            },
+        });
+
+        cargarAsistenciaDGAC();
+    });
+
+
+    function cargarAsistenciaDGAC() {
+
+        $("#gridAsistenciaDGAC").html('');
+
+        var dataSource = new kendo.data.DataSource({
+            transport: {
+                read: {
+                    type: "POST",
+                    url: "@Url.Action("ListarAsistencia", "Asistencia")",
+                    contentType: "application/json",
+                    dataType: 'json'
+                },
+                parameterMap: function (options, operation) {
+                    return JSON.stringify({
+                        XID_TRABAJADOR: $('#XID_TRABAJADOR').val(),
+                        XANO: $('#XANO').val(),
+                        XMES: $('#XMES').val(),
+                        page: options.page,
+                        pageSize: options.pageSize
+                    });
+                }
+            },
+            schema: {
+                data: "l_REGISTRO",
+                total: "pageSize",
+                type: 'json',
+                model: {
+                    fields: {
+                        ID_ASISTENCIA: { type: "number" },
+                        ID_MARCA_TRABAJADOR: { type: "number" },
+                        EMP_NO: { type: "string" },
+                        DESC_ANIO: { type: "string" },
+                        DESC_MES: { type: "string" },
+                        N_DIA: { type: "string" },
+                        DESC_DIA: { type: "string" },
+                        HORARIO: { type: "string" },
+                        HORA_ENT: { type: "string" },
+                        HORA_SAL: { type: "string" },
+                        MARC_ENT: { type: "string" },
+                        MARC_SAL: { type: "string" }
+
+                    }
+                }
+            },
+            pageSize: 7,
+            serverPaging: true,
+            serverFiltering: true,
+            serverSorting: true
+        });
+
+        var grid = $("#gridAsistenciaDGAC").kendoGrid({
+            dataSource: dataSource,
+            scrollable: true,
+            pageable: true,
+            selectable: "simple",
+            columns: [
+                {
+                    field: "ID_ASISTENCIA",
+                    title: "ID_ASISTENCIA",
+                    hidden: true
+                }, {
+                    field: "ID_MARCA_TRABAJADOR",
+                    title: "#",
+                    width: 60
+                }, {
+                    field: "EMP_NO",
+                    title: "EMP NO.",
+                    width: 100
+                }, {
+                    field: "DESC_DIA",
+                    title: "DIA",
+                    width: 120
+                }, {
+                    field: "N_DIA",
+                    title: "<div align='center'>N°</div>",
+                    width: 40
+                }, {
+                    field: "DESC_MES",
+                    title: "<div align='center'>MES</div>",
+                    width: 120
+                }, {
+                    field: "DESC_ANIO",
+                    title: "AÑO"
+                }, {
+                    field: "HORARIO",
+                    title: "<div align='center'>HORARIO</div>",
+                    width: 100
+                }, {
+                    field: "HORA_ENT",
+                    title: "<div align='center'>HORAENT</div>"
+                }, {
+                    field: "HORA_SAL",
+                    title: "<div align='center'>HORASAL</div>"
+                }, {
+                    field: "MARC_ENT",
+                    title: "<div align='center'>MARC-ENT</div>"
+                }, {
+                    field: "MARC_SAL",
+                    title: "<div align='center'>MARC-SAL</div>"
+                }]
+        }).data("kendoGrid");
+    }
+
+    $("#btnBuscarAsistenciaDGAC").click(function (e) {
+        e.preventDefault();
+        cargarAsistenciaDGAC();
+    });
+</script>

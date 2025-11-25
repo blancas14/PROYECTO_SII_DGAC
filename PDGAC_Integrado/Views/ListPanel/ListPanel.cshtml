@@ -1,0 +1,191 @@
+﻿@using Entidades;
+@model Entidades.T_MAE_PANEL_SERVICIO
+
+<script src="~/Content/Scripts/Base/Carrusel/js_ListPanel.js" type="text/javascript"></script>
+<link href="~/Content/EstiloLicencia.css" rel="stylesheet" />
+
+<link href="~/Content/bootstrap-fileinput-master/css/fileinput.css" media="all" rel="stylesheet" />
+<script src="~/Content/bootstrap-fileinput-master/js/fileinput.js" type="text/javascript"></script>
+<script src="~/Content/bootstrap-fileinput-master/js/locales/es.js" type="text/javascript"></script>
+
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="Prueba13">
+                <strong>
+                    @if (Model.XID_PANEL_SERVICIO.Trim().Equals(string.Empty))
+                    { <text>Nuevo Servicio</text> }
+                    else
+                    { <text>Editar Servicio</text> }
+                </strong>
+            </h4>
+        </div>
+        @using (Html.BeginForm("PANEL"))
+        {
+            @Html.HiddenFor(model => model.XID_PANEL_SERVICIO, new { id = "XID_PANEL_SERVICIO" })
+            <div class="modal-body">
+                <form class="form-horizontal">
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder"><strong>Datos Generales:</strong></legend>
+
+                        @*INICIO IMAGEN DE SERVICIO*@
+                        <div class="row">
+                            <div class="form-group">
+                                <div class="col-md-12">
+                                    <div id="kv-avatar-errors-2" class="center-block" style="width:100%;display:none"></div>
+                                </div>
+                                <div class="col-md-4 col-md-offset-4 col-sm-6 col-md-offset-3">
+                                    <div class="kv-avatar center-block" style="width:100%">
+                                        <input id="avatar_foto" name="avatar_foto" type="file" class="file-loading">
+                                    </div>
+                                </div>
+                                
+                            </div>
+                        </div>
+                        <p><br></p>
+                        @*FIN IMAGEN DE SERVICIO*@
+                        
+                        <div class="row form-horizontal">
+                            <div class="col-md-12">
+                                <div class="col-md-4 col-sm-4">
+                                    <div class="form-group">
+                                        <div class="col-md-12">
+                                            <span>@Html.LabelFor(model => model.STR_ICON)</span>
+                                            @Html.TextBoxFor(model => model.STR_ICON, new { @class = "form-control", @autocomplete = "off" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3 col-sm-4">
+                                    <div class="form-group">
+
+                                        <div class="col-md-12">
+                                            <span>@Html.LabelFor(model => model.ORDEN)</span>
+                                            @Html.TextBoxFor(model => model.ORDEN, new { @class = "form-control", @autocomplete = "off" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-5 col-sm-4">
+                                    <div class="form-group">
+                                        <div class="col-md-12">
+                                            <span>@Html.LabelFor(model => model.XID_CATEGORIA_SERVICIO)</span>
+                                            @Html.DropDownListFor(model => model.XID_CATEGORIA_SERVICIO, new SelectList(ViewBag.ListCategoriaServicio, "XID_CATEGORIA_SERVICIO", "DESCRIPCION"), "", new { @class = "form-control kComboBox" })
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-sm-12">
+                                <div class="col-md-12">
+                                    <div class="form-group">
+
+                                        <div class="col-md-12">
+                                            <span>@Html.LabelFor(model => model.TITULO_ESPANOL)</span>
+                                            @Html.TextBoxFor(model => model.TITULO_ESPANOL, new { @class = "form-control", @autocomplete = "off" })
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+
+                                        <div class="col-md-12">
+                                            <span>@Html.LabelFor(model => model.DESCRIPCION_ESPANOL)</span>
+                                            @Html.TextAreaFor(model => model.DESCRIPCION_ESPANOL, new { @class = "form-control", @rows = 3, @maxlength = 100, @minlength = 2 })
+                                            <span class="pull-right" id="char_ES"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 col-sm-12">
+                                <div class="col-md-12">
+                                    <div class="form-group">
+
+                                        <div class="col-md-12">
+                                            <span>@Html.LabelFor(model => model.TITULO_INGLES)</span>
+                                            @Html.TextBoxFor(model => model.TITULO_INGLES, new { @class = "form-control", @autocomplete = "off" })
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+
+                                        <div class="col-md-12">
+                                            <span>@Html.LabelFor(model => model.DESCRIPCION_INGLES)</span>
+                                            @Html.TextAreaFor(model => model.DESCRIPCION_INGLES, new { @class = "form-control", @rows = 3, @maxlength = 100, @minlength = 2 })
+                                            <span class="pull-right" id="char_EN"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12 col-sm-12">
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <div class="col-md-12">
+                                            <span>@Html.LabelFor(model => model.URL)</span>
+                                            @Html.TextBoxFor(model => model.URL, new { @class = "form-control", @autocomplete = "off" })
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            @if (!Model.XID_PANEL_SERVICIO.Trim().Equals(string.Empty))
+                            {
+                                <div class="col-md-12 col-sm-12">
+                                    <div class="col-md-12 pull-right">
+                                        <div class="form-group">
+                                            <div class="col-md-12">
+                                                @Html.LabelFor(model => model.FLG_ESTADO, new { @class = "col-md-5 control-label" })
+                                                <div class="col-md-3">
+                                                    @Html.CheckBoxFor(model => model.FLG_ESTADO)
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                            
+
+                            </div>
+
+                    </fieldset>
+
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div id="divErrorPanel" class="alert alert-warning alert-dismissible" style="display: none">
+                                <strong>No se puede grabar</strong>
+                                <ul id="ulListaErrorPanel"></ul>
+                            </div>
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+            <div class="modal-footer">
+                <div class="pull-right">
+                    <button type="button" id="btnSavePanel" class="btn btn-primary"><i class="fa fa-save"></i>Guardar</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa fa-close"></i>Cerrar</button>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+
+<script type="text/javascript">
+
+    $(function () {
+
+        $("#avatar_foto").fileinput({
+            overwriteInitial: true,
+            maxFileSize: 1500,
+            showClose: false,
+            showCaption: false,
+            showBrowse: false,
+            browseOnZoneClick: true,
+            removeLabel: '',
+            removeIcon: '<i class="glyphicon glyphicon-remove" style="text-align:center ;margin-right: -15px;"></i>',
+            removeTitle: 'Cancelar',
+            elErrorContainer: '#kv-avatar-errors-2',
+            msgErrorClass: 'alert alert-block alert-danger',
+            defaultPreviewContent: $("#XID_PANEL_SERVICIO").val() == "" ? '<img src="../Content/images/default_avatar_male.jpg" alt="ARCHIVO_FOTO" style="width:95%;max-width:230px;"><div style="font-weight: 700; padding-top: 10px; padding-bottom: 10px;">Seleccione Foto</div>' : '<img src="@Url.Action("panel_carrusel", "upload")?img=@Model.NOMBRE_IMAGEN" alt="ARCHIVO_FOTO" style="width:95%;max-width:230px;"><div style="font-weight: 700; padding-top: 10px; padding-bottom: 10px;">Actualizar Foto</div>',
+            layoutTemplates: { main2: '{preview}' + '{remove} {browse}' },
+            allowedFileExtensions: ["jpg","png"]
+        });
+
+    });
+</script>

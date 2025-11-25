@@ -1,0 +1,54 @@
+﻿using AccesoDatos.Base;
+using Entidades;
+using Oracle.ManagedDataAccess.Client;
+using System;
+using System.Collections.Generic;
+using System.Configuration;
+using System.Data;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using UtilesWeb;
+using UtilFactoria;
+
+namespace AccesoDatos
+{
+    public class T_GEND_MOT_AERO_IDEN_DIS_LI_PA_DA : BaseConexion
+    {
+        //private string cadena = ConfigurationManager.ConnectionStrings["OraCnn"].ToString();
+
+        public Dictionary<string, object> prd_inserta_mot_aero_iden_pa(T_GEND_MOT_AERO_IDEN_DIS_LI_PA o_TGEND_AERONAVEPABANDEJA)
+        {
+            using (OracleConnection cn = new OracleConnection(cadena))
+            {
+                using (OracleCommand cmd = new OracleCommand("PCK_PARQUE_AEREO.prd_inserta_mot_aero_iden_pa", cn))
+                {
+                    cmd.BindByName = true;
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.Clear();
+                    cmd.Parameters.Add("In_Idmotoraeronavepa", OracleDbType.Int32, ParameterDirection.Input).Value = o_TGEND_AERONAVEPABANDEJA.ID_MOTOR_AERONAVE_PA;
+                    cmd.Parameters.Add("In_Ididentdiscolimitantepa", OracleDbType.Int32, ParameterDirection.Input).Value = CShrapEncryption.DecryptString(o_TGEND_AERONAVEPABANDEJA.XIDENT_DISCO_LIMITANTE_PA, VariablesWeb.AuthKey);
+                    cmd.Parameters.Add("In_Flg_Estado", OracleDbType.Char, ParameterDirection.Input).Value = Convert.ToInt16(o_TGEND_AERONAVEPABANDEJA.FLG_ESTADO).ToString();
+                    cmd.Parameters.Add("In_Id_Usuario_Reg", OracleDbType.Int32, ParameterDirection.Input).Value = o_TGEND_AERONAVEPABANDEJA.ID_USUARIO_REG;
+                    cmd.Parameters.Add("In_Fec_Reg", OracleDbType.Date, ParameterDirection.Input).Value = o_TGEND_AERONAVEPABANDEJA.FEC_REG;
+                    cmd.Parameters.Add("Out_Flg_Result", OracleDbType.Varchar2, 2000).Direction = ParameterDirection.Output;
+                    cmd.Parameters.Add("Out_Message", OracleDbType.Varchar2, 2000).Direction = ParameterDirection.Output;
+
+                    cn.Open();
+                    cmd.ExecuteNonQuery();
+                    OracleDataAdapter da = new OracleDataAdapter(cmd);
+
+                    cn.Close();
+
+                    Dictionary<string, object> result = new Dictionary<string, object>();
+
+                    result.Add("flag", Convert.ToBoolean(Convert.ToInt16(cmd.Parameters[5].Value.ToString().Trim())));
+                    result.Add("message", cmd.Parameters[6].Value.ToString().Trim());
+
+                    return result;
+
+                }
+            }
+        }
+    }
+}

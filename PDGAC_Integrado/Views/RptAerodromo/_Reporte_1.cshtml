@@ -1,0 +1,150 @@
+﻿@model Entidades.BEReporteAerodromo
+
+
+<div class="form-horizontal">
+    <fieldset class="dhhBorder">
+        <legend class="dhhBorder">Criterios de Búsqueda</legend>
+        
+        <div class="row">
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <label class="control-label col-sm-4">Tipo Ámbito</label>
+                    <div class="col-sm-8">
+                        @Html.ListBoxFor(model => model.l_ID_TIPO_AMBITO, new MultiSelectList(Model.l_T_Mae_Tipo_Ambito, "ID_PV_TIPO_AMBITO", "DESCRIPCION"), new { @class = "form-control", @id = "l_ID_TIPO_AMBITO_RPT1" })
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <label class="control-label col-sm-4">Año</label>
+                    <div class="col-sm-8">
+                        @Html.ListBoxFor(model => model.l_Ano_Id, new MultiSelectList(Enumerable.Empty<SelectListItem>(), "ID_ANO", "DESCRIPCION"), new { @class = "form-control", @id = "l_Ano_Id_RPT1" })
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <label class="control-label col-sm-4">Ruta</label>
+                    <div class="col-sm-8">
+                        <select id="ID_RUTA_RPT1" name="ID_RUTA_RPT1" class="form-control">
+                            <option value=""></option>
+                            <option value="1">ORIGEN</option>
+                            <option value="2">DESTINO</option>
+                            <option value="3">ORIGEN - DESTINO</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="row">
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <label class="control-label col-sm-4">Ciudad</label>
+                    <div class="col-sm-8">
+                        @Html.DropDownListFor(model => model.l_ID_CIUDAD, new MultiSelectList(Enumerable.Empty<SelectListItem>(), "CIUDAD", "CIUDAD"), new { @class = "form-control", @id = "l_ID_CIUDAD_RPT1" })
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        
+
+        
+        <div class="row">
+            <div class="col-sm-12" style="text-align:center;">
+                <div class="form-group">
+                    <div class="col-sm-12">
+                        <button id="btnGenerarGrafico" class="btn"><i class="fa fa-search"></i> Buscar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-12 col-md-12">
+                <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaError"></ul>
+                </div>
+            </div>
+        </div>
+        
+
+    </fieldset>
+
+    <div class="row" id="divRpt1" style="display:none;">
+        <div class="col-md-6">
+            <div class="panel panel-info">
+                <div class="panel-heading">
+                    <h3 class="panel-title"> 
+                        <i class="fa fa-bar-chart"></i>
+                        <b>Vuelos Realizados Anualmente Por Ciudad</b>
+                    </h3>                    
+                </div>
+                <div class="panel-body">
+                    <div class="form-horizontal">
+                        <input type="hidden" name="TIPOREPORTE1" id="TIPOREPORTE1" value="1"/>
+                        <div id="btnExport1">
+                            <button id="btnExpRpt_Op_1" class="btn btn-success btn-sm"><i class="fa fa-file-excel-o"></i> Exportar a Excel</button>
+                        </div>
+                        <p></p>
+                        <div id="gridGrafico1" style="height: 300px;">
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="panel panel-info">
+                <div class="panel-heading">
+                    <h3 class="panel-title">
+                        <i class="fa fa-bar-chart"></i>
+                        <b>Vuelos Realizados Mensualmente Por Ciudad</b>
+                    </h3>
+                </div>
+                <div class="panel-body">
+                    <div class="form-horizontal">
+                        <input type="hidden" name="TIPOREPORTE2" id="TIPOREPORTE2" value="2" />
+                        <div id="btnExport2">
+                            <button id="btnExpRpt_Op_2" class="btn btn-success btn-sm"><i class="fa fa-file-excel-o"></i> Exportar a Excel</button>
+                        </div>
+                        <p></p>
+
+                        <div id="gridGrafico2" style="height: 300px;">
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</div>
+
+
+
+<script>
+
+    
+
+    
+
+    function ReperteGrafico(data) {
+        //console.log(periodos);
+        console.log(data);
+        
+
+        $("#divRpt1").show();
+
+        $("#gridGrafico1").html("");
+        $("#gridGrafico1").html(data.resultado1);
+
+        $("#gridGrafico2").html("");
+        $("#gridGrafico2").html(data.resultado2);
+        
+    }
+
+</script>

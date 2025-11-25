@@ -1,0 +1,91 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades
+@model T_MAE_TIPO_AUTORIZACION
+
+<div class="modal-dialog modal-md">
+    <div class="modal-content">
+        <div class="modal-header modal-header-primary" style="cursor: pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title">Nuevo Tipo Autorización</h4>
+        </div>
+
+        <div class="modal-body">
+            @using (Html.BeginForm("new_tipo"))
+            {
+                <div class="form-horizontal">
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder">Datos Generales</legend>
+
+                        <div class="row col-md-12">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.DESCRIPCION, new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    @Html.TextBoxFor(model => model.DESCRIPCION, new { @class = "form-control", placeholder = "Tipo Autorizacion" })
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.ID_AUTORIZACION_ORIGEN, new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    @Html.DropDownListFor(model => model.ID_AUTORIZACION_ORIGEN, new SelectList(Model.T_MAE_TIPO_AUTORIZACIONES, "ID_TIPO_AUTORIZACION", "DESCRIPCION"), "-- Tipo Autorizacion --", new { @class = "form-control" })
+                                </div>
+                            </div>
+
+                            <div class="form-group" id="ActividadMultiselect">
+                                @Html.LabelFor(model => model.XTIPO_ACTIVIDAD, new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    @Html.ListBoxFor(model => model.T_MAE_TIPO_ACTIVIDAD, new MultiSelectList(ViewBag.listaTipoActividad, "XID_TIPO_ACTIVIDAD_AUTORIZAC", "DESCRIPCION"), new { @class = "form-control input-sm", @data_width = "100%", @multiple = "multiple" })
+                                </div>
+                            </div>
+
+
+                        </div>
+                    </fieldset>
+                </div>
+            }
+            <div class="row form-horizontal">
+                <div class="col-md-12">
+                    <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaError"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button type="submit" class="btn btn-primary btn-md" onclick="SaveTipoAutorizacion('#new_tipo')">Aceptar</button>
+                <button type="button" class="btn btn-default btn-md" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(function () {
+        $("#ActividadMultiselect").hide();
+
+        $("#T_MAE_TIPO_ACTIVIDAD").css({ "width": "100%", "height": "auto" }).kendoMultiSelect({
+            dataTextField: "DESCRIPCION",
+            dataValueField: "XID_TIPO_ACTIVIDAD_AUTORIZAC"
+        });
+
+        $("#FLG_AUTORIZACION_ORIGEN").on("change", function () {
+            if ($(this).is(":checked")) {
+                $("#ID_AUTORIZACION_ORIGEN").prop("disabled", true);
+            } else {
+                $("#ID_AUTORIZACION_ORIGEN").prop("disabled", false);
+            }
+        });
+
+        $("#ID_AUTORIZACION_ORIGEN").change(function () {
+            if ($(this).val() == "0") {
+                var multiSelect = $('#T_MAE_TIPO_ACTIVIDAD').data("kendoMultiSelect");
+                multiSelect.value([]);
+                $("#ActividadMultiselect").hide();
+            } else {
+                $("#ActividadMultiselect").show();
+            }
+        });
+    });
+</script>

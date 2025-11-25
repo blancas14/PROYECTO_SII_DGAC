@@ -1,0 +1,81 @@
+﻿@model Entidades.T_GENM_REGISTRO_RPAS
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="~/Content/StyleDGAC.css" rel="stylesheet" />
+<script src="~/Content/Scripts/Base/BandejaRPAS/js_Index.js"></script>
+
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            <i class="fa fa-tasks fa"></i> <strong>Bandeja RPAS</strong>
+        </h3>
+    </div>
+    <div class="panel-body">
+        <fieldset class="dhhBorder">
+            <legend class="dhhBorder fw-semibold">Criterios de Búsqueda</legend>
+            @using (Html.BeginForm("frmSearchBandejaRPAS"))
+            {
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="P_SOLICITUD">Solicitud</label>
+                            @Html.TextBoxFor(model => model.P_SOLICITUD, new { @class = "form-control", placeholder = "SOLICITUD", maxlength = "50" })
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="ID_TIPO_PERSONA" class="asterisco">Tipo de Persona</label>
+                            @Html.DropDownListFor(m => m.ID_TIPO_PERSONA, new SelectList(ViewBag.SelTipoPersona, "ID_TIPO_PERSONA", "DESCRIPCION"), "-- SELECCIONE --", new { @class = "form-control", placeholder = "-- TIPO DE PERSONA --" })
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="XNOMBRE_COMPLETO">Propietario / Representante</label>
+                            @Html.TextBoxFor(model => model.XNOMBRE_COMPLETO, new { @class = "form-control", placeholder = "PROPIETARIO / REPRESENTANTE", maxlength = "50" })
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="XFECHA_EXPEDICION_DESDE">Rango Fecha de Emisión</label>
+                            <div class="d-flex">
+                                @Html.TextBoxFor(model => model.XFECHA_EMISION_DESDE, new { @class = "form-control", placeholder = "DESDE FECHA DE EMISIÓN" })
+                                @Html.TextBoxFor(model => model.XFECHA_EMISION_HASTA, new { @class = "form-control", placeholder = "HASTA FECHA DE EMISIÓN" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label>Estado</label>
+                            <div class="radio">
+                                <label class="radio-inline">
+                                    @Html.RadioButtonFor(m => m.FLG_HISTORICO, false, new { @checked = "checked", id = "FLG_ACTIVO" }) Activos
+                                </label>
+                                <label class="radio-inline">
+                                    @Html.RadioButtonFor(m => m.FLG_HISTORICO, true) Historico
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <button type="submit" class="btn btn-primary" title="Buscar">
+                        <i class="fa fa-search"></i> Buscar
+                    </button>
+                    <button type="reset" class="btn btn-default" title="Reiniciar">
+                        <i class="fa fa-refresh"></i> Reiniciar
+                    </button>
+                </div>
+            }
+        </fieldset>
+
+        <div id="gridBandejaRPAS"></div>
+    </div>
+</div>

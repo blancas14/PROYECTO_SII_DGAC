@@ -1,0 +1,148 @@
+﻿@using Entidades;
+@model T_GENM_INFORME_OACI
+@{
+    ViewBag.Title = "Bandeja";
+}
+
+<link href="~/Content/EstiloLicencia.css" rel="stylesheet" />
+
+<style>
+    thead th {
+        font-weight: bold !important;
+        text-align: center !important;
+    }
+
+    tr:hover {
+        color: black;
+        font-weight: bold;
+        font-style: oblique;
+    }
+
+    .porenviar {
+        /*font-weight: bold;*/
+        background-color: #F8BDA8;
+    }
+
+    .enviado {
+        /*font-weight: bold;*/
+        background-color: #A7FBD1;
+    }
+
+    .k-state-selected {
+        font-weight: bold;
+        color: #337ab7;
+        font-style: oblique;
+    }
+</style>
+
+<script src="~/Content/Scripts/Base/InformeOACI/js_BandejaDL.js"></script>
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            <i class="fa fa-tasks fa"></i>
+            Bandeja de Informe OACI
+        </h3>
+    </div>
+    <div class="panel-body">
+        <input type="hidden" id="txtPersona" name="txtPersona" value="@ViewBag.Id_Persona"/>
+        <input type="hidden" id="txtDireccionMtc" name="txtDireccionMtc" value="@ViewBag.DireccionMtc" />
+        <div class="row">
+            <div class="col-sm-12">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder">Criterios de Búsqueda</legend>
+                    <div class="row">
+
+                        <div class="col-sm-4">
+                            <div class="form-group">
+                                <label class="control-label" for="tctNombre">Nombre Completo</label>
+                                @Html.TextBoxFor(model => model.NOMBRE_COMPLETO, new { @class = "form-control", placeholder = "Digite parte del nombre de la Persona", @autocomplete = "off" })
+                            </div>
+                        </div>                        
+                        <div class="col-sm-2">
+                            <div class="form-group">
+                                <label class="control-label" for="txtFechaFin">Fecha del Informe</label>
+                                <input type="text" id="txtFechaIni" name="txtFechaIni" class="form-control" autocomplete="off" value="@ViewBag.fecha1" />
+                            </div>
+                        </div>
+                        <div class="col-sm-2">
+                            <div class="form-group">
+                                <label class="control-label" for="txtFechaFin">&nbsp;</label>
+                                <input type="text" id="txtFechaFin" name="txtFechaFin" class="form-control" autocomplete="off" value="@ViewBag.fecha2" />
+                            </div>
+                        </div>
+
+                        <div class="col-sm-4">
+                            <div class="form-group">
+                                <label class="control-label" for="tctNombre">Coordinación Tecnica</label>
+                                @Html.DropDownListFor(model => model.ID_COORDINACION_TECNICA_RRHH, new SelectList(Model.l_T_GENM_COORDINACION_TECNICA, "ID_COORDINACION_TECNICA", "DESCRIPCION"), "", new { @class = "form-control" })
+                            </div>
+                        </div>
+
+
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm-12" style="text-align:center;">
+                            <div class="form-group">
+                                <div class="col-sm-12">
+                                    <button id="btnBuscar" class="btn btn-primary"><i class="fa fa-search"></i> Buscar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm-12 col-md-12">
+                            <div id="divError" class="alert alert-warning alert-dismissible" style="display:none">
+                                <strong>No se puede grabar</strong>
+                                <ul id="ulListaError"></ul>
+                            </div>
+                        </div>
+                    </div>
+
+                </fieldset>
+            </div>
+
+        </div>
+
+
+
+        <fieldset class="dhhBorder">
+            <legend class="dhhBorder">Acciones</legend>
+            <button type="button" class="btn btn-primary" id="btnRegInforme"><span class="glyphicon glyphicon-plus" aria-hidden="true"></span> Registrar Informe</button>
+            
+            <button type="button" class="btn btn-success" id="btnHabInforme"><span class="glyphicon glyphicon-check" aria-hidden="true"></span> Habilitar Informe</button>&nbsp;&nbsp;
+            <button type="button" class="btn btn-success pull-right" id="btnReporte"><span class="glyphicon glyphicon-download-alt" aria-hidden="true"></span> Descargar Reporte</button>
+            
+
+        </fieldset>
+
+        <div id="grid"></div>
+        <br />
+        <fieldset class="dhhBorder">
+            <legend class="dhhBorder"><strong>Leyenda</strong></legend>
+            <div class="row">
+
+                <div class="col-sm-12 col-md-12">
+                    <div class="col-sm-3 col-md-3">
+                        <div class="form-group">
+                            <div class="col-xs-2" style="background-color: #A7FBD1; width: 40px; height: 30px"></div>
+                            <label class="col-xs-10 control-label" style="font-size:17px">Informe Enviado</label>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-3 col-md-3">
+                        <div class="form-group">
+                            <div class="col-xs-2" style="background-color: #F8BDA8; width: 40px; height: 30px"></div>
+                            <label class="col-xs-10 control-label" style="font-size:17px">Informe Por Enviar</label>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </fieldset>
+
+    </div>
+</div>

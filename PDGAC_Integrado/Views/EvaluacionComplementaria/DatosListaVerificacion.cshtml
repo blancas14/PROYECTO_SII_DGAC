@@ -1,0 +1,152 @@
+﻿@using Entidades.Helpers;
+@using Entidades
+@model T_GEND_EVALUACION_RESULTADO
+
+@Html.HiddenFor(model => model.XID_EVALUACION_RESULTADO, new { @class = "form-control", @id = "XID_EVALUACION_RESULTADO", @disabled = "disabled" })
+<style>
+    .result {        
+        text-align: center;
+        padding-top: 10px;
+        min-height: 100px;
+    }
+</style>
+<div class="panel panel-info">
+    <div class="panel-heading">
+        <i class="fa fa-newspaper-o"></i> <strong>Datos de la Lista</strong>
+    </div>
+    <div class="panel-body">
+
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="form-group">
+                    @Html.LabelFor(model => model.ID_DIMENSION_IDE, new { @class = "control-label" })
+                    @Html.DropDownListFor(model => model.ID_DIMENSION_IDE, new SelectList(Model.l_T_GENM_CONTENIDO_DIMENSION, "ID_CONTENIDO_LISTA_DSA", "DESCRIPCION"), "", new { @class = "form-control" })
+                </div>
+            </div>
+            <div class="col-sm-12">
+                <div class="form-group">
+                    @Html.LabelFor(model => model.ID_SUBDIMENSION_IDE, new { @class = "control-label" })
+                    @Html.ListBoxFor(model => model.l_T_Genm_SubDimension_Ide_Id, new MultiSelectList(Enumerable.Empty<SelectListItem>(), "ID_SUBDIMENSION_IDE", "DESCRIPCION"), new { @class = "form-control", @id = "l_T_Genm_SubDimension_Ide_Id" })
+                </div>
+            </div>
+        </div>
+        <br />
+
+        <div class="row">
+            @foreach (var item in Model.l_T_MAE_RESULTADO_LISTA_DSA)
+            {
+                <div class="col-sm-3">
+                    <label class="radio-inline">
+                        <input type="radio" name="inlineRadioOptions" id="inlineRadioOptions_@item.ID_RESULTADO_LISTA_DSA" value="@item.ID_RESULTADO_LISTA_DSA" data-text="@item.DESCRIPCION"> @item.DESCRIPCION
+                    </label>
+                </div>
+            }
+
+        </div>
+
+        <br />
+
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="form-group">
+                    @Html.TextAreaFor(model => model.OBSERVACION, new { @class = "form-control", @placeholder = "Describa una observación en caso sea necesario", @maxlength = "3985", @rows = "3", @style = "text-transform: none;", @autocomplete = "off" })
+                </div>
+
+            </div>
+        </div>
+
+
+
+        <div class="row">
+            <div class="col-sm-12">
+                <button type="button" id="btnAddResultado" class="btn btn-primary btn-block">
+                    <span class="glyphicon glyphicon-plus"></span>&nbsp;&nbsp; Agregar Resultado
+                </button>
+            </div>
+        </div>
+
+        <br />
+
+        <div class="row">
+            <div class="col-sm-12 col-md-12">
+                <div id="divErrorDatosLista" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>Observación</strong>
+                    <ul id="ulListaErrorDatosLista"></ul>
+                </div>
+            </div>
+        </div>
+
+        <br />
+
+        <div class="form-horizontal">
+
+            <div class="row">
+                <div class="col-sm-12 col-md-12">
+
+                    <div id="gridDatosResultado">
+
+                    </div>
+
+                </div>
+            </div>
+            @if (DataUtil.NullString(Model.XID_EVALUACION_COMPLEMENTARIA).Trim().Equals(string.Empty))
+            {
+                <div class="row" style="display:none;" id="divSmile">
+                    <div class="col-sm-12 result">
+                        <label>
+                            <img src="~/Content/images/satisfaccion.png" />
+                        </label>
+                    </div>
+                </div>
+
+                <div class="row" style="display:none;" id="divSad">
+                    <div class="col-sm-12 result">
+                        <label>
+                            <img src="~/Content/images/insatisfaccion.png" />
+                        </label>
+                    </div>
+                </div>
+            }
+            else
+            {
+                if (Model.FLG_RESULTADOS)
+                {
+                    <div class="row" id="divSmile">
+                        <div class="col-sm-12 result">
+                            <label>
+                                <img src="~/Content/images/satisfaccion.png" />
+                            </label>
+                        </div>
+                    </div>
+                    <div class="row" style="display:none;" id="divSad">
+                        <div class="col-sm-12 result">
+                            <label>
+                                <img src="~/Content/images/insatisfaccion.png" />
+                            </label>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <div class="row" style="display:none;" id="divSmile">
+                        <div class="col-sm-12 result">
+                            <label>
+                                <img src="~/Content/images/satisfaccion.png" />
+                            </label>
+                        </div>
+                    </div>
+                    <div class="row" id="divSad">
+                        <div class="col-sm-12 result">
+                            <label>
+                                <img src="~/Content/images/insatisfaccion.png" />
+                            </label>
+                        </div>
+                    </div>
+                }
+            }
+
+
+
+        </div>
+    </div>
+</div>

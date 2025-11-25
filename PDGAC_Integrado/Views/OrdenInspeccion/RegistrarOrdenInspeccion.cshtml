@@ -1,0 +1,331 @@
+﻿@using Entidades;
+@using UtilFactoria
+@model Entidades.T_GENM_ORDEN_INSPECCION
+@{
+    string mensajeObligatorio = Variables.MensajeObligatorio;
+}
+
+@Html.HiddenFor(model => model.XID_COORDINACION_TECNICA, new { id = "XID_COORDINACION_TECNICA" })
+@Html.HiddenFor(model => model.XID_DIRECCION, new { id = "XID_DIRECCION" })
+@Html.HiddenFor(model => model.XID_COORDINADOR_TECNICO, new { id = "XID_COORDINADOR_TECNICO" })
+@Html.HiddenFor(model => model.XID_DIRECTOR, new { id = "XID_DIRECTOR" })
+<style>
+    .k-combobox {
+        width: 100%;
+    }
+</style>
+
+<script src="~/Content/Scripts/Base/OrdenInspeccion/js_Nuevo.js"></script>
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content" id="modalRegistrarOI">
+
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="Prueba13">
+                <strong>
+                    Registro Orden de Inspección
+                </strong>
+            </h4>
+        </div>
+
+        <div class="modal-body">
+
+            <fieldset class="dhhBorder">
+                <legend class="dhhBorder">
+                    <strong>
+                        Datos Generales
+                    </strong>
+                </legend>
+                <div class="row">
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+                            <form id="frmRegTipoInspectorEmpsCoordDS">
+                                <div class="col-sm-12 col-md-12">
+                                    <div class="form-horizontal">
+                                        <div class="col-sm-12 col-md-12">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.XID_TIPO_ACTIVIDAD, new { @class = "col-xs-2 control-label" })
+                                                <div class="col-xs-10 control-label"> 
+
+                                                    @Html.DropDownListFor(model => model.XID_TIPO_ACTIVIDAD, new SelectList((List<T_GENM_FILTRO_BUSQUEDA>)ViewBag.Listas.T_Genm_Actividad, "ID", "DESCRIPCION"),"", new { @class = "form-control input-sm selectpicker", @data_width = "100%" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-12 col-md-12">
+                                    <div class="form-horizontal">
+                                        <div class="col-sm-12 col-md-12">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.XID_INSPECTOR, new { @class = "col-xs-2 control-label" })
+                                                <div class="col-xs-10 control-label">
+                                                    @Html.DropDownListFor(model => model.XID_INSPECTOR, new SelectList((List<T_GENM_FILTRO_BUSQUEDA>)ViewBag.Listas.T_Genm_Inspector, "ID", "DESCRIPCION"), "", new { @class = "form-control input-sm selectpicker", @data_width = "100%" }) 
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-12 col-md-12" id="lblCoordinadocionTecnica" style="display:none;">
+                                    <div class="form-horizontal">
+                                        <div class="col-sm-12 col-md-12">
+                                            <div class="form-group">
+
+                                                @Html.LabelFor(model => model.XCOORDINACION_TECNICA, new { @class = "col-xs-2 control-label" })
+                                                <div class="col-xs-10 control-label">
+                                                    @Html.TextBoxFor(model => model.XCOORDINACION_TECNICA, new { id = "XCOORDINACION_TECNICA", @class = "form-control input-sm", @placeholder = mensajeObligatorio, @autocomplete = "off", @maxlength = "200", @disabled = "disabled" })
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                                <div class="col-sm-12 col-md-12" id="lblCoordinador" style="display:none;">
+                                    <div class="form-horizontal">
+                                        <div class="col-sm-12 col-md-12">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.XCOORDINADOR_TECNICO, new { @class = "col-xs-2 control-label" })
+                                                <div class="col-xs-10 control-label">
+                                                      @Html.TextBoxFor(model => model.XCOORDINADOR_TECNICO, new { id = "XCOORDINADOR_TECNICO", @class = "form-control input-sm", @placeholder = mensajeObligatorio, @autocomplete = "off", @maxlength = "600", @disabled = "disabled" })
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-12 col-md-12" id="lblDirector" style="display:none;">
+                                    <div class="form-horizontal">
+                                        <div class="col-sm-12 col-md-12">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.XDIRECTOR, new { @class = "col-xs-2 control-label" })
+                                                <div class="col-xs-10 control-label">
+                                                    @Html.TextBoxFor(model => model.XDIRECTOR, new { id = "XDIRECTOR", @class = "form-control input-sm", @placeholder = mensajeObligatorio, @autocomplete = "off", @maxlength = "600", @disabled = "disabled" })
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-12 col-md-12" id="lblDireccion" style="display:none;">
+                                    <div class="form-horizontal">
+                                        <div class="col-sm-12 col-md-12">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.XDIRECCION, new { @class = "col-xs-2 control-label" })
+                                                <div class="col-xs-10 control-label">
+                                                    @Html.TextBoxFor(model => model.XDIRECCION, new { id = "XDIRECCION", @class = "form-control input-sm", @placeholder = mensajeObligatorio, @autocomplete = "off", @maxlength = "200", @disabled = "disabled" })
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-12 col-md-12">
+                                    <div class="form-horizontal">
+                                        <div class="col-sm-12 col-md-12">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.XEVALUADO, new { @class = "col-xs-2 control-label" })
+                                                <div class="col-xs-10 control-label">
+                                                    @Html.TextAreaFor(model => model.XEVALUADO, new { @rows = 2, id = "XEVALUADO", @class = "form-control input-sm", @placeholder = mensajeObligatorio, @autocomplete = "off", @maxlength = "250" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-12 col-md-12">
+                                    <div class="form-horizontal">
+                                        <div class="col-sm-12 col-md-12">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.XID_COMPANIA, new { @class = "col-xs-2 control-label" })
+                                                <div class="col-xs-10 control-label">
+                                                    @Html.DropDownListFor(model => model.XID_COMPANIA, new SelectList((List<T_GENM_FILTRO_BUSQUEDA>)ViewBag.Listas.T_Genm_Compania, "ID", "DESCRIPCION"), "", new { @class = "form-control input-sm selectpicker", @data_width = "100%" })
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                                <div class="col-sm-12 col-md-12">
+                                    <div class="form-horizontal">
+                                        <div class="col-sm-12 col-md-12">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.XMOTIVO, new { @class = "col-xs-2 control-label" })
+                                                <div class="col-xs-10 control-label">
+                                                    @Html.TextAreaFor(model => model.XMOTIVO, new { @rows = 3, id = "XMOTIVO", @class = "form-control input-sm", @placeholder = mensajeObligatorio, @autocomplete = "off", @maxlength = "1200" })
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-12 col-md-12">
+                                    <div class="form-horizontal">
+                                        <div class="col-sm-6 col-md-6">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.XFECHAINICIO, new { @class = "col-xs-4 control-label" })
+                                                <div class="col-xs-8 control-label">
+                                                    @Html.TextBoxFor(model => model.XFECHAINICIO, new { id = "XFECHAINICIO", @class = "form-control" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-6 col-md-6">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.XFECHAFIN, new { @class = "col-xs-4 control-label" })
+                                                <div class="col-xs-8 control-label">
+                                                    @Html.TextBoxFor(model => model.XFECHAFIN, new { id = "XFECHAFIN", @class = "form-control" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-12 col-md-12">
+                                    <div class="form-horizontal">
+                                        <div class="col-sm-12 col-md-12">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.XLUGAR, new { @class = "col-xs-2 control-label" })
+                                                <div class="col-xs-10 control-label">
+                                                    @Html.TextBoxFor(model => model.XLUGAR, new { id = "XLUGAR", @class = "form-control input-sm", @placeholder = mensajeObligatorio, @autocomplete = "off", @maxlength = "200" })
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                                <div class="col-sm-12 col-md-12">
+                                    <div class="form-horizontal">
+                                        <div class="col-sm-12 col-md-12">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.XCOMPROBANTE, new { @class = "col-xs-2 control-label" })
+                                                <div class="col-xs-10 control-label">
+                                                    @Html.TextAreaFor(model => model.XCOMPROBANTE, new { @rows = 3, id = "XCOMPROBANTE", @class = "form-control input-sm", @placeholder = mensajeObligatorio, @autocomplete = "off", @maxlength = "250" })
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-12 col-md-12">
+                                    <div class="form-horizontal">
+                                        <div class="col-sm-12 col-md-12">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.XID_MONEDA, new { @class = "col-xs-2 control-label" })
+                                                <div class="col-xs-10 control-label">
+                                                    @Html.DropDownListFor(model => model.XID_MONEDA, new SelectList((List<T_GENM_FILTRO_BUSQUEDA>)ViewBag.Listas.T_Genm_Moneda, "ID", "DESCRIPCION"), "", new { @class = "form-control input-sm selectpicker", @autocomplete = "off", @data_width = "100%" })
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-12 col-md-12">
+                                    <div class="form-horizontal">
+                                        <div class="col-sm-6 col-md-6">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.XID_VIATICO, new { @class = "col-xs-4 control-label" })
+                                                <div class="col-xs-8 control-label">
+                                                    @Html.DropDownListFor(model => model.XID_VIATICO, new SelectList((List<T_GENM_FILTRO_BUSQUEDA>)ViewBag.Listas.T_Genm_Viatico, "ID", "DESCRIPCION"), "", new { @class = "form-control input-sm selectpicker", @autocomplete = "off", @data_width = "100%" })
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-6 col-md-6">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.XID_PSJTERRESTRE, new { @class = "col-xs-4 control-label" })
+                                                <div class="col-xs-8 control-label">
+                                                    @Html.DropDownListFor(model => model.XID_PSJTERRESTRE, new SelectList((List<T_GENM_FILTRO_BUSQUEDA>)ViewBag.Listas.T_Genm_PsjTerrestre, "ID", "DESCRIPCION"), "", new { @class = "form-control input-sm selectpicker", @autocomplete = "off", @data_width = "100%" })
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-12 col-md-12">
+                                    <div class="form-horizontal">
+                                        <div class="col-sm-6 col-md-6">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.XID_PSJAEREO, new { @class = "col-xs-4 control-label" })
+                                                <div class="col-xs-8 control-label">
+                                                    @Html.DropDownListFor(model => model.XID_PSJAEREO, new SelectList((List<T_GENM_FILTRO_BUSQUEDA>)ViewBag.Listas.T_Genm_PsjAereo, "ID", "DESCRIPCION"), "", new { @class = "form-control input-sm selectpicker", @autocomplete = "off", @data_width = "100%" })
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-6 col-md-6">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.XID_MOVILIDAD, new { @class = "col-xs-4 control-label" })
+                                                <div class="col-xs-8 control-label">
+                                                    @Html.DropDownListFor(model => model.XID_MOVILIDAD, new SelectList((List<T_GENM_FILTRO_BUSQUEDA>)ViewBag.Listas.T_Genm_Movilidad, "ID", "DESCRIPCION"), "", new { @class = "form-control input-sm selectpicker", @data_width = "100%" })
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-12 col-md-12">
+                                    <div class="form-horizontal">
+                                        <div class="col-sm-12 col-md-12">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.XID_ESTADO, new { @class = "col-xs-2 control-label" })
+                                                <div class="col-xs-10 control-label">
+                                                    @Html.DropDownListFor(model => model.XID_ESTADO, new SelectList((List<T_GENM_FILTRO_BUSQUEDA>)ViewBag.Listas.T_Genm_Estado, "ID", "DESCRIPCION"), "", new { @class = "form-control input-sm selectpicker", @data_width = "100%", @disabled = "disabled" })
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-12 col-md-12">
+                                    <div class="form-horizontal">
+                                        <div class="col-sm-12 col-md-12">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.XID_TIPOINSPECCION, new { @class = "col-xs-2 control-label" })
+                                                <div class="col-xs-10 control-label">
+                                                    @Html.DropDownListFor(model => model.XID_TIPOINSPECCION, new SelectList((List<T_GENM_FILTRO_BUSQUEDA>)ViewBag.Listas.T_Genm_Tipo_Inspeccion, "ID", "DESCRIPCION"), "", new { @class = "form-control input-sm selectpicker", @data_width = "100%" })
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+            <br />
+            <div>
+                <div id="divErrorOrdenInspeccion" class="alert alert-warning alert-dismissible fuente" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaError"></ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button id="btnGuardarOrdenInspeccion" type="button" class="btn btn-primary btn-sm"><span class="glyphicon glyphicon-floppy-disk"></span>&nbsp;&nbsp;Guardar</button>
+                <button type="button" class="btn btn-default btn-sm" data-dismiss="modal"><span class="glyphicon glyphicon-remove"></span>&nbsp;&nbsp;Salir</button>
+            </div>
+        </div>
+
+    </div>
+</div>

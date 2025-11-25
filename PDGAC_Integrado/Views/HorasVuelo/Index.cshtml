@@ -1,0 +1,194 @@
+﻿@using Entidades
+@model T_GENM_HORA
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="~/Content/EstiloLicencia.css" rel="stylesheet" />
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            Registro de Horas de Vuelo de Personal Aronautico
+            @if (Model.FLAG_USUARIO_INTERNO)
+            {
+                <text> - </text>@Model.RAZON_SOCIAL
+            }
+        </h3>
+    </div>
+    <div class="panel-body">
+        @using (Html.BeginForm("MUESTRA_HORAS_VUELO"))
+        {
+            <div class="form-horizontal">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder">Consulta de Horas de Vuelo de Personal Aronautico</legend>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label for="" class="col-sm-4 control-label">Tipo Aeronave</label>
+                                <div class="col-sm-8">
+                                    @Html.DropDownListFor(model => model.ID_TIPO_AERONAVE_MODELO, new SelectList(Model.l_MAE_TIPO_AERONAVE_MODELO, "ID_TIPO_AERONAVE_MODELO", "DESCRIPCION"), "[SELECCIONE]")
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label for="" class="col-sm-4 control-label">Tipo Tripulación</label>
+                                <div class="col-sm-8">
+                                    @Html.DropDownListFor(model => model.ID_TRIPULACION, new SelectList(Enumerable.Empty<SelectListItem>(), "ID_TRIPULACION", "DESCRIPCION"), "[SELECCIONE]")
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label for="" class="col-sm-4 control-label">Año</label>
+                                <div class="col-sm-8">
+                                    @Html.DropDownListFor(model => model.ID_ANO, new SelectList(Model.l_MAE_ANO, "ID_ANO", "DESCRIPCION"), "[SELECCIONE]", new { @class = "kComboBox" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label for="" class="col-sm-4 control-label">Mes</label>
+                                <div class="col-sm-8">
+                                    @Html.DropDownListFor(model => model.ID_MES, new SelectList(Model.l_MAE_MES, "ID_MES", "DESCRIPCION"), "[SELECCIONE]", new { @class = "kComboBox" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <div class="col-sm-offset-4 col-sm-8">
+                                    <button type="submit" class="btn btn-primary">Seleccionar</button>
+                                    @if (Model.FLAG_USUARIO_INTERNO)
+                                    {
+                                        <a href="@Url.Action("Index", "EmpresaAeronautica")" class="btn btn-default">Cancelar</a>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-12 col-md-12">
+                        <div id="divErrorReporte" class="alert alert-warning alert-dismissible" style="display: none">
+                            <strong>No se puede Mostrar el Reporte</strong>
+                            <ul id="divErrorReporte"></ul>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        }
+        <div id="ajaxDiv">
+
+        </div>
+    </div>
+</div>
+
+<script>
+    $(function () {
+        $(".kComboBox").css("width", "100%").kendoComboBox();
+        $("#ID_ANO").data("kendoComboBox").input.attr("readonly", true);
+        $("#ID_MES").data("kendoComboBox").input.attr("readonly", true);
+
+        $("#ID_TRIPULACION").css("width", "100%").kendoComboBox({
+            dataTextField: "DESCRIPCION",
+            dataValueField: "ID_TRIPULACION"
+        });
+
+        $("#ID_TIPO_AERONAVE_MODELO").css("width", "100%").kendoComboBox({
+            dataTextField: "DESCRIPCION",
+            dataValueField: "ID_TIPO_AERONAVE_MODELO",
+            select: function (e) {
+                var dataItem = this.dataItem(e.item.index());
+                $.ajax({
+                    dataType: "json",
+                    url: "/HorasVuelo/ListaTipoTripulacion",
+                    data: {
+                        ID_TIPO_AERONAVE_MODELO: dataItem.ID_TIPO_AERONAVE_MODELO
+                    },
+                    success: function (data) {
+                        var options = [{
+                            ID_TRIPULACION: "",
+                            DESCRIPCION: "[SELECCIONE]"
+                        }];
+                        $.each(data, function (i, item) {
+                            var option = {
+                                ID_TRIPULACION: item.ID_TRIPULACION,
+                                DESCRIPCION: item.DESCRIPCION
+                            }
+                            options.push(option)
+                        });
+                        var select = $("#ID_TRIPULACION").data("kendoComboBox");
+                        select.setDataSource(options);
+                        select.value([]);
+                    }
+                });
+            }
+        });
+
+        $("#MUESTRA_HORAS_VUELO").submit(function (e) {
+            e.preventDefault();
+            console.log("paso muestra horas")
+            if (validar()) {
+                $.ajax({
+                    dataType: "html",
+                    url: "/HorasVuelo/Listahora",
+                    data: $(this).serialize(),
+                    beforeSend: function () {
+                        bloquoteObject();
+                        $("#ajaxDiv").html("");
+                    },
+                    success: function (data) {
+                        desbloqObject();
+                        $("#ajaxDiv").html(data);
+                    }
+                });
+            } else {
+                $("#ajaxDiv").html("");
+            }
+        });
+
+        function validar() {
+            $(".valError").removeClass("valError");
+            var objData = [];
+            var flg = true;
+
+            if ($("#ID_TIPO_AERONAVE_MODELO").data('kendoComboBox').select() <= 0) {
+                flg = false;
+                $("#ID_TIPO_AERONAVE_MODELO").addClass("valError");
+                objData.push({ "ID_TIPO_AERONAVE_MODELO": [{ ErrorMessage: "Debe seleccionar una tipo de aeronave" }] })
+            }
+
+            if ($("#ID_TRIPULACION").data('kendoComboBox').select() <= 0) {
+                flg = false;
+                $("#ID_TRIPULACION").addClass("valError");
+                objData.push({ "ID_TRIPULACION": [{ ErrorMessage: "Debe seleccionar una tipo de tripulación" }] })
+            }
+
+            if ($("#ID_ANO").data('kendoComboBox').select() <= 0) {
+                flg = false;
+                $("#ID_ANO").addClass("valError");
+                objData.push({ "ID_ANO": [{ ErrorMessage: "Debe seleccionar un año" }] })
+            }
+
+            if ($("#ID_MES").data('kendoComboBox').select() <= 0) {
+                flg = false;
+                $("#ID_MES").addClass("valError");
+                objData.push({ "ID_MES": [{ ErrorMessage: "Debe seleccionar un mes" }] })
+            }
+
+            if (flg) {
+                $("#divErrorReporte").hide();
+            }
+            else {
+                $("#divErrorReporte").html('<strong>No se puede mostrar la consulta</strong><ul id="ulListaErrorReporte"></ul>');
+                errorAddJS("divErrorReporte", "ulListaErrorReporte", objData)
+            }
+
+            return flg;
+        }
+    });
+</script>

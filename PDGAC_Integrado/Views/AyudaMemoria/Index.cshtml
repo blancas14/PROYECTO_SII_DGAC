@@ -1,0 +1,56 @@
+﻿@{
+    ViewBag.Title = "Indicadores - Tramite de Licencias";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="~/Content/EstiloLicencia.css" rel="stylesheet" />
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            <i class="fa fa-bar-chart"></i> Region - Ayuda Memoria - DGAC
+        </h3>
+    </div>
+    <div class="panel-body">
+        <div class="col-md-12">
+            <div id="divReporte">
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script>
+    $(function () {
+
+        fn_GenerarReporteGeneralRS();
+
+        function fn_GenerarReporteGeneralRS() {
+
+                $.ajax({
+                    datatype: 'json',
+                    url: '/AyudaMemoria/VerReporteRegion',
+                    type: 'POST',
+                    contentType: "application/json",
+                    beforeSend: function () {
+                        bloquoteObject();
+                    },
+                    success: function (data) {
+                        console.log(data);
+
+                        if (!data.rpta) {
+                        } else {
+                            ViewReport("divReporte", data.beReporte);
+                        }
+
+                        desbloqObject();
+                    }
+                }).fail(function (jqxhr, textStatus, error) {
+                    var err = textStatus + ', ' + error;
+                    desbloqObject();
+                });
+        }
+
+    });
+</script>

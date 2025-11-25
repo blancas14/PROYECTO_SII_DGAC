@@ -1,0 +1,59 @@
+﻿@model Entidades.T_AUX_CONFIGURACION_CERTI_OFI
+
+<script src="~/Content/Scripts/Base/CertiOfiConfig/js_ConfigCertiOfi.js"></script>
+
+@using (Html.BeginForm("frmUpdateConfiguracionCertiOfi"))
+{
+    @Html.HiddenFor(model => model.XID_CONFIGURACION_CERTI_OFI)
+    @Html.HiddenFor(model => model.NOMBRE)
+
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header-primary" style="cursor:pointer;">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                <h4 class="modal-title">
+                    <strong>Editar Configuración</strong>
+                </h4>
+            </div>
+            <div class="modal-body">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder"><strong>Datos Generales:</strong></legend>
+                    <div class="form-group">
+                        <label for="NOMBRE">Nombre</label>
+                        <p class="form-control-static">@Html.DisplayFor(m => m.NOMBRE)</p>
+                    </div>
+                    @if (Model.NOMBRE == "URL_FIRMA")
+                    {
+                        @Html.HiddenFor(m => m.DESCRIPCION)
+                        <div class="form-group">
+                            <label for="ADJUNTO_CONFIG_CERTI_OFI">Adjunto</label>
+                            @Html.TextBoxFor(model => model.ADJUNTO_CONFIG_CERTI_OFI, new { @class = "form-control", placeholder = "ADJUNTO", @type = "file" })
+                        </div>
+                        <img src="@Url.Action("DownloadFirmaCertiOfi")" class="img-thumbnail" width="200" />
+                    }
+                    else
+                    {
+                        <div class="form-group">
+                            <label for="DESCRIPCION">Descripción</label>
+                            @Html.TextAreaFor(model => model.DESCRIPCION, new { @class = "form-control", placeholder = "DESCRIPCIÓN", @maxlength = "40000", @rows = "3" })
+                        </div>
+                        <div class="form-group" style="display: none;">
+                            <label for="ADJUNTO_CONFIG_CERTI_OFI">Adjunto</label>
+                            @Html.TextBoxFor(model => model.ADJUNTO_CONFIG_CERTI_OFI, new { @class = "form-control", placeholder = "ADJUNTO", @type = "file" })
+                        </div>
+                    }
+                </fieldset>
+
+                <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaError"></ul>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="submit" class="btn btn-primary">Guardar</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+}
+

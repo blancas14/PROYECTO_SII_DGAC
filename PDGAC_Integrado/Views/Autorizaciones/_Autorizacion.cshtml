@@ -1,0 +1,357 @@
+﻿@using UtilFactoria
+@using Entidades
+@model Entidades.T_GENM_AUTORIZACION
+
+
+
+@Html.HiddenFor(model => model.ID_USUARIO_REG)
+@Html.HiddenFor(model => model.ID_USUARIO_ACT)
+@Html.HiddenFor(model => model.FEC_ACT)
+@Html.HiddenFor(model => model.FEC_REG)
+@Html.HiddenFor(model => model.XAUTORIZACION, new { id = "XAUTORIZACION" })
+@Html.HiddenFor(model => model.XPERSONA_JURIDICA, new { id = "XID_PERSONA_JURIDICA" })
+@Html.HiddenFor(model => model.TIPO, new { id = "TIPO" })
+@Html.HiddenFor(model => model.XNACIONALIDAD, new { id = "XNACIONALIDAD" })
+@Html.HiddenFor(model => model.XTIPO_USUARIO, new { id = "XTIPO_USUARIO" })
+
+<!--cambio-->
+
+<script src="~/Content/Scripts/Base/Autorizaciones/Js_EditarAutorizacion.js"></script>
+
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="Prueba13">
+                <strong>
+                    @if (Model.XAUTORIZACION.Trim().Equals(string.Empty))
+                    { <text>REGISTRO DE NUEVA AUTORIZACIÓN</text> }
+                    else
+                    { <text>EDITAR AUTORIZACIÓN</text> }
+                </strong>
+            </h4>
+        </div>
+        <div class="modal-body">
+
+            @*INICIO DE CUERPO*@
+
+
+            <div class="row">
+                <input type="hidden" id="hdoculto" value="" />
+                <input type="hidden" id="hdocultoAutorizacion" value="" />
+                <div class="col-sm-12 col-md-12">
+                    <div class="row form-horizontal">
+                        <div class="col-sm-9 col-md-9">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.XTIPO_AUTORIZACION_ORIGEN, new { @class = "col-md-2 control-label small" })
+                                <div class="col-md-10">
+                                    @Html.DropDownList("XTIPO_AUTORIZACION_ORIGEN", new SelectList(ViewBag.listaAutorizacionOrigen, "XTIPO_AUTORIZACION_ORIGEN", "DESCRIPCION"), new { @class = "form-control input-sm selectpicker", @data_width = "100%", @multiple = "multiple" })
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-9 col-md-9" id="Ocultar">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.XTIPO_AUTORIZACION, new { @class = "col-md-2 control-label small" })
+                                <div class="col-md-10">
+                                    @*@Html.DropDownListFor(model => model.XTIPO_AUTORIZACION, new SelectList(ViewBag.listaTipoAutorizacion, "XTIPO_AUTORIZACION", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control input-sm selectpicker", @data_width = "100%" })*@
+                                    @Html.DropDownList("XTIPO_AUTORIZACION", new SelectList(ViewBag.listaTipoAutorizacion, "XTIPO_AUTORIZACION", "DESCRIPCION"), new { @class = "form-control input-sm selectpicker", @data_width = "100%", @multiple = "multiple" })
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-9 col-md-9">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.XTIPO_ACTIVIDAD, new { @class = "control-label small col-md-2" })
+                                <div class="col-md-6">
+                                    @Html.ListBoxFor(model => model.XTIPO_ACTIVIDAD, new MultiSelectList(ViewBag.listaTipoActividad, "XID_TIPO_ACTIVIDAD_AUTORIZAC", "DESCRIPCION"), new { @class = "form-control input-sm", @data_width = "100%", @multiple = "multiple" })
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </div>
+                </div>
+
+                <div class="col-sm-12 col-md-12">
+                    <div class="row form-horizontal">
+                        <div class="col-sm-4 col-md-4">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.XESTADO_AUTO_CERT, new { @class = "col-md-4 control-label small" })
+                                <div class="col-md-8">
+                                    @*@Html.DropDownListFor(model => model.XESTADO_AUTO_CERT, new SelectList(ViewBag.listaEstado, "XESTADO_AUTO_CERT", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control input-sm selectpicker", @data_width = "100%" })*@
+                                    @Html.DropDownList("XESTADO_AUTO_CERT", new SelectList(ViewBag.listaEstado, "XESTADO_AUTO_CERT", "DESCRIPCION"), new { @class = "form-control input-sm selectpicker", @data_width = "100%", @multiple = "multiple" })
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-4 col-md-4">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.FECHA_INICIO, new { @class = "col-md-4 control-label small" })
+                                <div class="col-md-8">
+                                    @Html.TextBoxFor(model => model.FECHA_INICIO, "{0:dd/MM/yyyy}", new { @class = "form-control input-sm" })
+                                    @*<input type="text" class="form-control" id="FECHA_INICIO" maxlength="120">*@
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-4 col-md-4">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.FECHA_CADUCIDAD, new { @class = "col-md-4 control-label small" })
+                                <div class="col-md-8">
+                                    @Html.TextBoxFor(model => model.FECHA_CADUCIDAD, "{0:dd/MM/yyyy}", new { @class = "form-control input-sm" })
+                                    @*<input type="text" class="form-control" id="FECHA_CADUCIDAD" maxlength="120">*@
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-4 col-md-4" id="divFechaResolucion">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.FECHA_RESOLUCION, new { @class = "col-md-4 control-label small", @id = "lblFechaResolucion" })
+                                <div class="col-md-8">
+                                    @Html.TextBoxFor(model => model.FECHA_RESOLUCION, "{0:dd/MM/yyyy}", new { @class = "form-control input-sm" })
+                                    @*<input type="text" class="form-control" id="FECHA_CADUCIDAD" maxlength="120">*@
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-4 col-md-4" id="divNumeroPVI">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.NUMERO_PVI, new { @class = "col-md-4 control-label small" })
+                                <div class="col-md-8">
+                                    @Html.TextBoxFor(model => model.NUMERO_PVI, new { @class = "form-control input-sm" })
+                                    @*<input type="text" class="form-control" id="FECHA_CADUCIDAD" maxlength="120">*@
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-12 col-md-12">
+                    <div class="row form-horizontal">
+                        <div class="col-sm-8 col-md-8" id="divresolucionDirectorial">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.RESOLUCION_DIRECTORIAL, new { @class = "col-md-2 control-label small" })
+                                <div class="col-md-10">
+                                    @Html.TextBoxFor(model => model.RESOLUCION_DIRECTORIAL, new { @class = "form-control input-sm" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-4 col-md-4" id="divPublicacionPeruano">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.FECHA_PUBLICACION_PERUANO, new { @class = "col-md-4 control-label small" })
+                                <div class="col-md-8">
+                                    @Html.TextBoxFor(model => model.FECHA_PUBLICACION_PERUANO, "{0:dd/MM/yyyy}", new { @class = "form-control" })
+                                    @*<input type="text" class="form-control" id="FECHA_CADUCIDAD" maxlength="120">*@
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                @if (Model.XNACIONALIDAD == "1")
+                {
+                    <div class="col-sm-12 col-md-12">
+                        <div class="row form-horizontal">
+                            <div class="col-sm-8 col-md-8">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.DIRECCION_AUTORIZACION, new { @class = "col-md-2 control-label small" })
+                                    <div class="col-md-10">
+                                        @Html.TextBoxFor(model => model.DIRECCION_AUTORIZACION, new { @class = "form-control input-sm" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    @Html.HiddenFor(model => model.DIRECCION_AUTORIZACION, new { id = "DIRECCION_AUTORIZACION", @value = "" })
+                }
+
+                <div class="col-sm-12 col-md-12">
+                    <div class="row form-horizontal">
+                        @if (Model.XNACIONALIDAD == "1")
+                        {
+                            <div class="col-sm-8 col-md-8">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.NOMBRE_BASE_PRINCIPAL, new { @class = "col-md-2 control-label small" })
+                                    <div class="col-md-10">
+                                        @Html.TextBoxFor(model => model.NOMBRE_BASE_PRINCIPAL, new { @class = "form-control input-sm" })
+                                        @Html.ValidationMessageFor(model => model.NOMBRE_BASE_PRINCIPAL)
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                        else
+                        {
+                            @Html.HiddenFor(model => model.NOMBRE_BASE_PRINCIPAL, new { id = "NOMBRE_BASE_PRINCIPAL", @value = "" })
+                        }
+
+                        <div class="col-sm-4 col-md-4" id="divFlgAmpliacion">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.FLG_AMPLIACION, new { @class = "col-md-4 control-label small" })
+                                <div class="col-md-8">
+                                    @Html.CheckBoxFor(model => model.FLG_AMPLIACION)
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </div>
+                </div>
+                <div class="col-sm-12 col-md-12 centered">
+                    <div class="col-sm-1 col-md-1">
+                    </div>
+                    <div class="col-sm-10 col-md-10" id="divgridAmpliacion">
+                        <fieldset class="dhhBorder">
+                            <legend class="dhhBorder">Modificatoria</legend>
+                            <div class="row">
+                                <div class="col-md-11">
+                                    <div id="gridAmpliacion">
+                                    </div>
+
+                                </div>
+
+                                <div class="col-md-1">
+                                    @if (Model.XTIPO_USUARIO.Equals("DGAC"))
+                                    {
+                                        <button id="btnAceptarAmpliacion" type="button" class="btn btn-primary btn-sm">Nuevo</button>
+                                    }
+
+                                </div>
+                            </div>
+
+                        </fieldset>
+                    </div>
+                </div>
+                <div class="col-sm-12 col-md-12">
+                    <div id="divErrorAutorizacion" class="alert alert-warning alert-dismissible" style="display: none">
+                        @*<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>*@
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaErrorAutorizacion"></ul>
+
+                    </div>
+                </div>
+
+            </div>
+
+
+
+
+            
+
+
+            <div id="modalAmpliacion" class="modal fade bs-example-modal-lg" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel">
+                <div class="modal-dialog modal-lg">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                            <h4 class="modal-title" id="myModalLabel">Registro de Ampliación</h4>
+                        </div>
+                        <div class="modal-body">
+                            <div class="row">
+                                <form id="frmRegMotor">
+                                    <input type="hidden" id="XMOTOR_AERONAVE_PA" value="" />
+                                    <input type="hidden" id="hdActionMotor" value="" />
+
+                                    <div class="col-sm-12 col-md-12">
+                                        <div class="form-horizontal">
+                                            <div class="col-sm-6 col-md-6">
+                                                <div class="form-group">
+                                                    <label class="col-md-4 control-label" for="txtResolucion_Direc">Resolución Directorial</label>
+                                                    <div class="col-md-8">
+                                                        @Html.TextBox("txtResolucion_Direc", "", new { @class = "form-control  input-sm", data_valid = "" })
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-sm-6 col-md-6">
+                                                <div class="form-group">
+                                                    <label class="col-md-4 control-label" for="txtFecResoluc">Fecha Resolución</label>
+                                                    <div class="col-md-8">
+                                                        @Html.TextBox("txtFecResoluc", "", new { @class = "form-control", data_valid = "" })
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+
+                                    <div class="col-sm-12 col-md-12">
+                                        <div class="form-horizontal">
+                                            <div class="col-sm-6 col-md-6">
+                                                <div class="form-group">
+                                                    <label class="col-md-4 control-label" for="txtFecInicioAmp">Fecha Inicio</label>
+                                                    <div class="col-md-8">
+                                                        @Html.TextBox("txtFecInicioAmp", "", new { @class = "form-control", data_valid = "" })
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-sm-6 col-md-6">
+                                                <div class="form-group">
+                                                    <label class="col-md-4 control-label" for="txtFecFinAmp">Fecha Fin</label>
+                                                    <div class="col-md-8">
+                                                        @Html.TextBox("txtFecFinAmp", "", new { @class = "form-control", data_valid = "" })
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                    <div class="col-sm-12 col-md-12">
+                                        <div class="form-horizontal">
+                                            <div class="col-sm-6 col-md-6">
+                                                <div class="form-group">
+                                                    <label class="col-md-4 control-label" for="txtFecha_Pub_Peruano">Fecha Publicación Peruano</label>
+                                                    <div class="col-md-8">
+                                                        @Html.TextBox("txtFecha_Pub_Peruano", "", new { @class = "form-control", data_valid = "" })
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+
+                                    <div class="col-sm-12 col-md-12">
+                                        <div id="divErrorAmpliacion" class="alert alert-warning alert-dismissible" style="display: none">
+                                            <strong>No se puede grabar</strong>
+                                            <ul id="ulListaErrorAmpliacion"></ul>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-default btn-sm" data-dismiss="modal">Cancelar</button>
+                            <button type="button" class="btn btn-primary  btn-sm" id="btnRegistroModalAmpliacion">Guardar Datos</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+
+
+            @*FIN DE CUERPO*@
+        </div>
+
+
+        <div class="modal-footer">
+            <div align="right">
+                    @if (Model.XTIPO_USUARIO.Equals("DGAC"))
+                    {
+                        <button id="btnAceptar" type="button" class="btn btn-primary btn-sm"><span class="glyphicon glyphicon-floppy-saved"></span>&nbsp;&nbsp;GUARDAR</button>
+                    }
+                    <button id="btnAceptar" type="button" class="btn btn-default btn-sm" data-dismiss="modal">CERRAR</button>
+            </div>
+        </div>
+
+    </div>
+</div>
+

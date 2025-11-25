@@ -1,0 +1,379 @@
+﻿@using Entidades
+@model Entidades.T_GENM_DERIVACION_PERMISO_AUT
+@{
+    ViewBag.Title = "Situacion";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .bt-secundary{
+        color: #000000;
+        background-color: #e4e4e4;
+        border-color: #474747;
+    }
+</style>
+
+<link href="~/Content/EstiloLicencia.css" rel="stylesheet" />
+<link href="~/Content/EstiloParqueAereo.css" rel="stylesheet" />
+
+<script src="~/Content/Scripts/Base/TramitePVN/js_SituacionPVN.js"></script>
+
+@Html.HiddenFor(model=>model.XID_PERMISO_VUELO, new { @disabled="disabled"})
+@Html.HiddenFor(model => model.XCONT_PERMISO, new { @disabled = "disabled" })
+
+<div class="row" style="padding-top:0px;">
+    <div class="contornoPA">
+        <div class="panel panel-primary">
+            <div class="panel-heading">
+                <h3 class="panel-title">
+                    <i class="fa fa-bars"></i> Situacion de la Solicitud
+                </h3>
+            </div>
+            <div class="panel-body">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <button title="REGRESAR A MI BANDEJA" type="button" class="btn" id="btnReturn"><i class="fa fa-hand-o-left"></i>&nbsp;REGRESAR</button>
+                                </div>
+                            </div>
+                            <div class="col-md-6" align="right">
+                                <div class="form-group">
+                                    <label>SITUACIÓN:</label> <span class="badge" style="background-color:@Model.o_MAE_SITUACION_PERMISO_AUT.COLOR ;">&nbsp;@Model.o_MAE_SITUACION_PERMISO_AUT.DESCRIPCION.ToUpper() &nbsp;</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                    </div>
+                    <div class="col-md-12">
+                        <hr>
+                    </div>
+                    <div class="col-md-12">
+                        
+                        @if (ViewBag.FLG_EMITIDO)
+                        {
+                            <button title="IMPRIMIR SOLICITUD" type="button" class="btn btn-secundary modalMTC" data-url="@Url.Action("DownloadSolicitudPV", "TramitePVN", new { XCONT_PERMISO = @Model.XCONT_PERMISO })">
+                                <i class="fa fa-print"></i>&nbsp; SOLICITUD
+                            </button>
+                            
+                            <button title="TRANSMISION POR EL AREA AMHS" type="button" class="btn btn-secundary modalMTC" data-url="@Url.Action("DownloadAMHS", "TramitePVN", new { XCONT_PERMISO = @Model.XCONT_PERMISO, XID_PERMISO_VUELO = @Model.XID_PERMISO_VUELO })">
+                                <i class="fa fa-bullhorn"></i>&nbsp; AMHS
+                            </button>
+                            
+                            <button style="padding-top:5px;" title="CONSTANCIA DE EMISION DE PERMISO DE VUELO" type="button" class="btn btn-secundary modalMTC" data-url="@Url.Action("DownloadEmisionPV", "TramitePVN", new { XCONT_PERMISO = @Model.XCONT_PERMISO, XID_PERMISO_VUELO = @Model.XID_PERMISO_VUELO })">
+                                <i class="fa fa-file-text-o"></i>&nbsp; PV
+                            </button>
+                        }
+                        else
+                        {
+                            if (!ViewBag.FLG_CONPROMETIDO && ViewBag.FLG_DERIVA_DIRECTOR)
+                            {
+                                <button title="DERIVAR AL DIRECTOR" type="button" class="btn btn-primary" id="btnDerivarJefe" data-url="@Url.Action("DerivarJefePVN", "TramitePVN", new { XID_PERMISO_VUELO = @Model.XID_PERMISO_VUELO})">
+                                    <i class="fa fa-user"></i>&nbsp;DERIVAR AL DIRECTOR
+                                </button>
+                            }
+
+                            <button title="IMPRIMIR SOLICITUD" type="button" class="btn btn-secundary modalMTC" data-url="@Url.Action("DownloadSolicitudPV", "TramitePVN", new { XCONT_PERMISO = @Model.XCONT_PERMISO })">
+                                <i class="fa fa-print"></i>&nbsp; SOLICITUD
+                            </button>
+
+                            if (ViewBag.FLG_CONPROMETIDO && ViewBag.FLG_APROBADO)
+                            {
+                                <button title="EMITIR PERMISO DE VUELO" type="button" class="btn btn-primary modalMTC" data-url="@Url.Action("EmitirPVN", "TramitePVN", new { XID_PERMISO_VUELO = @Model.XID_PERMISO_VUELO})">
+                                    <i class="fa fa-check-circle"></i>&nbsp;EMITIR PV
+                                </button>
+                            }
+                        }
+
+                        @*
+                        @if (ViewBag.APROBAR_PVN)
+                        {
+                            <button title="GENERAR PERMISO" type="button" class="btn btn-primary" id="btnDerivarJefe" data-url="@Url.Action("GenerarPVN", "TramitePVN", new { XID_PERMISO_VUELO = @Model.XID_PERMISO_VUELO})">
+                                <i class="fa fa-check-circle"></i>&nbsp;GENERAR PERMISO
+                            </button>
+                        }
+                        @if (ViewBag.IMPRIMIR_PVN)
+                        {
+                            <button type="button" title="IMPRIMIR PERMISO DE VUELO" class="btn pull-right" id="btnPrintPVN"><i class="fa fa-print"></i></button>
+                        }
+                        *@
+                    </div>
+                </div>
+                <br>
+                <div class="row">
+                   <div class="col-md-12">
+                       <div class="col-md-6" >
+                           <div class="row" style="padding:5px;">
+                               <div class="panel-border">
+                                   <h5 class="text-primary"><span class="glyphicon glyphicon-book"></span><b> Solicitud de vuelo</b></h5>
+                                   <div class="row">
+                                       <div class="col-md-12">
+                                           <div class="form-group">
+                                               <label class="control-label col-md-3">Expediente:</label>
+                                               <div class="col-md-9">
+                                                   @ViewBag.STR_EXPEDIENTE_TUPA
+                                               </div>
+                                           </div>
+                                            
+                                       </div>
+                                       <div class="col-md-12">
+                                           <div class="form-group">
+                                               <label class="control-label col-md-3">Razón Social:</label>
+                                               <div class="col-md-9">
+                                                   @ViewBag.RAZON_SOCIAL
+                                               </div>
+                                           </div>
+                                       </div>
+                                       <div class="col-md-12">
+                                           <div class="form-group">
+                                               <label class="control-label col-md-3">Ambito:</label>
+                                               <div class="col-md-9">
+                                                   @ViewBag.DESC_AMBITO
+                                               </div>
+                                           </div>
+                                       </div>
+                                       <div class="col-md-12">
+                                           <div class="form-group">
+                                               <label class="control-label col-md-3">Permiso:</label>
+                                               <div class="col-md-9">
+                                                   @ViewBag.DESC_TIPO_AUTORIZACION
+                                               </div>
+                                           </div>
+                                       </div>
+                                       <div class="col-md-12">
+                                           <div class="form-group">
+                                               <label class="control-label col-md-3">Actividad:</label>
+                                               <div class="col-md-9">
+                                                   @ViewBag.DESC_ACTIVIDAD
+                                               </div>
+                                           </div>
+                                       </div>
+                                   </div>
+                                   <h5 class="text-primary"><span class="fa fa-list"></span><b> Datos de Colaboración</b></h5>
+                                   <div class="row">
+                                       <div class="col-md-12">
+                                           <div class="form-group">
+                                               <label class="control-label col-md-3">Observación:</label>
+                                               <div class="col-md-9">
+                                                   @ViewBag.OBSERVACION
+                                               </div>
+                                           </div>
+                                       </div>
+                                       <div class="col-md-12">
+                                           <div class="form-group">
+                                               <label class="control-label col-md-3">Solicitud de:</label>
+                                               <div class="col-md-9">
+                                                   @ViewBag.USUARIO_SOLICITA
+                                               </div>
+                                           </div>
+                                       </div>
+                                       <div class="col-md-12">
+                                           <div class="form-group">
+                                               <label class="control-label col-md-3">Derivación:</label>
+                                               <div class="col-md-9">
+                                                   @ViewBag.Fecha_Deriva
+                                               </div>
+                                           </div>
+                                       </div>
+                                   </div>
+                               </div>
+                           </div>
+                       
+                           <div class="row" style="padding:5px;">
+                               <div class="panel-border">
+                                   <h5 class="text-primary"><span class="fa fa-user"></span><b> Datos del Director</b></h5>
+                                   <div class="row">
+                                        <div class="col-md-12">
+                                            
+                                                @*DATOS DEL DIRECTOR DE LA DCA*@
+
+                                                @{
+                                                    if (@Model.l_MAE_AREA_EVALUACION_AUT.Where(p => Convert.ToInt32(p.ID_AREA_EVALUACION_AUT) == (int)UtilFactoria.EnumEvaluador.DCA).Count() == 0)
+                                                    {
+                                                        <div class="alert alert-info">
+                                                            @*<p> El permiso de vuelo aún esta en evaluación de los colaboradores, aún no a derivado al Director para su aprobación</p>*@
+                                                            <p>No existe participación del Director de Certificaciones y Autorizaciones</p>
+                                                        </div>
+                                                    }
+                                                    else
+                                                    {
+                                                        @Html.Raw("<div class='panel panel-default'>")
+                                                        
+                                                        Int32 cont = 9999;
+
+                                                       foreach (T_MAE_AREA_EVALUACION_AUT item_Area in Model.l_MAE_AREA_EVALUACION_AUT.Where(p => Convert.ToInt32(p.ID_AREA_EVALUACION_AUT) == (int)UtilFactoria.EnumEvaluador.DCA))
+                                                       {
+                                                           cont = cont + 1;
+
+                                                           string collapse_head = "#collapse_" + @cont.ToString();
+                                                           string collapse_body = "collapse_" + @cont.ToString();
+
+                                                           <div class="panel-heading">
+                                                               <a class="" data-toggle="collapse"
+                                                                  href="@collapse_head">
+                                                                   <b>&nbsp;@item_Area.DESCRIPCION</b>
+                                                               </a>
+                                                           </div>
+                                                           <div style="height: auto;" id="@collapse_body" class="panel-collapse collapse in">
+                                                               <div class="panel-body">
+
+                                                                   <table class="table table-hover" style="padding-bottom:0px;">
+                                                                       @foreach (T_GENM_AUTOR_EVALUACION_AUT item_Evaluador in @item_Area.l_GENM_AUTOR_EVALUACION_AUT)
+                                                                       {
+                                                                           <tr>
+                                                                               <td><img src="@item_Evaluador.FOTO" style="width:75px;" /></td>
+                                                                               <td>
+                                                                                   <p>
+                                                                                       <strong>Nombre:</strong>&nbsp;@item_Evaluador.NOMBRE_EVALUADOR_AUT<br>
+                                                                                       <strong>C.T.:</strong>&nbsp;@item_Evaluador.DESC_COORDINACION
+                                                                                   </p>
+                                                                                   @if (item_Evaluador.FLG_RESPONDIO)
+                                                                                   {
+                                                                                    <p>
+                                                                                        @if (item_Evaluador.FLG_APROBADO)
+                                                                                        {
+                                                                                            <span class="badge" style="background-color:#28a745;">&nbsp;APROBADO&nbsp;</span> 
+                                                                                        }
+                                                                                        else
+                                                                                        {
+                                                                                            <span class="badge" style="background-color: #bd2130">&nbsp;DESAPROBADO&nbsp;</span>
+                                                                                        }
+                                                                                        <span class="btn btn-xs btn-primary glyphicon glyphicon-search btnViewColaboracion" title="Ver la respuesta del colaborador" data-url="@Url.Action("ViewColaboracion", "TramitePVN", new {xid_hderivacion_permiso_aut = @item_Evaluador.XID_HDERIVACION_PERMISO_AUT })"></span>
+                                                                                        
+                                                                                    </p>
+                                                                                   }
+                                                                                   
+                                                                               </td>
+                                                                           </tr>
+                                                                       }
+
+                                                                   </table>
+
+                                                               </div>
+                                                           </div>
+
+                                                       }
+                                                         @Html.Raw("</div>")
+                                                        
+                                                    }
+                                                }
+
+
+                                                
+                                        </div>
+                                   </div>
+                               </div>
+                           </div>
+
+                           
+
+                       </div>
+                       <div class="col-md-6" >
+                           <div class="row" style="padding:5px;">
+                               <div class="panel-border">
+
+                                   <h5 class="text-primary"><span class="fa fa-users"></span><b> Colaboradores Involucrados</b></h5>
+                                   <div class="row">
+                                       <div class="col-md-12">
+                                           <div class="form-group" id="accordion">
+
+                                               <div class="panel panel-default">
+                                                   @{
+
+                                                       Int32 cont2 = 0;
+
+                                                       foreach (T_MAE_AREA_EVALUACION_AUT item_Area in Model.l_MAE_AREA_EVALUACION_AUT.Where(p => Convert.ToInt32(p.ID_AREA_EVALUACION_AUT) != 1))
+                                                       {
+                                                           cont2 = cont2 + 1;
+
+                                                           string collapse_head = "#collapse_" + @cont2.ToString();
+                                                           string collapse_body = "collapse_" + @cont2.ToString();
+
+                                                           <div class="panel-heading">
+                                                               <a class="" data-toggle="collapse"
+                                                                  href="@collapse_head">
+                                                                   <b>&nbsp;@item_Area.DESCRIPCION</b>
+                                                               </a>
+                                                           </div>
+                                                           <div style="height: auto;" id="@collapse_body" class="panel-collapse collapse in">
+                                                               <div class="panel-body">
+
+                                                                   <table class="table table-hover" style="padding-bottom:0px;">
+                                                                       @foreach (T_GENM_AUTOR_EVALUACION_AUT item_Evaluador in @item_Area.l_GENM_AUTOR_EVALUACION_AUT)
+                                                                       {
+                                                                           <tr>
+                                                                               <td><img src="@item_Evaluador.FOTO" style="width:75px;" /></td>
+                                                                               <td>
+                                                                                   <p>
+                                                                                       <strong>Nombre:</strong>&nbsp;@item_Evaluador.NOMBRE_EVALUADOR_AUT<br>
+                                                                                       <strong>C.T.:</strong>&nbsp;@item_Evaluador.DESC_COORDINACION
+                                                                                   </p>
+                                                                                   @if (item_Evaluador.FLG_RESPONDIO)
+                                                                                   {
+                                                                                    <p>
+                                                                                        @if (item_Evaluador.FLG_APROBADO)
+                                                                                        {
+                                                                                            <span class="badge" style="background-color:#28a745;">&nbsp;CONFORME&nbsp;</span> 
+                                                                                        }
+                                                                                        else
+                                                                                        {
+                                                                                            <span class="badge" style="background-color: #bd2130">&nbsp;NO CONFORME&nbsp;</span>
+                                                                                        }
+                                                                                        <span class="btn btn-xs btn-primary glyphicon glyphicon-search btnViewColaboracion" title="Ver la respuesta del colaborador" data-url="@Url.Action("ViewColaboracion", "TramitePVN", new {xid_hderivacion_permiso_aut = @item_Evaluador.XID_HDERIVACION_PERMISO_AUT })"></span>
+                                                                                        
+                                                                                    </p>
+                                                                                   }
+                                                                                   
+                                                                               </td>
+                                                                           </tr>
+                                                                       }
+
+                                                                   </table>
+
+                                                               </div>
+                                                           </div>
+
+                                                       }
+                                                   }
+                                               </div>
+                                           </div>
+                                       </div>
+
+                                   </div>
+
+                               </div>
+                           </div>
+                       </div>
+                   </div>
+                   
+                </div>
+                <br>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="row">
+                            <div class="col-sm-12 col-md-12">
+                                <div id="divErrorArchive" class="alert alert-warning alert-dismissible" style="display: none">
+                                    <strong>No se puede grabar</strong>
+                                    <ul id="ulListaErrorArchive"></ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                    </div>
+                    @if (ViewBag.FLG_EMITIDO || ViewBag.FLG_DESAPROBADO)
+                    {
+                        <div class="col-md-6">
+                            <button title="ARCHIVAR" id="btnArchivePV" type="button" class="btn btn-secundary pull-right" data-url="@Url.Action("SaveHistoryPV", "TramitePVN")">
+                                <i class="fa fa-archive"></i>&nbsp; ARCHIVAR EL PERMISO DE VUELO
+                            </button>
+                        </div>
+                    }
+                    
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</div>

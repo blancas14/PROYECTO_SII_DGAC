@@ -1,0 +1,109 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades
+@model T_GENM_LECCION_CTNED
+
+@using (Html.BeginForm("ajax-save"))
+{
+    <div class="modal-dialog modal-md">
+        <div class="modal-content">
+            <div class="modal-header modal-header-primary" style="cursor: pointer;">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                <h4 class="modal-title">
+                    @(Model.ID_LECCION_CTNED == 0 ? "Nuevo" : "Editar")
+                </h4>
+            </div>
+
+            <div class="modal-body">
+
+                @Html.HiddenFor(model => model.ID_PROYECTO_CTNED)
+                @Html.HiddenFor(model => model.ID_LECCION_CTNED)
+
+                <div class="col-md-12">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.DESCRIPCION, new { @class = "control-label" })
+                        @Html.TextAreaFor(model => model.DESCRIPCION, new { @class = "form-control", placeholder = "Descripción" })
+                    </div>
+
+                    @if (Model.ID_LECCION_CTNED == 0)
+                    {
+                        @Html.HiddenFor(model => model.FLG_ESTADO)
+                    }
+                    else
+                    {
+                        <div class="form-group">
+                            <div class="checkbox">
+                                <label>
+                                    @Html.CheckBoxFor(model => model.FLG_ESTADO) Activo
+                                </label>
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                <div class="row form-horizontal">
+                    <div class="col-md-12">
+                        <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                            <strong>No se puede grabar</strong>
+                            <ul id="ulListaError"></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="submit" class="btn btn-primary">Aceptar</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+}
+
+<script>
+    $(function (e) {
+       $("#ajax-save").submit(function (e) {
+            e.preventDefault();
+            if (validDatos()) {
+                $.ajax({
+                    url: '@Url.Action("SaveLeccionAprendida")',
+                    type: 'POST',
+                    data: $(this).serialize(),
+                    beforeSend: function () {
+                        bloquoteObject();
+                    },
+                    success: function (data) {
+                        if (!data.rpta) {
+                            errorAddModelo("divError", "ulListaError", data.errores);
+                        } else {
+                            $("#contenedor").modal('hide');
+                            cargarTimeline();
+                        }
+                        desbloqObject();
+                    }
+                }).fail(function (jqxhr, textStatus, error) {
+                    var err = textStatus + ', ' + error;
+                    console.log("Request Failed: " + err);
+                    desbloqObject();
+                });
+            }
+        });
+
+        function validDatos() {
+            $(".valError").removeClass("valError");
+            var objData = [];
+            var flg = true;
+
+            if ($("#DESCRIPCION").val().trim() == "") {
+                flg = false;
+                objData.push({ "DESCRIPCION": [{ ErrorMessage: "Debe ingresar la descripción" }] })
+            }
+            if (flg) {
+                $("#divError").hide();
+            }
+            else {
+                $("#divError").html('<strong>No se puede grabar</strong><ul id="ulListaError"></ul>');
+                errorAddJS("divError", "ulListaError", objData)
+            }
+
+            return flg;
+        }
+    });
+</script>

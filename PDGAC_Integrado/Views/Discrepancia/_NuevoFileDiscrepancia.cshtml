@@ -1,0 +1,120 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades
+@model T_GEND_ARCHIVO_DISCREPANCIA_DS
+<script src="~/Content/Scripts/Base/Discrepancia/js_EditarDiscrepancia.js"></script>
+@Html.HiddenFor(model => model.XID_ARCHIVO_DISCREPANCIA_DS)
+
+<div class="modal-dialog modal-md">
+    <div class="modal-content">
+        <div class="modal-header-primary" style="cursor: pointer;">
+            <h4 class="modal-title" id="myModalLabel">Archivo de Discrepancia</h4>
+        </div>
+        <div class="modal-body">
+            <div class="row form-horizontal">
+                <div class="col-sm-12 col-md-12">
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-group">
+                            <label class="col-sm-3 control-label small">Archivo </label>
+                            <div class="col-sm-9">
+                                <input type="file" id="ARCHIVO" name="ARCHIVO" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-12 col-md-12">
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-group">
+                            <label class="col-sm-3 control-label small">Descripción </label>
+                            <div class="col-sm-9">
+                                @Html.TextAreaFor(model => model.DESCRIPCION, new { id = "DESCRIPCION_FILEDIS", @class = "form-control" })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-12 col-md-12">
+                    <div id="divErrorFile" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaFile"></ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-default btn-sm " id="btnCancelarModalArchivoDis" data-dismiss="modal">Cancelar</button>
+            <button type="button" class="btn btn-primary btn-sm" id="btnRegistroArchivoDis">Guardar</button>
+        </div>
+    </div>
+</div>
+<script>
+    
+    function validaFile() {
+        var objData = [];
+        var flg = true;
+        $(".valError").removeClass("valError");
+
+        if ($("#ARCHIVO").val().trim() == "") {
+            flg = false;
+            objData.push({ "ARCHIVO": [{ ErrorMessage: "Debe seleccionar un archivo" }] })
+        }
+
+        if ($("#DESCRIPCION_FILEDIS").val().trim() == "") {
+            flg = false;
+            objData.push({ "DESCRIPCION_FILEDIS": [{ ErrorMessage: "Debe ingresar una descripción del archivo" }] })
+        }
+
+        if (flg) {
+            $("#divErrorFile").hide();
+        }
+        else {
+            $("#divErrorFile").html('<strong>No se puede grabar</strong><ul id="ulListaFile"></ul>');
+            errorAddJS("divErrorFile", "ulListaFile", objData)
+        }
+
+        return flg;
+    }
+    $("#btnRegistroArchivoDis").click(function () {
+        if (validaFile()) {
+            var formData = new FormData();
+
+            var totalFiles = document.getElementById("ARCHIVO").files.length;
+
+            for (var i = 0; i < totalFiles; i++) {
+                var file = document.getElementById("ARCHIVO").files[i];
+                formData.append("Documento_Adjunto", file);
+            }
+
+            formData.append("XID_ARCHIVO_DISCREPANCIA_DS", $("#XID_ARCHIVO_DISCREPANCIA_DS").val());
+            formData.append("XID_DISCREPANCIA", $("#XDISCREPANCIA").val());
+            formData.append("XID_INSPECCION", $("#XINSPECCION").val());
+            formData.append("XID_ACTIVIDAD_DS", $("#CT_GENM_ACTIVIDAD_DS_XID_ACTIVIDAD_DS").val());
+            formData.append("XID_TIPO_ACTIVIDAD_DS", $("#CT_GENM_ACTIVIDAD_DS_XID_TIPO_ACTIVIDAD_DS").val());
+            formData.append("XID_PERSONA_JURIDICA", $("#CT_GENM_ACTIVIDAD_DS_XID_PERSONA_JURIDICA").val());
+            formData.append("DESCRIPCION", $("#DESCRIPCION_FILEDIS").val());
+
+            $.ajax({
+                type: 'POST',
+                url: '/Discrepancia/FileDiscrepancia',
+                data: formData,
+                datatype: 'json',
+                contentType: false,
+                processData: false,
+                beforeSend: function () {
+                    bloquoteModal();
+                },
+                success: function (data) {
+                    desbloqModal();
+                    if (!data.rpta) {
+                        errorAddModelo("divErrorFile", "ulListaFile", data.errores);
+                    } else {
+                        $("#contenedor3").modal("hide");
+                        $('#gridFilesDiscrepancia').data('kendoGrid').dataSource.read();
+                        $('#gridFilesDiscrepancia').data('kendoGrid').refresh();
+                    }
+                }
+            });
+        }
+    });
+</script>

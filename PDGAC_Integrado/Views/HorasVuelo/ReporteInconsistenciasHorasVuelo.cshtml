@@ -1,0 +1,33 @@
+﻿@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="~/Content/EstiloLicencia.css" rel="stylesheet" />
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">Reporte de Inconsistencias de Horas de Vuelo (@DateTime.Now.ToString("dd/MM/yyyy"))</h3>
+    </div>
+
+    <div class="panel-body">
+        <div id="results"></div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        $.ajax({
+            url: "@Url.Action("GenerarReporteInconsistenciasHorasVuelo")",
+            method: "POST",
+            cache: false,
+            beforeSend: function () {
+                $.blockUI();
+            }
+        })
+        .done(function (html) {
+            $("#results").append(html);
+            $.unblockUI();
+        });
+    });
+</script>

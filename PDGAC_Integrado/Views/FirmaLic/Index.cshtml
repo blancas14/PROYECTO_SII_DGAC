@@ -1,0 +1,173 @@
+﻿@using Entidades;
+@model Entidades.T_GENM_FIRMA_LIC
+@{
+    ViewBag.Title = "Index";
+}
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <i class="fa fa-tasks fa"></i>
+        Gestión de Firma Licencia
+    </div>
+    <div class="panel-body">
+        <div class="row">
+            <div class="col-md-12">
+                <button type="button" id="addNewFirmaLic" class="btn btn-primary btn-sm "
+                        data-url="@Url.Action("FirmaLic", "FirmaLic", new { })">
+                    <span class="glyphicon glyphicon-plus"></span>&nbsp;&nbsp; Registrar Firma
+                </button>
+
+                <button type="button" id="addModifyFirmaLic" class="btn btn-primary btn-sm "
+                        data-url="@Url.Action("FirmaLic", "FirmaLic", new { })">
+                    <span class="glyphicon glyphicon-pencil"></span>&nbsp;&nbsp;Modificar Firma
+                </button>
+                <p></p>
+                <div id="gridFirmaLic">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(function (e) {
+        cargarGridFirmaLic();
+
+        $("#addNewFirmaLic").click(function () {
+
+            var url = $(this).attr('data-url');
+            var divModal = $(this).attr('data-div');
+            var divContenedor = $(this).attr('data-contenedor');
+
+            var seccionModal = ".seccionModal";
+            var seccionContenedor = ".contenedor";
+
+            if (divModal) {
+                seccionModal = "#" + divModal;
+            }
+
+            if (divContenedor) {
+                seccionContenedor = "#" + divContenedor;
+            }
+
+            $.ajax({
+                url: url,
+                beforeSend: function () {
+                    bloquoteObject();
+                },
+                success: function (data) {
+                    desbloqObject();
+                    $(seccionModal).html(data);
+                    $(seccionContenedor).modal('show');
+                }
+            });
+
+        });
+
+        $("#addModifyFirmaLic").click(function () {
+
+            var dataDetalleFirmaLic = $("#gridFirmaLic").data("kendoGrid");
+            var itemDataFirmaLic = dataDetalleFirmaLic.dataItem(dataDetalleFirmaLic.select());
+            if (itemDataFirmaLic != undefined) {
+
+                var url = $(this).attr('data-url') + '?Id_Firma_Lic=' + itemDataFirmaLic.ID_FIRMA_LIC;
+                var divModal = $(this).attr('data-div');
+                var divContenedor = $(this).attr('data-contenedor');
+
+                var seccionModal = ".seccionModal";
+                var seccionContenedor = ".contenedor";
+
+                if (divModal) {
+                    seccionModal = "#" + divModal;
+                }
+
+                if (divContenedor) {
+                    seccionContenedor = "#" + divContenedor;
+                }
+
+                $.ajax({
+                    url: url,
+                    beforeSend: function () {
+                        bloquoteObject();
+                    },
+                    success: function (data) {
+                        desbloqObject();
+                        $(seccionModal).html(data);
+                        $(seccionContenedor).modal('show');
+                    }
+                });
+
+            }
+            else {
+                bootbox.alert("Seleccione un registro de la tabla");
+            }
+        });
+        
+    });
+
+    function cargarGridFirmaLic() {
+
+        $("#gridFirmaLic").html('');
+
+
+        var dataSource = new kendo.data.DataSource({
+            transport: {
+                read: {
+                    type: "POST",
+                    url: "/FirmaLic/ListarFirmaLic",
+                    contentType: "application/json",
+                    dataType: 'json'
+                }
+            },
+            schema: {
+                type: 'json',
+                model: {
+                    fields: {
+                        XID_MEDICO_EVALUADOR: { type: "string" },
+                        XID_TIPO_CENTRO_MEDICO: { type: "string" },
+                        DESCRIPCION: { type: "string" },
+                        DESCRIPCION_CENTRO_MEDICO: { type: "string" },
+                        CARGO: { type: "string" },
+                        RANGO: { type: "string" },
+                        FLG_ESTADO: { type: "boolean" }
+
+
+                    }
+                }
+            }
+        });
+
+        var grid = $("#gridFirmaLic").kendoGrid({
+
+            dataSource: dataSource,
+            scrollable: true,
+            selectable: "single",
+            columns: [
+                {
+                    field: "ID_FIRMA_LIC",
+                    title: "ID_MEDICO_EVALUADOR",
+                    hidden: true
+                }, {
+                    field: "PERSONA_NATURAL",
+                    title: "PERSONA NATURAL",
+                    flex: 1
+                }, {
+                    field: "CARGO",
+                    title: "CARGO",
+                    flex: 1
+                }, {
+                    field: "URL_FIRMA",
+                    title: "FIRMA",
+                    template: "# if (URL_FIRMA) {# <img src='/FirmaLic/DescargarImagenFirma?Url_Firma=#=URL_FIRMA#' width='100px' /> #} #",
+                    flex: 1
+                }, {
+                    field: "FLG_ESTADO",
+                    title: "ACTIVO",
+                    template: "# if (FLG_ESTADO == true) {# <input type='checkbox' checked='checked' disabled='disabled'/> # } else {# <input type='checkbox' disabled='disabled'/> #} #",
+                    width: 150
+                }]
+        }).data("kendoGrid");
+
+    }
+</script>
+

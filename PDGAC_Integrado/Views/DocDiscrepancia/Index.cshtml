@@ -1,0 +1,117 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades
+@model T_GENM_DOC_DISC_MEDICO
+
+<script src="~/Content/Scripts/Base/DocDiscrepancia/js_Index.js"></script>
+
+@Html.HiddenFor(model => model.ID_DOC_DISC_MEDICO, new { id = "ID_DOC_DISC_MEDICO" })
+@Html.HiddenFor(model => model.XID_DOC_DISC_MEDICO, new { id = "XID_DOC_DISC_MEDICO" })
+@Html.HiddenFor(model => model.XID_DISCREPANCIA_MEDICO, new { id = "XID_DISCREPANCIA_MEDICO" })
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header-primary" style="cursor: pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            <h4 class="modal-title" id="myModalLabel">Registro de Discrepancia</h4>
+        </div>
+        <div class="modal-body">
+
+            <div class="col-sm-12 col-md-12">
+
+                <div class="col-sm-12 col-md-12">
+                    <div class="form-group">
+                        <label class="col-sm-3 control-label">Tipo de Operación</label>
+                        <div class="col-sm-9">
+                            @Html.DropDownListFor(model => model.ID_TIPO_DOCU_DISCREPANCIA, new SelectList(ViewBag.ListaTipDocDiscrepancia, "ID_TIPO_DOCU_DISCREPANCIA", "DESCRIPCION"), "", new { @class = "form-control" })
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <fieldset class="dhhBorder">
+                <legend class="dhhBorder"><strong>Datos Generales</strong></legend>
+
+                <div class="row">
+
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+                            <div class="col-sm-6 col-md-6" id="divTipoDoc">
+                                <div class="form-group">
+                                    <label id="lblTipoDoc" class="col-xs-3 control-label">Tipo Doc.</label>
+                                    <div class="col-xs-9">
+                                        @Html.DropDownListFor(model => model.ID_TIPO_DOCUMENTO_DS, new SelectList(ViewBag.ListaTipDocDS, "ID_TIPO_DOCUMENTO_DS", "DESCRIPCION"), "", new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-6 col-md-6" id="divNro">
+                                <div class="form-group">
+                                    <label id="lblNro" class="col-xs-3 control-label">Nro</label>
+                                    <div class="col-xs-9">
+                                        @Html.TextBoxFor(model => model.NRO_DOC, new { @class = "form-control", placeholder = "Ingrese Nro", @maxlength = "50", @minlength = "3", data_valid = "especial_caracter", @autocomplete = "off"})
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-6 col-md-6" id="divDescrip">
+                                <div class="form-group">
+                                    <label class="col-xs-3 control-label">-MTC/12.04</label>
+                                    <div class="col-xs-9">
+                                        @Html.TextBoxFor(model => model.DESCRIPCION, new { @class = "form-control", placeholder = "Ingrese Descripción", @maxlength = "50", @minlength = "3", data_valid = "especial_caracter", @autocomplete = "off" })
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+
+                            <div class="col-sm-6 col-md-6" id="divFechaDoc">
+                                <div class="form-group">
+                                    <label id="lblFechaDoc" class="col-xs-3 control-label">Fecha Doc.</label>
+                                    <div class="col-xs-9">
+                                        @Html.TextBoxFor(model => model.FEC_DOCUMENTO, new { @class = "form-control", @style = "width:100%" })
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-6 col-md-6" id="divFechaExten">
+                                <div class="form-group">
+                                    <label id="lblFechaExtension" class="col-xs-3 control-label">Fecha Extensión</label>
+                                    <div class="col-xs-9">
+                                        @Html.TextBoxFor(model => model.FEC_EXTENSION, new { @class = "form-control", @style = "width:100%" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </div>
+
+                </div>
+            </fieldset>
+            @*<div class="row">
+                <div class="col-md-12">
+                    <button type="button" class="btn btn-primary btn-sm" id="btnRegistroDocumentoDiscrepancia">Registrar Documento</button>
+                    <button type="button" class="btn btn-primary btn-sm" id="btnModifyDocumentoDiscrepancia">Editar Documento</button>
+                    <p></p>
+                    <div id="gridDocumentoDiscrepancia">
+                    </div>
+                </div>
+            </div>*@
+
+        </div>
+        <div class="col-sm-12 col-md-12">
+            <div id="divErrorDocumentoDiscrepancia" class="alert alert-warning alert-dismissible" style="display: none">
+                <strong>No se puede grabar</strong>
+                <ul id="ulListaDocumentoDiscrepancia"></ul>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button type="button" id="btnRegistroDocumentoDiscrepancia" class="btn btn-primary"><span class="glyphicon glyphicon-plus"></span> Guardar</button>
+            <button type="button" class="btn btn-default" id="btnCancelarDocumentoDiscrepancia" data-dismiss="modal">Cerrar</button>
+        </div>
+    </div>
+</div>

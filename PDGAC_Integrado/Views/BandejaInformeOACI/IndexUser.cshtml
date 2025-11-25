@@ -1,0 +1,123 @@
+﻿@model Entidades.T_GENM_INFORME_OACI
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var o_Genm_Trabajador = (Entidades.T_GENM_TRABAJADOR)ViewBag.ObjTrabajador;
+}
+
+<link href="~/Content/StyleDGAC.css" rel="stylesheet" />
+<script src="~/Content/Scripts/Base/BandejaInformeOACI/js_IndexUser.js" type="text/javascript"></script>
+
+<style>
+    .k-grid-header thead th {
+        font-weight: bold !important;
+        text-align: center !important;
+    }
+
+    .k-grid-content .k-state-selected {
+        font-weight: bold;
+        color: #337ab7 !important;
+        background: white;
+    }
+
+    .k-grid-content tr:hover {
+        color: black;
+        font-weight: bold;
+    }
+
+    .porenviar {
+        background-color: #F8BDA8 !important;
+    }
+
+    .enviado {
+        background-color: #A7FBD1 !important;
+    }
+</style>
+
+<br />
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            <i class="fa fa-tasks fa"></i> <strong>Bandeja de Informe OACI</strong>
+        </h3>
+    </div>
+    <div class="panel-body">
+        <fieldset class="dhhBorder">
+            <legend class="dhhBorder fw-semibold">Criterios de Búsqueda</legend>
+            @using (Html.BeginForm("frmSearchInformeOACI"))
+            {
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label for="NOMBRE_COMPLETO">Nombre Completo</label>
+                            <p class="form-control-static">@o_Genm_Trabajador.NOMBRES @o_Genm_Trabajador.APELLIDO_PATERNO @o_Genm_Trabajador.APELLIDO_MATERNO</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label for="XFECHA_INFORME_INICIO">Fecha Informe Inicial</label>
+                            @Html.TextBoxFor(m => m.XFECHA_INFORME_INICIO, new { @class = "form-control", placeholder = "FECHA INFORME INICIAL", maxlength = "100" })
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label for="XFECHA_INFORME_FINAL">Fecha Informe Final</label>
+                            @Html.TextBoxFor(m => m.XFECHA_INFORME_FINAL, new { @class = "form-control", placeholder = "FECHA INFORME FINAL", maxlength = "100" })
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label for="XID_DIRECCION_MTC_RRHH">Dirección</label>
+                            <p class="form-control-static">@o_Genm_Trabajador.DESC_DIRECCION_MTC</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label for="XID_COORDINACION_TECNICA_RRHH">Coordinación Técnica</label>
+                            <p class="form-control-static">@o_Genm_Trabajador.DESC_COORDINACION_MTC</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <button type="submit" class="btn btn-primary"><i class="fa fa-search"></i> Buscar</button>
+                    <button type="reset" class="btn btn-default"><i class="fa fa-refresh"></i> Reiniciar</button>
+                </div>
+            }
+        </fieldset>
+
+        <fieldset class="dhhBorder">
+            <legend class="dhhBorder fw-semibold">Acciones</legend>
+            <div class="d-flex justify-content-between">
+                <div>
+                    <a href="@Url.Action("InformeOACI")" class="btn btn-primary">
+                        <span class="fa fa-plus"></span> Registrar Informe
+                    </a>
+                </div>
+                <div>
+                    <button type="button" class="btn btn-success" id="enabledInformeOaci">
+                        <span class="fa fa-check-square-o"></span> Habilitar Informe
+                    </button>
+                </div>
+            </div>
+        </fieldset>
+
+        <div id="gridInformeOACI" class="mb-1"></div>
+
+        <fieldset class="dhhBorder">
+            <legend class="dhhBorder fw-semibold">Leyenda</legend>
+            <div class="d-flex">
+                <div class="d-flex align-items-center">
+                    <span class="dot dot-success dot-xl enviado"></span> <strong>Informe Enviado</strong>
+                </div>
+                <div class="d-flex align-items-center">
+                    <span class="dot dot-warning dot-xl porenviar"></span> <strong>Informe Por Enviar</strong>
+                </div>
+            </div>
+        </fieldset>
+    </div>
+</div>

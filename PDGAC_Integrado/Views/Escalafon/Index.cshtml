@@ -1,0 +1,161 @@
+﻿@using Entidades
+@model T_GENM_PERSONA_NATURAL
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@{
+    ViewBag.Title = "Index";
+}
+
+<script src="~/Content/Scripts/Base/Escalafon/js_Index.js"></script>
+
+<style>
+    .k-grid-toolbar {
+        padding: .6em 1.3em .6em .4em;
+    }
+
+    .margin-top-sm {
+        margin-top: 10px;
+    }
+
+    .margin-bottom-sm {
+        margin-bottom: 10px;
+    }
+
+    .margin-top-md {
+        margin-top: 20px;
+    }
+
+    .margin-bottom-md {
+        margin-bottom: 20px;
+    }
+
+    input[type="text"] {
+        text-transform: none !important;
+    }
+    tr:hover {
+        background-color: #c3d8e6;
+        color: black;
+    }
+</style>
+
+<link href="~/Content/EstiloParqueAereo.css" rel="stylesheet" />
+
+<div class="row" style="padding-top:0px;">
+    <div class="contornoPA">
+
+        <div class="panel panel-primary">
+            <div class="panel-heading">
+                <i class="fa fa-tasks fa"></i>
+                Mantenimiento de Personal
+            </div>
+            <div class="panel-body">
+
+            @using(Html.BeginForm("BusquedaPersonal"))
+            {
+                <div class="form-horizontal">
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder"><strong>Criterios de Búsqueda</strong></legend>
+
+                        <div class="row form-horizontal">
+                            <div class="col-md-12">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.NOMBRE_COMPLETO, new { @class = "col-sm-4 control-label" })
+                                        <div class="col-sm-8">
+                                            @Html.TextBoxFor(model => model.NOMBRE_COMPLETO, new { @class = "form-control", placeholder = "Digite parte del nombre de la Persona", @autocomplete = "off" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="col-md-4 control-label">Estado Trabajador</label>
+                                        <div class="col-sm-8">
+                                            @Html.DropDownList("XID_ESTADO_TRABAJADOR", new MultiSelectList(ViewBag.lEstadoTrabajador, "XID_ESTADO_TRABAJADOR", "DESCRIPCION"),"", new { @class = "form-control", @id = "XID_ESTADO_TRABAJADOR" })
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="col-md-4 control-label">Dirección</label>
+                                        <div class="col-sm-8">
+                                            @Html.DropDownList("XDIRECCIONMTC", new SelectList(ViewBag.lDireccionMTC, "ID_DIRECCION_MTC", "DESCRIPCION"), "", new { @class = "form-control", @id = "XDIRECCIONMTC" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="col-md-4 control-label">Coordinación Tecnica</label>
+                                        <div class="col-sm-8">
+                                            @Html.DropDownList("XCORDINACION_TECNICA", new SelectList(Enumerable.Empty<SelectListItem>(), "ID_COORDINACION_TECNICA", "DESCRIPCION"), "", new { @class = "form-control", @id = "XCORDINACION_TECNICA" })
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="col-md-4 control-label">Condición Laboral</label>
+                                        <div class="col-sm-8">
+                                            @Html.DropDownList("XID_CONDICION_LABORAL", new SelectList(ViewBag.lCondicionLaboral, "XID_CONDICION_LABORAL", "DESCRIPCION"), "", new { @class = "form-control", @id = "XID_CONDICION_LABORAL" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label class="col-md-4 control-label">Tipo de Contrato</label>
+                                        <div class="col-sm-8">
+                                            @Html.DropDownList("XID_TIPO_CONTRATO", new MultiSelectList(Enumerable.Empty<SelectListItem>(), "XID_TIPO_CONTRATO", "DESCRIPCION"),new { @class = "form-control", @id = "XID_TIPO_CONTRATO" })
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            
+
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div class="form-group">
+                                    <div class="col-md-12" align="center">
+                                        <button type="submit" class="btn"><i class="fa fa-search"></i> Buscar</button>
+                                        <button type="button" id="btnRefresh" class="btn btn-default"><i class="fa fa-refresh"></i> Limpiar Filtros</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+
+                
+
+                <div class="col-sm-12 col-md-12">
+                    <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaError"></ul>
+                    </div>
+                </div>
+            }
+
+
+                <div id="toolbar" class="margin-bottom-sm">
+                    <button type="button" id="btnRegistrarPersonal" data-url="@Url.Action("General", "Escalafon")" class="btn btn-primary"><i class="fa fa-plus"></i> Registrar</button>
+                    @*<div class="pull-right">
+                        <button type="button" id="btnTarjetaTurno" class="btn btn-primary"><i class="fa fa-clock-o"></i> Asignación Turno</button>
+                        <button type="button" id="btnAsignacionVacaciones" class="btn btn-primary"><i class="fa fa-calendar-check-o"></i> Rol Vacacional</button>
+                    </div>*@
+                </div>
+
+                <div id="ajaxDiv">
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+

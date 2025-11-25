@@ -1,0 +1,99 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades
+@model T_GENM_PLAN_ANUAL_MEDICO
+@{
+    ViewBag.Title = "Index";
+}
+
+<link href="~/Content/css/fullcalendar.min.css" rel="stylesheet" />
+<script src="~/Content/Scripts/moment.min.js"></script>
+<script src="~/Content/Scripts/fullcalendar.min.js"></script>
+<script src="~/Content/Scripts/Base/InspeccionMedico/js_Index.js"></script>
+
+<div class="panel panel-primary">
+    <div class="panel-heading clearfix">        
+        <i class="fa fa-tasks fa"></i>
+        <b>Inspección</b>
+        <div class="pull-right">
+            <button type="button" class="btn btn-default" id="btnRegresar"><span class="fa fa-hand-o-left"></span>&nbsp;&nbsp; REGRESAR</button>
+        </div>
+    </div>
+    <div class="panel-body">
+
+        <div class="form-horizontal">
+            <fieldset class="dhhBorder">
+                <legend class="dhhBorder">Criterios de Búsqueda</legend>
+                @Html.HiddenFor(model => model.XID_PLAN_MEDICO)
+                @Html.HiddenFor(model => model.XID_ANO)
+                @Html.HiddenFor(model => model.DESCRIPCION_ANO)
+                @Html.HiddenFor(model => model.ID_COORDINACION_TECNICA)
+
+
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="form-group">
+                            @Html.Label("Razón Social", new { @class = "control-label col-md-4" })
+                            <div class="col-md-8">
+                                @Html.ListBoxFor(model => model.ID_EMPRESAS, new MultiSelectList(Model.l_T_Genm_Persona_Juridica, "XPERSONAJURIDICA", "RAZON_SOCIAL"), new { @class = "form-control" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4" style="display:none;">
+                        <div class="form-group">
+                            @Html.Label("Médico", new { @class = "control-label col-md-4" })
+                            <div class="col-md-8">
+                                @Html.DropDownListFor(model => model.ID_PERSONA_NATURAL, new SelectList(Model.l_T_Genm_Persona_Natural, "ID_PERSONA_NATURAL", "NOMBRE_COMPLETO"), new { @class = "form-control" })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="form-group">
+                            @Html.Label("Giros", new { @class = "control-label col-md-4" })
+                            <div class="col-md-8">
+                                @Html.ListBoxFor(model => model.ID_GIROS, new MultiSelectList(Enumerable.Empty<SelectListItem>(), "XGIRO", "DESCRIPCION"), new { @class = "form-control" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            @Html.Label("Mes", new { @class = "control-label col-md-4" })
+                            <div class="col-md-8">
+                                @Html.DropDownListFor(model => model.ID_MES, new SelectList(Model.l_T_Mae_Mes, "ID_MES", "DESCRIPCION"), "", new { @class = "form-control " })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row" id="divAerodromo" style="display:none;">
+
+                    <div class="col-sm-8">
+                        <div class="form-group">
+                            <label class="col-sm-4 control-label" for="MATRICULA">Aeródromo:</label>
+                            <div class="col-sm-8">
+                                @Html.DropDownListFor(model => model.ID_AERODROMOS, new MultiSelectList(Enumerable.Empty<SelectListItem>(), "XAERODROMO", "DESCRIPCION"), "", new { @class = "form-control" })
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="form-group">
+                            <div class="col-md-8 col-md-offset-4">
+                                <button id="btnCalendario" type="button" class="btn btn-primary"><span class="glyphicon glyphicon-search" aria-hidden="true"></span> Buscar</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+
+
+        <div id="CalendarContainer"></div>
+
+    </div>
+</div>

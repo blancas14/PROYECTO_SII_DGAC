@@ -1,0 +1,197 @@
+﻿@using Entidades;
+@model Entidades.T_GENM_DERIVACION_PERMISO_AUT
+
+@Html.HiddenFor(model => model.XID_DERIVACION_PERMISO_AUT, new { @id = "XID_DERIVACION_PERMISO_AUT" })
+@Html.HiddenFor(model => model.XID_PERMISO_VUELO, new { @id = "XID_PERMISO_VUELO" })
+
+<script src="~/Content/Scripts/Base/TramitePVN/js_DerivarJefePVN.js"></script>
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="Prueba13">
+                <strong>
+                    Derivar Permiso de Vuelo
+                </strong>
+            </h4>
+        </div>
+
+        <div class="modal-body">
+            <form class="form-horizontal">
+                <div class="row">
+                    <div class="col-md-12">
+                        <fieldset class="dhhBorder">
+                            <legend class="dhhBorder">Datos Generales</legend>
+                            <div class="col-md-6">
+                                <h5 class="text-primary"><span class="glyphicon glyphicon-user"></span> Colaboradores Involucrados</h5>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="form-group" id="accordion">
+
+                                            @{
+                                                if (Model.l_MAE_AREA_EVALUACION_AUT == null)
+                                                {
+
+                                                    <div class="col-md-12" >
+                                                        <div class="alert alert-info">
+                                                            <p class="text-justify">Debe asigna al jefe responsable de la Direccion de Certificaciones y Autorizaciones (DCA)</p>
+                                                        </div>
+                                                    </div>
+
+                                                }
+                                                else
+                                                {
+                                                    if (Model.l_MAE_AREA_EVALUACION_AUT.Count() > 1)
+                                                    {
+                                                        <div class="col-md-12">
+                                                            <div class="alert alert-info">
+                                                                <p class="text-justify">Solo debe asignar a un (1) jefe responsable de la Direccion de Certificaciones y Autorizaciones (DCA)</p>
+                                                            </div>
+                                                        </div>
+                                                    }
+                                                    else
+                                                    {
+                                                        Int32 cont = 0;
+
+                                                        @Html.Raw("<div class='panel panel-default'>")
+
+                                                        foreach (T_MAE_AREA_EVALUACION_AUT item_Area in Model.l_MAE_AREA_EVALUACION_AUT)
+                                                        {
+                                                            cont = cont + 1;
+
+                                                            string collapse_head = "#collapse_" + @cont.ToString();
+                                                            string collapse_body = "collapse_" + @cont.ToString();
+
+                                                            <div class="panel-heading">
+                                                                <a class="" data-toggle="collapse"
+                                                                   href="@collapse_head">
+                                                                    <b>&nbsp;@item_Area.DESCRIPCION</b>
+                                                                </a>
+                                                            </div>
+                                                            <div style="height: auto;" id="@collapse_body" class="panel-collapse collapse in">
+                                                                <div class="panel-body">
+
+                                                                    <table class="table table-hover" style="padding-bottom:0px;">
+                                                                        @foreach (T_GENM_AUTOR_EVALUACION_AUT item_Evaluador in @item_Area.l_GENM_AUTOR_EVALUACION_AUT)
+                                                                        {
+                                                                            <tr>
+                                                                                <td><img src="@item_Evaluador.FOTO" style="width:75px;" /></td>
+                                                                                <td>
+                                                                                    <p>
+                                                                                        <strong>Nombre:</strong>&nbsp;@item_Evaluador.NOMBRE_EVALUADOR_AUT<br>
+                                                                                        <strong>C.T.:</strong>&nbsp;@item_Evaluador.DESC_COORDINACION
+                                                                                    </p>
+                                                                                </td>
+                                                                            </tr>
+                                                                        }
+
+                                                                    </table>
+
+                                                                </div>
+                                                            </div>
+
+                                                        }
+
+                                                        @Html.Raw("</div>")
+                                                    }
+                                                }
+
+                                            }
+                                            
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <h5 class="text-primary"><span class="glyphicon glyphicon-book"></span> Permiso de vuelo</h5>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <label class="control-label col-md-3">Expediente:</label>
+                                        <div class="col-md-9">
+                                            <p class="form-control-static">@ViewBag.STR_EXPEDIENTE_TUPA</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <label class="control-label col-md-3">Razón Social:</label>
+                                        <div class="col-md-9">
+                                            <p class="form-control-static">@ViewBag.RAZON_SOCIAL</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <label class="control-label col-md-3">Ambito:</label>
+                                        <div class="col-md-9">
+                                            <p class="form-control-static">@ViewBag.DESC_AMBITO</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <label class="control-label col-md-3">Permiso:</label>
+                                        <div class="col-md-9">
+                                            <p class="form-control-static">@ViewBag.DESC_TIPO_AUTORIZACION</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <label class="control-label col-md-3">Actividad:</label>
+                                        <div class="col-md-9">
+                                            <p class="form-control-static">@ViewBag.DESC_ACTIVIDAD</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <label class="control-label col-md-3 asterisco">Observacion:</label>
+                                        <div class="col-md-9">
+                                            <p class="form-control-static">
+                                                @Html.TextAreaFor(model => model.OBSERVACION, new { @class = "form-control", @rows = "4", @autocomplete = "off", @placeholder = "resumen de colaboración", @maxlength = "250" })
+                                                <span id="charsObsPVN"></span>
+                                            </p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <label class="control-label col-md-3">Derivación:</label>
+                                        <div class="col-md-9">
+                                            <p class="form-control-static">@ViewBag.Fecha_Deriva</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-12 col-md-12">
+                                    <div id="divErrorDeriva" class="alert alert-warning alert-dismissible" style="display: none">
+                                        <strong>No se puede Derivar</strong>
+                                        <ul id="ulListaErrorDeriva"></ul>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        </fieldset>
+                    </div>
+
+                </div>
+
+            </form>
+            <div class="row">
+                <div class="col-sm-12 col-md-12">
+                    <div id="divErrorDerivacion" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaErrorDerivacion"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                @{
+                    if (Model.l_MAE_AREA_EVALUACION_AUT != null)
+                    {
+                        if (Model.l_MAE_AREA_EVALUACION_AUT.Count() == 1)
+                        {
+                            <button type="button" class="btn btn-primary btn-sm" id="btnSendDerivacion"><span class="glyphicon glyphicon-send"></span>&nbsp;Derivar</button>
+                        }
+                    }
+                }
+
+                <button type="button" class="btn btn-default btn-sm" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>

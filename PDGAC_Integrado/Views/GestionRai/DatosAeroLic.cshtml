@@ -1,0 +1,426 @@
+﻿@model Entidades.T_GENM_DATOS_RAI
+
+<div class="panel panel-info boxes">
+    <div class="panel-heading">
+        <b><i class="fa fa-pencil-square-o"></i> Aeronaves involucradas</b>
+    </div>
+    <div class="panel-body">
+        <div class="form-horizontal">
+            @{
+
+                var estilo = Model.FLG_DATA_AIR_PILOT == 0 ? ((string.IsNullOrEmpty(Model.o_T_GENM_REPORTE_RAI.MATRICULA) ? "display:none;" : "")) : "";
+
+                var botonair = Model.FLG_DATA_AIR_PILOT == 0 ? ((string.IsNullOrEmpty(Model.o_T_GENM_REPORTE_RAI.MATRICULA) ? "" : "display:none;")) : "display:none;";
+
+                var botonpilot = Model.FLG_DATA_AIR_PILOT == 0 ? ((string.IsNullOrEmpty(Model.o_T_GENM_REPORTE_RAI.MATRICULA) ? "display:none;" : "")) : "";
+            }
+            @*@{
+                    var estilo = Model.FLG_DATA_AIR_PILOT == 0 ? "display:none;" : "";
+                    var botonair = Model.FLG_DATA_AIR_PILOT == 0 ? "" : "display:none;";
+                    var botonpilot = Model.FLG_DATA_AIR_PILOT == 0 ? "display:none;" : "";
+                }*@
+
+            <div class="col-sm-12 col-md-12">
+                <div class="ayuda-trigger">
+                    <a href="#ayudaAeronave" data-toggle="collapse" class="collapsed" aria-expanded="false"><strong>Visualizar Datos Precargados</strong></a>
+                </div>
+
+
+                @*<div id="ayudaAeronave" class="collapse" aria-expanded="false">
+
+                        <div class="fila">
+                            <label>Aeronave: <span style="color: #e18f1b"> @Model.o_T_GENM_REPORTE_RAI.MATRICULA </span></label>
+                            <label>Tipo: <span style="color: #e18f1b">@Model.o_T_GENM_REPORTE_RAI.TIPO_AERONAVE </span> </label>
+                            <label>Nro Vuelo: <span style="color: #e18f1b">@Model.o_T_GENM_REPORTE_RAI.NUMERO_VUELO </span> </label>
+                        </div>
+
+                        <div class="fila">
+                            <label>Persona a bordo: <span style="color: #e18f1b">@Model.o_T_GENM_REPORTE_RAI.PERSONAS_BORDO </span> </label>
+                            <label>Ruta: <span style="color: #e18f1b">@Model.o_T_GENM_REPORTE_RAI.RUTA </span> </label>
+                            <label>Piloto al mando: <span style="color: #e18f1b">@Model.o_T_GENM_REPORTE_RAI.PILOTO_MANDO </span> </label>
+                        </div>
+                    </div>*@
+
+                <div id="ayudaAeronave" class="collapse" aria-expanded="false">
+                    <div class="fila">
+                        @if (ViewBag.Errores != null && ViewBag.Errores.ContainsKey("MATRICULA"))
+                        {
+                            <label data-tool="tooltip" data-placement="top" title="@ViewBag.Errores["MATRICULA"]" class="error-label">Aeronave: <span style="color: #e18f1b">@Model.o_T_GENM_REPORTE_RAI.MATRICULA </span> </label>
+                        }
+                        else
+                        {
+                            <label>Aeronave: <span style="color: #e18f1b"> @Model.o_T_GENM_REPORTE_RAI.MATRICULA </span></label>
+                        }
+
+
+                        @if (ViewBag.Errores != null && ViewBag.Errores.ContainsKey("OPERADOR_AERONAVE"))
+                        {
+                            <label data-tool="tooltip" data-placement="top" title="@ViewBag.Errores["OPERADOR_AERONAVE"]" class="error-label">Operador: <span style="color: #e18f1b">@Model.o_T_GENM_REPORTE_RAI.OPERADOR_AERONAVE </span> </label>
+                        }
+                        else
+                        {
+                            <label>Operador: <span style="color: #e18f1b">@Model.o_T_GENM_REPORTE_RAI.OPERADOR_AERONAVE </span> </label>
+                        }
+                    </div>
+
+
+                    <div class="fila">
+                        @if (ViewBag.Errores != null && ViewBag.Errores.ContainsKey("TIPO_AERONAVE"))
+                        {
+                            <label data-tool="tooltip" data-placement="top" title="@ViewBag.Errores["TIPO_AERONAVE"]" class="error-label">Tipo: <span style="color: #e18f1b">@Model.o_T_GENM_REPORTE_RAI.TIPO_AERONAVE </span> </label>
+                        }
+                        else
+                        {
+                            <label>Tipo: <span style="color: #e18f1b">@Model.o_T_GENM_REPORTE_RAI.TIPO_AERONAVE </span> </label>
+                        }
+
+                        @if (ViewBag.Errores != null && ViewBag.Errores.ContainsKey("NUMERO_VUELO"))
+                        {
+                            <label data-tool="tooltip" data-placement="top" title="@ViewBag.Errores["NUMERO_VUELO"]" class="error-label">Nro Vuelo: <span style="color: #e18f1b">@Model.o_T_GENM_REPORTE_RAI.NUMERO_VUELO </span> </label>
+                        }
+                        else
+                        {
+                            <label>Nro Vuelo: <span style="color: #e18f1b">@Model.o_T_GENM_REPORTE_RAI.NUMERO_VUELO </span> </label>
+                        }
+                    </div>
+
+                    <div class="fila">
+                        @if (ViewBag.Errores != null && ViewBag.Errores.ContainsKey("PERSONAS_BORDO"))
+                        {
+                            <label data-tool="tooltip" data-placement="top" title="@ViewBag.Errores["PERSONAS_BORDO"]" class="error-label">Persona a bordo: <span style="color: #e18f1b">@Model.o_T_GENM_REPORTE_RAI.PERSONAS_BORDO </span> </label>
+                        }
+                        else
+                        {
+                            <label>Persona a bordo: <span style="color: #e18f1b">@Model.o_T_GENM_REPORTE_RAI.PERSONAS_BORDO </span> </label>
+                        }
+
+                        @if (ViewBag.Errores != null && ViewBag.Errores.ContainsKey("RUTA"))
+                        {
+                            <label data-tool="tooltip" data-placement="top" title="@ViewBag.Errores["RUTA"]" class="error-label">Ruta: <span style="color: #e18f1b">@Model.o_T_GENM_REPORTE_RAI.RUTA </span> </label>
+                        }
+                        else
+                        {
+                            <label>Ruta: <span style="color: #e18f1b">@Model.o_T_GENM_REPORTE_RAI.RUTA </span> </label>
+                        }
+                    </div>
+
+                    <div class="fila">
+                        @if (ViewBag.Errores != null && ViewBag.Errores.ContainsKey("PILOTO_MANDO"))
+                        {
+                            <label data-tool="tooltip" data-placement="top" title="@ViewBag.Errores["PILOTO_MANDO"]" class="error-label">Piloto al mando: <span style="color: #e18f1b">@Model.o_T_GENM_REPORTE_RAI.PILOTO_MANDO </span> </label>
+                        }
+                        else
+                        {
+                            <label>Piloto al mando: <span style="color: #e18f1b">@Model.o_T_GENM_REPORTE_RAI.PILOTO_MANDO </span> </label>
+                        }
+                    </div>
+
+                </div>
+
+                <p></p>
+            </div>
+
+            <div class="col-sm-12 col-md-12">
+                <button type="button" class="btn btn-info" id="btnAddAeronavePiloto" style="@botonair"><i class="fa fa-plane"></i><i class="fa fa-drivers-license-o"></i> <span class="hidden-xs">Registrar Aeronave</span></button>
+                <button type="button" class="btn btn-default" id="btnCancelAeronavePiloto" style="@botonpilot"><i class="fa fa-ban"></i> <span class="hidden-xs">Cancelar</span></button>
+            </div>
+            <div class="col-sm-12 col-md-12">
+                <br />
+                <input type="hidden" id="FLG_DATA_AIR_PILOT" name="FLG_DATA_AIR_PILOT" value="@Model.FLG_DATA_AIR_PILOT" />
+            </div>
+
+
+
+            <div class="col-sm-6 col-md-6" style="overflow:auto;@estilo" id="divDatoAeronave">
+                <fieldset>
+                    <legend class="legenda2 fuente"><i class="fa fa-plane"></i> <strong>Datos de la Aeronave</strong></legend>
+                    @Html.HiddenFor(model => model.o_T_GENM_AERONAVE_RAI.XID_AERONAVE_RAI, new { @class = "form-control fuente", @id = "XID_AERONAVE_RAI", @disabled = "disabled" })
+                    @Html.HiddenFor(model => model.o_T_GENM_AERONAVE_RAI.ID_AERONAVE_PA, new { @class = "form-control", @id = "ID_AERONAVE_PA", @disabled = "disabled" })
+                    @Html.HiddenFor(model => model.o_T_GENM_AERONAVE_RAI.ID_PERSONA_JURIDICA, new { @class = "form-control", @id = "ID_PERSONA_JURIDICA_RAI", @disabled = "disabled" })
+
+                    <div class="row">
+
+                        <div class="col-sm-12" style="display:none;">
+                            <div class="col-md-12 alert alert-success">
+                                <div class="form-group">
+                                    <label class="col-sm-8 control-label fuente" style="text-align:right;" for="FLG_NOTIFICA">La matrícula a consultar pertenece al parque aéreo de la DGA</label>
+                                    <div class="col-sm-4">
+                                        @Html.CheckBoxFor(model => model.o_T_GENM_AERONAVE_RAI.FLG_MATRICULA_DGAC, new { @class = "toggles", @id = "FLG_MATRICULA_DGAC" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="form-group">
+                                <label></label>
+                            </div>
+                        </div>
+                        <div class="col-sm-12" id="divMatriculaOff">
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label fuente asterisco" for="N_MATRICULA" data-tool="tooltip" data-placement="right" title="Tener en cuenta que, al ingresar una matrícula en este campo, de ser el caso se tenga registrada dicha matricula en la base de datos de la DGAC, los campos tipo de aeronave y operador se llenaran automáticamente, de lo contrario tendrá que ingresar la información correspondiente en los campos mencionados.">Matrícula</label>
+                                <div class="col-sm-10">
+                                    <div class="input-group">
+                                        @Html.TextBoxFor(model => model.o_T_GENM_AERONAVE_RAI.MATRICULA, new { @class = "form-control fuente", @style = "width:100%", @autocomplete = "off", @placeholder = "MATRICULA", @id = "MATRICULA", data_valid = "num_car" })
+                                        <div class="input-group-btn">
+                                            <button class="btn btn-default" type="button" id="btnRefreshMatricula" title="Limpiar Matricula"><span class="glyphicon glyphicon-refresh"></span></button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <label class="col-sm-2"></label>
+                                <div class="col-sm-10">
+                                    <p id="matTrue" style="color:green;font-weight: bold;display:none;">La matrícula pertenece al parque aéreo de la DGAC</p>
+                                    <p id="matFalse" style="color:red;font-weight: bold;display:none;">La matrícula no pertenece al parque aéreo de la DGAC</p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label class="col-sm-4 control-label fuente asterisco" for="N_VUELO">Identificación Vuelo</label>
+                                <div class="col-sm-8">
+                                    @Html.TextBoxFor(model => model.o_T_GENM_AERONAVE_RAI.NRO_VUELO, new { @class = "form-control fuente", @id = "NRO_VUELO", @style = "width:100%", @autocomplete = "off", @placeholder = "NÚMERO VUELO" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label class="col-sm-4 control-label fuente">Tipo de Aeronave</label>
+                                <div class="col-sm-8">
+                                    @Html.HiddenFor(model => model.o_T_GENM_AERONAVE_RAI.XID_MODELO_PA, new { @class = "form-control fuente", @id = "XID_MODELO_PA", @autocomplete = "off", @disabled = "disabled" })
+                                    @Html.TextBoxFor(model => model.o_T_GENM_AERONAVE_RAI.DESC_MODELO, new { @class = "form-control fuente", @id = "DESC_MODELO", @style = "width:100%", @autocomplete = "off", @placeholder = "TIPO AERONAVE", @disabled = "disabled" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6" style="display:none;">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.o_T_GENM_AERONAVE_RAI.ID_FABRICANTE_PA, new { @class = "col-sm-4 control-label fuente" })
+                                <div class="col-sm-8">
+                                    @Html.HiddenFor(model => model.o_T_GENM_AERONAVE_RAI.XID_FABRICANTE_PA, new { @class = "form-control fuente", @id = "XID_FABRICANTE_PA", @autocomplete = "off", @disabled = "disabled" })
+                                    @Html.TextBoxFor(model => model.o_T_GENM_AERONAVE_RAI.DESC_FABRICANTE, new { @class = "form-control fuente", @id = "DESC_FABRICANTE", @style = "width:100%", @autocomplete = "off", @placeholder = "FABRICANTE", @disabled = "disabled" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6" style="display:none;">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.o_T_GENM_AERONAVE_RAI.NRO_SERIE, new { @class = "col-sm-4 control-label fuente" })
+                                <div class="col-sm-8">
+                                    @Html.TextBoxFor(model => model.o_T_GENM_AERONAVE_RAI.NRO_SERIE, new { @class = "form-control fuente", @id = "NRO_SERIE", @style = "width:100%", @autocomplete = "off", @placeholder = "SERIE", @disabled = "disabled" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-12">
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label fuente">Operador</label>
+                                <div class="col-sm-10">
+                                    @Html.TextBoxFor(model => model.o_T_GENM_AERONAVE_RAI.DESC_EMPRESA, new { @class = "form-control fuente", @id = "DESC_EMPRESA", @style = "width:100%", @autocomplete = "off", @placeholder = "OPERADOR AEREO", @disabled = "disabled" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.o_T_GENM_AERONAVE_RAI.ID_AERODROMO_ORIGEN, new { @class = "col-sm-2 control-label fuente" })
+                                <div class="col-sm-2 fuente" data-tool="tooltip" data-placement="top" title="El botón switch (OACI/OTRO) puede ser movido para intercambiar la forma de ingresar la denominación de los aeródromos de origen y destino.">
+                                    @Html.CheckBoxFor(model => model.o_T_GENM_AERONAVE_RAI.FLG_ORIGEN, new { @class = "toggles", @id = "FLG_ORIGEN" })
+                                </div>
+                                <div class="col-sm-8" id="divOrigenOn">
+                                    @Html.DropDownListFor(model => model.o_T_GENM_AERONAVE_RAI.ID_AERODROMO_ORIGEN, new SelectList(Model.o_T_GENM_AERONAVE_RAI.T_MAE_AERODROMO, "ID_AERODROMO", "DESCRIPCION"), "", new { @class = "form-control fuente", @id = "ID_AERODROMO_ORIGEN" })
+                                </div>
+                                <div class="col-sm-8" id="divOrigenOff" style="display:none;">
+                                    @Html.TextBoxFor(model => model.o_T_GENM_AERONAVE_RAI.DESC_ORIGEN, new { @class = "form-control fuente", @id = "DESC_ORIGEN", @style = "width:100%", @autocomplete = "off", @placeholder = "ORIGEN" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.o_T_GENM_AERONAVE_RAI.ID_AERODROMO_DESTINO, new { @class = "col-sm-2 control-label fuente" })
+                                <div class="col-sm-2 fuente" data-tool="tooltip" data-placement="top" title="El botón switch (OACI/OTRO) puede ser movido para intercambiar la forma de ingresar la denominación de los aeródromos de origen y destino.">
+                                    @Html.CheckBoxFor(model => model.o_T_GENM_AERONAVE_RAI.FLG_DESTINO, new { @class = "toggles", @id = "FLG_DESTINO" })
+                                </div>
+                                <div class="col-sm-8" id="divDestinoOn">
+                                    @Html.DropDownListFor(model => model.o_T_GENM_AERONAVE_RAI.ID_AERODROMO_DESTINO, new SelectList(Model.o_T_GENM_AERONAVE_RAI.T_MAE_AERODROMO, "ID_AERODROMO", "DESCRIPCION"), "", new { @class = "form-control fuente", @id = "ID_AERODROMO_DESTINO" })
+                                </div>
+                                <div class="col-sm-8" id="divDestinoOff" style="display:none;">
+                                    @Html.TextBoxFor(model => model.o_T_GENM_AERONAVE_RAI.DESC_DESTINO, new { @class = "form-control fuente", @id = "DESC_DESTINO", @style = "width:100%", @autocomplete = "off", @placeholder = "DESTINO" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.o_T_GENM_AERONAVE_RAI.RUTA, new { @class = "col-sm-4 control-label fuente" })
+                                <div class="col-sm-8">
+                                    @Html.TextBoxFor(model => model.o_T_GENM_AERONAVE_RAI.RUTA, new { @class = "form-control fuente", @id = "RUTA", @style = "width:100%", @autocomplete = "off", @placeholder = "RUTA" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.o_T_GENM_AERONAVE_RAI.NRO_PASAJERO, new { @class = "col-sm-4 control-label fuente" })
+                                <div class="col-sm-8">
+                                    @Html.TextBoxFor(model => model.o_T_GENM_AERONAVE_RAI.NRO_PASAJERO, new { @class = "form-control fuente", @id = "NRO_PASAJERO", @style = "width:100%", @autocomplete = "off", @placeholder = "N° PASAJERO" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12 col-md-12">
+                            <div id="divErrorDatosBasico" class="alert alert-warning alert-dismissible" style="display: none">
+                                <a href="#" class="close close-alert">×</a>
+                                <strong>Observación</strong>
+                                <ul id="ulListaErrorDatosBasico"></ul>
+                            </div>
+                        </div>
+                    </div>
+
+                </fieldset>
+
+            </div>
+
+            <div class="col-sm-6 col-md-6" id="divDatoPiloto" style="@estilo">
+                <fieldset>
+                    <legend class="legenda2 fuente"><i class="fa fa-drivers-license-o"></i> <strong>Datos del Piloto</strong></legend>
+                    <input type="hidden" id="validText" value="0" />
+                    @Html.HiddenFor(model => model.o_T_GENM_AERONAVE_RAI.o_T_GENM_LICENCIA_RAI.XID_LICENCIA_RAI, new { @class = "form-control fuente", @id = "XID_LICENCIA_RAI", @disabled = "disabled" })
+                    @Html.HiddenFor(model => model.o_T_GENM_AERONAVE_RAI.o_T_GENM_LICENCIA_RAI.ID_PERSONAL_AERONAUTICO, new { @class = "form-control fuente", @id = "ID_PERSONAL_AERONAUTICO", @disabled = "disabled" })
+                    @Html.HiddenFor(model => model.o_T_GENM_AERONAVE_RAI.o_T_GENM_LICENCIA_RAI.NOMBRES, new { @class = "form-control fuente", @id = "NOMBRES", @disabled = "disabled" })
+                    @Html.HiddenFor(model => model.o_T_GENM_AERONAVE_RAI.o_T_GENM_LICENCIA_RAI.APELLIDO_PATERNO, new { @class = "form-control fuente", @id = "APELLIDO_PATERNO", @disabled = "disabled" })
+                    @Html.HiddenFor(model => model.o_T_GENM_AERONAVE_RAI.o_T_GENM_LICENCIA_RAI.APELLIDO_MATERNO, new { @class = "form-control fuente", @id = "APELLIDO_MATERNO", @disabled = "disabled" })
+                    @Html.HiddenFor(model => model.o_T_GENM_AERONAVE_RAI.o_T_GENM_LICENCIA_RAI.DESC_TIPO_LICENCIA, new { @id = "DESC_TIPO_LICENCIA", @disabled = "disabled" })
+                    @Html.HiddenFor(model => model.o_T_GENM_AERONAVE_RAI.o_T_GENM_LICENCIA_RAI.FLG_RESULT, new { @class = "form-control", @id = "FLG_RESULT", @disabled = "disabled" })
+                    @Html.HiddenFor(model => model.o_T_GENM_AERONAVE_RAI.o_T_GENM_LICENCIA_RAI.FLG_VENCIDO_TRIPULANTE, new { @class = "form-control", @id = "FLG_VENCIDO_TRIPULANTE", @disabled = "disabled" })
+                    @Html.HiddenFor(model => model.o_T_GENM_AERONAVE_RAI.o_T_GENM_LICENCIA_RAI.XFECHA_APTO_MEDICO, new { @class = "form-control", @id = "XFECHA_APTO_MEDICO", @disabled = "disabled" })
+                    @Html.HiddenFor(model => model.o_T_GENM_AERONAVE_RAI.o_T_GENM_LICENCIA_RAI.ID_TIPO_LICENCIA, new { @class = "form-control", @id = "ID_TIPO_LICENCIA", @disabled = "disabled" })
+                    @Html.HiddenFor(model => model.o_T_GENM_AERONAVE_RAI.o_T_GENM_LICENCIA_RAI.ID_LICENCIA, new { @class = "form-control", @id = "ID_LICENCIA", @disabled = "disabled" })
+
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="form-group">
+                                <label class="col-sm-12 control-label fuente" style="text-align:center;" for="FLG_NOTIFICA">Realizar la búsqueda por:</label>
+                            </div>
+                        </div>
+                        <div class="col-sm-12">
+                            <div class="form-group">
+                                <div class="col-sm-6 radio" style="text-align:center;">
+                                    <label>
+                                        <input type="radio" name="inlineRadioBus" id="rbt_1" value="1" class="clsradio" checked> Nombres y Apellidos
+                                        <button class="btn btn-default btn-xs" type="button" id="btnClearPersonaLic" title="Limpiar datos del piloto"><span class="glyphicon glyphicon-erase"></span></button>
+                                    </label>
+                                </div>
+                                <div class="col-sm-6 radio" data-tool="tooltip" data-placement="top" title="Para una búsqueda correcta se debe conocer el tipo y el número de licencia, de no tener la información se puede ingresar la información de acuerdo al nombre y apellido correspondiente del piloto seleccionando la casilla nombre y apellidos." style="text-align:center;">
+                                    <label>
+                                        <input type="radio" name="inlineRadioBus" id="rbt_2" value="2" class="clsradio"> Licencia
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <p></p>
+                    <br />
+                    <div class="row" id="divTipoLicencia" style="display:none;">
+
+                        <div class="col-sm-8">
+                            <div class="form-group">
+                                <label class="col-sm-3 control-label fuente">Tipo Lic.</label>
+                                <div class="col-sm-9">
+                                    @Html.DropDownListFor(model => model.o_T_GENM_AERONAVE_RAI.o_T_GENM_LICENCIA_RAI.XID_TIPO_LICENCIA, new SelectList(Model.o_T_GENM_AERONAVE_RAI.o_T_GENM_LICENCIA_RAI.l_T_MAE_TIPO_LICENCIA, "XID_TIPO_LICENCIA", "DESCRIPCION_ESPANOL"), "", new { @class = "form-control fuente", @id = "XID_TIPO_LICENCIA" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="form-group">
+                                <label class="col-sm-3 control-label fuente">Nro.</label>
+                                <div class="col-sm-9">
+                                    <div class="input-group">
+                                        @Html.TextBoxFor(model => model.o_T_GENM_AERONAVE_RAI.o_T_GENM_LICENCIA_RAI.NRO_LICENCIA, new { @class = "form-control fuente", @placeholder = "NRO LICENCIA", @autocomplete = "off", @id = "NRO_LICENCIA" })
+                                        <div class="input-group-btn">
+                                            <button class="btn btn-primary" type="button" id="btnSearchPersonal" title="BUSCAR LICENCIA"><span class="glyphicon glyphicon-search"></span></button>
+                                            <button class="btn btn-default" type="button" id="btnRefreshPersonal" title="REFRESCAR"><span class="glyphicon glyphicon-refresh"></span></button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row" id="divNombreAeronautico">
+                        <div class="col-sm-12">
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label fuente">
+                                    Nombres
+                                </label>
+                                <div class="col-sm-10">
+                                    @Html.TextAreaFor(model => model.o_T_GENM_AERONAVE_RAI.o_T_GENM_LICENCIA_RAI.NOMBRE_COMPLETO, new { @class = "form-control fuente", @style = "width:100%;", @maxlength = "4000", @rows = "2", @autocomplete = "off", @id = "NOMBRE_COMPLETO", @placeholder = "Ingrese por apellidos y nombres" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12 col-md-12">
+                            <div id="divErrorDatosTripulante" class="alert alert-warning alert-dismissible" style="display: none">
+                                <strong>Observación</strong>
+                                <ul id="ulListaErrorDatosTripulante"></ul>
+                            </div>
+                        </div>
+                    </div>
+
+                </fieldset>
+
+            </div>
+
+
+
+        </div>
+
+
+
+        <div class="form-horizontal" id="divListado" style="@estilo">
+            <div class="row">
+                <div class="col-sm-12 col-md-12">
+                    <div class="form-group">
+                        <div class="col-sm-12">
+                            <button id="btnAddInfo" type="button" class="btn btn-primary btn-block"><i class="glyphicon glyphicon-plus"></i><span class="hidden-xs">Agregar aeronaves involucradas</span></button>
+                        </div>
+                        <div id="divUpdate" style="display:none;">
+                            <div class="col-sm-6">
+                                <button id="btnUpdateInfo" type="button" class="btn btn-primary btn-block"><i class="glyphicon glyphicon-plus"></i><span class="hidden-xs">Actualizar aeronaves involucradas</span></button>
+                            </div>
+                            <div class="col-sm-6">
+                                <button id="btnCancelInfo" type="button" class="btn btn-default btn-block"><i class="glyphicon glyphicon-ban-circle"></i><span class="hidden-xs">Cancelar actualización</span></button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-sm-12 col-md-12">
+                    <div id="gridDatosBasico">
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-sm-12 col-md-12">
+                    <div id="divValidaBasico" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>Observación</strong>
+                        <ul id="ulListaValidaasico"></ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</div>

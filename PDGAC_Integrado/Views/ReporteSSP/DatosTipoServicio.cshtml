@@ -1,0 +1,74 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades
+@model BEReporteSSP
+
+
+<div class="row">
+    <div class="form-group">
+        <div class="col-sm-12">
+            <p>
+                &nbsp;&nbsp;&nbsp;&nbsp;<a href="javascript:void(0)" onclick="btnImprimir2('divImprimir2')" class="btn btn-primary"> <i class="fa fa-print" aria-hidden="true"></i>Imprimir</a>
+            </p>
+        </div>
+    </div>
+</div>
+<div id="divImprimir2">
+
+    <!-- Aeronave -->
+    <div class="panel panel-info">
+        <div class="panel-heading">
+            <b><i class="fa fa-plane"></i> Datos del Tipo de Operación</b>
+        </div>
+        <div class="panel-body">
+            <div class="form-horizontal">
+                @if (Model.o_T_GENM_AERONAVE_PA.listaMatricula.Count() > 0)
+                {
+                    <h4><b>Se encontraron @Model.o_T_GENM_AERONAVE_PA.listaMatricula[0].XCONTREGISTRO aeronave(s) operativa(s) del Tipo de Operación: @Model.o_T_GENM_AERONAVE_PA.listaMatricula[0].XTIPO_SERVICIO_PA.</b></h4>
+
+                    <table border="1" class="table table-bordered table-striped table-condensed">
+                        <tr style="background: powderblue; font-weight: bold;">
+                            <th style="text-align:center;">Empresa</th>
+                            <th style="text-align:center;">Modelo de Aeronave</th>
+                            <th style="text-align:center;">Cantidad</th>
+                        </tr>
+                        @foreach (var itemAeronave in Model.o_T_GENM_AERONAVE_PA.listaMatricula)
+                        {
+                            <tr>
+                                <td>@itemAeronave.RAZON_SOCIAL</td>
+                                <td>@itemAeronave.XDESMODELO</td>
+                                <td style="text-align:right;">@itemAeronave.ROWN</td>
+                            </tr>
+                        }
+
+                    </table>
+
+                }
+                else
+                {
+                    <b>Se encontraron 0 registros.</b>
+                }
+
+
+
+            </div>
+        </div>
+    </div>
+
+
+</div>
+
+
+<script>
+    function btnImprimir2(id) {
+        var windowImprimir = window.open();
+        $.get('@Url.Content("~/Content/boostrapTheme/bower_components/bootstrap/dist/css/bootstrap.min.css")', function (data) {
+            windowImprimir.document.write('<html><head><style>');
+            windowImprimir.document.write(data);
+            windowImprimir.document.write('</style></head><body>');
+            windowImprimir.document.write($('#' + id).html());
+            windowImprimir.document.write('</body></html>');
+            windowImprimir.print();
+            windowImprimir.close();
+        });
+    }
+</script>

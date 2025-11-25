@@ -1,0 +1,965 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades;
+@model T_GENM_PROYECTO_GANTT
+
+@{
+    ViewBag.Title = "Actividades";
+}
+
+<script src="~/Scripts/dhtmlxgantt/dhtmlxgantt_professional.js?v=2" type="text/javascript" charset="utf-8"></script>
+<script src="https://export.dhtmlx.com/gantt/api.js"></script>  
+<script src="~/Scripts/dhtmlxgantt/locale/locale_es.js" charset="utf-8"></script>
+<link rel="stylesheet" href="~/Content/dhtmlxgantt/dhtmlxgantt_terrace.css" type="text/css" />
+
+<link href="~/Content/bootstrap-fileinput-master/css/fileinput.css" media="all" rel="stylesheet" />
+<script src="~/Content/bootstrap-fileinput-master/js/fileinput.js" type="text/javascript"></script>
+<script src="~/Content/bootstrap-fileinput-master/js/locales/es.js" type="text/javascript"></script>
+
+<script type="text/javascript" src="~/Scripts/jquery-ui.min.js"></script>
+
+<style>
+    html, body {
+        height: 100%;
+        overflow-x: hidden;
+    }
+
+    input[type="text"] {
+        text-transform: none;
+    }
+
+    #page-wrapper {
+        height: 100%;
+        padding: 0px;
+    }
+
+    .gantt_cal_light textarea {
+        text-transform: none !important;
+    }
+
+    .gantt_control {
+        background: #ededed;
+        text-align: center;
+        padding: 4px;
+    }
+
+    .text-overflow {
+        height: 20px;
+        overflow: hidden;
+    }
+
+    .date-range {
+        padding: 5px 10px;
+        font-size: 12px;
+        display: inline-block;
+    }
+
+    .red .gantt_cell, .odd.red .gantt_cell,
+    .red .gantt_task_cell, .odd.red .gantt_task_cell {
+        background-color: #d9534f;
+        color: #fff;
+    }
+
+    .green .gantt_cell, .odd.green .gantt_cell,
+    .green .gantt_task_cell, .odd.green .gantt_task_cell {
+        background-color: #BEE4BE;
+    }
+
+    .gantt_cal_ltext {
+        min-height: 30px !important;
+    }
+
+    .gantt_cal_light_full {
+        max-width: 500px !important;
+    }
+
+    .margin-20 {
+        margin: 20px;
+    }
+
+    .margin-top-20 {
+        margin-top: 20px;
+    }
+
+    .margin-bottom-0 {
+        margin-bottom: 0px !important;
+    }
+
+    .k-datepicker {
+        max-width: 100% !important;
+    }
+</style>
+
+<div class="gantt_control">
+    <div>
+        <h4>
+            <a href="@Url.Action("Index", "Proyectos")" class="btn btn-default btn-circle btn-xs pull-left" data-toggle="tooltip" data-placement="bottom" title="Atrás"><i class="fa fa-arrow-left"></i></a>
+            <b data-toggle="tooltip" data-placement="bottom" title="Duración del proyecto: @Model.FECHA_INICIO.ToString("dd/MM/yyyy") - @Model.FECHA_FINAL.ToString("dd/MM/yyyy")">@Model.TITULO</b>
+        </h4>
+        <p class="text-overflow" data-toggle="tooltip" data-placement="bottom" title="@Model.DESCRIPCION">
+            @Model.DESCRIPCION
+        </p>
+    </div>
+    <div class="row">
+        <div class="col-xs-4 text-left">
+            <div class="form-inline" id="version">
+                <label for="version">Versión: </label>
+                <select class="form-control input-sm" id="DDL_VERSION" name="version" style="max-width:60px; display:inline-block">
+                    @foreach (var item in Model.VERSIONES)
+                    {
+                        <option value="@item" @(item == Model.H_VERSION ? "selected" : "")>@item</option>
+                    }
+                </select>
+                <button type="button" class="btn btn-default btn-sm" data-toggle="tooltip" data-placement="bottom" title="Guardar Versión"><i class="fa fa-save"></i></button>
+                @if (!Model.FLG_APROBADO)
+                {
+                    <span class="label label-warning"><i class="fa fa-exclamation-triangle"></i> 
+                    @if (Model.TIPO_RECURSO == "evaluador")
+                    {
+                        <a href="#" id="check-version" data-toggle="tooltip" data-placement="bottom" title="@Model.MOTIVO">PENDIENTE DE APROBACIÓN</a>
+                    }
+                    else
+                    {
+                        @:PENDIENTE DE APROBACIÓN
+                    }
+                    </span>
+                }
+            </div>
+        </div>
+        <div class="col-xs-4">
+            <span class="small">Última modificación: <span class="badge">@Model.USUARIO</span></span>
+        </div>
+        <div class="col-xs-4 text-right">
+            <div class="btn-group btn-group-sm" data-toggle="buttons">
+                <label class="btn btn-default ">
+                    <input type="radio" id="scale1" class="gantt_radio" name="scale" autocomplete="off" value="1" /> Día
+                </label>
+                <label class="btn btn-default active">
+                    <input type="radio" id="scale2" class="gantt_radio" name="scale" autocomplete="off" value="2" checked /> Semana
+                </label>
+                <label class="btn btn-default">
+                    <input type="radio" id="scale3" class="gantt_radio" name="scale" autocomplete="off" value="3" /> Mes
+                </label>
+                <label class="btn btn-default">
+                    <input type="radio" id="scale4" class="gantt_radio" name="scale" autocomplete="off" value="4" /> Año
+                </label>
+            </div>
+        </div>
+    </div>
+    <div class="clearfix"></div>
+</div>
+
+<div id="ganttContainer" style="width: 100%; height: 100%; height: calc(100% - 175px);"></div>
+
+<div class="well well-sm margin-20">
+    <h5><b>Leyenda tipo:</b></h5>
+    <ul>
+        <li><b>Actividad</b>: Actividades regulares.</li>
+        <li><b>Grupo</b>: Actividades que comienzan cuando su último hijo comienza y termina cuando su último hijo termina.</li>
+        <li><b>Hito</b>: Actividades de duración cero que se utiliza para marcar fechas importantes del proyecto.</li>
+    </ul>
+</div>
+
+<div class="gantt_control">
+    <input value="Exportar a PDF" class="btn btn-default" type="button" onclick='gantt.exportToPDF()'>
+    <input value="Exportar a PNG" class="btn btn-default" type="button" onclick='gantt.exportToPNG()'>
+    <input value="Exportar a Excel" class="btn btn-default" type="button" onclick='gantt.exportToExcel()'>
+</div>
+
+<div id="my-form" class="modal fade" data-backdrop="static">
+    <form id="save-data">
+        <div class="modal-dialog modal-md" role="document">
+            <div class="modal-content">
+                <div class="modal-header modal-header-primary">
+                    <h4 class="modal-title">Actividad</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div id="divErrorActividad" class="alert alert-warning alert-dismissible" style="display: none">
+                                <strong>No se puede grabar</strong>
+                                <ul id="ulListaErrorActividad"></ul>
+                            </div>
+                        </div>
+                    </div>
+                    <ul class="nav nav-tabs">
+                        <li role="presentation" id="tab1" class="active"><a href="#datosGenerales" data-toggle="tab" id="tabDatosGenerales">Datos Generales</a></li>
+                        <li role="presentation" id="tab2"><a href="#divProgreso" data-toggle="tab" id="tabProgreso">Progreso (%)</a></li>
+                    </ul>
+                    <div class="tab-content">
+                        <div role="tabpanel" class="tab-pane active" id="datosGenerales">
+                            <div class="form-horizontal margin-top-20">
+                                <div class="form-group">
+                                    <label for="type" class="col-md-3 control-label">Tipo</label>
+                                    <div class="col-md-9" id="radio"></div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="text" class="col-md-3 control-label">Descripción</label>
+                                    <div class="col-md-9">
+                                        <textarea class="form-control" rows="3" name="description" id="description"></textarea>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="text" class="col-md-3 control-label">Responsable</label>
+                                    <div class="col-md-9">
+                                        @Html.DropDownList("owner_id", new SelectList(ViewBag.Recursos, "ID_RECURSO_GANTT", "TRABAJADOR"), "", new { @class = "form-control" })
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="text" class="col-md-3 control-label">Período</label>
+                                    <div class="col-md-9">
+                                        <div class="row">
+                                            <div class="col-xs-5"><input type="text" name="start_date" id="start_date" /></div>
+                                            <div class="col-xs-2 text-center end_date">-</div>
+                                            <div class="col-xs-5 end_date"><input type="text" name="end_date" id="end_date" /></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div role="tabpanel" class="tab-pane" id="divProgreso">
+                            <div class="form-horizontal margin-top-20">
+                                <div class="form-group">
+                                    <label for="text" class="col-md-3 control-label">Progreso</label>
+                                    <div class="col-md-9">
+                                        <select class="form-control" name="progress">
+                                            <option value="0">No empezado</option>
+                                            <option value="0.1">10%</option>
+                                            <option value="0.2">20%</option>
+                                            <option value="0.3">30%</option>
+                                            <option value="0.4">40%</option>
+                                            <option value="0.5">50%</option>
+                                            <option value="0.6">60%</option>
+                                            <option value="0.7">70%</option>
+                                            <option value="0.8">80%</option>
+                                            <option value="0.9">90%</option>
+                                            <option value="1">Completo</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="text" class="col-md-3 control-label">Evidencia</label>
+                                    <div class="col-md-9" id="file"></div>
+                                </div>
+                                <div class="form-group margin-bottom-0">
+                                    <div class="col-md-12">
+                                        <div id="gridContainer"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <div class="pull-left">
+                        <input type="button" class="btn btn-success" name="save" value="Guardar">
+                        <input type="button" class="btn btn-default" name="close" value="Cerrar">
+                    </div>
+                    <input type="button" class="btn btn-warning" name="delete" value="Eliminar">
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+<script>
+    $("#my-form").draggable({
+        handle: ".modal-header"
+    });
+
+    gantt.serverList("staff", @Html.Raw(ViewBag.Staff));
+
+    // recalculate progress of summary tasks when the progress of subtasks changes
+    (function dynamicProgress() {
+
+        function calculateSummaryProgress(task) {
+            if (task.type != gantt.config.types.project)
+                return task.progress;
+            var totalToDo = 0;
+            var totalDone = 0;
+            gantt.eachTask(function (child) {
+                if (child.type != gantt.config.types.project) {
+                    totalToDo += child.duration;
+                    totalDone += (child.progress || 0) * child.duration;
+                }
+            }, task.id);
+            if (!totalToDo) return 0;
+            else return totalDone / totalToDo;
+        }
+
+        function refreshSummaryProgress(id, submit) {
+            if (!gantt.isTaskExists(id))
+                return;
+
+            var task = gantt.getTask(id);
+            task.progress = calculateSummaryProgress(task);
+
+            if (!submit) {
+                gantt.refreshTask(id);
+            } else {
+                gantt.updateTask(id);
+            }
+
+            if (!submit && gantt.getParent(id) !== gantt.config.root_id) {
+                refreshSummaryProgress(gantt.getParent(id), submit);
+            }
+        }
+
+        gantt.attachEvent("onParse", function () {
+            gantt.eachTask(function (task) {
+                task.progress = calculateSummaryProgress(task);
+            });
+        });
+
+        gantt.attachEvent("onAfterTaskUpdate", function (id) {
+            refreshSummaryProgress(gantt.getParent(id), true);
+        });
+
+        gantt.attachEvent("onTaskDrag", function (id) {
+            refreshSummaryProgress(gantt.getParent(id), false);
+        });
+        gantt.attachEvent("onAfterTaskAdd", function (id) {
+            refreshSummaryProgress(gantt.getParent(id), true);
+        });
+
+        (function () {
+            var idParentBeforeDeleteTask = 0;
+            gantt.attachEvent("onBeforeTaskDelete", function (id) {
+                idParentBeforeDeleteTask = gantt.getParent(id);
+            });
+            gantt.attachEvent("onAfterTaskDelete", function () {
+                refreshSummaryProgress(idParentBeforeDeleteTask, true);
+            });
+        })();
+    })();
+
+    function getFiles() {
+        $("#gridContainer").html("");
+        var dataSource = new kendo.data.DataSource({
+            transport: {
+                read: {
+                    type: "POST",
+                    url: "@Url.Action("GetArchivos")",
+                    contentType: "application/json",
+                    dataType: 'json'
+                },
+                parameterMap: function (options, operation) {
+                    return JSON.stringify({
+                        id: taskId,
+                        tipo: "task",
+                        page: options.page,
+                        pageSize: options.pageSize
+                    });
+                }
+            },
+            schema: {
+                data: "data",
+                total: "total",
+                type: 'json',
+                model: {
+                    fields: {
+                        ID_ARCHIVO_GANTT: { type: "string" },
+                        IDENTIFICADOR: { type: "string" },
+                        NOMBRE: { type: "string" },
+                        DESCRIPCION: { type: "string" },
+                        TIPO: { type: "string" },
+                        FECHA_ARCHIVO: { type: "string" }
+                    }
+                }
+            },
+            pageSize: 5,
+            serverPaging: true,
+            serverFiltering: true,
+            serverSorting: true
+        });
+
+        var grid = $("#gridContainer").kendoGrid({
+            dataSource: dataSource,
+            scrollable: true,
+            pageable: true,
+            columns: [
+                {
+                    field: "ID_ARCHIVO_GANTT",
+                    title: "ID_ARCHIVO_GANTT",
+                    hidden: true
+                }, {
+                    field: "IDENTIFICADOR",
+                    title: "IDENTIFICADOR",
+                    hidden: true
+                }, {
+                    field: "FECHA_ARCHIVO",
+                    title: "FECHA",
+                    width: 90
+                }, {
+                    field: "NOMBRE",
+                    title: "NOMBRE"
+                }, {
+                    title: "<div align=center>ACCIONES</div>",
+                    template: "<div align=center> " +
+                              "<a class='btn btn-default k-grid-DescargarArchivo' data-toggle='tooltip' data-placement='bottom' title='Descargar Archivo'><span class='fa fa-cloud-download'></span></a> " +
+                              "<a class='btn btn-danger k-grid-EliminarArchivo' data-toggle='tooltip' data-placement='bottom' title='Eliminar Archivo'><span class='fa fa-trash'></span></a> " +
+                              "</div>",
+                    width: 120
+                }]
+        }).data("kendoGrid");
+
+        $("#gridContainer").off("click");
+
+        $("#gridContainer").on("click", ".k-grid-DescargarArchivo", function (e) {
+            e.preventDefault();
+            var grid = $("#gridContainer").data("kendoGrid");
+            var dataItem = grid.dataItem($(e.currentTarget).closest("tr"));
+
+            var url = "@Url.Action("DonwloadArchivo")?uid=" + dataItem.IDENTIFICADOR + "&filename=" + dataItem.NOMBRE;
+            window.open(url, 'Download');
+        });
+
+        $("#gridContainer").on("click", ".k-grid-EliminarArchivo", function (e) {
+            e.preventDefault();
+            var grid = $("#gridContainer").data("kendoGrid");
+            var dataItem = grid.dataItem($(e.currentTarget).closest("tr"));
+
+            var res = confirm("El item se borrará definitivamente, ¿continuar?");
+            if (res) {
+                $.ajax({
+                    url: '@Url.Action("EliminarArchivo")',
+                    type: 'POST',
+                    data: { id: dataItem.ID_ARCHIVO_GANTT },
+                    beforeSend: function () {
+                        bloquoteObject();
+                    },
+                    success: function (data) {
+                        desbloqObject();
+                        $("#gridContainer").data('kendoGrid').dataSource.page(1);
+                        $("#gridContainer").data('kendoGrid').refresh();
+                    }
+                });
+            }
+        });
+    }
+
+    function startChange() {
+        var startDate = start.value(),
+        endDate = end.value();
+
+        if (startDate) {
+            startDate = new Date(startDate);
+            startDate.setDate(startDate.getDate());
+            end.min(startDate);
+        } else if (endDate) {
+            start.max(new Date(endDate));
+        } else {
+            endDate = new Date();
+            start.max(endDate);
+            end.min(endDate);
+        }
+
+        if (datediff(startDate, endDate) < 0) {
+            end.value("");
+        }
+    }
+
+    function endChange() {
+        var endDate = end.value(),
+        startDate = start.value();
+
+        if (endDate) {
+            endDate = new Date(endDate);
+            endDate.setDate(endDate.getDate());
+            start.max(endDate);
+        } else if (startDate) {
+            end.min(new Date(startDate));
+        } else {
+            endDate = new Date();
+            start.max(endDate);
+            end.min(endDate);
+        }
+        if (datediff(startDate, endDate) < 0) {
+            end.value("");
+        }
+    }
+
+    var start = $("#start_date").kendoDatePicker({
+        change: startChange
+    }).data("kendoDatePicker");
+
+    var end = $("#end_date").kendoDatePicker({
+        change: endChange
+    }).data("kendoDatePicker");
+
+    $("#DDL_VERSION").on("change", function (e) {
+        var url = "@Url.Action("Actividades")?ID_PROYECTO_GANTT=@Model.ID_PROYECTO_GANTT&VERSION=" + $(this).val();
+
+        bloquoteObject();
+
+        window.location.href = url;
+    });
+
+    $("#version button").on("click", function () {
+        bootbox.prompt({
+            title: "Ingrese el motivo de la nueva versión.",
+            inputType: "textarea",
+            callback: function (result) {
+                if (result === null) {
+                    return;
+                } else if (result === '') {
+                    return false;
+                }
+                $.ajax({
+                    url: "@Url.Action("SaveVersion", "Proyectos", new { ID_PROYECTO_GANTT = Model.ID_PROYECTO_GANTT })",
+                    type: "POST",
+                    data: { MOTIVO: result },
+                    beforeSend: function () {
+                        bloquoteObject();
+                    },
+                    success: function (data) {
+                        if (data.flag) {
+                            var url = "@Url.Action("Actividades")?ID_PROYECTO_GANTT=@Model.ID_PROYECTO_GANTT&VERSION=" + data.message.Value;
+                            window.location.href = url;
+                        } else {
+                            desbloqObject();
+                            bootbox.alert(data.message.Value);
+                        }
+                    }
+                });
+            }
+        });
+    });
+
+    $("#check-version").on("click", function (e) {
+        e.preventDefault();
+        bootbox.confirm("Esta seguro de aprobar la version", function (result) {
+            if (result) {
+                $.ajax({
+                    url: "@Url.Action("CheckVersion", "Proyectos", new { ID_PROYECTO_GANTT = Model.ID_PROYECTO_GANTT })",
+                    type: "POST",
+                    data: { MOTIVO: result },
+                    beforeSend: function () {
+                        bloquoteObject();
+                    },
+                    success: function (data) {
+                        if (data.flag) {
+                            location.reload();
+                        } else {
+                            desbloqObject();
+                            bootbox.alert(data.message.Value);
+                        }
+                    }
+                });
+            }
+        });
+    });
+
+    function fileinput() {
+        var input = '<input type="file" name="fileUpload" id="fileUpload" data-show-preview="false" />';
+        $("#file").html(input);
+        $("#fileUpload").fileinput({
+            language: "es",
+            dropZoneEnabled: false,
+            maxFileSize: 51200,
+            uploadUrl: "@Url.Action("SaveArchivo")",
+            uploadExtraData: function () {
+                if (!taskId)
+                    console.log("!taskId: " + taskId);
+                return { id: taskId, tipo: "task" }
+            }
+        }).on("fileuploaded", function (event, data, previewId, index) {
+            fileinput();
+            $("#gridContainer").data('kendoGrid').dataSource.page(1);
+            $("#gridContainer").data('kendoGrid').refresh();
+        });
+    }
+
+    function radio() {
+        var radio = '<label class="radio-inline"><input id="task_type" type="radio" name="type" value="task" checked> Actividad</label>';
+        radio += '<label class="radio-inline"><input type="radio" name="type" value="project"> Grupo</label>';
+        radio += '<label class="radio-inline"><input type="radio" name="type" value="milestone"> Hito</label>';
+        $("#radio").html(radio);
+        $("[name='type']").on("change", function () {
+            var types = {
+                task: "Actividad",
+                project: "Grupo",
+                milestone: "Hito"
+            }
+            var val = $(this).val();
+            var contenedor = $("#my-form");
+            contenedor.find(".modal-title").text(types[val]);
+            if (val == "task") {
+                contenedor.find(".end_date").removeClass("hidden");
+            } else {
+                contenedor.find(".end_date").addClass("hidden");
+            }
+        });
+    }
+
+    // add month scale
+    function setScaleConfig(value) {
+        switch (value) {
+            case "1":
+                gantt.config.scale_unit = "day";
+                gantt.config.step = 1;
+                gantt.config.date_scale = "%d %M";
+                gantt.config.subscales = [];
+                gantt.config.scale_height = 27;
+                gantt.templates.date_scale = null;
+                break;
+            case "2":
+                var weekScaleTemplate = function (date) {
+                    var dateToStr = gantt.date.date_to_str("%d %M");
+                    var startDate = gantt.date.week_start(new Date(date));
+                    var endDate = gantt.date.add(gantt.date.add(startDate, 1, "week"), -1, "day");
+                    return dateToStr(startDate) + " - " + dateToStr(endDate);
+                };
+
+                gantt.config.scale_unit = "week";
+                gantt.config.step = 1;
+                gantt.templates.date_scale = weekScaleTemplate;
+                gantt.config.subscales = [
+					{ unit: "day", step: 1, date: "%D" }
+                ];
+                gantt.config.scale_height = 50;
+                break;
+            case "3":
+                gantt.config.scale_unit = "month";
+                gantt.config.date_scale = "%F, %Y";
+                gantt.config.subscales = [
+					{ unit: "day", step: 1, date: "%j, %D" }
+                ];
+                gantt.config.scale_height = 50;
+                gantt.templates.date_scale = null;
+                break;
+            case "4":
+                gantt.config.scale_unit = "year";
+                gantt.config.step = 1;
+                gantt.config.date_scale = "%Y";
+                gantt.config.min_column_width = 50;
+
+                gantt.config.scale_height = 70;
+                gantt.templates.date_scale = null;
+
+                gantt.config.subscales = [
+					{ unit: "month", step: 1, date: "%M" }
+                ];
+                break;
+        }
+    }
+
+    setScaleConfig('2');
+
+    $(".gantt_radio").on("change", function (e) {
+        var value = $(this).val();
+        setScaleConfig(value);
+        gantt.render();
+    });
+
+    // configure milestone description
+    gantt.templates.rightside_text = function (start, end, task) {
+        if (task.type == gantt.config.types.milestone) {
+            return task.text;
+        }
+        return "";
+    };
+
+    function calc(start_date, duration) {
+        var avance = 0;
+
+        var end_date = new Date(start_date);
+        end_date.setDate(end_date.getDate() + duration);
+
+        if (duration == 0) {
+            avance = 0;
+        } else if (start_date >= new Date()) {
+            avance = 0;
+        } else if (new Date() > end_date) {
+            avance = 1;
+        } else {
+            avance = datediff(start_date, new Date()) / duration;
+            avance = new Number(avance).toFixed(1);
+        }
+
+        return avance;
+    }
+
+    gantt.templates.grid_row_class = 
+        gantt.templates.task_row_class = function (start_date, end_date, item) {
+            var avance = calc(start_date, item.duration);
+
+            if (item.progress) {
+
+            } else {
+                item.progress = 0;
+            }
+
+            if (item.progress < avance) return "red";
+        };
+
+    gantt.templates.progress_text = function (start, end, task) {
+        return "<span style='float:left;margin-left:3px;color:#FFF'><b>" + Math.round(task.progress * 100) + "%</b></span>";
+    };
+
+    //gantt.locale.labels["section_progress"] = "Progreso";
+    //gantt.locale.labels["section_period"] = "Período";
+    //gantt.locale.labels["type_task"] = "Actividad";
+    //gantt.locale.labels["type_project"] = "Grupo";
+
+    // Custom lightbox
+    var taskId = null;
+
+    function toDateString(date) {
+        var dd = date.getDate();
+        var mm = date.getMonth() + 1; //January is 0!
+
+        var yyyy = date.getFullYear();
+        if (dd < 10) {
+            dd = '0' + dd;
+        }
+        if (mm < 10) {
+            mm = '0' + mm;
+        }
+
+        return dd + '/' + mm + '/' + yyyy;
+    }
+
+    function parseDate(str) {
+        var dmy = str.split('/');
+
+        return new Date(dmy[2], dmy[1] - 1, dmy[0]);
+    }
+
+    function datediff(first, second) {
+        // Take the difference between the dates and divide by milliseconds per day.
+        // Round to nearest whole number to deal with DST.
+        return Math.round((second - first) / (1000 * 60 * 60 * 24));
+    }
+
+    gantt.showLightbox = function (id) {
+        taskId = id;
+        var task = gantt.getTask(id);
+        console.log(task);
+        var contenedor = $("#my-form");
+        var descripcion = contenedor.find("[name='description']");
+        descripcion.attr('autofocus', true);
+        descripcion.val(task.text);
+
+        radio();
+
+        // 180719
+        contenedor.find("#owner_id").val(task.owner_id);
+
+        var tipo = contenedor.find("[name='type'][value='" + task.type + "']");
+        tipo.attr('checked', true);
+
+        var types = {
+            task: "Actividad",
+            project: "Grupo",
+            milestone: "Hito"
+        }
+
+        contenedor.find(".modal-title").text(types[task.$rendered_type]);
+
+        if (task.$rendered_type == "task") {
+            contenedor.find(".end_date").removeClass("hidden");
+        } else {
+            contenedor.find(".end_date").addClass("hidden");
+        }
+
+        start.value(toDateString(task.start_date));
+
+        var end_date = new Date(task.start_date);
+        end_date.setDate(end_date.getDate() + task.duration);
+
+        end.value(toDateString(end_date));
+
+        var progreso = contenedor.find("[name='progress']");
+        progreso.val(task.progress);
+
+        fileinput();
+        getFiles(taskId);
+
+        $("#tabDatosGenerales").tab("show");
+
+        if (task.$new) {
+            $("#tab2").addClass("hidden");
+        } else {
+            $("#tab2").removeClass("hidden");
+        }
+
+        contenedor.find("[name='save']").off("click").on("click", save);
+        contenedor.find("[name='close']").off("click").on("click", cancel);
+        contenedor.find("[name='delete']").off("click").on("click", remove);
+
+        $("#my-form").modal('show');
+    }
+
+    gantt.hideLightbox = function () {
+        $("#my-form").modal('hide');
+        $("#divErrorActividad").hide();
+        $(".valError").removeClass("valError");
+        taskId = null;
+    }
+
+    function validation() {
+        $(".valError").removeClass("valError");
+        var objData = [];
+        var flg = true;
+
+        if ($("#description").val() == "") {
+            flg = false;
+            objData.push({ "description": [{ ErrorMessage: "Debe ingresar la actividad" }] })
+        }
+
+        if ($("#start_date").data("kendoDatePicker").value() == null) {
+            flg = false;
+            $("#start_date").parents("span").addClass("valError");
+            objData.push({ "start_date": [{ ErrorMessage: "Debe ingresar una fecha de inicio valida" }] })
+        }
+
+        if ($("#task_type").is(':checked') && $("#end_date").data("kendoDatePicker").value() == null) {
+            flg = false;
+            $("#end_date").parents("span").addClass("valError");
+            objData.push({ "end_date": [{ ErrorMessage: "Debe ingresar una fecha de final valida" }] })
+        }
+
+        if (flg) {
+            $("#divErrorActividad").hide();
+        }
+        else {
+            $("#divErrorActividad").html('<strong>No se puede grabar</strong><ul id="ulListaErrorActividad"></ul>');
+            errorAddJS("divErrorActividad", "ulListaErrorActividad", objData)
+        }
+
+        return flg;
+    }
+
+    function save() {
+        var task = gantt.getTask(taskId);
+
+        if (validation()) {
+            var contenedor = $("#my-form");
+
+            task.text = contenedor.find("#description").val();
+            task.start_date = parseDate(contenedor.find("#start_date").val());
+            task.end_date = parseDate(contenedor.find("#end_date").val());
+            task.duration = datediff(task.start_date, task.end_date);
+            task.type = contenedor.find("input[name='type']:checked").val();
+            task.progress = contenedor.find("[name='progress']").val();
+            task.owner_id = contenedor.find("#owner_id").val() || 0;
+
+            if (task.$new) {
+                gantt.addTask(task, task.parent);
+                task.$new = false;
+            } else {
+                gantt.updateTask(task.id);
+            }
+
+            gantt.hideLightbox();
+        }
+    }
+
+    function cancel() {
+        var task = gantt.getTask(taskId);
+        console.log("cancel: " + task);
+        if (task.$new)
+            gantt.deleteTask(task.id);
+        gantt.hideLightbox();
+    }
+
+    function remove() {
+        gantt.confirm({
+            text: "El item se borrará definitivamente, ¿continuar?",
+            ok: "OK",
+            cancel: "Cancelar",
+            callback: function (result) {
+                if (result) {
+                    gantt.deleteTask(taskId);
+                    gantt.hideLightbox();
+                }
+            }
+        });
+    }
+
+    // add section to type selection: task, project or milestone
+    //gantt.config.lightbox.sections = [
+    //    { name: "type", height: 30, type: "typeselect", map_to: "type" },
+    //    { name: "description", height: 70, map_to: "text", type: "textarea", focus: true },
+    //    {
+    //        name: "progress", height: 30, map_to: "progress", type: "select", options: [
+    //			{ key: "0", label: "No empezado" },
+    //			{ key: "0.1", label: "10%" },
+    //			{ key: "0.2", label: "20%" },
+    //			{ key: "0.3", label: "30%" },
+    //			{ key: "0.4", label: "40%" },
+    //			{ key: "0.5", label: "50%" },
+    //			{ key: "0.6", label: "60%" },
+    //			{ key: "0.7", label: "70%" },
+    //			{ key: "0.8", label: "80%" },
+    //			{ key: "0.9", label: "90%" },
+    //			{ key: "1", label: "Completo" }
+    //        ]
+    //    },
+    //    { name: "period", height: 40, type: "time", map_to: "auto" }
+    //];
+    //gantt.config.lightbox.project_sections = [
+    //    { name: "type", height: 30, type: "typeselect", map_to: "type" },
+    //    { name: "description", height: 70, map_to: "text", type: "textarea", focus: true },
+    //    {
+    //        name: "progress", height: 30, map_to: "progress", type: "select", options: [
+    //			{ key: "0", label: "No empezado" },
+    //			{ key: "0.1", label: "10%" },
+    //			{ key: "0.2", label: "20%" },
+    //			{ key: "0.3", label: "30%" },
+    //			{ key: "0.4", label: "40%" },
+    //			{ key: "0.5", label: "50%" },
+    //			{ key: "0.6", label: "60%" },
+    //			{ key: "0.7", label: "70%" },
+    //			{ key: "0.8", label: "80%" },
+    //			{ key: "0.9", label: "90%" },
+    //			{ key: "1", label: "Completo" }
+    //        ]
+    //    },
+    //    { name: "time", height: 40, type: "duration", readonly: true, map_to: "auto" }
+    //];
+    //gantt.config.lightbox.milestone_sections = [
+    //    { name: "type", height: 30, type: "typeselect", map_to: "type" },
+    //    { name: "description", height: 70, map_to: "text", type: "textarea", focus: true },
+    //    { name: "time", height: 40, type: "duration", single_date: true, map_to: "auto" }
+    //];
+
+    function byId(list, id) {
+        for (var i = 0; i < list.length; i++) {
+            if (list[i].key == id)
+                return list[i].label || "";
+        }
+        return "";
+    }
+
+    gantt.config.order_branch = true;
+    gantt.config.order_branch_free = true;
+
+    gantt.config.drag_progress = false;
+
+    gantt.ext.inlineEditors.attachEvent("onBeforeSave", function (state) {
+        if (state.columnName == "text" && state.newValue == "") {
+            return false;
+        }
+        return true;
+    });
+
+    gantt.config.columns = [
+		{ name: "text", label: "Actividad", tree: true, resize: true, min_width: 230, editor: { type: "text", map_to: "text" } },
+		{ name: "start_date", label: "Inicio", align: "center", resize: true, min_width: 100, editor: { type: "date", map_to: "start_date" } },
+        { name: "end_date", label: "Final", align: "center", resize: true, min_width: 100, editor: { type: "date", map_to: "end_date" } },
+        {
+            name: "owner", label: "Responsable", align: "center", resize: true, min_width: 100, template: function (item) {
+                return byId(gantt.serverList('staff'), item.owner_id)
+            }
+        },
+		{ name: "duration", label: "Días", align: "center" },
+        { name: "add", label: "", align: "center" }
+    ];
+
+    gantt.config.xml_date = "%d-%m-%Y %H:%i"; // format of dates in XML
+    gantt.init("ganttContainer"); // initialize gantt
+    gantt.load("@Url.Action("GetActividades", "Proyectos", new { ID_PROYECTO_GANTT = Model.ID_PROYECTO_GANTT })&VERSION=@Model.H_VERSION", "json");
+    var dp = new gantt.dataProcessor("@Url.Action("SaveActividad", "Proyectos", new { ID_PROYECTO_GANTT = Model.ID_PROYECTO_GANTT })");
+    dp.init(gantt);
+</script>

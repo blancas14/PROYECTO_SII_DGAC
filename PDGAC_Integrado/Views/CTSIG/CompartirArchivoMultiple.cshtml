@@ -1,0 +1,139 @@
+﻿@model Entidades.T_GENM_BANDEJA_ARCHIVO
+
+@using (Html.BeginForm(null, null, FormMethod.Post, new { id = "formBandejaArchivo" }))
+{
+    @Html.HiddenFor(model => model.ID_ARCHIVO)
+    @Html.HiddenFor(model => model.NOMBRE_ARCHIVO)
+    @Html.HiddenFor(model => model.ID_TRABAJADOR)
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header modal-header-primary">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                <h4 class="modal-title"><span class="fa fa-share"></span> Compartir @Model.lGenmArchivo.Count Archivos</h4>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                            <strong>No se puede grabar</strong>
+                            <ul id="ulListaError"></ul>
+                        </div>
+                    </div>
+                    <div class="col-sm-12">
+                        <div class="form-horizontal">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.SELECTED_ARCHIVO, new { @class = "col-sm-4 control-label" })
+                                <div class="col-sm-8">
+                                    <ul class="form-control-static">
+                                        @foreach (var item in Model.lGenmArchivo)
+                                        {
+                                            <li>@item.NOMBRE.ToUpper()</li>
+                                        }
+                                    </ul>
+                                    @Html.ListBoxFor(model => model.SELECTED_ARCHIVO, new MultiSelectList(Model.lGenmArchivo, "ID_ARCHIVO", "NOMBRE"), new { @class = "hidden" })
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.ID_MOTIVO_ENVIO_ARCHIVO, new { @class = "col-sm-4 control-label" })
+                                <div class="col-sm-8">
+                                    @Html.DropDownListFor(model => model.ID_MOTIVO_ENVIO_ARCHIVO, new SelectList(ViewBag.lGenmMovitoEnvioArchivo, "ID_MOTIVO_ENVIO_ARCHIVO", "DESCRIPCION"), "[SELECCIONE]", new { @class = "" })
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.SELECTED_TRABAJADOR, new { @class = "col-sm-4 control-label" })
+                                <div class="col-sm-8">
+                                    @Html.ListBoxFor(model => model.SELECTED_TRABAJADOR, new MultiSelectList(ViewBag.lGenmTrabajador, "ID_TRABAJADOR", "NOMBRE_COMPLETO"), new { @class = "" })
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.MENSAJE, new { @class = "col-sm-4 control-label" })
+                                <div class="col-sm-8">
+                                    @Html.TextAreaFor(model => model.MENSAJE, new { @class = "form-control", onkeyup = "charLimit(this, 500);", rows = 5 })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="btn-group">
+                    <button type="submit" class="btn btn-primary">Enviar</button>
+                    <button type="button" class="btn" data-dismiss="modal">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<script>
+    $(function () {
+        $("#ID_MOTIVO_ENVIO_ARCHIVO").kendoComboBox({
+            placeholder: "[SELECCIONE]",
+            dataTextField: "DESCRIPCION",
+            dataValueField: "ID_MOTIVO_ENVIO_ARCHIVO",
+            filter: "contains"
+        }).data("kendoComboBox").input.attr("readonly", true);
+
+        $("#SELECTED_TRABAJADOR").kendoMultiSelect({
+            placeholder: "[SELECCIONE]",
+            dataTextField: "NOMBRE_COMPLETO",
+            dataValueField: "ID_TRABAJADOR",
+            filter: "contains"
+        });
+
+        $("#formBandejaArchivo").submit(function (e) {
+            e.preventDefault();
+            var bandeja = $(this);
+            var destinatario = $("#SELECTED_TRABAJADOR").val();
+            var valido = true;
+            var total = $("#SELECTED_ARCHIVO").find("option").length;
+
+            if ($("#SELECTED_TRABAJADOR").val() == null) {              
+                bootbox.alert({
+                    size: "small",
+                    message: "Seleccione un Trabajador",
+                });
+                valido = false;
+            }
+
+            if ($("#ID_MOTIVO_ENVIO_ARCHIVO").val() == "") {  
+                if (valido) {
+                    bootbox.alert({
+                        size: "small",
+                        message: "Seleccione un Motivo",
+                    });
+                }
+                valido = false;
+            }
+
+            if (valido) {
+                $("#SELECTED_ARCHIVO").find("option").each(function (key, option) {
+                    bandeja.find("#ID_ARCHIVO").val($(option).val());
+                    bandeja.find("#NOMBRE_ARCHIVO").val($(option).text());
+                    $.each(destinatario, function (index, value) {
+                        bandeja.find("#ID_TRABAJADOR").val(value);
+                        $.ajax({
+                            url: '@Url.Action("GuardarBandejaArchivo")',
+                            type: 'POST',
+                            data: bandeja.serialize(),
+                            beforeSend: function () {
+                                bloquoteObject();
+                            },
+                            success: function (data) {
+                                if (!data.rpta) {
+                                    console.log(data);
+                                } else {
+                                    if (total == (key + 1)) {
+                                        $("#contenedor").modal('hide');
+                                        $("#grid").data("kendoGrid").dataSource.page(1);
+                                        desbloqObject();
+                                    }
+                                }
+                            }
+                        });
+                    });
+                });
+            };
+        });
+    });
+</script>

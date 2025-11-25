@@ -1,0 +1,48 @@
+﻿<div class="col-md-6 col-sm-12">
+    <div class="panel-border" style=" padding-bottom:0px;">
+        <div class="row panel panel-simple">
+            <div class="panel-heading" style="padding:15px 15px;">
+                <i class="fa fa-users fa-3x"></i>
+                <span style="font-size:16px;">MIS COLABORADORES</span>
+                <div class="ibox-tools">
+                    <a data-toggle="collapse" href="#collapseColaboradores" role="button" aria-expanded="false" aria-controls="collapseColaboradores">
+                        <i class="fa fa-chevron-down"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="panel-body collapse" id="collapseColaboradores">
+                <div class="div_Colaboradores ">
+                </div>
+            </div>
+        </div>
+    </div>
+    <br>
+</div>
+
+<script>
+    $(document).ready(function () {
+        ListaColaboradores();
+    });
+
+    function ListaColaboradores() {
+        $.ajax({
+            datatype: 'json',
+            contentType: "application/json",
+            url: '/Main/ListarColaboradoresHtml',
+            type: 'POST',
+            data: JSON.stringify({XID_DIRECCION_COORDINACION : '@ViewBag.XID_DIRECCION_COORDINACION'}),
+            beforeSend: function () {
+                $(".div_Colaboradores").html('<i class="fa fa-spinner fa-spin fa-fw"></i><span>&nbsp;Cargando...');
+                bloquoteObject();
+            },
+            success: function (data) {
+                $(".div_Colaboradores").html(data.String_Colaboradores);
+                desbloqObject();
+            }
+        }).fail(function (jqxhr, textStatus, error) {
+            var err = textStatus + ', ' + error;
+            $(".div_Colaboradores").html("Request Failed: " + err);
+            desbloqObject();
+        });
+    }
+</script>

@@ -1,0 +1,64 @@
+﻿@using Entidades
+@model BEReporte
+@*@{
+    String base64EncodedPdf = System.Convert.ToBase64String(Model.REPORTE);
+}*@
+
+@Html.HiddenFor(model => model.KEY1, new { id = "XID_LICENCIA" })
+@Html.HiddenFor(model => model.ID_PAGO_ONLINE, new { id = "XID_PAGO_ONLINE" })
+<script src="~/Content/Scripts/Base/LicenciaHabilitacion/js_VerLicenciaCardReporte.js"></script>
+<!-- dialog -->
+<div class="modal-dialog modal-dialog-reporte">
+    <!-- content -->
+    <div class="modal-content modal-content-reporte">
+        <!-- header -->
+        <div class="modal-header-primary">
+            <h1 class="modal-title modal-title-reporte">
+                Reporte de Emision de Card - Licencias
+            </h1>
+        </div>
+        <!-- header -->
+        <!-- body -->
+        <div class="modal-body modal-body-reporte">
+            @*<object data="data:application/pdf;base64,@base64EncodedPdf"
+                    style=" height: 100%; width: 100%;"
+                    type="application/pdf"></object>*@
+            @*Html.Raw(Model.REPORT_VIEW)*@
+            <iframe id="frameCardLicencia" src="/Content/Reporte/rptInterface.aspx?NOMREPORT=@Model.REPORT_VIEW" style="width:100%; height : 100%;border:thin;"></iframe>
+        </div>
+        <!-- body -->
+        <!-- footer -->
+        <div class="modal-footer modal-footer-reporte">
+            <button type="button" class="btn btn-primary pull-left" id="btnEmitirCardLicencia">Emitir Licencia</button>
+
+            <button class="btn btn-default" data-dismiss="modal"> Cerrar</button>
+            @*<div id="divNroLicencia" class="pull-left" style="padding-top: 10px;">
+                <strong>NRO:  </strong><label class="control-label" id="NroLicenciaCard">@Model.KEY2</label>
+            </div>*@
+        </div>
+        <!-- footer -->
+
+    </div>
+    <!-- content -->
+
+</div>
+<!-- dialog -->
+
+
+<script>
+    $('#contenedorReporte').on('hidden.bs.modal', function () {
+        (function () {
+            var grid = $("#ajaxDiv>div");
+
+            if (grid.length < 1) {
+                return;
+            }
+
+            var records = grid.data("kendoGrid").dataSource;
+
+            total = records.total();
+
+            records.page(1);
+        })();
+    })
+</script>

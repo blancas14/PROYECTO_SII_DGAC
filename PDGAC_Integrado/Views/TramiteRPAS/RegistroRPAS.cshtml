@@ -1,0 +1,561 @@
+﻿@model Entidades.T_GENM_TRANSACCION_RPAS
+@{
+    ViewBag.Title = "Index";
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    <title>DGAC - Sistema Integrado</title>
+
+    <link href="@Url.Content("~/Content/boostrapTheme/bower_components/bootstrap/dist/css/bootstrap.min.css")" rel="stylesheet" />
+    <link href="@Url.Content("~/Content/font-awesome.min.css")" rel="stylesheet" />
+    <link href="@Url.Content("~/Content/Kendo-UI/styles/kendo.common.min.css")" rel="stylesheet" type="text/css" />
+    <link href="@Url.Content("~/Content/Kendo-UI/styles/kendo.bootstrap.min.css")" rel="stylesheet" type="text/css" />
+    <link href="@Url.Content("~/Content/bootstrap-sweetalert/sweetalert.css")" rel="stylesheet" type="text/css" />
+    <link href="@Url.Content("~/Content/StyleRPAS.css")?t=@DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()" rel="stylesheet" />
+
+    <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+    <!--[if lt IE 9]>
+        <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+        <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
+    <![endif]-->
+
+    <script src="@Url.Content("~/Content/Kendo-UI/js/jquery.min.js")" type="text/javascript"></script>
+    <script src="@Url.Content("~/Content/boostrapTheme/bower_components/bootstrap/dist/js/bootstrap.min.js")"></script>
+    <script src="@Url.Content("~/Content/Kendo-UI/js/kendo.all.min.js")" type="text/javascript"></script>
+    <script src="@Url.Content("~/Content/Kendo-UI/js/cultures/kendo.culture.es-PE.min.js")"></script>
+    <script src="@Url.Content("~/Content/Kendo-UI/js/messages/kendo.messages.es-ES.min.js")"></script>
+    <script src="@Url.Content("~/Content/twitter-bootstrap-wizard/jquery.bootstrap.wizard.min.js")"></script>
+    <script src="@Url.Content("~/Content/Scripts/bootbox.min.js")"></script>
+    <script src="@Url.Content("~/Content/Scripts/jquery.blockUI.js")" type="text/javascript"></script>
+    <script src="@Url.Content("~/Content/Scripts/Base/TramiteRPAS/js_Transaccion_Rpas.js")?t=@DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()" type="text/javascript"></script>
+    <script type="text/javascript">
+        const URL_MPV = "@Model.URL_MPV";
+    </script>
+</head>
+<body>
+    @using (Html.BeginForm(null, null, FormMethod.Post, new { id = "frmSaveTransaccionRPAS", autocomplete = "off" }))
+    {
+        @Html.HiddenFor(m => m.XID_TRANSACCION_RPAS)
+        @Html.HiddenFor(m => m.MARCA)
+        @Html.HiddenFor(m => m.MODELO)
+
+        <div class="container-fluid bg-white">
+            <br />
+            <div id="rootwizard">
+                <div class="navbar">
+                    <div class="navbar-inner">
+                        <div class="container">
+                            <ul>
+                                <li><a href="#tab1" data-toggle="tab">1</a></li>
+                                <li><a href="#tab2" data-toggle="tab">2</a></li>
+                                <li><a href="#tab3" data-toggle="tab">3</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-content">
+                    <div class="tab-pane" id="tab1">
+                        <h2 class="text-center">Datos del solicitante</h2>
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label for="DESC_TIPO_PERSONA">Tipo de Persona</label>
+                                    @Html.TextBoxFor(m => m.DESC_TIPO_PERSONA, new { @class = "form-control", @readonly = true })
+                                </div>
+                            </div>
+                        </div>
+                        @if (Model.ID_TIPO_PERSONA == (int)UtilFactoria.EnumTipoPersonaSTD.PersonaJuridica)
+                        {
+                            <fieldset>
+                                <legend>Datos de la Empresa</legend>
+                                <div class="row">
+                                    <div class="col-sm-6">
+                                        <div class="form-group">
+                                            <label for="RUC">RUC de la Empresa</label>
+                                            @Html.TextBoxFor(m => m.RUC, new { @class = "form-control", placeholder = "RUC de la Empresa", @readonly = true })
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <div class="form-group">
+                                            <label for="RAZON_SOCIAL">Razón Social</label>
+                                            @Html.TextBoxFor(m => m.RAZON_SOCIAL, new { @class = "form-control", placeholder = "Razón Social", @readonly = true })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-sm-6">
+                                        <div class="form-group">
+                                            <label for="DIRECCION_EMPRESA">Dirección de la Empresa</label>
+                                            @Html.TextAreaFor(m => m.DIRECCION_EMPRESA, new { @class = "form-control", placeholder = "Razón Social", @readonly = true })
+                                        </div>
+                                    </div>
+                                </div>
+                            </fieldset>
+                            <fieldset>
+                                <legend>Datos del Representante</legend>
+                                <div class="row">
+                                    <div class="col-sm-6">
+                                        <div class="form-group">
+                                            <label for="DESC_TIPO_DOCUMENTO">Tipo de Documento</label>
+                                            @Html.TextBoxFor(m => m.DESC_TIPO_DOCUMENTO, new { @class = "form-control", @readonly = true })
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <div class="form-group">
+                                            <label for="NUMERO_DOCUMENTO">Número de Documento</label>
+                                            @Html.TextBoxFor(m => m.NUMERO_DOCUMENTO, new { @class = "form-control", placeholder = "Número de Documento", @readonly = true })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-sm-6">
+                                        <div class="form-group">
+                                            <label for="NOMBRE_COMPLETO">Nombre Completo</label>
+                                            @Html.TextBoxFor(m => m.NOMBRE_COMPLETO, new { @class = "form-control", placeholder = "Nombre completo", @readonly = true })
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <div class="form-group">
+                                            <label for="DIRECCION">Dirección</label>
+                                            @Html.TextAreaFor(m => m.DIRECCION, new { @class = "form-control", placeholder = "Razón Social", @readonly = true })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-sm-6">
+                                        <div class="form-group">
+                                            <label for="TELEFONO">Teléfono</label>
+                                            @Html.TextBoxFor(m => m.TELEFONO, new { @class = "form-control", placeholder = "Teléfono", @readonly = true })
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <div class="form-group">
+                                            <label for="CORREO">Correo electrónico</label>
+                                            @Html.TextBoxFor(m => m.CORREO, new { @class = "form-control", placeholder = "Correo electrónico", @readonly = true })
+                                        </div>
+                                    </div>
+                                </div>
+                            </fieldset>
+                        }
+                        else
+                        {
+                            @Html.HiddenFor(m => m.RUC)
+                            @Html.HiddenFor(m => m.RAZON_SOCIAL)
+                            @Html.HiddenFor(m => m.DIRECCION_EMPRESA)
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label for="ID_TIPO_DOCUMENTO">Tipo de Documento</label>
+                                        @Html.TextBoxFor(m => m.DESC_TIPO_DOCUMENTO, new { @class = "form-control", @readonly = true })
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label for="NUMERO_DOCUMENTO">Número de Documento</label>
+                                        @Html.TextBoxFor(m => m.NUMERO_DOCUMENTO, new { @class = "form-control", placeholder = "Número de Documento", @readonly = true })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label for="NOMBRE_COMPLETO">Nombre completo</label>
+                                        @Html.TextBoxFor(m => m.NOMBRE_COMPLETO, new { @class = "form-control", placeholder = "Nombre Completo", @readonly = true })
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label for="DIRECCION">Dirección</label>
+                                        @Html.TextAreaFor(m => m.DIRECCION, new { @class = "form-control", placeholder = "Razón Social", @readonly = true })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label for="TELEFONO">Teléfono</label>
+                                        @Html.TextBoxFor(m => m.TELEFONO, new { @class = "form-control", placeholder = "Teléfono", @readonly = true })
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label for="CORREO">Correo electrónico</label>
+                                        @Html.TextBoxFor(m => m.CORREO, new { @class = "form-control", placeholder = "Correo electrónico", @readonly = true })
+                                    </div>
+                                </div>
+                            </div>
+                        }
+
+                    </div>
+                    <div class="tab-pane" id="tab2">
+                        <h2 class="text-center">Información técnica del RPAS</h2>
+                        <p class="text-right">Por favor, complete todos los campos marcados con <strong class="text-danger">(*)</strong></p>
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label for="XID_MARCA_RPAS" class="asterisco">Marca</label>
+                                    @Html.DropDownListFor(m => m.XID_MARCA_RPAS, new SelectList(ViewBag.SelMarcaRpas, "XID_MARCA_RPAS", "DESCRIPCION"), "", new { @class = "form-control", placeholder = "-- SELECCIONE --" })
+                                    <p class="help-block">Seleccione una marca o ingrese el nombre si no está en la lista.</p>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label for="XID_MODELO_RPAS" class="asterisco">Modelo</label>
+                                    @Html.DropDownListFor(m => m.XID_MODELO_RPAS, Enumerable.Empty<SelectListItem>(), "", new { @class = "form-control", placeholder = "-- SELECCIONE --" })
+                                    <p class="help-block">Seleccione un modelo o ingrese el nombre si no está en la lista.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label for="NUMERO_SERIE" class="asterisco">Número de serie</label>
+                                    @Html.TextBoxFor(m => m.NUMERO_SERIE, new { @class = "form-control", maxlength = "99", placeholder = "Número de serie" })
+                                    <p class="help-block">Ingrese solo letras y numeros, sin espacios ni caracteres especiales.</p>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label for="XURL_FOTO_AERONAVE" class="asterisco">Fotografía número de serie</label>
+                                    <div class="input-group">
+                                        <input type="text" class="form-control bg-white" id="txtFotoAeronave" placeholder="Ningún archivo seleccionado" readonly>
+                                        <span class="input-group-btn">
+                                            <button class="btn btn-primary" type="button">
+                                                @Html.TextBoxFor(m => m.XURL_FOTO_AERONAVE, new { @class = "form-control", type = "file", accept = ".png, .jpg", data_toggle = "file", data_target = "#txtFotoAeronave" })
+                                                Seleccionar archivo
+                                            </button>
+                                        </span>
+                                    </div>
+                                    <p class="help-block">Máximo 2MB, sólo archivos jpg y png.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label for="XID_PAIS" class="asterisco">País de fabricación</label>
+                                    @Html.DropDownListFor(m => m.XID_PAIS, new SelectList(ViewBag.SelPais, "XPAIS", "DESCRIPCION"), "", new { @class = "form-control", placeholder = "-- SELECCIONE --" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label for="XID_TIPO_MOTOR_RPAS" class="asterisco">Tipo de motores</label>
+                                    @Html.DropDownListFor(m => m.XID_TIPO_MOTOR_RPAS, new SelectList(ViewBag.SelTipoMotorRpas, "XID_TIPO_MOTOR_RPAS", "DESCRIPCION"), "-- SELECCIONE --", new { @class = "form-control" })
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label for="CANT_MOTOR" class="asterisco">Cantidad de motores</label>
+                                    @Html.TextBoxFor(m => m.CANT_MOTOR, new { placeholder = "Cantidad de motores", maxlength = 9 })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label for="FRECUENCIA" class="asterisco">Frecuencia de control (GHz)</label>
+                                    @Html.TextBoxFor(m => m.FRECUENCIA, new { placeholder = "Frecuencia de control (GHz)", maxlength = 9 })
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label for="PESO_MAX_DESPEGUE" class="asterisco">Masa (peso) máxima de despegue (Kg)</label>
+                                    @Html.TextBoxFor(m => m.PESO_MAX_DESPEGUE, new { placeholder = "Masa (peso) máxima de despegue (Kg)", maxlength = 9 })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label for="MIN_AUTONOMIA" class="asterisco">Autonomía (minutos)</label>
+                                    @Html.TextBoxFor(m => m.MIN_AUTONOMIA, new { placeholder = "Autonomía (minutos)", maxlength = 9 })
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label for="" class="asterisco">Manual de operación del RPAS</label>
+                                    <div class="input-group">
+                                        @Html.TextBoxFor(m => m.NOM_MAN_OPERACION, new { @class = "form-control bg-white", placeholder = "Ningún archivo seleccionado", @readonly = true })
+                                        <span class="input-group-btn">
+                                            <button class="btn btn-primary" type="button">
+                                                @Html.TextBoxFor(m => m.XURL_MAN_OPERACION, new { @class = "form-control", type = "file", data_toggle = "file", accept = ".pdf", data_target = "#NOM_MAN_OPERACION" })
+                                                Seleccionar archivo
+                                            </button>
+                                        </span>
+                                    </div>
+                                    <p class="help-block">Máximo 100MB, sólo archivos pdf.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <fieldset>
+                            <legend>Descripción del equipamiento incorporado</legend>
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label for="FLG_PARACAIDAS" class="asterisco">Paracaídas de emergencia</label>
+                                        <div>
+                                            <label class="radio-inline">
+                                                @Html.RadioButtonFor(m => m.FLG_PARACAIDAS, 1) Sí
+                                            </label>
+                                            <label class="radio-inline">
+                                                @Html.RadioButtonFor(m => m.FLG_PARACAIDAS, 0) No
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="form-group d-none" id="divFotoParacaidas">
+                                        <label for="" class="asterisco">Fotografía del Paracaídas</label>
+                                        <div class="input-group">
+                                            <input type="text" class="form-control bg-white" id="txtFotoParacaidas" placeholder="Ningún archivo seleccionado" readonly>
+                                            <span class="input-group-btn">
+                                                <button class="btn btn-primary" type="button">
+                                                    @Html.TextBoxFor(m => m.XURL_FOTO_PARACAIDAS, new { @class = "form-control", type = "file", accept = ".png, .jpg", data_toggle = "file", data_target = "#txtFotoParacaidas" })
+                                                    Seleccionar archivo
+                                                </button>
+                                            </span>
+                                        </div>
+                                        <p class="help-block">Máximo 2MB, sólo archivos jpg y png.</p>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label for="FLG_CAMARA" class="asterisco">Cámara de video</label>
+                                        <div>
+                                            <label class="radio-inline">
+                                                @Html.RadioButtonFor(m => m.FLG_CAMARA, 1) Sí
+                                            </label>
+                                            <label class="radio-inline">
+                                                @Html.RadioButtonFor(m => m.FLG_CAMARA, 0) No
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </fieldset>
+                        <div class="form-group">
+                            <label for="INFO_ADICIONAL">Información adicional</label>
+                            @Html.TextAreaFor(m => m.INFO_ADICIONAL, new { @class = "form-control", maxlength = 280, rows = 3, placeholder = "Información adicional" })
+                            <p class="help-block">Hasta 280 caracteres permitidos</p>
+                        </div>
+                        <p class="text-center">
+                            @*Sirvase a leer los <a href="#">términos y condiciones</a> y confirme dando click en el recuadro
+                            <br />
+                            <label class="checkbox-inline">
+                                @Html.CheckBoxFor(m => m.FLG_CONDICIONES) <a href="#">Declaración jurada</a>
+                            </label>*@
+                            <label class="checkbox-inline">
+                                @Html.CheckBoxFor(m => m.FLG_CONDICIONES) Declaro que la información proporcionada para el registro de mi RPA es verdadera y correcta.
+                            </label>
+                        </p>
+                    </div>
+                    <div class="tab-pane" id="tab3">
+                        <h2 class="text-center">Vista previa de Registro RPAS</h2>
+                        <fieldset>
+                            <legend><strong>1. Datos del solicitante</strong></legend>
+                            @if (Model.ID_TIPO_PERSONA == (int)UtilFactoria.EnumTipoPersonaSTD.PersonaJuridica)
+                            {
+                                <h4><strong>Datos de la Empresa</strong></h4>
+                                <div class="row">
+                                    <div class="col-sm-6">
+                                        <div class="form-group">
+                                            <label>RUC de la Empresa</label>
+                                            <p class="form-control-static">@Html.DisplayFor(m => m.RUC)</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <div class="form-group">
+                                            <label>Razón Social</label>
+                                            <p class="form-control-static">@Html.DisplayFor(m => m.RAZON_SOCIAL)</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="">Dirección de la Empresa</label>
+                                    <p class="form-control-static">@Html.DisplayFor(m => m.DIRECCION_EMPRESA)</p>
+                                </div>
+                                <h4><strong>Datos del Representante</strong></h4>
+                            }
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label for="">Tipo de Documento</label>
+                                        <p class="form-control-static">@Html.DisplayFor(m => m.DESC_TIPO_DOCUMENTO)</p>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label for="">Número de Documento</label>
+                                        <p class="form-control-static">@Html.DisplayFor(m => m.NUMERO_DOCUMENTO)</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label for="">Nombre completo</label>
+                                        <p class="form-control-static">@Html.DisplayFor(m => m.NOMBRE_COMPLETO)</p>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label for="">Dirección</label>
+                                        <p class="form-control-static">@Html.DisplayFor(m => m.DIRECCION)</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label for="">Teléfono</label>
+                                        <p class="form-control-static">@Html.DisplayFor(m => m.TELEFONO)</p>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label for="">Correo electrónico</label>
+                                        <p class="form-control-static">@Html.DisplayFor(m => m.CORREO)</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </fieldset>
+                        <fieldset>
+                            <legend><strong>2. Información técnica del RPAS</strong></legend>
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label for="">Marca</label>
+                                        <p class="form-control-static" id="pMarca"></p>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="">Modelo</label>
+                                        <p class="form-control-static" id="pModelo"></p>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label for="">Número de serie</label>
+                                        <p class="form-control-static" id="pNumeroSerie"></p>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="">Fotografía número de serie</label>
+                                        <img src="" alt="Fotografía número de serie" class="img-thumbnail show" id="imgFotoAeronave">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label for="">País de fabricación</label>
+                                        <p class="form-control-static" id="pPais"></p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label for="">Tipo de motores</label>
+                                        <p class="form-control-static" id="pTipoMotorRpas"></p>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label for="">Cantidad de motores</label>
+                                        <p class="form-control-static" id="pCantMotor"></p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label for="">Frecuencia de control (GHz)</label>
+                                        <p class="form-control-static" id="pFrecuencia"></p>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label for="">Masa (peso) máxima de despegue (Kg)</label>
+                                        <p class="form-control-static" id="pPesoMaxDespegue"></p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label for="">Autonomía (minutos)</label>
+                                        <p class="form-control-static" id="pMinAutonomia"></p>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label for="">Manual de operación del RPAS</label>
+                                        <p class="form-control-static" id="pNomManOperacion"></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </fieldset>
+                        <h4><strong>Descripción del equipamiento incorporado</strong></h4>
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label for="">Paracaídas de emergencia</label>
+                                    <p class="form-control-static" id="pFlgParacaidas"></p>
+                                </div>
+                                <div class="form-group" id="divFotoParacaidas2">
+                                    <label for="">Fotografía del Paracaídas</label>
+                                    <img src="" alt="Fotografía del Paracaídas" class="img-thumbnail show" id="imgFotoParacaidas">
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label for="">Cámara de video</label>
+                                    <p class="form-control-static" id="pFlgCamara"></p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="">Información adicional</label>
+                            <p class="form-control-static" id="pInfoAdicional"></p>
+                        </div>
+                        <p class="text-center">
+                            @*Sirvase a leer los <a href="#">términos y condiciones</a> y confirme dando click en el recuadro
+                                <br />
+                                <label class="checkbox-inline">
+                                    <input type="checkbox" checked disabled> <a href="#">Declaración jurada</a>
+                                </label>*@
+                            <label class="checkbox-inline">
+                                <input type="checkbox" checked disabled> Declaro que la información proporcionada para el registro de mi RPA es verdadera y correcta.
+                            </label>
+                        </p>
+                        <button type="submit" class="btn btn-success btn-lg center-block">Registrar RPAS</button>
+                    </div>
+                    @*<ul class="pager pager-lg wizard">
+                            <li class="previous first" style="display:none;"><a href="#">Primero</a></li>
+                            <li class="previous"><a href="javascript:void(0);">Anterior</a></li>
+                            <li class="next last" style="display:none;"><a href="#">Último</a></li>
+                            <li class="next"><a href="javascript:void(0);">Siguiente</a></li>
+                        </ul>*@
+                    <div class="row footer">
+                        <div class="col-xs-6">
+                            <button type="button" class="btn btn-danger" id="btnCancelar">Cancelar &times;</button>
+                        </div>
+                        <div class="col-xs-6 text-right">
+                            <input type="button" class="btn btn-primary button-previous" name="previous" value='&larr; Anterior' />
+                            <input type="button" class="btn btn-primary button-next" name="next" value='Siguiente &rarr;' />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</body>
+</html>

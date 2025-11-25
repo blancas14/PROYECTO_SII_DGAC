@@ -1,0 +1,86 @@
+﻿@using Entidades
+@model T_GENM_VENCERT_AERONAVE_PA
+
+@{
+    ViewBag.Title = "Index";
+}
+
+<link href="~/Content/css/fullcalendar.min.css" rel="stylesheet" />
+<script src="~/Content/Scripts/moment.min.js"></script>
+<script src="~/Content/Scripts/fullcalendar.min.js"></script>
+<script src="~/Content/Scripts/Base/AlertaNotificacionAereo/js_Index.js"></script>
+
+
+<link href="~/Content/EstiloParqueAereo.css" rel="stylesheet" />
+
+<div class="row" style="padding-top:0px;">
+    <div class="contornoPA">
+
+        <div class="panel panel-primary">
+            <div class="panel-heading">
+                <h3 class="panel-title">
+                    <i class="fa fa-tasks fa"></i>&nbsp;
+                    Vencimiento de Certificado de Aeronavegabilidad
+                </h3>
+            </div>
+
+            <div class="panel-body">
+
+                @using (Ajax.BeginForm("CalendarVencimiento", "AlertaNotificacionAereo", new AjaxOptions
+        {
+            HttpMethod = "GET",
+            InsertionMode = InsertionMode.Replace,
+            UpdateTargetId = "CalendarContainer",
+            OnBegin = "validaSearchForm();",
+            OnSuccess = "$.unblockUI();"
+        }))
+                {
+
+
+                    <div class="form-horizontal">
+                        <fieldset class="dhhBorder">
+                            <legend class="dhhBorder"><b>Filtors del Vencimiento de Certificado</b></legend>
+
+                            <div class="row col-md-12">
+                                <div class="row col-md-5 col-sm-6">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.L_Mae_Ano, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.DropDownListFor(model => model.XID_ANO, new SelectList(Model.L_Mae_Ano, "XANO", "DESCRIPCION"), "[SELECCIONE]", new { @id = "L_Mae_Ano", @class = "form-control" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row col-md-5 col-sm-6">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.L_Mae_Mes, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.DropDownListFor(model => model.XID_MES, new SelectList(Model.L_Mae_Mes, "XMES", "DESCRIPCION"), "[SELECCIONE]", new { @id = "L_Mae_Mes", @class = "form-control" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row col-md-2 col-sm-12">
+                                    <div class="form-group">
+                                        <div class="col-md-8 col-md-offset-4">
+                                            <button type="submit" class="btn btn-primary"><span class="glyphicon glyphicon-search" aria-hidden="true"></span> Buscar</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-12 col-md-12">
+                                <div id="divErrorReporte3" class="alert alert-warning alert-dismissible" style="display: none">
+                                    <strong>No se puede mostrar el reporte</strong>
+                                    <ul id="ulListaErrorReporte3"></ul>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+
+
+                }
+                <div id="CalendarContainer"></div>
+            </div>
+
+        </div>
+
+</div>
+    </div>

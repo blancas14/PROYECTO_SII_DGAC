@@ -1,0 +1,53 @@
+﻿@model PDGAC_Integrado.Models.V_UPDATE_EXAMEN_TEORICO_PVE
+@{
+    var o_Genm_Examen_Teorico_Pve = (Entidades.T_GENM_EXAMEN_TEORICO_PVE)ViewBag.ObjGenmExamenTeoricoPve;
+}
+
+<script src="~/Content/Scripts/Base/PveMonitoreoExamTeorico/js_UpdateExamenTeoricoPve.js?t=202506031724" type="text/javascript"></script>
+
+@using (Html.BeginForm("frmUpdateExamenTeoricoPve"))
+{
+    @Html.HiddenFor(m => m.COD_EXAMEN_TEORICO, new { Value = o_Genm_Examen_Teorico_Pve.COD_EXAMEN_TEORICO })
+    @Html.HiddenFor(m => m.XID_EXAMEN_TEORICO_PVE, new { Value = o_Genm_Examen_Teorico_Pve.XID_EXAMEN_TEORICO_PVE })
+    @Html.HiddenFor(m => m.ID_EVENTO_EXAMEN_PVE, new { Value = (Int32)UtilFactoria.EnumEventoExamenPve.Terminar })
+
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header-success" style="cursor:pointer;">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                <h4 class="modal-title">
+                    <strong>Terminar Examen Teorico</strong>
+                </h4>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="COD_EXAMEN_TEORICO">Código Examen</label>
+                    <p class="form-control-static">@o_Genm_Examen_Teorico_Pve.COD_EXAMEN_TEORICO</p>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="XID_PERSONA_NATURAL_PVE">Administrado</label>
+                            <p class="form-control-static">@o_Genm_Examen_Teorico_Pve.APE_NOMBRES</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="XID_CATEGORIA_PVE">Categoría</label>
+                            <p class="form-control-static">@o_Genm_Examen_Teorico_Pve.DESC_CATEGORIA</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaError"></ul>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="submit" class="btn btn-primary" @(o_Genm_Examen_Teorico_Pve.ID_ESTADO_EXAMEN_PVE == (Int32)UtilFactoria.EnumEstadoExamenPve.Iniciado ? "" : "disabled")>Guardar</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+}

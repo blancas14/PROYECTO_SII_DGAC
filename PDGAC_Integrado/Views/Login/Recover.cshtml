@@ -1,0 +1,85 @@
+﻿@{
+    Layout = "~/Views/Shared/_Home.cshtml";
+}
+<style>
+    body {
+        background-image: url(../Content/images/fondo.jpg);
+    }
+
+    .navbar ul {
+        list-style: none;
+        padding-left: 10px;
+    }
+
+    .navbar {
+        max-height: 75px;
+    }
+</style>
+
+<div class="container" style="padding-top:70px;">
+    <div class="row">
+
+
+        <div class="col-lg-6 col-lg-offset-3 col-md-6 col-md-offset-3">
+            <div class="alert-placeholder"></div>
+            <div class="panel panel-success animated fadeInRight">
+                <div class="panel-body">
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="text-center"><h3><b>Recuperar Contraseña</b></h3></div>
+                            @using (Html.BeginForm("Recover", "Login", FormMethod.Post, new { id = "recover-form", name = "recover-form", autocomplete = "off" }))
+                            {
+                                @Html.AntiForgeryToken()
+                                <div class="form-group">
+                                    <label for="email">Correo:</label>
+                                    @*@Html.TextBoxFor(model => model.email, new { @class = "form-control", @placeholder = "Correo Electrónico", autocomplete = "off", tabindex = "1" })*@
+                                    <input type="email" name="email" id="email" tabindex="1" class="form-control" placeholder="Email Address" value="" autocomplete="off" required="">
+                                </div>
+
+                                if (ViewBag.flag)
+                                {
+                                    <div class="row form-horizontal">
+                                        <div class="col-md-12">
+                                            <div id="divError" class="alert alert-success alert-dismissible">
+                                                <span>Se procedió a enviar las credenciales de su usuario a su Correo Electrónico</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                                else
+                                {
+                                    if (ViewBag.auth == "1")
+                                    {
+                                        <div class="row form-horizontal">
+                                            <div class="col-md-12">
+                                                <div id="divError" class="alert alert-warning alert-dismissible">
+                                                    <span>No hay usuarios activos asociados su Correo Electrónico</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    }
+
+                                }
+
+                                <div class="form-group">
+                                    <div class="row col-md-12" align="center">
+
+                                        <input type="submit" name="recover-submit" id="recover-submit" class="btn btn-primary" value="Enviar confirmación">
+                                        <a class="btn btn-default" href="/Login"><i class="glyphicon glyphicon-home"></i> Regresar</a>
+
+                                    </div>
+                                </div>
+
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+    </div>
+</div>
+
+<script src="@Url.Content("~/Content/Scripts/Base/js_Login.js")"></script>

@@ -1,0 +1,258 @@
+﻿@model PDGAC_Integrado.Models.V_EvaluacionRespuestaViewModel
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+    .main-container-reading {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        text-align: left;
+        margin-top: 20px;
+    }
+
+    .line-gold {
+        border: 1px solid gold;
+        border-radius: 8px;
+        position: relative;
+    }
+
+    .progress-container {
+        margin-bottom: 5px; /* Ajusta según necesites */
+        margin-top: 5px;
+    }
+
+    .hidden {
+        display: none !important;
+    }
+
+    legend {
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    .left-panel {
+        flex: 1;
+        min-width: 300px;
+    }
+
+    .right-panel {
+        flex: 1;
+        min-width: 300px;
+        align-content: center;
+    }
+
+    .title {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: #2979FF;
+        line-height: 1.5;
+        text-align: left;
+    }
+
+    .form-container {
+        flex-direction: column;
+      
+        display: grid;
+        grid-template-columns: repeat(2, 1fr); /* Dos columnas de igual tamaño */
+        gap: 20px;
+        padding: 20px;
+        border: 1px solid #d0e2f4;
+        border-radius: 3px;
+        box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+        background-color: white;
+    }
+
+        .form-container fieldset {
+            margin-bottom: 20px;
+            padding: 10px;
+        }
+
+    .label {
+    }
+
+    .selected-option {
+        font-weight: bold !important;
+        background-color: #cce5ff;
+        padding: 8px;
+        border-radius: 5px;
+    }
+</style>
+
+<script src="~/Content/Scripts/Base/PveCalificacionComling/js_ReadingComprehesion.js"></script>
+
+<main id="main-container-test" class="text-center test-container">
+    <div id="instruction-screen-test-header" class="container-fluid header-blue header-blue-container">
+        <div class="section-header">
+            <h4 id="section-title-left" class="section-title">@Model.EVALUACION.DESC_ESTRUCTURA_PREGUNTA</h4>
+            <h4 id="section-title-right" class="section-title">@Model.EVALUACION.DESC_ESTRUCTURA_PARTE - @Model.EVALUACION.DESC_ESTRUCTURA_SECCION</h4>
+        </div>
+    </div>
+
+    <div id="screen-test-reading" class="test-container-body">
+
+
+
+        @using (Html.BeginForm("SavePreguntaExamLng", "EvaluacionComling", FormMethod.Post, new { id = "frmInitExamenComlingPve" }))
+        {
+
+
+            @Html.AntiForgeryToken()
+
+            <input type="hidden" name="RESPUESTA.NRO_PREGUNTA" id="XNRO_PREGUNTA" value="@Model.EVALUACION.NRO_PREGUNTA " />
+            <input type="hidden" name="RESPUESTA.XID_EVALUACION_COMLING_PVE" id="XID_EVALUACION_COMLING_PVE" value="@Model.EVALUACION.XID_EVALUACION_COMLING_PVE" />
+            <input type="hidden" name="RESPUESTA.NRO_PARTE_PREGUNTA" id="NRO_PARTE_PREG" value="@Model.EVALUACION.List_Parte_Pregunta_Examen[0].NRO_PARTE_PREG" />
+
+            <div class="row">
+                <div class="col-md-12">
+                    <!-- Tabs - Pestañas de Preguntas -->
+                    <ul class="nav nav-tabs step-indicator">
+                        @{ int index = 0; }
+                        @foreach (var item in Model.EVALUACION.List_Parte_Pregunta_Examen)
+                        {
+                            <li role="presentation" class="@(index == 0 ? "active" : "")">
+                                <a href="#pregunta-@index" data-toggle="tab">
+                                    <span class="step-number">@(index + 1)</span>  Situación @item.NRO_PARTE_PREG
+                                </a>
+                            </li>
+                            index++;
+                        }
+
+
+                    </ul>
+                    <div class="tab-content well">
+                        @{ index = 0; }
+                        @foreach (var item in Model.EVALUACION.List_Parte_Pregunta_Examen)
+                        {
+                            <div role="tabpanel" class="tab-pane fade @(index == 0 ? "in active" : "")" id="pregunta-@index">
+
+
+                                <input type="hidden" name="TIEMPO_PREPARACION" value="@item.TIEMPO_PREPARACION" />
+                                <input type="hidden" name="TIEMPO_RESPUESTA" value="@item.TIEMPO_RESPUESTA" />
+                                <div class="row" style="margin-bottom: 10px;">
+                                    <div class="col-lg-6 text-left">
+                                        <label class="label label-info">
+                                            <i class="fa fa-clock-o"></i> Tiempo preparación: @item.TIEMPO_PREPARACION seg
+                                        </label>
+                                    </div>
+
+                                    <div class="col-lg-6 text-right">
+                                        <label class="label label-info" style="margin-left: 10px;">
+                                            <i class="fa fa-hourglass-half"></i> Tiempo respuesta: @item.TIEMPO_RESPUESTA seg
+                                        </label>
+                                    </div>
+
+                                </div>
+                                <div class="row">
+                                    <div class="col-xs-12 text-center">
+                                        <div class="main-container-reading">
+                                            <div class="left-panel">
+                                                <div class="line-gold situation-state-opinion">
+                                                    <img src="@Url.Action("DirectDownloadArchivoExamenPve", "PveFileServer", new { URL_ARCHIVO = item.URL_IMAGEN_1 })" alt="">
+                                                    <p>
+                                                        @item.PROBLEMATICA
+                                                    </p>
+                                                </div>
+                                            </div>
+
+                                            <div class="right-panel">
+                                                <label>RESPUESTA DEL EVALUADO</label>
+                                                <div id="screen-test-reading-form" class="form-container">
+                                                    <form>
+                                                        <fieldset class="pregunta">
+                                                            <legend>1. @item.PREGUNTA_1</legend>
+                                                            @foreach (var op in item.XML_OPCION_01.List_Opcion_Parte_Pregunta)
+                                                            {
+                                                                int selectedValue1 = 0;
+                                                                int.TryParse(item.RPTA_XML_1, out selectedValue1);
+
+                                                                <label style="font-weight:500;" class="@(op.ID_OPCION_PARTE_PREGUNTA == selectedValue1 ? "selected-option" : "")">
+                                                                    @Html.RadioButton("RESPUESTA.RPTA_XML_1", op.ID_OPCION_PARTE_PREGUNTA, op.ID_OPCION_PARTE_PREGUNTA == selectedValue1,
+                                                                    new { @disabled = "disabled" })
+                                                                    @op.DESCRIPCION
+                                                                </label><br />
+
+                                                            }
+                                                        </fieldset>
+                                                        <fieldset class="pregunta">
+                                                            <legend>2. @item.PREGUNTA_2</legend>
+                                                            @foreach (var op in item.XML_OPCION_02.List_Opcion_Parte_Pregunta)
+                                                            {
+                                                                int selectedValue2 = 0;
+                                                                int.TryParse(item.RPTA_XML_2, out selectedValue2);
+                                                                <label style="font-weight:500;" class="@(op.ID_OPCION_PARTE_PREGUNTA == selectedValue2 ? "selected-option" : "")">
+                                                                    @Html.RadioButton("RESPUESTA.RPTA_XML_2", op.ID_OPCION_PARTE_PREGUNTA, op.ID_OPCION_PARTE_PREGUNTA == selectedValue2,
+                                                                 new { @disabled = "disabled" })
+                                                                    @op.DESCRIPCION
+                                                                </label><br />
+                                                            }
+                                                        </fieldset>
+                                                        <fieldset class="pregunta">
+                                                            <legend>3. @item.PREGUNTA_3</legend>
+                                                            @foreach (var op in item.XML_OPCION_03.List_Opcion_Parte_Pregunta)
+                                                            {
+                                                                int selectedValue3 = 0;
+                                                                int.TryParse(item.RPTA_XML_3, out selectedValue3);
+                                                                <label style="font-weight:500;" class="@(op.ID_OPCION_PARTE_PREGUNTA == selectedValue3 ? "selected-option" : "")">
+
+                                                                    @Html.RadioButton("RESPUESTA.RPTA_XML_3", op.ID_OPCION_PARTE_PREGUNTA, op.ID_OPCION_PARTE_PREGUNTA == selectedValue3,
+                                                                    new { @disabled = "disabled" })
+                                                                    @op.DESCRIPCION
+                                                                </label><br />
+                                                            }
+                                                        </fieldset>
+                                                        <fieldset class="pregunta">
+                                                            <legend>4. @item.PREGUNTA_4</legend>
+                                                            @foreach (var op in item.XML_OPCION_04.List_Opcion_Parte_Pregunta)
+                                                            {
+                                                                int selectedValue4 = 0;
+                                                                int.TryParse(item.RPTA_XML_4, out selectedValue4);
+                                                                <label style="font-weight:500;" class="@(op.ID_OPCION_PARTE_PREGUNTA == selectedValue4 ? "selected-option" : "")">
+
+                                                                    @Html.RadioButton("RESPUESTA.RPTA_XML_4", op.ID_OPCION_PARTE_PREGUNTA, op.ID_OPCION_PARTE_PREGUNTA == selectedValue4,
+                                                                        new { @disabled = "disabled" })
+                                                                    @op.DESCRIPCION
+                                                                </label><br />
+                                                            }
+                                                        </fieldset>
+                                                    </form>
+
+                                                </div>
+
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+
+                            </div>
+                            index++;
+                        }
+                    </div>
+                </div>
+            </div>
+           
+
+            <div class="container-footer">
+                <div class="row">
+                    <!-- Botón a la izquierda -->
+                    <div class="col-xs-6 text-left">
+                        <button id="btnPreviousQuestion" class="btn btn-primary btn-lg" @(ViewBag.PrimeraPregunta == true ? "disabled" : "")>
+                            ANTERIOR
+                        </button>
+                    </div>
+                    <!-- Botón a la derecha -->
+                    <div class="col-xs-6 text-right">
+                        <button id="btnNextQuestion" class="btn btn-primary btn-lg">SIGUIENTE</button>
+                    </div>
+                </div>
+            </div>
+        }
+
+
+    </div>
+</main>
+
+

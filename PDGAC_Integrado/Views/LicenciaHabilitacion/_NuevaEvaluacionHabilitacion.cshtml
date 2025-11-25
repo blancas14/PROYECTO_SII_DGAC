@@ -1,0 +1,73 @@
+﻿@using Entidades;
+@model T_GENM_EVALUACION_HABILITACION
+
+@Html.HiddenFor(model => model.XID_HABILITACION_LIC)
+@Html.HiddenFor(model => model.XID_EVALUACION_HABILITACION)
+<input type="hidden" id="XFLG_PRORROGA" name="XFLG_PRORROGA">
+
+<script src="~/Content/Scripts/Base/LicenciaHabilitacion/js_NuevaEvaluacionHabilitacion.js"></script>
+
+<div class="modal-dialog">
+    <div class="modal-content">
+        <div class="modal-header modal-header-primary">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title">Registro de Evaluación</h4>
+        </div>
+        <div class="modal-body">
+            <form class="form-horizontal">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder">Datos Generales</legend>
+                    <div class="form-group">
+                        <label class="col-sm-4 control-label">Habilitación</label>
+                        <div class="col-md-8">
+                            <p class="form-control-static"> @Html.DisplayFor(model => model.TIPO_HABILITACION, new { }) </p>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.ID_TIPO_EVALUACION_LIC, new { @class = "col-md-4 col-xs- control-label asterisco" })
+                        <div class="col-md-8 col-xs-8">
+                            @Html.DropDownList("XID_TIPO_EVALUACION_LIC", new SelectList(ViewBag.listaTipoEvaluacion, "XID_TIPO_EVALUACION_LIC", "DESCRIPCION"), new { @class = "form-control", @data_width = "100%", @multiple = "multiple" })
+                        </div>
+                    </div>  
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.FECHA_PROX_EVALUACION, new { @class = "col-md-4 col-xs-4 control-label" })
+                        <div class="col-sm-8">
+                            @Html.TextBoxFor(model => model.FECHA_PROX_EVALUACION, new { @class = "form-control" })
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.FECHA_EXPEDICION, new { @class = "col-md-4 col-xs-4 control-label  asterisco" })
+                        <div class="col-sm-8">
+                            @Html.TextBoxFor(model => model.FECHA_EXPEDICION, new { @class = "form-control" })
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.FECHA_VENCIMIENTO, new { @class = "col-md-4 col-xs-4 control-label" })
+                        <div class="col-sm-8">
+                            @Html.TextBoxFor(model => model.FECHA_VENCIMIENTO, new { @class = "form-control" })
+                        </div>
+                    </div>
+                    
+                    <div class="form-group" id="Prorroga">
+                        @Html.LabelFor(model => model.FECHA_PRORROGA, new { @class = "col-md-4 col-xs-4 control-label" })
+                        <div class="col-sm-8">
+                            @Html.TextBoxFor(model => model.FECHA_PRORROGA, new { @class = "form-control" })
+                        </div>
+                    </div>
+                </fieldset>
+            </form>
+            <div class="col-sm-12 col-md-12">
+                <div id="divErrorEvaluacion" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaErrorEvaluacion"></ul>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button type="button" id="btnRegistrarEvaluacion" class="btn btn-primary btn-md">Aceptar</button>
+                <button type="button" class="btn btn-default btn-md" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>

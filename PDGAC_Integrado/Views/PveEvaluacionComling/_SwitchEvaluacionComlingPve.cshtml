@@ -1,0 +1,65 @@
+﻿@model PDGAC_Integrado.Models.V_SWITCH_EVALUACION_COMLING_PVE
+@{
+    var o_Genm_Evaluacion_Comling_Pve = (Entidades.T_GENM_EVALUACION_COMLING_PVE)ViewBag.ObjGenmEvaluacionComlingPve;
+}
+
+<script src="~/Content/Scripts/Base/PveEvaluacionComling/js_SwitchEvaluacionComlingPve.js" type="text/javascript"></script>
+
+@using (Html.BeginForm("frmSwitchEvaluacionComlingPve"))
+{
+    @Html.HiddenFor(m => m.XID_EVALUACION_COMLING_PVE, new { Value = o_Genm_Evaluacion_Comling_Pve.XID_EVALUACION_COMLING_PVE })
+    @Html.HiddenFor(m => m.FLG_ESTADO, new { Value = o_Genm_Evaluacion_Comling_Pve.FLG_ESTADO })
+
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header-danger" style="cursor:pointer;">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                <h4 class="modal-title">
+                    <strong>
+                        @if (o_Genm_Evaluacion_Comling_Pve.FLG_ESTADO)
+                        {
+                            <text>Would you like to cancel the test?</text>
+                        }
+                        else
+                        {
+                            <text>Would you like to restore the test?</text>
+                        }
+                    </strong>
+                </h4>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="COD_EVALUACION_COMLING">Test Code</label>
+                    <p class="form-control-static">@o_Genm_Evaluacion_Comling_Pve.COD_EVALUACION_COMLING</p>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="NOMBRE_COMPLETO">User</label>
+                            <p class="form-control-static">@o_Genm_Evaluacion_Comling_Pve.NOMBRE_COMPLETO</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="DESC_EXAMEN_COMLING_PVE">Test</label>
+                            <p class="form-control-static">@o_Genm_Evaluacion_Comling_Pve.DESC_EXAMEN_COMLING_PVE</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="MOTIVO" class="asterisco">Reason</label>
+                    @Html.TextAreaFor(m => m.MOTIVO, new { @class = "form-control", placeholder = "REASON", rows = "5", maxlength = "4000" })
+                </div>
+
+                <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaError"></ul>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="submit" class="btn btn-primary">Save</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+            </div>
+        </div>
+    </div>
+}

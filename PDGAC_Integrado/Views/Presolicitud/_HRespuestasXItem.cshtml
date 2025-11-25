@@ -1,0 +1,110 @@
+﻿@using Entidades;
+@model Entidades.T_GEND_HDESIGNACION_RESPUESTA
+
+<script src="~/Content/Scripts/Base/Presolicitud/js_Hrespuesta.js"></script>
+
+@Html.HiddenFor(model => model.XID_DESIGNACION_REUNION, new { @id = "XID_DESIGNACION_REUNION" })
+@Html.HiddenFor(model => model.XID_CERTIF_REUNIONES, new { @id = "XID_CERTIF_REUNIONES" })
+@Html.HiddenFor(model => model.XID_ORDEN, new { id = "XID_ORDEN" })
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="Prueba13">
+                <strong>
+                    Historial de Revisiones
+                </strong>
+            </h4>
+        </div>
+
+        <div class="modal-body">
+            <form class="form-horizontal">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder"><strong>Datos Básicos:</strong></legend>
+                    <div class="row">
+
+                        <div class="col-md-12">
+                            <label class="control-label col-md-2">RUC:</label>
+                            <div class="col-md-10">
+                                <p class="form-control-static">@Model.RUC</p>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <label class="control-label col-md-2">RAZON SOCIAL:</label>
+                            <div class="col-md-10">
+                                <p class="form-control-static">@Model.RAZON_SOCIAL</p>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <label class="control-label col-md-2">PROCESO:</label>
+                            <div class="col-md-10">
+                                <p class="form-control-static">@Model.DESC_PROCESO</p>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <label class="control-label col-md-2">FASE:</label>
+                            <div class="col-md-10">
+                                <p class="form-control-static">@Model.ORDEN_FASE</p>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+                @if (Model.l_Autocomplete.Count > 0)
+                {
+                    <input type="hidden" id="txtContVersion" value="@Model.l_Autocomplete.Count">
+                    <div class="row">
+                        <div class="col-md-6" align="left">
+                            <button type="button" class="btn btn-sm btn-primary" id="btnAdjuntarFile"
+                                    data-url="@Url.Action("AdjuntarHFile", "Presolicitud", new { })">
+                                <span class="glyphicon glyphicon-folder-close"></span>&nbsp;&nbsp;Archivos Adjuntos
+                            </button>
+                        </div>
+                        <div class="col-md-6" align="right">
+                            <label class="col-md-4 control-label">Historial Revisión:</label>
+                            <div class="col-md-8">
+                                <select id="cmbRevisiones" class="Kendokombo">
+                                    @foreach (var item in Model.l_Autocomplete)
+                                    {
+                                        <option value="@item.value">@item.label</option>
+                                    }
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row" style="padding-top:10px;">
+                        <div class="col-md-12">
+                            <div id="GridhVersions">
+                            </div>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <div class="row" align="center">
+                        <div class="col-md-12">
+                            <h5>La <strong>designación</strong> actualmente no cuenta con ninguna revision :) </h5>
+                        </div>
+
+                    </div>
+
+                }
+
+
+            </form>
+
+            <div class="col-sm-12 col-md-12">
+                <div id="divErrorHRevisiones" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaErrorHRevisiones"></ul>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button type="button" class="btn btn-default btn-sm" data-dismiss="modal">Salir</button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,344 @@
+﻿@using Entidades.Helpers;
+@using Entidades
+@model T_GENM_DISCREPANCIA
+
+@{
+    var displaypanel = "";
+}
+
+@if(Model.FLG_HABILITA_DISCREPANCIA){
+    displaypanel = "";
+}
+else
+{
+    displaypanel = "display:none;";
+}
+
+<div class="panel panel-primary" id="panelVerDiscrepancia" style="@displaypanel">
+    <div class="panel-heading">
+        <h3 class="panel-title"><i class="fa fa-bars"></i> <span id="panelDiscrep">Registrar Discrepancia</span></h3>
+    </div>
+    @Html.HiddenFor(model => model.XDISCREPANCIA)
+    @Html.HiddenFor(model => model.FLG_OFICIO_GENERADO)
+    @Html.HiddenFor(model => model.ID_CONTENIDO_LISTA_DSA, new { @id = "ID_CONTENIDO_LISTA_DIS" })
+    @Html.HiddenFor(model => model.XID_INSPECCION_LISTA_DSA, new { @id = "XID_INSPECCION_LISTA_DIS" })
+    <div class="panel-body">
+        <div class="form-horizontal">
+            <div class="row">
+                <div class="col-sm-4 col-md-4">
+                    <div class="form-group">
+                        <label class="col-md-4 col-sm-4 control-label">Fecha Vencimiento:</label>
+                        <div class="col-sm-8 col-md-8">
+                            @Html.TextBoxFor(model => model.FECHA_VENCIMIENTO, new { @class = "form-control", @style = "width:100%", @autocomplete = "off" })
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-4 col-md-4">
+                    <div class="form-group">
+                        <label class="col-md-4 col-sm-4 control-label">Nivel Gravedad:</label>
+                        <div class="col-sm-8 col-md-8">
+                            @Html.DropDownListFor(model => model.XDISCREP_CRI_COORDI_DS, new SelectList(Model.l_T_MAE_DISCREP_CRITICIDAD_DS, "XDISCREP_CRITICIDAD_DS", "DESCRIPCION"), "", new { @class = "form-control" })
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-4 col-md-4">
+                    <div class="form-group">
+                        <label class="col-md-4 col-sm-4 control-label">Tipo Sustento:</label>
+                        <div class="col-sm-8 col-md-8">
+                            @Html.DropDownListFor(model => model.XTIPO_SUSTENTO, new SelectList(Model.l_T_MAE_TIPO_SUSTENTO, "XID_TIPO_SUSTENTO", "DESCRIPCION"), new { @class = "form-control" })
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-sm-12 col-md-12">
+                    <div class="form-group">
+                        <div class="col-sm-12 col-md-12">
+                            @Html.TextBoxFor(model => model.DOCUMENTO_SUSTENTO, new { @class = "form-control ", @placeholder = "Ingrese Documento de Sustento", @data_toggle = "tooltip", @data_placement = "top", @title = "SUSTENTO LEGAL: RAP XX.XX", @style = "text-transform: none;", @maxlength = "1999", @autocomplete = "off" })
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-sm-12 col-md-12">
+                    <div class="form-group">
+                        <div class="col-sm-12 col-md-12">
+                            @Html.TextAreaFor(model => model.OBSERVACION_DISC, new { @class = "form-control", @placeholder = "Describa brevemente la discrepancia", @maxlength = "3985", @rows = "6", @style = "text-transform: none;", @autocomplete = "off" })
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+
+                <div class="col-sm-6 col-md-6" align="left">
+                    <div id="btnOnDiscrepancia">
+                        @*<button type="button" id="btnAddDiscrepancia" class="btn btn-primary">
+                                <span class="glyphicon glyphicon-floppy-save"></span>&nbsp;Guardar Discrepancia
+                            </button>*@
+                        <button type="button" id="btnModifyDiscrepancia" class="btn btn-primary">
+                            <span class="glyphicon glyphicon-edit"></span>&nbsp;Ver Discrepancia
+                        </button>
+                        <button type="button" id="btnSubirDiscrepancia" class="btn btn-primary">
+                            <span class="glyphicon glyphicon-upload"></span>&nbsp;Subir Archivos
+                        </button>
+                    </div>
+                    <div id="btnOffDiscrepancia">
+                        @*<button type="button" id="btnUpdateDiscrepancia" class="btn btn-primary">
+                            <span class="glyphicon glyphicon-saved"></span>&nbsp;Guardar Cambios
+                        </button>*@
+                        <button type="button" id="btnCancelarDiscrepancia" class="btn btn-primary">
+                            <span class="glyphicon glyphicon-ban-circle"></span>&nbsp;Cancelar Cambios
+                        </button>
+                    </div>
+
+                    <!--
+                    <div id="btnVerDiscrepancia">
+                        <button type="button" id="btnModifyDiscrepancia" class="btn btn-primary">
+                            <span class="glyphicon glyphicon-edit"></span>&nbsp;Ver Discrepancia
+                        </button>
+                    </div>
+                    -->
+
+                </div>
+
+                <div class="col-sm-6 col-md-6" align="right" id="btnLevExtension" style="display:none;">
+                    <button type="button" id="btnLevantar" class="btn btn-info">
+                        <span class="glyphicon glyphicon-pencil"></span>&nbsp;Registrar Levantamiento
+                    </button>
+
+                    <button type="button" id="btnExtension" class="btn btn-info">
+                        <span class="glyphicon glyphicon-pencil"></span>&nbsp;Registrar Extension
+                    </button>
+                </div>
+
+
+
+            </div>
+
+        </div>
+        <br>
+        <div class="form-horizontal">
+            <div class="row">
+                <div class="col-sm-12 col-md-12">
+                    <div id="divErrorDiscrepancia" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaErrorDiscrepancia"></ul>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12 col-md-12">
+                    <div id="divValidaDiscrepancia" class="alert alert-warning alert-dismissible" style="display: none">
+                        <ul id="ulListaValidaDiscrepancia"></ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-sm-12 col-md-12">
+                    <div id="gridDiscrepancia">
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+
+
+    </div>
+
+
+</div>
+
+
+
+
+<div class="panel panel-info" id="panelLevantamiento" style="display:none;">
+    <div class="panel-heading">
+        <h3 class="panel-title">Registrar Levantamiento</h3>
+    </div>
+    <div class="alert alert-success numLevdiscrepancia" role="alert"></div>
+    <div class="panel-body">
+        <div class="form-horizontal">
+            <div class="row">
+                <div class="col-sm-4 col-md-4">
+                    <div class="form-group">
+                        <label class="col-md-4 col-sm-4 control-label asterisco">Tipo Documento:</label>
+                        <div class="col-sm-8 col-md-8">
+                            @Html.DropDownListFor(model => model.o_T_GENM_DOC_DISCREP.XID_TIPO_DOCUMENTO_DS, new SelectList(Model.o_T_GENM_DOC_DISCREP.T_MAE_TIPO_DOCUMENTO_DS, "XID_TIPO_DOCUMENTO_DS", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control", @id = "XID_TIPO_DOCUMENTO_DS" })
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-4 col-md-4">
+                    <div class="form-group">
+                        <label class="col-md-4 col-sm-4 control-label asterisco">Nro:</label>
+                        <div class="col-sm-8 col-md-8">
+                            @Html.TextBoxFor(model => model.o_T_GENM_DOC_DISCREP.XNRO_DOC, new { @class = "form-control", placeholder = "Ingrese Nro", @maxlength = "50", @minlength = "3", data_valid = "", @id = "XNRO_DOC", @autocomplete = "off" })
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-4 col-md-4">
+                    <div class="form-group">
+                        <label class="col-md-4 col-sm-4 control-label asterisco">Fecha Levantamiento:</label>
+                        <div class="col-sm-8 col-md-8">
+                            @Html.TextBoxFor(model => model.o_T_GENM_DOC_DISCREP.FEC_DOCUMENTO, new { @class = "form-control", @style = "width:100%", @id = "FEC_DOCUMENTO", @autocomplete = "off" })
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-sm-12 col-md-12" align="right">
+                    <button type="button" id="btnRegistrarLevantamiento" class="btn btn-info">
+                        <span class="glyphicon glyphicon-floppy-save"></span>&nbsp;Guardar Levantamiento
+                    </button>
+                    <button type="button" id="btnCancelarLevantamiento" class="btn btn-primary">
+                        <span class="glyphicon glyphicon-ban-circle"></span>&nbsp;Cancelar
+                    </button>
+                </div>
+
+            </div>
+
+            <div class="row">
+                <div class="col-sm-12 col-md-12">
+                    <div id="divErrorLevantamiento" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaLevantamiento"></ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+
+
+    </div>
+
+</div>
+
+<div class="panel panel-info" id="panelExtension" style="display:none;">
+    <div class="panel-heading">
+        <h3 class="panel-title">Registrar Extensión</h3>
+    </div>
+    <div class="alert alert-success numExtdiscrepancia" role="alert"></div>
+    <div class="panel-body">
+        <div class="form-horizontal">
+            <div class="row">
+               
+                <div class="col-sm-4 col-md-4">
+                    <div class="form-group">
+                        <label class="col-md-4 col-sm-4 control-label asterisco">Nro:</label>
+                        <div class="col-sm-4 col-md-4">
+                            @Html.TextBoxFor(model => model.o_T_GENM_DOC_DISCREP.XNRO_DOC, new { @class = "form-control", placeholder = "Ingrese Nro", @maxlength = "50", @minlength = "3", data_valid = "", @id = "XNRO_DOC_EXT", @autocomplete = "off" })
+                        </div>
+                        <div class="col-sm-4 col-md-4">
+                            @Html.TextBoxFor(model => model.o_T_GENM_DOC_DISCREP.DESCRIPCION, new { @class = "form-control", placeholder = "Ingrese Sigla", @maxlength = "50", @minlength = "3", data_valid = "num_car", @id = "DESCRIPCION_EXTENSION", @autocomplete = "off" })
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-4 col-md-4">
+                    <div class="form-group">
+                        <label class="col-md-4 col-sm-4 control-label asterisco">Fecha Doc:</label>
+                        <div class="col-sm-8 col-md-8">
+                            @Html.TextBoxFor(model => model.o_T_GENM_DOC_DISCREP.FEC_DOCUMENTO, new { @class = "form-control", @style = "width:100%", @id = "FEC_DOCUMENTO_EXT", @autocomplete = "off" })
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-4 col-md-4">
+                    <div class="form-group">
+                        <label class="col-md-4 col-sm-4 control-label asterisco">Fecha Extensión:</label>
+                        <div class="col-sm-8 col-md-8">
+                            @Html.TextBoxFor(model => model.o_T_GENM_DOC_DISCREP.FEC_EXTENSION, new { @class = "form-control", @style = "width:100%", @id = "FEC_EXTENSION", @autocomplete = "off" })
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-sm-12 col-md-12" align="right">
+                    <button type="button" id="btnRegistrarExtension" class="btn btn-info">
+                        <span class="glyphicon glyphicon-floppy-save"></span>&nbsp;Guardar Extensión
+                    </button>
+                    <button type="button" id="btnCancelarExtension" class="btn btn-primary">
+                        <span class="glyphicon glyphicon-ban-circle"></span>&nbsp;Cancelar
+                    </button>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-sm-12 col-md-12">
+                    <div id="divErrorExtension" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaExtension"></ul>
+                    </div>
+                </div>
+            </div>  
+
+        </div>
+
+
+
+    </div>
+
+
+</div>
+
+
+<div class="panel panel-primary" id="panelListaDiscrepancia" style="display:none;">        
+    <div class="panel-heading">
+        <h3 class="panel-title"><i class="fa fa-bars"></i> <span id="panelDiscrep">Registrar Discrepancia</span></h3>
+    </div>
+    <div class="panel-body">
+        <div class="form-horizontal">
+
+            <div id="gridDataLista" class="table-responsive">
+                <table class='table table-striped table-bordered table-hover table-condensed' id='tblListaVerificacion'>
+                    <tr>
+                        <th style='display: none;'>XID_COMPONENTE</th>
+                        <th style='text-align: center;'>Item</th>
+                        <th style='display: none; text-align: center;'>IdContenedor</th>
+                        <th style='display: none; text-align: center;'>IdRap</th>       
+                        <th style='text-align: center; min-width: 180px;'>Sustento</th>
+                        <th style='text-align: center; min-width: 180px;'>Pregunta del Requisito</th>
+                        <th style='display: none; text-align: center;'>Rap</th>
+                        <th style='text-align: center; min-width: 350px;'>Detalle</th>
+                        <th style='text-align: center; min-width: 250px;'>Discrepancia</th>
+                        <th style='text-align: center;'>Criticidad</th>
+                        <th style='text-align: center; min-width: 150px;'>Fecha Vencimiento</th>
+                        <th style='text-align: center;'>Adjuntar Archivo</th>
+                    </tr>
+
+                </table>
+            </div>
+
+        </div>
+
+        <div class="row">
+            <div class="col-sm-12 col-md-12">
+                <div id="divErrorRegDiscrepancia" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaRegDiscrepancia"></ul>
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+
+
+
+    

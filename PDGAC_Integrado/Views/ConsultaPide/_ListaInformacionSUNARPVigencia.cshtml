@@ -1,0 +1,128 @@
+﻿@using Entidades;
+@using Entidades.Helpers;
+@model Entidades.BEListaAsientos.PoderAsiento
+
+<div class="row">
+
+    <div class="col-md-12 ">
+
+        @if (ViewBag.valido)
+        {
+            <div class="row ">
+
+                @if (Model != null)
+                {
+                        
+                        if (Model.l_Asiento!=null)
+                        {
+                            <div class="col-md-12">
+                                <h4>CONSULTA DE ASIENTOS</h4>
+
+                                @foreach (var item_Asiento in Model.l_Asiento)
+                                {
+                                    string DataAsiento = "";
+                                    var cont_pag = item_Asiento.l_NumeroPaginas.Count();
+                                    <table class="table table-bordered table-hover" style="max-width:500px;padding-bottom:10px;">
+                                        <tr>
+                                            <td rowspan="@cont_pag.ToString()">
+                                                <p>
+                                                    <strong>Tipo :</strong>@item_Asiento.tipo<br>
+                                                    <strong>Páginas :</strong> @item_Asiento.numPag
+                                                </p>
+                                            </td>
+                                            @{
+                                                 DataAsiento = Model.transaccion.ToString() + "|" + item_Asiento.IdImg.ToString() + "|" + item_Asiento.tipo.ToString() + "|" + item_Asiento.numPag.ToString() + "|" + item_Asiento.l_NumeroPaginas.First().nroPagRef.ToString() + "|" + item_Asiento.l_NumeroPaginas.First().pagina.ToString();
+                                            }
+                                            <td><strong><a href="#" onClick="ViewAsiento('@DataAsiento');" title="VER ASIENTO"><span class="fa fa-file-pdf-o"></span>&nbsp;Pag. @item_Asiento.l_NumeroPaginas.First().pagina.ToString()</a></strong></td>
+                                        </tr>
+
+                                        @{
+                                            if (item_Asiento.l_NumeroPaginas.Count() > 1)
+                                            {
+                                                int pagina = 1;
+
+                                                foreach (var item_Pagina in @item_Asiento.l_NumeroPaginas)
+                                                {
+                                                    if (pagina > 1)
+                                                    {
+
+                                                        DataAsiento = Model.transaccion.ToString() + "|" + item_Asiento.IdImg.ToString() + "|" + item_Asiento.tipo.ToString() + "|" + item_Asiento.numPag.ToString() + "|" + item_Pagina.nroPagRef.ToString() + "|" + item_Pagina.pagina.ToString();
+                                                        
+                                                        <tr>
+                                                            <td><strong><a href="#" onclick="ViewAsiento('@DataAsiento');" title="VER ASIENTO"><span class="fa fa-file-pdf-o"></span>&nbsp;Pag. @item_Pagina.pagina.ToString()</a></strong></td>
+                                                        </tr>
+                                                    }
+                                                    pagina++;
+                                                }
+                                            }
+                                        }
+
+                                    </table>
+                                }
+                            </div>
+                        }
+                        if (Model.l_Ficha!=null)
+                        {
+                             <div class="col-md-12">
+                                <h4>CONSULTA DE FOLIOS</h4>
+                                 @foreach (var item_Ficha in Model.l_Ficha)
+                                 {
+                                     var cont_pag_Fichas = item_Ficha.l_NumeroPaginas.Count();
+                                    <table class="table table-bordered table-hover" style="max-width:500px;padding-bottom:10px;">
+                                        <tr>
+                                            <td rowspan="@cont_pag_Fichas.ToString()">
+                                                <p>
+                                                    <strong>Tipo :</strong>@item_Ficha.tipo<br>
+                                                    <strong>Páginas :</strong> @item_Ficha.numPag
+                                                </p>
+                                            </td>
+                                            <td><strong><a href="#"><span class="fa fa-file-pdf-o"></span>&nbsp;Pag. @item_Ficha.l_NumeroPaginas.First().pagina.ToString()</a></strong></td>
+                                        </tr>
+
+                                        @{
+                                     if (item_Ficha.l_NumeroPaginas.Count() > 1)
+                                     {
+                                         int pagina_Ficha = 1;
+
+                                         foreach (var item_Pagina in @item_Ficha.l_NumeroPaginas)
+                                         {
+                                             if (pagina_Ficha > 1)
+                                             {
+                                                <tr>
+                                                    <td><strong><a href="#"><span class="fa fa-file-pdf-o"></span>&nbsp;Pag. @item_Pagina.pagina.ToString()</a></strong></td>
+                                                </tr>
+                                             }
+                                             pagina_Ficha++;
+                                         }
+                                     }
+                                        }
+
+                                    </table>
+                                 }
+                             </div>
+                        }
+
+                }
+                else
+                {
+                    <div class="col-md-12">
+                        <div class="alert alert-info">
+                            <p class="text-justify">No se encontraron registros.</p>
+                        </div>
+                    </div>
+                }
+
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-info">
+                <p class="text-justify">@ViewBag.errores</p>
+            </div>
+        }
+
+
+
+
+    </div>
+</div>

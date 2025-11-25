@@ -1,0 +1,160 @@
+﻿@using Entidades
+@model T_GEND_EVAL_FORMATO_PER
+
+@Html.HiddenFor(model => model.o_T_GENM_EVALUACION_PER.ID_COORDINACION_TECNICA_RRHH, new { @class = "form-control", @disabled = "disabled", @id = "ID_COORDINACION_TECNICA_RRHH" })
+@Html.HiddenFor(model => model.o_T_GENM_EVALUACION_PER.ID_DIRECCION_MTC_RRHH, new { @class = "form-control", @disabled = "disabled", @id = "ID_DIRECCION_MTC_RRHH" })
+@Html.HiddenFor(model => model.XID_SUPERVISADO, new { @class = "form-control", @disabled = "disabled", @id = "XID_SUPERVISADO" })
+
+<div class="panel panel-info boxes">
+    <div class="panel-heading">
+        <b><i class="fa fa-address-card-o"></i> II. Calificación de los factores de valoración <font color="red"> &nbsp;&nbsp;(* Es un dato obligatorio) </font> </b>
+    </div>
+    <div class="panel-body">
+        <div class="form-horizontal">
+            @{
+                string _check = "";
+                string _bloquear = "";
+            }
+            <div class="row fuente">
+                <div class="col-sm-12 col-md-12">
+                    <div class="table-responsive">
+                        <table class="table table-striped table-bordered table-hover table-condensed" id="tblContenido">
+                            <tbody>
+                                <tr>
+                                    <th style="text-align:center;" colspan="2">Calificación de los factores de valoración</th>
+                                </tr>
+                                <tr>
+                                    <th style="text-align:center;">Factor</th>
+                                    <th style="text-align:center;width: 500px;">Descripción</th>
+                                </tr>
+                                @foreach (var item in Model.l_T_MAE_FORMATO_PER.Where(p => p.ID_TIPO_FORMATO == 1 && p.ID_FORMATO_ORIGEN != 0).ToList())
+                                {
+                                    <tr>
+                                        <td><b>@item.NOMBRE_FACTOR</b>
+                                            @Html.Raw("<br>")
+                                            @item.DESCRIPCION
+                                        </td>
+                                        <td>
+                                            @foreach (var contenido in Model.l_T_MAE_CALIFICACION_PER.Where(p => p.ID_FORMATO_PER == item.ID_FORMATO_PER).ToList())
+                                            {
+                                                
+                                                _check = contenido.ID_CALIFICACION_PER == item.ID_CALIFICACION_PER ? "checked" : "";
+                                                _bloquear = contenido.FLG_VALOR ? " disabled " : " ";
+                                                <div class="radio">
+                                                    <label>
+                                                        <input type="radio" class="miradiocalifica" name="options_@contenido.ID_FORMATO_PER" id="options_@contenido.ID_CALIFICACION_PER" value="@contenido.ID_CALIFICACION_PER" @_bloquear data-identificador="@item.ID_FORMATO_PER" @_check>
+                                                        @contenido.DESCRIPCION
+                                                    </label>
+                                                </div>
+                                            }
+                                        </td>
+                                        <td style='display:none;'>
+                                            <input type="text" class="cssFormato" id="FORMATO_@item.ID_FORMATO_PER" data-formato="@item.ID_FORMATO_PER" value="@item.ID_CALIFICACION_PER" />
+                                        </td>
+                                    </tr>
+                                }
+
+
+                            </tbody>
+                        </table>
+                        @if (!Model.o_T_GENM_EVALUACION_PER.FLG_VISTA)
+                        {
+                            <table class="table table-striped table-bordered table-hover table-condensed" id="tblContenido">
+                                <tbody>
+                                    <tr>
+                                        <th style="text-align:center;" colspan="3">Supervisión a realizar por la Dirección General y Dirección de Linea al personal supervisor</th>
+                                    </tr>
+                                    @foreach (var item in Model.l_T_MAE_FORMATO_PER.Where(p => p.ID_TIPO_FORMATO == 2 && p.ID_FORMATO_ORIGEN != 0).ToList())
+                                    {
+                                        <tr>
+                                            <td>
+                                                <b>@item.NOMBRE_FACTOR</b>
+                                                @Html.Raw("<br>")
+                                                @item.DESCRIPCION
+                                            </td>
+                                            <td style="width: 500px;">
+                                                @foreach (var contenido in Model.l_T_MAE_CALIFICACION_PER.Where(p => p.ID_FORMATO_PER == item.ID_FORMATO_PER).ToList())
+                                                {
+                                                    _check = contenido.ID_CALIFICACION_PER == item.ID_CALIFICACION_PER ? "checked" : "";
+                                                    _bloquear = contenido.FLG_VALOR ? " disabled " : " ";
+                                                    <div class="radio">
+                                                        <label>
+                                                            <input type="radio" class="miradiocalifica" name="options_@contenido.ID_FORMATO_PER" id="options_@contenido.ID_CALIFICACION_PER" value="@contenido.ID_CALIFICACION_PER" @_bloquear data-identificador="@item.ID_FORMATO_PER" @_check>
+                                                            @contenido.DESCRIPCION
+                                                        </label>
+                                                    </div>
+                                                }
+                                            </td>
+                                            <td style='display:none;'>
+                                                <input type="text" class="cssFormato" id="FORMATO_@item.ID_FORMATO_PER" data-formato="@item.ID_FORMATO_PER" value="@item.ID_CALIFICACION_PER" />
+                                            </td>
+                                        </tr>
+                                    }
+
+
+                                </tbody>
+                            </table>
+                        }
+                        
+                    
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="panel panel-info boxes">
+    <div class="panel-heading">
+        <b><i class="fa fa-address-card-o"></i> III. Resumen  <font color="red"> &nbsp;&nbsp;(* Es un dato obligatorio) </font> </b>
+    </div>
+    <div class="panel-body">
+        <div class="form-horizontal">
+            @{
+                string _bloquearR = "";
+                _bloquearR = Model.o_T_GENM_EVALUACION_PER.FLG_REGISTRO ? "disabled" : "";
+            }
+            
+            <div class="row fuente">
+                <div class="col-sm-12">
+                    <div class="form-group">
+                        <div class="col-sm-12">
+                            <textarea id="RESUMEN" name="RESUMEN" rows="2" class="form-control fuente" style="width:100%; text-transform: none;" placeholder="Ingrese una observación" autocomplete="off" @_bloquearR>@(Model.o_T_GENM_EVALUACION_PER.RESUMEN)</textarea>
+                            <span id="charsResumen"></span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="panel panel-info boxes">
+    <div class="panel-heading">
+        <b><i class="fa fa-address-card-o"></i> IV. Acciones <font color="red"> &nbsp;&nbsp;(* Es un dato obligatorio) </font> </b>
+    </div>
+    <div class="panel-body">
+        <div class="form-horizontal">
+            @{
+                string _bloquearA = "";
+                _bloquearA = Model.o_T_GENM_EVALUACION_PER.FLG_REGISTRO ? "disabled" : "";
+            }
+            <div class="row fuente">
+                <div class="col-sm-12">
+                    <div class="form-group">
+                        <div class="col-sm-12">
+                            <textarea id="ACCIONES" name="ACCIONES" rows="2" class="form-control fuente" style="width:100%; text-transform: none;" placeholder="Ingrese una observación" autocomplete="off" @_bloquearA >@(Model.o_T_GENM_EVALUACION_PER.ACCIONES)</textarea>
+                            <span id="charsAccion"></span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>

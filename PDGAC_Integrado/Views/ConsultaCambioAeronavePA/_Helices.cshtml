@@ -1,0 +1,135 @@
+﻿@using Entidades;
+@model Entidades.T_GENM_CAMBIO_HELICE_PA
+
+<script src="~/Content/Scripts/Base/ConsultaCambioAeronavePA/js_Helices.js"></script>
+
+@Html.HiddenFor(model => model.ID_CAMBIO_HELICE_PA, new { id = "ID_CAMBIO_HELICE_PA" })
+@Html.HiddenFor(model => model.ID_USUARIO_REG)
+@Html.HiddenFor(model => model.ID_USUARIO_ACT)
+@Html.HiddenFor(model => model.FEC_ACT)
+@Html.HiddenFor(model => model.FEC_REG)
+@Html.HiddenFor(model => model.XCAMBIOHELICEPA, new { id = "XCAMBIOHELICEPA" })
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content" id="modalRegHelice">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" id="closeDatosHelices" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="Prueba13">
+                <strong>
+                    @if (Model.XCAMBIOHELICEPA.Trim().Equals(string.Empty))
+                    { <text>Nuevo Cambio de Hélice</text> }
+                    else
+                    { <text>Datos del Cambio de Hélice</text> }
+                </strong>
+            </h4>
+        </div>
+
+        <div class="modal-body">
+            <fieldset class="dhhBorder">
+                <br>
+            <div class="row">
+                <form id="frmRegHelice">
+                    <input type="hidden" id="XMOTOR_AERONAVE_PA" value="" />
+                    <input type="hidden" id="hdActionPropietario" value="" />
+                   
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+                            <div class="col-sm-12 col-md-12">
+                                <div class="form-group">
+                                    <label class="col-xs-5 control-label" for="MATRICULA">Nº Matrícula:</label>
+                                    <div class="col-xs-4">                                        
+                                        @Html.TextBox("txtHisHelMatricula", ViewData["XMATRICULA_"], new { @class = "form-control", data_valid = "num_car_gui" })
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="ANTSERIE">Serie Anterior:</label>
+                                    <div class="col-xs-8">
+                                        @Html.TextBoxFor(model => model.NUMERO_SERIE_ANTERIOR, new { @class = "form-control", @Value = ViewBag.HeliceAnterior })
+                                        @*Html.TextBox("txtHisAntHelice", ViewData["XNUMERO_SERIE_ANT"], new { @class = "form-control", data_valid = "" })*@
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label asterisco" for="ACTSERIE">Nueva Serie:</label>
+                                    <div class="col-xs-8">
+                                        @Html.TextBoxFor(model => model.NUMERO_SERIE_NUEVO, new { @class = "form-control", placeholder = "Ingrese el Nro Titulo", @maxlength = "100", @minlength = "3" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="DOCUMENTO">Nº Documento:</label>
+                                    <div class="col-xs-8">
+                                        @Html.TextBoxFor(model => model.DOCUMENTO_CAMBIO, new { @class = "form-control", placeholder = "Ingrese el Dictamen", @maxlength = "100", @minlength = "3" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label asterisco" for="FECHDOCU">Fecha Documento:</label>
+                                    <div class="col-xs-8">
+                                        @Html.TextBoxFor(model => model.FECHA_DOCUMENTO, "{0:dd/MM/yyyy}", new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label asterisco" for="DOCUMENTO">Fecha Cambio Hélice:</label>
+                                    <div class="col-xs-8">
+                                        @Html.TextBoxFor(model => model.FECHA_CAMBIO_HELICE, "{0:dd/MM/yyyy}", new { @class = "form-control" })                                        
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="FECHDOCU">Observación:</label>
+                                    <div class="col-xs-8">
+                                        @Html.TextBoxFor(model => model.OBSERVACION, new { @class = "form-control", placeholder = "Ingrese el Dictamen", @maxlength = "100", @minlength = "3", data_valid = "" })
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    
+
+
+                    <div class="col-sm-12 col-md-12">
+                        <div id="divErrorHelice" class="alert alert-warning alert-dismissible" style="display: none">
+                            <strong>No se puede grabar</strong>
+                            <ul id="ulListaErrorHelice"></ul>
+                        </div>
+                    </div>
+                </form>
+            </div>
+                </fieldset>
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button type="button" class="btn btn-primary btn-sm" id="btnRegistrarRegHelice">Guardar</button>
+                <button type="button" class="btn btn-default btn-sm" id="btnCancelarDatosHelices">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>

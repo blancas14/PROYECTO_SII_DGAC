@@ -1,0 +1,102 @@
+﻿@using Entidades;
+@model Entidades.T_MAE_TIPO_CLASE
+
+<script src="~/Content/Scripts/Base/TipoClase/js_EditarTipoClase.js"></script>
+
+@Html.HiddenFor(model => model.ID_TIPO_CLASE, new { id = "ID_TIPO_CLASE" })
+@Html.HiddenFor(model => model.ID_USUARIO_REG)
+@Html.HiddenFor(model => model.ID_USUARIO_ACT)
+@Html.HiddenFor(model => model.FEC_ACT)
+@Html.HiddenFor(model => model.FEC_REG)
+@Html.HiddenFor(model => model.XID_TIPO_CLASE, new { id = "XID_TIPO_CLASE" })
+
+<div class="modal-dialog">
+    <div class="modal-content">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="Prueba13">
+                <strong>
+                    @if (Model.XID_TIPO_CLASE.Trim().Equals(string.Empty))
+                    { <text>Nuevo tipo de clase</text> }
+                    else
+                    { <text>Editar tipo de clase</text> }
+                </strong>
+            </h4>
+        </div>
+
+        <div class="modal-body">
+            <form class="form-horizontal">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder"><strong>Datos Generales:</strong></legend>
+                    @if (Model.XID_TIPO_CLASE.Trim().Equals(string.Empty))
+                    {
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.DESCRIPCION, new { @class = "col-md-3 col-xs-3 control-label asterisco" })
+                            <div class="col-md-9 col-xs-9">
+                                @Html.TextBoxFor(model => model.DESCRIPCION, new { @class = "form-control", placeholder = "Ingrese la descripción", @maxlength = "100", @minlength = "3", data_valid = "num_car" })
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
+                        if (Model.FLG_EDITAR == true)
+                        {
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.DESCRIPCION, new { @class = "col-md-3 col-xs-3 control-label asterisco" })
+                                <div class="col-md-9 col-xs-9">
+                                    @Html.TextBoxFor(model => model.DESCRIPCION, new { @class = "form-control", placeholder = "Ingrese la descripción", @maxlength = "100", @minlength = "3", data_valid = "num_car" })
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.FLG_ESTADO, new { @class = "col-md-3 col-xs-3 control-label" })
+                                <div class="col-md-9 col-xs-9">
+                                    @Html.CheckBoxFor(model => model.FLG_ESTADO)
+                                </div>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="form-group">
+                                <label class="col-sm-3 control-label">Descripción</label>
+                                <div class="col-md-9">
+                                    <p class="form-control-static"> @Html.DisplayFor(model => model.DESCRIPCION, new { }) </p>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="col-sm-3 control-label">Estado</label>
+                                <div class="col-md-9">
+                                    <p class="form-control-static">
+                                        <span class="label label-info">@Html.DisplayFor(model => model.DESCRIPCION_ESTADO, new { })</span>
+                                    </p>
+                                </div>
+                            </div>
+                        }
+                    }
+                </fieldset>
+            </form>
+
+            <div class="col-sm-12 col-md-12">
+                <div id="divErrorTipoClase" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaErrorTipoClase"></ul>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                @if (Model.FLG_EDITAR == true)
+                {
+                    <button type="button" class="btn btn-primary btn-sm" id="btnRegistrarTipoClase">Guardar</button>
+                    <button type="button" class="btn btn-default btn-sm" data-dismiss="modal">Cancelar</button>
+                }
+                else
+                {
+                    <button type="button" class="btn btn-default btn-sm" data-dismiss="modal">Cerrar</button>
+                }
+
+            </div>
+        </div>
+    </div>
+</div>

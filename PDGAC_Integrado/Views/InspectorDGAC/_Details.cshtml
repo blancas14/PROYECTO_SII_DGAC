@@ -1,0 +1,113 @@
+﻿@model Entidades.T_GENM_INSPECTOR_DGAC
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title">
+                <strong>Inspector DGAC</strong>
+            </h4>
+        </div>
+        <div class="modal-body">
+            <div class="tabbable">
+                <ul class="nav nav-tabs nav-justified">
+                    <li class="active"><a href="#tabDatosGenerales" data-toggle="tab">Datos Generales</a></li>
+                    <li><a href="#tabCard" data-toggle="tab">Credencial</a></li>
+                </ul>
+                <div class="tab-content">
+                    <div class="tab-pane active" id="tabDatosGenerales">
+                        <div class="form-horizontal">
+                            <fieldset class="dhhBorder">
+                                <legend class="dhhBorder"><strong>Datos Generales</strong></legend>
+                                <div class="form-group">
+                                    <label class="control-label col-md-4">Inspector DGAC</label>
+                                    <div class="col-md-8">
+                                        <p class="form-control-static">@Model.NOMBRE_COMPLETO</p>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-4">Dirección MTC</label>
+                                    <div class="col-md-8">
+                                        <p class="form-control-static">@Model.DESC_DIRECCION_MTC</p>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-4">Coordinación Técnica</label>
+                                    <div class="col-md-8">
+                                        <p class="form-control-static">@Model.DESC_COORDINACION_TECNICA</p>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-4">Nro Resolución</label>
+                                    <div class="col-md-8">
+                                        <p class="form-control-static">@Model.NUMERO_RESOLUCION</p>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-4">Estado</label>
+                                    <div class="col-md-8">
+                                        <p class="form-control-static">@(Model.FLG_ESTADO ? "Activo" : "Inactivo")</p>
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </div>
+                    </div>
+                    <div class="tab-pane" id="tabCard">
+                        @if (Model.Object_Inspector_Card == null)
+                        {
+                            <h4>No existen datos registrados.</h4>
+                        }
+                        else
+                        {
+                            <fieldset class="dhhBorder">
+                                <legend class="dhhBorder"><strong>CREDENCIAL - @Model.Object_Inspector_Card.COD_INSPECTOR_CARD.ToString("D09")</strong></legend>
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="avatar center-block">
+                                            <img src="@Url.Action("foto_percard", "Upload", new {img = Model.URL_FOTOGRAFIA})" class="img-thumbnail preview" alt="FOTOGRAFIA" />
+                                            <div class="text-center">
+                                                <strong class="display-4">@Model.Object_Inspector_Card.DESC_TRAMITE_INSPECTOR_CARD</strong>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-group">
+                                            <label>Inspector DGAC</label>
+                                            <p class="form-control-static">@Model.Object_Inspector_Card.NOMBRE_COMPLETO</p>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>N° de documento</label>
+                                            <p class="form-control-static">@Model.Object_Inspector_Card.TIPO_DOCUMENTO @Model.Object_Inspector_Card.NUMERO_DOCUMENTO</p>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Fecha Emisión</label>
+                                            <p class="form-control-static">@Model.Object_Inspector_Card.XFECHA_EMISION</p>
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Vigencia Hasta</label>
+                                            <p class="form-control-static">@Model.Object_Inspector_Card.XFECHA_VIGENCIA</p>
+                                        </div>
+                                        @if (Model.Object_Inspector_Card.ID_ESTADO_INSPECTOR_CARD != (int)UtilFactoria.EnumEstadoInspectorCard.Vigente)
+                                        {
+                                            <p class="watermark watermark-sm">CARNET<br />@Model.Object_Inspector_Card.DESC_ESTADO_INSPECTOR_CARD</p>
+                                        }
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="avatar center-block">
+                                            <a href="@Url.Action("ConsultaCarnet", new { XCOD_INSPECTOR_CARD = Model.Object_Inspector_Card.XCOD_INSPECTOR_CARD })" target="_blank">
+                                                <img src="@Url.Action("foto_percard", "Upload", new {img = Model.Object_Inspector_Card.URL_IMAGEN_QR})" class="img-thumbnail preview" alt="IMAGEN QR" />
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </fieldset>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
+        </div>
+    </div>
+</div>

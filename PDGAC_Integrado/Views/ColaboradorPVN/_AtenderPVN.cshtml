@@ -1,0 +1,162 @@
+﻿@using Entidades;
+@model Entidades.T_GENM_DERIVACION_PERMISO_AUT
+
+@Html.HiddenFor(model => model.XID_DERIVACION_PERMISO_AUT, new { @id = "XID_DERIVACION_PERMISO_AUT" })
+@Html.HiddenFor(model => model.XID_PERMISO_VUELO, new { @id = "XID_PERMISO_VUELO" })
+
+
+
+<script src="~/Content/Scripts/Base/ColaboradorPVN/js_AtenderPVN.js"></script>
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="Prueba13">
+                <strong>
+                    Atender Solicitud de Permiso de Vuelo
+                </strong>
+            </h4>
+        </div>
+
+        <div class="modal-body">
+            <form class="form-horizontal">
+                <div class="row">
+                    <div class="col-md-12">
+                        <fieldset class="dhhBorder">
+                            <legend class="dhhBorder">Datos Generales</legend>
+                            <div class="col-md-6">
+                                <div class="row">
+                                    <h5 class="text-primary"><span class="glyphicon glyphicon-book"></span><b> Solicitud de vuelo</b></h5>
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <label class="control-label col-md-3">Expediente:</label>
+                                            <div class="col-md-9">
+                                                <p class="form-control-static">@ViewBag.STR_EXPEDIENTE_TUPA</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <label class="control-label col-md-3">Razón Social:</label>
+                                            <div class="col-md-9">
+                                                <p class="form-control-static">@ViewBag.RAZON_SOCIAL</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <label class="control-label col-md-3">Ambito:</label>
+                                            <div class="col-md-9">
+                                                <p class="form-control-static">@ViewBag.DESC_AMBITO</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <label class="control-label col-md-3">Permiso:</label>
+                                            <div class="col-md-9">
+                                                <p class="form-control-static">@ViewBag.DESC_TIPO_AUTORIZACION</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <label class="control-label col-md-3">Actividad:</label>
+                                            <div class="col-md-9">
+                                                <p class="form-control-static">@ViewBag.DESC_ACTIVIDAD</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <h5 class="text-primary"><span class="glyphicon glyphicon-link"></span><b> Datos de Colaboración</b></h5>
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <label class="control-label col-md-3">Observación:</label>
+                                            <div class="col-md-9">
+                                                <p class="form-control-static">@ViewBag.OBSERVACION</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <label class="control-label col-md-3">Solicitud de:</label>
+                                            <div class="col-md-9">
+                                                <p class="form-control-static">@ViewBag.USUARIO_SOLICITA</p>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <label class="control-label col-md-3">Derivación:</label>
+                                            <div class="col-md-9">
+                                                <p class="form-control-static">@ViewBag.Fecha_Deriva</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+
+                            </div>
+                            <div class="col-md-6">
+                                <div class="row">
+                                    <h5 class="text-primary"><span class="glyphicon glyphicon-edit"></span><b> Datos de Respuesta</b></h5>
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <label class="control-label col-md-3 asterisco">Estado:</label>
+                                            <div class="col-md-9">
+                                                <p class="form-control-static">
+                                                    @Html.CheckBoxFor(model => model.FLG_ESTADO)
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <label class="control-label col-md-3 asterisco">Observación:</label>
+                                            <div class="col-md-9">
+                                                <p class="form-control-static">
+                                                    @Html.TextAreaFor(model => model.OBSERVACION, new { @rows = "4", @class = "form-control" })
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <label class="control-label col-md-3">Informe:</label>
+                                            <div class="col-md-9">
+                                                <p class="form-control-static">
+                                                    <input type="file" id="DOCUMENTO_ADJUNTO">
+                                                </p>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-12">
+                                            <label class="control-label col-md-3">Fecha:</label>
+                                            <div class="col-md-9">
+                                                <p class="form-control-static">
+                                                    @ViewBag.Fecha_Respuesta
+                                                </p>
+
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                                 
+                                <div class="col-sm-12 col-md-12">
+                                    <div id="divErrorDeriva" class="alert alert-warning alert-dismissible" style="display: none">
+                                        <strong>No se puede Derivar</strong>
+                                        <ul id="ulListaErrorDeriva"></ul>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        </fieldset>
+                    </div>
+
+                </div>
+
+            </form>
+            <div class="row">
+                <div class="col-sm-12 col-md-12">
+                    <div id="divErrorEvaluacion" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaErrorEvaluacion"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button type="button" class="btn btn-primary btn-sm" id="btnSaveAtencion"><span class="glyphicon glyphicon-send"></span>&nbsp;Grabar</button>
+                <button type="button" class="btn btn-default btn-sm" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>
+

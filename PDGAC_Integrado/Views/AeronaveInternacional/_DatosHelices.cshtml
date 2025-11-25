@@ -1,0 +1,260 @@
+﻿@using Entidades
+
+<fieldset id="divDatosHelices" class="dhhBorder" data-div="obsDatosHelices" data-hd="crDatosHelices">
+    <input type="hidden" id="crDatosHelices" name="crDatosHelices" value="0" />
+    <legend class="dhhBorder">Helices de la Aeronave</legend>
+    <div id="MotoresToolbar">
+        <button type="button" id="addHelicesAeronave" class="btn btn-primary btn-sm addMotorAeronave">Agregar Nuevo </button>
+        <button type="button" id="modifyHelicesAeronave" class="btn btn-default btn-sm ModifyMotorAeronave">Modificar Datos </button>
+    </div>
+    <div id="gridHelices"></div>
+    <div class="row">
+        <div id="obsDatosHelices" class="col-sm-12 col-md-12" style="display:none;">
+            <div class="alert alert-danger alert-dismissible fade in" role="alert">
+                <h4>Observación</h4>
+                <p></p>
+            </div>
+        </div>
+        <div class="col-sm-12 col-md-12">
+            <div id="divErrorMotorGeneral" class="alert alert-warning alert-dismissible" style="display: none">
+                <strong>No se puede grabar</strong>
+                <ul id="ulListaErrorMotorGeneral"></ul>
+            </div>
+        </div>
+    </div>
+
+    <!--Modal para Helices-->
+    <div id="modalHelicesAeronave" class="modal fade bs-example-modal-lg" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title" id="myModalLabel">Datos de Helices</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <form id="frmRegHelices">
+                            <input type="hidden" id="XHELICES_PA" value="" />
+                            <input type="hidden" id="hdActionRegHelice" value="" />
+                            <div class="col-sm-12 col-md-12">
+                                <div class="form-horizontal">
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label"></label>
+                                            <div class="col-xs-8">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label" for="POSICION_HELICES">Posición</label>
+                                            <div class="col-xs-8">
+                                                @Html.DropDownList("POSICION_HELICES", new SelectList(ViewBag.ListaPosicionHelices, "XPOSICIONHELICESPA", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label" for="FABRICANTE_HELICES">Fabricante</label>
+                                            <div class="col-xs-8">
+                                                @Html.DropDownList("FABRICANTE_HELICES", new SelectList(ViewBag.ListaFabricante, "XFABRICANTEPA", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-12 col-md-12">
+                                <div class="form-horizontal">
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label" for="MODELO_HELICES">Modelo</label>
+                                            <div class="col-xs-8">
+                                                @Html.DropDownList("MODELO_HELICES", new SelectList(ViewBag.ListaModeloHelice, "XMODELOPA", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label" for="NUMERO_SERIE_HELICES">Núm. Serie</label>
+                                            <div class="col-xs-8">
+                                                @Html.TextBox("NUMERO_SERIE_HELICES", "", new { @class = "form-control", data_valid = "num_car", @maxlength = "100", @minlength = "3" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label" for="NUMERO_PARTE_HELICE">Número Parte</label>
+                                            <div class="col-xs-8">
+                                                @Html.TextBox("NUMERO_PARTE_HELICE", "", new { @class = "form-control", data_valid = "num_car", @maxlength = "100", @minlength = "3" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-12 col-md-12">
+                                <div class="form-horizontal">
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label" for="FABRICANTE_HELICES">Vida Límite (Horas)</label>
+                                            <div class="col-xs-8">
+                                                @Html.TextBox("VIDA_LIMITE_HORAS_HELICE", "", new { @class = "form-control", data_valid = "num_car", @maxlength = "100", @minlength = "3" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label" for="MODELO_HELICES">Vida Límite (Ciclos)</label>
+                                            <div class="col-xs-8">
+                                                @Html.TextBox("VIDA_LIMITE_CICLO_HELICE", "", new { @class = "form-control", data_valid = "num_car", @maxlength = "100", @minlength = "3" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label" for="NUMERO_SERIE_HELICES">Fecha Información</label>
+                                            <div class="col-xs-8">
+                                                @Html.TextBox("FECHA_VIDA_LIMITE_HELICE", "", new { @class = "form-control", data_valid = "num_car", @maxlength = "100", @minlength = "3" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-12 col-md-12">
+                                <div class="form-horizontal">
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label" for="TSN">T.S.N.</label>
+                                            <div class="col-xs-8">
+                                                @Html.TextBox("TSN_HELICE", "", new { @class = "form-control", data_valid = "" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label" for="CSN">C.S.N.</label>
+                                            <div class="col-xs-8">
+                                                @Html.TextBox("CSN_HELICE", "", new { @class = "form-control", data_valid = "" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label" for="FECHA_LIMITE_SN">Fecha Vida Útil</label>
+                                            <div class="col-xs-8">
+                                                @Html.TextBox("FECHA_LIMITE_SN_HELICE", "", new { @class = "form-control", data_valid = "" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-12 col-md-12">
+                                <div class="form-horizontal">
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label" for="TSN">T.B.O.</label>
+                                            <div class="col-xs-8">
+                                                @Html.TextBox("TBO_HELICE", "", new { @class = "form-control", data_valid = "" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label" for="CSN">C.B.O.</label>
+                                            <div class="col-xs-8">
+                                                @Html.TextBox("CBO_HELICE", "", new { @class = "form-control", data_valid = "" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label" for="FECHA_ULTIMO_OH_HELICE">Fecha Ultimo OH</label>
+                                            <div class="col-xs-8">
+                                                @Html.TextBox("FECHA_ULTIMO_OH_HELICE", "", new { @class = "form-control", data_valid = "" })
+                                            </div>
+                                        </div>
+                                        <div class="form-group" style="display:none;">
+                                            <label class="col-xs-4 control-label" for="FECHA_LIMITE_SN">Fecha Último Overhaul</label>
+                                            <div class="col-xs-8">
+                                                @Html.TextBox("FECHA_LIMITE_BO_HELICE", "", new { @class = "form-control", data_valid = "" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-12 col-md-12">
+                                <div class="form-horizontal">
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label" for="TSO">T.S.O.</label>
+                                            <div class="col-xs-8">
+                                                @Html.TextBox("TSO_HELICE", "", new { @class = "form-control", data_valid = "" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label" for="CSO">C.S.O.</label>
+                                            <div class="col-xs-8">
+                                                @Html.TextBox("CSO_HELICE", "", new { @class = "form-control", data_valid = "" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4" style="display:none;">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label" for="FECHA_LIMITE_SO">Fecha Inform.</label>
+                                            <div class="col-xs-8">
+                                                @Html.TextBox("FECHA_LIMITE_SO_HELICE", "", new { @class = "form-control", data_valid = "" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-12 col-md-12">
+                                <div class="form-horizontal">
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label" for="VIDA_LIMITE">Remanente Prox. OH (Horas)</label>
+                                            <div class="col-xs-8">
+                                                @Html.TextBox("REMANENTE_HORAS_HELICE", "", new { @class = "form-control", data_valid = "num_car", @maxlength = "100", @minlength = "3" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label" for="REMANENTE_HELICE">Remanente Prox. OH (Ciclos)</label>
+                                            <div class="col-xs-8">
+                                                @Html.TextBox("REMANENTE_CICLO_HELICE", "", new { @class = "form-control", data_valid = "num_car", @maxlength = "100", @minlength = "3" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
+                                        
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label" for="REMANENTE_HELICE">Remanente Prox. OH (Días)</label>
+                                            <div class="col-xs-8">
+                                                @Html.TextBox("REMANENTE_DIAS_HELICE", "", new { @class = "form-control", data_valid = "num_car", @maxlength = "100", @minlength = "3" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-12 col-md-12">
+                                <div id="divErrorHelice" class="alert alert-warning alert-dismissible" style="display: none">
+                                    <strong>No se puede grabar</strong>
+                                    <ul id="ulListaErrorHelice"></ul>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default " data-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary" id="btnRegistroModalHelice">Guardar Datos</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</fieldset>

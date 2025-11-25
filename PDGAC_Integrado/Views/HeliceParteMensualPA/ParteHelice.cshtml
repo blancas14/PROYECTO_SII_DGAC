@@ -1,0 +1,156 @@
+﻿@using System.Web.Mvc
+@using Entidades
+<script src="~/Content/Scripts/Base/HeliceParteMensualPA/js_ParteHelice.js"></script>
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content" id="modalConsulHelices">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="Prueba13">
+                <strong>
+                    Registro de Parte Mensual de la Hélice
+                </strong>
+            </h4>
+        </div>
+        @Html.Hidden("XCONTREGISTRO", ViewData["XCONTREGISTRO"], new { @class = "form-control" })
+        @Html.Hidden("XHELICE_AERONAVE_PA", ViewData["XIDHELICEAERONAVE"], new { @class = "form-control" })
+        @Html.Hidden("XITEM", ViewData["XITEM_"], new { @class = "form-control" })
+
+        <div class="modal-body">
+            <fieldset class="dhhBorder">
+                <legend class="dhhBorder">
+                    <strong>
+                        Criterios de Búsqueda
+                    </strong>
+                </legend>
+
+                <div class="row">
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+                            <div class="col-sm-4 col-md-4">
+                                <div class="form-group">
+                                    <label class="col-md-4 control-label small" for="AERMATRICULA">Nº Matrícula:</label>
+                                    <div class="col-md-8">
+                                        @ViewData["XMATRICULA_"]
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-8 col-md-8">
+                                <div class="form-group">
+                                    <label class="col-xs-3 control-label small" for="AERRAZON">Razón Social:</label>
+                                    <div class="col-md-8">
+                                        @ViewData["XRAZONSOCIAL_"]
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+                            <div class="col-sm-4 col-md-4">
+                                <div class="form-group">
+                                    <label class="col-md-4 control-label small" for="AERSITUACION">Situación:</label>
+                                    <div class="col-md-8">
+                                        @Html.DropDownList("txtSituacionHelice", new SelectList(ViewBag.ListaSituacion, "XSITUACION_HELCIE_PA", "DESCRIPCION"), "[SELECCIONE]", new { id = "txtSituacionHelice", @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-8 col-md-8">
+                                <div class="form-group">
+                                    <label class="col-xs-3 control-label small" for="AERMES">Mes y Año:</label>
+                                    <div class="col-xs-5">
+                                        @Html.DropDownList("txtMesParteAeronave", new SelectList(ViewBag.ListaMes, "XMES", "XDESMES"), "[TODOS]", new { @class = "form-control", @placeholder = "MES" })
+                                    </div>
+                                    <div class="col-xs-4">
+                                        @Html.DropDownList("txtAnioParteAeronave", new SelectList(ViewBag.ListaAno, "XANO", "XDESANO"), "[TODOS]", new { @class = "form-control", @placeholder = "AÑO" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    @*
+                        <div class="col-sm-12 col-md-12">
+                            <div class="form-horizontal">
+                                <div class="col-sm-4 col-md-4">
+                                    <div class="form-group">
+                                        <label class="col-md-4 control-label small" for="Serie">N° Serie:</label>
+                                        <div class="col-md-8">
+                                            @Html.DropDownList("txtNumeroSerie", new SelectList(ViewBag.ListaSerie, "XNUMERO_SERIE", "NUMERO_SERIE"), "[TODOS]", new { id = "txtNumeroSerie", @class = "form-control" })
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    *@
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+                            <div align="center">
+                                <button type="button"
+                                        class="btn btn-default btn-sm"
+                                        name="btnBuscarParteHelice" id="btnBuscarParteHelice">
+                                    <span class="glyphicon glyphicon-search"></span>&nbsp;Buscar
+                                </button> &nbsp;&nbsp;
+                                <button id="btnLimpiarParteHelice" type="button" class="btn btn-default btn-sm">Limpiar</button>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                </div>
+
+            </fieldset>
+
+
+
+            <div class="row">
+                <div class="col-md-12">
+                    <button type="button" id="addNewParteHelice" class="btn btn-primary btn-sm"
+                            data-url="@Url.Action("DatosParteHelice", "HeliceParteMensualPA", new { })"
+                            data-div="divModalNewParteHelice" data-contenedor="contenedorModalNewParteHelice">
+                        <span class="glyphicon glyphicon-plus"></span>&nbsp;Registrar 
+                    </button>
+
+                    <button type="button" id="addModifyParteHelice" class="btn btn-primary btn-sm"
+                            data-url="@Url.Action("DatosParteHelice", "HeliceParteMensualPA", new { })"
+                            data-div="divModalNewParteHelice" data-contenedor="contenedorModalNewParteHelice">
+                         <span class="glyphicon glyphicon-eye-open"></span>&nbsp;Visualizar
+                    </button>
+
+                    <button type="button" id="deleteHelicePA" class="btn btn-default btn-sm" data-url="@Url.Action("RemoveParteHelice", "HeliceParteMensualPA", new { })">
+                        <span class="glyphicon glyphicon-remove"></span>&nbsp;Eliminar 
+                    </button>
+                    <p></p>
+                    <div class="col-sm-12 col-md-12">
+                        <div id="divErrorParteHelice" class="alert alert-warning alert-dismissible" style="display: none">
+                            <strong>No se puede grabar</strong>
+                            <ul id="ulListaErrorParteHelice"></ul>
+                        </div>
+                    </div>
+                    <p></p>
+
+                </div>
+                <div class="col-md-12">
+                    <div id="gridParteMensualHelice">
+
+                    </div>
+                </div>
+
+            </div>
+
+
+
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button type="button" class="btn btn-default " data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div id="contenedorModalNewParteHelice" class="modal fade in">
+    <div id="divModalNewParteHelice"> </div>
+</div>

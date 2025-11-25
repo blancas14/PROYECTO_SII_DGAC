@@ -1,0 +1,296 @@
+﻿@using Entidades
+@model List<T_GENM_ARCHIVO>
+
+@{
+    if (ViewBag.ID_USUARIO_REG == null && Model.Any())
+    {
+        ViewBag.ID_USUARIO_REG = ViewData["ID_USUARIO_REG"].ToString();
+    }
+
+    if (ViewBag.ID_DIRECTORIO == null)
+    {
+        ViewBag.ID_DIRECTORIO = 0;
+    }
+
+    if (ViewBag.ID_DIRECTORIO_ANTERIOR == null)
+    {
+        ViewBag.ID_DIRECTORIO_ANTERIOR = 0;
+    }
+}
+
+<div class="panel-body">
+    <div class="form-inline" style="margin-bottom:10px;">
+        <div class="form-group">
+            @using (Html.BeginForm(null, null, FormMethod.Post, new { id = "guardarArchivo" }))
+            {
+                <button type="button" class="btn btn-sm" onclick="abrirCarpeta('@ViewBag.ID_DIRECTORIO_ANTERIOR', '@ViewBag.ID_USUARIO_REG')" title="Subir un nivel"><i class="fa fa-ellipsis-h"></i></button>
+                <button type="button" class="btn btn-sm" onclick="abrirCarpeta('@ViewBag.ID_DIRECTORIO', '@ViewBag.ID_USUARIO_REG')" title="Actualizar"><i class="fa fa-refresh"></i></button>
+                // CARGAR ACHIVO EN LA CARPETA ACTUAL
+                <button type="button" class="btn btn-sm" title="Guardar archivo" onclick="$('#txtDocumentoAdjunto').trigger('click')"><i class="fa fa-upload"></i></button>
+                <input type="hidden" name="ID_DIRECTORIO" value="@ViewBag.ID_DIRECTORIO" />
+                <input id="txtDocumentoAdjunto" type="file" class="hidden" name="DocumentoAdjunto" accept="application/msword, application/vnd.ms-excel, application/vnd.ms-powerpoint, application/vnd.ms-project, text/plain, application/pdf, image/*" multiple />
+            }
+        </div>
+        <div class="form-group pull-right">
+            @using (Html.BeginForm(null, null, FormMethod.Post, new { id = "crearCarpeta" }))
+            {
+                <input type="hidden" name="ID_DIRECTORIO" value="@ViewBag.ID_DIRECTORIO" />
+                <div class="input-group input-group-sm">
+                    <input type="text" class="form-control" id="txtNombre" name="Nombre" placeholder="Nueva carpeta">
+                    <span class="input-group-btn">
+                        <button type="submit" class="btn" style="border-color: #ccc;" title="Crear una nueva carpeta"><i class="fa fa-folder-o"></i></button>
+                    </span>
+                </div>
+            }
+        </div>
+    </div>
+    <div id="divErrorArchivo" class="alert alert-warning" style="display: none">
+        <button type="button" class="close" id="closeErrorArchivo"><span aria-hidden="true">&times;</span></button>
+        <strong>No se puede grabar</strong>
+        <ul id="ulListaErrorArchivo"></ul>
+    </div>
+    <table class="table" id="contenidoCarpeta">
+        <tbody>
+            @foreach (var archivo in Model.Where(t => t.FLG_DIRECTORIO))
+            {
+                <tr id="tr_@archivo.ID_ARCHIVO">
+                    <td><i class="fa fa-folder-o"></i></td>
+                    <td>
+                        <div class="input-group input-group-sm hidden">
+                            <input type="text" class="form-control" id="txt_@archivo.ID_ARCHIVO" name="Nombre" placeholder="Renombrar carpeta" value="@archivo.NOMBRE">
+                            <span class="input-group-btn">
+                                <button type="button" onclick="editarCarpeta('@archivo.ID_ARCHIVO')" class="btn btn-success" title="Guardar"><i class="fa fa-check"></i></button>
+                                <button type="button" onclick="cancelarCarpeta('@archivo.ID_ARCHIVO')" class="btn btn-default" title="Cancelar"><i class="fa fa-minus-circle"></i></button>
+                            </span>
+                        </div>
+                        <a id="link_@archivo.ID_ARCHIVO" href="javascript:void(0)" onclick="abrirCarpeta('@archivo.ID_ARCHIVO', '@ViewBag.ID_USUARIO_REG', '@archivo.ID_DIRECTORIO')" title="Abrir">@archivo.NOMBRE</a>
+                    </td>
+                    <td>
+                        <button class="btn btn-sm" onclick="eliminarCarpeta('@archivo.ID_ARCHIVO', '@archivo.NOMBRE')" title="Eliminar"><i class="fa fa-close"></i></button>
+                    </td>
+                    <td>
+                        <button class="btn btn-sm" onclick="renombrarCarpeta('@archivo.ID_ARCHIVO', '@archivo.NOMBRE')" title="Renombrar"><i class="fa fa-edit"></i></button>
+                    </td>
+                </tr>
+            }
+
+            @foreach (var archivo in Model.Where(t => !t.FLG_DIRECTORIO))
+            {
+                <tr id="tr_@archivo.ID_ARCHIVO">
+                    <td><i class="fa fa-file-pdf-o"></i></td>
+                    <td>
+                        <a href="javascript:void(0)" onclick="abrirArchivo('@archivo.SYS_GUID', '@archivo.NOMBRE')">@archivo.NOMBRE</a>
+                    </td>
+                    <td>
+                        <button class="btn btn-sm" onclick="eliminarArchivo('@archivo.ID_ARCHIVO', '@archivo.NOMBRE')"><i class="fa fa-close"></i></button>
+                    </td>
+                    <td>
+                        <button class="btn btn-sm" onclick="location.href = '@Url.Action("ObtenerArchivoFisico")?IDENTIFICADOR=@archivo.SYS_GUID'"><i class="fa fa-download"></i></button>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+<script>
+    function eliminarCarpeta(id, nombre) {
+        bootbox.confirm("¿Está seguro de que desea eliminar '" + nombre + "'?", function (result) {
+            if (result) {
+                $.ajax({
+                    url: "@Url.Action("EliminarCarpeta")",
+                    type: "POST",
+                    data: {
+                        Id_Archivo: id
+                    },
+                    beforeSend: function () {
+                        bloquoteObject();
+                    },
+                    success: function (data) {
+                        $('#divErrorArchivo').css('display', 'none');
+                        if (!data.rpta) {
+                            errorAddModelo('divErrorArchivo', 'ulListaErrorArchivo', data.errores);
+                        } else {
+                            $('#tr_' + id).remove();
+                        }
+                        desbloqObject();
+                    },
+                    error: function (request, status, error) {
+                        alert('error');
+                        desbloqObject();
+                    }
+                });
+            }
+        });
+    }
+
+    function renombrarCarpeta(id, nombre) {
+        $('#txt_' + id).parent().removeClass('hidden');
+        $('#txt_' + id).val(nombre);
+        $('#link_' + id).addClass('hidden');
+    };
+
+    function cancelarCarpeta(id) {
+        $('#txt_' + id).parent().addClass('hidden');
+        $('#link_' + id).removeClass('hidden');
+    }
+
+    function editarCarpeta(id) {
+        var $nombre = $('#txt_' + id);
+        $.ajax({
+            url: "@Url.Action("RenombrarCarpeta")",
+            type: "POST",
+            data: {
+                Id_Archivo: id,
+                Nombre: $nombre.val()
+            },
+            beforeSend: function () {
+                bloquoteObject();
+            },
+            success: function (data) {
+                $('#divErrorArchivo').css('display', 'none');
+                if (!data.rpta) {
+                    errorAddModelo('divErrorArchivo', 'ulListaErrorArchivo', data.errores);
+                } else {
+                    $('#link_' + id).text($nombre.val());
+                    $('#link_' + id).removeClass('hidden');
+                    $('#txt_' + id).parent().addClass('hidden');
+                }
+                desbloqObject();
+            },
+            error: function (request, status, error) {
+                alert('error');
+                desbloqObject();
+            }
+        });
+    }
+
+    @*function abrirArchivo(identificador, nombre) {
+        $("#vistaPrevia").html("");
+        if ("pdf" == nombre.split('.').pop().toLowerCase()) {
+            $("<iframe id='viewer' style='width:100%;height:100% !important' allowfullscreen webkitallowfullscreen></iframe>").attr('src', "/ViewerJS/#@Url.Action("ObtenerArchivoFisico")?IDENTIFICADOR=" + identificador).appendTo('#vistaPrevia').load(function () {
+                $(this).contents().find('#download').css("display", "none");
+                $(this).contents().find('#documentName').css("display", "none");
+                $(this).contents().find('#toolbarRight').css("display", "none");
+                $(this).contents().find('#pageNumberLabel').css("display", "none");
+                $(this).contents().find('#pageNumber').css("display", "none");
+                $(this).contents().find('#numPages').css("display", "none");
+            });
+        } else {
+            $("#vistaPrevia").html("No hay ninguna vista previa disponible");
+        }
+    };*@
+
+    function eliminarArchivo(id, nombre) {
+        bootbox.confirm("¿Esta seguro que desea eliminar '" + nombre + "'?.", function (result) {
+            if (result) {
+                $.ajax({
+                    url: "@Url.Action("EliminarArchivo")",
+                    type: "POST",
+                    data: {
+                        Id_Archivo: id
+                    },
+                    beforeSend: function () {
+                        bloquoteObject();
+                    },
+                    success: function (data) {
+                        $('#divErrorArchivo').css('display', 'none');
+                        if (!data.rpta) {
+                            errorAddModelo('divErrorArchivo', 'ulListaErrorArchivo', data.errores);
+                        } else {
+                            $('#tr_' + id).remove();
+                        }
+                        desbloqObject();
+                    },
+                    error: function (request, status, error) {
+                        alert('error');
+                        desbloqObject();
+                    }
+                });
+            }
+        });
+    }
+
+    $(document).ready(function () {
+        $('#closeErrorArchivo').click(function (e) {
+            $('#divErrorArchivo').css('display', 'none');
+        });
+
+        $('#crearCarpeta').submit(function (e) {
+            e.preventDefault();
+            $.ajax({
+                url: "@Url.Action("CrearCarpeta")",
+                type: "POST",
+                data: $(this).serialize(),
+                beforeSend: function () {
+                    bloquoteObject();
+                },
+                success: function (data) {
+                    $('#divErrorArchivo').css('display', 'none');
+                    if (!data.rpta) {
+                        errorAddModelo('divErrorArchivo', 'ulListaErrorArchivo', data.errores);
+                    } else {
+                        var contenido = "<tr id='tr_" + data.object.ID_ARCHIVO + "'>";
+                        contenido += "<td><i class='fa fa-folder-o'></i></td>";
+                        contenido += "<td id='editable_" + data.object.ID_ARCHIVO + "'>";
+                        contenido += "<div class='input-group input-group-sm hidden'>";
+                        contenido += "<input type='text' class='form-control' id='txt_" + data.object.ID_ARCHIVO + "' name='Nombre' placeholder='Renombrar carpeta' value='" + data.object.NOMBRE + "'>";
+                        contenido += "<span class='input-group-btn'>";
+                        contenido += "<button type='button' onclick=\"editarCarpeta('" + data.object.ID_ARCHIVO + "')\" class='btn btn-success' title='Guardar'><i class='fa fa-check'></i></button>";
+                        contenido += "<button type='button' onclick=\"cancelarCarpeta('" + data.object.ID_ARCHIVO + "')\" class='btn btn-default' title='Cancelar'><i class='fa fa-minus-circle'></i></button>";
+                        contenido += "</span>";
+                        contenido += "</div>";
+                        contenido += "<a id='link_" + data.object.ID_ARCHIVO + "'  href='javascript:void(0)' onclick=\"abrirCarpeta('" + data.object.ID_ARCHIVO + "', '@ViewBag.ID_USUARIO_REG', '" + data.object.ID_DIRECTORIO + "')\" title='Abrir'>" + data.object.NOMBRE + "</a>";
+                        contenido += "</td>";
+                        contenido += "<td><button class='btn btn-sm' onclick=\"eliminarCarpeta('" + data.object.ID_ARCHIVO + "', '" + data.object.NOMBRE + "')\" title='Eliminar'><i class='fa fa-close'></i></button></td>";
+                        contenido += "<td><button  class='btn btn-sm' onclick=\"renombrarCarpeta('" + data.object.ID_ARCHIVO + "', '" + data.object.NOMBRE + "')\" title='Renombrar'><i class='fa fa-edit'></i></button></td>";
+                        contenido += "</tr>";
+                        if ($('#contenidoCarpeta > tbody').children().length == 0) {
+                            $('#contenidoCarpeta > tbody').append(contenido);
+                        } else {
+                            $('#contenidoCarpeta > tbody > tr:first').before(contenido);
+                        }
+                    }
+                    desbloqObject();
+                },
+                error: function (request, status, error) {
+                    alert('error');
+                    desbloqObject();
+                }
+            });
+        });
+
+        $('#guardarArchivo').submit(function (e) {
+            e.preventDefault();
+            $.ajax({
+                url: '@Url.Action("GuardarArchivo")',
+                data: new FormData(this),
+                method: 'POST',
+                processData: false,
+                contentType: false,
+                beforeSend: function () {
+                    bloquoteObject();
+                },
+                success: function (data) {
+                    $('#divErrorArchivo').css('display', 'none');
+                    if (!data.rpta) {
+                        errorAddModelo('divErrorArchivo', 'ulListaErrorArchivo', data.errores);
+                    } else {
+                        abrirCarpeta('@ViewBag.ID_DIRECTORIO', '@ViewBag.ID_USUARIO_REG')
+                    }
+                    desbloqObject();
+                },
+                error: function (request, status, error) {
+                    alert('error');
+                    desbloqObject();
+                }
+            });
+        });
+
+        $("#txtDocumentoAdjunto").change(function (e) {
+            var input = document.getElementById('txtDocumentoAdjunto');
+            if (input.files.length > 0) {
+                $('#guardarArchivo').submit();
+            }
+        });
+    });
+</script>

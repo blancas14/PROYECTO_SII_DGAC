@@ -1,0 +1,282 @@
+﻿@model Entidades.BEReporteIDE
+
+<input type="hidden" id="txtAno_G1" value="@Model.DESC_ANO" />
+<input type="hidden" id="txtColorAno_G1" value="@Model.DESC_COLOR_ANO" />
+<input type="hidden" id="txtTotalAno_G1" value="@Model.TOTAL_ANO" />
+
+<input type="hidden" id="txtMes_G1" value="@Model.DESC_MES" />
+<input type="hidden" id="txtTotalMes_G1" value="@Model.TOTAL_MES" />
+
+<input type="hidden" id="txtModelo_G1" value="@Model.DESC_MODELO" />
+<input type="hidden" id="txtTotalModelo_G1" value="@Model.TOTAL_MODELO" />
+
+<input type="hidden" id="agruparMesChequeo_G1" style="text-transform:none;" value="@Model.AGRUPAR_ANIO_CHEQUEO" />
+<input type="hidden" id="txtTipoChequeo_G1" value="@Model.DESC_TIPO_CHEQUEO" />
+
+<div class="row">
+    
+    <div class="col-sm-12">
+        <div class="panel panel-primary">
+            <div class="panel-heading">
+                <h3 class="panel-title">
+                    <i class="fa fa-tasks fa"></i>
+                    <b>Dashboard 01</b>
+                </h3>
+            </div>
+            <div class="panel-body">
+
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="row">
+                            <div class="col-sm-6" id="chart_1" style="height: 300px;"></div>
+                            <div class="col-sm-6" id="chart_2" style="height: 300px;"></div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-sm-6" id="chart_3" style="height: 300px;"></div>
+                            <div class="col-sm-6" id="chart_4" style="height: 300px;"></div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-6">
+                                @foreach (var item in Model.l_T_Mae_Tipo_Chequeo)
+                                {
+                                    <div class="col-md-3">
+                                        <div class="rounded-div">
+                                            <div class="div-title01">@item.DESCRIPCION</div>
+                                            <div class="div-content01">@item.TotalVirtual</div>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        var dataSerietxtAno_1 = JSON.parse("[" + $("#txtAno_G1").val() + "]");
+        var dataSerietxtColorAno_1 = JSON.parse("[" + $("#txtColorAno_G1").val() + "]");
+        var dataSerietxtTotalAno_1 = JSON.parse("[" + $("#txtTotalAno_G1").val() + "]");
+
+        var dataSerietxtMes_1 = JSON.parse("[" + $("#txtMes_G1").val() + "]");
+        var dataSerietxtTotalMes_1 = JSON.parse("[" + $("#txtTotalMes_G1").val() + "]");
+
+        var dataSerietxtModelo_1 = JSON.parse("[" + $("#txtModelo_G1").val() + "]");
+        var dataSerietxtTotalModelo_1 = JSON.parse("[" + $("#txtTotalModelo_G1").val() + "]");
+
+        var dataSerieAgrupadaMesChequeo_1 = JSON.parse("[" + $("#agruparMesChequeo_G1").val() + "]");
+        var dataSerietxtChequeo_1 = JSON.parse("[" + $("#txtTipoChequeo_G1").val() + "]");
+        console.log(dataSerieAgrupadaMesChequeo_1);
+
+        $("#chart_1").kendoChart({
+            title: {
+                text: "TOTAL POR AÑO",
+                background: "#DCE6F1",
+                color: "#1F497D",
+                font: "14px Cooper Black"
+            },
+            legend: {
+                position: "bottom",
+                labels: {
+                    font: "bold 11px Calibri"
+                },
+                visible: false
+            },
+            seriesDefaults: {
+                type: "column",
+                labels: {
+                    visible: true,
+                    font: "bold 12px Calibri"
+                }
+            },
+            series: [{
+                name: "Año",
+                data: dataSerietxtTotalAno_1
+            }],
+            valueAxis: {
+                line: {
+                    visible: true
+                },
+                minorGridLines: {
+                    visible: false
+                },
+                labels: {
+                    font: "bold 11px Calibri"
+                }
+            },
+            categoryAxis: {
+                categories: dataSerietxtAno_1,
+                majorGridLines: {
+                    visible: false
+                },
+                labels: {
+                    font: "bold 11px Calibri"
+                }
+            },
+            seriesColors: ["#4BACC6"],
+            tooltip: {
+                visible: true,
+                format: "{0}"
+            }
+        });
+
+        $("#chart_2").kendoChart({
+            title: {
+                text: "TOTAL POR MES",
+                background: "#DCE6F1",
+                color: "#1F497D",
+                font: "14px Cooper Black"
+            },
+            legend: {
+                position: "bottom",
+                labels: {
+                    font: "bold 11px Calibri"
+                },
+                visible: false
+            },
+            seriesDefaults: {
+                type: "column",
+                labels: {
+                    visible: true,
+                    font: "bold 12px Calibri"
+                }
+            },
+            series: [{
+                name: "Mes",
+                data: dataSerietxtTotalMes_1
+            }],
+            valueAxis: {
+                line: {
+                    visible: true
+                },
+                minorGridLines: {
+                    visible: false
+                },
+                labels: {
+                    font: "bold 11px Calibri"
+                }
+            },
+            categoryAxis: {
+                categories: dataSerietxtMes_1,
+                majorGridLines: {
+                    visible: false
+                },
+                labels: {
+                    font: "bold 11px Calibri"
+                }
+            },
+            seriesColors: ["#4BACC6"],
+            tooltip: {
+                visible: true,
+                format: "{0}"
+            }
+        });
+
+        $("#chart_3").kendoChart({
+            title: {
+                text: "TIPO DE CHEQUEO",
+                background: "#DCE6F1",
+                color: "#1F497D",
+                font: "14px Cooper Black"
+            },
+            legend: {
+                position: "bottom",
+                visible: true,
+                labels: {
+                    font: "bold 11px Calibri"
+                }
+            },
+            seriesDefaults: {
+                type: "column",
+                stack: false,
+                labels: {
+                    visible: true,
+                    font: "bold 12px Calibri"
+                }
+            },
+            series: dataSerieAgrupadaMesChequeo_1,
+            valueAxis: {
+                line: {
+                    visible: true
+                },
+                minorGridLines: {
+                    visible: false
+                },
+                labels: {
+                    font: "bold 11px Calibri"
+                }
+            },
+            categoryAxis: {
+                categories: dataSerietxtChequeo_1,
+                majorGridLines: {
+                    visible: false
+                },
+                labels: {
+                    font: "bold 11px Calibri"
+                }
+            },
+            seriesColors: dataSerietxtColorAno_1,
+            tooltip: {
+                visible: true,
+                template: "#= series.name #: #= value #"
+            }
+        });
+
+        $("#chart_4").kendoChart({
+            title: {
+                text: "MODELO DE AERONAVE",
+                background: "#DCE6F1",
+                color: "#1F497D",
+                font: "14px Cooper Black"
+            },
+            legend: {
+                visible: false
+            },
+            seriesDefaults: {
+                type: "bar",
+                labels: {
+                    visible: true,
+                    font: "bold 12px Calibri"
+                }
+            },
+            series: [{
+                name: "Modelo Aeronave",
+                data: dataSerietxtTotalModelo_1
+            }],
+            valueAxis: {
+                line: {
+                    visible: true
+                },
+                minorGridLines: {
+                    visible: false
+                },
+                labels: {
+                    font: "bold 11px Calibri"
+                }
+            },
+            categoryAxis: {
+                categories: dataSerietxtModelo_1,
+                majorGridLines: {
+                    visible: false
+                },
+                labels: {
+                    font: "bold 11px Calibri"
+                }
+            },
+            seriesColors: ["#4BACC6"],
+            tooltip: {
+                visible: true,
+                format: "{0}",
+                template: "#= value #"
+            }
+        });
+
+    });
+
+</script>

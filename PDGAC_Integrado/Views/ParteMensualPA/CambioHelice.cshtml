@@ -1,0 +1,143 @@
+﻿@using System.Web.Mvc
+@using Entidades
+<script src="~/Content/Scripts/Base/ConsultaCambioAeronavePA/js_HeliceSerie.js"></script>
+
+
+
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content" id="modalConsulHelices">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="Prueba13">
+                <strong>  Listado de Cambio de Hélice </strong>
+            </h4>
+        </div>
+
+        @Html.Hidden("txtAeronave", @ViewData["XAERONAVEPA_"], new { @class = "form-control", @readonly = "readonly" })
+
+        @Html.Hidden("txtContRegistro", @ViewData["XCONTREGISTRO_"], new { @class = "form-control", @readonly = "readonly" })
+
+
+
+
+        @Html.Hidden("txtIdHelicesPA", @ViewData["XHELICES_"], new { @class = "form-control", @readonly = "readonly" })
+        @Html.Hidden("txtRegistroNew", @ViewData["XCONTREGISTRO_"], new { @class = "form-control", @readonly = "readonly" })
+        @Html.Hidden("XITEM", ViewData["XITEM_"], new { @class = "form-control", @readonly = "readonly" })
+
+        @Html.Hidden("txtSituacionBandeja", @ViewData["XSITUACIONBANDEJA_"], new { @class = "form-control", @readonly = "readonly" })
+
+
+        <div class="modal-body">
+            <fieldset class="dhhBorder">
+                <legend class="dhhBorder">
+                    <strong>
+                        Criterios de Búsqueda
+                    </strong>
+                </legend>
+
+                <div class="row">
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+
+                            <div class="col-sm-5 col-md-5">
+                                <div class="form-group">
+
+                                    <label class="col-xs-4 control-label" for="FECHAVIGENCIADES">Fecha de Vigencia:</label>
+                                    <div class="col-xs-8">
+                                        @Html.TextBox("txtFechaDesde", "", new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-5 col-md-5">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="FECHAVIGENCIAHAS">a:</label>
+                                    <div class="col-xs-8">
+                                        @Html.TextBox("txtFechaHasta", "", new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button type="button"
+                                    class="btn btn-default btn-sm"
+                                    name="btnBuscarCambiosHelices" id="btnBuscarCambiosHelices">
+                                <span class="glyphicon glyphicon-search"></span>&nbsp;Buscar
+                            </button> &nbsp;&nbsp;
+
+
+                        </div>
+                    </div>
+
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+                            <div class="col-sm-5 col-md-5">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="PROPIETARIOANT">Serie Anterior:</label>
+                                    <div class="col-xs-8">
+                                        @Html.TextBox("txtHelSerieAnt", "", new { @class = "form-control", data_valid = "" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-5 col-md-5">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="PROPIETARIOACT">Serie Actual:</label>
+                                    <div class="col-xs-8">
+                                        @Html.TextBox("txtHelSerieAct", "", new { @class = "form-control", data_valid = "" })
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button id="btnLimpiarCambiosHelices" type="button" class="btn btn-default btn-sm">Limpiar</button>
+                        </div>
+                    </div>
+
+
+
+                </div>
+
+            </fieldset>
+
+
+
+            <div class="row">
+                <div class="col-md-12">
+                    <button type="button" id="addNewHelice" class="btn btn-primary btn-sm"
+                            data-url="@Url.Action("Helice", "ConsultaCambioAeronavePA", new { })"
+                            data-div="divModalNewHelice" data-contenedor="contenedorModalNewHelice">
+                        <i class="fa fa-edit"></i> Registrar
+                    </button>
+
+                    <button type="button" id="addModifyHelice" class="btn btn-primary btn-sm"
+                            data-url="@Url.Action("Helice", "ConsultaCambioAeronavePA", new { })"
+                            data-div="divModalNewHelice" data-contenedor="contenedorModalNewHelice">
+                        <i class="fa fa-eye"></i>  Visualizar
+                    </button>
+
+                    <p></p>
+                    <div id="gridHistoricoHelice">
+                    </div>
+
+
+
+                </div>
+
+
+            </div>
+
+
+
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button type="button" class="btn btn-default " data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+<div id="contenedorModalNewHelice" class="modal fade in">
+    <div id="divModalNewHelice"> </div>
+</div>

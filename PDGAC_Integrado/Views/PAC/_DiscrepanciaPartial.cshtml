@@ -1,0 +1,257 @@
+﻿@using UtilFactoria
+@using Entidades
+@model T_GENM_PAC_DS
+
+
+@{
+    var primeraDiscrepancia = Model.l_Discrepancia.FirstOrDefault();
+    int indiceActual = ViewBag.IndiceActual;
+    int total = ViewBag.Total;
+}
+
+<div class="panel panel-info">
+    @Html.Hidden("hdnIndiceActual", indiceActual)
+    @Html.Hidden("hdnTotal", total)
+
+    @Html.Hidden("ID_DISCREPANCIA", primeraDiscrepancia.ID_DISCREPANCIA)
+    @Html.Hidden("ID_INSPECCION", primeraDiscrepancia.ID_INSPECCION)
+    @Html.Hidden("ID_TIPO_INSPECCION", primeraDiscrepancia.ID_TIPO_INSP_AVSEC)
+
+    @Html.Hidden("FECHA_INSPECCION", primeraDiscrepancia.XFECHA_INSPECCION)
+
+
+    <div class="panel-heading clearfix fuente">
+        <div class="pull-left">
+            <b><i class="fa fa-book"></i> Discrepancia Nº @primeraDiscrepancia.NUM_ORDEN - @primeraDiscrepancia.DES_TIPO_INSP_AVSEC</b>
+        </div>
+
+        <div class="pull-right" style="padding: 4px 12px; background-color: #FFFFFF; border-radius: 15px; border: 1px solid #00B050;">
+            <span style="color: #002060; font-weight: bold;">Fecha máxima de envío del PAC:</span>
+            <span style="color: #d9534f; font-weight: bold;">@primeraDiscrepancia.XFECHA_VENCIMIENTO</span>
+        </div>
+    </div>
+    <div class="panel-body fuente">
+        <div class="form-horizontal">
+
+            <div class="col-sm-12 col-md-12">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="form-group observacion-discrepancia">
+                            <div>
+                                @primeraDiscrepancia.OBSERVACION_DISC
+                            </div>
+                            <div class="row" style="margin-top: 15px;">
+                                <div class="col-sm-6">
+                                    <label class="control-label fuente">Norma:</label>
+                                    <p class="fuente">@primeraDiscrepancia.DESCRIPCION_NORMA</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <label class="control-label fuente">Documento Sustento:</label>
+                                    <p class="fuente">@primeraDiscrepancia.DOCUMENTO_SUSTENTO</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-sm-12 col-md-12 ajustar-margen">
+                <div class="legenda2 fuente">
+                    <i class="fa fa-edit"></i>
+                    <strong>Datos del Plan de Acción</strong>
+                </div>
+
+                <div class="col-sm-12 col-md-12">
+                    <div class="row">
+                        <div class="form-group">
+                            <div class="col-sm-12">
+                                <label class="control-label asterisco fuente">Plan de Acción:</label>
+                                @Html.TextAreaFor(model => model.o_T_GEND_DISCREPANCIA_PAC_DS.OBSERVACION, new { @class = "form-control fuente", @style = "width:100%; text-transform: none;", @maxlength = "4000", @rows = "3", @placeholder = "Descripción del Plan de Acción (Comentarios).", @autocomplete = "off", @id = "OBSERVACION" })
+                                <span id="charsPlan"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-12 col-md-12">
+                    <div class="row">
+                        <div class="form-group">
+                            <div class="col-sm-3">
+                                <label class="control-label asterisco fuente">Fecha Inicio:</label>
+                                <input type="text" class="form-control clsfechaI" id="txtFechaI" name="txtFechaI" autocomplete="off" value="@Model.o_T_GEND_DISCREPANCIA_PAC_DS.XFECHA_INICIO" />
+                            </div>
+                            <div class="col-sm-3">
+                                <label class="control-label asterisco fuente">Fecha Fin:</label>
+                                <input type="text" class="form-control clsfechaF" id="txtFechaF" name="txtFechaF" autocomplete="off" value="@Model.o_T_GEND_DISCREPANCIA_PAC_DS.XFECHA_FIN" />
+                            </div>
+                            <div class="col-sm-6">
+                                <label class="control-label">
+                                    <i class="fa fa-file-code-o"></i> Archivos
+                                </label>
+                                <small class="form-text text-muted">
+                                    ('docx', 'xlsx', 'pptx', 'pdf', 'doc', 'xls', 'ppt', 'png', 'jpg', 'jpeg', 'txt', 'avi', 'mpeg', 'rar', 'zip', 'mp4' – Tamaño hasta 5 MB)
+                                </small>
+                                @Html.TextBoxFor(model => model.file_archivo, new { type = "file", multiple = "multiple" })
+                                <span class="help-block">Mantenga pulsado el botón Ctrl para seleccionar hasta 5 archivos.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                @if (Model.l_T_GEND_ARCHIVO_PAC_DS.Count() > 0)
+                {
+                    <div class="col-sm-12 col-md-12">
+                        <div class="row">
+                            <div class="form-group">
+                                <div class="col-sm-6">
+                                </div>
+                                <div class="col-sm-6">
+                                    <p><strong>Archivos Subidos:</strong></p>
+                                    <ul>
+                                        @foreach (var item in Model.l_T_GEND_ARCHIVO_PAC_DS)
+                                        {
+                                            <li id="archivo-@item.ID_ARCHIVO_PAC_DS">
+                                                <a href="javascript:void(0)" onclick="descargarArchivo('@item.ID_ARCHIVO_PAC_DS')">
+                                                    <i class="fa fa-download"></i>
+                                                    @item.DESCRIPCION &nbsp;
+                                                    @if (Model.ID_ESTADO_PAC_DS == (int)EnumEstadoPac.PENDIENTE_REV_USER)
+                                                    {
+                                                        <i class="fa fa-close fa-lg text-danger" onclick="eliminarArchivo('@item.ID_ARCHIVO_PAC_DS')"></i>
+                                                    }
+                                                </a>
+                                            </li>
+                                        }
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+
+
+                @if (Model.o_T_GEND_REVISION_PAC_DS != null && Model.o_T_GEND_REVISION_PAC_DS.ID_ESTADO_REV_PAC_DS != 0)
+                {
+                    var estado = Model.o_T_GEND_REVISION_PAC_DS.ID_ESTADO_REV_PAC_DS;
+                    var comentario = Model.o_T_GEND_REVISION_PAC_DS.COMENTARIO;
+
+                    if (estado == (int)EnumEstadoRevPac.RECHAZADO)
+                    {
+                        <div class="col-sm-12 col-md-12">
+                            <div class="row">
+                                <div class="form-group">
+                                    <div class="col-sm-12">
+                                        <div class="card alert-rechazado">
+                                            <h3 style="color: #d9534f;">❌ Rechazado</h3>
+                                            <p style="margin-top: 8px;"><strong>Observación:</strong></p>
+                                            <blockquote>@comentario</blockquote>
+                                            <p class="text-muted"><em>Revisa el plan de acción de esta discrepancia para continuar con la evaluación del plan completo.</em></p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                    else if (estado == (int)EnumEstadoRevPac.ACEPTADO)
+                    {
+                        <div class="col-sm-12 col-md-12">
+                            <div class="row">
+                                <div class="form-group">
+                                    <div class="col-sm-12">
+                                        <div class="card alert-aceptado">
+                                            <h3 style="color: #5cb85c;">✅ Aceptado</h3>
+                                            <p class="text-muted" style="margin-top: 8px;"><em>No se requieren modificaciones adicionales para esta discrepancia.</em></p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                    else if (estado == (int)EnumEstadoRevPac.CORREGIDO)
+                    {
+                        <div class="col-sm-12 col-md-12">
+                            <div class="row">
+                                <div class="form-group">
+                                    <div class="col-sm-12">
+                                        <div class="card alert-corregido">
+                                            <h3 style="color: #0275d8;">🔧 Corregido</h3>
+                                            <p class="text-muted" style="margin-top: 8px;">
+                                                <em>La discrepancia ha sido corregida y se encuentra pendiente de revisión.</em>
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                }
+
+            </div>
+
+
+
+
+
+
+
+
+            @{
+                int cant = Model.l_T_GEND_DISCREPANCIA_PAC_DS.Count();
+                bool esAceptado = Model.o_T_GEND_REVISION_PAC_DS != null &&
+                                  Model.o_T_GEND_REVISION_PAC_DS.ID_ESTADO_REV_PAC_DS == (int)EnumEstadoRevPac.ACEPTADO;
+
+                string atributosBoton = "";
+
+                if (esAceptado)
+                {
+                    atributosBoton = "disabled title=\"Esta discrepancia ya fue aceptada\"";
+                }
+                else if (indiceActual == total)
+                {
+                    atributosBoton = "disabled";
+                }
+            }
+            <div class="row">
+                <div class="col-sm-12 text-right">
+                    @if (cant == 0 || Model.ID_ESTADO_PAC_DS == (int)EnumEstadoPac.PENDIENTE_REV_USER)
+                    {
+                        <button onclick="guardarDiscrepancia(@indiceActual,0)"
+                                class="btn btn-success"
+                                @Html.Raw(atributosBoton)>
+                            <i class="fa fa-save"></i> Guardar
+                        </button>
+                    }
+
+                    <button onclick="cargarAnterior()"
+                            class="btn btn-default" @(indiceActual == 1 ? "disabled" : "")>
+                        <i class="fa fa-arrow-left"></i> Anterior
+                    </button>
+                    <button onclick="cargarSiguiente()"
+                            class="btn btn-primary" @(indiceActual == total ? "disabled" : "")>
+                        <i class="fa fa-arrow-right"></i> Siguiente
+                    </button>
+                    @if (cant == 0 || Model.ID_ESTADO_PAC_DS == (int)EnumEstadoPac.PENDIENTE_REV_USER)
+                    {
+                        <button onclick="guardarDiscrepancia(@indiceActual,1)"
+                                class="btn btn-primary" @(indiceActual == total ? "" : "disabled")>
+                            <i class="fa fa-check-square"></i> Enviar Plan
+                        </button>
+                    }
+                </div>
+            </div>
+
+
+
+            <p></p>
+            <div class="row">
+                <div class="col-sm-12 col-md-12">
+                    <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaError"></ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

@@ -1,0 +1,246 @@
+﻿@using Entidades;
+@model Entidades.T_GENM_FIRMA_LIC
+
+<link href="~/Content/bootstrap-fileinput-master/css/fileinput.css" media="all" rel="stylesheet" />
+<script src="~/Content/bootstrap-fileinput-master/js/fileinput.js" type="text/javascript"></script>
+<script src="~/Content/bootstrap-fileinput-master/js/locales/es.js" type="text/javascript"></script>
+
+@Html.HiddenFor(model => model.ID_FIRMA_LIC)
+@Html.HiddenFor(model => model.FEC_ACT)
+@Html.HiddenFor(model => model.FEC_REG)
+@Html.HiddenFor(model => model.URL_FIRMA)
+
+<div class="modal-dialog">
+    <div class="modal-content">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="Prueba13">
+                <strong>
+                    @if (Model.ID_FIRMA_LIC == 0)
+                    { 
+                        <text>Nueva Responsable</text>
+                    }
+                    else
+                    {
+                        <text>Editar Responsable</text>
+                    }
+                </strong>
+            </h4>
+        </div>
+
+        <div class="modal-body">
+            <form class="form-horizontal">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder"><strong>Datos Generales:</strong></legend>
+
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.ID_PERSONA_NATURAL, new { @class = "col-md-3 col-xs-3 control-label  asterisco" })
+                        <div class="col-md-9 col-xs-9">
+                            @Html.DropDownListFor(model => model.ID_PERSONA_NATURAL, new SelectList(ViewBag.ListaPersonaNatural, "ID_PERSONA_NATURAL", "NOMBRE_COMPLETO"), "", new { @class = "form-control" })
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.ID_CARGO, new { @class = "col-md-3 col-xs-3 control-label asterisco" })
+                        <div class="col-md-9 col-xs-9">
+                            @Html.DropDownListFor(model => model.ID_CARGO, new SelectList(ViewBag.ListaCargo, "ID_CARGO", "DESCRIPCION"), "", new { @class = "form-control" })
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="col-sm-3 col-xs-3 control-label asterisco">Cargar Firma</label>
+                        <div id="kv-avatar-errors-2" class="center-block" style="width:800px;display:none"></div>
+                        <div class="kv-avatar center-block text-center" style="width:200px">
+                            <input type="file" name="FIRMA" id="FIRMA" class="file-loading">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.FLG_ESTADO, new { @class = "col-md-3 col-xs-3 control-label" })
+                        <div class="col-md-9 col-xs-9">
+                            <div class="checkbox">
+                                <label>
+                                    @Html.CheckBoxFor(model => model.FLG_ESTADO) Activar Responsable
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+            </form>
+
+            <div class="row">
+                <div class="col-sm-12 col-md-12">
+                    <div id="divErrorFirmaLic" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaErrorFirmaLic"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button type="button" class="btn btn-primary" id="btnRegistrarFirmaLic">Guardar</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<script type="text/javascript">
+
+    $(function () {
+        $("#ID_PERSONA_NATURAL").css("width", "100%").kendoComboBox({
+            filter: "contains",
+            dataValueField: "ID_PERSONA_NATURAL",
+            dataTextField: "NOMBRE_COMPLETO",
+            placeholder: "[SELECCIONE]",
+            change: function () {
+                var combobox = this;
+                if (combobox.selectedIndex < 0) {
+                    combobox.value("");
+                    return;
+                }
+            }
+        });
+
+        $("#ID_CARGO").css("width", "100%").kendoComboBox({
+            filter: "contains",
+            dataValueField: "ID_CARGO",
+            dataTextField: "DESCRIPCION",
+            placeholder: "[SELECCIONE]",
+            change: function () {
+                var combobox = this;
+                if (combobox.selectedIndex < 0) {
+                    combobox.value("");
+                    return;
+                }
+            }
+        });
+
+        if ($("#ID_FIRMA_LIC").val() == 0) {
+
+            $("#FIRMA").fileinput({
+                overwriteInitial: true,
+                maxFileSize: 1500,
+                showClose: false,
+                showCaption: false,
+                showBrowse: false,
+                browseOnZoneClick: true,
+                removeLabel: '',
+                removeIcon: '<i class="glyphicon glyphicon-remove" style="margin-right: -15px;"></i>',
+                removeTitle: 'Cancelar',
+                elErrorContainer: '#kv-avatar-errors-2',
+                msgErrorClass: 'alert alert-block alert-danger',
+                defaultPreviewContent: '<img src="../Content/images/default-thumbnail.jpg" alt="Actualizar Firma" style="width:160px"><div style="font-weight: 700; padding-top: 10px; padding-bottom: 10px;">Seleccione Firma</div>',
+                layoutTemplates: { main2: '{preview}' + '{remove} {browse}' },
+                allowedFileExtensions: ["jpg", "png"]
+            });
+
+        } else {
+
+            $("#FIRMA").fileinput({
+                overwriteInitial: true,
+                maxFileSize: 1500,
+                showClose: false,
+                showCaption: false,
+                showBrowse: false,
+                browseOnZoneClick: true,
+                removeLabel: '',
+                removeIcon: '<i class="glyphicon glyphicon-remove" style="margin-right: -15px;"></i>',
+                removeTitle: 'Cancelar',
+                elErrorContainer: '#kv-avatar-errors-2',
+                msgErrorClass: 'alert alert-block alert-danger',
+                defaultPreviewContent: '<img src="@Url.Action("DescargarImagenFirma")?Url_Firma=@Model.URL_FIRMA" alt="Actualizar Firma" style="width:160px"><div style="font-weight: 700; padding-top: 10px; padding-bottom: 10px;">Actualizar Firma</div>',
+                layoutTemplates: { main2: '{preview}' + '{remove} {browse}' },
+                allowedFileExtensions: ["jpg", "png"]
+            });
+
+        }
+
+        function validDatosFirmaLic() {
+            $(".valError").removeClass("valError");
+
+            var objData = [];
+            var flg = true;
+
+            if ($("#ID_PERSONA_NATURAL").data("kendoComboBox").value() == null || $("#ID_PERSONA_NATURAL").data("kendoComboBox").value() == "") {
+                flg = false;
+                $('[aria-owns="ID_PERSONA_NATURAL_listbox"]').parents("span").addClass("valError");
+                objData.push({ "ID_PERSONA_NATURAL": [{ ErrorMessage: "Debe seleccionar una persona" }] })
+            }
+
+            if ($("#ID_CARGO").data("kendoComboBox").value() == null || $("#ID_CARGO").data("kendoComboBox").value() == "") {
+                flg = false;
+                $('[aria-owns="ID_CARGO_listbox"]').parents("span").addClass("valError");
+                objData.push({ "ID_CARGO": [{ ErrorMessage: "Debe seleccionar un cargo" }] })
+            }
+
+            if (flg) {
+                $("#divErrorFirmaLic").hide();
+            }
+            else {
+                $("#divErrorFirmaLic").html('<strong>No se puede grabar</strong><ul id="ulListaErrorFirmaLic"></ul>');
+                errorAddJS("divErrorFirmaLic", "ulListaErrorFirmaLic", objData)
+            }
+
+            return flg;
+        }
+
+        $("#btnRegistrarFirmaLic").bind("click", function () {
+            var formData = new FormData();
+
+            var totalFiles = document.getElementById("FIRMA").files.length;
+
+            for (var i = 0; i < totalFiles; i++) {
+                var file = document.getElementById("FIRMA").files[i];
+                formData.append("Firma", file);
+            }
+
+
+            if (validDatosFirmaLic()) {
+
+                formData.append("ID_FIRMA_LIC", $("#ID_FIRMA_LIC").val());
+                formData.append("ID_PERSONA_NATURAL", $("#ID_PERSONA_NATURAL").data("kendoComboBox").value());
+                formData.append("ID_CARGO", $("#ID_CARGO").val());
+                formData.append("URL_FIRMA", $("#URL_FIRMA").val());
+                formData.append("FLG_ESTADO", $('#FLG_ESTADO').is(':checked') == true ? true : false);
+
+
+                $.ajax({
+                    type: 'POST',
+                    url: '/FirmaLic/SaveFirmaLic',
+                    data: formData,
+                    datatype: 'json',
+                    contentType: false,
+                    processData: false,
+                    beforeSend: function () {
+                        bloquoteObject();
+                    },
+                    success: function (data) {
+
+                        console.log(data);
+                        if (!data.rpta) {
+                            errorAddModelo("divErrorFirmaLic", "ulListaErrorFirmaLic", data.errores);
+                        } else {
+
+                            $("#contenedor").modal('hide');
+                            cargarGridFirmaLic();
+
+                        }
+
+                        desbloqObject();
+
+                    }
+                }).fail(function (jqxhr, textStatus, error) {
+                    var err = textStatus + ', ' + error;
+                    console.log("Request Failed: " + err);
+                    desbloqObject();
+                });
+
+            }
+        });
+    });
+</script>

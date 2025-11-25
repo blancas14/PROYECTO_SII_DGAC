@@ -1,0 +1,221 @@
+﻿@using Entidades;
+@model Entidades.BEReporteVigilancia
+@{
+    ViewBag.Title = "GraficoPV";
+}
+
+<style>
+    .k-combobox {
+        width: 100%;
+    }
+
+    .text-center {
+        text-align: center !important;
+    }
+
+    .fw-semibold {
+        font-weight: 600;
+    }
+
+    #apartado1 {
+        width: 245px;
+        height: 150px;
+        border: 3px solid #4F81BD;
+        border-radius: 22px;
+        text-align: center;
+        margin: 10px;
+    }
+
+    #apartado2 {
+        width: 245px;
+        height: 150px;
+        border: 3px solid #C0504D;
+        border-radius: 22px;
+        text-align: center;
+        margin: 10px;
+    }
+
+    #apartado3 {
+        width: 245px;
+        height: 150px;
+        border: 3px solid #604A7B;
+        border-radius: 22px;
+        text-align: center;
+        margin: 10px;
+    }
+
+    .parrafo1 {
+        font-size: 18px;
+        margin: 10px;
+        color: #4F81BD;
+    }
+
+    .valor1 {
+        font-size: 32px;
+        color: #4F81BD;
+    }
+
+    .parrafo2 {
+        font-size: 18px;
+        margin: 10px;
+        color: #77933C;
+    }
+
+    .valor2 {
+        font-size: 32px;
+        color: #77933C;
+    }
+
+    .parrafo3 {
+        font-size: 18px;
+        margin: 10px;
+        color: #CC9900;
+    }
+
+    .valor3 {
+        font-size: 32px;
+        color: #CC9900;
+    }
+
+    .parrafo5 {
+        font-size: 18px;
+        margin: 10px;
+        color: #C0504D;
+    }
+
+    .valor5 {
+        font-size: 32px;
+        color: #C0504D;
+    }
+
+    .parrafo7 {
+        font-size: 18px;
+        margin: 10px;
+        color: #604A7B;
+    }
+
+    .valor7 {
+        font-size: 32px;
+        color: #604A7B;
+    }
+
+    .parrafo8 {
+        font-size: 18px;
+        margin: 10px;
+    }
+
+    .valor8 {
+        font-size: 32px;
+    }
+
+    .color1 {
+        color: #4F81BD;
+    }
+
+    .color2 {
+        color: #604A7B;
+    }
+</style>
+
+<script src="~/Content/Scripts/Base/Grafico/js_GraficoPV.js"></script>
+
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            <i class="fa fa-tasks fa"></i>
+            Reporte de Plan de Vigilancia
+        </h3>
+    </div>
+    <div class="panel-body">
+        <div>
+            <ul class="nav nav-tabs" id="tabReporte">
+                <li class="active"><a data-target="#rpt1" data-toggle="tab">1.- Gráfico PV</a></li>
+                @*<li><a data-target="#rpt2" data-toggle="tab">2.- Gráfico Índice de Cumplimiento</a></li>*@
+            </ul>
+        </div>
+        <div class="tab-content">
+            <div class="tab-pane active" id="rpt1">
+                <br />
+
+                @using (Html.BeginForm("formRpt1"))
+                {
+                    <div class="form-horizontal">
+                        <fieldset class="dhhBorder">
+                            <legend class="dhhBorder"><strong>Criterios de Búsqueda</strong></legend>
+
+                            <div class="row">
+                                <div class="col-sm-4 col-md-4">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.l_T_Genm_Coordinacion_Tecnica, new { @class = "col-sm-4 col-md-4 control-label" })
+                                        <div class="col-sm-8 col-md-8">
+                                            @Html.DropDownListFor(model => model.l_T_Genm_Coordinacion_Tecnica_Idx, new SelectList(Model.l_T_Genm_Coordinacion_Tecnica, "XCOORDINACIONTECNICA", "DESCRIPCION"), "", new { @class = "form-control", @id = "l_T_Genm_Coordinacion_Tecnica_rpt1" })
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-4 col-md-4">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.l_T_Genm_Plan_Vigilancia, new { @class = "col-sm-4 col-md-4 control-label" })
+                                        <div class="col-sm-8 col-md-8">
+                                            @Html.DropDownListFor(model => model.l_T_Genm_Plan_Vigilancia_Idx, new SelectList(Enumerable.Empty<SelectListItem>(), "XID_PLAN_VIGILANCIA_DS", "DESCRIPCION_ANO"), "", new { @class = "form-control", @id = "l_T_Genm_Plan_Vigilancia_Id_rpt1" })
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-4 col-md-4">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.l_T_Genm_Mes, new { @class = "col-sm-4 col-md-4 control-label" })
+                                        <div class="col-sm-8 col-md-8">
+                                            @Html.ListBoxFor(model => model.l_T_Genm_Mes, new MultiSelectList(Model.l_T_Mae_Mes, "ID_MES", "DESCRIPCION"), new { @class = "form-control", @id = "l_T_Genm_Mes_Id_rpt1" })
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div id="divErrorReporte1" class="alert alert-warning alert-dismissible" style="display: none">
+                                        <strong>No se puede grabar</strong>
+                                        <ul id="ulListaErrorReporte1"></ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row col-md-12 inlineCode" align="center">
+
+                                <button type="button" id="btnGenerar" class="btn btn-primary" aria-label="Left Align">
+                                    <span class="glyphicon glyphicon-search" aria-hidden="true"></span>
+                                    Visualizar
+                                </button>
+
+                                @*<button type="button" id="btnExportar" class="btn btn-primary" aria-label="Left Align">
+                                    <span class="glyphicon glyphicon-stats" aria-hidden="true"></span>
+                                    Exportar
+                                </button>*@
+
+
+                            </div>
+
+
+                        </fieldset>
+
+                        <div id="divReportes">
+
+
+                        </div>
+
+
+                    </div>
+                }
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+</div>
+

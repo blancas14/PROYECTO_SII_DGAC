@@ -1,0 +1,106 @@
+﻿@*<style type="text/css">
+        #chart {
+            background: center no-repeat url('../content/shared/styles/world-map.png');
+        }
+    </style>*@
+
+<div class="form-horizontal">
+    <fieldset class="dhhBorder">
+        <legend class="dhhBorder">Criterios de Búsqueda</legend>
+        <div class="row">
+
+            <div class="col-sm-6">
+                <div class="form-group">
+                    <label class="control-label col-sm-4">Año</label>
+                    <div class="col-sm-8">
+                        <select id="anio" name="anio" class="form-control">
+                            <option value="161">2019</option>
+                            <option value="141">2018</option>
+                            <option value="101">2017</option>
+                            <option value="61">2016</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-sm-6">
+                <div class="form-group">
+                    <label class="control-label col-sm-4">Tipo Operación</label>
+                    <div class="col-sm-8">
+                        <select name="ID_TIPO_OPERACION" id="ID_TIPO_OPERACION" class="form-control" style="width:350px;">
+                            @foreach (var item in ViewBag.TipoOperacion)
+                            {
+                                <option value="@item.ID_FORMATO_OPERACION">@item.DESCRIPCION</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="row">
+            <div class="col-sm-12" style="text-align:center;">
+                <div class="form-group">
+                    <div class="col-sm-12">
+                        <button id="btnGenerarGrafico" class="btn"><i class="fa fa-search"></i> Buscar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12">
+                <div id="btnExport" style="display:none;">
+                    <button id="btnExportarGrafico1" class="btn btn-success"><i class="fa fa-file-excel-o"></i> Exportar a Excel</button>
+                </div>
+
+                <div id="gridGrafico" style="height: 600px;">
+
+                </div>
+            </div>
+
+        </div>
+
+    </fieldset>
+</div>
+
+
+<script>
+
+    function ReperteGrafico(data) {
+        //console.log(periodos);
+        console.log(data);
+        $("#gridGrafico").html("");
+
+        $("#btnExport").show();
+
+        $("#gridGrafico").kendoChart({
+            title: {
+                text: "Número de Pasajeros"
+            },
+            dataSource: {
+                data: data
+            },
+            series: [{
+                name: "Total Pasajeros",
+                field: "TOT_PASJ",
+                labels: {
+                    visible: true,
+                    background: "transparent"
+                }
+            }],
+            categoryAxis: {
+                field: "DESC_MES"
+            },
+            tooltip: {
+                visible: true,
+                template: "#= series.name #: #= value #"
+            }
+        });
+
+    }
+
+</script>
+

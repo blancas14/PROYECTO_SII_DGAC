@@ -1,0 +1,87 @@
+﻿@using Entidades
+@model T_GEND_CONCEPTO_PAGO_ONLINE
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="~/Content/EstiloParqueAereo.css" rel="stylesheet" />
+<script src="~/Content/Scripts/Base/BandejaPanel/js_Index.js"></script>
+
+<div class="row" style="padding-top:0px;">
+    <div class="contornoPA">
+
+        <div class="panel panel-primary">
+            <div class="panel-heading">
+                <h3 class="panel-title">
+                    <i class="fa fa-bars"></i> Notificacion - Servicios DGAC
+                </h3>
+            </div>
+            <div class="panel-body">
+                @using (Html.BeginForm("BusquedaMensajesPanel"))
+                {
+                    <div class="form-horizontal">
+                        <fieldset class="dhhBorder">
+                            <legend class="dhhBorder">Criterios de Búsqueda</legend>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="form-horizontal">
+                                        <div class="col-md-8 col-md-offset-1">
+                                            <div class="form-group">
+                                                <label class="col-md-4 control-label" for="DESCRIPCION">Notificador</label>
+                                                <div class="col-md-8">
+                                                    @Html.TextBox("txt_Notificador", "", new { @class = "form-control", data_valid = "num_car", @maxlength = "60", @minlength = "3", @id = "txt_Notificador" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-8 col-md-offset-1">
+                                            <div class="form-group">
+                                                <label class="col-md-4 control-label" for="DESCRIPCION">Servicio</label>
+                                                <div class="col-md-8">
+                                                    @Html.DropDownList("L_Servicio", new SelectList(ViewBag.L_T_MAE_PANEL_SERVICIO, "XID_PANEL_SERVICIO", "TITULO_ESPANOL"), "", new { @class = "form-control", @id = "L_Servicio" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-8 col-md-offset-1">
+                                            <div class="form-group">
+                                                <label class="col-md-4 control-label" for="TIPO DE ATENCION">Atención</label>
+                                                <div class="col-md-8">
+                                                    @Html.DropDownList("L_TipoRegistro", new SelectList(ViewBag.L_T_MAE_TIPO_REGISTRO_SERVICIO, "XID_TIPO_REGISTRO_SERVICIO", "DESCRIPCION"), "", new { @class = "form-control", @id = "L_TipoRegistro" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-sm-12" align="center">
+                                     <button type="submit" class="btn"><i class="fa fa-search"></i> Buscar</button>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+
+                    <div class="col-sm-12 col-md-12">
+                        <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                            <strong>No se puede grabar</strong>
+                            <ul id="ulListaError"></ul>
+                        </div>
+                    </div>
+
+                }
+
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder">Acciones</legend>
+                    <button type="button" class="btn btn-primary" id="btnVerDetalle" data-url="@Url.Action("Detalle","BandejaPanel")"><i class="fa fa-check"></i> Detalle</button>
+                    <button type="button" class="btn pull-right" id="btnRepeat"><i class="fa fa-repeat"></i></button>
+                </fieldset>
+
+
+
+                <div id="ajaxDiv"></div>
+            </div>
+        </div>
+
+        </div>
+</div>

@@ -1,0 +1,173 @@
+﻿@using UtilFactoria
+@using Entidades
+@model IEnumerable<Entidades.T_GENM_BANDEJA>
+@using System.Web.Mvc
+@{
+    ViewBag.Title = "Index";
+}
+
+<style>
+    .k-dropdown {
+        width: 100%;
+    }
+
+    .k-combobox {
+        width: 100%;
+    }
+</style>
+
+<link href="~/Content/EstiloParqueAereo.css" rel="stylesheet" />
+
+<script src="~/Content/Scripts/Base/ConsultaBandejaTotalPA/js_Index.js"></script>
+
+<div class="row" style="padding-top:0px;">
+    <div class="contornoPA">
+
+            <div class="panel panel-primary">
+                <div class="panel-heading">
+                    <i class="fa fa-tasks fa"></i>
+                    Consulta de Bandeja de la Empresa
+                </div>
+                <div class="panel-body">
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder"><strong>Criterios de Búsqueda</strong></legend>
+                        <div class="row">
+                            <div class="col-sm-12 col-md-12">
+                                <div class="form-horizontal">
+
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label" for="EMPRESA">Razón Social</label>
+                                            <div class="col-xs-8">
+                                                @Html.DropDownList("txtRazonSocial", new SelectList(ViewBag.ListaPersonaJuridica, "XPERSONAJURIDICA", "RAZON_SOCIAL"), "[SELECCIONE]", new { id = "txtRazonSocial", @class = "form-control", data_valid = "num_car", @maxlength = "100" })
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label" for="N_MATRICULA">Nº Matrícula</label>
+                                            <div class="col-xs-8">
+                                                @Html.TextBox("txtMatricula", "", new { @class = "form-control", data_valid = "num_car_gui", @maxlength = "100" })
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label" for="N_SERIE">Nº Serie</label>
+                                            <div class="col-xs-8">
+                                                @Html.TextBox("txtSerie", "", new { @class = "form-control", data_valid = "num_car", @maxlength = "100" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-12 col-md-12">
+                                <div class="form-horizontal">
+
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label" for="TIPO_AERONAVE">Tipo Aeronave</label>
+                                            <div class="col-xs-8">
+                                                @Html.DropDownList("filtro_Tipo_Aeronave", new SelectList(ViewBag.Listatipoaeronavepa, "XTIPOAERONAVEPA", "DESCRIPCION"), "[SELECCIONE]", new { id = "filtro_Tipo_Aeronave", @class = "form-control" })
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label" for="TIPO_SERVICIO">Tipo Servicio</label>
+                                            <div class="col-xs-8">
+                                                @Html.DropDownList("filtro_Tipo_Servicio", new SelectList(ViewBag.Listatiposerviciopa, "XTIPOSERVICIOPA", "DESCRIPCION"), "[SELECCIONE]", new { id = "filtro_Tipo_Servicio", @class = "form-control" })
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label" for="TIPO_SERVICIO">Estado Aeronave</label>
+                                            <div class="col-xs-8">
+                                                @Html.DropDownList("filtro_Estado_Aeronave", new SelectList(ViewBag.Listaestadoaeronave, "XESTADOAERONAVEPA", "DESCRIPCION"), "[SELECCIONE]", new { id = "filtro_Estado_Aeronave", @class = "form-control" })
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                            <div class="col-md-12" align="center">
+                                <button type="submit"
+                                        class="btn btn-default btn-sm"
+                                        name="btnBuscar" value="btnBuscar" id="btnBuscarBandejaEmpresa">
+                                    <span class="glyphicon glyphicon-search"></span>&nbsp;Buscar
+
+                                </button> &nbsp;
+                                <button id="btnLimpiarConsulEmpresa" type="button" class="btn btn-default btn-sm">
+                                    <span class="glyphicon glyphicon-refresh"></span>Limpiar
+                                </button>&nbsp;
+                                <button type="button"
+                                        class="btn btn-primary btn-sm"
+                                        name="btnEditarAeronave" id="btnEditarAeronave">
+                                    <span class="glyphicon glyphicon-eye-open"></span>&nbsp;Ver Registro
+                                </button>
+                            </div>
+                        </div>
+                    </fieldset>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div id="gridConsultaBandejaEmpresa">
+
+                            </div>
+                        </div>
+                    </div>
+                    <br />
+
+                    <div class="panel-body">
+                        <div class="form-horizontal">
+
+                            <fieldset class="dhhBorder">
+                                <legend class="dhhBorder"><strong>Leyenda del Registro:</strong></legend>
+                                <div class="row col-md-12">
+                                    <div class="col-sm-3 col-md-3">
+                                        <div class="form-group">
+                                            <div class="col-xs-2" style="background-color: dodgerblue; width: 40px; height: 30px"></div>
+                                            <label class="col-xs-4 control-label">Pendiente</label>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-sm-3 col-md-3">
+                                        <div class="form-group">
+                                            <div class="col-xs-2" style="background-color: lightseagreen; width: 40px; height: 30px"></div>
+                                            <label class="col-xs-6 control-label">Completo Y Enviado</label>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-sm-3 col-md-3">
+                                        <div class="form-group">
+                                            <div class="col-xs-2" style="background-color: lime; width: 40px; height: 30px"></div>
+                                            <label class="col-xs-6 control-label">Completo Sin Enviar</label>
+                                        </div>
+                                    </div>
+
+
+                                    <div class="col-sm-3 col-md-3">
+                                        <div class="form-group">
+                                            <div class="col-xs-2" style="background-color: crimson; width: 40px; height: 30px"></div>
+                                            <label class="col-xs-8 control-label">Completo Con Observaciones</label>
+                                        </div>
+                                    </div>
+
+
+
+                                </div>
+                            </fieldset>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        
+</div>
+

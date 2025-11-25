@@ -1,0 +1,265 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades
+@model T_GENM_PROGRAMACION_MEDICO
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header modal-header-primary" style="cursor: pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="labelOrdenInspeccion">Resumen de Inspecciones</h4>
+        </div>
+
+        <div class="modal-body">
+            @using (Html.BeginForm("formInspecciones"))
+            {
+                <div class="form-horizontal">
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder">Datos Generales</legend>
+
+
+                        <div class="row col-md-12">
+
+                            <div class="form-group">
+                                <label class="control-label col-md-4">Razón Social</label>
+                                <div class="col-md-8">
+                                    <select name="XID_PERSONA_JURIDICA" id="personaJuridicaInspeccion" class="form-control">
+                                        <!--<option value="">[SELECCIONE]</option>-->
+                                        @foreach (var item in Model.l_T_Genm_Persona_Juridica)
+                                        {
+                                            <option value="@item.XPERSONAJURIDICA">@item.RAZON_SOCIAL</option>
+                                        }
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="control-label col-md-4">Giro</label>
+                                <div class="col-md-8">
+                                    <select name="XID_GIRO" id="giroInspeccion" class="form-control">
+                                        <!--<option value="">[SELECCIONE]</option>-->
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group" id="optAerodromoOrdenInspeccion" style="display: none">
+                                <label class="control-label col-md-4">Aeródromo</label>
+                                <div class="col-md-8">
+                                    <select name="ID_AERODROMO" id="aerodromoOrdenInspeccion" class="form-control ID_AERODROMO">
+                                        
+                                    </select>
+                                </div>
+                            </div>
+                            
+                        </div>
+                    </fieldset>
+                </div>
+            }
+
+            <div>
+                <ul class="nav nav-tabs nav-justified" style="font-weight:700">
+                    <li role="presentation" class="active"><a href="#tabInspecciones" role="tab" data-toggle="tab">Ver Inspecciones</a></li>                    
+                </ul>
+
+                <div class="tab-content">
+                    <div role="tabpanel" id="tabInspecciones" class="tab-pane fade in active">
+                        <div style="max-height:350px;overflow-y:auto;">
+                            <table class="table table-striped table-bordered table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Tipo Inspección</th>
+                                        <th>Planificado</th>
+                                        <th>Programado</th>
+                                        <th>Cumplido</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="procesando" id="dataInspecciones"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">                
+                <button type="button" class="btn btn-default btn-md" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(function () {
+        var XID_GIRO = $("#formCalendarIndex input[name=XID_GIRO]").val();
+        var XID_HABILITACION = $("#formCalendarIndex input[name=XID_HABILITACION]").val();
+
+        $("#personaJuridicaInspeccion").css("width", "100%").kendoComboBox({
+            dataTextField: "RAZON_SOCIAL",
+            dataValueField: "XPERSONAJURIDICA",
+            change: function (e) {
+                if (this.value() && this.value().trim().length > 0)
+                {
+                    var url = "/ProgramacionMensualMedico/GetGiroxPJ?XID_GIRO=" + XID_GIRO + "&XID_PERSONA_JURIDICA=" + this.value() + "&XID_HABILITACIONES=" + XID_HABILITACION;
+                    $.getJSON(url, function (data) {
+
+                        var options = [];
+
+                        //console.log(data.T_GENM_GIRO);
+                        $.each(data.T_GENM_GIRO, function (i, item) {
+                            options.push({
+                                XID_GIRO: item.XGIRO,
+                                DESCRIPCION: item.DESCRIPCION
+                            });
+                        });
+                        var select = $("#giroInspeccion").data("kendoComboBox");
+                        select.setDataSource(options);
+                        select.value([]);
+                        select.select(0);
+                        select.trigger("change");
+                        //console.log(options);
+                    });
+
+                } else {
+                    var select = $("#giroInspeccion").data("kendoComboBox");
+                    select.setDataSource([]);
+                    select.value([]);
+
+                    $("#dataInspecciones").html('');
+                }
+
+
+            }
+        });
+
+        var pj_air_ope = $("#personaJuridicaInspeccion").data("kendoComboBox");
+        pj_air_ope.trigger("change");
+
+        $("#giroInspeccion").css("width", "100%").kendoComboBox({
+            filter: "contains",
+            dataTextField: "DESCRIPCION",
+            dataValueField: "XID_GIRO",
+            change: function (e) {
+
+                if (this.value() && this.value().trim().length > 0) {
+
+                    
+                    var o_Programacion = {
+                        XID_PERSONA_JURIDICA: $.trim($("#personaJuridicaInspeccion").data("kendoComboBox").value()),
+                        XID_GIRO: $.trim($("#giroInspeccion").data("kendoComboBox").value()),                    
+                        ID_MES: $.trim($("#ID_MES").data("kendoComboBox").value()),
+                        ID_PERSONA_NATURAL: $.trim($("#ID_PERSONA_NATURAL").data("kendoComboBox").value()),
+                        XID_PLAN_MEDICO: $("#XID_PLAN_MEDICO").val(),
+                        XID_ANO: $("#XID_ANO").val(),
+                        XID_AERODROMO: $("#formCalendarIndex input[name=XID_AERODROMO]").val()
+                    }
+
+                    $.ajax({
+                        url: "/ProgramacionMensualMedico/GetInspecciones",
+                        data: o_Programacion,
+                        beforeSend: function () {
+                            $(".procesando").html('<tr style="font-weight:700; text-align:center"><td colspan="4">Procesando...</td></tr>');
+                        },
+                        success: function (data) {
+
+                            if (data.FLG_GIRO) {
+                                $("#dataInspecciones").html('');
+                                $("#optAerodromoOrdenInspeccion").show();
+
+
+                                var options = [];
+
+                                //console.log(data.T_GENM_GIRO);
+                                $.each(data.l_T_Mae_Aerodromo, function (i, item) {
+                                    options.push({
+                                        ID_AERODROMO: item.ID_AERODROMO,
+                                        DESCRIPCION: item.DESCRIPCION
+                                    });
+                                });
+                                var select = $("#aerodromoOrdenInspeccion").data("kendoComboBox");
+                                select.setDataSource(options);
+                                select.value([]);
+                                select.trigger("change");
+
+                            } else {
+                                $("#optAerodromoOrdenInspeccion").hide();
+                                var options = [];
+                                var select = $("#aerodromoOrdenInspeccion").data("kendoComboBox");
+                                select.setDataSource(options);
+                                select.value([]);
+
+                                var rows = "";
+                                $.each(data.T_MAE_TIPO_INSPECCION, function (index, item) {
+                                    rows += "<tr style='background-color:" + item.COLOR + "'>" +
+                                        "<td>" + item.DESCRIPCION + "</td>" +
+                                        "<td>" + item.T_PROGRAMADO + "</td>" +
+                                        "<td>" + item.T_PLANIFICADO + "</td>" +
+                                        "<td>" + item.T_CUMPLIDO + "</td>" +
+                                        "</tr>";
+                                });
+                                $("#dataInspecciones").html(rows);
+                            }
+                            
+
+                        }
+                    });
+
+                }
+                else {                    
+                    $("#dataInspecciones").html('');
+                }
+
+            }
+        });
+
+        $("#aerodromoOrdenInspeccion").css({ "width": "100%" }).kendoComboBox({
+            filter: "contains",
+            dataTextField: "DESCRIPCION",
+            dataValueField: "ID_AERODROMO",
+            change: function (e) {
+                if (this.value() && this.value().trim().length > 0) {
+                    var o_Programacion = {
+                        XID_PERSONA_JURIDICA: $.trim($("#personaJuridicaInspeccion").data("kendoComboBox").value()),
+                        XID_GIRO: $.trim($("#giroInspeccion").data("kendoComboBox").value()),
+                        ID_MES: $.trim($("#ID_MES").data("kendoComboBox").value()),
+                        ID_PERSONA_NATURAL: $.trim($("#ID_PERSONA_NATURAL").data("kendoComboBox").value()),
+                        XID_PLAN_MEDICO: $("#XID_PLAN_MEDICO").val(),
+                        XID_ANO: $("#XID_ANO").val(),
+                        XID_AERODROMO: $.trim($("#aerodromoOrdenInspeccion").data("kendoComboBox").value()),
+                    }
+
+                    $.ajax({
+                        url: "/ProgramacionMensualMedico/GetInspeccionesAerodromo",
+                        data: o_Programacion,
+                        beforeSend: function () {
+                            $(".procesando").html('<tr style="font-weight:700; text-align:center"><td colspan="4">Procesando...</td></tr>');
+                        },
+                        success: function (data) {
+
+                            if (data.rpta) {
+                                $("#dataInspecciones").html('');
+                                $("#optAerodromoOrdenInspeccion").show();
+
+                                var rows = "";
+                                $.each(data.T_MAE_TIPO_INSPECCION, function (index, item) {
+                                    rows += "<tr style='background-color:" + item.COLOR + "'>" +
+                                        "<td>" + item.DESCRIPCION + "</td>" +
+                                        "<td>" + item.T_PROGRAMADO + "</td>" +
+                                        "<td>" + item.T_PLANIFICADO + "</td>" +
+                                        "<td>" + item.T_CUMPLIDO + "</td>" +
+                                        "</tr>";
+                                });
+                                $("#dataInspecciones").html(rows);
+
+                            } 
+
+
+                        }
+                    });
+                } else {
+                    $("#dataInspecciones").html('');
+                }
+            }
+        });
+
+    });
+</script>

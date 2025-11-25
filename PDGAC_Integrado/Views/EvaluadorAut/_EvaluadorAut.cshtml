@@ -1,0 +1,198 @@
+﻿@using Entidades;
+@model Entidades.T_GENM_AUTOR_EVALUACION_AUT
+
+<script src="~/Content/Scripts/Base/EvaluadorAut/js_EvaluadorAut.js"></script>
+
+@Html.HiddenFor(model => model.ID_AUTOR_EVALUACION_AUT, new { id = "ID_AUTOR_EVALUACION_AUT" })
+@Html.HiddenFor(model => model.ID_USUARIO_REG)
+@Html.HiddenFor(model => model.ID_USUARIO_ACT)
+@Html.HiddenFor(model => model.FEC_ACT)
+@Html.HiddenFor(model => model.FEC_REG)
+@Html.HiddenFor(model => model.XID_AUTOR_EVALUACION_AUT, new { id = "XID_AUTOR_EVALUACION_AUT" })
+@Html.HiddenFor(model => model.XID_USUARIO, new { id = "XID_USUARIO" })
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="Prueba13">
+                <strong>
+                    @if (Model.XID_AUTOR_EVALUACION_AUT.Trim().Equals(string.Empty))
+                    { <text>Asignar Evaluador</text> }
+                    else
+                    { <text>Consultar Evaluador</text> }
+                </strong>
+            </h4>
+        </div>
+
+        <div class="modal-body">
+            <form class="form-horizontal">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder"><strong>Datos Generales:</strong></legend>
+
+                    @if (Model.XID_AUTOR_EVALUACION_AUT.Trim().Equals(string.Empty))
+                    {
+                        <div class="row">
+                                <div class="col-md-5">
+                                    <div class="form-group">
+                                        <label class="col-md-2 control-label" for="DESCRIPCION">Area</label>
+                                        <div class="col-md-10">
+                                            @Html.DropDownListFor(model => model.XID_AREA_EVALUACION_AUT, new SelectList(ViewBag.L_T_MAE_AREA_EVALUACION_AUT, "XID_AREA_EVALUACION_AUT", "DESCRIPCION"),"", new { @class = "form-control", @id = "L_AreaEvaluadoraAUT" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-7">
+                                    <div class="form-group">
+                                        <label class="col-md-3 control-label" for="DESCRIPCION">Colaborador</label>
+                                        <div class="col-md-9">
+                                            <div class="input-group">
+                                                
+                                                @Html.TextBoxFor(model => model.NOMBRE_EVALUADOR_AUT, new { @class = "form-control", placeholder = "Buscar Colaborador", data_valid = "", @id = "NOMBRE_EVALUADOR_AUT", @autocomplete = "off" })
+                                                <span class="input-group-btn">
+                                                    <button class="btn btn-default" type="button" onclick="ResetTextBox()"><span class="glyphicon glyphicon-pencil"></span></button>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="row">
+                            <div class="col-md-5">
+                                <div class="form-group">
+                                    <label class="col-md-2 control-label" for="DESCRIPCION">Area</label>
+                                    <div class="col-md-10">
+                                        <p class="form-control-static"> @Html.DisplayFor(model => model.DESC_AREA_EVALUACION_AUT, new { }) </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-7">
+                                <div class="form-group">
+                                    <label class="col-md-3 control-label" for="DESCRIPCION">Situación :</label>
+                                        <div class="col-md-9 col-xs-9">
+                                            @Html.CheckBoxFor(model => model.FLG_ESTADO)
+                                        </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                    <div class="row" style="padding-bottom:15px;">
+                        <div class="col-md-12" >
+                            <div class="col-md-8 col-md-offset-2 panel-border" id="div_InfoColaborador" style="display:none;">
+                                <div class="row" style="padding:20px 5px 0px 5px;">
+                                    <div class="col-md-4" style="outline-color: blue;" align="center">
+                                        <img id="imgAccount" class="img-responsive" src="" style="width:150px;" />
+                                        <span class="text-danger">Foto Institucional</span>
+                                    </div>
+                                    <div class="col-md-8" style="outline-color: red;">
+                                        <div class="form-group">
+                                            <label for="nomAccount">Nombre de Usuario</label>
+                                            <p id="nomAccount">-</p>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label for="puestoAccount">Direccion</label>
+                                            <p id="DirecAccount">-</p>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label for="areaAccount">Coordinacion</label>
+                                            <p id="CoordiAccount">-</p>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label for="correoAccount">Cargo</label>
+                                            <p id="CargoAccount">-</p>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label for="correoAccount">Especialidad</label>
+                                            <p id="EspecAccount">-</p>
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label for="correoAccount">Correo</label>
+                                            <p id="CorreoAccount">-</p>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div> 
+                    </div>
+                    
+
+                </fieldset>
+
+                <div class="row">
+                    <div class="col-sm-12 col-md-12" style="padding-bottom:0px;">
+                        <div id="divErrorEvaluador" class="alert alert-warning alert-dismissible" style="display: none">
+                            <strong>No se puede grabar</strong>
+                            <ul id="ulListaErrorEvaluador"></ul>
+                        </div>
+                    </div>
+                </div>
+                
+
+            </form>
+  
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                    @if (Model.XID_AUTOR_EVALUACION_AUT.Trim().Equals(string.Empty))
+                    {
+                        <button type="button" class="btn btn-primary btn-sm" id="btnRegistrarEvaluador">Guardar</button>
+                    }
+                    else
+                    {
+                        <button type="button" class="btn btn-primary btn-sm" id="btnUpdateEvaluador">Guardar</button>
+                    }
+                        <button type="button" class="btn btn-default btn-sm" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(function () {
+
+        $('#FLG_ESTADO').bootstrapToggle({
+            on: 'Activo',
+            off: 'Inactivo'
+        });
+
+        $("#NOMBRE_EVALUADOR_AUT").typeahead({
+            source: function (query, process) {
+
+                $("#div_InfoColaborador").hide();
+                $("#imgAccount").attr("src", "");
+
+                return $.getJSON("@Url.Action("SearchPersonaNatural")?NOMBRE_EVALUADOR_AUT=" + query, function (data) {
+                    return process(data.T_GENM_PERSONA_NATURALES);
+                });
+            },
+            displayText: function (item) {
+                return item.NOMBRE_COMPLETO;
+            },
+            updater: function (item) {
+                _GetInfoColaborador(item.XID_USUARIO);
+                $("#div_InfoColaborador").show();
+                $("#XID_USUARIO").val(item.XID_USUARIO);
+                $("#NOMBRE_EVALUADOR_AUT").prop("readonly", true);
+                return item.NOMBRE_COMPLETO;
+            }
+        });
+
+
+        if ($.trim($("#XID_AUTOR_EVALUACION_AUT").val()).length > 0) {
+
+            $("#div_InfoColaborador").show();
+            _GetInfoColaborador($("#XID_USUARIO").val());
+        }
+    });
+
+    
+
+</script>

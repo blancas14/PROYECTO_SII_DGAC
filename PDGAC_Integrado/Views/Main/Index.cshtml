@@ -1,0 +1,211 @@
+﻿@using UtilFactoria;
+@using Entidades;
+@using Entidades.Helpers;
+@using UtilesWeb
+@using System.Web.Mvc
+@model T_GENM_USUARIO
+
+<script type="text/javascript" src="@Url.Content("~/Content/Scripts/Base/js_Main.js")"></script>
+<link href="~/Content/EstiloParqueAereo.css" rel="stylesheet" />
+
+<style>
+    h1, h2, h3, h4, h5, h6 {
+        font-weight: 100 !important;
+    }
+    .icon {
+      float: left;
+      color:#337ab7;
+      position: relative;
+    }
+
+.content {
+  margin-top: 0px;
+  margin-left: 100px;
+}
+
+.ibox-tools {
+    display: block;
+    float: none;
+    margin-top: 0;
+    position: absolute;
+    top: 10px;
+    right: 30px;
+    padding: 0;
+    text-align: right;
+    cursor:pointer;
+}
+
+.customer-photo{
+    display: inline-block;
+    width: 50px;
+    height: 55px;
+    border-radius: 50%;
+    background-size: 32px 35px;
+    background-position: center center;
+    vertical-align: middle;
+    line-height: 32px;
+    box-shadow: inset 0 0 1px #999, inset 0 0 10px rgba(0,0,0,.2);
+    margin-left: 5px;
+}
+.table-wrapper-scroll-y {
+    display: block;
+    max-height: 300px;
+    overflow-y: auto;
+    -ms-overflow-style: -ms-autohiding-scrollbar;
+}
+
+</style>
+
+<div class="row">
+    <div class="col-md-12 visible-lg visible-md">
+        <h2>Bienvenido @DataUtil.TitleCaseString(VariablesWeb.oT_Genm_Usuario.o_T_GENM_PERSONA_NATURAL.NOMBRE)</h2>
+    </div>
+    <div class="col-md-12 visible-sm visible-xs">
+        <h3>Bienvenido @DataUtil.TitleCaseString(VariablesWeb.oT_Genm_Usuario.o_T_GENM_PERSONA_NATURAL.NOMBRE)</h3>
+    </div>
+</div>
+@if (VariablesWeb.oT_Genm_Usuario.FLAG_USUARIO_INTERNO)
+{
+    <div class="row">
+        <div class="col-lg-12">
+            <label>ROL :</label> &nbsp;@VariablesWeb.oT_Genm_Usuario.DE_CARGO.ToUpper().Trim()
+        </div>
+    </div>
+}
+else
+{
+    <div class="row">
+        <div class="col-lg-12">
+            <label>RAZÓN SOCIAL :</label>&nbsp; @VariablesWeb.oT_Genm_Usuario.RAZON_SOCIAL.ToUpper().Trim()
+        </div>
+    </div>
+}
+
+
+<hr>
+
+<div class="row">
+
+    @if (ViewBag.FLG_USUARIO == true)
+    {
+        @Html.Partial("_ListaCursos")
+        
+        if (ViewBag.FLAG_RESPONSABLE)
+        {
+            @Html.Partial("_ListaColaboradores")
+        }
+        if (ViewBag.FLG_VACACIONES)
+        {
+            @Html.Partial("_ListaVaciones")
+        }
+
+        if (ViewBag.XCARGO == "1")
+        {
+            @Html.Partial("_ListaLicencias")
+            @*Html.Partial("_ListaInformacionINSPEC", Model)*@
+        }
+        else if (ViewBag.XCARGO == "4" && ViewBag.XCOORDINACION_TECNICA != "4")
+        {
+            @Html.Partial("_ListaLicencias")
+        }
+        else if (ViewBag.XCOORDINACION_TECNICA == "4" && ViewBag.XCARGO == "4")
+        {
+            @*Html.Partial("_ListaInformacionCT", Model)*@
+        }
+
+
+        /*
+        if (ViewBag.XCOORDINACION_TECNICA == "4" && ViewBag.XCARGO == "4")
+        {
+            //@Html.Partial("_ListaInformacionCT", Model)
+        }
+        else if (ViewBag.XCARGO == "1")
+        {
+            @Html.Partial("_ListaLicencias")
+            //@Html.Partial("_ListaInformacionINSPEC", Model)
+        }
+        else if (ViewBag.XCARGO == "4")
+        {
+            @Html.Partial("_ListaLicencias")
+        }
+         */ 
+    }
+
+
+</div>
+
+<div class="row">
+
+
+    @*
+    <div class="col-lg-12">
+        <div class="panel panel-primary">
+            <div class="panel-heading">
+                <h3 class="panel-title"><i class="fa fa-user"></i> Datos de Usuario</h3>
+            </div>
+            <div class="panel-body">
+                <div class="row">
+                    <div class="col-lg-2">
+                        <label>NOMBRE:</label>
+                    </div>
+                    <div class="col-lg-10">
+                        <p>@VariablesWeb.oT_Genm_Usuario.o_T_GENM_PERSONA_NATURAL.NOMBRE_COMPLETO</p>
+                    </div>
+                </div>
+                @if (VariablesWeb.oT_Genm_Usuario.FLAG_USUARIO_INTERNO)
+                {
+                    <div class="row">
+                        <div class="col-lg-2">
+                            <label>COORDINACIÓN:</label>
+                        </div>
+                        <div class="col-lg-10">
+                            <p>@VariablesWeb.oT_Genm_Usuario.DE_COORDINACION_TECNICA.ToUpper().Trim()</p>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-2">
+                            <label>CARGO:</label>
+                        </div>
+                        <div class="col-lg-10">
+                            @VariablesWeb.oT_Genm_Usuario.DE_CARGO.ToUpper().Trim()
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <div class="row">
+                        <div class="col-lg-2">
+                            <label>RAZÓN SOCIAL:</label>
+                        </div>
+                        <div class="col-lg-10">
+                            @VariablesWeb.oT_Genm_Usuario.RAZON_SOCIAL.ToUpper().Trim()
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div> 
+    *@
+
+@*
+    @if (ViewBag.FLG_USUARIO == true)
+    {
+        @Html.Partial("_ListaCursos")
+
+        if (ViewBag.XCOORDINACION_TECNICA == "4" && ViewBag.XCARGO == "4")
+        {
+            @Html.Partial("_ListaInformacionCT", Model)
+        }
+        else if (ViewBag.XCARGO == "1")
+        {
+            @Html.Partial("_ListaLicencias")
+            @Html.Partial("_ListaInformacionINSPEC", Model)
+        }
+        else if (ViewBag.XCARGO == "4")
+        {
+            @Html.Partial("_ListaLicencias")
+        }
+    }
+*@
+
+</div>

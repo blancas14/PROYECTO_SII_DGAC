@@ -1,0 +1,73 @@
+﻿<div class="modal-dialog">
+    <div class="modal-content">
+        <div class="modal-header modal-header-primary">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title">Subir Archivo</h4>
+        </div>
+
+        <div class="modal-body">
+            <form class="form-horizontal">
+                <p>
+                    <input id="campoSubirArchivo" name="campoSubirArchivo" type="file" class="file" data-show-upload="false" data-show-caption="true" data-allowed-file-extensions='["pdf"]'>          
+                </p>
+            </form>
+            <div class="row">
+                <div class="col-sm-12 col-md-12">
+                    <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaError"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button type="submit" class="btn btn-primary btn-md" id="btnGuardarArchivo">Aceptar</button>
+                <button id="btnCerrarArchivo" type="button" class="btn btn-default btn-md" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(function () {
+        $("#campoSubirArchivo").fileinput({
+            language: 'es',
+            showPreview: false
+        });
+
+        $("#btnGuardarArchivo").click(function () {
+            var formData = new FormData();
+
+            var totalArchivos = document.getElementById("campoSubirArchivo").files.length;
+
+            for (var i = 0; i < totalArchivos; i++) {
+                var file = document.getElementById("campoSubirArchivo").files[i];
+                formData.append("DocumentoAdjunto", file);
+            }
+
+            $.ajax({
+                type: 'POST',
+                url: "@Url.Action("GuardarArchivo")",
+                data: formData,
+                dataType: "json",
+                contentType: false,
+                processData: false,
+                beforeSend: function () {
+                    bloquoteObject();
+                },
+                success: function (data) {
+                    if (!data.rpta) {
+                        console.log(data.errores);
+                        errorAddModelo("divError", "ulListaError", data.errores);
+                    }
+                    else {
+                        $("#btnCerrarArchivo").click();
+                        cargarDocumentos()
+                    }
+                    desbloqObject();
+                }
+            });
+        });
+    });
+</script>

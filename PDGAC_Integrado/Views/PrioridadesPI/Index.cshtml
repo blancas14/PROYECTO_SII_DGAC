@@ -1,0 +1,214 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades;
+@model T_MAE_PRIORIDAD_PI
+
+@{
+    ViewBag.Title = "Index";
+}
+
+<br />
+<div class="row">
+    <div class="contornoPA">
+        <div class="panel panel-primary">
+            <div class="panel-heading">
+                <h3 class="panel-title">
+                    <i class="fa fa-tasks fa"></i>
+                    Gestión de Prioridades
+                </h3>
+            </div>
+            <div class="panel-body">
+                @using (Html.BeginForm("searchPrioridadPI"))
+                {
+                    <div class="form-horizontal">
+                        <fieldset class="dhhBorder">
+                            <legend class="dhhBorder">Criterios de Búsqueda</legend>
+
+                            <div class="row col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.DESCRIPCION, new { @class = "control-label col-md-4" })
+                                    <div class="col-md-8">
+                                        @Html.TextBoxFor(model => model.DESCRIPCION, new { id = "txtDESCRIPCION", @class = "form-control", placeholder = "Buscar Prioridad" })
+                                        @Html.ValidationMessageFor(model => model.DESCRIPCION)
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <div class="col-md-offset-4 col-md-8">
+                                        <button type="submit" class="btn btn-default"><span class="glyphicon glyphicon-search" aria-hidden="true"></span> Buscar</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                }
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <button type="button" id="addPrioridadPI" class="btn btn-primary"
+                                data-url="@Url.Action("PrioridadPI", "PrioridadesPI", new { })">
+                            Registrar Prioridad
+                        </button>
+
+                        <button type="button" id="editPrioridadPI" class="btn btn-primary"
+                                data-url="@Url.Action("PrioridadPI", "PrioridadesPI", new { })">
+                            Modificar Prioridad
+                        </button>
+                        <p></p>
+                        <div id="gridPrioridadPI">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(function (e) {
+        cargarGridPrioridad();
+
+        $("#searchPrioridadPI").submit(function (e) {
+            e.preventDefault();
+            cargarGridPrioridad();
+        });
+
+        $("#addPrioridadPI").click(function () {
+
+            var url = $(this).attr('data-url');
+            var divModal = $(this).attr('data-div');
+            var divContenedor = $(this).attr('data-contenedor');
+
+            var seccionModal = ".seccionModal";
+            var seccionContenedor = ".contenedor";
+
+            if (divModal) {
+                seccionModal = "#" + divModal;
+            }
+
+            if (divContenedor) {
+                seccionContenedor = "#" + divContenedor;
+            }
+
+            $.ajax({
+                url: url,
+                beforeSend: function () {
+                    bloquoteObject();
+                },
+                success: function (data) {
+                    desbloqObject();
+                    $(seccionModal).html(data);
+                    $(seccionContenedor).modal('show');
+                }
+            });
+        });
+
+        $("#editPrioridadPI").click(function () {
+
+
+            var dataPrioridadPI = $("#gridPrioridadPI").data("kendoGrid");
+            var itemPrioridadPI = dataPrioridadPI.dataItem(dataPrioridadPI.select());
+            if (itemPrioridadPI != undefined) {
+
+                var url = $(this).attr('data-url') + '?ID_PRIORIDAD_PI=' + itemPrioridadPI.ID_PRIORIDAD_PI;
+                var divModal = $(this).attr('data-div');
+                var divContenedor = $(this).attr('data-contenedor');
+
+                var seccionModal = ".seccionModal";
+                var seccionContenedor = ".contenedor";
+
+                if (divModal) {
+                    seccionModal = "#" + divModal;
+                }
+
+                if (divContenedor) {
+                    seccionContenedor = "#" + divContenedor;
+                }
+
+                $.ajax({
+                    url: url,
+                    beforeSend: function () {
+                        bloquoteObject();
+                    },
+                    success: function (data) {
+                        desbloqObject();
+                        $(seccionModal).html(data);
+                        $(seccionContenedor).modal('show');
+                    }
+                });
+
+            }
+            else {
+                bootbox.alert("Seleccione un registro de la tabla");
+            }
+        });
+    });
+
+    function cargarGridPrioridad() {
+
+        $("#gridPrioridadPI").html('');
+
+
+        var dataSource = new kendo.data.DataSource({
+            transport: {
+                read: {
+                    type: "POST",
+                    url: "@Url.Action("ListarPrioridades")",
+                    contentType: "application/json",
+                    dataType: 'json'
+                },
+                parameterMap: function (options, operation) {
+                    return JSON.stringify({
+                        DESCRIPCION: $('#txtDESCRIPCION').val(),
+                        page: options.page,
+                        pageSize: options.pageSize
+                    });
+                }
+            },
+            schema: {
+                data: "data",
+                total: "total",
+                type: 'json',
+                model: {
+                    fields: {
+                        ID_PRIORIDAD_PI: { type: "number" },
+                        DESCRIPCION: { type: "string" },
+                        VALOR: { type: "number" },
+                        FLG_ESTADO: { type: "boolean" }
+                    }
+                }
+            },
+            pageSize: 10,
+            serverPaging: true,
+            serverFiltering: true,
+            serverSorting: true
+        });
+
+        var grid = $("#gridPrioridadPI").kendoGrid({
+            dataSource: dataSource,
+            scrollable: true,
+            pageable: true,
+            selectable: "multiple",
+            columns: [
+                {
+                    field: "ID_PRIORIDAD_PI",
+                    title: "ID_PRIORIDAD_PI",
+                    hidden: true
+                }, {
+                    field: "DESCRIPCION",
+                    title: "DESCRIPCIÓN",
+                    flex: 1
+                }, {
+                    field: "VALOR",
+                    title: "VALOR",
+                    flex: 1
+                }, {
+                    field: "FLG_ESTADO",
+                    title: "ACTIVO",
+                    template: "# if (FLG_ESTADO == true) {# <input type='checkbox' checked='checked' disabled='disabled'/> # } else {# <input type='checkbox' disabled='disabled'/> #} #",
+                    width: 150
+                }]
+        }).data("kendoGrid");
+
+    }
+</script>

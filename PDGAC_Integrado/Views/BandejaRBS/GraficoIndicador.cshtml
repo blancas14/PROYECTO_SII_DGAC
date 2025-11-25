@@ -1,0 +1,264 @@
+﻿@using UtilFactoria
+@using Entidades
+
+@model T_GEND_INDICADOR_ANIO_RBS
+@{
+    ViewBag.Title = "GraficoIndicador";
+}
+
+
+<link href="https://fonts.googleapis.com/css?family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link href="~/Content/EstiloSSP.css" rel="stylesheet" />
+
+<style>
+    .fw-semibold {
+        font-weight: bolder;
+    }
+
+    .chart-wrapper {
+        height: 500px;
+        background: #fff;
+        /*margin: 20px auto;*/
+    }
+
+    .k-combobox {
+        width: 100%;
+    }
+
+    .nav-tabs {
+        cursor: pointer;
+    }
+
+        .nav-tabs > li.active > a, .nav-tabs > li.active > a:focus, .nav-tabs > li.active > a:hover {
+            color: #337ab7;
+            cursor: default;
+            background-color: #fff;
+            border-bottom: 4px solid;
+        }
+
+    .fa-x {
+        font-size: 1.5em;
+        margin-top: 7px;
+    }
+
+    .mitabla {
+        border-collapse: collapse;
+        width: 30%;
+        margin: 0 auto;
+        border: 0.5px solid black;
+        font-family: Arial Narrow;
+        letter-spacing: 0.0625em;
+    }
+
+        .mitabla th {
+            color: white;
+            font-weight: bold;
+            padding: 5px;
+            border: 0.5px solid black;
+        }
+
+        .mitabla td {
+            padding: 5px;
+            border: 0.5px solid black;
+        }
+
+
+    .centrado {
+        text-align: center;
+    }
+
+    .derecha {
+        text-align: right;
+    }
+
+    .negrita {
+        font-weight: bold;
+    }
+
+    .color-white {
+        color: white;
+    }
+
+    #nivelDiv {
+        position: relative;
+        display: inline-block;
+        margin-top: 20px;
+    }
+
+    .custom-badge-large {
+        background-color: #337ab7;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 5px;
+        font-size: 24px;
+        font-weight: bold;
+    }
+
+    .header-nivel-1 {
+        background-color: #8497B0;
+    }
+
+    .header-nivel-2 {
+        background-color: #548235;
+    }
+
+    .header-nivel-3 {
+        background-color: #BF8F00;
+    }
+
+    .header-nivel-4 {
+        background-color: #C9C9C9;
+    }
+
+    .header-nivel-5 {
+        background-color: #305496;
+    }
+
+    .header-nivel-6 {
+        background-color: #DDEBF7;
+    }
+
+    .alert-heading {
+        color: #ff0000;
+    }
+
+    .target-heading {
+        color: #008000;
+    }
+
+    .validity-heading {
+        color: #0000ff;
+    }
+
+
+
+
+</style>
+
+
+<script src="~/Content/Scripts/Base/BandejaRBS/js_GraficoIndicador.js"></script>
+
+
+<div class="panel panel-primary boxes">
+    <div class="panel-heading clearfix fuente">
+        <i class="fa fa-tasks fa"></i>
+        <b>Libro 04 - Gráfico de Indicador </b>
+    </div>
+    <div class="panel-body fuente">
+        @Html.HiddenFor(model => model.XID_VIGILANCIA_RBS)
+
+        @{
+            var firstItem = true;
+        }
+
+        <ul class="nav nav-tabs" id="tabs">
+            @foreach (var item in Model.l_T_MAE_INDICADOR_RBS)
+            {
+                <li class="@(firstItem ? "active" : "")">
+                    <a href="#tabContent_@item.ID_INDICADOR_RBS" data-toggle="tab" data-id="@item.ID_INDICADOR_RBS">
+                        <p class="list-group-item-text text-center">
+                            <strong>
+                                <span class="visible-lg visible-md">@item.DESCRIPCION</span>
+                                <span class="fa fa-user fa-x"></span>&nbsp;&nbsp;
+                            </strong>
+                        </p>
+                    </a>
+                </li>
+
+                firstItem = false;
+            }
+        </ul>
+
+
+
+        <div class="tab-content">
+
+            <div class="tab-pane fade in active" id="tabContent_@Model.ID_INDICADOR_RBS">
+
+                <div class="row">
+                    <div class="col-md-6" id="divChart">
+                        <div class="well well-sm">
+                            <p class="fw-semibold">Preceding Year </p>
+                            <div id="chartP" class="chart-wrapper"></div>
+                        </div>
+                    </div>
+                    <div class="col-md-6" id="divChart">
+                        <div class="well well-sm">
+                            <p class="fw-semibold">Current Year </p>
+                            <div id="chart" class="chart-wrapper"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="tab-content">
+            <table class="mitabla" id="tblMatriz">
+
+                <tr>
+                    <th class="centrado header-nivel-5">Objetivo</th>
+                    <th class="centrado header-nivel-5">Promedio Actual</th>
+                </tr>
+                <tr>
+                    <td class="centrado negrita" id="valorMeta"></td>
+                    <td class="centrado negrita" id="valorPromedio"></td>
+                </tr>
+
+            </table>
+        </div>
+
+        <div class="tab-content">
+            <div class="row">
+                <!-- Primera División: Letras A y B -->
+                <div class="col-md-6 col-sm-6">
+                    <h2 class="alert-heading">A) Configuración del Nivel de Alerta:</h2>
+                    <p>El nivel de alerta para un nuevo período de monitoreo (año actual) se basa en el rendimiento del período anterior (año precedente), es decir, en el promedio y la desviación estándar de sus puntos de datos. Las 3 líneas de alerta son Ave+1SD, Ave+2SD y Ave+3SD.</p>
+
+                    <h2 class="alert-heading">B) Activación del Nivel de Alerta:</h2>
+                    <p>
+                        Se indica una alerta (tendencia anormal/inaceptable) si SE CUMPLE CUALQUIERA de las condiciones a continuación para el período de monitoreo actual (año actual):
+                        <ul>
+                            <li>Cualquier punto individual está por encima de la línea de 3 SD.</li>
+                            <li>2 puntos consecutivos están por encima de la línea de 2 SD.</li>
+                            <li>3 puntos consecutivos están por encima de la línea de 1 SD.</li>
+                        </ul>
+                        Cuando se activa una alerta (potencial alto riesgo o situación fuera de control), se espera una acción de seguimiento apropiada, como un análisis más detallado para determinar la fuente y la causa raíz de la tasa de incidente anormal y cualquier acción necesaria para abordar la tendencia inaceptable.
+                    </p>
+                </div>
+
+                <!-- Segunda División: Letras C, D y E -->
+                <div class="col-md-6 col-sm-6">
+                    <h2 class="target-heading">C) Establecimiento del Nivel de Objetivo (Mejora Planificada):</h2>
+                    <p>El establecimiento de objetivos puede ser menos estructurado que la configuración del nivel de alerta; por ejemplo, el objetivo podría ser que la tasa promedio del período de monitoreo actual sea, digamos, un 5% menor (mejor) que el valor promedio del período precedente.</p>
+
+                    <h2 class="target-heading">D) Logro de la Objetivo:</h2>
+                    <p>Al final del año actual, si la tasa promedio del año actual es al menos un 5% o más inferior a la tasa promedio del año precedente, entonces el objetivo establecido del 5% de mejora se considera logrado.</p>
+
+                    <h2 class="validity-heading">E) Niveles de Alerta y Objetivo - Período de Validez:</h2>
+                    <p>Los niveles de Alerta y Objetivo deben ser revisados o reajustados para cada nuevo período de monitoreo, basándose en la tasa promedio y la desviación estándar del período precedente equivalente, según corresponda.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row fuente">
+            <div class="col-sm-12 col-md-12">
+                <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaError"></ul>
+                </div>
+            </div>
+        </div>
+
+
+
+    </div>
+    <div class="panel-footer">
+        <div class="row">
+            <div class="col-sm-6" align="left">
+                <button type="button" class="btn btn-default" id="btnBack"><i class="fa fa-arrow-left"></i> <span class="hidden-xs">Regresar</span></button>
+            </div>
+
+        </div>
+    </div>
+</div>

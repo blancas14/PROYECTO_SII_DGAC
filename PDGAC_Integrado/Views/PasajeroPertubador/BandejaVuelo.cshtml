@@ -1,0 +1,157 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades;
+@model T_GENM_VUELO_PERTUBADOR
+@{
+    ViewBag.Title = "BandejaVuelo";
+}
+
+
+<link href="~/Content/EstiloLicencia.css" rel="stylesheet" />
+
+<style>
+    .vueloPorCumplir {
+        font-weight: bold;
+        background-color: #D8F781;
+    }
+    .vueloCumplido {
+        font-weight: bold;
+        background-color: #20B2AA;
+    }
+
+    thead th {
+        font-weight: bold !important;
+        text-align: center !important;
+    }
+
+    .k-state-selected {
+        font-weight: bold;
+        color: #092cf5;
+        font-style: oblique;
+    }
+</style>
+
+
+
+<script src="~/Content/Scripts/Base/PasajeroPertubador/js_BandejaVuelo.js"></script>
+
+
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            <i class="fa fa-tasks fa"></i>
+            Bandeja de Pasajero Insunordinados / Pertubadores
+        </h3>
+    </div>
+    <div class="panel-body">
+
+        <div class="row">
+            <div class="col-sm-12">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder">Criterios de Búsqueda</legend>
+                    <div class="row">
+
+                        @if (Model.FLG_EMPRESA)
+                        {
+                            <div class="col-sm-4">
+                                <div class="form-group">
+                                    <label class="control-label" for="ID_PERSONA_JURIDICA">Empresa</label>
+                                    @Html.DropDownListFor(model => model.ID_PERSONA_JURIDICA, new SelectList(@ViewBag.PersonaJuridica, "ID_PERSONA_JURIDICA", "RAZON_SOCIAL"), "", new { @class = "form-control", @id = "txtPersonaJuridica" })
+                                </div>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="col-sm-4">
+                                <div class="form-group">
+                                    <label class="control-label" for="ID_PERSONA_JURIDICA">Empresa</label>
+                                    <p class="form-control-static">
+                                        @Model.RAZON_SOCIAL
+                                    </p>
+                                    <div style="display:none;">
+                                        @Html.DropDownListFor(model => model.ID_PERSONA_JURIDICA, new SelectList(@ViewBag.PersonaJuridica, "ID_PERSONA_JURIDICA", "RAZON_SOCIAL"), new { @class = "form-control", @id = "txtPersonaJuridica", disabled = "disabled" })
+                                    </div>
+
+                                </div>
+                            </div>
+                        }
+
+                        <div class="col-sm-4">
+                            <div class="form-group">
+                                <label class="control-label" for="txtFechaIni">Fecha Suceso Inicial</label>
+                                <input type="text" id="txtFechaIni" name="txtFechaIni" class="form-control" autocomplete="off" value="@ViewBag.fecha1" />
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="form-group">
+                                <label class="control-label" for="txtFechaFin">Fecha Suceso Final</label>
+                                <input type="text" id="txtFechaFin" name="txtFechaFin" class="form-control" autocomplete="off" value="@ViewBag.fecha2" />
+                            </div>
+                        </div>
+
+
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm-12" style="text-align:center;">
+                            <div class="form-group">
+                                <div class="col-sm-12">
+                                    <button id="btnBuscar" class="btn btn-primary"><i class="fa fa-search"></i> Buscar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm-12 col-md-12">
+                            <div id="divError" class="alert alert-warning alert-dismissible" style="display:none">
+                                <strong>No se puede grabar</strong>
+                                <ul id="ulListaError"></ul>
+                            </div>
+                        </div>
+                    </div>
+
+                </fieldset>
+            </div>
+
+        </div>
+
+
+
+        <fieldset class="dhhBorder">
+            <legend class="dhhBorder">Acciones</legend>
+            <button type="button" class="btn btn-primary" id="btnVerVuelo"><span class="glyphicon glyphicon-eye-open" aria-hidden="true"></span> Ver Registro</button>
+            <button type="button" class="btn btn-success pull-right" id="btnExcelVuelo"><i class="fa fa-file-excel-o"></i> Descargar Registro</button>
+        </fieldset>
+
+        <div id="grid"></div>
+
+        <br />
+
+        <fieldset class="dhhBorder">
+            <legend class="dhhBorder"><strong>Leyenda</strong></legend>
+            <div class="row">
+
+                <div class="col-sm-12 col-md-12">
+                    <div class="col-sm-4 col-md-4">
+                        <div class="form-group">
+                            <div class="col-xs-2" style="background-color: #D8F781; width: 40px; height: 30px"></div>
+                            <label class="col-xs-10 control-label" style="font-size:17px">Registro Por Cumplir</label>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-4 col-md-4">
+                        <div class="form-group">
+                            <div class="col-xs-2" style="background-color: #20B2AA; width: 40px; height: 30px"></div>
+                            <label class="col-xs-10 control-label" style="font-size:17px">Registro Cumplido</label>
+                        </div>
+                    </div>
+
+
+                </div>
+
+            </div>
+        </fieldset>
+
+    </div>
+</div>

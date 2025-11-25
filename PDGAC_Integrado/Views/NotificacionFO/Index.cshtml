@@ -1,0 +1,84 @@
+﻿@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link rel="stylesheet" href="~/Content/bootstrap-fileinput-master/css/fileinput.css" />
+<link href="~/Content/EstiloLicencia.css" rel="stylesheet" />
+<style>
+
+    .badge-recepcion {
+        color: #fff;
+        background-color: #b2b062;
+    }
+
+    .badge-derivado {
+        color: #fff;
+        background-color: #7f540a;
+    }
+
+    .badge-finalizado {
+        color: #fff;
+        background-color: #28a745;
+    }
+
+    .badge-tramite {
+        color: #fff;
+        background-color: #a4180b;
+    }
+</style>
+
+<script src="~/Content/bootstrap-fileinput-master/js/fileinput.js" type="text/javascript"></script>
+<script src="~/Content/bootstrap-fileinput-master/js/locales/es.js" type="text/javascript"></script>
+<script src="~/Content/Scripts/Base/NotificacionFO/js_Index.js" type="text/javascript"></script>
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <i class="fa fa-tasks fa"></i>
+        BANDEJA DE NOTIFICACIÓN IBIS
+    </div>
+    <div class="panel-body">
+        <fieldset class="dhhBorder">
+            <legend class="dhhBorder fw-semibold">Criterios de Búsqueda</legend>
+            @using (Html.BeginForm("frmNotificacion"))
+            {
+                <input type="hidden" id="txtTipoSuceso" name="txtTipoSuceso" value="@ViewBag.Id_Tipo_Suceso"/>
+                <div class="clearfix">
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            @Html.Label("Empresa")
+                            @Html.DropDownList("txtIdPersonaJuridica", new SelectList(ViewBag.ListaEmpresa, "ID_PERSONA_JURIDICA", "RAZON_SOCIAL"), "", new { @class = "form-control" })
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            @Html.Label("Número Notificación")
+                            <div class="row">
+                                <div class="col-md-6">
+                                    @Html.TextBox("txtNumeroNotificacion", null, new { @class = "form-control", maxlength = "7", data_valid = "num" })
+                                </div>
+                                <div class="col-md-6">
+                                    @Html.DropDownList("txtAnio", new SelectList(ViewBag.ListaAnio, "ID_ANO", "DESCRIPCION"), new { @class = "form-control" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <button type="submit" class="btn btn-default"><span class="fa fa-search"></span> Buscar</button>
+                </div>
+            }
+        </fieldset>
+
+        <div>
+            <button type="button" id="btnAddRegistro" class="btn btn-primary"><span class="fa fa-plus"></span> Registrar Notificación</button>
+            <button type="button" id="btnVerRegistro" class="btn btn-primary"><span class="fa fa-eye"></span> Ver Notificación</button>
+        </div>
+
+        <br />
+
+        <div id="gridNotificacion"></div>
+    </div>
+</div>
+
+

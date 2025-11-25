@@ -1,0 +1,123 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades
+@model T_GENM_CAMBIO_MATRICULA_PA
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header" style="cursor: pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h5 class="modal-title">Nueva Matricula</h5>
+        </div>
+
+        <div class="modal-body">
+            @using (Html.BeginForm("new_cambio"))
+            {
+                @Html.HiddenFor(model => model.ID_AERONAVE_PA)
+
+                <div class="form-horizontal">
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder">Datos Generales</legend>
+
+                        <div class="row">
+                            <div class="col-md-12 form-group">
+                                @Html.LabelFor(model => model.ID_TIPO_CAMBIO_MATRICULA_PA, new { @class = "control-label col-md-4" })
+                                <div class="col-md-5">
+                                    @Html.DropDownListFor(model => model.ID_TIPO_CAMBIO_MATRICULA_PA, new SelectList(Model.TIPO_CAMBIO_MATRICULAS_PA, "ID_TIPO_CAMBIO_MATRICULA_PA", "DESCRIPCION"), "-- Todos --", new { @class = "form-control" })
+                                    @Html.ValidationMessageFor(model => model.ID_TIPO_CAMBIO_MATRICULA_PA)
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-12 form-group">
+                                @Html.LabelFor(model => model.MATRICULA_NUEVA, new { @class = "control-label col-md-4" })
+                                <div class="col-md-5">
+                                    @Html.TextBoxFor(model => model.MATRICULA_NUEVA, new { @class = "form-control", placeholder = "Nº Matricula" })
+                                    @Html.ValidationMessageFor(model => model.MATRICULA_NUEVA)
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 form-group" >
+                                @Html.LabelFor(model => model.NRO_TITULO, new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    @Html.TextBoxFor(model => model.NRO_TITULO, new { @class = "form-control", placeholder = "Nº de Titulo" })
+                                    @Html.ValidationMessageFor(model => model.NRO_TITULO)
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 form-group">
+                                @Html.LabelFor(model => model.DICTAMEN, new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    @Html.TextBoxFor(model => model.DICTAMEN, new { @class = "form-control", placeholder = "Dictamen" })
+                                    @Html.ValidationMessageFor(model => model.DICTAMEN)
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 form-group">
+                                @Html.LabelFor(model => model.TOMO, new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    @Html.TextBoxFor(model => model.TOMO, new { @class = "form-control", placeholder = "Tomo" })
+                                    @Html.ValidationMessageFor(model => model.TOMO)
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 form-group">
+                                @Html.LabelFor(model => model.ASIENTO, new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    @Html.TextBoxFor(model => model.ASIENTO, new { @class = "form-control", placeholder = "Asiento" })
+                                    @Html.ValidationMessageFor(model => model.ASIENTO)
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 form-group">
+                                @Html.LabelFor(model => model.FECHA_EXPEDICION, new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    @Html.TextBoxFor(model => model.FECHA_EXPEDICION, new { @class = "form-control", placeholder = "Fecha de Documento" })
+                                    @Html.ValidationMessageFor(model => model.FECHA_EXPEDICION)
+                                </div>
+                            </div>
+
+                            <div class="col-md-6 form-group">
+                                @Html.LabelFor(model => model.FECHA_VIGENCIA, new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    @Html.TextBoxFor(model => model.FECHA_VIGENCIA, new { @class = "form-control", placeholder = "Fecha de Vigencia" })
+                                    @Html.ValidationMessageFor(model => model.FECHA_VIGENCIA)
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-12 form-group">
+                                @Html.LabelFor(model => model.OBSERVACION, new { @class = "control-label col-md-4" })
+                                <div class="col-md-5">
+                                    @Html.TextAreaFor(model => model.OBSERVACION, new { @class = "form-control", placeholder = "Observación" })
+                                    @Html.ValidationMessageFor(model => model.OBSERVACION)
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            }
+            <div class="form-horizontal">
+                <div class="col-sm-12 col-md-12">
+                    <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaError"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button type="submit" class="btn btn-success btn-md" onclick="SaveCambio('#new_cambio')">Aceptar</button>
+                <button type="button" class="btn btn-default btn-md" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>

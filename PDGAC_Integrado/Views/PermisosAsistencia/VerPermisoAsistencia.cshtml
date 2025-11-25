@@ -1,0 +1,183 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades
+@model T_GENM_PERMISO_ASISTENCIA
+<style>
+    .k-dropdown {
+        width: 100%;
+    }
+
+    .k-combobox {
+        width: 100%;
+    }
+
+    @@media (min-width: 1002px) {
+        .modal-md {
+            width: 750px;
+        }
+    }
+</style>
+
+<div class="modal-dialog">
+    <div class="modal-content">
+        <div class="modal-header modal-header-primary" style="cursor: pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title">
+                Permiso
+            </h4>
+        </div>
+
+        <div class="modal-body">
+            <div class="row">
+                <div class="col-sm-12 col-md-12">
+                    <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaError"></ul>
+                    </div>
+                </div>
+            </div>
+            <div class="form-horizontal">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder">Datos de Solicitud</legend>
+
+                    @if (!Model.FLG_ESTADO)
+                    {
+                        <div class="form-group">
+                            <div class="col-md-offset-4 col-md-8">
+                                <span class='badge badge-danger'>Cancelado</span>
+                            </div>
+                        </div>
+                    }
+
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.FLG_ATENDIDO, new { @class = "control-label col-md-4" })
+                        <div class="col-md-8">
+                            @if (Model.FLG_ATENDIDO)
+                            {
+                                <p class="form-control-static">@(Model.FLG_AUTORIZADO ? "AUTORIZADO JEFE" : "RECHAZADO")</p>
+                            }
+                            else
+                            {
+                                <p class="form-control-static">EMITIDO</p>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.ID_TIPO_PERMISO_ASISTENCIA, new { @class = "control-label col-md-4" })
+                        <div class="col-md-8">
+                            <p class="form-control-static">@Model.TIPO_PERMISO_ASISTENCIA</p>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="control-label col-md-4" for="FECHA_INICIO">@(Model.FLG_RANGO_FECHAS ? "Período" : "Fecha")</label>
+                        <div class="col-md-4">
+                            <p class="form-control-static">@Model.FECHA_INICIO.ToString("dd/MM/yyyy")</p>
+                        </div>
+                        @if (Model.FLG_RANGO_FECHAS)
+                        {
+                            <div class="col-md-4">
+                                <p class="form-control-static">@Model.FECHA_FINAL.ToString("dd/MM/yyyy")</p>
+                            </div>
+                        }
+                        
+                    </div>
+
+                    @if (!Model.FLG_RANGO_FECHAS)
+                    {
+                        <div class="form-group">
+                            <label class="control-label col-md-4" for="HORA_SALIDA">Hora Salida / Hora Retorno</label>
+                            <div class="col-md-4">
+                                <p class="form-control-static">@Model.HORA_SALIDA</p>
+                            </div>
+                            <div class="col-md-4">
+                                <p class="form-control-static">@Model.HORA_RETORNO</p>
+                            </div>
+                        </div>
+                    }
+
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.DESCRIPCION, new { @class = "control-label col-md-4" })
+                        <div class="col-md-8">
+                            <p class="form-control-static">@Model.DESCRIPCION</p>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="col-md-offset-4 col-md-8">
+                            <i class="fa fa-@(Model.FLG_GOCE_HABER ? "check-" : "")square-o"></i> Con goce de haber
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="col-md-offset-4 col-md-8">
+                            <i class="fa fa-@(Model.FLG_CUENTA_VACACIONES ? "check-" : "")square-o"></i> A cuenta de vacaciones
+                        </div>
+                    </div>
+                    @if (!string.IsNullOrEmpty(Model.ARCHIVO))
+                    {
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.File, new { @class = "control-label col-md-4" })
+                            <div class="col-md-8">
+                                <a href="@Url.Action("DonwloadArchivo", new { filename = Model.ARCHIVO })" target="_blank" class="btn btn-default"><i class="fa fa-download"></i> Descargar</a>
+                            </div>
+                        </div>
+                    }
+                </fieldset>
+
+                @if (Model.FLG_ATENDIDO)
+                {
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder">Datos de Aprobación</legend>
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.ID_RESPONSABLE_ASISTENCIA, new { @class = "control-label col-md-4" })
+                            <div class="col-md-8">
+                                <p class="form-control-static">@Model.RESPONSABLE_ASISTENCIA</p>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="control-label col-md-4" for="FECHA_INICIO">@(Model.FLG_RANGO_FECHAS ? "Período" : "Fecha")</label>
+                            <div class="col-md-4">
+                                <p class="form-control-static">@Model.FECHA_INICIO.ToString("dd/MM/yyyy")</p>
+                            </div>
+                            @if (Model.FLG_RANGO_FECHAS)
+                            {
+                                <div class="col-md-4">
+                                    <p class="form-control-static">@Model.FECHA_FINAL.ToString("dd/MM/yyyy")</p>
+                                </div>
+                            }
+
+                        </div>
+
+                        @if (!Model.FLG_RANGO_FECHAS)
+                        {
+                            <div class="form-group">
+                                <label class="control-label col-md-4" for="HORA_SALIDA">Hora Salida / Hora Retorno</label>
+                                <div class="col-md-4">
+                                    <p class="form-control-static">@Model.HORA_SALIDA</p>
+                                </div>
+                                <div class="col-md-4">
+                                    <p class="form-control-static">@Model.HORA_RETORNO</p>
+                                </div>
+                            </div>
+                        }
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.RESPUESTA, new { @class = "control-label col-md-4" })
+                            <div class="col-md-8">
+                                <p class="form-control-static">@Model.RESPUESTA</p>
+                            </div>
+                        </div>
+                    </fieldset>
+                }
+            </div>
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>

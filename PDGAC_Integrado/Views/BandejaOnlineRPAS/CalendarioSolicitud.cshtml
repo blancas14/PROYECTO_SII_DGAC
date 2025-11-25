@@ -1,0 +1,105 @@
+﻿@using Entidades;
+@model Entidades.T_GEND_SOLICITUD_RPAS
+
+<style>
+    #navCalendarIndex {
+        font-weight: 600;
+    }
+
+        #navCalendarIndex li {
+            vertical-align: bottom;
+        }
+
+            #navCalendarIndex li a {
+                border: 1px solid;
+                background: #428bca;
+                color: #fff;
+            }
+</style>
+
+    <div class="row">
+        <div class="col-lg-12 divCalendario" >
+            <div id="Calendar"></div>
+        </div>
+    </div>
+
+<script src="~/Content/Scripts/base64.js"></script>
+<script src="~/Content/Scripts/html2canvas.js"></script>
+<script src="~/Content/Scripts/canvas2image.js"></script>
+
+<script>
+    $(function () {
+        $("#btnAtenderCal").prop("disabled", true);
+        $(".divDetalleSol").removeAttr('style');
+
+        $("#Calendar").fullCalendar({
+            lang: "es",
+            defaultDate: @Model.DESC_ANO + "/" + @Model.ID_MES + "/01",
+            selectable: true,
+            header: { right: 'today prev,next', center: 'title', left: '' },
+            events: {
+                url: "@Url.Action("GetSolicitudes")",
+                type: 'GET',
+                data: function () {
+                    return {
+                        XFEC_REG: $('#Calendar').fullCalendar('getDate').format('DD/MM/YYYY')
+                    };
+                },
+                success: function () {
+                    //console.log('trajo los datos');
+                },
+                error: function () {
+                    bootbox.alert("Ocurrio un error al procesar las alertas");
+                }
+
+            },
+            eventRender: function eventRender(event, element, view) {
+
+                //console.log(event);
+
+                $(element).tooltip({ title: event.NOM_SOLICITANTE });
+                var isTrue;
+                isTrue = true;
+                return isTrue;
+            },
+            eventClick: function (event, jsEvent, view) {
+
+                $(".divDetalleSol").hide();
+                //$(".divDetalleSol").removeClass("bounceIn");
+                $(".divDetalleSol").show("slow");
+                //$(".divDetalleSol").addClass("bounceIn");
+
+                $.ajax({
+                    url: "@Url.Action("DetalleSolicitud")?XCONT_SOLICITUD=" + event.XCONT_SOLICITUD,
+                beforeSend: function () {
+                    bloquoteObject();
+                },
+                success: function (data) {
+                    $("#lblExpediente").html(data.DATA.STR_EXPEDIENTE);
+                    $("#lblFecha").html(data.DATA.STR_FEC_SOLICITUD);
+                    $("#lblDocumento").html(data.DATA.DESC_TIPO_DOCUMENTO);
+                    $("#lblSolicitante").html(data.DATA.NOM_SOLICITANTE);
+                    $("#lblTipoActividad").html(data.DATA.DESC_TIPO_ACTIVIDAD);
+                    $("#lblEstado").html(data.DATA.DESC_ESTADO);
+
+                    $("#btnAtenderCal").data("url", "/BandejaOnlineRPAS/Solicitud?XCONT_SOLICITUD=" + data.DATA.XCONT_SOLICITUD).prop("disabled", false);
+
+                    desbloqObject();
+                    
+                }
+                }).fail(function (jqxhr, textStatus, error) {
+                    var err = textStatus + ', ' + error;
+                    console.log("Request Failed: " + err);
+                    desbloqObject();
+                });;
+
+        }
+    });
+
+        $("#btnAtenderCal").on("click", function (e) {
+            e.preventDefault();
+            $(location).attr("href", $(this).data('url'));
+        });
+});
+
+</script>

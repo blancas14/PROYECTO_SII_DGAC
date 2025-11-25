@@ -1,0 +1,353 @@
+﻿@using UtilFactoria
+@using Entidades
+
+@model T_GENM_ORP_RBS
+@{
+    ViewBag.Title = "Libro01";
+}
+
+
+<link href="https://fonts.googleapis.com/css?family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link href="~/Content/EstiloSSP.css" rel="stylesheet" />
+
+<style>
+    .k-combobox {
+        width: 100%;
+    }
+
+    .nav-tabs {
+        cursor: pointer;
+    }
+
+        .nav-tabs > li.active > a, .nav-tabs > li.active > a:focus, .nav-tabs > li.active > a:hover {
+            color: #337ab7;
+            cursor: default;
+            background-color: #fff;
+            border-bottom: 4px solid;
+        }
+
+    .fa-x {
+        font-size: 1.5em;
+        margin-top: 7px;
+    }
+
+    .mitabla {
+        border-collapse: collapse;
+        width: 100%;
+        border: 0.5px solid black;
+        font-family: Arial Narrow;
+        letter-spacing: 0.0625em;
+        /*font-size: 14px;*/
+    }
+
+        .mitabla th {
+            /*background-color: whitesmoke;*/
+            color: white;
+            font-weight: bold;
+            /*font-family: Arial;*/
+            padding: 5px;
+            border: 0.5px solid black;
+        }
+
+        .mitabla td {
+            padding: 5px;
+            border: 0.5px solid black;
+        }
+
+    .centrado {
+        text-align: center;
+    }
+
+    .derecha {
+        text-align: right;
+    }
+
+    .negrita {
+        font-weight: bold;
+    }
+
+    .color-white {
+        color: white;
+    }
+
+    .mitabla tr:nth-child(even) {
+        background-color: whitesmoke;
+    }
+
+    .header-azul {
+        background-color: #1F4E78;
+    }
+
+    .header-verde {
+        background-color: lightgreen;
+    }
+
+    .header-rojo {
+        background-color: lightcoral;
+    }
+
+    .header-nivel-3 {
+        background-color: #2F75B5;
+    }
+
+    .header-nivel-2 {
+        background-color: #9BC2E6;
+    }
+
+    .header-nivel-1 {
+        background-color: #BDD7EE;
+    }
+
+    .td-success {
+        background-color: #3CFB37;
+    }
+</style>
+
+
+<script src="~/Content/Scripts/Base/BandejaRBS/js_ORP.js"></script>
+
+
+<div class="panel panel-primary boxes">
+    <div class="panel-heading clearfix fuente">
+        <i class="fa fa-tasks fa"></i>
+        <b>Libro 01 - Perfil de Riesgo (ORP) </b>
+    </div>
+    <div class="panel-body fuente">
+        @Html.HiddenFor(model => model.XID_VIGILANCIA_RBS)
+
+        <ul class="nav nav-tabs" id="tabs">
+            <li id="tab1" class="active">
+                <a data-url="@Url.Action("Libro01", "BandejaRBS", new { Index =Model.XID_VIGILANCIA_RBS})" data-toggle="tab">
+                    <p class="list-group-item-text text-center">
+                        <strong>
+                            <span class="visible-lg visible-md">Perfil de Riesgo (ORP)</span>
+                            <span class="fa fa-user fa-x"></span>&nbsp;&nbsp;
+                        </strong>
+                    </p>
+                </a>
+            </li>
+            <li id="tab1">
+                <a data-url="@Url.Action("Libro01_IDE", "BandejaRBS", new { Index = Model.XID_VIGILANCIA_RBS })" data-toggle="tab">
+                    <p class="list-group-item-text text-center">
+                        <strong>
+                            <span class="visible-lg visible-md">Indicador de Exposición (IdE)</span>
+                            <span class="fa fa-user-circle-o fa-x"></span>&nbsp;&nbsp;
+                        </strong>
+                    </p>
+                </a>
+            </li>
+            <li id="tab1">
+                <a data-url="@Url.Action("Libro01_Matriz", "BandejaRBS", new { Index = Model.XID_VIGILANCIA_RBS })" data-toggle="tab">
+                    <p class="list-group-item-text text-center">
+                        <strong>
+                            <span class="visible-lg visible-md">Matriz de intensidad vigilancia</span>
+                            <span class="fa fa-user-circle-o fa-x"></span>&nbsp;&nbsp;
+                        </strong>
+                    </p>
+                </a>
+            </li>
+            <li id="tab1">
+                <a data-url="@Url.Action("Libro01_DatosEspecificos", "BandejaRBS", new { Index = Model.XID_VIGILANCIA_RBS })" data-toggle="tab">
+                    <p class="list-group-item-text text-center">
+                        <strong>
+                            <span class="visible-lg visible-md">Datos específicos OMA</span>
+                            <span class="fa fa-user-circle-o fa-x"></span>&nbsp;&nbsp;
+                        </strong>
+                    </p>
+                </a>
+            </li>
+            <li id="tab1">
+                <a data-url="@Url.Action("Libro01_Programacion", "BandejaRBS", new { Index = Model.XID_VIGILANCIA_RBS })" data-toggle="tab">
+                    <p class="list-group-item-text text-center">
+                        <strong>
+                            <span class="visible-lg visible-md">Programación</span>
+                            <span class="fa fa-user-circle-o fa-x"></span>&nbsp;&nbsp;
+                        </strong>
+                    </p>
+                </a>
+            </li>
+        </ul>
+
+        <br>
+
+        <div class="panel-group" id="accordion">
+
+            <div class="panel panel-default">
+
+                <div class="panel-heading">
+                    <a data-toggle="collapse" data-parent="#accordion" href='#LIBRO01_ORP'>
+                        <span class="glyphicon glyphicon-file"></span> <strong>  Perfil de riesgo </strong>
+                    </a>
+                </div>
+
+                @Html.Raw("<div style='height: auto;' id='LIBRO01_ORP' class='panel-collapse collapse in listapanel'>")
+
+
+                <div class="col-sm-12 col-md-12">
+                    <div class="table-responsive">
+                        <br>
+                        <table class="mitabla" id="tblContenido">
+                            <tr>
+                                <th class="centrado header-azul" colspan="8">PERFIL DE RIESGO DE LA ORGANIZACIÓN (ORP) - [Concepto de la Evaluación de la Cultura de Seguridad Operacional]</th>
+                            </tr>
+                            <tr>
+                                <th class="centrado header-azul" colspan="8">Resultado de la columna: Desde el menú desplegable, seleccione "1" (L1), "2" (L2), "3" (L3) o "NA" de acuerdo a la evaluación del responsable de efectuarla</th>
+                            </tr>
+                            <tr>
+                                <th rowspan="2" class="centrado header-azul">Item</th>
+                                <th rowspan="2" class="centrado header-azul">Parámetro de riesgo de la organización</th>
+                                <th class="centrado header-azul">Nivel de riesgo / perfil</th>
+                                <th class="centrado header-azul">Nivel de riesgo / perfil</th>
+                                <th class="centrado header-azul">Nivel de riesgo / perfil</th>
+                                <th rowspan="2" class="centrado header-azul">Resultado</th>
+                                <th style="display:none;">Peso</th>
+                                <th style="display:none;">Puntaje</th>
+                                <th rowspan="2" class="centrado header-azul">Observación</th>
+                            </tr>
+                            <tr>
+                                <th class="centrado header-nivel-3">Nivel 3 (Menos deseable)</th>
+                                <th class="centrado header-nivel-2">Nivel 2 (Promedio)</th>
+                                <th class="centrado header-nivel-1">Nivel 1 (Más deseable)</th>
+                            </tr>
+                            @foreach (var item in Model.l_T_GENM_ORP_RBS)
+                            {
+                                var flg_seleccion = item.FLG_SELECCIONABLE ? "" : "disabled";
+                                var color_seleccion = item.FLG_SELECCIONABLE ? "" : "td-success";
+
+                                <tr class="recorrerfila" identificador='@item.ID_ORP_RBS'>
+                                    <td style="display:none;">
+                                        @Html.Hidden("XID_ORP_NIVEL_RBS_" + item.ID_ORP_RBS, item.XID_ORP_NIVEL_RBS, new { @id = "XID_ORP_NIVEL_RBS_" + item.ID_ORP_RBS })
+                                        @Html.Hidden("ID_ORP_RBS_" + item.ID_ORP_RBS, item.ID_ORP_RBS, new { @id = "ID_ORP_RBS_" + item.ID_ORP_RBS })
+
+                                    </td>
+                                    <td class="centrado negrita">@item.ITEM</td>
+                                    <td>@item.DESCRIPCION_RIESGO</td>
+                                    <td>@item.DESCRIPCION_NIVEL_03</td>
+                                    <td>@item.DESCRIPCION_NIVEL_02</td>
+                                    <td>@item.DESCRIPCION_NIVEL_01</td>
+                                    <td class="@color_seleccion" data-toggle="tooltip" data-placement="top" title="@Html.Raw(item.TEXTO_AYUDA)">
+                                        <select name='cmbListaResutado_@item.ID_ORP_RBS' id='cmbListaResutado_@item.ID_ORP_RBS' identificador='@item.ID_ORP_RBS' class='form-control cmbListaORP' @flg_seleccion>
+                                            <option value="">[SELECCIONE]</option>
+                                            @foreach (var itemResultado in @Model.l_T_MAE_NIVEL_ORP_RBS)
+                                            {
+                                                if (itemResultado.ID_NIVEL_ORP_RBS == item.ID_NIVEL_ORP_RBS)
+                                                {
+                                                    <option value="@itemResultado.ID_NIVEL_ORP_RBS" selected="selected" data-puntaje="@itemResultado.PUNTAJE">@itemResultado.DESCRIPCION</option>
+                                                }
+                                                else
+                                                {
+
+                                                    <option value="@itemResultado.ID_NIVEL_ORP_RBS" data-puntaje="@itemResultado.PUNTAJE">@itemResultado.DESCRIPCION</option>
+
+                                                }
+
+                                            }
+                                        </select>
+                                    </td>
+                                    <td style="display:none;" id="PESO_@item.ID_ORP_RBS">@item.PESO</td>
+                                    <td style="display:none;" id="PUNTAJE_X_PESO_@item.ID_ORP_RBS">@item.PUNTAJE_X_PESO</td>
+                                    <td>
+                                        <textarea name='OBSERVACION_@item.ID_ORP_RBS' id='OBSERVACION_@item.ID_ORP_RBS' identificador='@item.ID_ORP_RBS' class='form-control' placeholder='Ingrese la Observación' style='text-transform: none;' rows='5' maxlength='3900'>@item.OBSERVACION</textarea>
+                                    </td>
+                                </tr>
+                            }
+                        </table>
+                    </div>
+                </div>
+
+
+
+                <div class="row fuente">
+                    <div class="col-sm-12 col-md-12">
+                        <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                            <strong>No se puede grabar</strong>
+                            <ul id="ulListaError"></ul>
+                        </div>
+                    </div>
+                </div>
+
+                @Html.Raw("</div>")
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-6 col-md-6">
+                <div class="table-responsive">
+                    <table class="mitabla" id="tblNivel">
+                        <tr>
+                            <th colspan="2" class="centrado header-nivel-3">Total de Preguntas por Nivel</th>
+                        </tr>
+                        <tr>
+                            <td>Nivel 3</td>
+                            <td id="countNivel3" class="negrita centrado">@Model.o_T_GENM_RESULTADO_ORP_RBS.TOTAL_NIVEL_03</td>
+                        </tr>
+                        <tr>
+                            <td>Nivel 2</td>
+                            <td id="countNivel2" class="negrita centrado">@Model.o_T_GENM_RESULTADO_ORP_RBS.TOTAL_NIVEL_02</td>
+                        </tr>
+                        <tr>
+                            <td>Nivel 1</td>
+                            <td id="countNivel1" class="negrita centrado">@Model.o_T_GENM_RESULTADO_ORP_RBS.TOTAL_NIVEL_01</td>
+                        </tr>
+                        <tr>
+                            <td>N/A</td>
+                            <td id="countNA" class="negrita centrado">@Model.o_T_GENM_RESULTADO_ORP_RBS.TOTAL_NIVEL_NA</td>
+                        </tr>
+                        <tr>
+                            <td class="negrita derecha">Cantidad total de preguntas</td>
+                            <td id="totalPreguntas" class="negrita centrado">@Model.o_T_GENM_RESULTADO_ORP_RBS.TOTAL_PREGUNTA_NIVEL</td>
+                        </tr>
+
+                    </table>
+                </div>
+            </div>
+            <div class="col-sm-6 col-md-6">
+                <div class="table-responsive">
+                    <table class="mitabla" id="tblResultado">
+                        <tr>
+                            <th colspan="2" class="centrado header-nivel-3">Resultado de la Evalaución</th>
+                        </tr>
+                        <tr>
+                            <th class="negrita centrado header-nivel-3">Puntos Totales</th>
+                            <th class="negrita centrado header-nivel-3">Categoría ORP</th>
+                        </tr>
+                        <tr>
+                            <td id="totalPuntaje" class="negrita centrado" data-toggle="tooltip" data-placement="top" title="𝛴 R (1, 2 o 3) x W">@Model.o_T_GENM_RESULTADO_ORP_RBS.PUNTAJE_TOTAL</td>
+                            <td id="numeroCategoria" class="negrita centrado header-nivel-1">@Model.o_T_GENM_RESULTADO_ORP_RBS.NUM_CATEGORIA</td>
+                        </tr>
+                        <tr>
+                            <th class="negrita centrado header-nivel-3">Rango</th>
+                            <th style="display:none;">Rango_I</th>
+                            <th style="display:none;">Rango_F</th>
+                            <th class="negrita centrado header-nivel-3">Categoría ORP</th>
+                        </tr>
+                        @foreach (var item in Model.l_T_MAE_CATEGORIA_ORP_RBS)
+                        {
+                            <tr>
+                                <td class="derecha">@item.RANGO</td>
+                                <td style="display:none;">@item.RANGO_I</td>
+                                <td style="display:none;">@item.RANGO_F</td>
+                                <td class="centrado">@item.PUNTAJE</td>
+                            </tr>
+                        }
+
+                    </table>
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+    <div class="panel-footer">
+        <div class="row">
+            <div class="col-sm-6" align="left">
+                <button type="button" class="btn btn-default" id="btnBack"><i class="fa fa-arrow-left"></i> <span class="hidden-xs">Regresar</span></button>
+            </div>
+            @*<div class="col-sm-6" align="right">
+                <button type="button" class="btn btn-primary" id="btnSaveRai"><i class="glyphicon glyphicon-floppy-disk"></i><span class="hidden-xs">Guardar</span></button>
+            </div>*@
+
+
+        </div>
+    </div>
+</div>

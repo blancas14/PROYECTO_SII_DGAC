@@ -1,0 +1,157 @@
+﻿@model PDGAC_Integrado.Models.Login
+@using CaptchaMvc.HtmlHelpers
+@{
+    Layout = "~/Views/Shared/_Home.cshtml";
+}
+<style>
+
+    @@media (min-width: 1200px) {
+        body {
+            background-image: url(../Content/images/fondo.jpg);
+            background-repeat: no-repeat;
+            background-size: 100%;
+        }
+    }
+
+    @@media (max-width: 1200px) {
+        body {
+            background-image: url(../Content/images/fondo.jpg);
+        }
+    }
+
+    .navbar ul {
+        list-style: none;
+        padding-left: 10px;
+    }
+
+    .navbar {
+        max-height: 75px;
+    }
+
+    .scroll {
+        overflow-x: hidden;
+        overflow-y: hidden;
+    }
+</style>
+
+<link href="~/Content/EstiloParqueAereo.css" rel="stylesheet" />
+
+<div class="container" style="padding-top:70px;">
+    <div class="row" align="center">
+        <div class="col-lg-12">
+            <div class="panel panel-login animated flipInY" style="max-width:370px;">
+
+                <div class="panel-heading">
+                    <strong><span class="glyphicon glyphicon-lock"></span> &nbsp;&nbsp; DGAC - Acceso al Sistema SII-DGAC</strong>
+                </div>
+                <div class="panel-body">
+
+                    @*inicio*@
+                    @using (Html.BeginForm("Index", "Login", FormMethod.Post, new { id = "login-form", name = "login-form" }))
+                    {
+                        @Html.AntiForgeryToken()
+                        <ul class="nav nav-tabs">
+                            @if (ViewBag.flag)
+                            {
+                                <li role="presentation" id="tab_intranet"><a href="#INTRANET" role="tab" data-toggle="tab"><span class="fa fa-user"></span>&nbsp;INTRANET</a></li>
+                                <li role="presentation" id="tab_extranet" class="active"><a href="#EXTRANET" role="tab" data-toggle="tab"><span class="fa fa-building"></span>&nbsp;EXTRANET</a></li>
+                            }
+                            else
+                            {
+                                <li role="presentation" id="tab_intranet" class="active"><a href="#INTRANET" role="tab" data-toggle="tab"><span class="fa fa-user"></span>&nbsp;INTRANET</a></li>
+                                <li role="presentation" id="tab_extranet"><a href="#EXTRANET" role="tab" data-toggle="tab"><span class="fa fa-building"></span>&nbsp;EXTRANET</a></li>
+                            }
+
+                        </ul>
+                        <p></p>
+                        <div class="row">
+
+                            @Html.CheckBoxFor(model => model.flg_extranet, new { @id = "flg_extranet", @style = "display:none" })
+
+                            <div class="col-lg-12">
+                                <div class="form-group">
+                                    @Html.TextBoxFor(m => m.NombreUsuario, new { id = "NombreUsuario", name = "NombreUsuario", @class = "form-control", @placeholder = "Usuario", @maxlength = "100", @minlength = "3", data_valid = "num_car", autocomplete = "off" })
+                                </div>
+                                <div class="form-group">
+                                    @Html.PasswordFor(m => m.Clave, new { id = "Clave", name = "Clave", @class = "form-control", @placeholder = "Password", @maxlength = "100", @minlength = "3", autocomplete = "off" })
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tab-content">
+
+                            @if (ViewBag.flag)
+                            {
+                                <div role="tabpanel" class="tab-pane" id="INTRANET">
+                                </div>
+
+                                <div role="tabpanel" class="tab-pane active" id="EXTRANET">
+                                    <div class="row">
+                                        <div class="col-md-8 col-md-offset-2 col-sm-8 col-md-offset-2 col-xs-10 col-xs-offset-1" align="center">
+                                            @Html.Captcha("Actualizar Imagen", "Ingrese texto de la imagen", 5, "Debe ingresar el texto de la imagen.", true)
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <div class="row">
+                                            <div class="col-lg-12">
+                                                <div class="text-center">
+                                                    <a href="/Login/Recover" tabindex="5" class="forgot-password">Olvidó su Contraseña?</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                            else
+                            {
+                                <div role="tabpanel" class="tab-pane active" id="INTRANET">
+                                </div>
+
+                                <div role="tabpanel" class="tab-pane" id="EXTRANET">
+
+                                    <div class="row">
+                                        <div class="col-md-8 col-md-offset-2 col-sm-8 col-md-offset-2 col-xs-10 col-xs-offset-1" align="center">
+                                            @Html.Captcha("Actualizar Imagen", "Ingrese texto de la imagen", 5, "Debe ingresar el texto de la imagen.", true)
+                                        </div>
+                                    </div>
+
+
+
+                                    <div class="form-group">
+                                        <div class="row">
+                                            <div class="col-lg-12">
+                                                <div class="text-center">
+                                                    <a href="/Login/Recover" tabindex="5" class="forgot-password">Olvidó su Contraseña?</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            }
+
+                        </div>
+
+                        @Html.ValidationSummary(false)
+
+                        <div class="form-group">
+                            <div class="row">
+                                <div class="col-sm-6 col-sm-offset-3">
+                                    <button type="submit" name="register-submit" id="register-submit" tabindex="4" class="form-control btn btn-primary">
+                                        <strong>LOGIN</strong>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                    }
+                    @*fin*@
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<script src="@Url.Content("~/Content/Scripts/Base/js_Login.js")"></script>

@@ -1,0 +1,733 @@
+﻿@using UtilFactoria
+@using Entidades
+
+@model T_GENM_DATOS_ADICIONALES_RBS
+@{
+    ViewBag.Title = "GraficoIndicador";
+}
+
+
+<link href="https://fonts.googleapis.com/css?family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link href="~/Content/EstiloSSP.css" rel="stylesheet" />
+
+<style>
+    .fw-semibold {
+        font-weight: bolder;
+    }
+
+    .chart-wrapper {
+        height: 500px;
+        background: #fff;
+        /*margin: 20px auto;*/
+    }
+
+    .k-combobox {
+        width: 100%;
+    }
+
+    .nav-tabs {
+        cursor: pointer;
+    }
+
+        .nav-tabs > li.active > a, .nav-tabs > li.active > a:focus, .nav-tabs > li.active > a:hover {
+            color: #337ab7;
+            cursor: default;
+            background-color: #fff;
+            border-bottom: 4px solid;
+        }
+
+    .fa-x {
+        font-size: 1.5em;
+        margin-top: 7px;
+    }
+
+    .mitabla {
+        border-collapse: collapse;
+        width: 100%;
+        border: 0.5px solid black;
+        font-family: Arial Narrow;
+        letter-spacing: 0.0625em;
+        /*font-size: 14px;*/
+    }
+
+        .mitabla th {
+            /*background-color: whitesmoke;*/
+            font-weight: bold;
+            /*font-family: Arial;*/
+            padding: 5px;
+            border: 0.5px solid black;
+        }
+
+        .mitabla td {
+            padding: 5px;
+            border: 0.5px solid black;
+        }
+
+    .centrado {
+        text-align: center;
+    }
+
+    .derecha {
+        text-align: right;
+    }
+
+    .negrita {
+        font-weight: bold;
+    }
+
+    .color-white {
+        color: white;
+    }
+
+    #nivelDiv {
+        position: relative;
+        display: inline-block;
+        margin-top: 20px;
+    }
+
+    .custom-badge-large {
+        background-color: #337ab7;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 5px;
+        font-size: 24px;
+        font-weight: bold;
+    }
+
+    .header-nivel-1 {
+        background-color: #8497B0;
+    }
+
+    .header-nivel-2 {
+        background-color: #548235;
+    }
+
+    .header-nivel-3 {
+        background-color: #BF8F00;
+    }
+
+    .header-nivel-4 {
+        background-color: #C9C9C9;
+    }
+
+    .header-nivel-5 {
+        background-color: #305496;
+    }
+
+    .header-nivel-6 {
+        background-color: #DDEBF7;
+    }
+</style>
+
+<script src="~/Content/Scripts/Base/BandejaRBS/js_DatosAdicionales.js"></script>
+
+<div class="panel panel-primary boxes">
+    <div class="panel-heading clearfix fuente">
+        <i class="fa fa-tasks fa"></i>
+        <b>Libro 05 - Datos Adicionales </b>
+    </div>
+    <div class="panel-body fuente">
+        @Html.HiddenFor(model => model.XID_DATOS_ADICIONALES_RBS)
+        @Html.HiddenFor(model => model.XID_VIGILANCIA_RBS)
+
+
+        <ul class="nav nav-tabs" id="tabs">
+            <li id="tab1" class="active">
+                <a data-url="@Url.Action("DatosAdicionales", "BandejaRBS", new { Index =Model.XID_VIGILANCIA_RBS})" data-toggle="tab">
+                    <p class="list-group-item-text text-center">
+                        <strong>
+                            <span class="visible-lg visible-md">Datos Adicionales</span>
+                            <span class="fa fa-user fa-x"></span>&nbsp;&nbsp;
+                        </strong>
+                    </p>
+                </a>
+            </li>
+        </ul>
+
+        <br />
+
+
+        <div class="panel panel-info boxes">
+            <div class="panel-heading">
+                <b><i class="fa fa-pencil-square-o"></i> Datos del PSA </b>
+            </div>
+            <div class="panel-body">
+
+                <div class="row">
+
+                    <div class="col-md-4 col-sm-4">
+                        <div class="form-group">
+                            <label class="control-label fuente">Nombre del PSA</label>
+                            <p class="form-control-static">
+                                @Model.RAZON_SOCIAL
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 col-sm-4">
+                        <div class="form-group">
+                            <label class="control-label fuente">Número Certificado</label>
+                            <p class="form-control-static">
+                                @Model.NRO_CERTIFICADO
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 col-sm-4">
+                        <div class="form-group">
+                            <label class="control-label fuente">Fecha Certificación Inicial</label>
+                            @Html.TextBoxFor(model => model.FECHA_CERT_I, new { @class = "form-control", @style = "width:100%", @autocomplete = "off" })
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-4 col-sm-4">
+                        <div class="form-group">
+                            <label class="control-label fuente">Clasificación</label>
+                            @Html.DropDownListFor(model => model.ID_TIPO_CLASIFICACION, new SelectList(Model.l_T_MAE_TIPO_CLASIFICACION, "ID_TIPO_CLASIFICACION", "DESCRIPCION"), "", new { @class = "form-control" })
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 col-sm-4">
+                        <div class="form-group">
+                            <label class="control-label fuente">Tamaño</label>
+                            @Html.DropDownListFor(model => model.ID_TIPO_TAMANO, new SelectList(Model.l_T_MAE_TIPO_TAMANO, "ID_TIPO_TAMANO", "DESCRIPCION"), "", new { @class = "form-control" })
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 col-sm-4">
+                        <div class="form-group">
+                            <label class="control-label fuente">Certificación ISO</label>
+                            @Html.ListBoxFor(model => model.l_T_GENM_CERTIFICACION_ISO_Idx, new MultiSelectList(Model.l_T_GENM_CERTIFICACION_ISO, "ID_CERTIFICACION_ISO", "DESCRIPCION"), new { @class = "form-control" })
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-12 col-sm-12">
+                        <div class="form-group">
+                            <label class="control-label fuente">Complejidad</label>
+                            @Html.ListBoxFor(model => model.l_T_GENM_COMPLEJIDAD_PSA_Idx, new MultiSelectList(Model.l_T_GENM_COMPLEJIDAD_PSA, "ID_COMPLEJIDAD_PSA", "DESCRIPCION"), new { @class = "form-control" })
+                        </div>
+                    </div>
+
+                </div>
+
+
+
+                <div class="row">
+                    <div class="col-sm-12 col-md-12">
+                        <div id="divErrorDatosPSA" class="alert alert-warning alert-dismissible fuente" style="display: none">
+                            <strong>No se puede grabar</strong>
+                            <ul id="ulListaErrorDatosPSA"></ul>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+
+        <br />
+
+        <div class="panel panel-info boxes">
+            <div class="panel-heading">
+                <b><i class="fa fa-pencil-square-o"></i> Datos del Gerente Responsable </b>
+            </div>
+            <div class="panel-body">
+
+                <div class="row">
+                    @{
+                        var dropdownAttributesGer = new Dictionary<string, object>
+                        {
+                            { "class", "form-control" }
+                        };
+
+                        if (!string.IsNullOrEmpty(Model.NUMERO_DOC_GERENTE))
+                        {
+                            dropdownAttributesGer.Add("disabled", "disabled");
+                        }
+                    }
+                    <div class="col-md-2 col-sm-2">
+                        <div class="form-group">
+                            <label class="control-label fuente">Tipo Documento</label>
+                            @Html.DropDownListFor(model => model.XID_TIPO_DOC_GERENTE, new SelectList(Model.l_T_MAE_TIPO_DOCUMENTO, "XID_TIPO_DOCUMENTO", "DESCRIPCION"),"", dropdownAttributesGer)
+                        </div>
+                    </div>
+
+                    <div class="col-md-3 col-sm-3">
+                        <div class="form-group">
+                            <label class="control-label fuente">Número Documento</label>
+                            <div class="input-group">
+                                @{
+                                    var attributesGer = new Dictionary<string, object>
+                                                            {
+                                        { "class", "form-control" },
+                                        { "placeholder", "NUMERO DOCUMENTO" },
+                                        { "autocomplete", "off" },
+                                        { "maxlength", "15" }
+                                    };
+
+                                    if (!string.IsNullOrEmpty(Model.NUMERO_DOC_GERENTE))
+                                    {
+                                        attributesGer.Add("disabled", "disabled");
+                                    }
+                                }
+
+                                @Html.TextBoxFor(model => model.NUMERO_DOC_GERENTE, attributesGer)
+
+
+                                <div class="input-group-btn">
+                                    <button class="btn btn-primary" type="button" id="btnSearchGerente" title="CONSULTAR"><span class="glyphicon glyphicon-search"></span></button>
+                                    <buton class="btn btn-default" type="button" id="RefreshGerente" title="NUEVA CONSULTA"><span class="fa fa-refresh"></span></buton>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 col-sm-4">
+                        <div class="form-group">
+                            <label class="control-label fuente">Nombres Completos</label>
+                            @Html.TextBoxFor(model => model.NOMBRE_GERENTE_RES, new { @class = "form-control", @placeholder = "NOMBRES COMPLETO", @autocomplete = "off", @disabled = "disabled" })
+                        </div>
+                    </div>
+
+                    <div class="col-md-3 col-sm-3">
+                        <div class="form-group">
+                            <label class="control-label fuente">Fecha Contratación</label>
+                            @Html.TextBoxFor(model => model.FECHA_CONTRATO_GER, new { @class = "form-control", @style = "width:100%", @autocomplete = "off" })
+                        </div>
+                    </div>
+
+
+                </div>
+
+
+                <div class="row">
+                    <div class="col-sm-12 col-md-12">
+                        <div id="divErrorDatosGer" class="alert alert-warning alert-dismissible fuente" style="display: none">
+                            <strong>No se puede grabar</strong>
+                            <ul id="ulListaErrorDatosGer"></ul>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+
+        <div class="panel panel-info boxes">
+            <div class="panel-heading">
+                <b><i class="fa fa-pencil-square-o"></i> Datos del Responsable del SMS </b>
+            </div>
+            <div class="panel-body">
+
+                <div class="row">
+                    @{
+                        var dropdownAttributesSMS = new Dictionary<string, object>
+                        {
+                            { "class", "form-control" }
+                        };
+
+                        if (!string.IsNullOrEmpty(Model.NUMERO_DOC_SMS))
+                        {
+                            dropdownAttributesSMS.Add("disabled", "disabled");
+                        }
+                    }
+                    <div class="col-md-2 col-sm-2">
+                        <div class="form-group">
+                            <label class="control-label fuente">Tipo Documento</label>
+                            @Html.DropDownListFor(model => model.XID_TIPO_DOC_SMS, new SelectList(Model.l_T_MAE_TIPO_DOCUMENTO, "XID_TIPO_DOCUMENTO", "DESCRIPCION"), "", dropdownAttributesSMS)
+                        </div>
+                    </div>
+
+                    <div class="col-md-3 col-sm-3">
+                        <div class="form-group">
+                            <label class="control-label fuente">Número Documento</label>
+                            <div class="input-group">
+                                @{
+                                    var attributesSMS = new Dictionary<string, object>
+                                    {
+                                        { "class", "form-control" },
+                                        { "placeholder", "NUMERO DOCUMENTO" },
+                                        { "autocomplete", "off" },
+                                        { "maxlength", "15" }
+                                    };
+                                                                        
+                                    if (!string.IsNullOrEmpty(Model.NUMERO_DOC_SMS))
+                                    {
+                                        attributesSMS.Add("disabled", "disabled");
+                                    }
+                                }
+
+                                @Html.TextBoxFor(model => model.NUMERO_DOC_SMS, attributesSMS)
+                                <div class="input-group-btn">
+                                    <button class="btn btn-primary" type="button" id="btnSearchSMS" title="CONSULTAR"><span class="glyphicon glyphicon-search"></span></button>
+                                    <buton class="btn btn-default" type="button" id="RefreshSMS" title="NUEVA CONSULTA"><span class="fa fa-refresh"></span></buton>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 col-sm-4">
+                        <div class="form-group">
+                            <label class="control-label fuente">Nombres Completos</label>
+                            @Html.TextBoxFor(model => model.NOMBRE_RES_SMS, new { @class = "form-control", @placeholder = "NOMBRES COMPLETO", @autocomplete = "off", @disabled = "disabled" })
+                        </div>
+                    </div>
+
+                    <div class="col-md-3 col-sm-3">
+                        <div class="form-group">
+                            <label class="control-label fuente">Fecha Contratación</label>
+                            @Html.TextBoxFor(model => model.FECHA_CONTRATO_SMS, new { @class = "form-control", @style = "width:100%", @autocomplete = "off" })
+                        </div>
+                    </div>
+
+
+                </div>
+
+
+                <div class="row">
+                    <div class="col-sm-12 col-md-12">
+                        <div id="divErrorDatosSMS" class="alert alert-warning alert-dismissible fuente" style="display: none">
+                            <strong>No se puede grabar</strong>
+                            <ul id="ulListaErrorDatosSMS"></ul>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+
+
+        <div class="panel panel-info boxes">
+            <div class="panel-heading">
+                <b><i class="fa fa-pencil-square-o"></i> Datos del Responsable de Calidad </b>
+            </div>
+            <div class="panel-body">
+
+                <div class="row">
+                    @{
+                        var dropdownAttributesQA = new Dictionary<string, object>
+                        {
+                            { "class", "form-control" }
+                        };
+
+                        if (!string.IsNullOrEmpty(Model.NUMERO_DOC_QA))
+                        {
+                            dropdownAttributesQA.Add("disabled", "disabled");
+                        }
+                    }
+                    <div class="col-md-2 col-sm-2">
+                        <div class="form-group">
+                            <label class="control-label fuente">Tipo Documento</label>
+                            @Html.DropDownListFor(model => model.XID_TIPO_DOC_QA, new SelectList(Model.l_T_MAE_TIPO_DOCUMENTO, "XID_TIPO_DOCUMENTO", "DESCRIPCION"), "", dropdownAttributesQA)
+                        </div>
+                    </div>
+
+                    <div class="col-md-3 col-sm-3">
+                        <div class="form-group">
+                            <label class="control-label fuente">Número Documento</label>
+                            <div class="input-group">
+                                @{
+                                    var attributesQA = new Dictionary<string, object>
+                                    {
+                                        { "class", "form-control" },
+                                        { "placeholder", "NUMERO DOCUMENTO" },
+                                        { "autocomplete", "off" },
+                                        { "maxlength", "15" }
+                                    };
+                                                                        
+                                    if (!string.IsNullOrEmpty(Model.NUMERO_DOC_QA))
+                                    {
+                                        attributesQA.Add("disabled", "disabled");
+                                    }
+                                }
+
+                                @Html.TextBoxFor(model => model.NUMERO_DOC_QA, attributesQA)
+                                <div class="input-group-btn">
+                                    <button class="btn btn-primary" type="button" id="btnSearchQA" title="CONSULTAR"><span class="glyphicon glyphicon-search"></span></button>
+                                    <buton class="btn btn-default" type="button" id="RefreshQA" title="NUEVA CONSULTA"><span class="fa fa-refresh"></span></buton>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 col-sm-4">
+                        <div class="form-group">
+                            <label class="control-label fuente">Nombres Completos</label>
+                            @Html.TextBoxFor(model => model.NOMBRE_RES_QA, new { @class = "form-control", @placeholder = "NOMBRES COMPLETO", @autocomplete = "off", @disabled = "disabled" })
+                        </div>
+                    </div>
+
+                    <div class="col-md-3 col-sm-3">
+                        <div class="form-group">
+                            <label class="control-label fuente">Fecha Contratación</label>
+                            @Html.TextBoxFor(model => model.FECHA_CONTRATO_QA, new { @class = "form-control", @style = "width:100%", @autocomplete = "off" })
+                        </div>
+                    </div>
+
+
+                </div>
+
+
+                <div class="row">
+                    <div class="col-sm-12 col-md-12">
+                        <div id="divErrorDatosQA" class="alert alert-warning alert-dismissible fuente" style="display: none">
+                            <strong>No se puede grabar</strong>
+                            <ul id="ulListaErrorDatosQA"></ul>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+
+        <div class="panel panel-info boxes">
+            <div class="panel-heading">
+                <b><i class="fa fa-pencil-square-o"></i> Datos del Responsable del Sistema Información </b>
+            </div>
+            <div class="panel-body">
+
+                <div class="row">
+                    @{
+                        var dropdownAttributesSI = new Dictionary<string, object>
+                        {
+                            { "class", "form-control" }
+                        };
+
+                        if (!string.IsNullOrEmpty(Model.NUMERO_DOC_SI))
+                        {
+                            dropdownAttributesSI.Add("disabled", "disabled");
+                        }
+                    }
+                    <div class="col-md-2 col-sm-2">
+                        <div class="form-group">
+                            <label class="control-label fuente">Tipo Documento</label>
+                            @Html.DropDownListFor(model => model.XID_TIPO_DOC_SI, new SelectList(Model.l_T_MAE_TIPO_DOCUMENTO, "XID_TIPO_DOCUMENTO", "DESCRIPCION"), "", dropdownAttributesSI)
+                        </div>
+                    </div>
+
+                    <div class="col-md-3 col-sm-3">
+                        <div class="form-group">
+                            <label class="control-label fuente">Número Documento</label>
+                            <div class="input-group">
+                                @{
+                                    var attributesSI = new Dictionary<string, object>
+                                    {
+                                        { "class", "form-control" },
+                                        { "placeholder", "NUMERO DOCUMENTO" },
+                                        { "autocomplete", "off" },
+                                        { "maxlength", "15" }
+                                    };
+
+                                    if (!string.IsNullOrEmpty(Model.NUMERO_DOC_SI))
+                                    {
+                                        attributesSI.Add("disabled", "disabled");
+                                    }
+                                }
+
+                                @Html.TextBoxFor(model => model.NUMERO_DOC_SI, attributesSI)
+                                <div class="input-group-btn">
+                                    <button class="btn btn-primary" type="button" id="btnSearchSI" title="CONSULTAR"><span class="glyphicon glyphicon-search"></span></button>
+                                    <buton class="btn btn-default" type="button" id="RefreshSI" title="NUEVA CONSULTA"><span class="fa fa-refresh"></span></buton>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 col-sm-4">
+                        <div class="form-group">
+                            <label class="control-label fuente">Nombres Completos</label>
+                            @Html.TextBoxFor(model => model.NOMBRE_RES_SI, new { @class = "form-control", @placeholder = "NOMBRES COMPLETO", @autocomplete = "off", @disabled = "disabled" })
+                        </div>
+                    </div>
+
+                    <div class="col-md-3 col-sm-3">
+                        <div class="form-group">
+                            <label class="control-label fuente">Fecha Contratación</label>
+                            @Html.TextBoxFor(model => model.FECHA_CONTRATO_SI, new { @class = "form-control", @style = "width:100%", @autocomplete = "off" })
+                        </div>
+                    </div>
+
+
+                </div>
+
+
+                <div class="row">
+                    <div class="col-sm-12 col-md-12">
+                        <div id="divErrorDatosSI" class="alert alert-warning alert-dismissible fuente" style="display: none">
+                            <strong>No se puede grabar</strong>
+                            <ul id="ulListaErrorDatosSI"></ul>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+
+        <div class="panel panel-info boxes">
+            <div class="panel-heading">
+                <b><i class="fa fa-pencil-square-o"></i> Datos del Responsable del Sistema Mantenimiento </b>
+            </div>
+            <div class="panel-body">
+
+                <div class="row">
+                    @{
+                        var dropdownAttributesSM = new Dictionary<string, object>
+                        {
+                            { "class", "form-control" }
+                        };
+
+                        if (!string.IsNullOrEmpty(Model.NUMERO_DOC_SM))
+                        {
+                            dropdownAttributesSM.Add("disabled", "disabled");
+                        }
+                    }
+                    <div class="col-md-2 col-sm-2">
+                        <div class="form-group">
+                            <label class="control-label fuente">Tipo Documento</label>
+                            @Html.DropDownListFor(model => model.XID_TIPO_DOC_SM, new SelectList(Model.l_T_MAE_TIPO_DOCUMENTO, "XID_TIPO_DOCUMENTO", "DESCRIPCION"), "", dropdownAttributesSM)
+                        </div>
+                    </div>
+
+                    <div class="col-md-3 col-sm-3">
+                        <div class="form-group">
+                            <label class="control-label fuente">Número Documento</label>
+                            <div class="input-group">
+                                @{
+                                    var attributesSM = new Dictionary<string, object>
+                                    {
+                                        { "class", "form-control" },
+                                        { "placeholder", "NUMERO DOCUMENTO" },
+                                        { "autocomplete", "off" },
+                                        { "maxlength", "15" }
+                                    };
+
+                                    if (!string.IsNullOrEmpty(Model.NUMERO_DOC_SM))
+                                    {
+                                        attributesSM.Add("disabled", "disabled");
+                                    }
+                                }
+
+                                @Html.TextBoxFor(model => model.NUMERO_DOC_SM, attributesSM)
+                                <div class="input-group-btn">
+                                    <button class="btn btn-primary" type="button" id="btnSearchSM" title="CONSULTAR"><span class="glyphicon glyphicon-search"></span></button>
+                                    <buton class="btn btn-default" type="button" id="RefreshSM" title="NUEVA CONSULTA"><span class="fa fa-refresh"></span></buton>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 col-sm-4">
+                        <div class="form-group">
+                            <label class="control-label fuente">Nombres Completos</label>
+                            @Html.TextBoxFor(model => model.NOMBRE_RES_SM, new { @class = "form-control", @placeholder = "NOMBRES COMPLETO", @autocomplete = "off", @disabled = "disabled" })
+                        </div>
+                    </div>
+
+                    <div class="col-md-3 col-sm-3">
+                        <div class="form-group">
+                            <label class="control-label fuente">Fecha Contratación</label>
+                            @Html.TextBoxFor(model => model.FECHA_CONTRATO_SM, new { @class = "form-control", @style = "width:100%", @autocomplete = "off" })
+                        </div>
+                    </div>
+
+
+                </div>
+
+
+                <div class="row">
+                    <div class="col-sm-12 col-md-12">
+                        <div id="divErrorDatosSM" class="alert alert-warning alert-dismissible fuente" style="display: none">
+                            <strong>No se puede grabar</strong>
+                            <ul id="ulListaErrorDatosSM"></ul>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+
+
+        <div class="panel panel-info boxes">
+            <div class="panel-heading">
+                <b><i class="fa fa-pencil-square-o"></i> Otros Datos</b>
+            </div>
+            <div class="panel-body">
+
+                <div class="row">
+
+                    <div class="col-md-4 col-sm-4">
+                        <div class="form-group">
+                            <label class="control-label fuente">Fecha Ultima Inspección</label>
+                            @Html.TextBoxFor(model => model.FECHA_ULTIMA_INSP, new { @class = "form-control", @style = "width:100%", @autocomplete = "off" })
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 col-sm-4">
+                        <div class="form-group">
+                            <label class="control-label fuente">Fecha Aplicable</label>
+                            @Html.TextBoxFor(model => model.FECHA_APLICABLE, new { @class = "form-control", @style = "width:100%", @autocomplete = "off" })
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 col-sm-4">
+                        <div class="form-group">
+                            <label class="control-label fuente">Observación</label>
+                            @Html.TextAreaFor(model => model.OBSERVACION, new { @class = "form-control", @style = "width:100%; text-transform: none;", @maxlength = "4000", @rows = "4", @placeholder = "Ingresar observación", @autocomplete = "off" })
+                        </div>
+                    </div>
+
+
+                </div>
+
+
+                <div class="row">
+                    <div class="col-sm-12 col-md-12">
+                        <div id="divErrorDatosOtros" class="alert alert-warning alert-dismissible fuente" style="display: none">
+                            <strong>No se puede grabar</strong>
+                            <ul id="ulListaErrorDatosOtros"></ul>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+
+
+
+        <div class="row fuente">
+            <div class="col-sm-12 col-md-12">
+                <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaError"></ul>
+                </div>
+            </div>
+        </div>
+
+
+
+    </div>
+    <div class="panel-footer">
+        <div class="row">
+            <div class="col-sm-6" align="left">
+                <button type="button" class="btn btn-default" id="btnBack"><i class="fa fa-arrow-left"></i> <span class="hidden-xs">Regresar</span></button>
+            </div>
+            <div class="col-sm-6" align="right">
+                <button type="button" class="btn btn-primary" id="btnSaveDatos"><i class="glyphicon glyphicon-floppy-disk"></i><span class="hidden-xs">Guardar</span></button>
+            </div>
+
+        </div>
+    </div>
+</div>

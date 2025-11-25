@@ -1,0 +1,80 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades
+@model T_GEND_ACTIVIDAD_DS
+@{
+    ViewBag.Title = "Index";
+}
+
+
+@using (Html.BeginForm("formCalendarIndex"))
+{
+    <input type="hidden" name="XID_PLAN_VIGILANCIA_DS" value="@Model.XID_PLAN_VIGILANCIA_DS">
+    <input type="hidden" name="DESC_ANO" value="@Model.DESC_ANO">
+    <input type="hidden" name="ID_MES" value="@Model.ID_MES">
+    <input type="hidden" name="XID_INSPECTOR" value="@Model.XID_INSPECTOR">
+
+    <div class="row">
+        
+        <div class="col-lg-12">            
+            <div id="Calendar" style="margin-top:10px;margin-bottom:10px;"></div>
+        </div>
+        
+    </div>
+}
+
+
+<script>
+    $(function () {
+        
+        $("#Calendar").fullCalendar({
+            lang: "es",
+            defaultDate: @Model.DESC_ANO + "/" + @Model.ID_MES + "/01",
+            selectable: true,
+            header: { right: '', center: 'title', left: '' },
+            events: {
+                url: "@Url.Action("GetActividadesInspector")?" + $("#formCalendarIndex").serialize(),
+                type: 'GET',
+                success: function () {
+
+                },
+                error: function () {
+                    alert("there was an error while fetching events!");
+                }
+            },
+            eventRender: function eventRender(event, element, view) {
+                $(element).tooltip({ title: event.RAZON_SOCIAL });
+
+            },
+            eventClick: function (event, jsEvent, view) {
+                
+            }
+        });
+    });
+
+    $("#btnExportarPDFActividad").click(function () {
+
+        kendo.drawing.drawDOM($('#Calendar')[0])
+                            .then(function (group) {
+                                return kendo.drawing.exportPDF(group, {
+                                    PaperKind: 'A4',
+                                    margin: {
+                                        left: '1cm',
+                                        top: '1cm',
+                                        right: '1cm',
+                                        bottom: '1cm'
+                                    }
+                                });
+                            })
+                            .done(function (data) {
+                                kendo.saveAs({
+                                    dataURI: data,
+                                    fileName: 'Calendario de Inspecciones.pdf'
+                                });
+                            });
+
+
+
+    });
+
+
+</script>

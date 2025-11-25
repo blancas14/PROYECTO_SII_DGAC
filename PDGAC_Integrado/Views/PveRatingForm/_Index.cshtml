@@ -1,0 +1,131 @@
+﻿@model List<Entidades.T_GEND_SECCION_RATING_FORM>
+
+@for (var i = 0; i < Model.Count; i++)
+{
+    if (Model[i].NRO_SECCION == 1)
+    {
+        <h4>@Model[i].DESC_ESTRUCTURA_PARTE_PVE</h4>
+    }
+    <div class="table-responsive">
+        <table class="table table-bordered table-rating">
+            <thead>
+                <tr>
+                    <th>@Model[i].DESC_ESTRUCTURA_SECCION_PVE</th>
+                    <th>
+                        <button type="button" data-url="@Url.Action("SeccionRatingForm", "PveSeccionRatingForm", new { XID_SECCION_RATING_FORM = Model[i].XID_SECCION_RATING_FORM })" class="btn btn-link btn-sm modalMTC" title="EDITAR SECCIÓN">
+                            <i class="fa fa-pencil text-white"></i>
+                        </button>
+                    </th>
+                    @foreach (var o_Gend_Dim_Rating_Form in @Model[i].List_Dim_Rating_Form)
+                    {
+                        <th>@o_Gend_Dim_Rating_Form.DESC_DIM_EVALUACION_PVE</th>
+                        <th>
+                            <button type="button" data-url="@Url.Action("DimRatingForm", "PveDimRatingForm", new { XID_DIM_RATING_FORM = o_Gend_Dim_Rating_Form.XID_DIM_RATING_FORM })" class="btn btn-link btn-sm modalMTC" title="AGREGAR CRITERIO DE CALIFICACIÓN">
+                                <i class="fa fa-plus text-white"></i>
+                            </button>
+                        </th>
+                    }
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <th colspan="2" class="align-middle">TASKS</th>
+                    @foreach (var o_Gend_Dim_Rating_Form in Model[i].List_Dim_Rating_Form)
+                    {
+                        <th colspan="2">
+                            @foreach (var o_Gend_Criterio_Rating_Form in o_Gend_Dim_Rating_Form.List_Criterio_Rating_Form)
+                            {
+                                switch ((UtilFactoria.EnumControlFormularioPve)o_Gend_Criterio_Rating_Form.ID_CONTROL_FORMULARIO_PVE)
+                                {
+                                    case UtilFactoria.EnumControlFormularioPve.Checkbox:
+                                        <label class="d-block">
+                                            <span>@o_Gend_Criterio_Rating_Form.NOMBRE_CRITERIO</span> <input type="checkbox" disabled>
+                                        </label>
+                                        break;
+                                    case UtilFactoria.EnumControlFormularioPve.Choice:
+                                        <label>
+                                            <span>@o_Gend_Criterio_Rating_Form.NOMBRE_CRITERIO</span>
+                                        </label>
+                                        <select class="form-control mb-1">
+                                            <option>Select</option>
+                                            @foreach (var o_Gend_Opcion_Criterio_Eval in o_Gend_Criterio_Rating_Form.List_Opcion_Criterio_Eval)
+                                            {
+                                                <option>@o_Gend_Opcion_Criterio_Eval.DESCRIPCION</option>
+                                            }
+                                        </select>
+                                        break;
+                                    case UtilFactoria.EnumControlFormularioPve.Range:
+                                        <h5><strong>@o_Gend_Criterio_Rating_Form.NOMBRE_CRITERIO</strong></h5>
+                                        foreach (var o_Gend_Opcion_Criterio_Eval in o_Gend_Criterio_Rating_Form.List_Opcion_Criterio_Eval)
+                                        {
+                                            <div class="radio">
+                                                <label>
+                                                    <input type="radio" name="XID_OPCION_CRITERIO_EVAL"> @o_Gend_Opcion_Criterio_Eval.DESCRIPCION
+                                                </label>
+                                            </div>
+                                        }
+                                        break;
+                                    default:
+                                        break;
+                                }
+                                if (o_Gend_Criterio_Rating_Form.FLG_COMENTARIO)
+                                {
+                                    <textarea class="form-control" rows="3" readonly></textarea>
+                                }
+                            }
+                        </th>
+                    }
+                </tr>
+                @if (Model[i].FLG_COMENTARIO)
+                {
+                    <tr>
+                        <th colspan="2" class="align-middle">COMMENTS</th>
+                        @if (Model[i].List_Dim_Rating_Form.Any())
+                        {
+                            <td colspan="@(Model[i].List_Dim_Rating_Form.Count()*2)">
+                                <textarea class="form-control" rows="3"></textarea>
+                            </td>
+                        }
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    if (Model[i].FLG_PARTIAL_SCORE)
+    {
+        <div class="table-responsive">
+            <table class="table table-bordered table-score">
+                <tbody>
+                    <tr>
+                        <th rowspan="2" class="align-middle text-center">@Model[i].NOMBRE_PARTIAL_SCORE</th>
+                        <th>
+                            <button type="button" data-url="@Url.Action("SeccionRatingForm", "PveDimScoreRating", new { XID_SECCION_RATING_FORM = Model[i].XID_SECCION_RATING_FORM })" class="btn btn-link btn-sm modalMTC" title="EDITAR SECCIÓN">
+                                <i class="fa fa-pencil"></i>
+                            </button>
+                        </th>
+                        @foreach (var o_Gend_Dim_Score_Rating in Model[i].List_Dim_Score_Rating)
+                        {
+                            <th>@o_Gend_Dim_Score_Rating.DESC_DIM_EVALUACION_PVE</th>
+                        }
+                    </tr>
+                    <tr>
+                        <td>&nbsp;</td>
+                        @foreach (var o_Gend_Dim_Score_Rating in Model[i].List_Dim_Score_Rating)
+                        {
+                            <th>
+                                <select class="form-control">
+                                    <option value="">select</option>
+                                    @foreach (var o_Mae_Score_Comling_Pve in (List<Entidades.T_MAE_SCORE_COMLING_PVE>)ViewBag.SelScoreComlingPve)
+                                    {
+                                        <option value="@o_Mae_Score_Comling_Pve.XID_SCORE_COMLING_PVE">@o_Mae_Score_Comling_Pve.DESCRIPCION</option>
+                                    }
+                                </select>
+                            </th>
+                        }
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    }
+}

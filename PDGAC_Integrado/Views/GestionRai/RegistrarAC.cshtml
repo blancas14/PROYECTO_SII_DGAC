@@ -1,0 +1,193 @@
+﻿@using UtilFactoria
+@using Entidades
+
+@model T_GENM_DATOS_RAI
+@{
+    ViewBag.Title = "RegistrarAC";
+}
+
+<link href="~/Content/bootstrap-toggle-master/css/bootstrap-toggle.min.css" rel="stylesheet">
+<link rel="stylesheet" href="~/Content/bootstrap-fileinput-master/css/fileinput.css" />
+
+
+<link href="https://fonts.googleapis.com/css?family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link href="~/Content/EstiloSSP.css" rel="stylesheet" />
+
+<script src="~/Content/bootstrap-toggle-master/js/bootstrap-toggle.min.js"></script>
+<script src="~/Content/bootstrap-fileinput-master/js/fileinput.js" type="text/javascript"></script>
+<script src="~/Content/Scripts/Base/GestionRai/js_RegistrarAC.js"></script>
+
+<style>
+    .k-combobox {
+        width: 100%;
+    }
+
+    .personal-adjunto-container {
+        border: 1px solid #ccc;
+        padding: 10px;
+        margin-top: 20px;
+        background-color: #f9f9f9;
+        min-height: 100px;
+    }
+
+    .personal-item {
+        margin-bottom: 10px; /* Ajusta el valor según el espacio que desees */
+    }
+
+    .badge-envio {
+        color: #fff;
+        background-color: #6a63c9;
+    }
+
+    .badge-recepcion {
+        color: #fff;
+        background-color: #b2b062;
+    }
+
+    .badge-usuario {
+        color: #fff;
+        background-color: #eeb1b1;
+    }
+
+    .badge-derivado {
+        color: #fff;
+        background-color: #7f540a;
+    }
+
+    .badge-finalizado {
+        color: #fff;
+        background-color: #28a745;
+    }
+
+    .badge-tramite {
+        color: #fff;
+        background-color: #a4180b;
+    }
+
+    thead th {
+        font-weight: bold !important;
+        text-align: center !important;
+    }
+
+    .custom-table {
+        width: 100%;
+        border-collapse: collapse;
+        border: 1px solid #000;
+    }
+
+
+        .custom-table th {
+            text-align: center;
+            vertical-align: middle;
+            background-color: #f2f2f2;
+            border: 1px solid #000;
+            padding: 8px;
+        }
+
+
+        .custom-table td {
+            text-align: center;
+            vertical-align: middle;
+            border: 1px solid #000;
+            padding: 5px;
+        }
+
+    .fw-semibold {
+        font-weight: 600;
+    }
+
+    .tamano-letra {
+        font-size: 20px;
+    }
+</style>
+
+<div class="panel-group fuente" id="accordion" role="tablist" aria-multiselectable="true">
+    <!-- Primer panel expandible -->
+    <div class="panel panel-primary">
+        <div class="panel-heading" role="tab" id="headingOne">
+            <h4 class="panel-title" style="display: flex; justify-content: space-between; align-items: center;">
+                <a role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                    Formulario de Análisis RAI  -  @Model.o_T_GENM_REPORTE_RAI.NOMBRE_ARCHIVO
+                </a>
+                <button type="button" class="btn btn-default" id="btnDescargar"><span class="fa fa-download"></span>&nbsp;&nbsp; DESCARGAR RAI</button>
+            </h4>
+        </div>
+        <div id="collapseOne" class="panel-collapse collapse" role="tabpanel" aria-labelledby="headingOne">
+            <div class="panel-body">
+                @Html.HiddenFor(model => model.IDENTIFICADOR)
+                @Html.HiddenFor(model => model.FLG_MENSAJE)
+                @Html.HiddenFor(model => model.FLG_SITUACION)
+
+                @{
+                    var estilo = Model.ID_ESTADO_RAI == (int)EnumEstadoRai.Desaprobado ? "alert alert-danger tamano-letra" : "alert alert-success tamano-letra";
+                }
+
+                @if (@Model.DESC_MOTIVO != null && !@Model.DESC_MOTIVO.Equals(string.Empty))
+                {
+                    <div class="col-sm-12 col-md-12 @estilo">
+                        <strong>Comentario:</strong><br />
+                        @Model.DESC_MOTIVO
+                    </div>
+                }
+
+                <div class="clearfix"></div>
+
+                @{Html.RenderPartial("VistaSuceso", Model);}
+                <br />
+                @{Html.RenderPartial("VistaAeroLic", Model);}
+                <br />
+                @{Html.RenderPartial("VistaAdicionales", Model);}
+                <br />
+                @{Html.RenderPartial("VistaCategorizacion", Model);}
+            </div>
+        </div>
+    </div>
+
+    <!-- Segundo panel expandible -->
+    <div class="panel panel-primary">
+        <div class="panel-heading" role="tab" id="headingTwo">
+            <h4 class="panel-title">
+                <a class="collapsed" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                    Seguimiento del Suceso RAI
+                </a>
+            </h4>
+        </div>
+        <div id="collapseTwo" class="panel-collapse collapse in" role="tabpanel" aria-labelledby="headingTwo">
+            <div class="panel-body">
+                <div class="panel panel-info">
+                    <div class="panel-heading">
+                        <b><i class="fa fa-book"></i> Bandeja de Notificación</b>
+                    </div>
+                    <div class="panel-body">
+                        <div class="form-horizontal">
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <button type="button" class="btn btn-primary" id="btnAddMensaje"><i class="glyphicon glyphicon-envelope"></i><span class="hidden-xs">Enviar Mensaje</span></button>
+                                    <button type="button" class="btn pull-right" id="btnActualizar"><i class="fa fa-repeat"></i><span class="hidden-xs">Actualizar</span></button>
+                                </div>
+                            </div>
+                            <p></p>
+                            <div class="row">
+                                <div class="col-sm-12 col-md-12">
+                                    <div id="gridBandeja">
+                                    </div>
+                                </div>
+                            </div>
+                            <p></p>
+
+                            <div class="row">
+                                <div class="col-sm-12 col-md-12">
+                                    <div id="divErrorObs" class="alert alert-warning alert-dismissible" style="display: none">
+                                        <strong>No se puede grabar</strong>
+                                        <ul id="ulListaErrorObs"></ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

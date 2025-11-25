@@ -1,0 +1,768 @@
+﻿@model PDGAC_Integrado.Models.V_EvaluacionRespuestaViewModel
+@using Newtonsoft.Json
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+    .overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.8);
+        justify-content: center;
+        align-items: center;
+    }
+
+    .overlay-image {
+        max-width: 80%;
+        max-height: 80%;
+        border-radius: 10px;
+    }
+
+    .main-container-create-story {
+        margin-top: 0 !important; /* Elimina márgenes superiores */
+        padding-top: 0 !important; /* Elimina padding superior */
+    }
+
+    .grid-container {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr); /* 2 columnas de igual tamaño */
+        gap: 20px; /* Espacio entre los elementos */
+        justify-content: center; /* Centrar los elementos en el eje horizontal */
+        align-items: center; /* Centrar los elementos en el eje vertical */
+    }
+
+    .image-card {
+        max-width: 100%; /* Para que no exceda su contenedor */
+        width: 100%; /* Para que se mantenga responsive */
+    }
+
+    .line-gold {
+        border: 1px solid gold;
+        border-radius: 8px;
+        position: relative;
+    }
+
+    .image-card img {
+        width: 100%;
+        height: auto; /* Mantiene la proporción */
+        object-fit: cover; /* Ajusta la imagen sin deformarla */
+        border-radius: 5px;
+    }
+
+    .image-card .number {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        font-size: 16px;
+        font-weight: bold;
+    }
+
+    .expand-button {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: gold;
+        border: none;
+        border-radius: 50%;
+        width: 45px;
+        height: 45px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 25px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+ 
+    .close-button {
+        position: absolute;
+        top: 5px;
+        right: 10px;
+        font-size: 24px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .grid-container-create-story {
+        display: grid;
+        grid-template-columns: 1fr 1fr; /* 2 columnas de igual tamaño */
+        grid-template-rows: 1fr 1fr; /* 2 filas de igual tamaño */
+        gap: 40px;
+        font-weight: bold;
+        justify-content: center; /* Centra los elementos horizontalmente */
+        align-items: center; /* Centra los elementos verticalmente */
+        margin-top: 40px;
+    }
+
+        .grid-container-create-story .line-gold {
+            padding: 14px;
+            margin: auto; /* Centrar cada ítem dentro de la grid */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+    .recording-section-container {
+        margin-bottom: 20px; /* Ajusta según necesites */
+        margin-top: 5px;
+    }
+
+    .progress-container {
+        margin-bottom: 10px; /* Ajusta según necesites */
+    }
+
+    .hidden {
+        display: none !important;
+    }
+
+    .content {
+        display: flex !important;
+        flex-wrap: wrap;
+        gap: 50px;
+        padding: 20px;
+    }
+
+    .left-panel {
+        flex: 1;
+        min-width: 300px;
+    }
+
+    .right-panel {
+        flex: 1;
+        min-width: 300px;
+    }
+
+    .image-container {
+        background-color: white;
+        padding: 20px; /* Espacio alrededor de la imagen */
+        border: 1px solid #FFD699;
+        border-radius: 10px;
+        text-align: center;
+        max-width: 100%;
+    }
+
+        .image-container img {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 10px;
+            display: block;
+            margin: 0 auto;
+        }
+
+    .image-description {
+        margin-top: 10px;
+        font-size: 16px;
+        font-weight: bold;
+        text-align: left;
+        color: #333;
+    }
+
+    .instructions {
+        font-family: Arial, sans-serif;
+        font-size: 16px;
+        color: #333; /* Color de texto */
+        text-align: left; /* Alinea el texto a la izquierda */
+        max-width: 600px; /* Ancho máximo para que no se vea demasiado extendido */
+        margin-top: 20px;
+    }
+
+    .title {
+        font-weight: bold;
+        color: #007bff; /* Azul */
+        margin-bottom: 5px;
+    }
+
+    ul {
+        padding-left: 20px;
+        margin: 0;
+        text-align: left; /* Asegura que los elementos de la lista estén alineados a la izquierda */
+    }
+
+    li {
+        margin-bottom: 5px;
+    }
+
+    .audio-container {
+        background: #e7f1ff;
+        padding: 15px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+
+    .record-button {
+        background: red;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 50px;
+        font-weight: bold;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        margin-left: auto;
+    }
+
+    .submit-button {
+        background: #007bff;
+        color: white;
+        border: none;
+        padding: 10px 15px;
+        border-radius: 5px;
+        font-weight: bold;
+        cursor: pointer;
+        display: block;
+        width: auto;
+        margin-top: 20px;
+        margin-left: auto;
+    }
+
+    .play-button {
+        background: #007bff;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 50px;
+        font-weight: bold;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .recording-container {
+        display: flex;
+        align-items: center;
+        background: #fdeeee;
+        padding: 15px;
+        border-radius: 20px;
+        width: 400px;
+        justify-content: space-between;
+    }
+
+    .audio-container {
+        background: #e7ffea;
+        padding: 15px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .progress-audio {
+        width: 100%;
+        height: 8px;
+        background: #ddd;
+        border-radius: 5px;
+        overflow: hidden;
+        position: relative;
+        margin-top: 5px;
+    }
+
+    .progress-track {
+        width: 0%;
+        height: 100%;
+        background: #28c73a; /* Color de la barra de progreso */
+        transition: width 0.1s linear;
+    }
+
+    .progress-container {
+        margin-top: 5px;
+        margin-bottom: 5px;
+    }
+
+    /* Asegúrate de darle estilos a los elementos */
+    #recording-container {
+        text-align: center;
+        margin-top: 20px;
+    }
+
+    #mic-icon {
+        display: inline-block;
+        padding: 20px;
+        background-color: #f0f0f0;
+        border-radius: 5px;
+    }
+
+    #countdown {
+        font-size: 30px;
+        margin-top: 10px;
+    }
+
+    /* Botón STOP */
+    #stop-button-container {
+        display: none; /* Se oculta hasta que se inicie la grabación */
+        margin-top: 20px;
+    }
+</style>
+
+<script src="~/Content/Scripts/Base/PveCalificacionComling/js_RolePlay.js"></script>
+<script>
+    $(document).ready(function () {
+        var respuestas = @Html.Raw(JsonConvert.SerializeObject(ViewBag.Respuestas));
+        var scoreParcial = @Html.Raw(JsonConvert.SerializeObject(ViewBag.ScoreParcial));
+           var respuestaEstado = @Html.Raw(JsonConvert.SerializeObject(ViewBag.Estado));
+        respuestas.forEach(function (item) {
+            switch (item.TIPO_CONTROL) {
+                case "checkbox":
+                    var check = $("input[type='checkbox'][data-tipo-control='checkbox']" +
+                        "[data-name-dim='" + item.ID_DIM_RATING_FORM + "']" +
+                        "[data-id-criterio='" + item.ID_CRITERIO_RATING_FORM + "']");
+                    check.prop("checked", item.VALOR_RESPUESTA === "1");
+                    var targetTextarea = $("textarea[data-tipo-control='comentario']" +
+                        "[data-name-dim='" + item.ID_DIM_RATING_FORM + "']" +
+                        "[data-id-criterio='" + item.ID_CRITERIO_RATING_FORM + "']");
+                    if (check.is(":checked")) {
+                        targetTextarea.prop("readonly", false);
+                    }
+                    break;
+
+                case "choice":
+                    $("select[data-tipo-control='choice']" +
+                        "[data-name-dim='" + item.ID_DIM_RATING_FORM + "']" +
+                        "[data-id-criterio='" + item.ID_CRITERIO_RATING_FORM + "']")
+                        .val(item.VALOR_RESPUESTA);
+                    break;
+
+                case "range":
+                    $("input[type='radio'][data-tipo-control='range']" +
+                        "[data-name-dim='" + item.ID_DIM_RATING_FORM + "']" +
+                        "[data-id-criterio='" + item.ID_CRITERIO_RATING_FORM + "']" +
+                        "[value='" + item.VALOR_RESPUESTA + "']")
+                        .prop("checked", true);
+                    break;
+
+                case "comentario":
+                    $("textarea[data-tipo-control='comentario']" +
+                        "[data-name-dim='" + item.ID_DIM_RATING_FORM + "']" +
+                        "[data-id-criterio='" + item.ID_CRITERIO_RATING_FORM + "']")
+                        .val(item.VALOR_RESPUESTA)
+                        .prop("readonly", false);
+                    break;
+            }
+        });
+
+        //debugger;
+        scoreParcial.forEach(function (item) {
+            console.log(item);
+            //debugger;
+            if (item.DESC_DIM_EVALUACION_PVE.trim().toLowerCase() == "comprehension")
+            {
+
+                $("span[data-tipo-control='choicescore'][data-name-dim='" + item.ID_DIM_EVALUACION_PVE + "']")
+                    .text(item.DESC_SCORE_COMLING_PVE);
+
+            }
+            else {
+
+                $("select[data-tipo-control='choicescore']" +
+                    "[data-name-dim='" + item.ID_DIM_EVALUACION_PVE + "']")
+                    .val(item.ID_SCORE_COMLING_PVE);
+            }
+            
+            
+        });
+
+        if (respuestaEstado && respuestaEstado.toUpperCase() === "FINALIZADO") {
+            // Selects
+            $("select").prop("disabled", true);
+            // Checkboxes y radios
+            $("input[type='checkbox'], input[type='radio']").prop("disabled", true);
+            // Textareas
+            $("textarea").prop("readonly", true);
+        }
+        var nroActual = parseInt($("#XNRO_PREGUNTA").val(), 10);
+        $(".wtree li > span").removeClass("seleccionado");
+        $("li.pregunta-clickable[data-nro-pregunta='" + nroActual + "']").children("span").addClass("seleccionado");
+
+    });
+</script>
+
+
+<main id="main-container-test" class="text-center test-container">
+    <div id="instruction-screen-test-header" class="container-fluid header-blue header-blue-container">
+        <div class="section-header">
+            <h4 id="section-title-left" class="section-title">@Model.EVALUACION.DESC_ESTRUCTURA_PREGUNTA </h4>
+            <h4 id="section-title-right" class="section-title">@Model.EVALUACION.DESC_ESTRUCTURA_PARTE - @Model.EVALUACION.DESC_ESTRUCTURA_SECCION</h4>
+        </div>
+    </div>
+
+    <div id="screen-test-rol-play" class="test-container-body">
+
+        <div class="row">
+            <div class="col-xs-12 text-left progress-container" id="rol-play-progress-bar" hidden>
+                <span class="progress-text" id="progress-text-state-opinion">
+                    <strong id="prograss-bar-subtext-rol-play">Time to Preparation:</strong> <span id="time-left-rol-play" class="time-left-recording">0:00</span> sec
+                </span>
+                <div class="progress">
+                    <div id="progress-bar-rol-play" class="progress-bar progress-bar-info"
+                         role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"
+                         style="width: 0%;">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        @using (Html.BeginForm(
+             @Model.EVALUACION.List_Parte_Pregunta_Examen[0].FLG_RPTA_INTERACCION ? "SavePreguntaExamLng" : "SavePreguntaExamLng",
+             "EvaluacionComling",
+             FormMethod.Post,
+             new { id = "frmInitExamenComlingPve", enctype = "multipart/form-data" }))
+        {
+            @Html.AntiForgeryToken()
+
+            <input type="hidden" name="RESPUESTA.NRO_PREGUNTA" id="XNRO_PREGUNTA" value="@Model.EVALUACION.NRO_PREGUNTA " />
+            <input type="hidden" name="RESPUESTA.XID_EVALUACION_COMLING_PVE" id="XID_EVALUACION_COMLING_PVE" value="@Model.EVALUACION.XID_EVALUACION_COMLING_PVE" />
+            <input type="hidden" name="RESPUESTA.NRO_PARTE_PREGUNTA" id="NRO_PARTE_PREG" value="@Model.EVALUACION.List_Parte_Pregunta_Examen[0].NRO_PARTE_PREG" />
+            <input type="file" name="audioFile" id="audioFile" style="display: none;" />
+
+            <div class="row">
+                <div class="col-md-12">
+                    <!-- Tabs - Pestañas de Preguntas -->
+                    <ul class="nav nav-tabs step-indicator">
+                        @{ int index = 0; }
+                        @foreach (var item in Model.EVALUACION.List_Parte_Pregunta_Examen)
+                        {
+                            <li role="presentation" class="@(index == 0 ? "active" : "")">
+                                <a href="#pregunta-@index" data-toggle="tab">
+                                    <span class="step-number">@(index + 1)</span>  Situación @item.NRO_PARTE_PREG
+                                </a>
+                            </li>
+                            index++;
+                        }
+
+
+                    </ul>
+                    <div class="tab-content well">
+                        @{ index = 0; }
+                        @foreach (var item in Model.EVALUACION.List_Parte_Pregunta_Examen)
+                        {
+                            <div role="tabpanel" class="tab-pane fade @(index == 0 ? "in active" : "")" id="pregunta-@index">
+
+
+                                <input type="hidden" name="TIEMPO_PREPARACION" value="@item.TIEMPO_PREPARACION" />
+                                <input type="hidden" name="TIEMPO_RESPUESTA" value="@item.TIEMPO_RESPUESTA" />
+                                <div class="row" style="margin-bottom: 10px;">
+                                    <div class="col-lg-6 text-left">
+                                        <label class="label label-info">
+                                            <i class="fa fa-clock-o"></i> Tiempo preparación: @item.TIEMPO_PREPARACION seg
+                                        </label>
+                                    </div>
+                                    <div class="col-lg-6 text-right">
+                                        <label class="label label-info" style="margin-left: 10px;">
+                                            <i class="fa fa-hourglass-half"></i> Tiempo respuesta: @item.TIEMPO_RESPUESTA seg
+                                        </label>
+                                    </div>
+
+                                </div>
+                                <div class="row question-container">
+                                    <div class="col-xs-12 text-center">
+                                        <div class="main-container-create-story">
+                                            <div class="content">
+                                                <div class="left-panel" id="left-panel">
+                                                    <div class="image-card">
+                                                        <img src="@Url.Action("DirectDownloadArchivoExamenPve", "PveFileServer", new { URL_ARCHIVO = @item.URL_IMAGEN_1 })"
+                                                             alt="Random Image" class="expandable">
+                                                    </div>
+
+                                                    <div class="instructions">
+                                                        <span>@item.PROBLEMATICA</span>
+                                                    </div>
+                                                </div>
+
+                                                <div class="right-panel" id="right-panel">
+
+
+
+
+                                                    <div class="audio-container" style="margin-top: 50px;">
+                                                        @if (!string.IsNullOrEmpty(item.URL_IMAGEN_ROL))
+                                                        {
+                                                            <img class="audio-icon"
+                                                                 src="@Url.Action("DownloadImagen", "PveCalificacionComling", new { URL_IMAGEN = @item.URL_IMAGEN_ROL })"
+                                                                 alt="Icono de audio"
+                                                                 style="width: 50px; height: 50px;">
+                                                        }
+                                                        <span class="audio-time">00:00</span>
+                                                        <div class="">
+                                                            <audio class="audio-player" data-question="@item.NRO_PARTE_PREG"
+                                                                   src="@Url.Action("DirectDownloadArchivoExamenPve", "PveFileServer", new { URL_ARCHIVO = @item.URL_AUDIO_PROBLEMATICA })"
+                                                                   controls></audio>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="text-center" style="margin-top: 15px;" id="button-say" hidden>
+                                                        <button type="button" id="btnSayAgain" class="btn btn-primary btn-lg">SAY AGAIN</button>
+                                                    </div>
+
+                                                    <div class="text-center" style="margin-top: 15px;" id="button-say-2" hidden>
+                                                        <button type="button" id="btnSayAgain-2" class="btn btn-primary btn-lg">SAY AGAIN</button>
+                                                    </div>
+                                                    @if (item.FLG_RPTA_INTERACCION)
+                                                    {
+                                                        <label>RESPUESTA DEL EVALUADO</label>
+                                                        <div class="text-center  recording-section-container mt-2"
+                                                             id="recording-section-oral-exchanges">
+                                                            <div class="recording-section recording-state-opinion">
+
+                                                                @if (!string.IsNullOrEmpty(item.RPTA_URL_AUDIO))
+                                                                {
+                                                                    <audio controls>
+
+                                                                        <source src="@Url.Action("DirectDownloadArchivoExamenPve", "PveFileServer", new { URL_ARCHIVO = item.RPTA_URL_AUDIO })" type="audio/mpeg">
+                                                                        Your browser does not support the audio element.
+                                                                    </audio>
+
+                                                                }
+                                                            </div>
+                                                        </div>
+                                                    }
+
+                                                </div>
+
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            index++;
+                        }
+                    </div>
+                </div>
+            </div>
+
+
+            foreach (var item in Model.EVALUACION.List_Parte_Pregunta_Examen)
+            {
+
+    <div class="row question-container @(item == Model.EVALUACION.List_Parte_Pregunta_Examen.First() ? "" : "hidden")"
+         data-index="@item.NRO_PARTE_PREG">
+
+
+        <input type="hidden" name="TIEMPO_RESPUESTA" id="TIEMPO_RESPUESTA_@item.NRO_PARTE_PREG" value="@item.TIEMPO_RESPUESTA" />
+        <input type="hidden" name="FLG_RPTA_INTERACCION" id="FLG_RPTA_INTERACCION_@item.NRO_PARTE_PREG" value="@(item.FLG_RPTA_INTERACCION ? "true" : "false")" />
+        <input type="hidden" name="NRO_PARTE_PREG" id="NRO_PARTE_PREG_@item.NRO_PARTE_PREG" value="@item.NRO_PARTE_PREG" />
+        <input type="hidden" name="RESPUESTA.URL_AUDIO_RPTA" id="URL_AUDIO_RPTA" value="" />
+        <input type="hidden" name="RESPUESTA.URL_AUDIO_RPTA_ROL" id="URL_AUDIO_RPTA_ROL" value="" />
+        <input type="hidden" name="RESPUESTA.ID_FORMATO_PREGUNTA_PVE" id="ID_FORMATO_PREGUNTA_PVE" value="@Model.EVALUACION.ID_FORMATO_PREGUNTA_PVE" />
+
+
+    </div>
+
+            }
+
+           
+
+            <div class="row">
+                <div class="col-lg-12">
+                    @for (var i = 0; i < Model.ratingform.Count; i++)
+                    {
+                        @*if (Model.ratingform[i].NRO_SECCION == 1)
+                        {
+                            <h4>@Model.ratingform[i].DESC_ESTRUCTURA_PARTE_PVE</h4>
+                        }*@
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-rating">
+                                <thead>
+                                    <tr>
+
+                                        @foreach (var o_Gend_Dim_Rating_Form in Model.ratingform[i].List_Dim_Rating_Form)
+                                        {
+                                            <th colspan="2">@o_Gend_Dim_Rating_Form.DESC_DIM_EVALUACION_PVE</th>
+
+                                        }
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+
+
+                                        @foreach (var o_Gend_Dim_Rating_Form in Model.ratingform[i].List_Dim_Rating_Form)
+                                        {
+
+                                            var index_rating = 0;
+                                            <th colspan="2">
+                                                @foreach (var o_Gend_Criterio_Rating_Form in o_Gend_Dim_Rating_Form.List_Criterio_Rating_Form)
+                                                {
+                                                    index_rating++;
+                                                    <input type="hidden" name="ID_DIM_RATING_FORM_@o_Gend_Dim_Rating_Form.DESC_DIM_EVALUACION_PVE" value="@o_Gend_Criterio_Rating_Form.XID_CRITERIO_RATING_FORM" />
+                                                    <input type="hidden" name="DESC_DIM_EVALUACION_PVE_@o_Gend_Dim_Rating_Form.DESC_DIM_EVALUACION_PVE" value="@o_Gend_Dim_Rating_Form.DESC_DIM_EVALUACION_PVE" />
+
+                                                    switch ((UtilFactoria.EnumControlFormularioPve)o_Gend_Criterio_Rating_Form.ID_CONTROL_FORMULARIO_PVE)
+                                                    {
+                                                        case UtilFactoria.EnumControlFormularioPve.Checkbox:
+                                                            <label class="d-block">
+                                                                <span>@o_Gend_Criterio_Rating_Form.NOMBRE_CRITERIO</span>
+                                                                <input type="checkbox"
+                                                                       name="checkbox_@o_Gend_Criterio_Rating_Form.XID_CRITERIO_RATING_FORM"
+                                                                       data-name-dim="@o_Gend_Dim_Rating_Form.DESC_DIM_EVALUACION_PVE"
+                                                                       data-target="#comentario_@(o_Gend_Dim_Rating_Form.DESC_DIM_EVALUACION_PVE+"_"+index_rating)"
+                                                                       data-id-criterio="@index_rating"
+                                                                       data-tipo-control="checkbox">
+                                                            </label>
+                                                            break;
+                                                        case UtilFactoria.EnumControlFormularioPve.Choice:
+                                                            <label>
+                                                                <span>@o_Gend_Criterio_Rating_Form.NOMBRE_CRITERIO</span>
+                                                            </label>
+                                                            <select name="@("choice_" + o_Gend_Dim_Rating_Form.DESC_DIM_EVALUACION_PVE + "_" + index_rating)" class="form-control mb-1"
+                                                                    data-name-dim="@o_Gend_Dim_Rating_Form.DESC_DIM_EVALUACION_PVE"
+                                                                    data-id-criterio="@index_rating"
+                                                                    data-tipo-control="choice">
+                                                                <option>Select</option>
+                                                                @foreach (var o_Gend_Opcion_Criterio_Eval in o_Gend_Criterio_Rating_Form.List_Opcion_Criterio_Eval)
+                                                                {
+                                                                    <option value="@o_Gend_Opcion_Criterio_Eval.DESCRIPCION">@o_Gend_Opcion_Criterio_Eval.DESCRIPCION</option>
+                                                                }
+                                                            </select>
+                                                            break;
+                                                        case UtilFactoria.EnumControlFormularioPve.Range:
+                                                            <h5><strong>@o_Gend_Criterio_Rating_Form.NOMBRE_CRITERIO</strong></h5>
+                                                            foreach (var o_Gend_Opcion_Criterio_Eval in o_Gend_Criterio_Rating_Form.List_Opcion_Criterio_Eval)
+                                                            {
+                                                                <div class="radio">
+                                                                    <label>
+                                                                        <input type="radio"
+                                                                               name="range_@o_Gend_Criterio_Rating_Form.ID_CRITERIO_RATING_FORM"
+                                                                               value="@o_Gend_Opcion_Criterio_Eval.NRO_OPCION_CRITERIO"
+                                                                               data-name-dim="@o_Gend_Dim_Rating_Form.DESC_DIM_EVALUACION_PVE"
+                                                                               data-id-criterio="@index_rating"
+                                                                               data-tipo-control="range"> @o_Gend_Opcion_Criterio_Eval.DESCRIPCION
+                                                                        </label>
+                                                                    </div>
+                                                                }
+                                                                break;
+                                                            default:
+                                                                break;
+                                                        }
+                                                        if (o_Gend_Criterio_Rating_Form.FLG_COMENTARIO)
+                                                        {
+                                                            <textarea class="form-control" rows="3" readonly
+                                                                      id="comentario_@(o_Gend_Dim_Rating_Form.DESC_DIM_EVALUACION_PVE+"_"+index_rating)"
+                                                                      data-name-dim="@o_Gend_Dim_Rating_Form.DESC_DIM_EVALUACION_PVE"
+                                                                      data-id-criterio="@index_rating"
+                                                                      data-tipo-control="comentario"
+                                                                      placeholder=""></textarea>
+                                                        }
+                                                    }
+
+                                            </th>
+                                        }
+
+                                    </tr>
+                                    @if (Model.ratingform[i].FLG_COMENTARIO && ViewBag.esUltimaPreguntaSeccion)
+                                    {
+                                        <tr>
+
+                                            @if (Model.ratingform[i].List_Dim_Rating_Form.Any())
+                                            {
+                                                <td colspan="@(Model.ratingform[i].List_Dim_Rating_Form.Count()*2)">
+                                                    <label>COMMENTS</label>
+                                                    <textarea class="form-control" rows="3"
+                                                              id="comentario_general"
+                                                              data-tipo-control="comentario_general">@(ViewBag.Comentario ?? "")</textarea>
+                                                </td>
+                                            }
+                                        </tr>
+                                    }
+                                    <tr>
+                                        <td colspan="@(Model.ratingform[i].List_Dim_Rating_Form.Count()*2)">
+                                            @if (Model.ratingform[i].FLG_PARTIAL_SCORE && ViewBag.esUltimaPreguntaSeccion)
+                                            {
+                                                <div class="table-responsive">
+                                                    <table class="table table-bordered table-score">
+                                                        <tbody>
+                                                            <tr style="border: 1px solid #e6e1de !important">
+                                                                <th rowspan="2" class="align-middle text-center" style="border: 1px solid #e6e1de !important">@Model.ratingform[i].NOMBRE_PARTIAL_SCORE</th>
+
+                                                                @foreach (var o_Gend_Dim_Score_Rating in Model.ratingform[i].List_Dim_Score_Rating)
+                                                                {
+                                                                    <th style="border: 1px solid #e6e1de !important">@o_Gend_Dim_Score_Rating.DESC_DIM_EVALUACION_PVE</th>
+                                                                }
+                                                            </tr>
+                                                            <tr style="border: 1px solid red !important">
+
+                                                                @foreach (var o_Gend_Dim_Score_Rating in Model.ratingform[i].List_Dim_Score_Rating)
+                                                                {
+
+                                                                    if (o_Gend_Dim_Score_Rating.DESC_DIM_EVALUACION_PVE.ToLower().Trim() == "comprehension")
+                                                                    {
+                                                                        <th style="border: 1px solid #e6e1de !important; text-align: center; align-content: center; ">
+                                                                            <span data-name-dim="@o_Gend_Dim_Score_Rating.XID_DIM_SCORE_RATING"
+                                                                                  data-id-criterio="@o_Gend_Dim_Score_Rating.DESC_DIM_EVALUACION_PVE"
+                                                                                  data-tipo-control="choicescore">
+                                                                                @*@o_Gend_Dim_Score_Rating.DESC_DIM_EVALUACION_PVE*@
+                                                                            </span>
+
+                                                                        </th>
+                                                                    }
+                                                                    else
+                                                                    {
+                                                                        <th style="border: 1px solid #e6e1de !important">
+                                                                            <select class="form-control"
+                                                                                    name="@("choicescore_" + o_Gend_Dim_Score_Rating.DESC_DIM_EVALUACION_PVE)"
+                                                                                    data-name-dim="@o_Gend_Dim_Score_Rating.XID_DIM_SCORE_RATING"
+                                                                                    data-id-criterio="@o_Gend_Dim_Score_Rating.DESC_DIM_EVALUACION_PVE"
+                                                                                    data-tipo-control="choicescore">
+                                                                                <option value="">select</option>
+                                                                                @foreach (var o_Mae_Score_Comling_Pve in (List<Entidades.T_MAE_SCORE_COMLING_PVE>)ViewBag.SelScoreComlingPve)
+                                                                                {
+                                                                                    <option value="@o_Mae_Score_Comling_Pve.XID_SCORE_COMLING_PVE">@o_Mae_Score_Comling_Pve.DESCRIPCION</option>
+                                                                                }
+                                                                            </select>
+                                                                        </th>
+                                                                    }
+
+                                                                }
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            }
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                    }
+                </div>
+            </div>
+
+            <div class="container-footer">
+                <div class="row">
+                    <!-- Botón a la izquierda -->
+                    <div class="col-xs-4 text-left">
+                        <button id="btnPreviousQuestion" class="btn btn-primary btn-lg" @(ViewBag.PrimeraPregunta == true ? "disabled" : "")>
+                            ANTERIOR
+                        </button>
+                    </div>
+
+                    <div class="col-xs-4 text-center">
+                        @if (ViewBag.Estado != "FINALIZADO")
+                        {
+                            <button id="btnGuardarCalificacion" class="btn btn-primary btn-lg">GUARDAR</button>
+                        }
+                      </div>
+
+                    <!-- Botón a la derecha -->
+                    <div class="col-xs-4 text-right">
+                        <button id="btnNextQuestion" class="btn btn-primary btn-lg">SIGUIENTE</button>
+                    </div>
+                </div>
+            </div>
+
+        }
+
+    </div>
+</main>

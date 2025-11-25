@@ -1,0 +1,266 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades
+@model T_GENM_PROYECTO_INFRA_GANTT
+
+<style>
+    .k-dropdown {
+        width: 100%;
+    }
+
+    .k-combobox {
+        width: 100%;
+    }
+
+    .k-datepicker {
+        width: 100% !important;
+    }
+</style>
+
+@using (Html.BeginForm("ajax-submit-infra"))
+{
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header modal-header-primary" style="cursor: pointer;">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                <h4 class="modal-title">
+                    Información extra
+                </h4>
+            </div>
+
+            @Html.HiddenFor(model => model.ID_PROYECTO_GANTT)
+            @Html.HiddenFor(model => model.ID_PROYECTO_INFRA_GANTT)
+
+            <div class="modal-body">
+
+                <div class="form-horizontal margin-top-md">
+                    <div class="row col-md-12">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.ID_DEPARTAMENTO, new { @class = "control-label col-md-4" })
+                            <div class="col-md-8">
+                                @Html.DropDownListFor(model => model.ID_DEPARTAMENTO, new SelectList(ViewBag.Departamentos, "ID_DEPARTAMENTO", "DESCRIPCION"), "", new { @class = "form-control" })
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.ID_AERODROMO, new { @class = "control-label col-md-4" })
+                            <div class="col-md-8">
+                                @Html.DropDownListFor(model => model.ID_AERODROMO, new SelectList(ViewBag.Aerodromos, "ID_AERODROMO", "DESCRIPCION"), "", new { @class = "form-control" })
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.ID_PERSONA_JURIDICA, new { @class = "control-label col-md-4" })
+                            <div class="col-md-8">
+                                @Html.DropDownListFor(model => model.ID_PERSONA_JURIDICA, new SelectList(ViewBag.Explotadores, "ID_PERSONA_JURIDICA", "RAZON_SOCIAL"), "", new { @class = "form-control" })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row form-horizontal">
+                    <div class="col-md-12">
+                        <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                            <strong>No se puede grabar</strong>
+                            <ul id="ulListaError"></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="btn-group">
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<script>
+    $(function () {
+        $("#ID_DEPARTAMENTO").kendoComboBox({
+            placeholder: "[SELECCIONE]",
+            dataTextField: "text",
+            dataValueField: "value",
+            filter: "contains",
+            change: function () {
+                var cmb = this;
+                if (cmb.selectedIndex < 0) {
+                    cmb.value('');
+                } else {
+                    $.ajax({
+                        datatype: 'json',
+                        contentType: "application/json",
+                        url: '@Url.Action("GetAerodromos")',
+                        type: 'POST',
+                        data: JSON.stringify({
+                            Id_Departamento: $("#ID_DEPARTAMENTO").data("kendoComboBox").value()
+                        }),
+                        beforeSend: function () {
+                            bloquoteObject();
+                        },
+                        success: function (data) {
+                            if (!data.rpta) {
+                                errorAddModelo("divError", "ulListaError", data.errores);
+                            } else {
+                                var lObjeto = [];
+                                lObjeto.push({
+                                    value: "",
+                                    text: ""
+                                });
+                                $("#ID_PERSONA_JURIDICA").data("kendoComboBox").value('');
+                                $("#ID_PERSONA_JURIDICA").data("kendoComboBox").text('');
+                                $("#ID_PERSONA_JURIDICA").data("kendoComboBox").setDataSource(lObjeto);
+                                $.each(data.l_T_MAE_AERODROMO, function (index, value) {
+                                    var Objeto = {
+                                        value: value.ID_AERODROMO,
+                                        text: value.DESCRIPCION
+                                    }
+                                    lObjeto.push(Objeto);
+                                });
+                                $("#ID_AERODROMO").data("kendoComboBox").value('');
+                                $("#ID_AERODROMO").data("kendoComboBox").text('');
+                                $("#ID_AERODROMO").data("kendoComboBox").setDataSource(lObjeto);
+                                $("#UBIGEO").html("");
+                            }
+
+                            desbloqObject();
+
+                        }
+                    }).fail(function (jqxhr, textStatus, error) {
+                        var err = textStatus + ', ' + error;
+                        console.log("Request Failed: " + err);
+                        desbloqObject();
+                    });
+                }
+            },
+        });
+
+        $('#ID_AERODROMO').kendoComboBox({
+            placeholder: "[SELECCIONE]",
+            dataTextField: "text",
+            dataValueField: "value",
+            filter: "contains",
+            change: function () {
+                var cmb = this;
+                if (cmb.selectedIndex < 0) {
+                    cmb.value('');
+                } else {
+                    $.ajax({
+                        datatype: 'json',
+                        contentType: "application/json",
+                        url: '@Url.Action("GetExplotadorAerodromos")',
+                        type: 'POST',
+                        data: JSON.stringify({
+                            Id_Aerodromo: $("#ID_AERODROMO").data("kendoComboBox").value()
+                        }),
+                        beforeSend: function () {
+                            bloquoteObject();
+                        },
+                        success: function (data) {
+                            if (!data.rpta) {
+                                errorAddModelo("divError", "ulListaError", data.errores);
+                            } else {
+                                var lObjeto = [];
+                                lObjeto.push({
+                                    value: "",
+                                    text: ""
+                                });
+                                $.each(data.l_T_GENM_PERSONA_JURIDICA, function (index, value) {
+                                    var Objeto = {
+                                        value: value.ID_PERSONA_JURIDICA,
+                                        text: value.RAZON_SOCIAL
+                                    }
+                                    lObjeto.push(Objeto);
+                                });
+                                $("#ID_PERSONA_JURIDICA").data("kendoComboBox").value('');
+                                $("#ID_PERSONA_JURIDICA").data("kendoComboBox").text('');
+                                $("#ID_PERSONA_JURIDICA").data("kendoComboBox").setDataSource(lObjeto);
+                                $("#UBIGEO").html("");
+                            }
+
+                            desbloqObject();
+
+                        }
+                    }).fail(function (jqxhr, textStatus, error) {
+                        var err = textStatus + ', ' + error;
+                        console.log("Request Failed: " + err);
+                        desbloqObject();
+                    });
+                }
+            },
+        });
+
+        $('#ID_PERSONA_JURIDICA').kendoComboBox({
+            placeholder: "[SELECCIONE]",
+            dataTextField: "text",
+            dataValueField: "value",
+            filter: "contains",
+            change: function () {
+                var cmb = this;
+                if (cmb.selectedIndex < 0) {
+                    cmb.value('');
+                }
+            },
+        });
+
+        $("#ajax-submit-infra").submit(function (e) {
+            e.preventDefault();
+            if (validDatosInfra()) {
+                $.ajax({
+                    url: '@Url.Action("SaveProyectoInfraestructura")',
+                    type: 'POST',
+                    data: $(this).serialize(),
+                    beforeSend: function () {
+                        bloquoteObject();
+                    },
+                    success: function (data) {
+                        if (!data.rpta) {
+                            errorAddModelo("divError", "ulListaError", data.errores);
+                        } else {
+                            $("#contenedor").modal('hide');
+                            cargarGridProyecto();
+                        }
+                        desbloqObject();
+                    }
+                }).fail(function (jqxhr, textStatus, error) {
+                    var err = textStatus + ', ' + error;
+                    console.log("Request Failed: " + err);
+                    desbloqObject();
+                });
+            }
+        });
+    });
+
+    function validDatosInfra() {
+        $(".valError").removeClass("valError");
+        var objData = [];
+        var flg = true;
+
+        if ($("#ID_DEPARTAMENTO").data("kendoComboBox").value() == null || $("#ID_DEPARTAMENTO").data("kendoComboBox").value() == "") {
+            flg = false;
+            $('[aria-owns="ID_DEPARTAMENTO_listbox"]').parents("span").addClass("valError");
+            objData.push({ "ID_DEPARTAMENTO": [{ ErrorMessage: "Debe seleccionar un departamento" }] })
+        }
+
+        if ($("#ID_AERODROMO").data("kendoComboBox").value() == null || $("#ID_AERODROMO").data("kendoComboBox").value() == "") {
+            flg = false;
+            $('[aria-owns="ID_AERODROMO_listbox"]').parents("span").addClass("valError");
+            objData.push({ "ID_AERODROMO": [{ ErrorMessage: "Debe seleccionar un aerodromo" }] })
+        }
+
+        if ($("#ID_PERSONA_JURIDICA").data("kendoComboBox").value() == null || $("#ID_PERSONA_JURIDICA").data("kendoComboBox").value() == "") {
+            flg = false;
+            $('[aria-owns="ID_PERSONA_JURIDICA_listbox"]').parents("span").addClass("valError");
+            objData.push({ "ID_PERSONA_JURIDICA": [{ ErrorMessage: "Debe seleccionar un responsable" }] })
+        }
+        
+        if (flg) {
+            $("#divError").hide();
+        }
+        else {
+            $("#divError").html('<strong>No se puede grabar</strong><ul id="ulListaError"></ul>');
+            errorAddJS("divError", "ulListaError", objData)
+        }
+
+        return flg;
+    }
+</script>

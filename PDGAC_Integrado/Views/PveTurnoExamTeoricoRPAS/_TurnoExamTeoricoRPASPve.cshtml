@@ -1,0 +1,80 @@
+﻿@model Entidades.T_MAE_TURNO_EXAMEN_PVE
+
+<script src="~/Content/Scripts/Base/PveTurnoExamTeoricoRPAS/js_TurnoExamTeoricoRPASPve.js" type="text/javascript"></script>
+
+@using (Html.BeginForm("frmSaveTurnoExamTeoricoRPASPve"))
+{
+    @Html.HiddenFor(m => m.XID_TURNO_EXAMEN_PVE)
+
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header-primary" style="cursor:pointer;">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                <h4 class="modal-title">
+                    <strong>
+                        @if (String.IsNullOrEmpty(Model.XID_TURNO_EXAMEN_PVE))
+                        {
+                            <text>Nuevo Turno - RPAS</text>
+                        }
+                        else
+                        {
+                            <text>Editar Turno - RPAS</text>
+                        }
+                    </strong>
+                </h4>
+            </div>
+            <div class="modal-body">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder"><strong>Datos Generales</strong></legend>
+                    <div class="form-horizontal">
+                        <div class="form-group">
+                            <label for="HORA_INICIAL" class="col-md-3 control-label asterisco">Turno</label>
+                            <div class="col-md-4">
+                                @Html.TextBoxFor(m => m.HORA_INICIAL, new { @class = "form-control", type = "time", placeholder = "00:00" })
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="TIEMPO_TOTAL" class="col-md-3 control-label">Duración</label>
+                            <div class="col-md-4">
+                                <div class="input-group">
+                                    @Html.TextBoxFor(m => m.TIEMPO_TOTAL, new { @class = "form-control input-val-number", placeholder = "DURACIÓN", maxlength = "3" })
+                                    <span class="input-group-addon">min.</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="CAPACIDAD" class="col-md-3 control-label asterisco">Capacidad</label>
+                            <div class="col-md-4">
+                                <div class="input-group">
+                                    @Html.TextBoxFor(m => m.CAPACIDAD, new { @class = "form-control input-val-number", placeholder = "CAPACIDAD", maxlength = "3" })
+                                    <span class="input-group-addon">123&nbsp;</span>
+                                </div>
+                            </div>
+                        </div>
+                        @if (String.IsNullOrEmpty(Model.XID_TURNO_EXAMEN_PVE))
+                        {
+                            @Html.HiddenFor(m => m.FLG_ESTADO)
+                        }
+                        else
+                        {
+                            <div class="form-group">
+                                <label for="FLG_ESTADO" class="col-md-3 control-label">Estado</label>
+                                <div class="col-md-9">
+                                    @Html.CheckBoxFor(m => m.FLG_ESTADO, true) Activo
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </fieldset>
+                <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaError"></ul>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="submit" class="btn btn-primary">Guardar</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+}

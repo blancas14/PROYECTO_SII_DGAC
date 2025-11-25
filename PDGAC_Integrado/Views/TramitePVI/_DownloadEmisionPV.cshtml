@@ -1,0 +1,44 @@
+﻿@using Entidades;
+@model Entidades.T_GENM_PV_EMISION_PERMIS_VUELO
+
+@Html.HiddenFor(model => model.XID_PV_EMISION_PERMIS_VUELO, new { id = "XID_PV_EMISION_PERMIS_VUELO" })
+@Html.HiddenFor(model => model.XID_SOL_PERMIS_INTERNACI_PV, new { id = "XID_SOL_PERMIS_INTERNACI_PV" })
+@Html.HiddenFor(model => model.XCONT_PERMISO_PVI, new { id = "XCONT_PERMISO_PVI" })
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button onclick="window.location.reload();" type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="Prueba13">
+                <span class="fa fa-print"> </span>
+                <strong>
+                    Visualizador de Permiso de Vuelo
+                </strong>
+            </h4>
+        </div>
+        <div class="modal-body">
+            <div class="row form-horizontal">
+                <div class="col-md-12">
+                    <iframe id="ifrReportPV" src="@Url.Action("VerEmisionPVRpt", "TramitePVI", new { XID_PV_EMISION_PERMIS_VUELO = Model.XID_PV_EMISION_PERMIS_VUELO, XID_SOL_PERMIS_INTERNACI_PV = Model.XID_SOL_PERMIS_INTERNACI_PV})" width="100%" />
+                    @if (@Model.XCONT_PERMISO_PVI != "" && @Model.XCONT_PERMISO_PVI != null)
+                    {
+                        <iframe id="ifrReportPV" src="@Url.Action("VerEmisionPVRpt", "TramitePVI", new { XID_PV_EMISION_PERMIS_VUELO = Model.XCONT_PERMISO_PVI, XID_SOL_PERMIS_INTERNACI_PV = Model.XID_SOL_PERMIS_INTERNACI_PV})" width="100%" />
+                    }
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button onclick="window.location.reload();" type="button" class="btn btn-default btn-sm" data-dismiss="modal">Cerrar</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        bloquoteObject();
+
+        $("#ifrReportPV").on("load", function () {
+            desbloqObject();
+        });
+    });
+</script>

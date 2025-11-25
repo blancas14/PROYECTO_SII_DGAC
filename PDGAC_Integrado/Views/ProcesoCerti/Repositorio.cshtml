@@ -1,0 +1,186 @@
+﻿@model Entidades.T_GEND_PROCESO_CERTIFICACION
+
+@{
+    ViewBag.Title = "Repositorio";
+}
+
+@Html.HiddenFor(model => model.XID_CETIFICACION, new { id = "XID_CETIFICACION" })
+
+<script src="/Content/Scripts/jquery.fileDownload.js"></script>
+<link href="~/Content/EstiloParqueAereo.css" rel="stylesheet" />
+
+<style>
+
+    #treeview .k-sprite {
+        font: normal normal normal 16px/1 FontAwesome;
+    }
+
+    .folder:before {
+        content: "\f07b"
+    }
+
+    .file:before {
+        content: "\f016"
+    }
+
+    .pdf:before {
+        content: "\f1c1"
+    }
+
+    iframe {
+        width: 100%;
+        max-height: 800px;
+    }
+
+    #viewer .alert {
+        font-weight: 700;
+        text-align: center;
+    }
+</style>
+
+<div class="row" style="padding-top:0px;">
+    <div class="contornoPA">
+        <div class="panel panel-primary">
+            <div class="panel-heading">
+                <i class="fa fa-tasks"></i>
+                <b>REPOSITORIO DE CERTIFICACIÓN</b>
+            </div>
+
+            <div class="panel-body">
+                <p>
+                    @if (ViewBag.soloRepo)
+                    {
+                        <a id="btnBack" href="@Url.Action("IndexRepo", "ProcesoCerti", new { })" class="btn btn-default btn-sm">
+                            <span class="glyphicon glyphicon-backward"></span>&nbsp;<strong>REGRESAR</strong>
+                        </a>
+                    }
+                    else
+                    {
+                        <a id="btnBack" href="@Url.Action("Index", "ProcesoCerti", new { })" class="btn btn-default btn-sm">
+                            <span class="glyphicon glyphicon-backward"></span>&nbsp;<strong>REGRESAR</strong>
+                        </a>
+                    }
+                </p>
+
+                <div class="well well-sm">
+                    <h4 class="text-center">
+                        <strong>
+                            @Model.RAZON_SOCIAL
+                            <br />
+                            (RUC : @Model.RUC)
+                        </strong>
+                    </h4>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-6">
+                        <div id="treeview"></div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div id="viewer">
+                            <div class="alert alert-info">
+                                Seleccione el archivo del que desea obtener la vista previa
+                                <br />
+                                (.odt, .odp, .ods, .pdf).
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script id="treeview-template" type="text/kendo-ui-template">
+    #: item.text #
+    # if (!item.items) { #
+        &nbsp;&nbsp;<a class='download-link pull-right' href='javaScript:void(0)' data-url='/ProcesoCerti/DownloadAdjuntoCertif'><i class="fa fa-download"></i></a>
+    # } #
+</script>
+
+<script>
+    $(document).ready(function () {
+        cargarTreeListAdjuntoCertif();
+
+        $("#treeview").on("click", ".download-link", function (e) {
+            e.preventDefault();
+            var treeview = $('#treeview').data('kendoTreeView');
+            var dataItem = treeview.dataItem($(this).closest(".k-item"));
+            bloquoteObject();
+            $.fileDownload($(this).data("url"), {
+                httpMethod: "GET",
+                data: {
+                    xIdAdjuntoCertif: dataItem.id
+                },
+                successCallback: function (url) {
+                    desbloqObject();
+                },
+                failCallback: function (responseHtml, url) {
+                    desbloqObject();
+                }
+            });
+            return false;
+        });
+    });
+
+    function cargarTreeListAdjuntoCertif() {
+        $.ajax({
+            type: 'POST',
+            url: '/ProcesoCerti/TreeListAdjuntoCertif',
+            datatype: "json",
+            contentType: "application/json",
+            data: JSON.stringify({
+                xIdCertificacion: $("#XID_CETIFICACION").val()
+            }),
+            beforeSend: function () {
+                bloquoteObject();
+            },
+            success: function (data) {
+                $("#treeview").kendoTreeView({
+                    template: kendo.template($("#treeview-template").html()),
+                    dataSource: data,
+                    select: function (e) {
+                        var treeview = $('#treeview').data('kendoTreeView');
+                        var dataItem = treeview.dataItem(e.node);
+                        var htmlContent;
+                        if (dataItem.spriteCssClass == "pdf") {
+                            if (dataItem.esItemEvaluacion == false) {
+                                htmlContent = $("<iframe>")
+                                    .attr("src", "/ViewerJS/#/ProcesoCerti/DownloadAdjuntoCertif?xIdAdjuntoCertif=" + dataItem.id)
+                                    .attr("height", "100%")
+                                    .attr("width", "100%");
+                            }
+                            else {
+                                htmlContent = $("<iframe>")
+                                    .attr("src", "/ViewerJS/#/ProcesoCerti/DownloadHAdjuntoItemCertif?xIdHAdjuntoItemCertif=" + dataItem.id)
+                                    .attr("height", "100%")
+                                    .attr("width", "100%");
+                            }
+                            $(htmlContent).on("load", function (e) {
+                                $(this).contents().find("#documentName").css("display", "none");
+                                $(this).contents().find("#download").css("display", "none");
+                                $(this).contents().find("#zoomButtons").css("display", "none");
+                                $(this).contents().find("#toolbarRight").css("display", "none");
+                            });
+                        } else if (dataItem.spriteCssClass == "file") {
+                            htmlContent = $("<div>")
+                                .addClass("alert alert-warning")
+                                .html("No hay ninguna vista previa disponible");
+                        } else {
+                            htmlContent = $("<div>")
+                                .addClass("alert alert-info")
+                                .html("Seleccione el archivo del que desea obtener la vista previa <br /> (.odt, .odp, .ods, .pdf).");
+                        }
+                        $("#viewer").html("");
+                        $("#viewer").append(htmlContent);
+                    }
+                });
+                desbloqObject();
+            },
+            error: function (request, status, error) {
+                alert('error');
+                desbloqObject();
+            }
+        });
+    }
+</script>

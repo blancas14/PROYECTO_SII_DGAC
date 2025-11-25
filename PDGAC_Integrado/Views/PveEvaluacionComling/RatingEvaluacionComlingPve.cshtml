@@ -1,0 +1,365 @@
+﻿@model Entidades.T_GENM_EVALUACION_COMLING_PVE
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var l_Gend_Est_Seccion_Dimension = (IEnumerable<Entidades.T_GEND_EST_SECCION_DIMENSION>)ViewBag.SelSeccion_Dimension;
+    var l_Mae_Estructura_Parte_Pve = (IEnumerable<Entidades.T_MAE_ESTRUCTURA_PARTE_PVE>)ViewBag.SelEstructuraPartePve;
+    var l_Mae_Dim_Evaluacion_Pve = (IEnumerable<Entidades.T_MAE_DIM_EVALUACION_PVE>)ViewBag.SelDimEvaluacionPve;
+    var o_Genm_Evaluador_Pve = (Entidades.T_GENM_EVALUADOR_PVE)ViewBag.ObjEvaluadorPve;
+}
+
+<link href="~/Content/StylePveDGAC.css" rel="stylesheet" />
+<script src="~/Content/Scripts/Base/PveEvaluacionComling/js_RatingEvaluacionComlingPve.js" type="text/javascript"></script>
+
+<br />
+@using (Html.BeginForm("frmSaveRatingForm"))
+{
+    @Html.HiddenFor(m => m.XID_EVALUACION_COMLING_PVE)
+    @Html.HiddenFor(m => m.COMPRENSION)
+    <div class="panel panel-primary">
+        <div class="panel-heading clearfix">
+            <h3 class="panel-title pull-left">
+                <i class="fa fa-tasks fa"></i> <strong>RATING FORM - @Model.DESC_EXAMEN_COMLING_PVE</strong>
+            </h3>
+            <div class="btn-group pull-right">
+                <a href="@Url.Action("Index", "PveEvaluacionComling")" class="btn btn-default btn-xs"><i class="fa fa-arrow-left"></i></a>
+            </div>
+        </div>
+        <div class="panel-body">
+            <table class="table table-bordered table-rating">
+                <thead>
+                    <tr>
+                        <th colspan="7" class="text-center h3">Rating Form - TAE</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th colspan="2" class="w-33">Test taker information</th>
+                        <th colspan="2" class="w-33">Raters information</th>
+                        <th colspan="3" class="w-33">Test Information</th>
+                    </tr>
+                    <tr>
+                        <td>Test taker code</td>
+                        <td><input type="text" class="form-control" readonly value="@Model.COD_EVALUACION_COMLING" /></td>
+                        <td>Operational Rater</td>
+                        <td>
+                            @if (o_Genm_Evaluador_Pve.ID_TIPO_EVALUADOR_PVE == (int)UtilFactoria.EnumTipoEvaluadorPve.Linguistico)
+                            {
+                                <input type="text" class="form-control" readonly />
+                            }
+                            else
+                            {
+                                <input type="text" class="form-control" readonly value="@o_Genm_Evaluador_Pve.NOMBRE_COMPLETO" />
+                            }
+                        </td>
+                        <td>Test version</td>
+                        <td><input type="text" class="form-control" readonly value="@Model.DESC_VERSION_EXAMEN_PVE" /></td>
+                        <td><input type="text" class="form-control" readonly /></td>
+                    </tr>
+                    <tr>
+                        <td>License type</td>
+                        <td>
+                            <label class="checkbox-inline">
+                                <input type="checkbox" disabled checked> Pilot
+                            </label>
+                            <label class="checkbox-inline">
+                                <input type="checkbox" disabled> ATCO
+                            </label>
+                            <label class="checkbox-inline">
+                                <input type="checkbox" disabled> ASO
+                            </label>
+                        </td>
+                        <td>Language rater</td>
+                        <td>
+                            @if (o_Genm_Evaluador_Pve.ID_TIPO_EVALUADOR_PVE == (int)UtilFactoria.EnumTipoEvaluadorPve.Linguistico)
+                            {
+                                <input type="text" class="form-control" readonly value="@o_Genm_Evaluador_Pve.NOMBRE_COMPLETO" />
+                            }
+                            else
+                            {
+                                <input type="text" class="form-control" readonly />
+                            }
+                        </td>
+                        <td>Rating date</td>
+                        <td><input type="text" class="form-control" readonly value="@DateTime.UtcNow.ToString("dd/MM/yyyy")" /></td>
+                        <td><input type="text" class="form-control" readonly value="@DateTime.UtcNow.ToString("dd/MM/yyyy")" /></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            @foreach (var o_Mae_Estructura_Parte_Pve in l_Mae_Estructura_Parte_Pve)
+            {
+                if (o_Mae_Estructura_Parte_Pve.List_Estructura_Seccion_Pve.Count > 0)
+                {
+                    foreach (var o_Mae_Estructura_Seccion_Pve in o_Mae_Estructura_Parte_Pve.List_Estructura_Seccion_Pve)
+                    {
+                        var width = 100 / (l_Mae_Dim_Evaluacion_Pve.Count() + 1);
+
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-rating">
+                                <thead>
+                                    <tr>
+                                        <th width="@width%">
+                                            @o_Mae_Estructura_Seccion_Pve.DESCRIPCION
+                                        </th>
+                                        @foreach (var o_Mae_Dim_Evaluacion_Pve in l_Mae_Dim_Evaluacion_Pve)
+                                        {
+                                            var o_Gend_Est_Seccion_Dimension = l_Gend_Est_Seccion_Dimension.FirstOrDefault(o => o.XID_ESTRUCTURA_SECCION_PVE == o_Mae_Estructura_Seccion_Pve.XID_ESTRUCTURA_SECCION_PVE && o.XID_DIM_EVALUACION_PVE == o_Mae_Dim_Evaluacion_Pve.XID_DIM_EVALUACION_PVE);
+
+                                            if (o_Gend_Est_Seccion_Dimension != null && o_Gend_Est_Seccion_Dimension.List_Est_Seccion_Criterio.Count > 0)
+                                            {
+                                                <th width="@width%">
+                                                    @o_Mae_Dim_Evaluacion_Pve.DESCRIPCION
+                                                </th>
+                                            }
+                                        }
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var o_Mae_Estructura_Pregunta_Pve in o_Mae_Estructura_Seccion_Pve.List_Estructura_Pregunta_Pve)
+                                    {
+                                        <tr>
+                                            <th>@o_Mae_Estructura_Pregunta_Pve.DESCRIPCION</th>
+
+                                            @foreach (var o_Mae_Dim_Evaluacion_Pve in (ViewBag.SelDimEvaluacionPve as IEnumerable<Entidades.T_MAE_DIM_EVALUACION_PVE>))
+                                            {
+                                                var o_Gend_Est_Seccion_Dimension = l_Gend_Est_Seccion_Dimension.FirstOrDefault(o => o.XID_ESTRUCTURA_SECCION_PVE == o_Mae_Estructura_Seccion_Pve.XID_ESTRUCTURA_SECCION_PVE && o.XID_DIM_EVALUACION_PVE == o_Mae_Dim_Evaluacion_Pve.XID_DIM_EVALUACION_PVE);
+
+                                                if (o_Gend_Est_Seccion_Dimension != null && o_Gend_Est_Seccion_Dimension.List_Est_Seccion_Criterio.Count > 0)
+                                                {
+                                                    <td>
+                                                        @foreach (var o_Gend_Est_Seccion_Criterio in o_Gend_Est_Seccion_Dimension.List_Est_Seccion_Criterio)
+                                                        {
+                                                            var uid = Guid.NewGuid();
+                                                            switch ((UtilFactoria.EnumControlFormularioPve)o_Gend_Est_Seccion_Criterio.ID_CONTROL_FORMULARIO_PVE)
+                                                            {
+                                                                case UtilFactoria.EnumControlFormularioPve.Checkbox:
+                                                                    <label class="d-block">
+                                                                        <span class="text-primary" role="button">@o_Gend_Est_Seccion_Criterio.DESC_CRITERIO_EVALUACION</span> <input type="checkbox" class="chkCriteria" data-target="@uid">
+                                                                    </label>
+                                                                    break;
+                                                                case UtilFactoria.EnumControlFormularioPve.Choice:
+                                                                    <label>
+                                                                        <span class="text-primary" role="button">@o_Gend_Est_Seccion_Criterio.DESC_CRITERIO_EVALUACION</span>
+                                                                    </label>
+                                                                    <select class="form-control mb-1 chkCriteria2" data-target="@uid">
+                                                                        <option value="">Select</option>
+                                                                        @foreach (var o_Gend_Opcion_Criterio_Eval in o_Gend_Est_Seccion_Criterio.List_Opcion_Criterio_Eval)
+                                                                        {
+                                                                            <option value="@o_Gend_Opcion_Criterio_Eval.XID_OPCION_CRITERIO_EVAL">@o_Gend_Opcion_Criterio_Eval.DESCRIPCION</option>
+                                                                        }
+                                                                    </select>
+                                                                    break;
+                                                                case UtilFactoria.EnumControlFormularioPve.Range:
+                                                                    <h5><strong class="text-primary" role="button">@o_Gend_Est_Seccion_Criterio.DESC_CRITERIO_EVALUACION</strong></h5>
+                                                                    foreach (var o_Gend_Opcion_Criterio_Eval in o_Gend_Est_Seccion_Criterio.List_Opcion_Criterio_Eval)
+                                                                    {
+                                                                        <div class="radio">
+                                                                            <label>
+                                                                                <input type="radio" name="@uid"> @o_Gend_Opcion_Criterio_Eval.DESCRIPCION
+                                                                            </label>
+                                                                        </div>
+                                                                    }
+                                                                    break;
+                                                                default:
+                                                                    break;
+                                                            }
+                                                            if (o_Gend_Est_Seccion_Criterio.FLG_COMENTARIO)
+                                                            {
+                                                                <textarea class="form-control" rows="3" data-uid="@uid" disabled></textarea>
+                                                            }
+                                                        }
+                                                    </td>
+                                                }
+                                            }
+                                        </tr>
+                                    }
+                                    <tr>
+                                        <th>COMMENTS</th>
+                                        <td colspan="@l_Mae_Dim_Evaluacion_Pve.Count()">
+                                            <textarea class="form-control" rows="3"></textarea>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+
+                    <br />
+                    <div class="row">
+                        <div class="col-md-offset-3 col-md-6">
+                            <table class="table table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th colspan="@l_Mae_Dim_Evaluacion_Pve.Count()" class="text-center">PARTIAL SCORE - @o_Mae_Estructura_Parte_Pve.NRO_PARTE</th>
+                                    </tr>
+                                    <tr>
+                                        @foreach (var o_Mae_Dim_Evaluacion_Pve in l_Mae_Dim_Evaluacion_Pve)
+                                        {
+                                            <th>@o_Mae_Dim_Evaluacion_Pve.DESCRIPCION</th>
+                                        }
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        @foreach (var o_Mae_Dim_Evaluacion_Pve in l_Mae_Dim_Evaluacion_Pve)
+                                        {
+                                            <td>
+                                                <select class="form-control">
+                                                    <option>Select</option>
+                                                    <option value="1A">1A</option>
+                                                    <option value="1B">1B</option>
+                                                    <option value="2A">2A</option>
+                                                    <option value="2B">2B</option>
+                                                    <option value="3A">3A</option>
+                                                    <option value="3B">3B</option>
+                                                    <option value="4A">4A</option>
+                                                    <option value="4B">4B</option>
+                                                    <option value="5A">5A</option>
+                                                    <option value="5B">5B</option>
+                                                    <option value="6A">6A</option>
+                                                    <option value="6B">6B</option>
+                                                </select>
+                                            </td>
+                                        }
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                }
+            }
+            <hr />
+            <h4 class="text-center"><strong>RATING</strong></h4>
+            <div class="row">
+                <div class="col-md-offset-3 col-md-6">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>PRONUNCIACIÓN</th>
+                                <th>ESTRUCTURA</th>
+                                <th>VOCABULARIO</th>
+                                <th>FLUIDEZ</th>
+                                <th>INTERACCIONES</th>
+                                <th>FINAL SCORE</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <select class="form-control" id="PRONUNCIACION">
+                                        <option value="">Select</option>
+                                        <option value="1A">1A</option>
+                                        <option value="1B">1B</option>
+                                        <option value="2A">2A</option>
+                                        <option value="2B">2B</option>
+                                        <option value="3A">3A</option>
+                                        <option value="3B">3B</option>
+                                        <option value="4A">4A</option>
+                                        <option value="4B">4B</option>
+                                        <option value="5A">5A</option>
+                                        <option value="5B">5B</option>
+                                        <option value="6A">6A</option>
+                                        <option value="6B">6B</option>
+                                    </select>
+                                </td>
+                                <td>
+                                    <select class="form-control" id="ESTRUCTURA">
+                                        <option value="">Select</option>
+                                        <option value="1A">1A</option>
+                                        <option value="1B">1B</option>
+                                        <option value="2A">2A</option>
+                                        <option value="2B">2B</option>
+                                        <option value="3A">3A</option>
+                                        <option value="3B">3B</option>
+                                        <option value="4A">4A</option>
+                                        <option value="4B">4B</option>
+                                        <option value="5A">5A</option>
+                                        <option value="5B">5B</option>
+                                        <option value="6A">6A</option>
+                                        <option value="6B">6B</option>
+                                    </select>
+                                </td>
+                                <td>
+                                    <select class="form-control" id="VOCABULARIO">
+                                        <option value="">Select</option>
+                                        <option value="1A">1A</option>
+                                        <option value="1B">1B</option>
+                                        <option value="2A">2A</option>
+                                        <option value="2B">2B</option>
+                                        <option value="3A">3A</option>
+                                        <option value="3B">3B</option>
+                                        <option value="4A">4A</option>
+                                        <option value="4B">4B</option>
+                                        <option value="5A">5A</option>
+                                        <option value="5B">5B</option>
+                                        <option value="6A">6A</option>
+                                        <option value="6B">6B</option>
+                                    </select>
+                                </td>
+                                <td>
+                                    <select class="form-control" id="FLUIDEZ">
+                                        <option value="">Select</option>
+                                        <option value="1A">1A</option>
+                                        <option value="1B">1B</option>
+                                        <option value="2A">2A</option>
+                                        <option value="2B">2B</option>
+                                        <option value="3A">3A</option>
+                                        <option value="3B">3B</option>
+                                        <option value="4A">4A</option>
+                                        <option value="4B">4B</option>
+                                        <option value="5A">5A</option>
+                                        <option value="5B">5B</option>
+                                        <option value="6A">6A</option>
+                                        <option value="6B">6B</option>
+                                    </select>
+                                </td>
+                                <td>
+                                    <select class="form-control" id="INTERACCIONES">
+                                        <option value="">Select</option>
+                                        <option value="1A">1A</option>
+                                        <option value="1B">1B</option>
+                                        <option value="2A">2A</option>
+                                        <option value="2B">2B</option>
+                                        <option value="3A">3A</option>
+                                        <option value="3B">3B</option>
+                                        <option value="4A">4A</option>
+                                        <option value="4B">4B</option>
+                                        <option value="5A">5A</option>
+                                        <option value="5B">5B</option>
+                                        <option value="6A">6A</option>
+                                        <option value="6B">6B</option>
+                                    </select>
+                                </td>
+                                <td>
+                                    <select class="form-control" id="RESULTADO_FINAL">
+                                        <option value="">Select</option>
+                                        <option value="1A">1A</option>
+                                        <option value="1B">1B</option>
+                                        <option value="2A">2A</option>
+                                        <option value="2B">2B</option>
+                                        <option value="3A">3A</option>
+                                        <option value="3B">3B</option>
+                                        <option value="4A">4A</option>
+                                        <option value="4B">4B</option>
+                                        <option value="5A">5A</option>
+                                        <option value="5B">5B</option>
+                                        <option value="6A">6A</option>
+                                        <option value="6B">6B</option>
+                                    </select>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div id="divError" class="alert alert-warning alert-dismissible mb-1" style="display: none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaError"></ul>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+

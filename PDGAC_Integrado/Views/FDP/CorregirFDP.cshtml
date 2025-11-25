@@ -1,0 +1,190 @@
+﻿@using Entidades
+@model T_GENM_DATOS_FDP
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script src="~/Content/Scripts/Base/FDP/js_CorregirFDP.js"></script>
+<style>
+    hr {
+        margin-top: 0;
+    }
+
+    .mb-1 {
+        margin-bottom: 0.5rem;
+    }
+
+    .k-listview {
+        border-width: 0;
+    }
+
+    .custom-input {
+        width: 80%;
+    }
+</style>
+
+@Html.HiddenFor(model => model.XID_FDP)
+
+<br />
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <i class="fa fa-tasks"></i> Archivo Por Corregir: @Model.NOMBRE
+    </div>
+    <div class="panel-body">
+        <a href="@Url.Action("Index", "FDP")" class="btn btn-default mb-1">
+            <span class="glyphicon glyphicon-arrow-left"></span> Regresar
+        </a>
+
+        <div class="form-horizontal">
+            <fieldset class="dhhBorder">
+                <legend class="dhhBorder">Criterios de Búsqueda</legend>
+                <div class="row">
+                    <div class="col-sm-6">
+                        <div class="form-group">
+                            <label class="col-sm-4 control-label"> Código</label>
+                            <div class="col-sm-8">
+                                @Html.TextBoxFor(model => model.DESCRIPCION, new { @class = "form-control" })
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="button" class="btn btn-primary" id="btnBuscar"><i class="fa fa-search"></i> Buscar</button>
+
+                </div>
+            </fieldset>
+        </div>
+
+        <div id="listViewRevision"></div>
+        <div id="pagerBusqueda"></div>
+    </div>
+</div>
+
+
+<script type="text/x-kendo-template" id="template">
+    <div class="well well-sm">
+        <div class="row">
+            <div class="col-md-3">
+                <h4 style="font-weight:bold">#:CODIGO# </h4>
+
+            </div>
+            <div class="col-md-8 text-right">
+                <button type="button" onclick="validaResultado()" class="btn btn-success"><i class="fa fa-check-square"></i> Validar</button>
+                <button type="button" onclick="validaExclusion()" class="btn btn-danger"><i class="fa fa-trash"></i> Excluir</button>
+            </div>
+        </div>
+        <hr />
+        <div class="row">
+            <div class="col-md-3">
+                <div class="form-group">
+                    <label>RECEIVED AOC</label>
+                    <p class="form-control-static">#:RECIEVED#</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="form-group">
+                    <label>FECHA</label>
+                    <p class="form-control-static">#:FECHA_RECEIVED#</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="form-group">
+                    <label>HORA</label>
+                    <p class="form-control-static">#:HORA_RECEIVED#</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-3">
+                <div class="form-group">
+                    <label>AUTOMATIC ASSUME</label>
+                    <p class="form-control-static">#:ASSUME#</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="form-group">
+                    <label>FECHA</label>
+                    <p class="form-control-static">#:FECHA_ASSUME#</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="form-group">
+                    <label>HORA</label>
+                    <p class="form-control-static">#:HORA_ASSUME#</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-3">
+                <div class="form-group">
+                    <label>SECTOR</label>
+                    <p class="form-control-static">#:SECTOR#</p>
+                </div>
+            </div>
+        </div>
+
+
+
+        <div class="form-horizontal">
+
+            <table class="table table-striped table-bordered table-hover table-condensed">
+                <thead>
+                    <tr>
+                        <th>TRANSFER. SECT</th>
+                        <th>FECHA</th>
+                        <th>HORA</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    # for (var i = 0; i < l_T_GEND_TRANSFER_FDP.length; i++) { #
+                    <tr>
+                        <td>#: l_T_GEND_TRANSFER_FDP[i].DESCRIPCION #</td>
+                        <td>#: l_T_GEND_TRANSFER_FDP[i].FECHA #</td>
+                        <td>#: l_T_GEND_TRANSFER_FDP[i].HORA #</td>
+                    </tr>
+                    # } #
+                </tbody>
+            </table>
+
+
+        </div>
+
+        <label>Resultado Final</label>
+        <div class="form-horizontal">
+
+            <table class="table table-striped table-bordered table-hover table-condensed" identificador="#:ID_DATOS_FDP#" id="tblResultado">
+                <thead>
+                    <tr>
+                        <th>SECTOR</th>
+                        <th>FECHA</th>
+                        <th>HORA</th>
+                        <th>ACCIONES</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+                    <tr class='recorrerfila'>
+                        <td><input type='text' maxlength="50" class='form-control custom-input' value='' /></td>
+                        <td><input type='text' maxlength="10" class='form-control custom-input' value='' /></td>
+                        <td><input type='text' maxlength="10" class='form-control custom-input' value='' /></td>
+                        <td>
+                            <button class="btn btn-primary" onclick="agregarFila(this)">
+                                <i class="fa fa-plus"></i> Agregar Fila
+                            </button>
+                            <button class="btn btn-danger" onclick="eliminarFila(this)">
+                                <i class="fa fa-trash-o"></i> Eliminar Fila
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+
+        </div>
+
+    </div>
+
+</script>

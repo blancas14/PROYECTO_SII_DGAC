@@ -1,0 +1,117 @@
+﻿@using Entidades.Helpers;
+@using Entidades
+
+@model T_GENM_INSPECCION_PS
+@{
+    ViewBag.Title = "PruebaSeguridad";
+}
+
+<link href="~/Content/EstiloLicencia.css" rel="stylesheet" />
+<link href="~/Content/bootstrap-toggle-master/css/bootstrap-toggle.min.css" rel="stylesheet">
+
+<script src="~/Content/bootstrap-toggle-master/js/bootstrap-toggle.min.js"></script>
+<script src="~/Content/Scripts/Base/PruebaSeguridad/js_PruebaSeguridad.js"></script>
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            <i class="fa fa-tasks fa"></i>
+            Registro de Prueba de Seguridad
+        </h3>
+    </div>
+    <div class="panel-body">
+        <div>
+            <ul class="nav nav-pills nav-justified thumbnail setup-panel" id="tabListaInspeccion">
+                <li id="tab1" class="active">
+                    <a data-target="#rpt1" data-toggle="tab">
+                        <h4 class="list-group-item-heading"><span class="glyphicon glyphicon-list-alt"></span> Datos Inspección</h4>                        
+                    </a>
+                </li>
+
+                <li id="tab2" class="disabled">
+                    <a data-target="#rpt2" data-toggle="tab">
+                        <h4 class="list-group-item-heading"><span class="glyphicon glyphicon-book"></span> Datos Oficio</h4>                        
+                    </a>
+                </li>
+            </ul>
+
+        </div>
+
+        <div class="tab-content">
+            <div class="tab-pane active" id="rpt1">
+                @{Html.RenderPartial("_DatosPruebaSeguridad", Model);}
+
+                @{Html.RenderPartial("_DatosEjecutor", Model);}
+
+                @{Html.RenderPartial("_DatosListaPS", Model);}
+
+                @{Html.RenderPartial("_ObsPruebaSeguridad", Model);}
+
+                <div class="row" style="display:none;">
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-group">
+                            @if (DataUtil.NullString(Model.XID_INSPECCION_PS).Trim().Equals(string.Empty))
+                            {
+                                <div class="col-sm-6 col-md-6">
+                                    <input type="checkbox" checked name="FLG_SUCEESS" id="FLG_SUCEESS" data-toggle="toggle">
+                                    @*@Html.CheckBoxFor(model => model.FLG_SUCEESS, new { @checked = true })*@
+                                </div>                                
+                            }
+                            else
+                            {
+                                <div class="col-sm-6 col-md-6">
+                                    @Html.CheckBoxFor(model => model.FLG_SUCEESS)
+                                </div>
+                            }                            
+                            
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-12 col-md-12">
+                        <div id="divErrorPrueba" class="alert alert-warning alert-dismissible" style="display: none">
+                            <strong>No se puede grabar</strong>
+                            <ul id="ulListaErrorPrueba"></ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+    <div class="panel-footer">
+        
+        <div class="row">
+            <div class="col-sm-6" align="left">
+                <button type="button" class="btn btn-default" id="btnCancelEvaluacion"><i class="fa fa-arrow-left"></i> <span class="hidden-xs">Cancelar</span></button>
+            </div>
+            <div class="col-sm-6" align="right">                
+                <div class="btn-group">
+                    <button type="button" class="btn btn-primary" id="btnSavePruebaSeguridad"><i class="glyphicon glyphicon-floppy-save"></i><span class="hidden-xs">Guardar</span></button>
+                    @if (!DataUtil.NullString(Model.XID_INSPECCION_PS).Trim().Equals(string.Empty))
+                    {
+                        <button type="button" class="btn btn-primary dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                            <span class="caret"></span>
+                            <span class="sr-only"></span>
+                        </button>
+                        <ul class="dropdown-menu">
+                            @*<li id="btnExportPS"><a href="javascript:void(0)">WORD</a></li>*@
+                            <li id="btnExportPDFPS"><a href="javascript:void(0)">PDF</a></li>
+                        </ul>
+                    }
+                    
+
+                </div>   
+            </div>
+        </div>
+
+        
+        
+         
+
+    </div>
+
+</div>

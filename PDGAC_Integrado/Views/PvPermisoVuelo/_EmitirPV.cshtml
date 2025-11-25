@@ -1,0 +1,118 @@
+﻿@using Entidades;
+@model Entidades.T_GENM_PV_EMISION_PERMIS_VUELO
+<script src="~/Content/Scripts/Base/PvPermisoVuelo/js_EmitirPV.js"></script>
+@Html.HiddenFor(model => model.ID_PV_SOLICITUD_PERMISO, new { @disabled = "disabled" })
+@Html.HiddenFor(model => model.XCONT_SOLICITUD_PERMISO, new { @disabled = "disabled" })
+@Html.HiddenFor(model => model.FECHA_PERMISO_INICIO, new { @disabled = "disabled" })
+@Html.HiddenFor(model => model.FECHA_PERMISO_FIN, new { @disabled = "disabled" })
+@Html.HiddenFor(model => model.TIPO_CODIGO, new { @disabled = "disabled" })
+@Html.HiddenFor(model => model.FLG_ACTUALIZACION, new { @disabled = "disabled" })
+@Html.HiddenFor(model => model.CORRELATIVO, new { @disabled = "disabled" })
+<style>
+    textarea {
+        text-transform: none !important;
+    }
+</style>
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="Prueba13">
+                <span class="fa fa-cog"> </span>
+                <strong>
+                    Emisión de Permiso de Vuelo
+                </strong>
+            </h4>
+        </div>
+        <div class="modal-body">
+            <fieldset class="dhhBorder p-2">
+                <legend class="dhhBorder">Emisión de Permiso de Vuelo</legend>
+                <div class="row form-horizontal">
+                    <div class="col-md-6">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label class="control-label col-md-2">Para: </label>
+                                <div class="col-md-10">
+                                    <div class="panel-border" style="padding-top:10px;">
+                                        <div class="pull-right">
+                                            <a title="Agregar correo" href="#" role="button" class="btn-xs btn btn-success fa fa-plus-circle modalMTC2" data-url="@Url.Action("AddEmail", "PvPermisoVuelo", new { table = "tbl_Para" })"></a>
+                                        </div>
+                                        <table id="tbl_Para" style="width:100%;">
+                                            <tr>
+                                                <td><span class='btnRemoveEmail btn-xs btn btn-danger fa fa-minus-circle' title='Quitar correo'></span>&nbsp;&nbsp;<span class='correo'>@ViewBag.L_CorreoSolicitante</span></td>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label class="control-label col-md-2">CC: </label>
+                                <div class="col-md-10">
+                                    <div class="panel-border" style="padding-top:10px;">
+                                        <div class="pull-right">
+                                            <a title="Agregar correo" href="#" role="button" class="btn-xs btn btn-success fa fa-plus-circle modalMTC2" data-url="@Url.Action("AddEmail", "PvPermisoVuelo", new { table = "tbl_CC" })"></a>
+                                        </div>
+                                        <table id="tbl_CC" style="width:100%;">
+                                            <tr>
+                                                <td><span class='correo' style="padding-left:33px;">@ViewBag.Correo</span></td>
+                                            </tr>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.OBSERVACION_EMISION, new { @class = "col-md-12 ml-0" })<br>
+                                @Html.TextAreaFor(model => model.OBSERVACION_EMISION, new { @class = "form-control", @maxlength = "200", @rows = "7" })
+                                <span id="chars_Observacion"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label class="control-label col-md-3">Asunto:</label>
+                                <div class="col-md-9">
+                                    <p class="form-control-static">@ViewBag.Asunto</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label class="control-label col-md-3">Mensaje:</label>
+                                <div class="col-md-9">
+                                    <p class="form-control-static">@Html.Raw(ViewBag.Cuerpo)</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label class="control-label col-md-3">Comentarios Adicionales en el correo:</label>
+                                <div class="col-md-9">
+                                    @Html.TextArea("txa_Cuerpo", "", new { @class = "form-control", @rows = "5", @maxlength = "350" })
+                                    <span id="chars_Cuerpo"></span>
+                                    <p class="form-control-static">@Html.Raw(ViewBag.Pie)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12 col-md-12">
+                            <div id="divErrorEmision" class="alert alert-warning alert-dismissible" style="display: none">
+                                <strong>No se puede grabar</strong>
+                                <ul id="ulListaErrorEmision"></ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-primary" id="btnEmitirPV"><span class="fa fa-check"></span>&nbsp;Emitir</button>
+            <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+        </div>
+    </div>
+</div>

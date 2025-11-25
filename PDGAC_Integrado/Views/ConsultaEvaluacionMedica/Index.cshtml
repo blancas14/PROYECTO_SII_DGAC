@@ -1,0 +1,89 @@
+﻿@using Entidades;
+@model Entidades.T_GENM_PACIENTE
+@{
+    ViewBag.Title = "Index";
+}
+<style>
+    .k-combobox {
+        width: 100%;
+    }
+</style>
+
+<link href="~/Content/EstiloLicencia.css" rel="stylesheet" />
+<script src="~/Content/Scripts/Base/ConsultaEvaluacionMedica/js_Index.js"></script>
+
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title"><i class="fa fa-tasks fa"></i> Consulta Paciente</h3>
+    </div>
+    <div class="panel-body">
+        @using (Html.BeginForm("btnBuscarPaciente"))
+        {
+            <div class="form-horizontal">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder"><strong>Criterios de Búsqueda</strong></legend>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label class="col-sm-4 control-label" >Tipo Documento</label>
+                                <div class="col-sm-8">
+                                    @Html.DropDownList("txtTipoDocumento", new SelectList(ViewBag.ListaTipDocEval, "XTIPODOCUMENTO", "DESCRIPCION"), "[SELECCIONE]", new { id = "txtTipoDocumento", @class = "form-control ", @maxlength = "100" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label class="col-sm-4 control-label">Número Documento</label>
+                                <div class="col-sm-8">
+                                    @Html.TextBox("txtNumeroDocumento", "", new { @class = "form-control", @maxlength = "100", @minlength = "3" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label class="col-sm-4 control-label">Apellidos</label>
+                                <div class="col-sm-8">
+                                    @Html.TextBox("txtApellidos", "", new { id = "txtApellidos", @class = "form-control", @maxlength = "100", @minlength = "3" })                            </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label class="col-sm-4 control-label">Nombres</label>
+                                <div class="col-sm-8">
+                                    @Html.TextBox("txtNombres", "", new { id = "txtNombres", @class = "form-control", @maxlength = "100", @minlength = "3" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <div class="col-sm-offset-4 col-sm-8">
+                                    <button type="submit" class="btn btn-primary"><i class="fa fa-search"></i> Buscar</button>
+                                    <button type="button" id="btnLimpiarPaciente" class="btn btn-default"> Limpiar</button>                            
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        }
+        <div class="row">
+            <div class="col-md-12">
+                <button type="button" id="addViewEvaluacionMedica" class="btn btn-primary"
+                        data-url="@Url.Action("EvaluacionMedica", "ConsultaEvaluacionMedica", new { })">
+                    Ver Evaluación Médica
+                </button>
+
+                <p></p>
+                <div id="gridPaciente">
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+</div>

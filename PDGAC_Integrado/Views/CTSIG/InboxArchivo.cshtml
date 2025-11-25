@@ -1,0 +1,86 @@
+﻿@model IEnumerable<Entidades.T_GENM_BANDEJA_ARCHIVO>
+
+<div class="modal-dialog">
+    <div class="modal-content">
+        <div class="modal-header modal-header-primary">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title"><span class="fa fa-envelope"></span> Inbox Archivo</h4>
+        </div>
+        <div class="modal-body">
+            <div class="row">
+                <div class="col-sm-12">
+                    <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaError"></ul>
+                    </div>
+                </div>
+                <div class="col-sm-12">
+                    <div class="pre-scrollable">
+                        <div class="list-group inbox">
+                            @foreach (var bandeja in Model)
+                            {
+                                using (Html.BeginForm(null, null, FormMethod.Post, new { @class = "bandeja-inbox" }))
+                                {
+                                    <input type="hidden" name="ID_BANDEJA_ARCHIVO" value="@bandeja.ID_BANDEJA_ARCHIVO" />
+                                    <input type="hidden" name="ID_ARCHIVO" value="@bandeja.ID_ARCHIVO" />
+                                    <input type="hidden" name="NOMBRE_ARCHIVO" value="@bandeja.NOMBRE_ARCHIVO" />
+                                    <input type="hidden" name="ID_USUARIO_REG" value="@bandeja.ID_USUARIO_REG" />
+                                    <input type="hidden" name="ID_MOTIVO_ENVIO_ARCHIVO" value="@bandeja.ID_MOTIVO_ENVIO_ARCHIVO" />
+                                    <div class="list-group-item">
+                                        <h4 class="list-group-item-heading">
+                                            @bandeja.REMITENTE
+                                            <button type="submit" class="btnReplace btn btn-xs btn-success pull-right"><span class="fa fa-copy"></span> Aceptar</button>
+                                        </h4>
+                                        <div class="list-group-item-text" style="font-size:14px;">
+                                            <strong><span class="fa fa-clock-o"></span> @bandeja.XFEC_REG</strong> - <strong>@bandeja.MOTIVO_ENVIO_ARCHIVO</strong>
+                                            <br />
+                                            <a href="@Url.Action("ObtenerArchivoFisico", new { CARPETA_USUARIO = bandeja.ID_USUARIO_REG, NOMBRE_ARCHIVO = bandeja.NOMBRE_ARCHIVO })" target="_blank"><span class="fa fa-file-word-o"></span> @bandeja.NOMBRE_ARCHIVO</a>
+                                            <br />
+                                            @bandeja.MENSAJE
+                                        </div>
+                                    </div>
+                                }
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button type="button" class="btn" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    $(function () {
+        $(".bandeja-inbox").submit(function (e) {
+            e.preventDefault();
+            var item = $(this);
+            $.ajax({
+                url: '@Url.Action("ReplaceArchivo")',
+                type: 'POST',
+                data: item.serialize(),
+                beforeSend: function () {
+                    bloquoteObject();
+                },
+                success: function (data) {
+                    if (!data.rpta) {
+                        console.log(data);
+                    } else {
+                        var badgeInbox = $("#badgeInbox");
+                        var NumInbox = parseInt(badgeInbox.text()) - 1;
+
+                        badgeInbox.text(NumInbox);
+                        item.addClass("hidden");
+
+                        if (NumInbox == 0) $("#contenedor").modal('hide');
+                        $("#grid").data("kendoGrid").dataSource.page(1);
+                    }
+                    desbloqObject();
+                }
+            });
+        });
+    });
+</script>

@@ -1,0 +1,34 @@
+﻿@using PDGAC_Integrado.Helper
+@using UtilFactoria
+@using Entidades
+@model T_GENM_BANDEJA
+
+@Html.HiddenFor(model => model.T_Genm_Aeronave_PA.XAERONAVE_PA)
+@Html.HiddenFor(model => model.T_Genm_Aeronave_PA.XCONTREGISTRO)
+@Html.HiddenFor(model => model.T_Genm_Aeronave_PA.XPERSONAJURIDICA)
+
+@if (Model.T_Genm_Aeronave_PA == null || Model.T_Genm_Aeronave_PA.ID_AERONAVE_PA == 0)
+{
+
+    <div class="alert alert-warning alert-dismissible" id="divMessage">
+        <b>La Matrícula ingresada no se encuentra en el Parque Aereo de la DGAC</b>
+    </div>
+}
+else
+{
+    if (Model.T_Genm_Aeronave_PA.ID_ESTADO_AERONAVE_PA == (int)EnumEstadoRegistroAeronave.COMPLETO_ENVIADO)
+    {
+        Html.RenderPartial("DatosAeronave", Model.T_Genm_Aeronave_PA);
+        Html.RenderPartial("DatosMotor", Model);
+        Html.RenderPartial("DatosHelice", Model);
+        Html.RenderPartial("DatosCambioMatricula", Model);
+        Html.RenderPartial("DatosCambioPropietario", Model);
+    }
+    else
+    {
+        Html.RenderPartial("DatosAeronaveEnvio", Model.T_Genm_Aeronave_PA);
+    }
+
+}
+
+

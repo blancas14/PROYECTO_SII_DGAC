@@ -1,0 +1,209 @@
+﻿@model Entidades.T_GEND_INDICADOR_ANIO_RBS
+
+@Html.HiddenFor(model => model.XID_VIGILANCIA_RBS_PRE)
+
+<ul class="nav nav-tabs" id="tabs">
+    @foreach (var item in Model.l_T_MAE_INDICADOR_RBS)
+    {
+        var isActive = (item.ID_INDICADOR_RBS == Model.ID_INDICADOR_RBS) ? "active" : "";
+
+        <li class="@isActive">
+            <a href="#tabContent_@item.ID_INDICADOR_RBS" data-toggle="tab" data-id="@item.ID_INDICADOR_RBS">
+                <p class="list-group-item-text text-center">
+                    <strong>
+                        <span class="visible-lg visible-md">@item.DESCRIPCION</span>
+                        <span class="fa fa-user fa-x"></span>&nbsp;&nbsp;
+                    </strong>
+                </p>
+            </a>
+        </li>
+
+    }
+</ul>
+
+
+
+<div class="tab-content">
+
+    <div class="tab-pane fade in active" id="tabContent_@Model.ID_INDICADOR_RBS">
+
+        <div class="row">
+            <div class="col-sm-12 col-md-12">
+                <div id="nivelDiv" class="pull-right text-right" data-toggle="tooltip" data-placement="top" title="@Html.Raw("Si el Ave + 1SD pasa consecutivamente 03 veces, entonces el nivel actual es 3 </p> <p> Si el Ave + 2SD pasa consecutivamente 02 veces, entonces el nivel actual es 3 </p> <p> Si el Ave + 3SD pasa consecutivamente 01 vez, entonces el nivel actual es 3 </p> <p> Si el Ave + 1SD y el Ave + 2SD pasa consecutivamente 01 vez, entonces el nivel actual es 2 </p>")">
+                    <span class="custom-badge-large">Nivel Actual: <span id="NIVEL_INDICADOR">@Model.o_T_GENM_RESULT_INDICADOR_RBS.NIVEL</span></span>
+                </div>
+            </div>
+        </div>
+        <br />
+        <div class="row">
+
+            <div class="col-sm-4 col-md-4">
+
+                <div class="table-responsive">
+                    <table class="mitabla" id="tblContenidoAnt">
+                        <tr>
+                            <th colspan="4" class="header-nivel-1 centrado color-white">Preceding Year</th>
+                        </tr>
+                        <tr>
+                            <th class="centrado header-nivel-6">Mes</th>
+                            <th class="centrado header-nivel-6">Servicios Realizados</th>
+                            <th class="centrado header-nivel-6">Tarjetas Rechazadas</th>
+                            <th class="centrado header-nivel-6" data-toggle="tooltip" data-placement="top" title="@Html.Raw("<p> Servicios Realizados / Tarjetas Rechazadas * 10 </p>")">Incident Rate*</th>
+                        </tr>
+                        @foreach (var item in Model.l_T_GEND_INDICADOR_ANIO_RBS_PRE)
+                        {
+                            <tr>
+                                <td class="centrado negrita header-nivel-6">@item.DESC_MES</td>
+                                <td><input type="text" name="CANT_REALIZADOS_PRE_@item.ID_MES" id="CANT_REALIZADOS_PRE_@item.ID_MES" value="@item.CANT_REALIZADOS" class="form-control clsNumero" /></td>
+                                <td><input type="text" name="CANT_RECHAZADOS_PRE_@item.ID_MES" id="CANT_RECHAZADOS_PRE_@item.ID_MES" value="@item.CANT_RECHAZADOS" class="form-control clsNumero" /></td>
+                                <td><input type="text" name="INCIDENTE_RATE_PRE_@item.ID_MES" id="INCIDENTE_RATE_PRE_@item.ID_MES" value="@String.Format("{0:0.00}", item.INCIDENTE_RATE)" class="form-control centrado negrita" readonly /></td>
+                            </tr>
+                        }
+
+                        <tr>
+                            <td></td>
+                            <td></td>
+                            <td class="centrado negrita header-nivel-3 color-white" data-toggle="tooltip" data-placement="top" title="Promedio">Ave</td>
+                            <td><input type="text" id="PROMEDIO_INCIDENTE_RATE_PRE" value="@String.Format("{0:0.00}",  Model.o_T_GENM_RESULT_INDICADOR_RBS_ANT.PROMEDIO)" class="form-control centrado negrita" readonly /></td>
+                        </tr>
+                        <tr>
+                            <td></td>
+                            <td></td>
+                            <td class="centrado negrita header-nivel-3 color-white" data-toggle="tooltip" data-placement="top" title="Desviación Estandar">SD</td>
+                            <td><input type="text" id="SD_INCIDENTE_RATE_PRE" value="@String.Format("{0:0.00}",  Model.o_T_GENM_RESULT_INDICADOR_RBS_ANT.DESVIACION)" class="form-control centrado negrita" readonly /></td>
+                        </tr>
+
+
+                    </table>
+                </div>
+            </div>
+
+            <div class="col-sm-8 col-md-8">
+
+                <div class="table-responsive">
+                    <table class="mitabla" id="tblContenido">
+                        <tr>
+                            <th colspan="4" class="header-nivel-2 centrado color-white">Current Year</th>
+                            <th colspan="3" class="header-nivel-3 centrado color-white">Current Year Alert Levels</th>
+                            <th rowspan="2" class="header-nivel-4 centrado ">Current Year Target (line)</th>
+                        </tr>
+                        <tr>
+                            <th class="centrado header-nivel-6">Mes</th>
+                            <th class="centrado header-nivel-6">Servicios Realizados</th>
+                            <th class="centrado header-nivel-6">Tarjetas Rechazadas</th>
+                            <th class="centrado header-nivel-6" data-toggle="tooltip" data-placement="top" title="@Html.Raw("<p> Servicios Realizados / Tarjetas Rechazadas * 10 </p>")">Incident Rate*</th>
+                            <th class="centrado header-nivel-6">Preceding Year Ave +1SD (line)</th>
+                            <th class="centrado header-nivel-6">Preceding Year Ave +2SD (line)</th>
+                            <th class="centrado header-nivel-6">Preceding Year Ave +3SD (line)</th>
+                        </tr>
+                        @foreach (var item in Model.l_T_GEND_INDICADOR_ANIO_RBS)
+                        {
+                            <tr>
+                                <td class="centrado negrita header-nivel-6">@item.DESC_MES</td>
+                                <td><input type="text" name="CANT_REALIZADOS_CUR_@item.ID_MES" id="CANT_REALIZADOS_CUR_@item.ID_MES" value="@item.CANT_REALIZADOS" class="form-control clsNumero" /></td>
+                                <td><input type="text" name="CANT_RECHAZADOS_CUR_@item.ID_MES" id="CANT_RECHAZADOS_CUR_@item.ID_MES" value="@item.CANT_RECHAZADOS" class="form-control clsNumero" /></td>
+                                <td><input type="text" name="INCIDENTE_RATE_CUR_@item.ID_MES" id="INCIDENTE_RATE_CUR_@item.ID_MES" value="@String.Format("{0:0.00}", item.INCIDENTE_RATE)" class="form-control centrado negrita" readonly /></td>
+                                <td><input type="text" name="AVE_1SD_@item.ID_MES" id="AVE_1SD_@item.ID_MES" value="@String.Format("{0:0.00}", Model.o_T_GENM_RESULT_INDICADOR_RBS_ANT.AVE_1SD)" class="form-control centrado negrita" readonly /></td>
+                                <td><input type="text" name="AVE_2SD_@item.ID_MES" id="AVE_2SD_@item.ID_MES" value="@String.Format("{0:0.00}",  Model.o_T_GENM_RESULT_INDICADOR_RBS_ANT.AVE_2SD)" class="form-control centrado negrita" readonly /></td>
+                                <td><input type="text" name="AVE_3SD_@item.ID_MES" id="AVE_3SD_@item.ID_MES" value="@String.Format("{0:0.00}",  Model.o_T_GENM_RESULT_INDICADOR_RBS_ANT.AVE_3SD)" class="form-control centrado negrita" readonly /></td>
+                                <td><input type="text" name="TARGET_LINE_@item.ID_MES" id="TARGET_LINE_@item.ID_MES" value="@String.Format("{0:0.00}", Model.o_T_GENM_RESULT_INDICADOR_RBS.TARGET_LINE)" class="form-control centrado negrita" readonly /></td>
+                            </tr>
+                        }
+
+                        <tr>
+                            <td></td>
+                            <td></td>
+                            <td class="centrado negrita header-nivel-5 color-white" data-toggle="tooltip" data-placement="top" title="Promedio">Ave</td>
+                            <td><input type="text" id="PROMEDIO_INCIDENTE_RATE" value="@Model.o_T_GENM_RESULT_INDICADOR_RBS.PROMEDIO" class="form-control centrado negrita" readonly /></td>
+                        </tr>
+                        <tr>
+                            <td></td>
+                            <td></td>
+                            <td class="centrado negrita header-nivel-5 color-white" data-toggle="tooltip" data-placement="top" title="Desviación Estandar">SD</td>
+                            <td><input type="text" id="SD_INCIDENTE_RATE" value="@Model.o_T_GENM_RESULT_INDICADOR_RBS.DESVIACION" class="form-control centrado negrita" readonly /></td>
+                        </tr>
+
+
+                    </table>
+                </div>
+            </div>
+
+
+        </div>
+
+        <br />
+
+        <div class="row">
+            <div class="col-sm-4 col-md-4" data-toggle="tooltip" data-placement="top" title="@Html.Raw("<p> Un factor de multiplicación para ajustar la escala, en este caso es multiplicado por 10 </p>")">
+                <strong>* Rate Calculation:(per 10)</strong>
+            </div>
+        </div>
+
+        <br />
+
+        <div class="row">
+            <div class="col-sm-4 col-md-4">
+
+                <div class="table-responsive">
+                    <table class="mitabla" id="tblDesviacionAnt">
+                        <tr>
+                            <th class="centrado negrita header-nivel-3 color-white" data-toggle="tooltip" data-placement="top" title="(Ave + SD)">Ave+1SD</th>
+                            <th class="centrado negrita header-nivel-3 color-white" data-toggle="tooltip" data-placement="top" title="(Ave + SD) + SD">Ave+2SD</th>
+                            <th class="centrado negrita header-nivel-3 color-white" data-toggle="tooltip" data-placement="top" title="(Ave + SD) + 2*SD">Ave+3SD</th>
+                        </tr>
+                        <tr>
+                            <td><input type="text" id="AVE_1SD_PRE" value="@String.Format("{0:0.00}", Model.o_T_GENM_RESULT_INDICADOR_RBS_ANT.AVE_1SD)" class="form-control centrado negrita" readonly /></td>
+                            <td><input type="text" id="AVE_2SD_PRE" value="@String.Format("{0:0.00}", Model.o_T_GENM_RESULT_INDICADOR_RBS_ANT.AVE_2SD)" class="form-control centrado negrita" readonly /></td>
+                            <td><input type="text" id="AVE_3SD_PRE" value="@String.Format("{0:0.00}", Model.o_T_GENM_RESULT_INDICADOR_RBS_ANT.AVE_3SD)" class="form-control centrado negrita" readonly /></td>
+                        </tr>
+
+                    </table>
+                </div>
+            </div>
+            <div class="col-sm-8 col-md-8" style="display:none;">
+
+                <div class="table-responsive">
+                    <table class="mitabla" id="tblDesviacionAnt">
+                        <tr>
+                            <th>Ave+1SD</th>
+                            <th>Ave+2SD</th>
+                            <th>Ave+3SD</th>
+                        </tr>
+                        <tr>
+                            <td><input type="text" id="AVE_1SD" value="@String.Format("{0:0.00}", Model.o_T_GENM_RESULT_INDICADOR_RBS.AVE_1SD)" class="form-control" readonly /></td>
+                            <td><input type="text" id="AVE_2SD" value="@String.Format("{0:0.00}", Model.o_T_GENM_RESULT_INDICADOR_RBS.AVE_2SD)" class="form-control" readonly /></td>
+                            <td><input type="text" id="AVE_3SD" value="@String.Format("{0:0.00}", Model.o_T_GENM_RESULT_INDICADOR_RBS.AVE_3SD)" class="form-control" readonly /></td>
+                        </tr>
+
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <br />
+
+        <div class="row">
+            <div class="col-sm-4 col-md-4">
+                <div class="table-responsive">
+                    <table class="mitabla" id="tblInformacionAnt">
+                        <tr>
+                            <td class="centrado negrita header-nivel-3 color-white">El criterio de configuración del Nivel de Alerta para el Año Actual es: Promedio del Año Anterior + 1/2/3 Desviaciones Estándar</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            <div class="col-sm-8 col-md-8">
+                <div class="table-responsive">
+                    <table class="mitabla" id="tblInformacionAnt">
+                        <tr>
+                            <td class="centrado negrita header-nivel-5 color-white">El objetivo para el Año Actual es una mejora del 10% sobre la tasa promedio del año anterior, que es:</td>
+                            <td><input type="text" id="TARGET_LINE" value="@Model.o_T_GENM_RESULT_INDICADOR_RBS.TARGET_LINE" class="form-control centrado negrita" data-toggle="tooltip" data-placement="top" title="(90/100)* Ave Preceding Year" readonly /></td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>

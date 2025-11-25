@@ -1,0 +1,187 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades;
+@model T_GENM_FICHA_EXAMEN
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    #grid thead th {
+        font-weight: bold !important;
+        text-align: center !important;
+        letter-spacing: 0.0625em;
+    }
+
+    #grid tr {
+        letter-spacing: 0.0625em;
+    }
+
+    .mb {
+        margin-bottom: 1rem !important;
+    }
+</style>
+
+<link href="~/Content/EstiloLicencia.css" rel="stylesheet" />
+<script src="~/Content/Scripts/Base/FichaExamen/js_Index.js"></script>
+
+@Html.HiddenFor(model => model.XID_PERS_JUR_CENTRO_MED)
+@Html.HiddenFor(model => model.FLG_PERFIL_MEDICO_EXAMINADOR)
+@Html.HiddenFor(model => model.FLG_PERFIL_MEDICO_EVALUADOR)
+@Html.HiddenFor(model => model.FLG_PERFIL_MEDICO_AUDITOR)
+@Html.HiddenFor(model => model.FLG_PERFIL_MEDICO_DGAC)
+@Html.HiddenFor(model => model.OUT_FLG_RESULT)
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            <i class="fa fa-tasks fa"></i>
+            Bandeja de Ficha Examen
+        </h3>
+    </div>
+    <div class="panel-body fuente">
+        <div class="row">
+            <div class="col-sm-12">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder">Criterios de Búsqueda</legend>
+                    <div class="row  mb">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <div class="col-sm-3">
+                                    <label class="control-label" for="ID_TIPO_CENTRO_MEDICO">Local Centro Médico</label>
+                                </div>
+                                <div class="col-sm-9">
+                                    @Html.DropDownListFor(model => model.ID_TIPO_CENTRO_MEDICO, new SelectList(Model.l_T_MAE_TIPO_CENTRO_MEDICO, "ID_TIPO_CENTRO_MEDICO", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <div class="col-sm-3">
+                                    <label class="control-label" for="NOMBRE">Nombres</label>
+                                </div>
+                                <div class="col-sm-9">
+                                    @Html.TextBoxFor(model => model.NOMBRE, new { @class = "form-control" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mb">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <div class="col-sm-3">
+                                    <label class="control-label" for="APELLIDO_PATERNO">Apellido Paterno</label>
+                                </div>
+                                <div class="col-sm-9">
+                                    @Html.TextBoxFor(model => model.APELLIDO_PATERNO, new { @class = "form-control" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <div class="col-sm-3">
+                                    <label class="control-label" for="APELLIDO_MATERNO">Apellido Materno</label>
+                                </div>
+                                <div class="col-sm-9">
+                                    @Html.TextBoxFor(model => model.APELLIDO_MATERNO, new { @class = "form-control" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mb">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <div class="col-sm-3">
+                                    <label class="control-label" for="ID_TIPO_DOCUMENTO">Tipo de documento</label>
+                                </div>
+                                <div class="col-sm-9">
+                                    @Html.DropDownListFor(model => model.ID_TIPO_DOCUMENTO, new SelectList(Model.l_T_MAE_TIPO_DOCUMENTO, "ID_TIPO_DOCUMENTO", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <div class="col-sm-3">
+                                    <label class="control-label" for="NUMERO_DOCUMENTO">Número de documento</label>
+                                </div>
+                                <div class="col-sm-9">
+                                    @Html.TextBoxFor(model => model.NUMERO_DOCUMENTO, new { @class = "form-control" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mb">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <div class="col-sm-3">
+                                    <label class="control-label" for="TXT_FECHA_INI">Fecha Examen Inicial</label>
+                                </div>
+                                <div class="col-sm-9">
+                                    <input type="text" id="TXT_FECHA_INI" name="TXT_FECHA_INI" class="form-control" autocomplete="off" value="@ViewBag.fecha1" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <div class="col-sm-3">
+                                    <label class="control-label" for="TXT_FECHA_FIN">Fecha Examen Final</label>
+                                </div>
+                                <div class="col-sm-9">
+                                    <input type="text" id="TXT_FECHA_FIN" name="TXT_FECHA_FIN" class="form-control" autocomplete="off" value="@ViewBag.fecha2" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mb">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <div class="col-sm-3">
+                                    <label class="control-label" for="ID_TIPO_MOTIVO_EVA_LIC">Tipo de Evaluación</label>
+                                </div>
+                                <div class="col-sm-9">
+                                    @Html.DropDownListFor(model => model.ID_TIPO_MOTIVO_EVA_LIC, new SelectList(Model.l_T_MAE_TIPO_MOTIVO_EVA_LIC, "ID_TIPO_MOTIVO_EVA_LIC", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <div class="col-sm-3">
+                                    <label class="control-label" for="FLG_APTO">Resultado de la Evaluación</label>
+                                </div>
+                                <div class="col-sm-9">
+                                    <select class='form-control kComboBox' id='FLG_APTO' name='Resultado de la evaluación'>
+                                        <option value=''>[SELECCIONE]</option>
+                                        <option value='1'>APTO</option>
+                                        <option value='0'>NO APTO</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12" style="text-align:center;">
+                            <div class="form-group">
+                                <div class="col-sm-12">
+                                    <button id="btnBuscar" class="btn btn-primary"><i class="fa fa-search"></i> Buscar</button>
+                                    @if (Model.FLG_PERFIL_MEDICO_DGAC)
+                                    {
+                                        <button id="btnBuscarFichasDeHoy" class="btn btn-primary"><i class="fa fa-file-text"></i> Ver fichas registradas el día de hoy </button>
+                                    }
+                                    <button id="btnLimpiar" class="btn btn-secundary"><i class="glyphicon glyphicon-refresh"></i> Limpiar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12 col-md-12">
+                            <div id="divError" class="alert alert-warning alert-dismissible" style="display:none">
+                                <strong>No se puede realizar la busqueda</strong>
+                                <ul id="ulListaError"></ul>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+        <div id="grid"></div>
+    </div>
+</div>

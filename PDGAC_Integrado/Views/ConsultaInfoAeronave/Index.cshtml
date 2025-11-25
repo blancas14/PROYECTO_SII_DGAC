@@ -1,0 +1,77 @@
+﻿@using Entidades;
+@model Entidades.T_GENM_AERONAVE_PA
+@{
+    ViewBag.Title = "Index";
+}
+
+<script src="~/Content/Scripts/Base/ConsultaInfoAeronave/js_Index.js"></script>
+
+<link href="~/Content/EstiloParqueAereo.css" rel="stylesheet" />
+
+<div class="row" style="padding-top:0px;">
+    <div class="contornoPA">
+
+        <div class="panel panel-primary">
+            <div class="panel-heading">
+                <i class="fa fa-tasks fa"></i>
+                Gestión de Información Básica de Aeronave
+            </div>
+            <div class="panel-body">
+
+                @using (Ajax.BeginForm("ListarInformacion", "ConsultaInfoAeronave", new AjaxOptions
+        {
+            HttpMethod = "GET",
+            InsertionMode = InsertionMode.Replace,
+            UpdateTargetId = "div_Informacion",
+            OnBegin = "validaSearchForm();",
+            OnSuccess = "$.unblockUI();"
+        }))
+                {
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder"><strong>Criterios de Búsqueda</strong></legend>
+                        <div class="row">
+                            <div class="col-sm-12 col-md-12">
+                                <div class="form-horizontal">
+                                    <div class="col-md-12">
+                                        <div class="col-md-12" align="center" style="height:20px;">
+                                            <span id="span_consulta" style="display:none; text-align:center;">Consultando...</span>
+                                        </div>
+                                        <div class="form-group">
+                                            <label class="col-lg-4 col-md-4  control-label" for="DESCRIPCION">MATRÍCULA:</label>
+                                            <div class=" col-lg-4 col-md-4">
+                                                @*<div class="input-group">*@
+                                                @Html.TextBoxFor(model => model.MATRICULA, new { @class = "form-control", autocomplete = "off", @placeholder = "INGRESE LA MATRÍCULA" ,@maxlength="10"})
+                                                @*<span class="input-group-btn">
+                                                        <input type="submit" value="consultar" class="btn btn-primary" />
+                                                    </span>
+                                                *@
+                                                @*</div>*@
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-12 col-md-12">
+                            <div id="divErrorConsulta" class="alert alert-warning alert-dismissible" style="display: none">
+                                <strong>No se puede grabar</strong>
+                                <ul id="ulListaErrorConsulta"></ul>
+                            </div>
+                        </div>
+
+                    </fieldset>
+                }
+
+
+                <div id="div_Informacion"></div>
+
+
+            </div>
+        </div>
+
+</div>
+    </div>
+
+

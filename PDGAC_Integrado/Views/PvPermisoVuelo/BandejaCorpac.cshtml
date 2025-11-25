@@ -1,0 +1,123 @@
+﻿@using Entidades
+@model T_GENM_PV_SOLICITUD_PERMISO
+@{
+    ViewBag.Title = "Bandeja de Permisos de Vuelo";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link href="~/Content/EstiloLicencia.css" rel="stylesheet" />
+<link href="~/Content/EstiloParqueAereo.css" rel="stylesheet" />
+<script src="~/Content/Scripts/Base/PvPermisoVuelo/js_BandejaCorpac.js"></script>
+<style>
+    input[type=radio] {
+        position: relative;
+        cursor: pointer;
+        margin-right: 5px;
+    }
+        input[type=radio]:before {
+            content: "";
+            display: block;
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            top: 0;
+            left: 0;
+            border: 2px solid #555555;
+            border-radius: 3px;
+            background-color: white;
+        }
+        input[type=radio]:checked:after {
+            content: "";
+            display: block;
+            width: 6px;
+            height: 10px;
+            border: solid #337ab7;
+            border-width: 0 2px 2px 0;
+            -webkit-transform: rotate(45deg);
+            -ms-transform: rotate(45deg);
+            transform: rotate(45deg);
+            position: absolute;
+            top: 2px;
+            left: 6px;
+        }
+    tr:hover {
+        background-color: #c3d8e6;
+        color: black;
+    }
+</style>
+<div class="row" style="padding-top:0px;">
+    <div class="contornoPA">
+        <div class="panel panel-primary">
+            <div class="panel-heading">
+                <h3 class="panel-title">
+                    <i class="fa fa-clock-o"></i> Bandeja de Permisos de Vuelo
+                </h3>
+            </div>
+            <div class="panel-body">
+                @using (Html.BeginForm("BandejaCorpac"))
+                {
+                    <div class="form-horizontal">
+                        <fieldset class="dhhBorder">
+                            <legend class="dhhBorder">Criterios de Búsqueda</legend>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="control-label col-sm-4">Nro. de Permiso de Vuelo</label>
+                                            <div class="col-sm-8">
+                                                <input type="text" class="form-control" placeholder="Ej: PVO-0001-2024" id="NRO_PV" name="NRO_PV" autocomplete="off" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="control-label col-sm-4">Nro. de Trámite</label>
+                                            <div class="col-sm-8">
+                                                <input type="text" class="form-control" placeholder="Ej: T-173710-2024" id="NRO_TRAMITE" name="NRO_TRAMITE" autocomplete="off" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12" align="center">
+                                    <div class="form-group">
+                                        <button type="submit" class="btn"><i class="fa fa-search"></i> Buscar</button>
+                                        <button id="btnClear" type="button" class="btn btn-default"><i class="fa fa-refresh"></i> Limpiar </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                    <div class="col-sm-12 col-md-12">
+                        <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                            <strong>No se puede grabar</strong>
+                            <ul id="ulListaError"></ul>
+                        </div>
+                    </div>
+                }
+                <div id="ajaxDiv"></div>
+                <p></p>
+                <div class="row">
+                    <div class="col-md-5">
+                        <div class="panel panel-default">
+                            <div class="panel-heading">
+                                <a class="" data-toggle="collapse"
+                                   href="#collapse_estado">
+                                    <span class="fa fa-list"></span><b>&nbsp;ESTADOS DEL PERMISO</b>
+                                </a>
+                            </div>
+                            <div style="height: auto;" id="collapse_estado" class="panel-collapse collapse" aria-expanded="false">
+                                <div class="panel-body">
+                                    @foreach (T_MAE_PV_SITUACION_PERMISO item in Model.l_MAE_PV_SITUACION_PERMISO)
+                                    {
+                                        <p><span class="badge" style='background-color:@item.COLOR'>&nbsp;&nbsp;</span>&nbsp;&nbsp;@item.DESCRIPCION_ESP</p>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

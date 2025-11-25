@@ -1,0 +1,597 @@
+﻿@model Entidades.T_GENM_PERMISO_VUELO_AUT
+@using Entidades.Helpers;
+@using Entidades
+@using UtilesWeb
+
+<div class="col-md-12">
+    <hr>
+</div>
+
+<div class="col-md-12">
+
+    @*DATOS DEL SOLICITANTE*@
+    <div class="col-md-6">
+        <div class="form-group">
+            <div class="row" style="padding:5px;">
+                <fieldset>
+                    <legend class="dhhBorder"><strong><span class="text-primary"><span class="fa fa-user fa-2x"></span>&nbsp;INFORMACIÓN / INFORMATION</span></strong></legend>
+                    <div class=" panel-border">
+                        <h5 class="text-primary"><strong>OPERADOR / AIRCRAFT OPERATOR</strong></h5>
+
+                        @if (DataUtil.NullString(Model.o_T_GENM_OPERADOR_PERMISO_AUT.RUC).Length > 0)
+                        {
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="col-md-12 col-sm-12">
+                                        <div class="row">
+                                            <label class="control-label">RUC :</label><br>
+                                            <span>@Model.o_T_GENM_OPERADOR_PERMISO_AUT.RUC</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+
+
+                        <div class="row">
+                            <div class="col-md-8 col-sm-8">
+                                <label class="control-label">Nombre / Name :</label>
+                                <p class="form-control-static text-formulario" style="padding-top:0px;">
+                                    @Model.o_T_GENM_OPERADOR_PERMISO_AUT.RAZON_SOCIAL_OPERADOR
+                                </p>
+                            </div>
+                            <div class="col-md-4 col-sm-4">
+                                <label class="control-label">Pais / Country :</label>
+                                <p class="form-control-static text-formulario" style="padding-top:0px;">
+                                    @Model.o_T_GENM_OPERADOR_PERMISO_AUT.DESC_PAIS_OPERADOR
+                                </p>
+                            </div>
+                        </div>
+                        <div class="row ">
+                            <div class="col-md-12">
+                                <label class="control-label">Dirección postal / Address :</label>
+                                <p class="form-control-static text-formulario" style="padding-top:0px;">
+                                    @Model.o_T_GENM_OPERADOR_PERMISO_AUT.DIRECCION_OPERADOR
+                                </p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-8 col-sm-8">
+                                <label class="control-label">Correo Electrónico / Email :</label>
+                                <p class="form-control-static text-formulario" style="padding-top:0px;">
+                                    @Model.o_T_GENM_OPERADOR_PERMISO_AUT.CORREO_OPERADOR
+                                </p>
+                            </div>
+                            <div class="col-md-4 col-sm-4">
+                                <label class="control-label">Telefono / Telephone :</label>
+                                <p class="form-control-static text-formulario" style="padding-top:0px;">
+                                    @Model.o_T_GENM_OPERADOR_PERMISO_AUT.NUM_TELEFONO_OPERADOR
+                                </p>
+                            </div>
+                        </div>
+
+                        @if (!ViewBag.FLG_VUELOS_CHARTER)
+                        {
+                            <h5 class="text-primary"><strong>FACTURAR A / INVOICE THE SERVICE TO:</strong></h5>
+                            <div class="row">
+                                <div class="col-md-5 col-sm-5">
+                                    <label class="control-label">Nombre / Name :</label>
+                                    <p class="form-control-static text-formulario" style="padding-top:0px;">
+                                        @Model.o_T_GENM_OPERADOR_PERMISO_AUT.RAZON_SOCIAL_FACTURA
+                                    </p>
+                                </div>
+                                <div class="col-md-7 col-sm-7">
+                                    <label class="control-label">Telèfono / Telephone</label>
+                                    <p class="form-control-static text-formulario" style="padding-top:0px;">
+                                        @Model.o_T_GENM_OPERADOR_PERMISO_AUT.NUM_TELEFONO_FACTURA
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-5 col-sm-5">
+                                    <label class="control-label">Correo Electrónico / Email:</label>
+                                    <p class="form-control-static text-formulario" style="padding-top:0px;">
+                                        @Model.o_T_GENM_OPERADOR_PERMISO_AUT.CORREO_FACTURA
+                                    </p>
+                                </div>
+                                <div class="col-md-7 col-sm-7">
+                                    <label class="control-label">Direcciòn / Address:</label>
+                                    <p class="form-control-static text-formulario" style="padding-top:0px;">
+                                        @Model.o_T_GENM_OPERADOR_PERMISO_AUT.DIRECCION_FACTURA
+                                    </p>
+                                </div>
+                            </div>
+                        }
+
+                        <h5 class="text-primary"><strong>DATOS DEL SOLICITANTE (FBO, representante, otro) / APPLICANT'S NAME (FBO, representative, other):</strong></h5>
+                        @if (Model.o_GENM_SOLICITANTE_PERMISO_AUT.ID_PERFIL_USUARIO_PV.Equals("2"))
+                        {
+                            <div class="row form-horizontal">
+                                <div class="col-md-12">
+                                    <label>
+                                        <u>FBO / HANDLING:</u>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-5 col-sm-5">
+                                    @Html.LabelFor(model => model.o_GENM_SOLICITANTE_PERMISO_AUT.RUC_FBO, new { @class = "control-label" })
+                                    <p class="form-control-static text-formulario" style="padding-top:0px;">
+                                        @Model.o_GENM_SOLICITANTE_PERMISO_AUT.RUC_FBO
+                                    </p>
+                                </div>
+                                <div class="col-md-7 col-sm-7">
+                                    @Html.LabelFor(model => model.o_GENM_SOLICITANTE_PERMISO_AUT.NOMBRE_FBO, new { @class = "control-label" })
+                                    <p class="form-control-static text-formulario" style="padding-top:0px;">
+                                        @Model.o_GENM_SOLICITANTE_PERMISO_AUT.NOMBRE_FBO
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    @Html.LabelFor(model => model.o_GENM_SOLICITANTE_PERMISO_AUT.DIRECCION_FBO, new { @class = "control-label" })
+                                    <p class="form-control-static text-formulario" style="padding-top:0px;">
+                                        @Model.o_GENM_SOLICITANTE_PERMISO_AUT.DIRECCION_FBO
+                                    </p>
+                                </div>
+                            </div>
+                        }
+
+                        <div class="row form-horizontal">
+                            <div class="col-md-12">
+                                <label>
+                                    <u>REPRESENTANTE / REPRESENTATIVE:</u>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="row ">
+                            <div class="col-md-12">
+                                <label class="control-label">Nombre / Name:</label>
+                                <p class="form-control-static text-formulario" style="padding-top:0px;">
+                                    @Model.o_GENM_SOLICITANTE_PERMISO_AUT.NOMBRE_REPRESENTANTE @Model.o_GENM_SOLICITANTE_PERMISO_AUT.APELLIDO_REPRESENTANTE
+                                </p>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="row">
+                                    <div class="col-md-5 col-sm-5">
+                                        <label class="control-label">Documento / Document :</label>
+                                        <p class="form-control-static text-formulario" style="padding-top:0px;">
+                                            @Model.o_GENM_SOLICITANTE_PERMISO_AUT.DESC_TDOCUMENTO &nbsp; @Model.o_GENM_SOLICITANTE_PERMISO_AUT.NUM_DOCUMENTO
+                                        </p>
+                                    </div>
+                                    <div class="col-md-7 col-sm-7">
+                                        <label class="control-label">Correo Electrónico / Email:</label>
+                                        <p class="form-control-static text-formulario" style="padding-top:0px;">
+                                            @Model.o_GENM_SOLICITANTE_PERMISO_AUT.CORREO
+                                        </p>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="col-md-12">
+                                <div class="row">
+                                    <div class="col-md-5 col-sm-5">
+                                        <label class="control-label">Pais / Country :</label>
+                                        <p class="form-control-static text-formulario" style="padding-top:0px;">
+                                            @Model.o_GENM_SOLICITANTE_PERMISO_AUT.DESC_PAIS_TELEFONO
+                                        </p>
+                                    </div>
+                                    <div class="col-md-7 col-sm-7">
+                                        <label class="control-label">Teléfono / telephone :</label>
+                                        <p class="form-control-static text-formulario" style="padding-top:0px;">
+                                            @Model.o_GENM_SOLICITANTE_PERMISO_AUT.NUM_TELEFONO
+                                        </p>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="col-md-12">
+                                <div class="row">
+                                    @if (Model.o_GENM_SOLICITANTE_PERMISO_AUT.ID_PERFIL_USUARIO_PV.Equals("1"))
+                                    {
+                                        <div class="col-md-5">
+                                            <label class="control-label">Relación-Cargo / Position :</label>
+                                            <p class="form-control-static text-formulario" style="padding-top:0px;">
+                                                @Model.o_GENM_SOLICITANTE_PERMISO_AUT.CARGO_REPRESENTANTE
+                                            </p>
+                                        </div>
+                                        <div class="col-md-7">
+                                            <label class="control-label">Direcciòn / Address:</label>
+                                            <p class="form-control-static text-formulario" style="padding-top:0px;">
+                                                @Model.o_GENM_SOLICITANTE_PERMISO_AUT.DIRECCION_REPRESENTANTE
+                                            </p>
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <div class="col-md-12">
+                                                <label class="control-label">Direcciòn / Address:</label><br>
+                                                <span>@Model.o_GENM_SOLICITANTE_PERMISO_AUT.DIRECCION_REPRESENTANTE</span>
+                                        </div>
+                                    }
+
+                                    
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </div>
+
+
+                </fieldset>
+            </div>
+        </div>
+    </div>
+
+    @*ARCHIVOS ADJUNTOS*@
+
+
+    <div class="col-md-6">
+        <div class="form-group">
+            <div class="row" style="padding:5px;">
+                <fieldset>
+                    <legend class="dhhBorder"><strong><span class="text-primary"><span class="fa fa-paperclip fa-2x"></span>&nbsp;DOCUMENTACIÓN</span></strong></legend>
+                    <div class=" panel-border">
+                        <div class="row">
+                            <div class="col-md-12 visible-lg visible-md" align="center">
+                                <img src="@Url.Content("~/Content/images/Logo_Solicitud.png")" style="height:100px; padding-top:15px; padding-bottom:15px;" />
+                            </div>
+                            <div class="col-md-12">
+                                <p>
+                                    <br>
+                                    La documentación obra en la DGAC? : &nbsp;<span class="text-primary"><strong>@Model.STR_DOC_OBRA_DGAC</strong></span>
+                                </p>
+                                @{
+                                    if (Model.l_GEND_FILE_PERMISO_AUT.Count() > 0)
+                                    {
+                                        <table id="gridFile" class="table table-bordered table-condensed table-hover table-striped">
+                                            <thead>
+                                                <tr style="background:#ddd; font-weight:600; text-align:center;">
+                                                    <td>Item</td>
+                                                    <td>Tipo Adjunto</td>
+                                                    <td></td>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                @{
+                                        var contf = 0;
+                                                }
+                                                @foreach (T_MAE_TIPO_ADJUNTO_AUT t_adjunto in Model.l_MAE_TIPO_ADJUNTO_AUT)
+                                                {
+                                                    contf = contf + 1;
+                                                    <tr>
+                                                        <td>@contf.ToString()</td>
+                                                        <td>@t_adjunto.DESC_ADJUNTO_FULL</td>
+                                                        <td>
+                                                            <div class="dropdown">
+                                                                <button title="VER ARCHIVOS" class="btn btn-default dropdown-toggle" type="button" id="dropdownMenu1" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true">
+                                                                    <span class="glyphicon glyphicon-file"></span>
+                                                                    <span class="caret"></span>
+                                                                </button>
+                                                                <ul class="dropdown-menu dropdown-menu-right" aria-labelledby="dropdownMenu1">
+                                                                    @foreach (T_GEND_FILE_PERMISO_AUT item_File in Model.l_GEND_FILE_PERMISO_AUT.Where(p => p.XID_TIPO_ADJUNTO_AUT == t_adjunto.XID_TIPO_ADJUNTO_AUT))
+                                                                    {
+                                                                        <li><a href="@Url.Action("DownloadDocumento", "TramitePVI", new { XID_FILE_PERMISO_AUT = item_File.XID_FILE_PERMISO_AUT })" target="_blank"><span class="glyphicon glyphicon-download"></span>&nbsp;@item_File.NOMBRE_ARCHIVO</a></li>
+                                                                    }
+                                                                </ul>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                }
+                                            </tbody>
+                                        </table>
+                                    }
+                                    else
+                                    {
+                                        <div class="alert alert-info">
+                                            <p><span class="fa fa-info-circle fa-2x"></span>No se adjunto ninguna documentación</p>
+                                        </div>
+                                    }
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="col-md-12">
+    @*DATOS DE LA SOLICITUD*@
+    <div class="col-md-6">
+        <div class="form-group">
+            <div class="row" style="padding:5px;">
+                <fieldset>
+                    <legend class="dhhBorder"><strong><span class="text-primary"><span class="fa fa-gear fa-2x"></span>&nbsp;DATOS DE LA SOLICITUD / APPLICATION FORM</span></strong></legend>
+                    <div class=" panel-border">
+                        <br>
+                        <div class="row form-horizontal">
+                            <div class="col-md-12">
+                                <div class="col-md-6 col-sm-6">
+                                    <div class="row">
+                                        <label class="control-label">Ambito del Permiso / Application:</label><br>
+                                        <span>@Model.o_GENM_PERMISO_AMBITO_AUT.DESC_AMBITO</span>
+                                    </div>
+                                    <div class="row">
+                                        <label class="control-label">Tipo de Permiso / Type:</label><br>
+                                        <span>@Model.o_GENM_PERMISO_AMBITO_AUT.DESC_TIPO_AUTORIZACION</span>
+                                    </div>
+                                    @if (ViewBag.FLG_VUELOS_CHARTER)
+                                    {
+                                        <div class="row">
+                                            @Html.LabelFor(model => model.o_GENM_SOLICITANTE_PERMISO_AUT.XID_PJ_HANDLING, new { @class = "control-label" })<br>
+                                            <span>@Model.o_GENM_SOLICITANTE_PERMISO_AUT.XID_PJ_HANDLING</span>
+                                        </div>
+                                    }
+                                </div>
+                                <div class="col-md-6 col-sm-6">
+                                    @if (ViewBag.FLG_NO_COMERCIAL)
+                                    {
+                                        <div class="row ">
+                                            <label class="control-label">Tipo de Solicitud / Application Type :</label><br>
+                                            <span>@Model.DESC_TIPO_SOLICITUD</span>
+                                        </div>
+                                    }
+                                    <div class="row ">
+                                        <label class="control-label">@ViewBag.AliasMotivo :</label><br>
+                                        <span>@Model.DESC_MOTIVO_VUELO</span>
+                                    </div>
+                                    @if (ViewBag.FLG_VUELOS_CHARTER)
+                                    {
+                                        <div class="row ">
+                                            @Html.LabelFor(model => model.MERCANCIA_PELIGROSA, new { @class = "control-label" })<br>
+                                            <span>@Model.DESC_MERCANCIAS_PELIGROSAS</span>
+                                        </div>
+                                    }
+                                    <div class="row ">
+                                        @Html.LabelFor(model => model.NUMERO_PASAJEROS, new { @class = "control-label" })<br>
+                                        <span>@Model.NRO_PASAJEROS</span>
+                                    </div>
+                                    @if (!ViewBag.FLG_VUELOS_CHARTER)
+                                    {
+                                        <div class="row ">
+                                            @Html.LabelFor(model => model.XADELANTO_DEMORA, new { @class = "control-label" })<br>
+                                            <span>@Model.DESC_ADELANTO_DEMORA</span>
+                                        </div>
+                                    }
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+    </div>
+
+    @*DATOS DE LAS AERONAVES*@
+    <div class="col-md-6">
+        <div class="form-group">
+            <div class="row" style="padding:5px;">
+                <fieldset>
+                    <legend class="dhhBorder"><strong><span class="text-primary"><span class="fa fa-plane fa-2x"></span>&nbsp;DATOS DEL MATERIAL AERONÁUTICO</span></strong></legend>
+                    <div class=" panel-border">
+                        <br>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="table-responsive">
+                                    <table id="gridAeronave" class="table table-bordered table-condensed table-hover table-striped">
+                                        <thead>
+                                            <tr style="background:#ddd; font-weight:600; text-align:center;">
+                                                <td>N°</td>
+                                                <td style="display:none;"></td>
+                                                <td>MATRICULA</td>
+                                                <td style="display:none;"></td>
+                                                <td>FABRICANTE</td>
+                                                <td style="display:none;"></td>
+                                                <td>MODELO</td>
+                                                <td>PESO VACIO</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @{
+                                                var cont = 0;
+                                            }
+                                            @foreach (T_MAE_MATERIAL_AERONAUTICO_AUT item in Model.l_MAE_MATERIAL_AERONAUTICO_AUT)
+                                            {
+                                                cont = cont + 1;
+                                                <tr>
+                                                    <td>@cont.ToString()</td>
+                                                    <td style="display:none;">@item.XID_MATERIAL_AERONAUTICO</td>
+                                                    <td>@item.MATRICULA</td>
+                                                    <td style="display:none;">@item.XID_FABRICANTE_PA</td>
+                                                    <td>@item.DESC_FABRICANTE</td>
+                                                    <td style="display:none;">@item.XID_TIPO_MODELO_AERONAVE_PA</td>
+                                                    <td>@item.DESC_MODELO</td>
+                                                    <td>@item.PESO_VACIO</td>
+                                                </tr>
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                            </div>
+                            @if (Model.FLG_AUT_FLOTA_AERONAVE)
+                            {
+                                <div class="col-md-12" align="center">
+                                    <div class="form-group">
+                                        <label class="text-primary control-label">[ CONSIDERA SU FLOTA AUTORIZADA ]</label>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+    </div>
+</div>
+
+@*DATOS DE LA OPERACIÓN*@
+<div class="col-md-12">
+    <div class="form-group">
+        <div class="row" style="padding:10px;">
+            <fieldset>
+                <legend class="dhhBorder"><strong><span class="text-primary"><span class="fa fa-map-marker fa-2x"></span>&nbsp;INFORMACIÓN DEL VUELO / FLIGH INFORMATION</span></strong></legend>
+                <div class=" panel-border">
+                    <br>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="table-responsive">
+                                <table id="gridOperacionRuta" class="table table-bordered table-condensed table-hover table-striped">
+                                    <thead>
+                                        <tr style="background:#ddd; font-weight:600; text-align:center;">
+                                            <td>N°</td>
+                                            <td>Ruta</td>
+                                            <td>Alterno</td>
+                                            <td>Frecuencia</td>
+                                            <td>Nro. de Vuelo</td>
+                                            <td>Fecha de Arribo</td>
+                                            <td>Fecha de Despegue</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @{
+                                            var contOperacionRuta = 0;
+                                        }
+                                        @foreach (T_GEND_RUTA_AERODROMO_AUT item in Model.l_GEND_RUTA_AERODROMO_AUT.OrderBy(p=>p.NRO_REGISTRO))
+                                        {
+                                            contOperacionRuta++;
+                                            <tr>
+                                                <td>@contOperacionRuta.ToString()</td>
+                                                <td>@item.DESC_RUTA</td>
+                                                <td>@item.ALTERNO_DESC_RUTA</td>
+                                                <td>@item.XFRECUENCIA</td>
+                                                <td>@item.NRO_VUELO</td>
+                                                <td>@item.XFECHA_ARRIBO</td>
+                                                <td>@item.XFECHA_DESPEGUE</td>
+                                            </tr>
+                                        }
+                                    </tbody>
+
+                                </table>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+</div>
+
+
+@*PERSONAl AERONÁUTICO*@
+<div class="col-md-12">
+    <div class="form-group">
+        <div class="row" style="padding:10px;">
+            <fieldset>
+                <legend class="dhhBorder"><strong><span class="text-primary"><span class="fa fa-users fa-2x"></span>&nbsp;TRIPULACIÓN / CREW</span></strong></legend>
+                <div class=" panel-border">
+                    <br>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="table-responsive">
+                                <table id="gridPersonal" class="table table-bordered table-condensed table-hover table-striped">
+                                    <thead>
+                                        <tr style="background:#ddd; font-weight:600; text-align:center;">
+                                            <td>N°</td>
+                                            <td>FOTO</td>
+                                            <td style="display:none;"></td>
+                                            <td style="display:none;"></td>
+                                            <td style="display:none;"></td>
+                                            <td style="display:none;"></td>
+                                            <td>NOMBRE COMPLETO</td>
+                                            <td style="display:none;"></td>
+                                            <td>TIPO FUNCION</td>
+                                            <td style="display:none;"></td>
+                                            <td>NACIONALIDAD</td>
+                                            <td style="display:none;"></td>
+                                            <td style="display:none;"></td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @{
+                                            var conte = 0;
+                                        }
+                                        @foreach (T_GEND_PERSONAL_PERMISO_AUT item in Model.l_GEND_PERSONAL_PERMISO_AUT)
+                                        {
+                                            conte = conte + 1;
+                                            <tr>
+                                                <td>@conte.ToString()</td>
+                                                <td>
+                                                    @if (DataUtil.NullString(item.ARCHIVO_FOTO).Trim().Length == 0)
+                                                    {
+                                                        <img id="imgAccount" src="data:image/png;base64,@item.ARCHIVO_FOTO" width="65" />
+                                                    }
+                                                    else
+                                                    {
+                                                        <img src="@Url.Action("foto_percard", "Upload")?img=@item.ARCHIVO_FOTO" width="65" />
+                                                    }
+
+                                                </td>
+                                                <td style="display:none;">@item.XID_TIPO_LICENCIA</td>
+                                                <td style="display:none;">@item.NUMERO_LICENCIA</td>
+                                                <td style="display:none;">@item.NOMBRE_PERSONAL</td>
+                                                <td style="display:none;">@item.APELLIDO_PERSONAL</td>
+                                                <td>@item.NOMBRE_COMPLETO</td>
+                                                <td style="display:none;">@item.XID_TIPO_FUNCION</td>
+                                                <td>@item.DESC_TIPO_FUNCION.ToUpper()</td>
+                                                <td style="display:none;">@item.XID_NACIONALIDAD</td>
+                                                <td>@item.DESC_NACIONALIDAD.ToUpper()</td>
+                                                <td style="display:none;">@item.XID_PERSONAL_AERONAUTICO</td>
+                                                <td style="display:none;">@item.XID_LICENCIA</td>
+                                            </tr>
+                                        }
+                                    </tbody>
+
+
+
+                                </table>
+                            </div>
+                        </div>
+                        @if (Model.FLG_AUT_FLOTA_AERONAVE)
+                        {
+                            <div class="col-md-12" align="center">
+                                <div class="form-group">
+                                    <label class="text-primary control-label">[ CONSIDERA SU FLOTA AUTORIZADA ]</label>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+</div>
+
+@if (DataUtil.NullString(Model.OBS_PERMISO_VUELO).Length > 0)
+{
+    <div class="col-md-12">
+        <div class="form-group">
+            <div class="row" style="padding:10px;">
+                <fieldset>
+                    <legend class="dhhBorder"><strong><span class="text-primary"><span class="fa fa-list-alt fa-2x"></span>&nbsp;OBSERVACIÓN:</span></strong></legend>
+                    <div class=" panel-border">
+                        <br>
+                        <div class="row">
+
+                            <div class="col-md-12">
+
+                                <span>@DataUtil.NullStringUpper(Model.OBS_PERMISO_VUELO)</span>
+
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+    </div>
+}
+
+
+
+
+

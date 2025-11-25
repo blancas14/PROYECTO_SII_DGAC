@@ -1,0 +1,256 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades
+@model T_GENM_CONSOLIDADO_PI
+<style>
+    .k-dropdown {
+        width: 100%;
+    }
+
+    .k-combobox {
+        width: 100%;
+    }
+
+    @@media (min-width: 1002px) {
+        .modal-md {
+            width: 750px;
+        }
+    }
+</style>
+
+<div class="modal-dialog">
+    <div class="modal-content">
+        <div class="modal-header modal-header-primary" style="cursor: pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title">Ver Proyecto</h4>
+        </div>
+
+        <div class="modal-body">
+
+            @Html.HiddenFor(model => model.ID_CONSOLIDADO_PI)
+
+            <div>
+                <ul class="nav nav-tabs">
+                    <li role="presentation" class="active"><a href="#datosGenerales" data-toggle="tab">Datos Generales</a></li>
+                    <li role="presentation"><a href="#tipoDeProyecto" data-toggle="tab">Proyectos de Infraestructura</a></li>
+                    <li role="presentation"><a href="#leccionesAprendidas" data-toggle="tab">Lecciones Aprendidas</a></li>
+                </ul>
+
+                <div class="tab-content">
+                    <div role="tabpanel" class="tab-pane active" id="datosGenerales">
+                        <div class="form-horizontal" style="margin-top:20px;">
+                            <div class="row col-md-12">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.NOMBRE, new { @class = "control-label col-md-4" })
+                                    <div class="col-md-8">
+                                        <p class="form-control-static">@Model.NOMBRE</p>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.DESCRIPCION, new { @class = "control-label col-md-4" })
+                                    <div class="col-md-8">
+                                        <p class="form-control-static">@Model.DESCRIPCION</p>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.INVERSION, new { @class = "control-label col-md-4" })
+                                    <div class="col-md-8">
+                                        <p class="form-control-static">@Model.INVERSION S/.</p>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.ID_TRABAJADOR, new { @class = "control-label col-md-4" })
+                                    <div class="col-md-8">
+                                        @Html.DropDownListFor(model => model.ID_TRABAJADOR, new SelectList(ViewBag.Trabajadores, "ID_TRABAJADOR", "NOMBRE_COMPLETO"), "", new { @class = "form-control", @disabled = "disabled" })
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.ID_EVALUADOR, new { @class = "control-label col-md-4" })
+                                    <div class="col-md-8">
+                                        @Html.DropDownListFor(model => model.ID_EVALUADOR, new SelectList(ViewBag.Trabajadores, "ID_TRABAJADOR", "NOMBRE_COMPLETO"), "", new { @class = "form-control", @disabled = "disabled" })
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.FECHA_INICIO, new { @class = "control-label col-md-4" })
+                                    <div class="col-md-8">
+                                        <p class="form-control-static">@Model.FECHA_INICIO</p>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.FECHA_FINAL, new { @class = "control-label col-md-4" })
+                                    <div class="col-md-8">
+                                        <p class="form-control-static">@Model.FECHA_FINAL</p>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.ID_PRIORIDAD_PI, new { @class = "control-label col-md-4" })
+                                    <div class="col-md-8">
+                                        @Html.DropDownListFor(model => model.ID_PRIORIDAD_PI, new SelectList(ViewBag.Prioridades, "ID_PRIORIDAD_PI", "DESCRIPCION"), "", new { @class = "form-control", @disabled = "disabled" })
+                                    </div>
+                                </div>
+                                <div id="divDescPrioridad" class="form-group @(Model.ID_PRIORIDAD_PI == 0 ? "hidden" : "")">
+                                    <div class="col-md-offset-4 col-md-8">
+                                        <p class="form-control-static">@Model.OBSERVACION</p>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.FLG_ESTADO, new { @class = "control-label col-md-4" })
+                                    <div class="col-md-8">
+                                        @Html.CheckBoxFor(model => model.FLG_ESTADO, new { @disabled = "disabled" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div role="tabpanel" class="tab-pane" id="tipoDeProyecto">
+                        <div class="form-horizontal" style="margin-top:20px;">
+                            <div class="row col-md-12">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.ID_DEPARTAMENTO, new { @class = "control-label col-md-4" })
+                                    <div class="col-md-8">
+                                        @Html.DropDownListFor(model => model.ID_DEPARTAMENTO, new SelectList(ViewBag.Departamentos, "ID_DEPARTAMENTO", "DESCRIPCION"), "", new { @class = "form-control", @disabled = "disabled" })
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.MACROREGION, new { @class = "control-label col-md-4" })
+                                    <div class="col-md-8">
+                                        <p class="form-control-static">@Model.MACROREGION</p>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.ID_AERODROMO, new { @class = "control-label col-md-4" })
+                                    <div class="col-md-8">
+                                        @Html.DropDownListFor(model => model.ID_AERODROMO, new SelectList(ViewBag.Aerodromos, "ID_AERODROMO", "DESCRIPCION"), "", new { @class = "form-control", @disabled = "disabled" })
+                                    </div>
+                                </div>
+                                <div class="form-group" id="UBIGEO">
+                                    @Html.LabelFor(model => model.UBIGEO, new { @class = "control-label col-md-4" })
+                                    <div class="col-md-8">
+                                        @if (Model.ID_AERODROMO != 0)
+                                        {
+                                            <p class="form-control-static">@Model.UBIGEO</p>
+                                        }
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.ID_PERSONA_JURIDICA, new { @class = "control-label col-md-4" })
+                                    <div class="col-md-8">
+                                        @Html.DropDownListFor(model => model.ID_PERSONA_JURIDICA, new SelectList(ViewBag.ExplotadorAerodromos, "ID_PERSONA_JURIDICA", "RAZON_SOCIAL"), "", new { @class = "form-control", @disabled = "disabled" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div role="tabpanel" class="tab-pane" id="leccionesAprendidas">
+                        <div style="margin-top:20px;">
+                            <div class="form-group">
+                                @Html.Raw(Model.LECCIONES)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row form-horizontal">
+                <div class="col-md-12">
+                    <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaError"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(function () {
+        $("#ID_AERODROMO").kendoComboBox({
+            placeholder: "[SELECCIONE]",
+            dataTextField: "text",
+            dataValueField: "value",
+            filter: "contains",
+            change: function () {
+                var cmb = this;
+                if (cmb.selectedIndex < 0) {
+                    cmb.value('');
+                }
+            },
+        });
+
+        $("#ID_PERSONA_JURIDICA").kendoComboBox({
+            placeholder: "[SELECCIONE]",
+            dataTextField: "text",
+            dataValueField: "value",
+            filter: "contains",
+            change: function () {
+                var cmb = this;
+                if (cmb.selectedIndex < 0) {
+                    cmb.value('');
+                }
+            },
+        });
+
+        $("#ID_TRABAJADOR").kendoComboBox({
+            placeholder: "[SELECCIONE]",
+            dataTextField: "text",
+            dataValueField: "value",
+            filter: "contains",
+            change: function () {
+                var cmb = this;
+                if (cmb.selectedIndex < 0) {
+                    cmb.value('');
+                } 
+            },
+        });
+
+        $("#ID_EVALUADOR").kendoComboBox({
+            placeholder: "[SELECCIONE]",
+            dataTextField: "text",
+            dataValueField: "value",
+            filter: "contains",
+            change: function () {
+                var cmb = this;
+                if (cmb.selectedIndex < 0) {
+                    cmb.value('');
+                }
+            },
+        });
+
+        $("#ID_DEPARTAMENTO").kendoComboBox({
+            placeholder: "[SELECCIONE]",
+            dataTextField: "text",
+            dataValueField: "value",
+            filter: "contains",
+            change: function () {
+                var cmb = this;
+                if (cmb.selectedIndex < 0) {
+                    cmb.value('');
+                }
+            },
+        });
+
+        $("#ID_PRIORIDAD_PI").kendoComboBox({
+            placeholder: "[SELECCIONE]",
+            dataTextField: "text",
+            dataValueField: "value",
+            filter: "contains",
+            change: function () {
+                var cmb = this;
+                if (cmb.selectedIndex < 0) {
+                    cmb.value('');
+                }
+                if (cmb.value() == "") {
+                    $('#divDescPrioridad').addClass('hidden');
+                    $('#OBSERVACION').val('');
+                } else {
+                    $('#divDescPrioridad').removeClass('hidden');
+                }
+            },
+        });  
+    });
+</script>

@@ -1,0 +1,363 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades
+@model T_GENM_USUARIO
+<style>
+    .k-combobox {
+        width: 100%;
+    }
+
+    .k-dropdown {
+        width: 100%;
+    }
+</style>
+
+@Html.HiddenFor(model => model.ID_USUARIO, new { id = "ID_USUARIO" })
+@Html.HiddenFor(model => model.XUSUARIO, new { id = "XUSUARIO" })
+
+<div class="modal-dialog modal-md">
+    <div class="modal-content">
+        <div class="modal-header modal-header-primary" style="cursor: pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title">Nuevo Usuario</h4>
+        </div>
+        <input type="hidden" id="txtFlgUsuario" name="txtFlgUsuario" value="@ViewData["txtFlgUsuario"]" />
+        <div class="modal-body">
+            @Html.HiddenFor(model => model.ID_PERSONA_NATURAL)
+
+            <div class="row form-horizontal">
+                <div class="col-md-12">
+                    <div class="alert alert-info alert-dismissible">
+                        <strong>NOTA :</strong>
+                        <span>Adicionar al login la abreviatura de la empresa.</span><br>
+                        <span>Ejm: Para el usuario Jose Rojas Paucar de <b>LAN PERU S.A.</b> correspondería el login <strong>JROJASP<font color="#AA351C">LP</font>1</strong></span><br>
+                        <span>Usuarios cuyo login no cumpla con lo indicado serán deshabilitados.</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-horizontal">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder">Datos Generales</legend>
+
+                    <div class="row col-md-12">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.FULLNAME_PERSONA_NATURAL, new { @class = "control-label col-md-4" })
+                            <div class="col-md-8">
+                                <div class="input-group">
+                                    @Html.TextBoxFor(model => model.FULLNAME_PERSONA_NATURAL, new { @class = "form-control", placeholder = "Buscar Persona Natural", data_valid = "", autocomplete = "off" })
+                                    <span class="input-group-btn">
+                                        <button class="btn btn-default" type="button" onclick="ResetTextBox1()"><span class="glyphicon glyphicon-pencil"></span></button>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="control-label col-md-4">Perfil</label>
+                            <div class="col-md-8">
+                                ADMINISTRADOR DE EMPRESAS
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.LOGIN, new { @class = "control-label col-md-4" })
+                            <div class="col-md-8">
+                                @Html.TextBoxFor(model => model.LOGIN, new { @class = "form-control", placeholder = "Login Usuario", @id = "XLOGIN", autocomplete = "off", @data_valid="num_car" })
+                            </div>
+                           
+                        </div>
+                        <div id="DivPassword">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.PASSWORD, new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    @Html.PasswordFor(model => model.PASSWORD, new { @class = "form-control", placeholder = "Clave" })
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="control-label col-md-4" for="Empresa">Empresa:</label>
+                                <div class="col-md-8">
+                                    @Html.DropDownListFor(model => model.XPERSONAJURIDICA, new SelectList(Model.T_GENM_PERSONA_JURIDICA, "XPERSONAJURIDICA", "RAZON_SOCIAL"), "", new { @class = "form-control erasetext", @id = "XPERSONA_JURIDICA" })
+                                </div>
+                            </div>
+
+
+                            @if (ViewBag.flg_usuario)
+                            {
+                                <div class="form-group">
+                                    <label class="control-label col-md-4">Activo ?</label>
+                                    <div class="col-md-8">
+                                        @Html.CheckBoxFor(model => model.FLG_ESTADO, new { })
+                                    </div>
+                                </div>
+                            }
+
+                        </div>
+
+                    </div>
+                </fieldset>
+            </div>
+            <div class="row form-horizontal">
+                <div class="col-md-12">
+                    <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaError"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button type="button" class="btn btn-primary btn-md" id="btnGuardarUsuario">Guardar</button>
+                <button type="button" class="btn btn-default btn-md" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(function () {
+
+        var idx_usuarui = $("#XUSUARIO").val().trim();
+
+        if (idx_usuarui != "")
+        {
+            if ($("#txtFlgUsuario").val() == "1")
+            {
+                $("#DivPassword").hide();
+            }
+
+        }
+        $("#XPERSONA_JURIDICA").kendoComboBox({
+            placeholder: "[SELECCIONE]",
+            dataTextField: "text",
+            dataValueField: "value",
+            filter: "contains",
+            change: function () {
+                var cmb = this;
+                // selectedIndex of -1 indicates custom value
+                if (cmb.selectedIndex < 0) {
+                    cmb.value('');
+                }
+            },
+        });
+
+
+        $("#FLAG_USUARIO_INTERNO").on("change", function () {
+            $("#FULLNAME_PERSONA_NATURAL").val("");
+            $("#ID_PERSONA_NATURAL").val(0);
+            if ($(this).is(":checked")) {
+                $("#DivPassword").hide();
+            } else {
+                $("#DivPassword").show();
+                $("#PASSWORD").val("");
+
+                $("#XPERSONA_JURIDICA").data("kendoComboBox").value('');
+                var lObjeto = [];
+                lObjeto.push({
+                    value: "",
+                    text: "[SELECCIONE]"
+                });
+                var multiselect = $("#XPERSONA_JURIDICA").data("kendoComboBox");
+                multiselect.setDataSource(lObjeto);
+            }
+        });
+
+
+        $("#FULLNAME_PERSONA_NATURAL").typeahead({
+            source: function (query, process) {
+                var esInterno = false;
+                return $.getJSON("@Url.Action("SearchPersonaNatural")?FLAG_USUARIO_INTERNO=" + esInterno + "&NOMBRE_COMPLETO=" + query, function (data) {
+                    return process(data.T_GENM_PERSONA_NATURALES);
+                });
+            },
+            displayText: function (item) {
+                return item.NOMBRE_COMPLETO;
+            },
+            updater: function (item) {
+                $("#ID_PERSONA_NATURAL").val(item.ID_PERSONA_NATURAL);
+                $("#FULLNAME_PERSONA_NATURAL").prop("readonly", true);
+                $("#CORREO_USUARIO").val(item.CORREO);
+
+                /*SELECCIONAMOS LAS EMPRESAS DISPONIBLES DEL CONTACTO*/
+                $.ajax({
+                    datatype: 'json',
+                    url: '/Usuario/GetEmpresasContactoExtranet',
+                    type: 'POST',
+                    contentType: "application/json",
+                    data: JSON.stringify({
+                        Id_Persona: item.ID_PERSONA_NATURAL
+                    }),
+                    beforeSend: function () {
+                        bloquoteObject();
+                    },
+                    success: function (data) {
+                        if (!data.rpta) {
+                            errorAddModelo("divError", "ulListaError", data.errores);
+                        }
+                        else {
+                            debugger;
+                            console.log(data);
+
+                            //GET PJ
+                            var l_T_GENM_PERSONA_JURIDICA = data.obj_persona.L_GENM_PERSONA_JURIDICA;
+                                $("#XPERSONA_JURIDICA").data("kendoComboBox").value("");
+
+                                var lObjeto = [];
+                                lObjeto.push({
+                                    value: "",
+                                    text: "[SELECCIONE]"
+                                });
+                                $.each(l_T_GENM_PERSONA_JURIDICA, function (index, value) {
+                                    var Objeto = {
+                                        value: value.XPERSONAJURIDICA,
+                                        text: value.RAZON_SOCIAL
+                                    }
+                                    lObjeto.push(Objeto);
+                                });
+                                var multiselect = $("#XPERSONA_JURIDICA").data("kendoComboBox");
+                                multiselect.setDataSource(lObjeto);
+                            //USUARIO EXIATENTE
+                                if (data.obj_persona.o_GENM_USUARIO != null)
+                                {
+                                    //$("#XUSUARIO").val(data.obj_persona.o_GENM_USUARIO.XUSUARIO);
+                                    $("#XLOGIN").val(data.obj_persona.o_GENM_USUARIO.LOGIN);
+                                }
+                        }
+
+                        desbloqObject();
+
+                    }
+
+                }).fail(function (jqxhr, textStatus, error) {
+                    var err = textStatus + ', ' + error;
+                    desbloqObject();
+                });
+
+
+
+                return item.NOMBRE_COMPLETO;
+            }
+
+        });
+
+        $("#btnGuardarUsuario").bind("click", function () {
+            SaveUsuario();
+        });
+
+
+        function SaveUsuario() {
+            if (validDatosUsuario()) {
+
+                    var T_GENM_USUARIO = {
+                        ID_PERSONA_NATURAL: $("#ID_PERSONA_NATURAL").val().trim(),
+                        LOGIN: $("#XLOGIN").val().trim(),
+                        PASSWORD: $("#PASSWORD").val().trim(),
+                        FULLNAME_PERSONA_NATURAL: $("#FULLNAME_PERSONA_NATURAL").val(),
+                        FLG_ESTADO: $('#FLG_ESTADO').is(':checked') == true ? true : false,
+                        FLAG_USUARIO_INTERNO: false,
+                        XPERSONA_JURIDICA: $("#XPERSONA_JURIDICA").data("kendoComboBox").value(),
+                        ID_USUARIO_REG: null,
+                        FEC_REG: null,
+                        ID_USUARIO_ACT: null,
+                        FEC_ACT: null,
+                        XUSUARIO: $("#XUSUARIO").val().trim()
+                    }
+
+
+                $.ajax({
+                    datatype: 'json',
+                    contentType: "application/json",
+                    url: "/UsuariosEmpresa/SaveUsuarioGeneral",
+                    type: 'POST',
+                    data: JSON.stringify({ Usuario: T_GENM_USUARIO}),
+                    beforeSend: function () {
+                        if ($("#ID_PERSONA_NATURAL").val() == 0) {
+                            $("#FULLNAME_PERSONA_NATURAL").val("");
+                        }
+                        bloquoteObject();
+                    },
+                    success: function (data) {
+
+                        console.log(data);
+                        if (!data.rpta) {
+                            errorAddModelo("divError", "ulListaError", data.errores);
+                        } else {
+                            $("#contenedor").modal('hide');
+                            window.location = data.url;
+
+                        }
+
+                        desbloqObject();
+
+                    }
+                }).fail(function (jqxhr, textStatus, error) {
+                    var err = textStatus + ', ' + error;
+                    console.log("Request Failed: " + err);
+                    desbloqObject();
+                });
+                
+
+            }
+        }
+
+        function validDatosUsuario() {
+            $(".valError").removeClass("valError");
+            var objData = [];
+            var flg = true;
+
+            if ($("#ID_PERSONA_NATURAL ").val().trim() == "0") {
+                flg = false;
+                objData.push({ "FULLNAME_PERSONA_NATURAL": [{ ErrorMessage: "Seleccione una persona natural" }] })
+            }
+
+            if ($("#XLOGIN").val().trim() == "") {
+                flg = false;
+                objData.push({ "XLOGIN": [{ ErrorMessage: "Debe ingresar un login de usuario" }] })
+            }
+
+            if (!$('#FLAG_USUARIO_INTERNO').is(":checked")) {
+                if ($("#PASSWORD").val().trim() == "") {
+                    flg = false;
+                    objData.push({ "PASSWORD": [{ ErrorMessage: "Debe ingresar un password" }] })
+                }
+                if ($("#XPERSONA_JURIDICA").data("kendoComboBox").value() == null || $("#XPERSONA_JURIDICA").data("kendoComboBox").value() == "") {
+                    flg = false;
+                    $('[aria-owns="XPERSONA_JURIDICA_listbox"]').parents("span").addClass("valError");
+                    objData.push({ "XPERSONA_JURIDICA": [{ ErrorMessage: "Debe seleccionar una empresa" }] })
+                }
+
+            }
+
+
+            if (flg) {
+                $("#divError").hide();
+            }
+            else {
+                $("#divError").html('<strong>No se puede grabar</strong><ul id="ulListaError"></ul>');
+                errorAddJS("divError", "ulListaError", objData)
+            }
+
+            return flg;
+        }
+
+    });
+
+
+    function ResetTextBox1() {
+        $("#ID_PERSONA_NATURAL").val(0);
+        $("#FULLNAME_PERSONA_NATURAL").val("");
+        $("#FULLNAME_PERSONA_NATURAL").prop("readonly", false);
+        $("#XPERSONA_JURIDICA").data("kendoComboBox").value('');
+        var lObjeto = [];
+        lObjeto.push({
+            value: "",
+            text: "[SELECCIONE]"
+        });
+        var multiselect = $("#XPERSONA_JURIDICA").data("kendoComboBox");
+        multiselect.setDataSource(lObjeto);
+
+        $("#XUSUARIO").val('');
+        $("#XLOGIN").val('');
+    }
+</script>

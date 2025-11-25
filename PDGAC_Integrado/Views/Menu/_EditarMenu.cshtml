@@ -1,0 +1,154 @@
+﻿@using Entidades;
+@model Entidades.T_GENM_MENU
+
+@Html.HiddenFor(model => model.ID_MENU, new { id = "ID_MENU" })
+@Html.HiddenFor(model => model.ID_USUARIO_REG)
+@Html.HiddenFor(model => model.ID_USUARIO_ACT)
+@Html.HiddenFor(model => model.FEC_ACT)
+@Html.HiddenFor(model => model.FEC_REG)
+@Html.HiddenFor(model => model.XMENU, new { id = "XMENU" })
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header-primary" style="cursor: pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="Prueba2">
+                @if (Model.XMENU.Equals(string.Empty))
+                { <text>Nuevo Menu</text> }
+                else
+                { <text>Editar Menu</text> }
+            </h4>
+        </div>
+
+        <div class="modal-body">
+
+            <fieldset class="dhhBorder">
+                <legend class="dhhBorder"><strong> Datos Generales</strong></legend>
+
+                <div class="col-sm-12 col-md-12">
+                    <div class="row form-horizontal">
+                        <div class="col-sm-6 col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.DESCRIPCION, new { @class = "col-md-4 control-label small" })
+                                <div class="col-md-8">
+                                    @Html.TextBoxFor(model => model.DESCRIPCION, new { id = "DESCRIPCION", @class = "form-control input-sm", placeholder = "Ingrese su descripción", @style = "width:100%; text-transform: none;" })
+                                    @Html.ValidationMessageFor(model => model.DESCRIPCION)
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.RUTA_MENU, new { @class = "col-md-4 control-label small" })
+                                <div class="col-md-8">
+                                    @Html.TextBoxFor(model => model.RUTA_MENU, new { id = "RUTA_MENU", @class = "form-control input-sm", placeholder = "Ingrese su descripción", @style = "width:100%; text-transform: none;" })
+                                    @Html.ValidationMessageFor(model => model.RUTA_MENU)
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row form-horizontal">
+                        <div class="col-sm-6 col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.URL, new { @class = "col-md-4 control-label small" })
+                                <div class="col-md-8">
+                                    @Html.TextBoxFor(model => model.URL, new { id = "URL", @class = "form-control input-sm", placeholder = "Ingrese su descripción", @style = "width:100%; text-transform: none;" })
+                                    @Html.ValidationMessageFor(model => model.RUTA_MENU)
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.ORDEN, new { @class = "col-md-4 control-label small" })
+                                <div class="col-md-8">
+                                    @Html.TextBoxFor(model => model.ORDEN, new { id = "ORDEN", @class = "form-control input-sm", placeholder = "Ingrese su descripción" })
+                                    @Html.ValidationMessageFor(model => model.RUTA_MENU)
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-12 col-md-12">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.FLG_ESTADO, new { @class = "col-md-3 control-label small" })
+                                <div class="col-md-9">
+                                    <div class="checkbox">
+                                        @Html.CheckBoxFor(model => model.FLG_ESTADO)
+                                    </div>
+                                    @Html.ValidationMessageFor(model => model.FLG_ESTADO)
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-12 col-md-12">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.FLG_EXTERNO, new { @class = "col-md-3 control-label small" })
+                                <div class="col-md-9">
+                                    <div class="checkbox">
+                                        @Html.CheckBoxFor(model => model.FLG_EXTERNO)
+                                    </div>
+                                    @Html.ValidationMessageFor(model => model.FLG_EXTERNO)
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                        
+                </div>
+                <div class="row form-horizontal">
+                    <div class="col-sm-12 col-md-12">
+                        <div id="divErrorMenu" class="alert alert-warning alert-dismissible" style="display: none">
+                            <strong>No se puede grabar. Debe recargar la pagina para continuar</strong>
+                            <ul id="ulListaErrorMenu"></ul>
+
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button id="btnAceptarMenu" type="button" class="btn btn-primary btn-sm">Aceptar</button>
+                <button type="button" class="btn btn-default btn-sm" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    $("#btnAceptarMenu").click(function () {
+        
+        var oMenu = {
+            ID_MENU: $("#ID_MENU").val(),
+            XMENU: $("#XMENU").val(),
+            DESCRIPCION: $("#DESCRIPCION").val(),
+            URL: $("#URL").val(),
+            ORDEN: $("#ORDEN").val(),
+            RUTA_MENU: $("#RUTA_MENU").val(),
+            ID_MENU_ORIGEN: 0,
+            FLG_ESTADO: $('#FLG_ESTADO').is(':checked') == true ? true : false,
+            FLG_EXTERNO: $('#FLG_EXTERNO').is(':checked') == true ? true : false,
+            ID_USUARIO_REG: $("#ID_USUARIO_REG").val(),
+            FEC_REG: $("#FEC_REG").val(),
+            ID_USUARIO_ACT: $("#ID_USUARIO_ACT").val(),
+            FEC_ACT: $("#FEC_ACT").val()
+        };
+
+        $.ajax({
+            datatype: 'json',
+            contentType: "application/json",
+            url: '/Menu/SaveMenu',
+            type: 'POST',
+            data: JSON.stringify({ oMenu: oMenu }),
+            beforeSend: function () {
+
+            },
+            success: function (data) {
+                console.log(data);
+                if (!data.rpta) {
+                    errorAddModelo("divErrorMenu", "ulListaErrorMenu", data.errores);
+                } else {
+                    window.location = data.url;
+                }
+            }
+        }).fail(function (jqxhr, textStatus, error) {
+            var err = textStatus + ', ' + error;
+            console.log("Request Failed: " + err);
+        });
+    });
+</script>

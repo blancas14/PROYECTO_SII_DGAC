@@ -1,0 +1,131 @@
+﻿@using Entidades.Helpers;
+@model Entidades.T_GENM_INSPECCION_PS
+
+@Html.HiddenFor(model => model.o_T_GENM_EJECUTOR_PS.XID_EJECUTOR_PS, new { @class = "form-control", @id = "XID_EJECUTOR_PS", @disabled = "disabled" })
+
+@{
+    var estilo1 = "";
+    var estilo2 = "";  
+}
+@if (DataUtil.NullString(Model.XID_INSPECCION_PS).Trim().Equals(string.Empty))
+{
+    estilo1 = "";
+    estilo2 = "display:none;";
+}
+else
+{
+    if (Model.o_T_GENM_EJECUTOR_PS.FLG_EJECUTOR)
+    {
+        estilo1 = "";
+        estilo2 = "display:none;";
+    }
+    else
+    {
+        estilo1 = "display:none;";
+        estilo2 = "";
+    }
+    
+}
+<div class="panel panel-info">
+    <div class="panel-heading">
+        <i class="fa fa-users"></i> Datos Ejecutor
+    </div>
+    <div class="panel-body">
+        <div class="form-horizontal">
+            <div class="row">
+                <div class="col-sm-4">
+                    <div class="form-group">
+                        <div class="col-sm-12">
+                            @Html.CheckBoxFor(model => model.o_T_GENM_EJECUTOR_PS.FLG_EJECUTOR, new { data_toggle = "toggle", data_on = "Es un Ejecutor Interno", data_off = "Es un Ejecutor Externo", data_width = "200", @id = "FLG_EJECUTOR" })
+                            @*<input type="checkbox" checked data-toggle="toggle" data-on="Es un Ejecutor Interno" data-off="Es un Ejecutor Externo" data-width="200">*@
+                        </div>                        
+                    </div>
+                </div>
+                
+            </div>
+
+            <div id="DivEjecutor1" style="@estilo1">
+                <div class="row">
+
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.ID_EJECUTOR, new { @class = "col-sm-4 control-label" })
+                            <div class="col-sm-8">
+                                @Html.DropDownListFor(model => model.ID_EJECUTOR, new SelectList(Model.l_T_GENM_INSPECTOR, "ID_PERSONA_NATURAL", "XNOMBRECOMPLETO"), "", new { @class = "form-control", @id = "ID_EJECUTOR" })
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div id="DivEjecutor2" style="@estilo2">
+                <div class="row">
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.o_T_GENM_EJECUTOR_PS.ID_TIPO_DOCUMENTO, new { @class = "col-sm-4 control-label" })
+                            <div class="col-sm-8">
+                                @Html.DropDownListFor(model => model.o_T_GENM_EJECUTOR_PS.XID_TIPO_DOCUMENTO, new SelectList(Model.T_MAE_TIPO_DOCUMENTO, "XTIPODOCUMENTO", "DESCRIPCION"), new { @class = "form-control", @id = "XID_TIPO_DOCUMENTO" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.o_T_GENM_EJECUTOR_PS.NUMERO_DOCUMENTO, new { @class = "col-sm-4 control-label" })
+                            <div class="col-sm-8">
+                                <div class="input-group">
+                                    @Html.TextBoxFor(model => model.o_T_GENM_EJECUTOR_PS.NUMERO_DOCUMENTO, new { @class = "form-control", @placeholder = "NRO DOCUMENTO", @autocomplete = "off", @id = "NUMERO_DOCUMENTO" })
+                                    <div class="input-group-btn">
+                                        <button class="btn btn-default" type="button" id="btnSearchEjecutor" title="BUSCAR EJECUTOR"><span class="glyphicon glyphicon-search"></span></button>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.o_T_GENM_EJECUTOR_PS.NOMBRES, new { @class = "col-sm-4 control-label" })
+                            <div class="col-sm-8 col-md-8">
+                                @Html.TextBoxFor(model => model.o_T_GENM_EJECUTOR_PS.NOMBRES, new { @class = "form-control", @placeholder = "NOMBRES", @autocomplete = "off", @id = "NOMBRES", @disabled = "disabled" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.o_T_GENM_EJECUTOR_PS.APELLIDO_PATERNO, new { @class = "col-sm-4 control-label" })
+                            <div class="col-sm-8 col-md-8">
+                                @Html.TextBoxFor(model => model.o_T_GENM_EJECUTOR_PS.APELLIDO_PATERNO, new { @class = "form-control", @placeholder = "NOMBRES", @autocomplete = "off", @id = "APELLIDO_PATERNO", @disabled = "disabled" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.o_T_GENM_EJECUTOR_PS.APELLIDO_MATERNO, new { @class = "col-sm-4 control-label" })
+                            <div class="col-sm-8 col-md-8">
+                                @Html.TextBoxFor(model => model.o_T_GENM_EJECUTOR_PS.APELLIDO_MATERNO, new { @class = "form-control", @placeholder = "NOMBRES", @autocomplete = "off", @id = "APELLIDO_MATERNO", @disabled = "disabled" })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="row">
+                <div class="col-sm-12 col-md-12">
+                    <div id="divErrorDatosEjecutor" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>Observación</strong>
+                        <ul id="ulListaErrorDatosEjecutor"></ul>
+                    </div>
+                </div>
+            </div>
+
+
+
+        </div>
+    </div>
+</div>

@@ -1,0 +1,138 @@
+﻿@model Entidades.T_GENM_SUCESO_NO
+
+@Html.HiddenFor(model => model.XID_SUCESO_NO)
+@Html.HiddenFor(model => model.XID_PERSONA_JURIDICA)
+
+@{
+    var stilo = Model.FLG_SUCESO_NO ? "" : "display:none;";
+    var texto = Model.FLG_SUCESO_NO ? (Model.ID_TITULO_SUCESO_NO == Model.ID_OTRO_TITULO ? "" : "disabled") : "disabled";
+}
+
+<div class="panel panel-info boxes">
+    <div class="panel-heading">
+        <b><i class="fa fa-pencil-square-o"></i> Datos del Suceso </b>
+    </div>
+    <div class="panel-body">
+        <div class="form-horizontal">
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.ID_TITULO_SUCESO_NO, new { @class = "col-sm-2 control-label asterisco fuente" })
+                        <div class="col-sm-10">
+                            @Html.DropDownListFor(model => model.ID_TITULO_SUCESO_NO, new SelectList(Model.l_T_MAE_TITULO_SUCESO_NO, "ID_TITULO_SUCESO_NO", "DESCRIPCION"), "", new { @class = "form-control fuente" })
+                            <textarea id="DESC_TITULO" name="DESC_TITULO" rows="3" autocomplete="off" class="form-control fuente" style="width:100%;text-transform:none;@stilo" @texto>@Model.DESC_TITULO</textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-4">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.ID_PERSONA_JURIDICA, new { @class = "col-sm-4 control-label fuente" })
+                        <div class="col-sm-8" id="divRazonSocial">
+                            <p class="form-control-static fuente">
+                                @Model.RAZON_SOCIAL
+                            </p>
+                            @*Html.DropDownListFor(model => model.XID_PERSONA_JURIDICA, new SelectList(Model.l_T_GENM_PERSONA_JURIDICA, "XPERSONAJURIDICA", "RAZON_SOCIAL"), "", new { @class = "form-control" })*@
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-4" style="display:none;">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.ID_HABILITACION, new { @class = "col-sm-4 control-label asterisco fuente" })
+                        <div class="col-sm-8">
+                            @Html.DropDownListFor(model => model.XID_HABILITACION, new SelectList(Model.l_T_GENM_HABILITACION, "XHABILITACION", "DESCRIPCION"), new { @class = "form-control fuente" })
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-4">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.FECHA_SUCESO, new { @class = "col-sm-4 control-label asterisco fuente" })
+                        <div class="col-sm-8">
+                            @Html.TextBoxFor(model => model.FECHA_SUCESO, new { @class = "form-control fuente", @style = "width:100%", @autocomplete = "off" })
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-4">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.HORA_SUCESO, new { @class = "col-sm-4 control-label asterisco fuente" })
+                        <div class="col-sm-8">
+                            <div class="form-inline">
+                                @Html.TextBoxFor(model => model.HOUR, new { @class = "form-control fuente", @autocomplete = "off", @style = "width: 100px;", placeholder = "HH" }) :
+                                @Html.TextBoxFor(model => model.MINUTES, new { @class = "form-control fuente", @autocomplete = "off", @style = "width: 50px;", placeholder = "MM" })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">                
+                
+                <div class="col-sm-4">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.NUMERO_VUELO, new { @class = "col-sm-4 control-label fuente" })
+                        <div class="col-sm-8">
+                            @Html.TextBoxFor(model => model.NUMERO_VUELO, new { @class = "form-control fuente", @style = "width:100%", @autocomplete = "off", placeholder = "Numero Vuelo" })
+                        </div>
+                    </div>
+                </div>
+                @if (Model.FLG_SUCESO_NO)
+                {
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label class="col-sm-4 control-label fuente">Usuario que registro</label>
+                            <div class="col-sm-8">
+                                <p class="form-control-static fuente">
+                                    @Model.NOMBRE_NOTIFICADOR
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label class="col-sm-4 control-label fuente">Fecha de registro</label>
+                            <div class="col-sm-8">
+                                <p class="form-control-static fuente">
+                                    @Model.FECHA_REGISTRO
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <div class="row" style="display:none;">
+                <div class="col-sm-8">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.ID_AERODROMO, new { @class = "col-sm-2 control-label asterisco fuente" })
+                        <div class="col-sm-10">
+                            @Html.DropDownListFor(model => model.ID_AERODROMO, new SelectList(Model.l_T_MAE_AERODROMO, "ID_AERODROMO", "DESCRIPCION"), "", new { @class = "form-control fuente" })
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-4" style="display:none;">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.LOCALIZACION_POSICION, new { @class = "col-sm-4 control-label fuente" })
+                        <div class="col-sm-8">
+                            @Html.TextBoxFor(model => model.LOCALIZACION_POSICION, new { @class = "form-control fuente", @style = "width:100%", @autocomplete = "off", placeholder = "Localizacion" })
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-sm-12 col-md-12">
+                    <div id="divErrorDatosSuceso" class="alert alert-warning alert-dismissible fuente" style="display: none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaErrorDatosSuceso"></ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+
+

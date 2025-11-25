@@ -1,0 +1,131 @@
+﻿@using Entidades
+@model T_GENM_PERSONA_JURIDICA
+@{
+    ViewBag.Title = "Reporte de Vencimiento de Evaluaciones de Habilitacion por Equipo - Tripulante Tecnico";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="~/Content/EstiloLicencia.css" rel="stylesheet" />
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            Reporte de Vencimiento de Evaluaciones de Habilitacion por Equipo - Tripulante Tecnico
+        </h3>
+    </div>
+    <div class="panel-body">
+        @using (Html.BeginForm("AUXFORM"))
+        {
+            <div class="form-horizontal">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder">Datos de la Empresa</legend>
+                    @Html.HiddenFor(model => model.ID_PERSONA_JURIDICA)
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label for="" class="col-sm-4 control-label">Empresa</label>
+                                <div class="col-sm-8">
+                                    <p class="form-control-static"> @Html.DisplayFor(model => model.RAZON_SOCIAL, new { }) </p>                                    
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label for="" class="col-sm-4 control-label">Tipo Aeronave</label>                                
+                                <div class="col-sm-8">
+                                    @Html.DropDownListFor(model => model.ID_TIPO_AERONAVE_MODELO, new SelectList(Model.l_TIPO_AERONAVE_MODELO, "ID_TIPO_AERONAVE_MODELO", "DESCRIPCION"), "", new { @class = "form-control erasetext" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <div class="col-sm-offset-4 col-sm-8">
+                                    <button type="submit" class="btn btn-primary">Buscar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-12 col-md-12">
+                        <div id="divErrorReporte" class="alert alert-warning alert-dismissible" style="display: none">
+                            <strong>No se puede Mostrar el Reporte</strong>
+                            <ul id="divErrorReporte"></ul>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        }
+        <div id="ajaxDiv">
+
+
+        </div>
+    </div>
+</div>
+
+<script>
+    $(function () {
+
+        $("#ID_TIPO_AERONAVE_MODELO").css("width", "100%").kendoComboBox({
+            filter: "contains",
+            dataTextField: "DESC_TP_MODELO",
+            dataValueField: "ID_TIPO_AERONAVE_MODELO",
+            placeholder: "[SELECCIONE]",
+            change: function () {
+                var cmb = this;        
+                if (cmb.selectedIndex < 0) {
+                    cmb.value('');
+                }
+            }
+        });
+
+
+        $("#AUXFORM").submit(function (e) {
+            e.preventDefault();
+
+            if (validaReporte()) {
+                $.ajax({
+                    url: "@Url.Action("rptVctoEvaHab")",
+                    data: {
+                        ID_PERSONA_JURIDICA: $("#ID_PERSONA_JURIDICA").val(),
+                        ID_TIPO_AERONAVE_MODELO: $("#ID_TIPO_AERONAVE_MODELO").val()
+                    },
+                    success: function (result) {
+                        $("#ajaxDiv").html("<iframe src='/Content/Reporte/rptInterface.aspx?NOMREPORT=" + result.REPORT_VIEW + "' style='width: 100%; height: 100vh; border: thin;'></iframe>");
+                    }
+                });
+            } else {
+                $("#ajaxDiv").html("");
+            }
+        });
+
+        function validaReporte() {
+
+            $(".valError").removeClass("valError");
+            var objData = [];
+            var flg = true;
+            
+            var tp_aero = $("#ID_TIPO_AERONAVE_MODELO").val() || null;
+            var txt = $("#ID_TIPO_AERONAVE_MODELO").text();
+
+            if (tp_aero == 0 || tp_aero == null || tp_aero == txt) {
+                flg = false;
+                $('[aria-owns="ID_TIPO_AERONAVE_MODELO_listbox"]').parents("span").addClass("valError");
+                objData.push({ "ID_TIPO_AERONAVE_MODELO": [{ ErrorMessage: "Debe seleccionar un tipo de aeronave" }] })
+            }
+
+            if (flg) {
+                $("#divErrorReporte").hide();
+            }
+            else {
+                $("#divErrorReporte").html('<strong>No se puede Mostrar el Reporte</strong><ul id="ulListaErrorReporte"></ul>');
+                errorAddJS("divErrorReporte", "ulListaErrorReporte", objData)
+            }
+
+            return flg;
+
+        }
+    });
+</script>

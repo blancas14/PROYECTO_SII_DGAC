@@ -1,0 +1,94 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades
+@model T_GENM_PLAN_VIGILANCIA_DS
+@{
+    ViewBag.Title = "Index";
+}
+
+<link href="~/Content/css/fullcalendar.min.css" rel="stylesheet" />
+<script src="~/Content/Scripts/moment.min.js"></script>
+<script src="~/Content/Scripts/fullcalendar.min.js"></script>
+<script src="~/Content/Scripts/Base/PlanVigilanciaDetalleMes/js_IndexInstorAerodromo.js"></script>
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            <i class="fa fa-tasks fa"></i>
+            Detalle de Plan de Vigilancia -  @Html.Label(UtilesWeb.VariablesWeb.oT_Genm_Usuario.DE_COORDINACION_TECNICA)
+        </h3>
+    </div>
+    <div class="panel-body">
+        @using (Ajax.BeginForm("CalendarIndexInstorAerodromo", "PlanVigilanciaDetalleMes", new AjaxOptions
+        {
+            HttpMethod = "GET",
+            InsertionMode = InsertionMode.Replace,
+            UpdateTargetId = "CalendarContainer",
+            OnBegin = "validaSearchForm();",
+            OnSuccess = "$.unblockUI();" }))
+        {
+            <div class="form-horizontal">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder">Criterios de Búsqueda</legend>
+                    @Html.HiddenFor(model => model.XID_PLAN_VIGILANCIA_DS)
+                    @Html.HiddenFor(model => model.XID_ANO)
+                    @Html.HiddenFor(model => model.DESCRIPCION_ANO)
+                    @Html.HiddenFor(model => model.XID_DIRECCION_COORDINACION)
+
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="form-group">
+                                @Html.Label("Giros", new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    @Html.ListBox("XGIRO", new MultiSelectList(ViewBag.ListGiro, "XGIRO", "DESCRIPCION"), new { @class = "form-control", data_placeholder = "[SELECCIONE]" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="form-group">
+                                @Html.Label("Razón Social", new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    @Html.ListBox("ID_PERSONA_JURIDICA", new MultiSelectList(Enumerable.Empty<SelectListItem>(), "ID_PERSONA_JURIDICA", "DESCRIPCION"), new { @class = "form-control", data_placeholder = "[SELECCIONE]" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="form-group">
+                                @Html.Label("Mes", new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    @*Html.DropDownList("ID_MES", new SelectList(ViewBag.ListMes, "ID_MES", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control" })*@
+                                    @Html.DropDownListFor(model => model.ID_MES, new SelectList(ViewBag.ListMes, "ID_MES", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row" id="divAerodromoCombo" style="display:none;">
+                        <div class="col-md-8">
+                            <div class="form-group">
+                                @Html.Label("Aerodromo", new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    @Html.ListBox("XAERODROMO", new MultiSelectList(ViewBag.ListaAerodromo, "XAERODROMO", "DESCRIPCION"), new { @class = "form-control", data_placeholder = "[SELECCIONE]" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="form-group">
+                                <div class="col-md-8 col-md-offset-4">
+                                    <button type="submit" class="btn btn-primary"><span class="glyphicon glyphicon-search" aria-hidden="true"></span> Buscar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        }
+
+        <div id="CalendarContainer"></div>
+    </div>
+</div>

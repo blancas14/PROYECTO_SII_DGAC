@@ -1,0 +1,264 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades
+@model T_GENM_INSPECCION_EVALUACION
+
+
+<script src="~/Content/Scripts/Base/EvalPracticaCT/js_InspeccionEvaluacion.js"></script>
+
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true" id="btnCancelarOficio">&times;</button>
+            <h4 class="modal-title" id="Prueba3">
+                @if (Model.XID_INSPECCION_EVALUACION == " ")
+                { <text>Registrar de Evaluación Práctica</text> }
+                else
+                { <text>Editar Evaluación Práctica</text> }
+            </h4>
+        </div>
+
+        <div class="modal-body">
+            
+                
+
+                @Html.HiddenFor(model => model.o_GENM_PROGRAMACION_EVALUACION.DESC_ANO)
+                @Html.HiddenFor(model => model.o_GENM_PROGRAMACION_EVALUACION.ID_MES)
+                @Html.HiddenFor(model => model.XID_INSPECCION_EVALUACION)
+                @Html.HiddenFor(model => model.XID_EVAL_PRACTICA_ONLINE)
+                @Html.HiddenFor(model => model.XID_PROGRAMACION_EVALUACION)
+                
+                <div class="form-horizontal">
+                    
+                    <div class="row">
+                        <div class="col-sm-6 col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.o_GENM_PROGRAMACION_EVALUACION.ID_PERSONA_JURIDICA, new { @class = "col-md-4 control-label" })
+                                <div class="col-md-8">
+                                    <p class="form-control-static">
+                                        @Model.o_GENM_PROGRAMACION_EVALUACION.RAZON_SOCIAL
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.o_GENM_PROGRAMACION_EVALUACION.ID_GIRO, new { @class = "col-md-4 control-label" })
+                                <div class="col-md-8">
+                                    <p class="form-control-static">
+                                        @Model.o_GENM_PROGRAMACION_EVALUACION.DESCRIPCION_GIRO
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm-6 col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.o_GENM_PROGRAMACION_EVALUACION.ID_TIPO_INSPECCION, new { @class = "col-md-4 control-label" })
+                                <div class="col-md-8">
+                                    <p class="form-control-static">
+                                        @Model.o_GENM_PROGRAMACION_EVALUACION.DESC_TIPO_INSPECCION
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.FECHA_INSPECCION, new { @class = "col-md-4 control-label asterisco" })
+                                <div class="col-md-8">
+                                    @Html.TextBoxFor(model => model.FECHA_INSPECCION, new { @class = "form-control", @style = "width:100%" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm-6 col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.o_GENM_PROGRAMACION_EVALUACION.NOMBRE_SOLICITANTE, new { @class = "col-md-4 control-label" })
+                                <div class="col-md-8">
+                                    <p class="form-control-static">
+                                        @Model.o_GENM_PROGRAMACION_EVALUACION.NOMBRE_SOLICITANTE
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.o_GENM_PROGRAMACION_EVALUACION.NOMBRE_INSPECTOR, new { @class = "col-md-4 control-label" })
+                                <div class="col-md-8">
+                                    <p class="form-control-static">
+                                        @Model.o_GENM_PROGRAMACION_EVALUACION.NOMBRE_INSPECTOR
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm-6 col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.ID_AERONAVE_PA, new { @class = "col-md-4 control-label asterisco" })
+                                <div class="col-md-8">
+                                    <select name="ID_AERONAVE_PA" id="ID_AERONAVE_PA" class="form-control">
+                                        <option value="">[SELECCIONE]</option>
+                                        @foreach (var item in Model.T_GENM_AERONAVE_PA)
+                                        {
+                                            <option value="@item.ID_AERONAVE_PA">@item.MATRICULA</option>
+                                        }
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.ID_TIPO_LUGAR, new { @class = "col-md-4 control-label asterisco" })
+                                <div class="col-md-8">
+                                    <select name="ID_TIPO_LUGAR" id="ID_TIPO_LUGAR" class="form-control">
+                                        <option value="">[SELECCIONE]</option>
+                                        @foreach (var item in @Model.T_MAE_TIPO_LUGAR_DS)
+                                        {
+                                            <option value="@item.ID_TIPO_LUGAR_DS">@item.DESCRIPCION</option>
+                                        }
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row optOrdenInspeccion" id="optAerodromoOrdenInspeccion" style="display: none">
+                        <div class="col-sm-6 col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.ID_AERODROMO_INICIO, new { @class = "col-md-4 control-label asterisco" })
+                                <div class="col-md-8">
+                                    <select name="ID_AERODROMO_INICIO" id="ID_AERODROMO_INICIO" class="form-control">
+                                        <option value="">[SELECCIONE]</option>
+                                        @foreach (var item in @Model.T_MAE_AERODROMO)
+                                        {
+                                            <option value="@item.ID_AERODROMO">@item.DESCRIPCION</option>
+                                        }
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.ID_AERODROMO_FIN, new { @class = "col-md-4 control-label asterisco" })
+                                <div class="col-md-8">
+                                    <select name="ID_AERODROMO_FIN" id="ID_AERODROMO_FIN" class="form-control">
+                                        <option value="">[SELECCIONE]</option>
+                                        @foreach (var item in @Model.T_MAE_AERODROMO)
+                                        {
+                                            <option value="@item.ID_AERODROMO">@item.DESCRIPCION</option>
+                                        }
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row optOrdenInspeccion" id="optHelipuertoOrdenInspeccion" style="display: none">
+                        <div class="col-sm-6 col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.ID_HELIPUERTO_INICIO, new { @class = "col-md-4 control-label asterisco" })
+                                <div class="col-md-8">
+                                    <select name="ID_HELIPUERTO_INICIO" id="ID_HELIPUERTO_INICIO" class="form-control">
+                                        <option value="">[SELECCIONE]</option>
+                                        @foreach (var item in @Model.T_GENM_HELIPUERTO)
+                                        {
+                                            <option value="@item.ID_HELIPUERTO">@item.DESCRIPCION</option>
+                                        }
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.ID_HELIPUERTO_FIN, new { @class = "col-md-4 control-label asterisco" })
+                                <div class="col-md-8">
+                                    <select name="ID_HELIPUERTO_FIN" id="ID_HELIPUERTO_FIN" class="form-control">
+                                        <option value="">[SELECCIONE]</option>
+                                        @foreach (var item in @Model.T_GENM_HELIPUERTO)
+                                        {
+                                            <option value="@item.ID_HELIPUERTO">@item.DESCRIPCION</option>
+                                        }
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row optOrdenInspeccion" id="optUbigeoNacionalOrdenInspeccion" style="display: none">
+                        <div class="col-sm-6 col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.XDEPARTAMENTO, new { @class = "col-md-4 control-label asterisco" })
+                                <div class="col-md-8">
+                                    <select name="XDEPARTAMENTO" id="XDEPARTAMENTO" class="form-control">
+                                        <option value="">[SELECCIONE]</option>
+                                        @foreach (var item in @Model.T_GENM_DEPARTAMENTO)
+                                        {
+                                            <option value="@item.XDEPARTAMENTO">@item.DESCRIPCION</option>
+                                        }
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.XPROVINCIA, new { @class = "col-md-4 control-label asterisco" })
+                                <div class="col-md-8">
+                                    <select name="XPROVINCIA" id="XPROVINCIA" class="form-control">
+                                        <option value="">[SELECCIONE]</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-6 col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.XDISTRITO, new { @class = "col-md-4 control-label asterisco" })
+                                <div class="col-md-8">
+                                    <select name="XDISTRITO" id="XDISTRITO" class="form-control">
+                                        <option value="">[SELECCIONE]</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm-12 col-md-12">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.OBSERVACION, new { @class = "col-md-2 control-label" })
+                                <div class="col-md-10">
+                                    @Html.TextAreaFor(model => model.OBSERVACION, new { @class = "form-control", @maxlength = "3100", @rows = "3" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+
+                    <div class="col-sm-12 col-md-12">
+                        <div id="divErrorInspeccion" class="alert alert-warning alert-dismissible" style="display: none">
+                            <strong>No se puede grabar</strong>
+                            <ul id="ulListaErrorInspeccion"></ul>
+                        </div>
+                    </div>
+
+
+                </div>
+
+
+            
+            <div class="modal-footer">
+                <div class="btn-group">
+                    <button type="button" class="btn btn-default" id="btnCancelar" data-dismiss="modal"><span class="glyphicon glyphicon-remove-circle"></span> Cancelar</button>
+                    <button type="button" class="btn btn-primary" id="btnRegistrarInspeccion"><span class="glyphicon glyphicon-floppy-disk"></span> Guardar</button>                    
+                </div>                
+            </div>
+        </div>
+    </div>
+</div>

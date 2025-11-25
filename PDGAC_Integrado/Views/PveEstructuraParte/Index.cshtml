@@ -1,0 +1,70 @@
+﻿@model Entidades.T_MAE_ESTRUCTURA_EXAMEN_PVE
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="~/Content/StylePveDGAC.css" rel="stylesheet" />
+<script src="~/Content/Scripts/Base/PveEstructuraParte/js_Index.js" type="text/javascript"></script>
+
+<br />
+
+<div class="panel panel-primary">
+    <div class="panel-heading clearfix">
+        <h3 class="panel-title pull-left">
+            <i class="fa fa-tasks fa"></i> <strong>Tasks</strong>
+        </h3>
+        <div class="btn-group pull-right">
+            <a href="@Url.Action("Index", "PveEstructuraExamen")" class="btn btn-default btn-xs"><i class="fa fa-arrow-left"></i></a>
+        </div>
+    </div>
+    <div class="panel-body">
+        <fieldset class="dhhBorder">
+            <legend class="dhhBorder fw-semibold">Search Criteria</legend>
+            @using (Html.BeginForm("frmSearchEstructuraPartePve"))
+            {
+                @Html.HiddenFor(m => m.XID_ESTRUCTURA_EXAMEN_PVE)
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label>Status</label>
+                            <div>
+                                <label class="radio-inline">
+                                    @Html.RadioButtonFor(m => m.FLG_ESTADO, true, new { @checked = "checked", id = "FLG_ESTADO_ACTIVO" }) Active
+                                </label>
+                                <label class="radio-inline">
+                                    @Html.RadioButtonFor(m => m.FLG_ESTADO, false, new { id = "FLG_ESTADO_INACTIVO" }) Include inactive
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fa fa-search"></i> Search
+                    </button>
+                    <button type="reset" class="btn btn-default">
+                        <i class="fa fa-refresh"></i> Refresh
+                    </button>
+                </div>
+            }
+        </fieldset>
+
+        <h3 class="d-flex justify-content-between">
+            <strong>@Html.DisplayFor(m => m.DESCRIPCION)</strong>
+            <span class="btn-group ml-2">
+                <button type="button" data-url="@Url.Action("EstructuraPartePve", new { XID_ESTRUCTURA_EXAMEN_PVE = Model.XID_ESTRUCTURA_EXAMEN_PVE })" class="btn btn-primary modalMTC" title="AGREGAR PARTE">
+                    <i class="fa fa-plus"></i>
+                </button>
+                <button type="button" data-url="@Url.Action("OrderEstructuraPartePve", new { XID_ESTRUCTURA_EXAMEN_PVE = Model.XID_ESTRUCTURA_EXAMEN_PVE })" class="btn btn-primary modalMTC" title="ORDENAR PARTES">
+                    <i class="fa fa-arrows"></i>
+                </button>
+            </span>
+        </h3>
+
+        <div id="partialEstructuraPartePve"></div>
+    </div>
+</div>
+

@@ -1,0 +1,93 @@
+﻿@model Entidades.T_GENM_DATOS_ROT_COLA_NO
+
+<div class="form-horizontal">
+    @Html.HiddenFor(model => model.XID_DATOS_ROT_COLA_NO, new { @class = "form-control", @disabled = "disabled" })
+    <fieldset>
+        <legend class="legenda2 fuente"><strong>Datos del Rotor Cola</strong></legend>
+
+        <div id="RotorColaToolbar">
+            <button type="button" id="addRotorCola" class="btn btn-primary addRotorCola"><i class="fa fa fa-plus"></i> Agregar Rotor Cola </button>
+        </div>
+        <p></p>
+        <div id="gridDataRC" class="table-responsive">
+            <table class='table table-striped table-bordered table-hover table-condensed fuente' id='tblRotorCola'>
+                <tr>
+                    <th colspan='4' style='text-align: center;'>ROTOR COLA</th>
+                    <th colspan='3' style='text-align: center;'>TSN</th>
+                    <th colspan='3' style='text-align: center;'>TSO</th>
+                    <th rowspan='2' style='text-align: center;'>Acciones</th>
+                </tr>
+                <tr>
+                    <th style='text-align: center;display:none;'>XID_ROTOR_COLA</th>
+                    <th style='text-align: center;'>Item</th>
+                    <th style='text-align: center;'>Número Serie</th>
+                    <th style='text-align: center;min-width: 200px;'>Fabricante</th>
+                    <th style='text-align: center;min-width: 200px;'>Modelo</th>
+                    <th style='text-align: center;'>Hora</th>
+                    <th style='text-align: center;'>Minuto</th>
+                    <th style='text-align: center;'>Ciclo</th>
+                    <th style='text-align: center;'>Hora</th>
+                    <th style='text-align: center;'>Minuto</th>
+                    <th style='text-align: center;'>Ciclo</th>
+                </tr>
+                @{
+                    var cont = 0;
+                }
+                
+                    @foreach (var objHelicoptero in Model.l_T_GENM_DATOS_ROT_COLA_NO)
+                    {
+                        cont = cont + 1;
+                        <tr class='recorrerfila' id='filaRC_@cont' identificador='@cont'>
+                            <td style='display:none;'>
+                                <input type='text' class='form-control' id='XID_DATOS_ROT_COLA_NO_@cont' name='XID_DATOS_ROT_COLA_NO_@cont' value='@objHelicoptero.XID_DATOS_ROT_COLA_NO' />
+                            </td>
+                            <td style='text-align: center;'>
+                                @cont
+                            </td>
+                            <td>
+                                <input type='text' class='form-control' id='NUMERO_SERIE_RC_@cont' name='NUMERO_SERIE_RC_@cont' value='@objHelicoptero.NUMERO_SERIE' />
+                            </td>
+                            <td>
+                                <input type='text' class='form-control' id='DESC_FABRICANTE_RC_@cont' name='DESC_FABRICANTE_RC_@cont' value='@objHelicoptero.DESC_FABRICANTE_RC' />
+                            </td>
+                            <td>
+                                <input type='text' class='form-control' id='DESC_MODELO_RC_@cont' name='DESC_MODELO_RC_@cont' value='@objHelicoptero.DESC_MODELO_RC' />
+                            </td>
+                            <td>
+                                <input type='text' class='form-control clshora' id='TSN_HORA_RC_@cont' name='TSN_HORA_RC_@cont' value='@objHelicoptero.TSN_HORA' />
+                            </td>
+                            <td>
+                                <input type='text' class='form-control clsminuto' id='TSN_MINUTO_RC_@cont' name='TSN_MINUTO_RC_@cont' value='@objHelicoptero.TSN_MINUTO' />
+                            </td>
+                            <td>
+                                <input type='text' class='form-control clsciclo' id='TSN_CICLO_RC_@cont' name='TSN_CICLO_RC_@cont' value='@objHelicoptero.TSN_CICLOS' />
+                            </td>
+                            <td>
+                                <input type='text' class='form-control clshora' id='TSO_HORA_RC_@cont' name='TSO_HORA_RC_@cont' value='@objHelicoptero.TSO_HORA' />
+                            </td>
+                            <td>
+                                <input type='text' class='form-control clsminuto' id='TSO_MINUTO_RC_@cont' name='TSO_MINUTO_RC_@cont' value='@objHelicoptero.TSO_MINUTO' />
+                            </td>
+                            <td>
+                                <input type='text' class='form-control clsciclo' id='TSO_CICLO_RC_@cont' name='TSO_CICLO_RC_@cont' value='@objHelicoptero.TSO_CICLOS' />
+                            </td>
+                            <td>
+                                <button type='button' id='btnEliminar' class='btn btn-default btn-xs' data-toggle='tooltip' data-placement='top' title='Eliminar Registro' onclick='eliminarfilaRC(@cont)'> <span class='glyphicon glyphicon-trash'></span></button>
+                            </td>
+                        </tr>
+                    }
+                
+            </table>
+        </div>
+        <br />
+        <div>
+            <div id="divErrorTabRotoCola" class="alert alert-warning alert-dismissible fuente" style="display: none">
+                <strong>No se puede grabar</strong>
+                <ul id="ulListaErrorTabRotoCola"></ul>
+            </div>
+        </div>
+
+
+    </fieldset>
+
+</div>

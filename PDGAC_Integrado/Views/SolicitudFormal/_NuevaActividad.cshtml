@@ -1,0 +1,138 @@
+﻿@using Entidades;
+@model Entidades.T_GENM_CERTIF_REUNIONES
+
+@Html.HiddenFor(model => model.ID_CERTIF_REUNINES, new { id = "ID_CERTIF_REUNINES" })
+@Html.HiddenFor(model => model.ID_USUARIO_REG)
+@Html.HiddenFor(model => model.ID_USUARIO_ACT)
+@Html.HiddenFor(model => model.FEC_ACT)
+@Html.HiddenFor(model => model.FEC_REG)
+@Html.HiddenFor(model => model.XID_CERTIF_REUNINES, new { id = "XID_CERTIF_REUNINES" })
+
+<script src="~/Content/Scripts/Base/SolicitudFormal/js_NuevaActividad.js"></script>
+
+<style>
+    .check-control {
+        width: 20px;
+        height: 20px;
+    }
+</style>
+
+<div class="modal-dialog">
+    <div class="modal-content">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="Prueba13">
+                <strong>
+                    <strong>
+                        @if (Model.XID_CERTIF_REUNINES.Trim().Equals(string.Empty))
+                        {<text>Registrar Actividad - Reunióno</text> }
+                    else
+                    { <text>Editar Actividad - Reunión</text>}
+                    </strong>
+                </strong>
+            </h4>
+        </div>
+
+        <div class="modal-body">
+            <form class="form-horizontal">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder"><strong>Datos del Documento:</strong></legend>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label class="control-label col-md-3 col-sm-4 asterisco">Expediente: </label>
+                                <div class="col-md-8 col-sm-6">
+                                    <div class="form-inline">
+                                        @Html.TextBoxFor(model => model.NUM_EXPEDIENTE, new { @class = "form-control input-md", style = "text-align:center; max-width:150px;", autocomplete = "off", data_valid = "num", @maxlength = "6" })
+                                        @Html.DropDownListFor(model => model.XID_ANO, new SelectList(ViewBag.ListaAnio, "XANO", "DESCRIPCION"), "", new { @id = "XID_ANO", @class = "form-control KendoCombo" })
+                                        <button class="btn btn-primary" type="button" id="btn_SearchExpediente"><span class="glyphicon glyphicon-search"></span></button>
+                                        <button class="btn btn-bitbucket" type="button" id="btn_Refresh"><span class="glyphicon glyphicon-edit"></span></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label class="control-label col-md-3 col-sm-4"></label>
+                                <div class="col-md-6 col-sm-6">
+                                    @Html.TextBoxFor(model => model.DOC_STD, new { @class = "form-control", @disabled = "disabled" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label class="control-label col-md-3 col-sm-4 asterisco">Origen: </label>
+                                <div class="col-md-6 col-sm-6">
+                                    @Html.TextBoxFor(model => model.DOC_NUM_ORIGEN_STD, new { @class = "form-control", @disabled = "disabled" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label class="control-label col-md-3 col-sm-4">Tipo:</label>
+                                <div class="col-md-6 col-sm-6">
+                                    @Html.TextBoxFor(model => model.DOC_SOLICITANTE_STD, new { @class = "form-control", @disabled = "disabled" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label class="control-label col-md-3 col-sm-4">Fecha :</label>
+                                <div class="col-md-8 col-sm-6">
+                                    @Html.TextBoxFor(model => model.FEC_INGRESO, new { @class = "form-control", @disabled = "disabled" })
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label class="control-label col-md-3 col-sm-4">Asunto:</label>
+                                <div class="col-md-8 col-sm-6">
+                                    @Html.TextAreaFor(model => model.ASUNTO_DOC_STD, new { @class = "form-control", @disabled = "disabled", rows = "5" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder"><strong>Datos Adicionales DGAC:</strong></legend>
+                    <div class="form-horizontal">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label class="control-label col-md-3 col-sm-4">Observacion:</label>
+                                <div class="col-md-9 col-sm-8">
+                                    @Html.TextAreaFor(model => model.OBS_REUNION, new { @class = "form-control", rows = "5" })
+                                </div>
+                            </div>
+                        </div>
+                        @if (!Model.XID_CERTIF_REUNINES.Equals(string.Empty))
+                        {
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3 col-sm-4">Activo?:</label>
+                                    <div class="col-md-9 col-sm-8">
+                                        @Html.CheckBoxFor(model => model.FLG_ESTADO, new { @class = "check-control" })
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </fieldset>
+            </form>
+
+            <div id="divErrorNuevaActividad" class="alert alert-warning alert-dismissible" style="display: none">
+                <strong>No se puede grabar</strong>
+                <ul id="ulListaErrorNuevaActividad"></ul>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                @if (!@Model.FLG_DESIGNADO)
+                {
+                    <button type="button" class="btn btn-primary btn-sm" id="btnRegistrarActividad">Guardar</button>
+                }
+                <button type="button" class="btn btn-default btn-sm" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>

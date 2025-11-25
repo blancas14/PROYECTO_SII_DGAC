@@ -1,0 +1,87 @@
+﻿@using Entidades
+@model T_GENM_HORA
+
+@functions {
+    string MostrarHora(int HORA, int MIN)
+    {
+        var Hora = HORA.ToString();
+        var Min = MIN.ToString().PadLeft(2, '0');
+
+        return (Hora + " : " + Min);
+    }
+
+    string CalcularHora(int HORA, int MIN)
+    {
+        if (MIN > 59)
+        {
+            HORA = HORA + Convert.ToInt32(MIN / 60);
+            MIN = MIN % 60;
+        }
+
+        return MostrarHora(HORA, MIN);
+    }
+}
+
+<table class="table table-bordered table-condensed table-hover table-striped">
+    <caption>RECORD ANUAL</caption>
+    <thead>
+        <tr style="background:#ddd">
+            <th>FUNCION</th>
+            <th>AÑO</th>
+            <th>HORAS</th>
+            <th>IFR</th>
+            <th>DIURNO</th>
+            <th>NOCTURNO</th>
+            <th>INSTRUCTOR</th>
+            <th>INTERNAC</th>
+            <th>ULT.VUELO</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.l_GENM_HORA_TOTALES_GENERALES)
+        {
+            <tr>
+                <td>@item.DESC_TIPO_TRIPULACION</td>
+                <td align="right"><a href="javascript:void(0)" onclick="editarHorasVueloAA('@item.ID_HORA')">@item.FEC_ULT_VUELO.ToString("yyyy")</a></td>
+                <td align="right">@MostrarHora(item.HORAH, item.HORAM)</td>
+                <td align="right">@MostrarHora(item.IFRH, item.IFRM)</td>
+                <td align="right">@MostrarHora(item.DIURH, item.DIURM)</td>
+                <td align="right">@MostrarHora(item.NOCTH, item.NOCTM)</td>
+                <td align="right">@MostrarHora(item.INSTRUH, item.INSTRUM)</td>
+                <td align="right">@MostrarHora(item.INTERH, item.INTERM)</td>
+                <td align="right">@item.FEC_ULT_VUELO.ToString("dd/MM/yyyy")</td>
+            </tr>
+            Model.T_HORAH += item.HORAH;
+            Model.T_HORAM += item.HORAM;
+            Model.T_DIURH += item.DIURH;
+            Model.T_DIURM += item.DIURM;
+            Model.T_NOCTH += item.NOCTH;
+            Model.T_NOCTM += item.NOCTM;
+            Model.T_IFRH += item.IFRH;
+            Model.T_IFRM += item.IFRM;
+            Model.T_INSTRUH += item.INSTRUH;
+            Model.T_INSTRUM += item.INSTRUM;
+            Model.T_INTERH += item.INTERH;
+            Model.T_INTERM += item.INTERM;
+        }
+        <tr class="pie">
+            <td>TOTAL</td>
+            <td></td>
+            <td align="right">@CalcularHora(Model.T_HORAH, Model.T_HORAM)</td>
+            <td align="right">@CalcularHora(Model.T_IFRH, Model.T_IFRM)</td>
+            <td align="right">@CalcularHora(Model.T_DIURH, Model.T_DIURM)</td>
+            <td align="right">@CalcularHora(Model.T_NOCTH, Model.T_NOCTM)</td>
+            <td align="right">@CalcularHora(Model.T_INSTRUH, Model.T_INSTRUM)</td>
+            <td align="right">@CalcularHora(Model.T_INTERH, Model.T_INTERM)</td>    
+            <td></td>
+        </tr>
+    </tbody>
+</table>
+
+<script>
+    function editarHorasVueloAA(ID_HORA) {
+        var url = "/HorasVuelo/EditarHorasVueloConvalidacion?ID_HORA=" + ID_HORA;
+
+        modalAjaxRequestGet2(url, "", "", "");
+    }
+</script>

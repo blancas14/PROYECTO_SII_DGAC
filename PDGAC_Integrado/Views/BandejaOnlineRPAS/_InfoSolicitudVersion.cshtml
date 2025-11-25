@@ -1,0 +1,200 @@
+﻿@using Entidades
+@model Entidades.T_GEND_SOLICITUD_RPAS
+
+<style>
+    .tdDato{
+        font-weight:600;
+    }
+</style>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="alert alert-secundary">
+            <div class="panel-body" style="padding-top:3px;padding-bottom:3px;">
+                <h4 class="title text-primary"><strong>FECHA DE LA SOLICITUD</strong> <small>(Registro y/o modificación)</small></h4>
+                <blockquote>
+                    <span class="fa fa-calendar-check-o fa-x"></span> @Model.FEC_REG.ToString("dd/MM/yyyy")<br />
+                    <span class="fa fa-clock-o fa-x"></span>&nbsp;&nbsp; @Model.FEC_REG.ToString("hh:mm:ss tt")
+                </blockquote>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+<ul class="nav nav-tabs">
+    <li role="presentation" class="active"><a href="#INFORME" role="tab" data-toggle="tab">1.- LISTA DE VERIFICACIÓN</a></li>
+    <li role="presentation"><a href="#OFICIO" role="tab" data-toggle="tab">2.- OFICIO</a></li>
+</ul>
+
+<div class="tab-content">
+    <div role="tabpanel" class="tab-pane active" id="INFORME">
+        <div class="row">
+            <div class="col-md-12">
+                
+                @if (Model.XID_SOLICITUD_RPAS.Equals(Model.XID_SOLICITUD_RPAS_FIN))
+                {
+                    if (Model.ID_INFORME_LISTA_EVA_RPAS == 0)
+                    {
+                        <div class="alert alert-info">
+                            <span class="fa fa-info-circle"></span> <strong>Importante</strong><br />
+
+                            <span>La solicitud actual no tiene asociado un lista de verificación</span>
+                        </div>
+                        <button class="btn btn-primary" id="btnEmitirLista">
+                            <span class="fa fa-check"></span> Generar Lista de Virificación
+                        </button>
+                    }
+                    else
+                    {
+                        @Html.Partial("_ListaVerificacion", Model)
+                        <p><br /></p>
+                        if (Model.o_INFORME_LISTA_EVA_RPAS.FLG_APROBADO_LISTA)
+                        {
+                            <div class="row" align="right">
+                                <div class="col-md-12">
+                                    <button class="btn modalMTC" id="BtnViewInforme" data-url="@Url.Action("VerInforme", "BandejaOnlineRPAS", new {XID_SOLICITUD_RPAS = @Model.XID_SOLICITUD_RPAS, XID_INFORME_LISTA_EVA_RPAS = @Model.o_INFORME_LISTA_EVA_RPAS.XID_INFORME_LISTA_EVA_RPAS})">
+                                        <span class="fa fa-search"></span> VER INFORME EMITIDO
+                                    </button>
+                                </div>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="row" align="right">
+                                <div class="col-md-12">
+                                    <button class="btn" id="btnSaveChangue">
+                                        <span class="fa fa-clock-o"></span> GUARDAR CAMBIOS
+                                    </button>
+                                    <button class="btn btn-primary modalMTC" data-url="@Url.Action("EmiteInforme", "BandejaOnlineRPAS", new {XID_SOLICITUD_RPAS = @Model.XID_SOLICITUD_RPAS, XID_INFORME_LISTA_EVA_RPAS = @Model.o_INFORME_LISTA_EVA_RPAS.XID_INFORME_LISTA_EVA_RPAS})">
+                                        <span class="fa fa-check"></span> GENERAR INFORME
+                                    </button>
+                                </div>
+                            </div>
+                        }
+
+                    }
+                }
+                else
+                {
+                    if (Model.ID_INFORME_LISTA_EVA_RPAS == 0)
+                    {
+                        <div class="alert alert-info">
+                            <span class="fa fa-info-circle"></span> <strong>Histórico</strong><br />
+
+                            <span>Esta versión no tiene asociado ninguna lista de verificación.</span>
+                        </div>
+                    }
+                    else
+                    {
+                        @Html.Partial("_ListaVerificacion", Model)
+                        <p><br /></p>
+                        if (Model.o_INFORME_LISTA_EVA_RPAS.FLG_APROBADO_LISTA)
+                        {
+                            <div class="row" align="right">
+                                <div class="col-md-12">
+                                    <button class="btn modalMTC" id="BtnViewInforme" data-url="@Url.Action("VerInforme", "BandejaOnlineRPAS", new {XID_SOLICITUD_RPAS = @Model.XID_SOLICITUD_RPAS, XID_INFORME_LISTA_EVA_RPAS = @Model.o_INFORME_LISTA_EVA_RPAS.XID_INFORME_LISTA_EVA_RPAS})">
+                                        <span class="fa fa-search"></span> VER INFORME EMITIDO
+                                    </button>
+                                </div>
+                            </div>
+                        }
+                    }
+                }
+                
+                
+            </div>
+        </div>
+    </div>
+    <div role="tabpanel" class="tab-pane" id="OFICIO">
+        <div class="row">
+            <div class="col-md-12">
+                    @if (Model.XID_SOLICITUD_RPAS.Equals(Model.XID_SOLICITUD_RPAS_FIN))
+                    {
+                        if (Model.ID_INFORME_LISTA_EVA_RPAS > 0 && Model.o_INFORME_LISTA_EVA_RPAS.FLG_APROBADO_LISTA)
+                        {
+                            if (Model.ID_OFICIO_EVA_RPAS > 0)
+                            {
+                                <div class="alert alert-success tdDato">
+                                    <span class="fa fa-check"></span> OFICIO GENERADO SATISFACTORIAMENTE
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <p>
+                                            <a class="btn btn-default" data-toggle="collapse" href="#collapseExample" role="button" aria-expanded="true" aria-controls="collapseExample">
+                                                <span class="fa fa-chevron-circle-down"></span> &nbsp; VER DETALLE
+                                            </a>
+                                            <button class="btn btn-primary modalMTC" data-url="@Url.Action("DownloadOficioRPAS", "BandejaOnlineRPAS", new { XID_OFICIO_EVA_RPAS = @Model.o_OFICIO_EVA_RPAS.XID_OFICIO_EVA_RPAS, XID_SOLICITUD_RPAS = @Model.XID_SOLICITUD_RPAS})">
+                                                <span class="fa fa-print"></span> IMPRIMIR OFICIO
+                                            </button>
+                                            @*IMPRIME TARJETA DE REGISTRO RPAS*@
+                                            <button class="btn btn-info modalMTC" data-url="@Url.Action("DownloadTarjetaRPAS", "BandejaOnlineRPAS", new { XID_OFICIO_EVA_RPAS = @Model.o_OFICIO_EVA_RPAS.XID_OFICIO_EVA_RPAS, XID_SOLICITUD_RPAS = @Model.XID_SOLICITUD_RPAS})">
+                                                <span class="fa fa-print"></span> Tarjeta Digital RPAS
+                                            </button>
+
+                                        </p>
+                                        <div class="panel panel-body collapse" id="collapseExample" aria-expanded="true" style="margin:0;">
+                                            <div class="form-group">
+                                                <div class="card card-body">
+                                                    <table class="table table-condensed table-bordered table-hover" style="width:100%;margin:0;">
+                                                        <tbody>
+                                                            <tr>
+                                                                <td align="right" style="width:50%;" class="tdDato">Oficio N°</td>
+                                                                <td style="width:50%;">@Model.o_OFICIO_EVA_RPAS.DESC_OFICIO - @Model.o_OFICIO_EVA_RPAS.DESC_ANIO - MTC/12.07</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td align="right" class="tdDato">RPAS</td>
+                                                                <td>@Model.o_OFICIO_EVA_RPAS.NRO_RPAS</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td align="right" class="tdDato">Director Responsable</td>
+                                                                <td>@Model.o_OFICIO_EVA_RPAS.NOM_COORDINADOR</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td align="right" class="tdDato">Usuario Responsable</td>
+                                                                <td>@Model.o_OFICIO_EVA_RPAS.NOM_RESPONSABLE</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td align="right" class="tdDato">F. Emisión</td>
+                                                                <td>@Model.o_OFICIO_EVA_RPAS.FEC_EMISION.ToString("dd/MM/yyyy HH:mm:ss")</td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                            
+                                        </div>
+                                    </div>
+                                </div>
+                           
+                                
+                            }
+                            else
+                            {
+                                <button class="btn modalMTC pull-right" data-url="@Url.Action("EmiteOficio", "BandejaOnlineRPAS", new {XID_SOLICITUD_RPAS = @Model.XID_SOLICITUD_RPAS, XID_INFORME_LISTA_EVA_RPAS = @Model.o_INFORME_LISTA_EVA_RPAS.XID_INFORME_LISTA_EVA_RPAS})">
+                                    <span class="fa fa-check"></span> GENERAR OFICIO
+                                </button>
+                            }
+
+                        }
+                        else
+                        {
+                           <div class="alert alert-info">
+                               <span class="fa fa-info-circle"></span> <strong>Importante</strong><br />
+                               <span>La solicitud actual no tiene asociado un oficio.</span>
+                           </div>
+                        }
+
+                    }
+                    else
+                    {
+                        <div class="alert alert-info">
+                            <span class="fa fa-info-circle"></span> <strong>Importante</strong><br />
+                            <span>La solicitud actual no tiene asociado un oficio.</span>
+                        </div>
+                    }
+            </div>
+        </div>
+    </div>
+</div>

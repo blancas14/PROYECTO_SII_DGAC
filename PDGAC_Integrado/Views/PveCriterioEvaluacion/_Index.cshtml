@@ -1,0 +1,80 @@
+﻿@model IEnumerable<Entidades.T_MAE_CRITERIO_EVALUACION_PVE>
+@{
+    var l_Mae_Dim_Evaluacion_Pve = (IEnumerable<Entidades.T_MAE_DIM_EVALUACION_PVE>)ViewBag.SelDimEvaluacionPve;
+}
+
+<div class="table-responsive">
+    <table class="table table-bordered table-rating">
+        <thead>
+            <tr>
+                @foreach (var o_Mae_Dim_Evaluacion_Pve in l_Mae_Dim_Evaluacion_Pve)
+                {
+                    <th>
+                        <div class="d-flex justify-content-between">
+                            <span>@o_Mae_Dim_Evaluacion_Pve.DESCRIPCION</span>
+                            <div class="text-right">
+                                <button type="button" data-url="@Url.Action("CriterioEvaluacionPve", new { XID_DIM_EVALUACION_PVE = o_Mae_Dim_Evaluacion_Pve.XID_DIM_EVALUACION_PVE })" class="btn btn-link btn-xs modalMTC" title="AGREGAR CRITERIO"><i class="fa fa-plus text-white"></i></button>
+                                <button type="button" data-url="@Url.Action("OrderCriterioEvaluacionPve", new { XID_DIM_EVALUACION_PVE = o_Mae_Dim_Evaluacion_Pve.XID_DIM_EVALUACION_PVE })" class="btn btn-link btn-xs modalMTC" title="ORDENAR CRITERIO"><i class="fa fa-arrows-alt text-white"></i></button>
+                            </div>
+                        </div>
+                    </th>
+                }
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Any())
+            {
+                <tr>
+                    @foreach (var o_Mae_Dim_Evaluacion_Pve in l_Mae_Dim_Evaluacion_Pve)
+                    {
+                        <td>
+                            @foreach (var o_Mae_Criterio_Evaluacion_Pve in Model.Where(o => o.XID_DIM_EVALUACION_PVE == o_Mae_Dim_Evaluacion_Pve.XID_DIM_EVALUACION_PVE))
+                            {
+                                switch ((UtilFactoria.EnumControlFormularioPve)o_Mae_Criterio_Evaluacion_Pve.ID_CONTROL_FORMULARIO_PVE)
+                                {
+                                    case UtilFactoria.EnumControlFormularioPve.Checkbox:
+                                        <label class="d-block">
+                                            <span data-url="@Url.Action("CriterioEvaluacionPve", new { XID_CRITERIO_EVALUACION_PVE = o_Mae_Criterio_Evaluacion_Pve.XID_CRITERIO_EVALUACION_PVE })" class="text-primary modalMTC" role="button">@o_Mae_Criterio_Evaluacion_Pve.NOMBRE_CRITERIO</span> <input type="checkbox" disabled>
+                                        </label>
+                                        <p>@o_Mae_Criterio_Evaluacion_Pve.DESCRIPCION</p>
+                                        break;
+                                    case UtilFactoria.EnumControlFormularioPve.Choice:
+                                        <label>
+                                            <span data-url="@Url.Action("CriterioEvaluacionPve", new { XID_CRITERIO_EVALUACION_PVE = o_Mae_Criterio_Evaluacion_Pve.XID_CRITERIO_EVALUACION_PVE })" class="text-primary modalMTC" role="button">@o_Mae_Criterio_Evaluacion_Pve.NOMBRE_CRITERIO</span>
+                                        </label>
+                                        <p>@o_Mae_Criterio_Evaluacion_Pve.DESCRIPCION</p>
+                                        <select class="form-control mb-1">
+                                            <option>Select</option>
+                                            @foreach (var o_Gend_Opcion_Criterio_Eval in o_Mae_Criterio_Evaluacion_Pve.List_Opcion_Criterio_Eval)
+                                            {
+                                                <option>@o_Gend_Opcion_Criterio_Eval.DESCRIPCION</option>
+                                            }
+                                        </select>
+                                        break;
+                                    case UtilFactoria.EnumControlFormularioPve.Range:
+                                        <h5><strong data-url="@Url.Action("CriterioEvaluacionPve", new { XID_CRITERIO_EVALUACION_PVE = o_Mae_Criterio_Evaluacion_Pve.XID_CRITERIO_EVALUACION_PVE })" class="text-primary modalMTC" role="button">@o_Mae_Criterio_Evaluacion_Pve.NOMBRE_CRITERIO</strong></h5>
+                                        <p>@o_Mae_Criterio_Evaluacion_Pve.DESCRIPCION</p>
+                                        foreach (var o_Gend_Opcion_Criterio_Eval in o_Mae_Criterio_Evaluacion_Pve.List_Opcion_Criterio_Eval)
+                                        {
+                                            <div class="radio">
+                                                <label>
+                                                    <input type="radio" name="inlineRadioOptions"> @o_Gend_Opcion_Criterio_Eval.DESCRIPCION
+                                                </label>
+                                            </div>
+                                        }
+                                        break;
+                                    default:
+                                        break;
+                                }
+                                if (o_Mae_Criterio_Evaluacion_Pve.FLG_COMENTARIO)
+                                {
+                                    <textarea class="form-control" rows="3" readonly></textarea>
+                                }
+                            }
+                        </td>
+                    }
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

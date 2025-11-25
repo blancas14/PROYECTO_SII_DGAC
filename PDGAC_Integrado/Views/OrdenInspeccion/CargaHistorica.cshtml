@@ -1,0 +1,188 @@
+﻿@{
+    ViewBag.Title = "CargaHistorica";
+}
+@model Entidades.T_GENM_ARCHIVO
+
+<link href="~/Content/EstiloLicencia.css" rel="stylesheet" />
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content" id="modalCargarOI">
+
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="Prueba13">
+                <strong>
+                    Carga de archivo : Órdenes Inspección
+                </strong>
+            </h4>
+        </div>
+         
+        <div class="panel-body">
+
+            <div class="form-horizontal no-print">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder">Carga de archivo</legend>
+
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="form-group">
+                                <label for="" class="col-sm-4 control-label">Archivo</label>
+                                <div class="col-sm-8"> 
+                                    <button id="btnFile" type="button" class="btn btn-default">Seleccionar archivo...</button>
+                                    <button id="btnUpload" type="button" class="btn" disabled><span class="fa fa-upload"></span> Subir archivo</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div> 
+                    <div class="hidden">
+                        @using (Html.BeginForm(null, null, FormMethod.Post, new { id = "formUploadArchivo", enctype = "multipart/form-data" }))
+                        {
+                            @Html.TextBoxFor(model => model.DocumentoAdjunto, new { type = "file", id = "fileArchivo", accept = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" })
+                        }
+                    </div>
+                </fieldset>
+            </div>
+
+            <br />
+            <div>
+                <div id="divErrorOrdenInspeccion" class="alert alert-warning alert-dismissible fuente" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaError"></ul>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+
+
+            $(document).ready(function () {
+
+
+                $("#fileArchivo").change(function (e) {
+                    var input = document.getElementById('fileArchivo');
+                    var cnt = input.files.length;
+                    switch (cnt) {
+                        case 0:
+                            $("#btnFile").text("Seleccionar archivo...");
+                            $("#btnUpload").prop("disabled", true);
+                            break;
+                        case 1:
+                            $("#btnFile").text(truncateString(input.files.item(0).name, 40));
+                            $("#btnUpload").prop("disabled", false);
+                            break;
+                        default:
+                            $("#btnFile").text(cnt + " archivos seleccionados");
+                            $("#btnUpload").prop("disabled", false);
+                            break;
+                    }
+                });
+
+                $("#btnFile").click(function (e) {
+                    $("#fileArchivo").trigger("click");
+                });
+
+                $("#btnUpload").click(function (e) {
+                    $("#formUploadArchivo").trigger("submit");
+                });
+
+                $("#fileArchivo").change(function (e) {
+                    var input = document.getElementById('fileArchivo');
+                    var cnt = input.files.length;
+                    switch (cnt) {
+                        case 0:
+                            $("#btnFile").text("Seleccionar archivo...");
+                            $("#btnUpload").prop("disabled", true);
+                            break;
+                        case 1:
+                            $("#btnFile").text(truncateString(input.files.item(0).name, 40));
+                            $("#btnUpload").prop("disabled", false);
+                            break;
+                        default:
+                            $("#btnFile").text(cnt + " archivos seleccionados");
+                            $("#btnUpload").prop("disabled", false);
+                            break;
+                    }
+                });
+
+                $("#formUploadArchivo").submit(function (e) {
+
+                    e.preventDefault();
+                    var files = document.getElementById('fileArchivo').files;
+                    $.each(files, function (key, value) {
+                        var data = new FormData();
+                        data.append("DocumentoAdjunto", value);
+                        $.ajax({
+                            url: '@Url.Action("UploadExcel")',
+                            data: data,
+                            method: 'POST',
+                            processData: false,
+                            contentType: false,
+                            beforeSend: function () {
+                                bloquoteObject();
+                            },
+                            success: function (data) {
+                                if (!data.rpta) {
+                                    //alert("Error");
+                                    $("#btnFile").text("Seleccionar archivo...");
+                                    $("#btnUpload").prop("disabled", true);
+                                    $("#formUploadArchivo").trigger("reset");
+                                    errorAddModelo("divErrorOrdenInspeccion", "ulListaError", data.errores);
+                                } else {
+                                    $("#contenedor").modal('hide');
+                                    bootbox.alert("Se cargo con éxito la información");
+                                    CargarGridOrdenInspeccion();
+                                }
+                                desbloqObject();
+                            }
+                        });
+                    });
+                });
+                /*
+                $("#btnProcesar").click(function (event) {
+                    event.preventDefault(); // Evita el envío normal del formulario
+
+                    let formData = new FormData();
+                    let fileInput = $("#file")[0].files[0];
+
+                    if (!fileInput) {
+                        bootbox.alert("Por favor, seleccione un archivo antes de procesar.");
+                        return;
+                    }
+
+                    formData.append("file", fileInput);
+
+                    $.ajax({
+                        url: "/OrdenInspeccion/UploadExcel", // URL del controlador
+                        type: "POST",
+                        data: formData,
+                        processData: false,
+                        contentType: false,
+                        beforeSend: function () {
+                            $("#btnProcesar").prop("disabled", true);
+                            bloquoteObject();
+                        },
+                        success: function (data) {
+                            if (!data.rpta) {
+                                console.log(data.errores);
+                                errorAddModelo("divErrorOrdenInspeccion", "ulListaError", data.errores);
+                            } else {
+                                $("#contenedor").modal('hide');
+                                bootbox.alert("Se cargo con éxito la información");
+                            }
+                            $("#btnProcesar").prop("disabled", false);
+                            desbloqObject();
+                        }
+                    }).fail(function (jqxhr, textStatus, error) {
+                        $("#btnProcesar").prop("disabled", false);
+                        var err = textStatus + ', ' + error;
+                        desbloqObject();
+                        return false;
+                    });
+                });
+                */
+            });
+
+</script>

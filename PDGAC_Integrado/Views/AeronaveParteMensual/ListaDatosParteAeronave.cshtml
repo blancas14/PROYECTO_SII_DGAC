@@ -1,0 +1,123 @@
+﻿@using PDGAC_Integrado.Helper
+@model Entidades.T_GENM_AERONAVE_PA
+
+<script src="~/Content/Scripts/Base/AeronaveParteMensual/js_ListaDatosParteAeronave.js"></script>
+
+@Html.HiddenFor(model => model.XAERONAVE_PA, new { @id = "XAERONAVE_PA_HISTORICO" })
+@Html.HiddenFor(model => model.XCONTREGISTRO)
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="Prueba3">
+                <strong>Datos de Parte Mensual de la Aeronave</strong>
+            </h4>
+        </div>
+        <div class="modal-body">
+            <fieldset class="dhhBorder">
+                <legend class="dhhBorder">
+                    <strong>
+                        Criterios de Búsqueda
+                    </strong>
+                </legend>
+                <div class="row">
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+                            <div class="col-sm-5 col-md-5">
+                                <div class="form-group">
+                                    <label class="col-md-4 control-label small" for="AERMATRICULA">Nº Matrícula:</label>                                    
+                                    <div class="col-md-8">
+                                        @Html.DisplayFor(model => model.MATRICULA, new { @class = "control-label small" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-5 col-md-5">
+                                <div class="form-group">
+                                    <label class="col-md-4 control-label small" for="AERRAZON">Razón Social:</label>                                      
+                                    <div class="col-md-8">
+                                        @Html.DisplayFor(model => model.XRAZONSOCIAL, new { @class = "control-label small" })
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button type="button"
+                                    class="btn btn-default btn-sm"
+                                    name="btnBuscarParteAeronave" id="btnBuscarParteAeronave">
+                                <span class="glyphicon glyphicon-search"></span>&nbsp;Buscar
+                            </button> &nbsp;&nbsp;
+                            <button id="btnLimpiarParteAeronave" type="button" class="btn btn-default btn-sm">Limpiar</button>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+                            <div class="col-sm-5 col-md-5">
+                                <div class="form-group">
+                                    <label class="col-md-4 control-label small" for="AERSITUACION">Situación:</label>     
+                                    <div class="col-md-8">
+                                        @Html.DropDownListFor(model => model.XTIPO_SITUACION, new SelectList(ViewBag.ListaSituacion, "XSITUACION_AERONAVE_PA", "DESCRIPCION"), "[SELECCIONE]", new { @id = "XTIPO_SITU", @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-5 col-md-5">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label small" for="AERMES">Mes y Año:</label>
+                                    <div class="col-xs-6">
+                                        @Html.DropDownList("txtMesParteAeronave", new SelectList(ViewBag.ListaMes, "XMES", "XDESMES"), "[SELECCIONE MES]", new { @class = "form-control" })
+                                    </div>
+                                    <div class="col-xs-2">
+                                        @Html.DropDownList("txtAnioParteAeronave", new SelectList(ViewBag.ListaAno, "XANO", "XDESANO"), "[SELECCIONE AÑO]", new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+
+                            
+                        </div>
+                    </div>
+
+
+
+                </div>
+
+            </fieldset>
+
+            <div class="row">
+                <div class="col-md-12">
+                    <button type="button" id="NuevoParqueAeronave" class="btn btn-primary btn-sm "
+                            data-url="@Url.Action("DatosParteAeronave", "AeronaveParteMensual", new { })"
+                            data-div="divModalNewParteAerRegistro" data-contenedor="contenedorModalParteAerRegistro">
+                        Registrar Parte Mensual de la Aeronave
+                    </button>
+
+                    <button type="button" id="ModifyParqueAeronave" class="btn btn-primary btn-sm "
+                            data-url="@Url.Action("DatosParteAeronave", "AeronaveParteMensual", new { })"
+                            data-div="divModalNewParteAerRegistro" data-contenedor="contenedorModalParteAerRegistro">
+                        Visualizar Parte Mensual de la Aeronave
+                    </button>
+
+                    <br />
+                    <div id="gridHistoricoParteMensualAeronave">
+                    </div>
+
+
+
+                </div>
+
+
+            </div>
+
+                
+        </div>
+
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button type="button" class="btn btn-default btn-sm" data-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="contenedorModalParteAerRegistro" class='modal fade in contenedor'>
+    <div id="divModalNewParteAerRegistro" class='seccionModal'>
+    </div>
+</div>

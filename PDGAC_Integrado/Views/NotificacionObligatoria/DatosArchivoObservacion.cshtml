@@ -1,0 +1,113 @@
+﻿@model Entidades.T_GENM_SUCESO_NO
+
+<div class="panel panel-info boxes">
+    <div class="panel-heading">
+        <b><i class="fa fa-file-pdf-o"></i> Adjuntar Archivos y Datos Adicionales</b>
+    </div>
+    <div class="panel-body">
+        <div class="form-horizontal fuente">
+
+            <div class="col-sm-6 col-md-6" style="overflow:auto;">
+                <fieldset>
+                    <legend class="legenda2 fuente"><i class="fa fa-file-code-o"></i> <strong>Adjuntar Archivos</strong></legend>
+
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <i class="fa fa-file-code-o"></i> <label class="control-label">Archivos (*.PDF, *TXT, *PPT, *XLS, *DOC, *JPEG, *PNG – Tamaño hasta 5 MB)</label>
+                            @Html.TextBoxFor(model => model.file_archivo, new { type = "file", multiple = "multiple" })
+                            <span class="help-block">Mantenga pulsado el botón Ctrl para seleccionar hasta 5 archivos.</span>
+                        </div>
+                    </div>
+                    @if (Model.l_T_GEND_ARCHIVO_SSP.Count() > 0)
+                    {
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div class="form-group">
+                                    <div class="col-sm-12">
+                                        <p><strong>Archivos Subidos:</strong></p>
+                                        <ul>
+                                            @foreach (var item in Model.l_T_GEND_ARCHIVO_SSP)
+                                            {
+                                                <li>
+                                                    <a href="javascript:void(0)" onclick="descargarArchivo('@item.ID_ARCHIVO_SSP')">
+                                                        <i class="fa fa-download"></i>
+                                                        @item.DESCRIPCION
+                                                    </a>
+                                                </li>
+                                            }
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+
+                </fieldset>
+
+            </div>
+
+            <div class="col-sm-6 col-md-6">
+                <fieldset>
+                    <legend class="legenda2 fuente"><i class="fa fa-clone"></i> <strong>Datos Adicionales</strong></legend>
+                    <div class="row">
+                        @Html.HiddenFor(model => model.o_T_GENM_NOTIFICADOR_NO.ID_TIPO_DOCU_NOTIFICADOR_NO, new { @class = "form-control fuente", @id = "ID_TIPO_DOCU_NOTIFICADOR_NO", @disabled = "disabled" })
+                        @Html.HiddenFor(model => model.o_T_GENM_NOTIFICADOR_NO.NUMERO_DNI_NOTIFICADOR_NO, new { @class = "form-control fuente", @id = "NUMERO_DNI_NOTIFICADOR_NO", @disabled = "disabled" })
+                        @Html.HiddenFor(model => model.o_T_GENM_NOTIFICADOR_NO.NRO_LIC_NOT, new { @class = "form-control fuente", @id = "NRO_LIC_NOT", @disabled = "disabled" })
+                        @Html.HiddenFor(model => model.o_T_GENM_NOTIFICADOR_NO.DESC_TIPO_LIC_NOT, new { @class = "form-control fuente", @id = "DESC_TIPO_LIC_NOT", @disabled = "disabled" })
+                        @Html.HiddenFor(model => model.o_T_GENM_NOTIFICADOR_NO.NOMBRE_NOTIFICADOR_NO, new { @class = "form-control fuente", @id = "NOMBRE_NOTIFICADOR_NO", @disabled = "disabled" })
+                        @Html.HiddenFor(model => model.o_T_GENM_NOTIFICADOR_NO.APELLIDO_PATERNO_NOTIFICADOR_NO, new { @class = "form-control fuente", @id = "APELLIDO_PATERNO_NOTIFICADOR_NO", @disabled = "disabled" })
+                        @Html.HiddenFor(model => model.o_T_GENM_NOTIFICADOR_NO.APELLIDO_MATERNO_NOTIFICADOR_NO, new { @class = "form-control fuente", @id = "APELLIDO_MATERNO_NOTIFICADOR_NO", @disabled = "disabled" })
+
+                        <div class="col-sm-12">
+                            <div class="form-group">
+                                <div class="col-sm-12">
+                                    <label class="control-label fuente">Información adicional</label>
+                                    @Html.TextAreaFor(model => model.OBS_ADICIONAL, new { @class = "form-control fuente", @style = "width:100%; text-transform: none;", @maxlength = "4000", @rows = "2", @placeholder = "Ingrese una observación adicional de ser el caso", @autocomplete = "off" })
+                                    @*<span id="charsObSuceso"></span>*@
+                                </div>
+                            </div>
+                        </div>
+                        @if (Model.FLG_SUCESO_NO)
+                        {
+
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <div class="col-sm-12">
+                                        <label class="control-label fuente">Usuario que registro</label>
+                                        <p class="form-control-static fuente">
+                                            @Model.NOMBRE_NOTIFICADOR
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <div class="col-sm-12">
+                                        <label class="control-label fuente">Fecha de registro</label>
+                                        <p class="form-control-static fuente">
+                                            @Model.FECHA_REGISTRO
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                        }
+                    </div>
+                </fieldset>
+            </div>
+
+
+            <p></p>
+            <div class="row">
+                <div class="col-sm-12 col-md-12">
+                    <div id="divErrorArchivo" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaErrorArchivo"></ul>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+</div>

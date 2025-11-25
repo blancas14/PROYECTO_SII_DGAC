@@ -1,0 +1,75 @@
+﻿@model Entidades.T_GENM_RESERVA_EXAMEN_PVE
+
+<script src="~/Content/Scripts/Base/PveReservaExamTeoricoRPAS/js_ReservaExamTeoricoRPASPve.js" type="text/javascript"></script>
+
+@using (Html.BeginForm("frmSaveReservaExamTeoricoRPASPve"))
+{
+
+    @Html.HiddenFor(m => m.XID_USUARIO_PVE)
+    @Html.HiddenFor(m => m.XID_TURNO_EXAMEN_PVE)
+    @Html.HiddenFor(m => m.XFECHA_EVALUACION)
+
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header-primary" style="cursor:pointer;">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                <h4 class="modal-title">
+                    <strong>Agregar Reserva</strong>
+                </h4>
+            </div>
+            <div class="modal-body">
+                <div class="alert alert-info mb-3 text-justify" role="alert">
+                    <strong>Aviso:</strong> Este mantenimiento está destinado solo para casos excepcionales, ya que la ruta regular es a través de la <b>Mesa de Partes Virtual</b>. Recuerde que, como administrador, puede registrar evaluaciones sin restricciones de capacidad ni penalidad.
+                </div>
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder"><strong>Datos Generales</strong></legend>
+                    <div class="form-horizontal">
+                        <div class="form-group">
+                            <label for="NOMBRE_COMPLETO" class="col-md-3 control-label asterisco">Postulante</label>
+                            <div class="col-md-9">
+                                @Html.TextBoxFor(m => m.NOMBRE_COMPLETO, new { @class = "form-control", placeholder = "POSTULANTE", maxlength = "200", data_ref = "XID_USUARIO_PVE" })
+                                <p class="help-block">Escriba parte del apellido paterno del postulante.</p>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="XID_EVALUACION_PVE" class="col-md-3 control-label asterisco">Evaluación</label>
+                            <div class="col-md-9">
+                                @Html.DropDownListFor(m => m.XID_EVALUACION_PVE, new SelectList(ViewBag.SelEvaluacionPve, "XID_EVALUACION_PVE", "DESCRIPCION"), "", new { @class = "form-control", placeholder = "-- SELECCIONE --" })
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="XID_PERSONA_JURIDICA" class="col-md-3 control-label">Escuela</label>
+                            <div class="col-md-9">
+                                @Html.DropDownListFor(m => m.XID_PERSONA_JURIDICA, new SelectList(ViewBag.SelPersonaJuridica, "XPERSONAJURIDICA", "RAZON_SOCIAL"), "", new { @class = "form-control", placeholder = "-- SELECCIONE --" })
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset class="dhhBorder" id="sectionCalendario" style="display: none">
+                    <legend class="dhhBorder"><strong>Calendario</strong></legend>
+                    <p>Seleccione una fecha para mostrar los turnos disponibles.</p>
+                    <div class="row">
+                        <div class="col-md-9">
+                            <div id="calendarReservaExamTeoricoRPASPve"></div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <div id="listViewTurnoExamTeoricoRPASPve" class="list-group" data-ref="XID_TURNO_EXAMEN_PVE"></div>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaError"></ul>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="submit" class="btn btn-primary">Guardar</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+}

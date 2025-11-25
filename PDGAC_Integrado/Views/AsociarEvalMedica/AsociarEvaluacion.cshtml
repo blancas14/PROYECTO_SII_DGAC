@@ -1,0 +1,66 @@
+﻿@using Entidades
+@model T_GENM_RES_EVAL_EXAMEN
+
+<style>
+    .k-combobox {
+        width: 100%;
+    }
+</style>
+<script src="~/Content/Scripts/Base/AsociarEvalMedica/js_AsociarEvalMedica.js"></script>
+
+@Html.HiddenFor(model => model.XNUMERO_DOCUMENTO, new { id = "XNUMERO_DOCUMENTO" })
+@Html.HiddenFor(model => model.XID_TIPO_LICENCIA, new { id = "XID_TIPO_LICENCIA" })
+@Html.HiddenFor(model => model.XID_LICENCIA, new { id = "XID_LICENCIA" })
+
+<div class="modal-dialog modal-iv">
+    <div class="modal-content">
+        <div class="modal-header modal-header-primary">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title">Asociar Evaluacion Medica a una Licencia</h4>
+        </div>
+        <div class="modal-body">
+            <form class="form-horizontal">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder">Asociar Evaluación Medica</legend>
+                    <div class="col-sm-12 col-md-12">
+                        <div class="col-sm-6 col-md-6">
+                            <div class="form-group">
+                                <label for="inputEmail3" class="col-sm-3 control-label">Licencia</label>
+                                <div class="col-sm-9">
+                                    <p class="form-control-static">@ViewData["XDESTIPLICENCIA"]</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-md-6">
+                            <div class="form-group">
+                                <label for="inputEmail3" class="col-sm-5 control-label">Tipo Trámite</label>
+                                <div class="col-sm-7">
+                                    @Html.DropDownListFor(model => model.XID_TIPO_TRAMITE, new SelectList(ViewBag.ListaTipoTramite, "XID_TRAMITE_EVALUACION", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control", @id = "XID_TIPO_TRAMITE" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+            </form>
+            <input type="text" id="txtSinAsociar" value="@ViewData["XSINASOCIADO"]" />
+            <div id="gridAsociaEvalMedica"></div>
+            <br>
+            <div id="reporteAsociaEvalMedica" style="width: 100%; height: 420px; ">
+            </div> 
+            <br>  
+            <div class="col-sm-12 col-md-12">
+                <div id="divErrorAsociarEvalMed" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaErrorAsociarEvalMed"></ul>
+                </div>
+            </div>        
+        </div>
+        
+        <div class="modal-footer">
+            <div class="btn-group">                                
+                <button type="button" class="btn btn-primary btn-md" id="btnRegistrarAsociarEvalMed">Guardar</button>
+                <button type="button" class="btn btn-default btn-md" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>

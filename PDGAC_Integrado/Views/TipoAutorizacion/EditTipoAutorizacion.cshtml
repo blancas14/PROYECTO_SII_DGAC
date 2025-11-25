@@ -1,0 +1,123 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades
+@model T_MAE_TIPO_AUTORIZACION
+
+<div class="modal-dialog modal-md">
+    <div class="modal-content">
+        <div class="modal-header modal-header-primary" style="cursor: pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title">Editar Tipo Autorizacion</h4>
+        </div>
+
+        <div class="modal-body">
+            @using (Html.BeginForm("edit_tipo"))
+            {
+                @Html.HiddenFor(model => model.ID_TIPO_AUTORIZACION)
+
+                <div class="form-horizontal">
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder">Datos Generales</legend>
+
+                        <div class="row col-md-12">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.DESCRIPCION, new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    @Html.TextBoxFor(model => model.DESCRIPCION, new { @class = "form-control", placeholder = "Tipo Autorizacion" })
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.FLG_AUTORIZACION_ORIGEN, new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    @Html.CheckBoxFor(model => model.FLG_AUTORIZACION_ORIGEN, new { disabled = "disabled" })
+                                </div>
+                            </div>
+
+                            @if (!Model.FLG_AUTORIZACION_ORIGEN)
+                            {
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.ID_AUTORIZACION_ORIGEN, new { @class = "control-label col-md-4" })
+                                    <div class="col-md-8">
+                                        @Html.DropDownListFor(model => model.ID_AUTORIZACION_ORIGEN, new SelectList(Model.T_MAE_TIPO_AUTORIZACIONES, "ID_TIPO_AUTORIZACION", "DESCRIPCION"), "-- Tipo Autorizacion --", new { @class = "form-control" })
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.XTIPO_ACTIVIDAD, new { @class = "control-label col-md-4" })
+                                    <div class="col-md-8">
+                                        @Html.ListBoxFor(model => model.T_MAE_TIPO_ACTIVIDAD, new MultiSelectList(ViewBag.listaTipoActividad, "XID_TIPO_ACTIVIDAD_AUTORIZAC", "DESCRIPCION"), new { @class = "form-control input-sm", @data_width = "100%", @multiple = "multiple" })
+                                    </div>
+                                </div>
+
+                            }
+                            else
+                            {
+                                @Html.HiddenFor(model => model.ID_AUTORIZACION_ORIGEN)
+                            }
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.FLG_ESTADO, new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    @Html.CheckBoxFor(model => model.FLG_ESTADO)
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            }
+            <div class="row form-horizontal">
+                <div class="col-md-12">
+                    <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaError"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button type="submit" class="btn btn-primary btn-md" onclick="SaveTipoAutorizacion('#edit_tipo')">Aceptar</button>
+                <button type="button" class="btn btn-default btn-md" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(function () {
+
+        if (!$("#FLG_AUTORIZACION_ORIGEN").is(":checked")) {
+            $("#T_MAE_TIPO_ACTIVIDAD").css({ "width": "100%", "height": "auto" }).kendoMultiSelect({
+                dataTextField: "DESCRIPCION",
+                dataValueField: "XID_TIPO_ACTIVIDAD_AUTORIZAC"
+            });
+
+            DatosMultiselect();
+        }        
+    });
+
+    function DatosMultiselect() {
+
+        $.ajax({
+            datatype: 'json',
+            url: '/TipoAutorizacion/DatosMultiselec',
+            type: 'POST',
+            contentType: "application/json",
+            data: JSON.stringify({ Id_Autorizacion: $("#ID_TIPO_AUTORIZACION").val() }),
+            beforeSend: function () {
+                bloquoteObject();
+            },
+            success: function (data) {
+                if (!data.rpta) {
+                    errorAddModelo("divErrorTipoLicencia", "ulListaErrorTipoLicencia", data.errores);
+                } else {
+                    $("#T_MAE_TIPO_ACTIVIDAD").data("kendoMultiSelect").value(data.varDatoActividad.split(","));
+                }
+                desbloqObject();
+            }
+        }).fail(function (jqxhr, textStatus, error) {
+            var err = textStatus + ', ' + error;
+            desbloqObject();
+        });
+    }
+</script>

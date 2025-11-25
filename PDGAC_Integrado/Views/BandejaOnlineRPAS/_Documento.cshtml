@@ -1,0 +1,51 @@
+﻿@using Entidades;
+@model Entidades.T_GEND_SOLICITUD_RPAS
+
+<div class="modal-dialog">
+    <div class="modal-content">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="Prueba13">
+                <strong>
+                    <span class="fa fa-file-archive-o"></span><text> Documentación</text>
+                </strong>
+            </h4>
+        </div>
+
+        <div class="modal-body">
+            <fieldset class="dhhBorder">
+                <legend class="dhhBorder">Tipo de documento Asociado</legend>
+                <div class="row">
+                    @foreach (var Documentacion in Model.L_Documentacion)
+                    {
+                        <div class="col-md-12">
+                            <div class="panel-body">
+                                <span class="text-success fa fa-check-square"></span> <span>@Documentacion.DESCRIPCION</span>
+                                <button title="Documentos" class="btn dropdown-toggle pull-right" type="button" id="@Documentacion.XID_DOCUMENTACION" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true">
+                                    <span class="fa fa-paperclip"></span>&nbsp;<span class=""> Adjunto</span>
+                                    <span class="caret"></span>
+                                </button>
+                                <ul class="dropdown-menu dropdown-menu-right" aria-labelledby="@Documentacion.XID_DOCUMENTACION">
+                                    @foreach (var item in @Documentacion.l_GEND_DOCUMENTACION_RPAS)
+                                    {
+                                        <li><a target="_blank" href="@Url.Action("DownloadDoc", "BandejaOnlineRPAS", new { DESC_FILE = @item.DESC_FILE })" id="btnAprobar"><span class="fa fa-download"></span> @item.NOM_FILE</a></li>
+                                    }
+                                </ul>
+                            </div>
+
+                        </div>
+                    }
+
+                </div>
+            </fieldset>
+            
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button type="button" class="btn btn-default" data-dismiss="modal">
+                    <span class="fa fa-close"></span> Cerrar
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

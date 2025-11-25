@@ -1,0 +1,173 @@
+﻿@using Entidades;
+@model Entidades.BEPrevalidacionPV
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<script src="~/Content/Scripts/Base/PrevalidacionPV/js_Index.js"></script>
+@Html.HiddenFor(model => model.XID_USUARIO)
+@Html.HiddenFor(model => model.XID_PERSONA_JURIDICA)
+@Html.HiddenFor(model => model.FLG_PERFIL_PREVALIDACION_ADMIN)
+@Html.HiddenFor(model => model.FLG_PERFIL_PREVALIDACION_OPERADOR)
+@Html.HiddenFor(model => model.FLG_INGLES)
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <i class="fa fa-tasks fa"></i>@Model.LEYENDA_GENERAL
+    </div>
+    <div class="panel-body">
+        <fieldset class="dhhBorder">
+            <legend class="dhhBorder"><strong>@Model.LEYENDA_TITULO_HABILITANTE</strong></legend>
+            <fieldset class="dhhBorder">
+                <legend class="dhhBorder"><strong>@Model.TXT_CRITERIOS_BUSQUEDA</strong></legend>
+                <div class="row">
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+                            <div class="col-sm-8 col-md-8">
+                                <div class="form-group">
+                                    <label class="col-md-4 col-xs-4 control-label" for="DESCRIPCION">@Model.TXT_CORRELATIVO</label>
+                                    <div class=" col-md-8 col-xs-8">
+                                        @Html.TextBox("descripcionTitHab", "", new { @class = "form-control", /*data_valid = "num_car", */@maxlength = "50", @minlength = "3" })
+                                    </div>
+                                </div>
+                            </div>
+                            <button id="btnBuscarTitHab" type="button" class="btn btn-default btn-sm" name="btnBuscarTitHab"><span class="glyphicon glyphicon-search"></span>&nbsp;@Model.TXT_BUSCAR</button>
+                            <button id="btnLimpiarTitHab" type="button" class="btn btn-default btn-sm"><span class="glyphicon glyphicon-refresh"></span>&nbsp;&nbsp;@Model.TXT_LIMPIAR</button>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+            <div class="row">
+                <div class="col-md-12">
+                    @if (!Model.FLG_PERFIL_PREVALIDACION_ADMIN)
+                    {
+                        <button type="button" id="addNewPrevalidacionTituloHabilitantePv" class="btn btn-primary btn-sm" data-url="@Url.Action("PrevalidacionTituloHabilitantePv", "PrevalidacionPv", new { })"><span class="glyphicon glyphicon-plus"></span>&nbsp;&nbsp; @Model.TXT_BTN_REGISTRAR_TIT_HAB</button>
+                        <button type="button" id="addModifyPrevalidacionTituloHabilitantePv" class="btn btn-primary btn-sm" data-url="@Url.Action("PrevalidacionTituloHabilitantePv", "PrevalidacionPv", new { })"> <span class="glyphicon glyphicon-pencil"></span>&nbsp;&nbsp;@Model.TXT_BTN_ACTUALIZAR_TIT_HAB</button>
+                        <p></p>
+                    }
+                    <div id="gridPrevalidacionTituloHabilitantePv">
+                    </div>
+                </div>
+            </div>
+        </fieldset>
+        <fieldset class="dhhBorder">
+            <legend class="dhhBorder"><strong>@Model.LEYENDA_ESPECIFICACION_OPERACION</strong></legend>
+            <fieldset class="dhhBorder">
+                <legend class="dhhBorder"><strong>@Model.TXT_CRITERIOS_BUSQUEDA</strong></legend>
+                <div class="row">
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+                            <div class="col-sm-8 col-md-8">
+                                <div class="form-group">
+                                    <label class="col-md-4 col-xs-4 control-label" for="DESCRIPCION">@Model.TXT_TIPO_AERONAVE</label>
+                                    <div class=" col-md-8 col-xs-8">
+                                        @Html.TextBox("descripcionOpSpecs", "", new { @class = "form-control", /*data_valid = "num_car", */@maxlength = "50", @minlength = "3" })
+                                    </div>
+                                </div>
+                            </div>
+                            <button id="btnBuscarOpSpecs" type="button" class="btn btn-default btn-sm" name="btnBuscarOpSpecs"><span class="glyphicon glyphicon-search"></span>&nbsp;@Model.TXT_BUSCAR</button> &nbsp;&nbsp;
+                            <button id="btnLimpiarOpSpecs" type="button" class="btn btn-default btn-sm"><span class="glyphicon glyphicon-refresh"></span>&nbsp;&nbsp;@Model.TXT_LIMPIAR</button>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+            <div class="row">
+                <div class="col-md-12">
+                    @if (!Model.FLG_PERFIL_PREVALIDACION_ADMIN)
+                    {
+                        <button type="button" id="addNewPrevalidacionEspecificacionOperacionPv" class="btn btn-primary btn-sm" data-url="@Url.Action("PrevalidacionEspecificacionOperacionPv", "PrevalidacionPv", new { })"><span class="glyphicon glyphicon-plus"></span>&nbsp;&nbsp; @Model.TXT_BTN_REGISTRAR_OPSPECS</button>
+                        <button type="button" id="addModifyPrevalidacionEspecificacionOperacionPv" class="btn btn-primary btn-sm" data-url="@Url.Action("PrevalidacionEspecificacionOperacionPv", "PrevalidacionPv", new { })"> <span class="glyphicon glyphicon-pencil"></span>&nbsp;&nbsp;@Model.TXT_BTN_ACTUALIZAR_OPSPECS</button>
+                        <p></p>
+                    }
+                    <div id="gridPrevalidacionEspecificacionOperacionPv">
+                    </div>
+                </div>
+            </div>
+        </fieldset>
+        <fieldset class="dhhBorder">
+            <legend class="dhhBorder"><strong>@Model.LEYENDA_AERONAVE</strong></legend>
+            <fieldset class="dhhBorder">
+                <legend class="dhhBorder"><strong>@Model.TXT_CRITERIOS_BUSQUEDA</strong></legend>
+                <div class="row">
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+                            <div class="col-sm-8 col-md-8">
+                                <div class="form-group">
+                                    <label class="col-md-4 col-xs-4 control-label" for="DESCRIPCION">@Model.TXT_MATRICULA</label>
+                                    <div class=" col-md-8 col-xs-8">
+                                        @Html.TextBox("descripcionAeronave", "", new { @class = "form-control", data_valid = "num_car", @maxlength = "200", @minlength = "3" })
+                                    </div>
+                                </div>
+                            </div>
+                            <button id="btnBuscarAeronave" type="button" class="btn btn-default btn-sm" name="btnBuscarAeronave"><span class="glyphicon glyphicon-search"></span>&nbsp;@Model.TXT_BUSCAR</button> &nbsp;&nbsp;
+                            <button id="btnLimpiarAeronave" type="button" class="btn btn-default btn-sm"><span class="glyphicon glyphicon-refresh"></span>&nbsp;&nbsp;@Model.TXT_LIMPIAR</button>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+            <div class="row">
+                <div class="col-md-12">
+                    @if (!Model.FLG_PERFIL_PREVALIDACION_ADMIN)
+                    {
+                        @*<button type="button" id="addNewPrevalidacionAeronavePv" class="btn btn-primary btn-sm" data-url="@Url.Action("PrevalidacionAeronavePv", "PrevalidacionPV", new { })"><span class="glyphicon glyphicon-plus"></span>&nbsp;&nbsp; Registrar Nueva Aeronave</button>*@
+                        <button type="button" id="addModifyPrevalidacionAeronavePv" class="btn btn-primary btn-sm" data-url="@Url.Action("PrevalidacionAeronavePv", "PrevalidacionPV", new { })"> <span class="glyphicon glyphicon-pencil"></span>&nbsp;&nbsp;@Model.TXT_BTN_ACTUALIZAR_AERONAVE</button>
+                        <p></p>
+                    }
+                    <div id="gridPrevalidacionAeronavePv">
+                    </div>
+                </div>
+            </div>
+        </fieldset>
+        <fieldset class="dhhBorder">
+            <legend class="dhhBorder"><strong>Información del Personal Aeronáutico</strong></legend>
+            <fieldset class="dhhBorder">
+                <legend class="dhhBorder"><strong>@Model.TXT_CRITERIOS_BUSQUEDA</strong></legend>
+                <div class="row">
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+                            <div class="col-sm-4 col-md-4">
+                                <div class="form-group">
+                                    <label class="col-md-4 col-xs-4 control-label" for="descripcionNombre">@Model.TXT_NOMBRE</label>
+                                    <div class=" col-md-8 col-xs-8">
+                                        @Html.TextBox("descripcionNombre", "", new { @class = "form-control", data_valid = "car", @maxlength = "50", @minlength = "3" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-4 col-md-4">
+                                <div class="form-group">
+                                    <label class="col-md-4 col-xs-4 control-label" for="descripcionApellidoPaterno">@Model.TXT_APELLIDO_PATERNO</label>
+                                    <div class=" col-md-8 col-xs-8">
+                                        @Html.TextBox("descripcionApellidoPaterno", "", new { @class = "form-control", data_valid = "car", @maxlength = "50", @minlength = "3" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-4 col-md-4">
+                                <div class="form-group">
+                                    <label class="col-md-4 col-xs-4 control-label" for="descripcionApellidoMaterno">@Model.TXT_APELLIDO_MATERNO</label>
+                                    <div class=" col-md-8 col-xs-8">
+                                        @Html.TextBox("descripcionApellidoMaterno", "", new { @class = "form-control", data_valid = "car", @maxlength = "50", @minlength = "3" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-12 col-md-12 text-center">
+                                <button id="btnBuscarTripulante" type="button" class="btn btn-default btn-sm" name="btnBuscarTripulante"><span class="glyphicon glyphicon-search"></span>&nbsp;@Model.TXT_BUSCAR</button> &nbsp;&nbsp;
+                                <button id="btnLimpiarTripulante" type="button" class="btn btn-default btn-sm"><span class="glyphicon glyphicon-refresh"></span>&nbsp;&nbsp;@Model.TXT_LIMPIAR</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+            <div class="row">
+                <div class="col-md-12">
+                    @if (!Model.FLG_PERFIL_PREVALIDACION_ADMIN)
+                    {
+                        <button type="button" id="addNewPrevalidacionTripulantePv" class="btn btn-primary btn-sm" data-url="@Url.Action("PrevalidacionTripulantePv", "PrevalidacionPV", new { })"><span class="glyphicon glyphicon-plus"></span>&nbsp;&nbsp;@Model.TXT_BTN_REGISTRAR_TRIPULANTE</button>
+                        <button type="button" id="addModifyPrevalidacionTripulantePv" class="btn btn-primary btn-sm" data-url="@Url.Action("PrevalidacionTripulantePv", "PrevalidacionPV", new { })"> <span class="glyphicon glyphicon-pencil"></span>&nbsp;&nbsp;@Model.TXT_BTN_ACTUALIZAR_TRIPULANTE</button>
+                        <p></p>
+                    }
+                    <div id="gridPrevalidacionTripulantePv">
+                    </div>
+                </div>
+            </div>
+        </fieldset>
+    </div>
+</div>

@@ -1,0 +1,191 @@
+﻿@using Entidades
+@model Entidades.T_GENM_PERSONA_JURIDICA
+
+@{
+    ViewBag.Title = "Autorizaciones";
+}
+
+@Html.HiddenFor(model => model.XPERSONAJURIDICA, new { id = "XPERSONAJURIDICA" })
+@Html.HiddenFor(model => model.RUC, new { id = "RUC" })
+@Html.Hidden("XNACIONALIDAD_", ViewData["XNACIONALIDAD_"])
+@Html.Hidden("XTIPO_USUARIO_", ViewData["XTIPO_USUARIO_"])
+
+<script src="~/Content/Scripts/Base/PersonaJuridicaCert/js_Autorizaciones.js"></script>
+
+<link href="~/Content/EstiloParqueAereo.css" rel="stylesheet" />
+
+<div class="row" style="padding-top:0px;">
+    <div class="contornoPA">
+
+        <div class="panel panel-primary">
+            <div class="panel-heading">
+                <i class="fa fa-tasks fa"></i>
+                <strong>REGISTRO DE AUTORIZACIONES :</strong>
+            </div>
+            <br>
+            <div class="form-horizontal">
+                <div class="row">
+
+                    <div class="row col-md-12">
+                        <div class="form-group">
+                            <label class="control-label col-md-2">RUC :</label>
+                            <div class="row col-md-10">
+                                <p class="form-control-static">@ViewBag.Ruc</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row col-md-12">
+                        <div class="form-group">
+                            <label class="control-label col-md-2">RAZON SOCIAL :</label>
+                            <div class="row col-md-10">
+                                <p class="form-control-static">@ViewBag.Razon_Social</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="panel-body">
+                @*
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder"><strong>Filtros de Busqueda :</strong></legend>
+
+                        <div class="form-horizontal">
+                            <div class="row col-md-12">
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label class="control-label col-md-6">Fecha de Inicio :</label>
+                                        <div class="col-md-6">
+                                            <input type="text" id="txtFechaInicio" name="txtFechaInicio" class="form-control input-sm kendoDate">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="form-group">
+                                        <label class="control-label col-md-6">Fecha de Caducidad :</label>
+                                        <div class="col-md-6">
+                                            <input type="text" id="txtFechaCaducidad" name="txtFechaCaducidad" class="form-control input-sm kendoDate">
+                                        </div>
+                                    </div>
+                                </div>
+                                <span class="input-group-btn" style="text-align:center;">
+                                    <button class="btn btn-default btn-sm"
+                                            name="btnBuscar" value="btnBuscar" id="btnBuscarAutorizacion">
+                                        <span class="glyphicon glyphicon-search"></span>&nbsp;BUSCAR
+                                    </button>
+
+                                </span>
+
+                            </div>
+                        </div>
+                    </fieldset>
+                *@
+                <div class="form-horizontal">
+                    <div class="row">
+                        <div class="col-md-12">
+                            @*
+                                <button type="button" title="Agregar Nueva Autorización" id="BtnAddNewAutorizacion"
+                                        data-url="@Url.Action("Autorizacion", "Autorizaciones", new { tipo_empresa = ViewData["XNACIONALIDAD_"], tipo_usuario = @ViewData["XTIPO_USUARIO_"] })"
+                                        class="btn btn-primary btn-sm">
+                                    <span class="glyphicon glyphicon-new-window"></span>  AGREGAR
+                                </button>
+                            *@
+
+                            @*
+                            <button type="button" id="addModifyAutorizacion" title="Modificar Autorización"
+                                    data-url="@Url.Action("Autorizacion", "Autorizaciones", new { tipo_empresa = ViewData["XNACIONALIDAD_"], tipo_usuario = @ViewData["XTIPO_USUARIO_"] })"
+                                    class="btn btn-primary btn-sm">
+                                <span class="glyphicon glyphicon-eye-open"></span>  VER DETALLE
+                            </button>
+                            <button type="button" id="addEliminarAutorizacion"
+                                    class="btn btn-primary btn-sm">
+                                <span class="glyphicon glyphicon-trash"></span>  ELIMINAR
+                            </button>
+                            *@
+                        </div>
+                    </div>
+
+                    <br>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div id="gridAutorizacion">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="horizontal">
+                    <hr class="L3">
+                </div>
+                @*            <fieldset class="dhhBorder">
+                        <legend class="dhhBorder"><strong > Listado de Contactos Involucrados : </strong></legend>
+
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <div class="col-xs-3">
+                                    <input type="text" id="txtfiltroNom" name="filtro_Nombre" class="form-control input-sm" placeholder="Búsqueda por Nombre">
+                                </div>
+
+                                <div class="col-xs-3">
+                                    <input type="text" id="txtfiltroApe" name="filtro_Apellidos" class="form-control input-sm" placeholder="Búsqueda por Apellidos">
+                                </div>
+                                <span class="input-group-btn">
+                                    <button type="submit"
+                                            class="btn btn-default btn-sm"
+                                            id="btnBuscarContacto"
+                                            name="btnBuscar" value="btnBuscar">
+                                        <span class="glyphicon glyphicon-search"></span>&nbsp;Buscar
+
+                                    </button>
+
+                                </span>
+                            </div>
+                        </div>
+
+                    </fieldset>
+
+                    <div class="form-horizontal">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <button type="button" title="Agregar nuevo Contacto"
+                                        data-url="@Url.Action("ContactoAutorizacion", "Contacto", new { })"
+                                        class="btn btn-primary btn-sm modalMTC">
+                                    <span class="glyphicon glyphicon-new-window"></span>  Agregar Contacto
+                                </button>
+
+                                <button type="button" id="addModifyContacto"
+                                        data-url="@Url.Action("ContactoAutorizacion", "Contacto", new { })"
+                                        class="btn btn-primary btn-sm">
+                                    <span class="glyphicon glyphicon-pencil"></span>  Modificar Contacto
+                                </button>
+                                <button type="button" id="addEliminarContacto"
+                                        class="btn btn-primary btn-sm">
+                                    <span class="glyphicon glyphicon-trash"></span>  Eliminar Contacto
+                                </button>
+                            </div>
+                        </div>
+
+                        <br>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div id="gridContactosAutorizacion">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                *@
+
+
+                <div class="panel-body">
+                    <div class="row col-lg-12">
+                        @Html.ActionLink("<< Cancelar", "Index", "PersonaJuridicaCert", null, new { @class = "btn btn-default btn-sm" })
+                    </div>
+
+                </div>
+
+
+            </div>
+        </div>
+
+</div>
+</div>

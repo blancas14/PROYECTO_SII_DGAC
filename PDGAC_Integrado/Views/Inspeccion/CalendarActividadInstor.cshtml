@@ -1,0 +1,240 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades;
+@model T_GEND_ACTIVIDAD_DS
+@{
+    ViewBag.Title = "Index";
+}
+
+<div class="modal-dialog modal-md">
+    <div class="modal-content">
+        <div class="modal-header modal-header-primary" style="cursor: pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            @if (Model.ID_TIPO_INSPECCION > 0)
+            {
+                <h4 class="modal-title">Orden Inspección</h4>
+            }
+            else
+            {
+                if (Model.ID_TIPO_ACTIVIDAD_DS == 903)
+                {
+                    <h4 class="modal-title">Vacación</h4>
+                }
+                else
+                {
+                    <h4 class="modal-title">Otro Servicio</h4>
+                }
+            }
+        </div>
+
+        <div class="modal-body">
+            @using (Html.BeginForm("formCalendarInspeccion"))
+            {
+                <div class="form-horizontal">
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder">Datos Generales</legend>
+
+                        <input type="hidden" name="ID_ACTIVIDAD_DS" id="hiddenIdActividadCalendarInspeccion" value="@Model.ID_ACTIVIDAD_DS">
+                        <input type="hidden" name="ID_ESTADO_ACTIVIDAD_DS" value="@Model.ID_ESTADO_ACTIVIDAD">
+                        <input type="hidden" name="ID_TIPO_ACTIVIDAD_DS" value="@Model.ID_TIPO_ACTIVIDAD_DS">
+                        <input type="hidden" name="ID_TIPO_INSPECCION" value="@Model.ID_TIPO_INSPECCION">
+                        <input type="hidden" name="ID_TIPO_LUGAR_DS" value="@Model.ID_TIPO_LUGAR_DS">
+                        <input type="hidden" name="DESC_ANO" id="hiddenDescAnoCalendarInspeccion" value="@Model.DESC_ANO">
+                        <input type="hidden" name="ID_MES" id="hiddenMesCalendarInspeccion" value="@Model.ID_MES">
+
+                        <div class="row col-md-12">
+                            @if (Model.ID_TIPO_ACTIVIDAD_DS == 881 || Model.ID_TIPO_ACTIVIDAD_DS == 901 || Model.ID_TIPO_ACTIVIDAD_DS == 902)
+                            {                                
+                                <div class="form-group">
+                                    <label class="control-label col-md-4">Razón Social</label>
+                                    <div class="col-md-8">
+                                        <p class="form-control-static">@Html.DisplayFor(model => model.RAZON_SOCIAL)</p>
+                                    </div>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="form-group">                                    
+                                </div>   
+                            }
+
+                            @if (Model.ID_TIPO_INSPECCION > 0)
+                            {
+                                <div class="form-group">
+                                    <label class="control-label col-md-4">Tipo Inspección</label>
+                                    <div class="col-md-8">
+                                        <p class="form-control-static">@Html.DisplayFor(model => model.DESC_TIPO_INSPECCION)</p>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="control-label col-md-4">Tipo Lugar</label>
+                                    <div class="col-md-8">
+                                        <p class="form-control-static">@Html.DisplayFor(model => model.DESC_TIPO_LUGAR_DS)</p>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="control-label col-md-4">Lugar</label>
+                                    <div class="col-md-8">
+                                        <p class="form-control-static">@Html.DisplayFor(model => model.DESC_LUGAR)</p>
+                                    </div>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="form-group">
+                                    <label class="control-label col-md-4">Tipo Actividad</label>
+                                    <div class="col-md-8">
+                                        <p class="form-control-static">
+                                            <span class="label label-info">@Html.DisplayFor(model => model.DESC_TIPO_ACTIVIDAD)</span>
+                                        </p>
+                                    </div>
+                                </div>
+                            }
+
+                            <div class="form-group">
+                                <label class="control-label col-md-4">Fecha Inicio</label>
+                                <div class="col-md-2">
+                                    <p class="form-control-static">@Html.ValueFor(model => model.FECHA_INICIO, "{0:dd/MM/yyyy}")</p>
+                                </div>
+                                <label class="control-label col-md-3">Fecha Fin</label>
+                                <div class="col-md-3">
+                                    <p class="form-control-static">@Html.ValueFor(model => model.FECHA_FIN, "{0:dd/MM/yyyy}")</p>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="control-label col-md-4">Estado Actvidad</label>
+                                <div class="col-md-8">
+                                    <p class="form-control-static">
+                                        <span class="label label-info">@Html.DisplayFor(model => model.DESC_ESTADO_ACTIVIDAD)</span>
+                                        @if (Model.ID_ESTADO_ACTIVIDAD_DS == 3 || Model.ID_ESTADO_ACTIVIDAD_DS == 4)
+                                        {
+                                            <a href="#divMotivoCalendarInspeccion" type="button" class="btn btn-default btn-xs" data-toggle="collapse" aria-expanded="false" aria-controls="collapseExample">
+                                                <span class="glyphicon glyphicon-info-sign"></span>
+                                            </a>
+                                        }
+                                    </p>
+
+                                </div>
+                            </div>
+
+                            <div class="form-group collapse" id="divMotivoCalendarInspeccion">
+                                <label class="control-label col-md-4">Motivo</label>
+                                <div class="col-md-8">
+                                    <textarea class="form-control" rows="3" readonly="readonly">@Model.MOTIVO</textarea>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="control-label col-md-4">Observacion</label>
+                                <div class="col-md-8">
+                                    <textarea class="form-control" rows="3" readonly="readonly">@Model.OBSERVACION</textarea>
+                                    @if (Model.FLG_CUMPLIDO)
+                                    {
+                                        <p class="help-block" style="font-style: italic;font-weight: 700;margin-bottom: 0;">Inspección Cumplida.</p>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            }
+            @*<div class="row form-horizontal">
+                    <div class="col-md-12">
+                        <div id="divErrorCalendarInspeccion" class="alert alert-warning alert-dismissible" style="display: none">
+                            <strong>No se puede grabar</strong>
+                            <ul id="ulListaErrorCalendarInspeccion"></ul>
+                        </div>
+                    </div>
+                </div>*@
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-default btn-md" data-dismiss="modal" id="closeCalendarInspeccion">Cerrar</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    function popupCalendarInspeccion() {
+        $("#closeCalendarInspeccion").click();
+        bootbox.alert("Se guardo con exito", function () {
+            $.ajax({
+                url: "@Url.Action("CalendarActividadInstor")?ID_ACTIVIDAD_DS=@Model.ID_ACTIVIDAD_DS",
+                beforeSend: function () {
+                    bloquoteObject();
+                },
+                success: function (data) {
+                    desbloqObject();
+                    $(".seccionModal").html(data);
+                    $(".contenedor").modal('show');
+                }
+            });
+        });
+    }
+
+    $(function () {
+        $("#v_ESTADO_ACTIVIDAD_3").on("click", function () {
+            bootbox.dialog({
+                title: "¿Esta seguro de reprogramar la planificación?",
+                message: '<div class="row">' +
+                    '<div class="col-md-12">' +
+                    '<form>' +
+
+                    '<div class="form-group">' +
+                    '<label class="control-label">Motivo</label>' +
+                    '<textarea class="form-control" rows="3" id="motivoCalendarInspeccion"></textarea>' +
+                    '</div>' +
+
+                    '<div class="form-group">' +
+                    '<label class="control-label col-md-2">Fecha Inicio</label>' +
+                    '<div class="col-md-4">' +
+                    '<input type="text" id="fechaInicioCalendarInspeccion" class="form-control datepickerCalendarInspeccion" onkeypress="return false;" />' +
+                    '</div>' +
+                    '<label class="control-label col-md-2">Fecha Inicio</label>' +
+                    '<div class="col-md-4">' +
+                    '<input type="text" id="fechaFinCalendarInspeccion" class="form-control datepickerCalendarInspeccion" onkeypress="return false;" />' +
+                    '</div> </div>' +
+
+                    '<div class="row">' +
+                    '<div class="form-group">' +
+                    '<div id="divErrorCalendarInspeccion" class="alert alert-warning alert-dismissible" style="display:none;">' +
+                    '<strong>No se puede grabar</strong>' +
+                    '<ul id="ulListaErrorCalendarInspeccion"></ul>' +
+                    '</div></div>' +
+
+                    '<script>$(function(){var aaaa=@Model.DESC_ANO;var start=$("#fechaInicioCalendarInspeccion").css("width","100%").kendoDatePicker({min:new Date(aaaa,new Date().getMonth(),new Date().getDate()),max:new Date(aaaa,11,31),change:function(e){var dt=e.sender;var value=dt.value();console.log(value);if(value===null){value=kendo.parseDate(dt.element.val(),dt.options.parseFormats)}if(value<dt.min()){dt.value(dt.min())}else if(value>dt.max()){dt.value(dt.max())}var d=new Date(start.value());end.value("");end.min(d);end.max(new Date(d.getFullYear(),d.getMonth()+1,0))}}).data("kendoDatePicker");var end=$("#fechaFinCalendarInspeccion").css("width","100%").kendoDatePicker({change:function(e){var dt=e.sender;var value=dt.value();console.log(value);if(value===null){value=kendo.parseDate(dt.element.val(),dt.options.parseFormats)}if(value<dt.min()){dt.value(dt.min())}else if(value>dt.max()){dt.value(dt.max())}}}).data("kendoDatePicker")})<\/script>' +
+
+                    '</form> </div> </div>',
+                buttons: [{
+                    label: "Cancelar",
+                    className: "btn-default"
+                }, {
+                    label: "Aceptar",
+                    className: "btn-primary",
+                    callback: function () {
+                        var MOTIVO = $("#motivoCalendarInspeccion").val();
+                        var XFECHA_INICIO = $("#fechaInicioCalendarInspeccion").val();
+                        var XFECHA_FIN = $("#fechaFinCalendarInspeccion").val();
+                        $.ajax({
+                            url: "@Url.Action("SaveActividad")",
+                            data: "ID_ACTIVIDAD_DS=@Model.ID_ACTIVIDAD_DS&ID_ESTADO_ACTIVIDAD_DS=3&MOTIVO=" + MOTIVO + "&XFECHA_INICIO=" + XFECHA_INICIO + "&XFECHA_FIN=" + XFECHA_FIN,
+                            beforeSend: function () {
+                                bloquoteObject();
+                            },
+                            success: function (data) {
+                                desbloqObject();
+                                if (!data.rpta) {
+                                    errorAddModelo("divErrorCalendarInspeccion", "ulListaErrorCalendarInspeccion", data.errores);
+                                } else {
+                                    $("#Calendar").fullCalendar("refetchEvents");
+                                    popupCalendarInspeccion();
+                                }
+                            }
+                        });
+                    }
+                }]
+            });
+        });
+    });
+</script>

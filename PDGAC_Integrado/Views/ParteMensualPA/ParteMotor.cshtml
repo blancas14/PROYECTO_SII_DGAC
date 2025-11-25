@@ -1,0 +1,151 @@
+﻿@using System.Web.Mvc
+@using Entidades
+
+<script src="~/Content/Scripts/Base/MotorParteMensualPA/js_ParteMotor.js"></script>
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header modal-header-primary" style="cursor: pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title"><i class="fa fa-pencil-square-o"></i>Registro de Parte Mensual del Motor</h4>
+        </div>
+        @Html.Hidden("txtAeronave", @ViewData["XAERONAVEPA_"], new { @class = "form-control", @readonly = "readonly" })
+        @Html.Hidden("txtContRegistro", @ViewData["XCONTREGISTRO"], new { @class = "form-control", @readonly = "readonly" })
+
+
+       @Html.Hidden("XCONTREGISTRO", ViewData["XCONTREGISTRO"], new { @class = "form-control" })
+       @Html.Hidden("XMOTOR_AERONAVE_PA", ViewData["XIDMOTORAERONAVE"], new { @class = "form-control" })
+       @Html.Hidden("XITEM", ViewData["XITEM_"], new { @class = "form-control" })
+        <div class="modal-body">
+
+            <fieldset class="dhhBorder">
+                <legend class="dhhBorder">
+                    <strong>
+                        Criterios de Búsqueda
+                    </strong>
+                </legend>
+                <div class="row">
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+                            <div class="col-sm-4 col-md-4">
+                                <div class="form-group">
+                                    <label class="col-md-4 control-label small" for="AERMATRICULA">Nº Matrícula:</label>
+                                    <div class="col-md-8">
+                                        @ViewData["XMATRICULA_"]
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-8 col-md-8">
+                                <div class="form-group">
+                                    <label class="col-xs-3 control-label small" for="AERRAZON">Razón Social:</label>
+                                    <div class="col-md-8">
+                                        @ViewData["XRAZONSOCIAL_"]
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+                            <div class="col-sm-4 col-md-4">
+                                <div class="form-group">
+                                    <label class="col-md-4 control-label small" for="AERSITUACION">Situación:</label>
+                                    <div class="col-md-8">
+                                        @Html.DropDownList("txtSituacionMotor", new SelectList(ViewBag.ListaSituacion, "XSITUACION_MOTOR_PA", "DESCRIPCION"), "[SELECCIONE]", new { id = "txtSituacionMotor", @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-8 col-md-8">
+                                <div class="form-group">
+                                    <label class="col-xs-3 control-label small" for="AERMES">Mes y Año:</label>
+                                    <div class="col-xs-5">
+                                        @Html.DropDownList("txtMesParteAeronave", new SelectList(ViewBag.ListaMes, "XMES", "XDESMES"), "[TODOS]", new { @class = "form-control", @placeholder = "MES" })
+                                    </div>
+                                    <div class="col-xs-4">
+                                        @Html.DropDownList("txtAnioParteAeronave", new SelectList(ViewBag.ListaAno, "XANO", "XDESANO"), "[TODOS]", new { @class = "form-control", @placeholder = "AÑO" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+                            <div class="col-sm-4 col-md-4">
+                                <div class="form-group">
+                                    <label class="col-md-4 control-label small" for="Serie">N° Serie:</label>
+                                    <div class="col-md-8">
+                                        @Html.DropDownList("txtNumeroSerie", new SelectList(ViewBag.ListaSerie, "XNUMERO_SERIE", "NUMERO_SERIE"), "[TODOS]", new { id = "txtNumeroSerie", @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+                            <div align="center">
+                                <button type="button"
+                                        class="btn btn-default btn-sm"
+                                        name="btnBuscarParteMotor" id="btnBuscarParteMotor">
+                                    <span class="glyphicon glyphicon-search"></span>&nbsp;Buscar
+                                </button> &nbsp;&nbsp;
+                                <button id="btnLimpiarParteMotor" type="button" class="btn btn-default btn-sm">Limpiar</button>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                </div>
+
+            </fieldset>            
+
+            <div class="row">
+                <div class="col-md-12">
+                    <button type="button" id="addNewParteMotor" class="btn btn-primary btn-sm"
+                            data-url="@Url.Action("DatosParteMotor", "MotorParteMensualPA", new { })"
+                            data-div="divModalNewParteMotor" data-contenedor="contenedorModalNewParteMotor">
+                        <span class="glyphicon glyphicon-plus">&nbsp;</span>Agregar
+                    </button>
+
+                    <button type="button" id="addModifyParteMotor" class="btn btn-primary btn-sm"
+                            data-url="@Url.Action("DatosParteMotor", "MotorParteMensualPA", new { })"
+                            data-div="divModalNewParteMotor" data-contenedor="contenedorModalNewParteMotor">
+                        <span class="glyphicon glyphicon-refresh">&nbsp;</span>Editar
+                    </button>
+                    <button type="button"
+                            class="btn btn-bitbucket btn-sm"
+                            name="btnEliminarParteMotor" id="btnEliminarParteMotor">
+                        <span class="glyphicon glyphicon-remove"></span>&nbsp;Eliminar
+                    </button>
+                    <br>
+                    <div class="col-sm-12 col-md-12">
+                        <div id="divErrorParteMotor" class="alert alert-warning alert-dismissible" style="display: none">
+                            <strong>No se puede grabar</strong>
+                            <ul id="ulListaErrorParteMotor"></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p></p>
+            <div class="row">
+                <div class="col-md-12">
+                    <div id="gridParteMensualMotor">
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button type="button" class="btn btn-default " data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<div id="contenedorModalNewParteMotor" class="modal fade in">
+    <div id="divModalNewParteMotor"> </div>
+</div>

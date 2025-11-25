@@ -1,0 +1,89 @@
+﻿@using PDGAC_Integrado.Helper
+@using UtilFactoria
+@using Entidades
+@model T_GENM_DOCUMENTO_AMBIENTAL
+
+@helper CrearContenido(IEnumerable<T_GENM_CONTENIDO_FORMATO> contenido, int contenedorId = 0)
+{
+    var listaContenido = contenido.Where(o => o.ID_CONTENIDO_ORIGEN == contenedorId).OrderBy(o => o.ORDEN).ToList();
+
+    if (listaContenido.Any())
+    {
+        //int contador = 0;
+        foreach (var item in listaContenido)
+        {
+            if (item.FLG_CABECERA)
+            {
+                <tr class='recorrerfila fila_@item.ID_CONTENIDO_FORMATO' id='filaContenido_@item.ID_CONTENIDO_FORMATO' identificador='@item.ID_CONTENIDO_FORMATO'>
+                    <td style="max-width: 260px;">@Html.Raw(item.DESCRIPCION)</td>
+                    <td style="text-align:center;">DESCRIPCIÓN DE ACCIONES REALIZADAS</td>
+                    <td style="display:none;">
+                        @Html.Hidden("ID_CONTENIDO_FORMATO_" + item.ID_CONTENIDO_FORMATO, item.ID_CONTENIDO_FORMATO, new { @id = "ID_CONTENIDO_FORMATO_" + item.ID_CONTENIDO_FORMATO })
+                        @Html.Hidden("ID_ITEM_DOCUMETO_AMBIENTAL_" + item.ID_CONTENIDO_FORMATO, item.ID_ITEM_DOCUMETO_AMBIENTAL, new { @id = "ID_ITEM_DOCUMETO_AMBIENTAL_" + item.ID_CONTENIDO_FORMATO })
+                    </td>
+                </tr>
+            }
+            else
+            {
+                <tr class='recorrerfila fila_@item.ID_CONTENIDO_FORMATO' id='filaContenido_@item.ID_CONTENIDO_FORMATO' identificador='@item.ID_CONTENIDO_FORMATO'>
+                    <td style="max-width:260px;">@Html.Raw(item.DESCRIPCION)</td>
+                    <td>
+                        <textarea name='OBSERVACION_@item.ID_CONTENIDO_FORMATO' id='OBSERVACION_@item.ID_CONTENIDO_FORMATO' identificador='@item.ID_CONTENIDO_FORMATO' class='form-control' placeholder='Ingrese la Observacion' style='text-transform: none;' rows='5' maxlength='3900' >@item.OBSERVACION</textarea>
+                    </td>
+                    <td style="display:none;">
+                        @Html.Hidden("ID_CONTENIDO_FORMATO_" + item.ID_CONTENIDO_FORMATO, item.ID_CONTENIDO_FORMATO, new { @id = "ID_CONTENIDO_FORMATO_" + item.ID_CONTENIDO_FORMATO })
+                        @Html.Hidden("ID_ITEM_DOCUMETO_AMBIENTAL_" + item.ID_CONTENIDO_FORMATO, item.ID_ITEM_DOCUMETO_AMBIENTAL, new { @id = "ID_ITEM_DOCUMETO_AMBIENTAL_" + item.ID_CONTENIDO_FORMATO })
+                        @Html.Hidden("ID_TIPO_IMPACTO_AMBIENTAL_" + item.ID_CONTENIDO_FORMATO, item.ID_TIPO_IMPACTO_AMBIENTAL, new { @id = "ID_TIPO_IMPACTO_AMBIENTAL_" + item.ID_CONTENIDO_FORMATO })
+                        @Html.Hidden("ID_GRADO_AMBIENTAL_" + item.ID_CONTENIDO_FORMATO, item.ID_GRADO_AMBIENTAL, new { @id = "ID_GRADO_AMBIENTAL_" + item.ID_CONTENIDO_FORMATO })
+                    </td>
+                </tr>
+            }
+            
+            @CrearContenido(contenido, item.ID_CONTENIDO_FORMATO)
+
+        }
+    }
+}
+
+<div class="panel-group" id="accordion">
+    @*@{
+        var count = 0;
+    }*@
+
+    <div class="panel panel-info">
+        <div class="panel-heading">
+            <a data-toggle="collapse" data-parent="#accordion" href='#@Model.o_T_GENM_FORMATO_AMBIENTAL.ID_FORMATO_AMBIENTAL'>
+                <span class="glyphicon glyphicon-file"></span> <strong>  @Model.o_T_GENM_FORMATO_AMBIENTAL.NOMBRE_FORMATO &nbsp; </strong>
+            </a>
+        </div>
+
+        @Html.Raw("<div style='height: auto;' id='" + Model.o_T_GENM_FORMATO_AMBIENTAL.ID_FORMATO_AMBIENTAL + "' class='panel-collapse collapse in listapanel'>")
+
+        <div class="panel-body">
+            <div class="row">
+                <div class="col-sm-12 col-md-12">
+                    <div class="table-responsive">
+                        <table class="table table-striped table-bordered table-hover table-condensed" id="tblContenido">
+                            <tbody>
+                                @CrearContenido(Model.l_T_GENM_CONTENIDO_FORMATO.Where(o => o.ID_FORMATO_AMBIENTAL == Model.o_T_GENM_FORMATO_AMBIENTAL.ID_FORMATO_AMBIENTAL).ToList())
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @Html.Raw("</div>")
+
+    </div>
+
+</div>
+
+<div class="row">
+    <div class="col-sm-12 col-md-12">
+        <div id="divErrorContenido" class="alert alert-warning alert-dismissible" style="display: none">
+            <strong>No se puede grabar</strong>
+            <ul id="ulListaErrorContenido"></ul>
+        </div>
+    </div>
+</div>

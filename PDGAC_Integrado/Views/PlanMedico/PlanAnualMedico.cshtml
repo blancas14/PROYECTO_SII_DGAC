@@ -1,0 +1,147 @@
+﻿@using Entidades
+@model Entidades.T_GENM_PLAN_ANUAL_MEDICO
+
+<link href="~/Content/EstiloLicencia.css" rel="stylesheet" />
+<script src="~/Content/Scripts/Base/PlanMedico/js_PlanAnualMedico.js"></script>
+
+@Html.HiddenFor(model => model.XID_PLAN_MEDICO)
+@Html.HiddenFor(model => model.XID_ANO)
+@Html.HiddenFor(model => model.DESCRIPCION_ANO)
+
+<style>
+    .k-dropdown {
+        width: 100%;
+    }
+
+    .k-combobox {
+        width: 100%;
+    }
+</style>
+
+<div class="panel panel-primary">
+    <div class="panel-heading clearfix">
+        <i class="fa fa-tasks fa"></i>
+        <b>PLAN ANUAL MÉDICO @Html.ValueFor(model => model.DESCRIPCION_ANO) - </b> @Html.Label(UtilesWeb.VariablesWeb.oT_Genm_Usuario.DE_COORDINACION_TECNICA)
+        <div class="pull-right">
+            <button type="button" class="btn btn-default" id="btnRegresar"><span class="fa fa-hand-o-left"></span>&nbsp;&nbsp; REGRESAR</button>
+        </div>
+
+    </div>
+
+    <div class="panel-body">
+        <div class="form-horizontal">
+            
+            <fieldset class="dhhBorder">
+                <legend class="dhhBorder"><strong>Criterios de Busqueda</strong></legend>
+                <div class="row">
+                    <div class="col-sm-10">
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label" for="MATRICULA">Empresa:</label>
+                            <div class="col-sm-10">
+                                @Html.DropDownListFor(model => model.XID_PERSONA_JURIDICA, new SelectList(Model.l_T_Genm_Persona_Juridica, "XPERSONAJURIDICA", "RAZON_SOCIAL"), "", new { @class = "form-control", @id = "XID_PERSONA_JURIDICA" })
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-2">
+                        <button id="btnBuscarPlanAnual" type="button" class="btn btn-primary"><i class="fa fa-search"></i> Buscar</button>
+                    </div>
+                </div>
+                <div class="row">
+
+                    <div class="col-sm-10">
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label" for="MATRICULA">Giro:</label>
+                            <div class="col-sm-10">
+                                @Html.DropDownListFor(model => model.XID_GIRO, new SelectList(Enumerable.Empty<SelectListItem>(), "XGIRO", "DESCRIPCION"), "", new { @class = "form-control" })
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="row" id="divAerodromo" style="display:none;">
+
+                    <div class="col-sm-10">
+                        <div class="form-group">
+                            <label class="col-sm-2 control-label" for="MATRICULA">Aeródromo:</label>
+                            <div class="col-sm-10">
+                                @Html.DropDownListFor(model => model.XID_AERODROMO, new SelectList(Enumerable.Empty<SelectListItem>(), "XAERODROMO", "DESCRIPCION"), "", new { @class = "form-control" })
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </fieldset>
+        </div>
+        <div class="form-horizontal">
+            <div class="row">
+                <div class="col-sm-12">
+                    <div id="divErrorPlanAnual" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>Error</strong>
+                        <ul id="ulListaErrorPlanAnual"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-horizontal">
+            <div class="row">
+                <form id="FrmPlanVigilanciaAnual" style="display:none;">
+
+                    <div class="col-sm-3">
+                        <div class="form-group">
+                            <div class="col-sm-6">
+                                <button class="btn btn-primary"
+                                        type="button"
+                                        id="btnRegistrarPlanAnual"
+                                        data-url="@Url.Action("RegPlanAnual", "PlanMedico")">
+                                    <span class="glyphicon glyphicon-pencil"></span>
+                                    Registrar Plan
+                                </button>
+                            </div>
+                            <div class="col-sm-6">
+                                <button class="btn btn-default"
+                                        type="button"
+                                        id="btnEnviarPlanAnual">
+                                    <span class="glyphicon glyphicon-send"></span>
+                                    Enviar Correo
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="form-group">
+                            <label class="col-sm-4 control-label " for="Estado">Estado</label>
+                            <div class="col-sm-8">
+                                @Html.DropDownListFor(model => model.ID_EST_PLAN_ANUAL_MEDICO, new SelectList(Model.l_T_Mae_Estado_Plan_Anual_Medico, "ID_EST_PLAN_ANUAL_MEDICO", "DESCRIPCION"), new { @class = "form-control" })
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-4" style="display:none;">
+                        <div class="form-group">
+                            <label class="col-sm-4 control-label " for="Inspector">Médico</label>
+                            <div class="col-sm-8">
+                                @Html.DropDownListFor(model => model.ID_PERSONA_NATURAL, new SelectList(Model.l_T_Genm_Persona_Natural, "ID_PERSONA_NATURAL", "NOMBRE_COMPLETO"), new { @class = "form-control" })
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <br /><br />
+                    <div id="HtmlWrap" class="col-sm-12 col-md-12">
+
+                    </div>
+                </form>
+            </div>
+        </div>
+
+
+
+    </div>
+</div>
+
+<div id="modalListaInspeccionesContenedor" class='modal fade in '>
+    <div id="seccionListaInspecciones">
+    </div>
+</div>

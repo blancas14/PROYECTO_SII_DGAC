@@ -1,0 +1,158 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades;
+@model Entidades.T_MAE_AERODROMO
+
+<script src="~/Content/Scripts/Base/Aerodromo/js_AerodromoInt.js"></script>
+
+<style>
+    .k-combobox {
+        width: 100%;
+    }
+</style>
+
+@Html.HiddenFor(model => model.ID_AERODROMO, new { id = "ID_AERODROMO" })
+@Html.HiddenFor(model => model.ID_USUARIO_REG)
+@Html.HiddenFor(model => model.ID_USUARIO_ACT)
+@Html.HiddenFor(model => model.FEC_ACT)
+@Html.HiddenFor(model => model.FEC_REG)
+@Html.HiddenFor(model => model.XAERODROMO, new { id = "XAERODROMO" })
+
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content" id="modalRegHelice">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="Prueba13">
+                <strong>
+                    @if (Model.XAERODROMO.Trim().Equals(string.Empty))
+                    { <text>Nuevo Aeródromo</text> }
+                    else
+                    { <text>Editar Aeródromo</text> }
+                </strong>
+            </h4>
+        </div>
+
+        <div class="modal-body">
+            <div class="row">
+                <form id="frmRegAerodromo">
+                    <div class="col-md-12">
+                        <fieldset class="dhhBorder">
+                            <legend class="dhhBorder">Datos Básicos</legend>
+                            @Html.Hidden("txtPeru", @ViewData["XPAIS_"], new { @class = "form-control", @readonly = "readonly" })
+
+                            <div class="col-sm-12 col-md-12">
+                                <div class="form-horizontal">
+                                    <div class="col-sm-12 col-md-12">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.DESCRIPCION, new { @class = "col-xs-12" })
+                                            <div class="col-xs-12">
+                                                @Html.TextBoxFor(model => model.DESCRIPCION, new { @class = "form-control", placeholder = "Ingrese la descripción", @maxlength = "100", @minlength = "3", data_valid = "num_car" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-12 col-md-12">
+                                <div class="form-horizontal">
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.OACI, new { @class = "col-xs-4 control-label" })
+                                            <div class="col-xs-8">
+                                                @Html.TextBoxFor(model => model.OACI, new { @class = "form-control", placeholder = "Ingrese código OACI", @maxlength = "100", @minlength = "3", data_valid = "num_car" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.IATA, new { @class = "col-xs-4 control-label" })
+                                            <div class="col-xs-8">
+                                                @Html.TextBoxFor(model => model.IATA, new { @class = "form-control", placeholder = "Ingrese código IATA", @maxlength = "100", @minlength = "3", data_valid = "num_car" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-12 col-md-12">
+                                <div class="form-horizontal">
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label" for="PAIS">País</label>
+                                            <div class="col-xs-8">
+                                                @Html.DropDownListFor(model => model.XPAIS, new SelectList(ViewBag.ListaPais, "XPAIS", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control ", data_valid = "num_car", @maxlength = "100" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label" for="DEPARTA">Ciudad</label>
+                                            <div class="col-xs-8">
+                                                @Html.DropDownListFor(model => model.XCIUDAD, new SelectList(ViewBag.ListaCiudad, "XCIUDAD", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control ", data_valid = "num_car", @maxlength = "100" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4" style="display:none;">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label" for="DEPARTA">Departamento</label>
+                                            <div class="col-xs-8">
+                                                @Html.DropDownListFor(model => model.XDEPARTAMENTO, new SelectList(ViewBag.ListaDepartamento, "XDEPARTAMENTO", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control ", data_valid = "num_car", @maxlength = "100", @disabled = "disabled" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.FLG_ESTADO, new { @class = "col-xs-4 control-label" })
+                                            <div class="col-xs-8">
+                                                @Html.CheckBoxFor(model => model.FLG_ESTADO)
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-12 col-md-12" style="display:none;">
+                                <div class="form-horizontal">
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label" for="DEPARTA">Provincia</label>
+                                            <div class="col-xs-8">
+                                                @Html.DropDownListFor(model => model.XPROVINCIA, new SelectList(ViewBag.ListaProvincia, "XPROVINCIA", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control ", data_valid = "num_car", @maxlength = "100", @disabled = "disabled" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label" for="DISTRITO">Distrito</label>
+                                            <div class="col-xs-8">
+                                                @Html.DropDownListFor(model => model.XDISTRITO, new SelectList(ViewBag.ListaDistrito, "XDISTRITO", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control ", data_valid = "num_car", @maxlength = "100", @disabled = "disabled" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                   
+                                </div>
+                            </div>
+
+
+                            <div class="col-sm-12 col-md-12">
+                                <div id="divErrorAerodromo" class="alert alert-warning alert-dismissible" style="display: none">
+                                    <strong>No se puede grabar</strong>
+                                    <ul id="ulListaErrorAerodromo"></ul>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                    
+
+
+                    
+                </form>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button type="button" class="btn btn-primary btn-sm" id="btnRegistrarAerodromo">Guardar</button>
+                <button type="button" class="btn btn-default btn-sm" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>

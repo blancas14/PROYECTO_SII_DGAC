@@ -1,0 +1,52 @@
+﻿@using Entidades
+@model List<T_GENM_ARCHIVO>
+
+@{
+    if (ViewBag.ID_USUARIO_REG == null && Model.Any())
+    {
+        ViewBag.ID_USUARIO_REG = ViewData["ID_USUARIO_REG"].ToString();
+    }
+
+    if (ViewBag.ID_DIRECTORIO == null)
+    {
+        ViewBag.ID_DIRECTORIO = 0;
+    }
+
+    if (ViewBag.ID_DIRECTORIO_ANTERIOR == null)
+    {
+        ViewBag.ID_DIRECTORIO_ANTERIOR = 0;
+    }
+}
+
+<div class="panel-body">
+    <p>
+        <button type="button" class="btn btn-sm" onclick="abrirCarpeta('@ViewBag.ID_DIRECTORIO_ANTERIOR', '@ViewBag.ID_USUARIO_REG')" title="Subir un nivel"><i class="fa fa-ellipsis-h"></i></button>
+    </p>
+    <table class="table">
+        @foreach (var archivo in Model.Where(t => t.FLG_DIRECTORIO))
+        {
+            <tr id="tr_@archivo.ID_ARCHIVO">
+                <td><i class="fa fa-folder-o"></i></td>
+                <td>
+                    <a id="link_@archivo.ID_ARCHIVO" href="javascript:void(0)" onclick="abrirCarpeta('@archivo.ID_ARCHIVO', '@ViewBag.ID_USUARIO_REG', '@archivo.ID_DIRECTORIO')" title="Abrir">@archivo.NOMBRE</a>
+                </td>
+                <td></td>
+                <td></td>
+            </tr>
+        }
+
+        @foreach (var archivo in Model.Where(t => !t.FLG_DIRECTORIO))
+        {
+            <tr id="tr_@archivo.ID_ARCHIVO">
+                <td><i class="fa fa-file-pdf-o"></i></td>
+                <td>
+                    <a href="javascript:void(0)" onclick="abrirArchivo('@archivo.SYS_GUID', '@archivo.NOMBRE')">@archivo.NOMBRE</a>
+                </td>
+                <td>
+                    <button class="btn btn-sm" onclick="location.href = '@Url.Action("ObtenerArchivoFisico")?IDENTIFICADOR=@archivo.SYS_GUID'"><i class="fa fa-download"></i></button>
+                </td>
+                <td></td>
+            </tr>
+        }
+    </table>
+</div>

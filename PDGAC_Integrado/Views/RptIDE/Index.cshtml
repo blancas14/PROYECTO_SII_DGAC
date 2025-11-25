@@ -1,0 +1,357 @@
+﻿@using Entidades;
+@model Entidades.BEReporteIDE
+@{
+    ViewBag.Title = "Index";
+}
+
+<link href="~/Content/EstiloLicencia.css" rel="stylesheet" />
+<script src="~/Content/Scripts/Base/RptIDE/js_Index.js"></script>
+
+<style>
+    .lblColor01 {
+      color: #4472C4;
+    }
+
+    .tblTala {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 5px;
+      
+    }
+
+    .tblTala th, .tblTala td {
+      border: 1px solid black;
+      padding: 5px;
+      text-align: center;
+      cursor: pointer;
+      color: #333;
+      font-weight: bold;
+      border-color: #adadad;            
+      border-radius: 5px;
+    }
+
+    .tblTala td:hover {
+      color: #333;
+      background-color: #e6e6e6;
+    }
+
+    .tblTala td.clicked01 {
+      background-color: #4472C4;
+      color: #FFFFFF;
+    }
+
+    .btnColor01 {
+      background-color: #DAEEF3;
+    }
+
+    .btnColor01 .fa {
+      color: #31859C;
+    }
+
+    .bold-label {
+        font-weight: bold;
+    }
+
+    .rounded-div {
+      background-color: #f9fafb;
+      border: 1px solid #ccc;
+      padding: 10px;
+      margin-bottom: 20px;
+      text-align: center;
+      width: 100px;
+      height: 60px;
+      border-radius: 10px;
+    }
+    .div-title01 {
+      font-size: 10px;
+      font-weight:bold;
+      color: #1F497D;
+      margin-bottom: 5px;
+    }
+    .div-content01 {
+      font-size: 14px;
+      font-weight: bold;
+      color: #1F497D;
+    }
+
+</style>
+
+<input type="hidden" id="txtAno" name="txtAno" value="0" />
+<input type="hidden" id="txtMes" name="txtMes" value="0" />
+<input type="hidden" id="txtEmpresa" name="txtEmpresa" value="0" />
+<input type="hidden" id="txtInspector" name="txtInspector" value="0" />
+<input type="hidden" id="txtChequeo" name="txtChequeo" value="0" />
+<input type="hidden" id="txtEvaluacion" name="txtEvaluacion" value="0" />
+<input type="hidden" id="txtEstado" name="txtEstado" value="0" />
+<input type="hidden" id="txtModelo" name="txtModelo" value="0" />
+<input type="hidden" id="txtInstructor" name="txtInstructor" value="0" />
+
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            <i class="fa fa-tasks fa"></i>
+            Reporte IDE
+        </h3>
+    </div>
+    <div class="panel-body">
+
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="panel panel-primary">
+                    <div class="panel-heading">
+                        <h3 class="panel-title">
+                            <i class="fa fa-list-alt"></i>
+                            <b>Filtros</b>
+                        </h3>
+                    </div>
+                    <div class="panel-body">
+                        <div class="row">
+                            <div class="col-md-3">
+                                <div class="form-group" id="divAnio">
+                                    <label id="lblAnio" for="ANIO" class="lblColor01">Año:</label> <button type="button" id="SelectAllAnio" class="btn btnColor01" data-toggle="tooltip" data-placement="top" title="Marcar Todos"><i class="fa fa-check-circle"></i></button> <button type="button" id="UnselectAllAnio" class="btn btnUncolor01" data-toggle="tooltip" data-placement="top" title="Desmarcar Todos"><i class="fa fa-window-close"></i></button>
+                                    <table class="tblTala" id="tblAno">
+                                        <tbody>
+                                            @for (int i = 0; i < Model.l_T_Mae_Ano.Count; i += 3)
+                                            {
+                                                <tr>
+                                                    <td class="clsYear clicked01" data-id="@Model.l_T_Mae_Ano[i].ID_ANO">@Model.l_T_Mae_Ano[i].DESCRIPCION</td>
+                                                    @if (i + 1 < Model.l_T_Mae_Ano.Count)
+                                                    {
+                                                        <td class="clsYear clicked01" data-id="@Model.l_T_Mae_Ano[i + 1].ID_ANO">@Model.l_T_Mae_Ano[i + 1].DESCRIPCION</td>
+                                                    }
+                                                    @if (i + 2 < Model.l_T_Mae_Ano.Count)
+                                                    {
+                                                        <td class="clsYear clicked01" data-id="@Model.l_T_Mae_Ano[i + 2].ID_ANO">@Model.l_T_Mae_Ano[i + 2].DESCRIPCION</td>
+                                                    }
+                                                </tr>
+
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group" id="divMes">
+                                    <label id="lblMes" for="MES" class="lblColor01">Mes:</label>  <button type="button" id="SelectAllMes" class="btn btnColor01" data-toggle="tooltip" data-placement="top" title="Marcar Todos"><i class="fa fa-check-circle"></i></button> <button type="button" id="UnselectAllMes" class="btn btnUncolor01" data-toggle="tooltip" data-placement="top" title="Desmarcar Todos"><i class="fa fa-window-close"></i></button>
+                                    <table class="tblTala" id="tblMes">
+                                        <tbody>
+                                            @for (int i = 0; i < Model.l_T_Mae_Mes.Count; i += 3)
+                                            {
+                                                <tr>
+                                                    <td class="clsMes clicked01" data-id="@Model.l_T_Mae_Mes[i].ID_MES">@Model.l_T_Mae_Mes[i].DESCRIPCION</td>
+                                                    @if (i + 1 < Model.l_T_Mae_Mes.Count)
+                                                    {
+                                                        <td class="clsMes clicked01" data-id="@Model.l_T_Mae_Mes[i + 1].ID_MES">@Model.l_T_Mae_Mes[i + 1].DESCRIPCION</td>
+                                                    }
+                                                    @if (i + 2 < Model.l_T_Mae_Mes.Count)
+                                                    {
+                                                        <td class="clsMes clicked01" data-id="@Model.l_T_Mae_Mes[i + 2].ID_MES">@Model.l_T_Mae_Mes[i + 2].DESCRIPCION</td>
+                                                    }
+                                                </tr>
+
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group" id="divEmpresa">
+                                    <label id="lblEmpresa" for="Empresa" class="lblColor01">Empresa:</label>  <button type="button" id="SelectAllEmpresa" class="btn btnColor01" data-toggle="tooltip" data-placement="top" title="Marcar Todos"><i class="fa fa-check-circle"></i></button> <button type="button" id="UnselectAllEmpresa" class="btn btnUncolor01" data-toggle="tooltip" data-placement="top" title="Desmarcar Todos"><i class="fa fa-window-close"></i></button>
+                                    <table class="tblTala" id="tblEmpresa">
+                                        <tbody>
+                                            @foreach (var item in Model.l_T_Genm_Persona_Juridica)
+                                            {
+                                                <tr>
+                                                    <td class="clsEmpresa clicked01" data-id="@item.ID_PERSONA_JURIDICA">@item.RAZON_SOCIAL</td>                                                    
+                                                </tr>
+
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group" id="divInspector">
+                                    <label id="lblInspector" for="Inspector" class="lblColor01">Inspector:</label>  <button type="button" id="SelectAllInspector" class="btn btnColor01" data-toggle="tooltip" data-placement="top" title="Marcar Todos"><i class="fa fa-check-circle"></i></button> <button type="button" id="UnselectAllInspector" class="btn btnUncolor01" data-toggle="tooltip" data-placement="top" title="Desmarcar Todos"><i class="fa fa-window-close"></i></button>
+                                    <table class="tblTala" id="tblInspector">
+                                        <tbody>
+                                            @foreach (var item in Model.l_T_Genm_Inspector)
+                                            {
+                                                <tr>
+                                                    <td class="clsInspector clicked01" data-id="@item.ID_PERSONA_NATURAL">@item.NOMBRE_COMPLETO</td>
+                                                </tr>
+
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            
+                        </div>
+                        <div class="row">
+                            <div class="col-md-3">
+                                <div class="form-group" id="divChequeo">
+                                    <label id="lblChequeo" for="Chequeo" class="lblColor01">Tipo Chequeo:</label> <button type="button" id="SelectAllChequeo" class="btn btnColor01" data-toggle="tooltip" data-placement="top" title="Marcar Todos"><i class="fa fa-check-circle"></i></button> <button type="button" id="UnselectAllChequeo" class="btn btnUncolor01" data-toggle="tooltip" data-placement="top" title="Desmarcar Todos"><i class="fa fa-window-close"></i></button>
+                                    <table class="tblTala" id="tblChequeo">
+                                        <tbody>
+                                            @for (int i = 0; i < Model.l_T_Mae_Tipo_Chequeo.Count; i += 2)
+                                            {
+                                                <tr>
+                                                    <td class="clsChequeo clicked01" data-id="@Model.l_T_Mae_Tipo_Chequeo[i].ID_TIPO_CHEQUEO">@Model.l_T_Mae_Tipo_Chequeo[i].DESCRIPCION</td>
+                                                    @if (i + 1 < Model.l_T_Mae_Tipo_Chequeo.Count)
+                                                    {
+                                                        <td class="clsChequeo clicked01" data-id="@Model.l_T_Mae_Tipo_Chequeo[i + 1].ID_TIPO_CHEQUEO">@Model.l_T_Mae_Tipo_Chequeo[i + 1].DESCRIPCION</td>
+                                                    }
+                                                </tr>
+
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group" id="divEvaluacion">
+                                    <label id="lblEvaluacion" for="Evaluacion" class="lblColor01">Tipo Evaluación:</label> <button type="button" id="SelectAllEvaluacion" class="btn btnColor01" data-toggle="tooltip" data-placement="top" title="Marcar Todos"><i class="fa fa-check-circle"></i></button> <button type="button" id="UnselectAllEvaluacion" class="btn btnUncolor01" data-toggle="tooltip" data-placement="top" title="Desmarcar Todos"><i class="fa fa-window-close"></i></button>
+                                    <table class="tblTala" id="tblEvaluacion">
+                                        <tbody>
+                                            @for (int i = 0; i < Model.l_T_Mae_Tipo_Evaluacion.Count; i += 2)
+                                            {
+                                                <tr>
+                                                    <td class="clsEvaluacion clicked01" data-id="@Model.l_T_Mae_Tipo_Evaluacion[i].ID_TIPO_EVALUACION">@Model.l_T_Mae_Tipo_Evaluacion[i].DESCRIPCION</td>
+                                                    @if (i + 1 < Model.l_T_Mae_Tipo_Evaluacion.Count)
+                                                    {
+                                                        <td class="clsEvaluacion clicked01" data-id="@Model.l_T_Mae_Tipo_Evaluacion[i + 1].ID_TIPO_EVALUACION">@Model.l_T_Mae_Tipo_Evaluacion[i + 1].DESCRIPCION</td>
+                                                    }
+                                                </tr>
+
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group" id="divEstado">
+                                    <label id="lblEstado" for="Estado" class="lblColor01">Estado Evaluación:</label> <button type="button" id="SelectAllEstado" class="btn btnColor01" data-toggle="tooltip" data-placement="top" title="Marcar Todos"><i class="fa fa-check-circle"></i></button> <button type="button" id="UnselectAllEstado" class="btn btnUncolor01" data-toggle="tooltip" data-placement="top" title="Desmarcar Todos"><i class="fa fa-window-close"></i></button>
+                                    <table class="tblTala" id="tblEstado">
+                                        <tbody>
+                                            @for (int i = 0; i < Model.l_T_Mae_Estado_Evaluacion.Count; i += 2)
+                                            {
+                                                <tr>
+                                                    <td class="clsEstado clicked01" data-id="@Model.l_T_Mae_Estado_Evaluacion[i].ID_ESTADO_EVALUACION_IDE">@Model.l_T_Mae_Estado_Evaluacion[i].DESCRIPCION</td>
+                                                    @if (i + 1 < Model.l_T_Mae_Tipo_Evaluacion.Count)
+                                                    {
+                                                        <td class="clsEstado clicked01" data-id="@Model.l_T_Mae_Estado_Evaluacion[i + 1].ID_ESTADO_EVALUACION_IDE">@Model.l_T_Mae_Estado_Evaluacion[i + 1].DESCRIPCION</td>
+                                                    }
+                                                </tr>
+
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group" id="divModelo">
+                                    <label id="lblModelo" for="Modelo" class="lblColor01">Modelo Aeronave:</label> <button type="button" id="SelectAllModelo" class="btn btnColor01" data-toggle="tooltip" data-placement="top" title="Marcar Todos"><i class="fa fa-check-circle"></i></button> <button type="button" id="UnselectAllModelo" class="btn btnUncolor01" data-toggle="tooltip" data-placement="top" title="Desmarcar Todos"><i class="fa fa-window-close"></i></button>
+                                    <table class="tblTala" id="tblModelo">
+                                        <tbody>
+                                            @for (int i = 0; i < Model.l_T_Modelo_Aeronave.Count; i += 6)
+                                            {
+                                                <tr>
+                                                    <td class="clsModelo clicked01" data-id="@Model.l_T_Modelo_Aeronave[i]">@Model.l_T_Modelo_Aeronave[i]</td>
+                                                    @if (i + 1 < Model.l_T_Modelo_Aeronave.Count)
+                                                    {
+                                                        <td class="clsModelo clicked01" data-id="@Model.l_T_Modelo_Aeronave[i + 1]">@Model.l_T_Modelo_Aeronave[i + 1]</td>
+                                                    }
+                                                    @if (i + 2 < Model.l_T_Modelo_Aeronave.Count)
+                                                    {
+                                                        <td class="clsModelo clicked01" data-id="@Model.l_T_Modelo_Aeronave[i + 2]">@Model.l_T_Modelo_Aeronave[i + 2]</td>
+                                                    }
+                                                    @if (i + 3 < Model.l_T_Modelo_Aeronave.Count)
+                                                    {
+                                                        <td class="clsModelo clicked01" data-id="@Model.l_T_Modelo_Aeronave[i + 3]">@Model.l_T_Modelo_Aeronave[i + 3]</td>
+                                                    }
+                                                    @if (i + 4 < Model.l_T_Modelo_Aeronave.Count)
+                                                    {
+                                                        <td class="clsModelo clicked01" data-id="@Model.l_T_Modelo_Aeronave[i + 4]">@Model.l_T_Modelo_Aeronave[i + 4]</td>
+                                                    }
+                                                    @if (i + 5 < Model.l_T_Modelo_Aeronave.Count)
+                                                    {
+                                                        <td class="clsModelo clicked01" data-id="@Model.l_T_Modelo_Aeronave[i + 5]">@Model.l_T_Modelo_Aeronave[i + 5]</td>
+                                                    }
+                                                </tr>
+
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group" id="divInstructor">
+                                    <label id="lblInstructor" class="lblColor01" for="Instructor">Instructor:</label> <button type="button" id="SelectAllInstructor" class="btn btnColor01" data-toggle="tooltip" data-placement="top" title="Marcar Todos"><i class="fa fa-check-circle"></i></button> <button type="button" id="UnselectAllInstructor" class="btn btnUncolor01" data-toggle="tooltip" data-placement="top" title="Desmarcar Todos"><i class="fa fa-window-close"></i></button>
+                                    <table class="tblTala">
+                                        <tbody>
+                                            @for (int i = 0; i < Model.l_T_Genm_Instructor.Count; i += 4)
+                                            {
+                                                <tr>
+                                                    <td class="clsInstructor clicked01" data-id="@Model.l_T_Genm_Instructor[i].ID_PERSONA_NATURAL">@Model.l_T_Genm_Instructor[i].NOMBRE_COMPLETO</td>
+                                                    @if (i + 1 < Model.l_T_Genm_Instructor.Count)
+                                                    {
+                                                        <td class="clsInstructor clicked01" data-id="@Model.l_T_Genm_Instructor[i + 1].ID_PERSONA_NATURAL">@Model.l_T_Genm_Instructor[i + 1].NOMBRE_COMPLETO</td>
+                                                    }
+                                                    @if (i + 2 < Model.l_T_Genm_Instructor.Count)
+                                                    {
+                                                        <td class="clsInstructor clicked01" data-id="@Model.l_T_Genm_Instructor[i + 2].ID_PERSONA_NATURAL">@Model.l_T_Genm_Instructor[i + 2].NOMBRE_COMPLETO</td>
+                                                    }
+                                                    @if (i + 3 < Model.l_T_Genm_Instructor.Count)
+                                                    {
+                                                        <td class="clsInstructor clicked01" data-id="@Model.l_T_Genm_Instructor[i + 3].ID_PERSONA_NATURAL">@Model.l_T_Genm_Instructor[i + 3].NOMBRE_COMPLETO</td>
+                                                    }
+                                                </tr>
+
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>                            
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+
+
+        <div>
+            <ul class="nav nav-tabs" id="tabReporte">
+                <li class="active"><a href="#rpt1" data-toggle="tab" data-id="1">1.- Dashboard 01</a></li>
+                @*<li><a href="#rpt2" data-toggle="tab" data-id="2">2.- Dashboard 02</a></li>
+                <li><a href="#rpt3" data-toggle="tab" data-id="3">3.- Dashboard 03</a></li>*@
+            </ul>
+        </div>
+        <div class="tab-content">
+            <!-- Reporte 01 -->
+            <div class="tab-pane active" id="rpt1">
+                <div id="divReportes_01"></div>
+
+            </div>
+
+            <!-- Reporte 02 -->
+            <div class="tab-pane" id="rpt2">
+                <div id="divReportes_02"></div>
+            </div>
+
+            <!-- Reporte 02 -->
+            <div class="tab-pane" id="rpt3">
+                <div id="divReportes_03"></div>
+            </div>
+
+        </div>
+    </div>
+</div>

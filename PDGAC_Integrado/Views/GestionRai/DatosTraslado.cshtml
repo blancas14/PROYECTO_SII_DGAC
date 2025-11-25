@@ -1,0 +1,89 @@
+﻿@using UtilFactoria;
+@using Entidades;
+@using Entidades.Helpers
+
+@model T_GEND_BANDEJA_RAI
+
+@{
+    var inspectores = ViewBag.Inspectores as List<T_GENM_TIPO_INSPECTOR_EMP_DS>;
+    var inspectoresAgrupados = inspectores.GroupBy(i => i.DESC_HABILITACION);
+}
+<script src="~/Content/Scripts/Base/GestionRai/js_DatosTraslado.js"></script>
+
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header modal-header-primary" style="cursor: pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title"><i class="fa fa-pencil-square-o"></i>Trasladar Rai</h4>
+        </div>
+
+        <div class="modal-body">
+            <div class="form-horizontal">
+
+
+                <div class="form-group">
+                    <label class="col-md-3 col-sm-3 control-label asterisco">Mensaje</label>
+                    <div class="col-md-9 col-sm-9">
+                        @Html.TextAreaFor(model => model.MENSAJE, new { @class = "form-control", @style = "width:100%; text-transform: none;", maxlength = "4000", rows = "4", onkeyup = "countChar(this, 4000)", @placeholder = "Ingrese un mensaje", @autocomplete = "off" })
+                        <div><span class="char-num">4000</span> caracteres</div>
+                    </div>
+                </div>
+
+                <div class="form-group" id="divCt">
+                    <label class="col-md-3 col-sm-3 control-label asterisco">Coordinación Técnica</label>
+                    <div class="col-md-9 col-sm-9">
+                        @Html.DropDownListFor(model => model.ID_COORDINACION_TECNICA, new SelectList(Model.l_T_GENM_COORDINACION_TECNICA, "ID_COORDINACION_TECNICA", "DESCRIPCION"), "", new { @class = "form-control" })
+                    </div>
+                </div>
+
+
+                <div class="form-group">
+                    <label class="col-md-3 col-sm-3 control-label asterisco">Inspectores</label>
+                    <div class="col-md-9 col-sm-9" id="inspectores-container">
+
+                        @foreach (var grupo in inspectoresAgrupados)
+                        {
+                            <fieldset>
+                                <legend class="legenda2"><strong>@grupo.Key</strong></legend>
+                                @foreach (var inspector in grupo)
+                                {
+                                    <div class="checkbox">
+                                        <label>
+                                            <input type="checkbox" class="inspector-checkbox" id="inspector_@inspector.ID_USUARIO" name="inspectores" value="@inspector.ID_USUARIO" />
+                                            @inspector.NOMBRE_INSPECTOR
+                                        </label>
+                                    </div>
+
+                                }
+
+                            </fieldset>
+                            <br />
+                        }
+
+
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="row">
+                <div class="col-sm-12 col-md-12">
+                    <div id="divErrorMensaje" class="alert alert-warning alert-dismissible" style="display: none">
+                        <a href="#" class="close close-alert">×</a>
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaErrorMensaje"></ul>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button type="button" id="btnSaveMensaje" class="btn btn-primary"><span class="glyphicon glyphicon-envelope"></span> Trasladar</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal"><span class="glyphicon glyphicon-ban-circle" aria-hidden="true"></span> Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>

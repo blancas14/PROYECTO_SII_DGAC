@@ -1,0 +1,272 @@
+﻿@model Entidades.T_GENM_PREGUNTA_EXAMEN_PVE
+
+<script src="~/Content/Scripts/Base/PvePreguntaExamen/js_DescribePictures.js" type="text/javascript"></script>
+
+@using (Html.BeginForm("frmSavePreguntaExamenPve"))
+{
+    @Html.HiddenFor(m => m.XID_PREGUNTA_EXAMEN_PVE)
+    @Html.HiddenFor(m => m.XID_VERSION_EXAMEN_PVE)
+    @Html.HiddenFor(m => m.XID_ESTRUCTURA_PREGUNTA_PVE)
+    @Html.HiddenFor(m => m.ID_FORMATO_PREGUNTA_PVE)
+
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header-primary" style="cursor:pointer;">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                <h4 class="modal-title">
+                    <strong>
+                        @if (String.IsNullOrEmpty(Model.XID_PREGUNTA_EXAMEN_PVE))
+                        {
+                            <text>Nueva Pregunta de Examen: @Model.DESC_FORMATO_PREGUNTA</text>
+                        }
+                        else
+                        {
+                            <text>Editar Pregunta de Examen: @Model.DESC_FORMATO_PREGUNTA</text>
+                        }
+                    </strong>
+                </h4>
+            </div>
+            <div class="modal-body">
+                <div class="tabbable">
+                    <ul class="nav nav-tabs nav-justified">
+                        <li class="active"><a href="#tabDatosGenerales" data-toggle="tab">Datos Generales</a></li>
+                        <li><a href="#tabRegistroPregunta" data-toggle="tab">Registro de Pregunta</a></li>
+                        <li><a href="#tabVistaPrevia" data-toggle="tab">Vista previa</a></li>
+                    </ul>
+                    <div class="tab-content">
+                        <div class="tab-pane active" id="tabDatosGenerales">
+                            @Html.HiddenFor(m => m.URL_AUDIO_ENUNCIADO)
+                            <fieldset class="dhhBorder">
+                                <legend class="dhhBorder"><strong>Datos Generales</strong></legend>
+                                <div class="form-group">
+                                    <label for="ENUNCIADO">Enunciado</label>
+                                    @Html.TextAreaFor(m => m.ENUNCIADO, new { @class = "form-control text-none", placeholder = "ENUNCIADO", rows = "10", maxlength = "4000" })
+                                </div>
+                                <div class="form-group">
+                                    <label for="AUDIO_ENUNCIADO">Audio Enunciado</label>
+                                    <div data-for="URL_AUDIO_ENUNCIADO">
+                                        @if (Model.FLG_AUDIO_ENUNCIADO)
+                                        {
+                                            <div>
+                                                <audio src="@Url.Action("DirectDownloadArchivoExamenPve", "PveFileServer", new { URL_ARCHIVO = Model.URL_AUDIO_ENUNCIADO })" preload="none" controls>
+                                                    Your browser does not support the audio element.
+                                                </audio>
+                                            </div>
+                                        }
+                                    </div>
+                                    <div class="input-group">
+                                        @Html.TextBoxFor(m => m.AUDIO_ENUNCIADO, new { @class = "form-control bg-white", placeholder = "", @readonly = true })
+                                        <span class="input-group-btn">
+                                            <button type="button" data-url="/PveFileServer/FileManager?INPUT_TARGET=URL_AUDIO_ENUNCIADO&OUTPUT_TARGET=frmSavePreguntaExamenPve&ID_TIPO_ARCHIVO_PVE=@Convert.ToInt32(UtilFactoria.EnumTipoArchivoPve.Audio)" class="btn btn-primary modalMTC2">
+                                                <i class="glyphicon glyphicon-folder-open"></i><span class="hidden-xs">Examinar …</span>
+                                            </button>
+                                        </span>
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </div>
+                        <div class="tab-pane" id="tabRegistroPregunta" data-target-error="divError2">
+                            @Html.HiddenFor(m => m.XID_PARTE_PREGUNTA_EXAMEN)
+                            @Html.HiddenFor(m => m.URL_AUDIO_PROBLEMATICA)
+                            @Html.HiddenFor(m => m.URL_IMAGEN_1)
+                            @Html.HiddenFor(m => m.URL_IMAGEN_2)
+
+                            <fieldset class="dhhBorder">
+                                <legend class="dhhBorder"><strong>Registro de Pregunta</strong></legend>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="IMAGEN_1">Imagen 1</label>
+                                            <div data-for="URL_IMAGEN_1"></div>
+                                            <div class="input-group">
+                                                @Html.TextBoxFor(m => m.IMAGEN_1, new { @class = "form-control bg-white", placeholder = "", @readonly = true })
+                                                <span class="input-group-btn">
+                                                    <button type="button" data-url="/PveFileServer/FileManager?INPUT_TARGET=URL_IMAGEN_1&OUTPUT_TARGET=frmSavePreguntaExamenPve&ID_TIPO_ARCHIVO_PVE=@Convert.ToInt32(UtilFactoria.EnumTipoArchivoPve.Imagen)" class="btn btn-primary modalMTC2">
+                                                        <i class="glyphicon glyphicon-folder-open"></i><span class="hidden-xs">Examinar …</span>
+                                                    </button>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label for="IMAGEN_2">Imagen 2</label>
+                                            <div data-for="URL_IMAGEN_2"></div>
+                                            <div class="input-group">
+                                                @Html.TextBoxFor(m => m.IMAGEN_2, new { @class = "form-control bg-white", placeholder = "", @readonly = true })
+                                                <span class="input-group-btn">
+                                                    <button type="button" data-url="/PveFileServer/FileManager?INPUT_TARGET=URL_IMAGEN_2&OUTPUT_TARGET=frmSavePreguntaExamenPve&ID_TIPO_ARCHIVO_PVE=@Convert.ToInt32(UtilFactoria.EnumTipoArchivoPve.Imagen)" class="btn btn-primary modalMTC2">
+                                                        <i class="glyphicon glyphicon-folder-open"></i><span class="hidden-xs">Examinar …</span>
+                                                    </button>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="PROBLEMATICA">Problemática</label>
+                                    @Html.TextAreaFor(m => m.PROBLEMATICA, new { @class = "form-control text-none", placeholder = "PROBLEMATICA", rows = "5", maxlength = "4000" })
+                                </div>
+                                <div class="form-group">
+                                    <label for="AUDIO_PROBLEMATICA">Audio Problemática</label>
+                                    <div data-for="URL_AUDIO_PROBLEMATICA"></div>
+                                    <div class="input-group">
+                                        @Html.TextBoxFor(m => m.AUDIO_PROBLEMATICA, new { @class = "form-control bg-white", placeholder = "", @readonly = true })
+                                        <span class="input-group-btn">
+                                            <button type="button" data-url="/PveFileServer/FileManager?INPUT_TARGET=URL_AUDIO_PROBLEMATICA&OUTPUT_TARGET=frmSavePreguntaExamenPve&ID_TIPO_ARCHIVO_PVE=@Convert.ToInt32(UtilFactoria.EnumTipoArchivoPve.Audio)" class="btn btn-primary modalMTC2">
+                                                <i class="glyphicon glyphicon-folder-open"></i><span class="hidden-xs">Examinar …</span>
+                                            </button>
+                                        </span>
+                                    </div>
+                                </div>
+                            </fieldset>
+
+                            <fieldset class="dhhBorder">
+                                <legend class="dhhBorder"><strong>Tiempo de Respuesta</strong></legend>
+                                <div class="form-horizontal">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label for="TIEMPO_PREPARACION" class="col-md-3 control-label">Tiempo de Preparación</label>
+                                                <div class="col-md-9">
+                                                    <div class="input-group">
+                                                        @Html.TextBoxFor(m => m.TIEMPO_PREPARACION, new { @class = "form-control input-val-number", placeholder = "TIEMPO DE PREPARACIÓN", maxlength = "4" })
+                                                        <span class="input-group-addon">seg.</span>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label for="TIEMPO_RESPUESTA" class="col-md-3 control-label">Tiempo de Respuesta</label>
+                                                <div class="col-md-9">
+                                                    <div class="input-group">
+                                                        @Html.TextBoxFor(m => m.TIEMPO_RESPUESTA, new { @class = "form-control input-val-number", placeholder = "TIEMPO DE RESPUESTA", maxlength = "4" })
+                                                        <span class="input-group-addon">seg.</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </fieldset>
+
+                            <div class="ui-toolbar">
+                                <button type="button" class="btn btn-primary btn-outline save"><span class="fa fa-save"></span> AGREGAR</button>
+                                <button type="button" class="btn btn-primary btn-outline cancel"><span class="fa fa-ban"></span> CANCELAR</button>
+                            </div>
+
+                            <div id="divError2" class="alert alert-warning alert-dismissible" style="display: none">
+                                <strong>No se puede grabar</strong>
+                                <ul id="ulListaError"></ul>
+                            </div>
+
+                            <div id="gridPartePreguntaExamen" class="my-1"></div>
+                        </div>
+                        <div id="tabVistaPrevia" class="tab-pane"></div>
+                    </div>
+                </div>
+
+                <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaError"></ul>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="submit" class="btn btn-primary">Guardar</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+}
+
+<script id="templateArchivoExamenPve" type="text/x-kendo-tmpl">
+    <div>
+        #if(ID_TIPO_ARCHIVO_PVE == 3) {#
+            <img src="/PveFileServer/DirectDownloadArchivoExamenPve?URL_ARCHIVO=#=URL_ARCHIVO#" alt="#=DESCRIPCION#" class="img-thumbnail center-block" style="height: 180px;">
+        #}#
+
+        #if(ID_TIPO_ARCHIVO_PVE == 4) {#
+            <video src="/PveFileServer/DirectDownloadArchivoExamenPve?URL_ARCHIVO=#=URL_ARCHIVO#" preload="none" controls>
+                Your browser does not support the video tag.
+            </video>
+        #}#
+
+        #if(ID_TIPO_ARCHIVO_PVE == 5) {#
+            <audio src="/PveFileServer/DirectDownloadArchivoExamenPve?URL_ARCHIVO=#=URL_ARCHIVO#" preload="none" controls>
+                Your browser does not support the audio element.
+            </audio>
+        #}#
+    </div>
+</script>
+
+<script id="templateVistaPrevia" type="text/x-kendo-tmpl">
+    <div class="tabbable">
+        <ul class="nav nav-pills center-pills" id="myTabs">
+            # $(MOMENTOS).each(function (key, value) { #
+                <li role="presentation" class="#if (key == 0) {# active #}#">
+                    <a href="\\#pregunta-#=key + 1#" data-toggle="tab"><span class="badge">#=key + 1#</span> Situación #=key + 1#</a>
+                </li>
+            #}); #
+        </ul>
+        <div class="tab-content">
+            # $(MOMENTOS).each(function (key, value) { #
+                <div role="tabpanel" class="tab-pane #if (key == 0) {# active #}#" id="pregunta-#=key + 1#">
+                    #if (key == 0 && FLG_AUDIO_ENUNCIADO) {#
+                        <p class="text-right">
+                            <button type="button" class="btn btn-default play-btn" data-play="0">
+                                <i class="fa fa-volume-off fa-3x"></i>
+                                <audio preload="none">
+                                    <source src="/PveFileServer/DirectDownloadArchivoExamenPve?URL_ARCHIVO=#=URL_AUDIO_ENUNCIADO#" type="audio/mpeg">
+                                    Your browser does not support the audio element.
+                                </audio>
+                            </button>
+                        </p>
+                    # } #
+
+                    #if (key == 0 && FLG_ENUNCIADO) {#
+                        <div class="well well-sm">
+                            #= ENUNCIADO #
+                        </div>
+                    # } #
+                    <div class="d-flex justify-content-between mb-1">
+                        <div class="label label-inverse lb-sm">
+                            <i class="fa fa-clock-o"></i> Tiempo preparación: #= value.TIEMPO_PREPARACION # seg
+                        </div>
+                        <div class="label label-inverse lb-sm">
+                            <i class="fa fa-hourglass-half"></i> Tiempo respuesta: #= value.TIEMPO_RESPUESTA # seg
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-xs-6">
+                            <div class="img-container">
+                                <span class="img-number">1</span>
+                                <img src="/PveFileServer/DirectDownloadArchivoExamenPve?URL_ARCHIVO=#=value.URL_IMAGEN_1#" class="img-responsive" alt="Imagen Pregunta">
+                            </div>
+                        </div>
+                        <div class="col-xs-6">
+                            <div class="img-container">
+                                <span class="img-number">2</span>
+                                <img src="/PveFileServer/DirectDownloadArchivoExamenPve?URL_ARCHIVO=#=value.URL_IMAGEN_2#" class="img-responsive" alt="Imagen Pregunta">
+                            </div>
+                        </div>
+                    </div>
+                    <br/>
+                    <div class="row">
+                        <div class="col-md-offset-2 col-md-8">
+                            <div class="panel panel-info">
+                                <div class="panel-heading fw-semibold text-center">
+                                    Pregunta #=key + 1#
+                                </div>
+                                <div class="panel-body">
+                                    <p class="text-center">#= value.PROBLEMATICA #</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            #}); #
+        </div>
+    </div>
+</script>

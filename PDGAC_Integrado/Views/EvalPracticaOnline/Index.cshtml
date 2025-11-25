@@ -1,0 +1,204 @@
+﻿@using Entidades
+@model T_GENM_SOLICITANTE_EVALUACION
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="~/Content/EstiloLicencia.css" rel="stylesheet" />
+<script src="~/Content/Scripts/Base/EvalPracticaOnline/js_Index.js"></script>
+
+<style>
+
+
+    .pendiente {
+        font-weight: bold;
+        background-color: #1E90FF;
+    }
+
+    .aprobado {
+        font-weight: bold;
+        background-color: #81F79F;
+    }
+
+    .desaprobado {
+        font-weight: bold;
+        background-color: #E74C3C;
+    }
+
+    .pagado {
+        font-weight: bold;
+        background-color: #F7BE81;
+    }
+
+    .expediente {
+        font-weight: bold;
+        background-color: #F3E2A9;
+    }
+
+    .derivado {
+        font-weight: bold;
+        background-color: #D8F781;
+    }
+
+    .programado {
+        font-weight: bold;
+        background-color: #F5A9F2;
+    }
+
+    .inspeccionado {
+        font-weight: bold;
+        background-color: #20B2AA;
+    }
+
+</style>
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            <i class="fa fa-bars"></i> Evaluación Práctica en Línea DGAC
+        </h3>
+    </div>
+    <div class="panel-body">
+        @using (Html.BeginForm("BusquedaConceptoEvaluacionOnline"))
+        {
+            <div class="form-horizontal">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder">Criterios de Búsqueda</legend>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.NOMBRE_SOLICITANTE, new { @class = "col-sm-4 control-label" })
+                                <div class="col-sm-8">
+                                    @Html.TextBoxFor(model => model.NOMBRE_SOLICITANTE, new { @class = "form-control", placeholder = "Digite el apellido de la persona" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.NUM_DOCUMENTO, new { @class = "col-sm-4 control-label" })
+                                <div class="col-sm-8">
+                                    @Html.TextBoxFor(model => model.NUM_DOCUMENTO, new { @class = "form-control", placeholder = "Nº de Documento" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <div class="col-sm-offset-4 col-sm-8">
+                                    <button type="submit" class="btn"><i class="fa fa-search"></i> Buscar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+
+            <div class="col-sm-12 col-md-12">
+                <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaError"></ul>
+                </div>
+            </div>
+
+        }
+
+        <fieldset class="dhhBorder">
+            <legend class="dhhBorder">Acciones</legend>
+            <button type="button" class="btn btn-primary" id="btnVerSolicitud"><i class="fa fa-eye"></i> Ver Solicitud</button>
+            <button type="button" class="btn btn-primary" id="btnVerTramite"><i class="fa fa-book"></i> Detalle del Trámite</button>
+            <button type="button" class="btn btn-primary" id="btnDerivar"><i class="fa fa-mail-forward"></i> Derivar Solicitud</button>
+            <button type="button" class="btn btn-primary" id="btnTrazabilidad"><i class="fa fa-signal"></i> Trazabilidad Evaluación</button>
+            <button type="button" class="btn pull-right" id="btnRepeat"><i class="fa fa-repeat"></i></button>
+        </fieldset>
+
+
+
+        <div id="ajaxDiv"></div>
+        <br />
+
+        
+        <fieldset class="dhhBorder">
+            <legend class="dhhBorder"><strong>Leyenda de la Solicitud</strong></legend>
+            <div class="row">
+
+                <div class="col-sm-12 col-md-12">
+                    <div class="col-sm-4 col-md-4">
+                        <div class="form-group">
+                            <div class="col-xs-2" style="background-color: #1e90ff; width: 40px; height: 30px"></div>
+                            <label class="col-xs-10 control-label" style="font-size:17px">En Proceso de Validación</label>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-4 col-md-4">
+                        <div class="form-group">
+                            <div class="col-xs-2" style="background-color: #81F79F; width: 40px; height: 30px"></div>
+                            <label class="col-xs-10 control-label" style="font-size:17px">Aprobado</label>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-4 col-md-4">
+                        <div class="form-group">
+                            <div class="col-xs-2" style="background-color: #E74C3C; width: 40px; height: 30px"></div>
+                            <label class="col-xs-10 control-label" style="font-size:17px">Desaprobado</label>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </fieldset>
+
+        
+
+        <fieldset class="dhhBorder">
+            <legend class="dhhBorder"><strong>Leyenda de la Evaluación</strong></legend>            
+            <div class="row">
+                <div class="col-sm-12 col-md-12">
+
+                    <div class="col-sm-4 col-md-4">
+                        <div class="form-group">
+                            <div class="col-xs-2" style="background-color: #F7BE81; width: 40px; height: 30px"></div>
+                            <label class="col-xs-10 control-label" style="font-size:17px">Evaluación Pagada</label>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-4 col-md-4">
+                        <div class="form-group">
+                            <div class="col-xs-2" style="background-color: #F3E2A9; width: 40px; height: 30px"></div>
+                            <label class="col-xs-10 control-label" style="font-size:17px">Expediente Generado</label>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-4 col-md-4">
+                        <div class="form-group">
+                            <div class="col-xs-2" style="background-color: #D8F781; width: 40px; height: 30px"></div>
+                            <label class="col-xs-10 control-label" style="font-size:17px">Derivado</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <br />
+            <div class="row">                
+                <div class="col-sm-12 col-md-12">
+
+                    <div class="col-sm-4 col-md-4">
+                        <div class="form-group">
+                            <div class="col-xs-2" style="background-color: #F5A9F2; width: 40px; height: 30px"></div>
+                            <label class="col-xs-10 control-label" style="font-size:17px">Evaluación Programada</label>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-4 col-md-4">
+                        <div class="form-group">
+                            <div class="col-xs-2" style="background-color: #20B2AA; width: 40px; height: 30px"></div>
+                            <label class="col-xs-10 control-label" style="font-size:17px">Evaluación Cumplida</label>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </fieldset>
+
+    </div>
+</div>

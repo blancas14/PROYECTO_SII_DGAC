@@ -1,0 +1,164 @@
+﻿@using Entidades;
+@model Entidades.T_GENM_VENCERT_AERONAVE_PA
+
+
+@Html.HiddenFor(model => model.XID_ANO, new { id="XID_ANO_LIST"})
+@Html.HiddenFor(model => model.XID_MES, new { id = "XID_MES_LIST" })
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="Prueba13">
+                <strong>
+                    Vencimiento de Certificado
+                </strong>
+            </h4>
+        </div>
+
+        <div class="modal-body">
+            <form class="form-horizontal">
+            
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder"><strong>Datos Generales:</strong></legend>
+                    <div class="row col-md-12">
+                        <div class="col-md-6 col-sm-6">
+                            <div class="form-group">
+                                <label class="col-md-4 control-label" for="txtfiltrors">Año / Mes:</label>
+                                <div class="col-md-8">
+                                    <p class="form-control-static">@Model.DESC_ANO<span>&nbsp;-&nbsp;</span>@Model.DESC_MES</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <button id="btnExportaVencimientos" style="display: block; width: 100%;" type="button" class="btn btn-primary "> 
+                                <span class="glyphicon glyphicon-export"></span>&nbsp;&nbsp;&nbsp;Exportar Vencimientos 
+                            </button>
+                        </div>
+                    </div>
+
+
+
+                </fieldset>
+                <p></p>
+                <div class="row modal-body">
+                    <div id="divGridVenCert"></div>
+                </div>
+
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-default btn-sm" data-dismiss="modal">Cerrar</button>
+        </div>
+    </div>
+</div>
+
+<script>
+
+    $(function () {
+
+        cargarGridListVenCert();
+
+        $("#btnExportaVencimientos").click(function () {
+            fn_MostrarReporte();
+        });
+
+
+    });
+
+    function cargarGridListVenCert() {
+
+        $("#divGridVenCert").html('');
+
+
+        var dataSource = new kendo.data.DataSource({
+            transport: {
+                read: {
+                    type: "POST",
+                    url: "/AlertaNotificacionAereo/ListarNotificaciones",
+                    contentType: "application/json",
+                    dataType: 'json'
+                },
+                parameterMap: function (options, operation) {
+                    return JSON.stringify({ objano: $('#XID_ANO_LIST').val(), objmes: $('#XID_MES_LIST').val(), page: options.page, pageSize: options.pageSize });
+                }
+            },
+            schema: {
+                data: "l_MAE_LIST_VENCERT",
+                total: "pageSize",
+                type: 'json',
+                model: {
+                    fields: {
+                        XID_VENCERT_AERONAVE_PA: { type: "string" },
+                        RNUM: { type: "string" },
+                        MATRICULA: { type: "string" },
+                        RAZON_SOCIAL: { type: "string" },
+                        DESC_SERVICIO: { type: "string" },
+                        STR_APARTIR: { type: "string" },
+                        DESC_FABRICANTE: { type: "string" },
+                        FLG_ESTADO: { type: "boolean" }
+
+
+                    }
+                }
+            },
+            pageSize: 5,
+            serverPaging: true,
+            serverFiltering: true,
+            serverSorting: true
+        });
+
+        var grid = $("#divGridVenCert").kendoGrid({
+
+            dataSource: dataSource,
+            scrollable: true,
+            pageable: true,
+            selectable: "multiple",
+            //height: 400,
+            columns: [
+                {
+                    field: "XID_VENCERT_AERONAVE_PA",
+                    title: "ID_VENCERT_AERONAVE_PA",
+                    hidden: true
+                }, {
+                    field: "RNUM",
+                    title: "<div style='text-align:center;'><strong>N°</strong></div>",
+                    width:30
+                }, {
+                    field: "MATRICULA",
+                    title: "<div style='text-align:center;'><strong>MATRÍCULA</strong></div>",
+                    width: 90
+                }, {
+                    field: "RAZON_SOCIAL",
+                    title: "<div style='text-align:center;'><strong>RAZON SOCIAL</strong></div>",
+                    width: 200
+                }, {
+                    field: "DESC_SERVICIO",
+                    title: "<div style='text-align:center;'><strong>SERVICIO</strong></div>",
+                    width: 200
+                }, {
+                    field: "STR_APARTIR",
+                    title: "<div style='text-align:center;'><strong>OBSERVACION</strong></div>",
+                    width: 250
+                }, {
+                    field: "DESC_FABRICANTE",
+                    title: "<div style='text-align:center;'><strong>FABRICANTE<br>MODELO</strong></div>",
+                    width: 150
+                }]
+        }).data("kendoGrid");
+
+    }
+
+    function fn_MostrarReporte() {
+        var Id_Ano = $.trim($("#XID_ANO_LIST").val());
+        var Id_Mes = $.trim($("#XID_MES_LIST").val());
+
+        var strRuta = "/AlertaNotificacionAereo/ExportReport"
+        strRuta += "?Id_Ano=" + Id_Ano;
+        strRuta += "&Id_Mes=" + Id_Mes;
+
+        window.open(strRuta);
+    }
+
+
+</script>

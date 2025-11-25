@@ -1,0 +1,65 @@
+﻿@model Entidades.T_GENM_INTER_RATING_PVE
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="~/Content/StylePveDGAC.css" rel="stylesheet" />
+<script src="~/Content/Scripts/Base/PveInterRating/js_Index.js" type="text/javascript"></script>
+
+<br />
+
+<div class="panel panel-primary">
+    <div class="panel-heading clearfix">
+        <h3 class="panel-title pull-left">
+            <i class="fa fa-tasks fa"></i> <strong>INTER RATING - @Model.DESCRIPCION</strong>
+        </h3>
+        <div class="btn-group pull-right">
+            <a href="@Url.Action("Index", "PveEstructuraExamen")" class="btn btn-default btn-xs"><i class="fa fa-arrow-left"></i></a>
+        </div>
+    </div>
+    <div class="panel-body">
+        <fieldset class="dhhBorder">
+            <legend class="dhhBorder fw-semibold">Search Criteria</legend>
+            @using (Html.BeginForm("frmSearchInterRatingPve"))
+            {
+                @Html.HiddenFor(m => m.XID_INTER_RATING_PVE)
+                @Html.HiddenFor(m => m.XID_ESTRUCTURA_EXAMEN_PVE)
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label>Status</label>
+                            <div class="radio">
+                                <label class="radio-inline">
+                                    @Html.RadioButtonFor(m => m.FLG_ESTADO, true, new { @checked = "checked", id = "FLG_ESTADO_ACTIVO" }) Active
+                                </label>
+                                <label class="radio-inline">
+                                    @Html.RadioButtonFor(m => m.FLG_ESTADO, false, new { id = "FLG_ESTADO_INACTIVO" }) Inactive
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fa fa-search"></i> Search
+                    </button>
+                    <button type="reset" class="btn btn-default">
+                        <i class="fa fa-refresh"></i> Refresh
+                    </button>
+                </div>
+            }
+        </fieldset>
+
+        <div class="ui-toolbar">
+            <button type="button" data-url="@Url.Action("InterRatingPve", new { XID_INTER_RATING_PVE = Model.XID_INTER_RATING_PVE })" class="btn btn-primary modalMTC">
+                <span class="fa fa-plus"></span> Add Dimension
+            </button>
+        </div>
+
+        <div id="partialInterRatingPve"></div>
+    </div>
+</div>
+

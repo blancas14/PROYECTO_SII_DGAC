@@ -1,0 +1,302 @@
+﻿@using UtilFactoria
+@using Entidades
+
+@model T_GENM_CRITERIO_ESPEC_RBS
+@{
+    ViewBag.Title = "Libro01";
+}
+
+
+<link href="https://fonts.googleapis.com/css?family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link href="~/Content/EstiloSSP.css" rel="stylesheet" />
+
+<style>
+    .k-combobox {
+        width: 100%;
+    }
+
+    .nav-tabs {
+        cursor: pointer;
+    }
+
+        .nav-tabs > li.active > a, .nav-tabs > li.active > a:focus, .nav-tabs > li.active > a:hover {
+            color: #337ab7;
+            cursor: default;
+            background-color: #fff;
+            border-bottom: 4px solid;
+        }
+
+    .fa-x {
+        font-size: 1.5em;
+        margin-top: 7px;
+    }
+
+    .mitabla {
+        border-collapse: collapse;
+        width: 100%;
+        border: 0.5px solid black;
+        font-family: Arial Narrow;
+        letter-spacing: 0.0625em;
+        font-size: 14px;
+    }
+
+        .mitabla th {
+            /*background-color: whitesmoke;*/
+            font-weight: bold;
+            /*font-family: Arial;*/
+            padding: 5px;
+            border: 0.5px solid black;
+        }
+
+        .mitabla td {
+            padding: 5px;
+            border: 0.5px solid black;
+        }
+
+    .rotate-text {
+        writing-mode: vertical-rl;
+        transform: rotate(180deg);
+        text-align: center;
+    }
+
+    .plomo {
+        background-color: whitesmoke;
+    }
+
+    .header-nivel-3 {
+        background-color: #2F75B5;
+    }
+
+    .color-white {
+        color: white;
+    }
+
+    .centrado {
+        text-align: center;
+    }
+
+    .negrita {
+        font-weight: bold;
+    }
+
+    .poblacion {
+        background-color: #C6D9F1;
+    }
+
+    .muestra {
+        background-color: #99CCFF;
+    }
+
+</style>
+
+
+<script src="~/Content/Scripts/Base/BandejaRBS/js_DatosEspecificos.js"></script>
+
+
+<div class="panel panel-primary boxes">
+    <div class="panel-heading clearfix fuente">
+        <i class="fa fa-tasks fa"></i>
+        <b>Libro 01 - Datos especificos </b>
+    </div>
+    <div class="panel-body fuente">
+        @Html.HiddenFor(model => model.XID_VIGILANCIA_RBS)
+
+        <ul class="nav nav-tabs" id="tabs">
+            <li id="tab1">
+                <a data-url="@Url.Action("Libro01", "BandejaRBS", new { Index =Model.XID_VIGILANCIA_RBS})" data-toggle="tab">
+                    <p class="list-group-item-text text-center">
+                        <strong>
+                            <span class="visible-lg visible-md">Perfil de Riesgo (ORP)</span>
+                            <span class="fa fa-user fa-x"></span>&nbsp;&nbsp;
+                        </strong>
+                    </p>
+                </a>
+            </li>
+            <li id="tab1">
+                <a data-url="@Url.Action("Libro01_IDE", "BandejaRBS", new { Index = Model.XID_VIGILANCIA_RBS })" data-toggle="tab">
+                    <p class="list-group-item-text text-center">
+                        <strong>
+                            <span class="visible-lg visible-md">Indicador de Exposición (IdE)</span>
+                            <span class="fa fa-user-circle-o fa-x"></span>&nbsp;&nbsp;
+                        </strong>
+                    </p>
+                </a>
+            </li>
+            <li id="tab1">
+                <a data-url="@Url.Action("Libro01_Matriz", "BandejaRBS", new { Index = Model.XID_VIGILANCIA_RBS })" data-toggle="tab">
+                    <p class="list-group-item-text text-center">
+                        <strong>
+                            <span class="visible-lg visible-md">Matriz de intensidad vigilancia</span>
+                            <span class="fa fa-user-circle-o fa-x"></span>&nbsp;&nbsp;
+                        </strong>
+                    </p>
+                </a>
+            </li>
+            <li id="tab1" class="active">
+                <a data-url="@Url.Action("Libro01_DatosEspecificos", "BandejaRBS", new { Index = Model.XID_VIGILANCIA_RBS })" data-toggle="tab">
+                    <p class="list-group-item-text text-center">
+                        <strong>
+                            <span class="visible-lg visible-md">Datos especificos</span>
+                            <span class="fa fa-user-circle-o fa-x"></span>&nbsp;&nbsp;
+                        </strong>
+                    </p>
+                </a>
+            </li>
+            <li id="tab1">
+                <a data-url="@Url.Action("Libro01_Programacion", "BandejaRBS", new { Index = Model.XID_VIGILANCIA_RBS })" data-toggle="tab">
+                    <p class="list-group-item-text text-center">
+                        <strong>
+                            <span class="visible-lg visible-md">Programación</span>
+                            <span class="fa fa-user-circle-o fa-x"></span>&nbsp;&nbsp;
+                        </strong>
+                    </p>
+                </a>
+            </li>
+        </ul>
+
+        <br />
+        <div class="row">
+            <div class="col-sm-4 col-md-4">
+                <div class="table-responsive">
+                    <table class="mitabla" id="tblContenido">
+
+                        <tr>
+                            <th colspan="3" class="header-nivel-3 color-white centrado">Datos especificos</th>
+                        </tr>
+                        <tr>
+                            <th class="header-nivel-3 color-white centrado">Criterio</th>
+                            <th class="header-nivel-3 color-white centrado">Población</th>
+                            <th class="header-nivel-3 color-white centrado">Muestra</th>
+                        </tr>
+                        @{
+                            var cont = 0;
+                        }
+                        @foreach (var item in Model.l_T_GENM_CRITERIO_ESPEC_RBS)
+                        {
+                            var claseColor = cont % 2 == 0 ? "" : "plomo";
+
+                            <tr class="recorrerfila @claseColor" identificador='@item.ID_CRITERIO_ESPEC_RBS'>
+                                <td style="display:none;">
+                                    @Html.Hidden("XID_POBLA_CRITERIO_RBS_" + item.ID_CRITERIO_ESPEC_RBS, item.XID_POBLA_CRITERIO_RBS, new { @id = "XID_POBLA_CRITERIO_RBS_" + item.ID_CRITERIO_ESPEC_RBS })
+                                    @Html.Hidden("ID_CRITERIO_ESPEC_RBS_" + item.ID_CRITERIO_ESPEC_RBS, item.ID_CRITERIO_ESPEC_RBS, new { @id = "ID_CRITERIO_ESPEC_RBS_" + item.ID_CRITERIO_ESPEC_RBS })
+                                </td>
+                                <td>@item.CRITERIO</td>
+                                <td>
+                                    <select name='cmbListaResutado_@item.ID_CRITERIO_ESPEC_RBS' id='cmbListaResutado_@item.ID_CRITERIO_ESPEC_RBS' identificador='@item.ID_CRITERIO_ESPEC_RBS' class='form-control cmbListaEspecifica'>
+                                        <option value="">[SELECCIONE]</option>
+                                        @foreach (var itemResultado in @Model.listaT_GENM_POBLACION_RBS)
+                                        {
+                                            if (itemResultado.ID_POBLACION_RBS == item.ID_POBLACION_RBS)
+                                            {
+                                                <option value="@itemResultado.ID_POBLACION_RBS" selected="selected" data-puntaje="@itemResultado.VALOR">@itemResultado.FILA_POBLACION</option>
+                                            }
+                                            else
+                                            {
+
+                                                <option value="@itemResultado.ID_POBLACION_RBS" data-puntaje="@itemResultado.VALOR">@itemResultado.FILA_POBLACION</option>
+
+                                            }
+
+                                        }
+                                    </select>
+                                </td>
+                                <td id="muestra_@item.ID_CRITERIO_ESPEC_RBS" class="centrado">@item.VALOR_MUESTRA</td>
+                            </tr>
+                            cont++;
+                        }
+
+                    </table>
+                </div>
+            </div>
+
+            <div class="col-sm-4 col-md-4">
+                <div class="table-responsive">
+                    <table class="mitabla" id="tblDatos">
+
+                        <tr>
+                            <th colspan="2" class="header-nivel-3 color-white centrado">Tipo Inspección</th>
+                        </tr>
+                        <tr>
+                            <th class="header-nivel-3 color-white centrado">Criterio</th>
+                            <th class="header-nivel-3 color-white centrado">Intensidad</th>
+                        </tr>
+                        
+                        @foreach (var item in Model.l_T_GENM_LISTA_VERIFICACION_DSA)
+                        {
+                            var claseColor = cont % 2 == 0 ? "" : "plomo";
+
+                            <tr class="recorrerfila @claseColor">
+
+                                <td>@item.NOMBRE_LISTA</td>
+                                <td style="background-color: @item.COLOR;" class="negrita">@item.VALOR</td>
+                            </tr>
+                            cont++;
+                        }
+
+                    </table>
+                </div>
+            </div>
+
+            <div class="col-sm-4 col-md-4">
+                <div class="table-responsive">
+                    <table class="mitabla" id="tblPoblacion">
+                        <tr>
+                            <td class="negrita centrado">Valor de la matriz</td>
+                            <td style="background-color:#FF0000" class="negrita centrado">3E, 4D, 4E, 5C, 5D, 5E</td>
+                            <td style="background-color:#FFFF00" class="negrita centrado">2C, 2D, 2E, 3B, 3C, 3D, 4A, 4B, 4C, 5A, 5B</td>
+                            <td style="background-color:#00B050" class="negrita centrado">1A,  1B, 1C, 1D, 1E, 2A, 2B, 3A</td>
+                        </tr>
+                        <tr>
+                            <td class="negrita centrado plomo">Intensidad</td>
+                            <td class="negrita centrado plomo">Riguroso</td>
+                            <td class="negrita centrado plomo">Normal</td>
+                            <td class="negrita centrado plomo">Reducido</td>
+                        </tr>
+                        <tr>
+                            <td class="poblacion negrita centrado">Poblacion</td>
+                            <td class="muestra negrita centrado" colspan="3">Muestra</td>
+                        </tr>
+                        @foreach (var fila in Model.l_T_GENM_POBLACION_RBS.Select(m => m.FILA_POBLACION).Distinct())
+                        {
+                            <tr>
+                                <td class="poblacion negrita centrado">@fila</td>
+                                @foreach (var columna in new[] { "RIGUROSO", "NORMAL", "REDUCIDO" })
+                                {
+                                    var valorObj = Model.l_T_GENM_POBLACION_RBS.FirstOrDefault(m => m.FILA_POBLACION == fila && m.COLUMNA_INTENSIDAD == columna);
+                                    var valor = valorObj != null ? valorObj.VALOR : 0;
+                                    <td class="negrita centrado">@valor</td>
+                                }
+                            </tr>
+                        }
+
+
+                    </table>
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="row fuente">
+            <div class="col-sm-12 col-md-12">
+                <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaError"></ul>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <div class="panel-footer">
+        <div class="row">
+            <div class="col-sm-6" align="left">
+                <button type="button" class="btn btn-default" id="btnBack"><i class="fa fa-arrow-left"></i> <span class="hidden-xs">Regresar</span></button>
+            </div>
+            @*<div class="col-sm-6" align="right">
+                <button type="button" class="btn btn-primary" id="btnSaveRai"><i class="glyphicon glyphicon-floppy-disk"></i><span class="hidden-xs">Guardar</span></button>
+            </div>*@
+
+
+        </div>
+    </div>
+</div>

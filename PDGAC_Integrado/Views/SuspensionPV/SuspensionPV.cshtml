@@ -1,0 +1,243 @@
+﻿@using Entidades;
+@model Entidades.T_GENM_SUSPENSION_PV_DS
+
+<script src="~/Content/Scripts/Base/SuspensionPV/js_SuspensionPV.js"></script>
+
+
+@Html.HiddenFor(model => model.XID_SUSPENSION_PV_DS, new { id = "XID_SUSPENSION_PV_DS" })
+@Html.HiddenFor(model => model.ID_SUSPENSION_PV_DS, new { id = "ID_SUSPENSION_PV_DS" })
+@Html.HiddenFor(model => model.ID_USUARIO_REG)
+@Html.HiddenFor(model => model.ID_USUARIO_ACT)
+@Html.HiddenFor(model => model.FEC_ACT)
+@Html.HiddenFor(model => model.FEC_REG)
+
+<input type="hidden" name="FLG_RESULT" id="FLG_RESULT" value="@Model.FLG_RESULT" />
+
+<div class="modal-dialog">
+    <div class="modal-content" id="modalRegHelice">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="Prueba13">
+                <strong>
+                    @if (Model.FLG_RESULT == "N")
+                    { <text>Nuevo Registro Suspensión PV</text> }
+                    else
+                    { <text>Editar Registro Suspensión PV</text> }
+
+                </strong>
+            </h4>
+        </div>
+
+        <div class="modal-body">
+            <form class="form-horizontal">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder"><strong>Datos Generales:</strong></legend>
+                    
+                    @if (Model.FLG_RESULT == "N")
+                    {
+                        <input type="hidden" id="txtSuspPV" name="txtSuspPV" />
+                        <div class="form-group">                            
+                            <div class="col-md-6 col-xs-6">
+                                @Html.RadioButtonFor(model => model.FLG_SUSPENSION, "false", new { @checked = "checked", @id = "IN_PV" }) Dentro del Plan de Vigilancia
+                            </div>
+                            <div class="col-md-6 col-xs-6">
+                                @Html.RadioButtonFor(model => model.FLG_SUSPENSION, "true", new { @id = "OUT_PV" }) Fuera del Plan de Vigilancia
+                            </div>
+                        </div>
+                        
+                        <div class="form-group" id="divPV">
+                            <label class="col-md-3 col-xs-3 control-label">Plan Vigilancia</label>
+                            <div class="col-md-9 col-xs-9">
+                                @Html.DropDownListFor(model => model.XID_PLAN_VIGILANCIA_DS, new SelectList(Model.T_GENM_PLAN_VIGILANCIA_DS, "XID_PLAN_VIGILANCIA_DS", "DESCRIPCION_ANO"), "[SELECCIONE]", new { @class = "form-control erasetext" })
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="col-md-3 col-xs-3 control-label">Razón Social</label>
+                            <div class="col-md-9 col-xs-9">
+                                @Html.DropDownListFor(model => model.XID_PERSONA_JURIDICA, new SelectList(Model.T_GENM_PERSONA_JURIDICA, "XPERSONAJURIDICA", "RAZON_SOCIAL"), "[SELECCIONE]", new { @class = "form-control erasetext" })
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="col-md-3 col-xs-3 control-label">Giro</label>
+                            <div class="col-md-9 col-xs-9">
+                                @Html.DropDownListFor(model => model.XID_GIRO, new SelectList(Model.T_GENM_GIRO, "XGIRO", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control erasetext" })                                
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="col-md-3 col-xs-3 control-label">Habilitación</label>
+                            <div class="col-md-9 col-xs-9">
+                                @Html.ListBoxFor(model => model.T_GENM_HABILITACION, new MultiSelectList(Enumerable.Empty<SelectListItem>(), "XID_HABILITACION", "DESCRIPCION"), new { @class = "form-control erasetext", @id = "XID_HABILITACION" })
+                                @*Html.DropDownListFor(model => model.XID_HABILITACION, new SelectList(Model.T_GENM_HABILITACION, "XHABILITACION", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control " })*@
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="col-md-3 col-xs-3 control-label">Fecha Suspensión</label>
+                            <div class="col-md-9 col-xs-9">
+                                @Html.TextBoxFor(model => model.FECHA_SUSPENSION, new { @class = "form-control" })
+                            </div>
+                        </div>
+                    
+                        <div class="form-group">
+                            <label class="col-md-3 col-xs-3 control-label">Tipo Suspensión:</label>
+                            <div class="col-sm-9 col-xs-9">
+                                @Html.DropDownListFor(model => model.XID_TIPO_DOCUMENTO_BAJA, new SelectList(Enumerable.Empty<SelectListItem>(), "XID_TIPO_DOCUMENTO_BAJA", "DESCRIPCION"), new { @class = "form-control erasetext", @data_width = "100%" })
+                                @*Html.DropDownListFor(model => model.XID_TIPO_DOCUMENTO_BAJA
+                                                                      , new SelectList((List<T_MAE_TIPO_DOCUMENTO_BAJA>)ViewBag.ListaTipoDocumentoBaja, "XID_TIPO_DOCUMENTO_BAJA", "DESCRIPCION"), "[SELECCIONE]", new { @placeholder = "[SELECCIONE]", @data_width = "100%" })*@
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="col-md-3 col-xs-3 control-label">Motivo:</label>
+                            <div class="col-sm-9 col-xs-9">
+                                @Html.TextAreaFor(model => model.MOTIVO, new { @class = "form-control" })
+                            </div>
+                        </div>
+                        
+                    }
+                    else
+                    {
+                       <input type="hidden" id="txtSuspPV" name="txtSuspPV" value="@Model.HIDE_SUSPENSION"/>
+                         <div class="form-group">                            
+                            <div class="col-md-6 col-xs-6">
+                                @Html.RadioButtonFor(model => model.FLG_SUSPENSION, "false", new { @checked = "checked", @id = "IN_PV" }) Dentro del Plan de Vigilancia
+                            </div>
+                            <div class="col-md-6 col-xs-6">
+                                @Html.RadioButtonFor(model => model.FLG_SUSPENSION, "true", new { @id = "OUT_PV" }) Fuera del Plan de Vigilancia
+                            </div>
+                        </div>
+                        @Html.HiddenFor(model => model.XID_PLAN_VIGILANCIA_DS)
+                        @Html.HiddenFor(model => model.XID_PERSONA_JURIDICA)
+                        @Html.HiddenFor(model => model.XID_GIRO)
+                        @Html.HiddenFor(model => model.XID_HABILITACION)
+                        
+                        <div class="form-group" id="divPV">
+                            <label class="col-md-3 col-xs-3 control-label">Plan Vigilancia:</label>
+                            <div class="col-md-9 col-xs-9">
+                                <p class="form-control-static">@Html.DisplayFor(model => model.DES_ANO)</p>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="col-md-3 col-xs-3 control-label">Razón Social:</label>
+                            <div class="col-md-9 col-xs-9">
+                                <p class="form-control-static">@Html.DisplayFor(model => model.XRAZONSOCIAL)</p>
+                            </div>
+                        </div>
+                        
+                         <div class="form-group">
+                            <label class="col-md-3 col-xs-3 control-label">Giro:</label>
+                            <div class="col-md-9 col-xs-9">
+                                <p class="form-control-static">@Html.DisplayFor(model => model.DESCRIPCION_GIRO)</p>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="col-md-3 col-xs-3 control-label">Habilitación:</label>
+                            <div class="col-md-9 col-xs-9">
+                                <p class="form-control-static">@Html.DisplayFor(model => model.DESCRIPCION_HABILITACION)</p>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="col-md-3 col-xs-3 control-label">Fecha Suspensión:</label>
+                            <div class="col-md-9 col-xs-9">
+                                <p class="form-control-static">@Html.DisplayFor(model => model.XFECHA_SUSPENSION)</p>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="col-md-3 col-xs-3 control-label">Fecha Suspensión:</label>
+                            <div class="col-md-9 col-xs-9">
+                                <p class="form-control-static">@Html.DisplayFor(model => model.DESCRIPCION_TIPO_DOCUMENTO)</p>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="col-md-3 col-xs-3 control-label">Motivo:</label>
+                            <div class="col-md-9 col-xs-9">
+                                <p class="form-control-static">@Html.DisplayFor(model => model.MOTIVO)</p>
+                            </div>
+                        </div>
+                        
+                        
+                        
+                    }
+
+                    @*
+                    <div class="form-group">
+                        <label class="col-md-3 col-xs-3 control-label">Fecha Suspensión</label>
+                        <div class="col-md-9 col-xs-9">
+                            @Html.TextBoxFor(model => model.FECHA_SUSPENSION, new { @class = "form-control" })
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="col-md-3 col-xs-3 control-label">Tipo Suspensión:</label>
+                        <div class="col-sm-9 col-xs-9">
+                            @Html.DropDownListFor(model => model.XID_TIPO_DOCUMENTO_BAJA
+                                                                  , new SelectList((List<T_MAE_TIPO_DOCUMENTO_BAJA>)ViewBag.ListaTipoDocumentoBaja, "XID_TIPO_DOCUMENTO_BAJA", "DESCRIPCION"), "[SELECCIONE]", new { @placeholder = "[SELECCIONE]", @data_width = "100%" })
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="col-md-3 col-xs-3 control-label">Motivo:</label>
+                        <div class="col-sm-9 col-xs-9">
+                            @Html.TextAreaFor(model => model.MOTIVO, new { @class = "form-control" })
+                        </div>
+                    </div>
+                    *@
+                    <div class="col-sm-12 col-md-12">
+                        <div class="col-sm-12 col-md-12">
+                            <p>
+                                <button type="button" class="btn btn-primary btn-sm "
+                                        id="btnAgregarFileD"
+                                        data-url="@Url.Action("FileSuspension", "SuspensionPV", new { file = " " })">
+                                    Agregar Archivo
+                                </button>
+                                <button type="button" class="btn btn-danger btn-sm"
+                                        data-url="@Url.Action("DeleteArchivo", "SuspensionPV", new { file = " " })"
+                                        id="btnEliminarFileD">
+                                    Eliminar Archivo
+                                </button>
+                                <button type="button" class="btn btn-default btn-sm"
+                                        @*data-url="@Url.Action("DownloadArchivo", "Discrepancia", new { file = " " })"*@
+                                        id="btnDescargarFileD">
+                                    Descargar Archivo
+                                </button>
+
+                                <a id="FileDownload" href="#" target="_blank">
+                                </a>
+                            </p>
+                            <div id="gridFilesSuspension"></div>
+                        </div>
+                    </div>
+                    
+                </fieldset>
+
+
+                
+
+            </form>
+
+
+
+            <div class="col-sm-12 col-md-12">
+                <div id="divErrorEmpresaGiroAirOpe" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaErrorEmpresaGiroAirOpe"></ul>
+                </div>
+            </div>
+
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button type="button" class="btn btn-primary btn-sm" id="btnRegistrarSuspension">Guardar</button>
+                <button type="button" class="btn btn-default btn-sm" data-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>

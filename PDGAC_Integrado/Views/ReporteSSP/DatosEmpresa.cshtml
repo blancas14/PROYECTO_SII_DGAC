@@ -1,0 +1,260 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades
+@model BEReporteSSP
+
+<div class="row">
+    <div class="form-group">
+        <div class="col-sm-12">
+            <p>
+                &nbsp;&nbsp;&nbsp;&nbsp;<a href="javascript:void(0)" onclick="btnImprimir1('divImprimir1')" class="btn btn-primary"> <i class="fa fa-print" aria-hidden="true"></i>Imprimir</a>
+            </p>
+        </div>
+    </div>
+</div>
+<div id="divImprimir1">
+    <!-- Empresa -->
+    <div class="panel panel-info">
+        <div class="panel-heading">
+            <b><i class="fa fa-address-card-o"></i> Datos de la Empresa</b>
+        </div>
+        <div class="panel-body">
+            <div class="form-horizontal">
+                @foreach (var itemPJ in Model.o_T_GENM_PERSONA_JURIDICA.T_Genm_Persona_Juridica)
+                {
+                    <div class="row">
+                        <div class="col-sm-4">
+                            <div class="form-group">
+                                <label class="control-label col-md-4" for="RUC">RUC</label>
+                                <div class="col-sm-8">
+                                    <p class="form-control-static">
+                                        @itemPJ.RUC
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-4">
+                            <div class="form-group">
+                                <label class="control-label col-md-4" for="EMPRESAS">Empresa</label>
+                                <div class="col-sm-8">
+                                    <p class="form-control-static">
+                                        @itemPJ.RAZON_SOCIAL
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-4">
+                            <div class="form-group">
+                                <label class="control-label col-md-4" for="DIRECCION">Dirección</label>
+                                <div class="col-sm-8">
+                                    <p class="form-control-static">
+                                        @itemPJ.DIRECCION
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                }
+
+
+            </div>
+        </div>
+    </div>
+    <!-- Autorizaciones -->
+    <div class="panel panel-info">
+        <div class="panel-heading">
+            <b><i class="fa fa-file-o"></i> Autorizaciones de la Empresa</b>
+        </div>
+        <div class="panel-body">
+            <div class="form-horizontal">
+
+                <table border="1" class="table table-bordered table-striped table-condensed">
+                    <tr style="background: powderblue; font-weight: bold;">
+                        <th style="text-align:center;">Autorización</th>
+                        <th style="text-align:center;">Tipo Autorización</th>
+                        <th style="text-align:center;">Estado</th>
+                        <th style="text-align:center;">Resolución Directorial</th>
+                    </tr>
+                    @if (Model.o_T_GENM_PERSONA_JURIDICA.ListaAutorizacion.Count() > 0)
+                    { 
+                        foreach (var itemAuto in Model.o_T_GENM_PERSONA_JURIDICA.ListaAutorizacion)
+                        {
+                            <tr>
+                                <td>@itemAuto.TIPO_AUTORIZACION_ORIGEN</td>
+                                <td>@itemAuto.TIPO_AUTORIZACION</td>
+                                <td>@itemAuto.TIPO_ESTADO</td>
+                                <td>@itemAuto.RESOLUCION_DIRECTORIAL</td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="4"><b>Se encontraron 0 registros</b></td>
+                        </tr>
+                    }
+                    
+                </table>
+
+
+            </div>
+        </div>
+    </div>
+    <!-- Certificaciones -->
+    <div class="panel panel-info">
+        <div class="panel-heading">
+            <b><i class="fa fa-file-o"></i> Certificaciones de la Empresa</b>
+        </div>
+        <div class="panel-body">
+            <div class="form-horizontal">
+
+                <table border="1" class="table table-bordered table-condensed">
+                    <tr style="background: powderblue; font-weight: bold;">
+                        <th style="text-align:center;">Giro</th>
+                        <th style="text-align:center;">Estado</th>
+                        <th style="text-align:center;">Nro Certificado</th>
+                        <th style="text-align:center;">Nombre Base Principal</th>
+                    </tr>
+                    @if (Model.o_T_GENM_PERSONA_JURIDICA.ListaCertificacion.Count() > 0)
+                    {
+                        foreach (var itemCert in Model.o_T_GENM_PERSONA_JURIDICA.ListaCertificacion)
+                        {
+                            <tr>
+                                <td rowspan="2">@itemCert.XGIRO</td>
+                                <td>@itemCert.TIPO_ESTADO_CERT</td>
+                                <td>@itemCert.NRO_CERTIFICADO</td>
+                                <td>@itemCert.NOMBRE_BASE_PRINCIPAL</td>
+                            </tr>
+                            <tr>
+                                <td colspan="3">
+                                    <p><b>Habilitaciones:</b></p>
+                                    @if (Model.o_T_GENM_PERSONA_JURIDICA.ListaHabilitacion.Where(p => p.ID_CERTIFICACION == itemCert.ID_CERTIFICACION).Count() > 0)
+                                    {
+                                        <ul>
+                                            @foreach (var itemHabi in Model.o_T_GENM_PERSONA_JURIDICA.ListaHabilitacion.Where(p => p.ID_CERTIFICACION == itemCert.ID_CERTIFICACION).ToList())
+                                            {
+                                                <li>@itemHabi.TIPO_HABILITACION</li>
+                                            }
+                                        </ul>
+                                    }
+                                    else
+                                    {
+                                        <p><b>Se encontraron 0 registros.</b></p>
+                                    }
+
+
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>                            
+                            <td colspan="4"><b>Se encontraron 0 registros</b></td>                            
+                        </tr>
+                    }
+                    
+                </table>
+
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Aeronave -->
+    <div class="panel panel-info">
+        <div class="panel-heading">
+            <b><i class="fa fa-plane"></i> Aeronave(s) de la Empresa</b>
+        </div>
+        <div class="panel-body">
+            <div class="form-horizontal">
+                @if (Model.o_T_GENM_AERONAVE_PA.listaMatricula.Count() > 0)
+                {
+                    <h4><b>Se encontraron @Model.o_T_GENM_AERONAVE_PA.listaMatricula[0].XCONTREGISTRO aeronave(s) operativa(s).</b></h4>
+                    
+                    <table border="1" class="table table-bordered table-striped table-condensed">
+                    <tr style="background: powderblue; font-weight: bold;">
+                        <th style="text-align:center;">Fabricante</th>
+                        <th style="text-align:center;">Modelo</th>
+                        <th style="text-align:center;">Cantidad</th>
+                    </tr>
+                    @foreach (var itemAeronave in Model.o_T_GENM_AERONAVE_PA.listaMatricula)
+                    {
+                        <tr>
+                            <td>@itemAeronave.XFABRICANTE_PA</td>
+                            <td>@itemAeronave.XDESMODELO</td>
+                            <td style="text-align:right;">@itemAeronave.ROWN</td>
+                        </tr>
+                    }
+
+                </table>
+
+                }
+                else
+                {
+                    <b>Se encontraron 0 registros.</b>
+                }
+                
+
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Personal Aeronautico -->
+    <div class="panel panel-info">
+        <div class="panel-heading">
+            <b><i class="fa fa-users"></i> Personal Aeronáutico de la Empresa</b>
+        </div>
+        <div class="panel-body">
+            <div class="form-horizontal">
+                @if (Model.o_T_GENM_PERSONAL_AERONAUTICO.l_MAE_TIPO_FUNCION.Count() > 0)
+                {
+                    <h4><b>Se encontraron @Model.o_T_GENM_PERSONAL_AERONAUTICO.l_MAE_TIPO_FUNCION[0].DESCRIPCION contratos vigentes.</b></h4>
+
+                    <table border="1" class="table table-bordered table-striped table-condensed">
+                        <tr style="background: powderblue; font-weight: bold;">
+                            <th style="text-align:center;">Tipo Función</th>
+                            <th style="text-align:center;">Cantidad</th>
+                        </tr>
+                        @foreach (var itemTipoFuncion in Model.o_T_GENM_PERSONAL_AERONAUTICO.l_MAE_TIPO_FUNCION)
+                        {
+                            <tr>
+                                <td>@itemTipoFuncion.DESCRIPCION_FUNCION</td>
+                                <td style="text-align:right;">@itemTipoFuncion.TotalVirtual</td>
+                            </tr>
+                        }
+
+                    </table>
+
+                }
+                else
+                {
+                    <b>Se encontraron 0 registros.</b>
+                }
+
+
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+<script>
+    function btnImprimir1(id) {
+        var windowImprimir = window.open();
+        $.get('@Url.Content("~/Content/boostrapTheme/bower_components/bootstrap/dist/css/bootstrap.min.css")', function (data) {
+            windowImprimir.document.write('<html><head><style>');
+            windowImprimir.document.write(data);
+            windowImprimir.document.write('</style></head><body>');
+            windowImprimir.document.write($('#' + id).html());
+            windowImprimir.document.write('</body></html>');
+            windowImprimir.print();
+            windowImprimir.close();
+        });
+    }
+</script>

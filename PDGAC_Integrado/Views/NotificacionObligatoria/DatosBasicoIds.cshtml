@@ -1,0 +1,172 @@
+﻿@using UtilFactoria;
+@model Entidades.T_GENM_DATOS_BASICO_NO
+
+
+<div class="form-horizontal">
+    
+    <fieldset>
+        <legend class="legenda2 fuente"><strong>Datos de la Aeronave</strong></legend>
+
+        @Html.HiddenFor(model => model.XID_DATOS_BASICO_NO, new { @class = "form-control", @disabled = "disabled" })
+        @Html.HiddenFor(model => model.ID_AERONAVE_PA, new { @class = "form-control", @disabled = "disabled" })
+
+        @Html.HiddenFor(model => model.XID_FABRICANTE_PA, new { @class = "form-control", @disabled = "disabled" })
+        @Html.HiddenFor(model => model.XID_MODELO_PA, new { @class = "form-control", @disabled = "disabled" })
+
+        <div class="row">
+            <div class="col-sm-4">
+                <div class="form-group">
+                    @Html.LabelFor(model => model.ID_FABRICANTE_PA, new { @class = "col-sm-4 control-label fuente" })
+                    <div class="col-sm-8">
+                        @Html.TextBoxFor(model => model.DESC_FABRICANTE, new { @class = "form-control fuente", @style = "width:100%", @autocomplete = "off", @placeholder = "FABRICANTE" })
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="form-group">
+                    @Html.LabelFor(model => model.ID_MODELO_PA, new { @class = "col-sm-4 control-label fuente" })
+                    <div class="col-sm-8">
+                        @Html.TextBoxFor(model => model.DESC_MODELO, new { @class = "form-control fuente", @style = "width:100%", @autocomplete = "off", @placeholder = "Tipo Aeronave" })
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="form-group">
+                    @Html.LabelFor(model => model.NRO_SERIE, new { @class = "col-sm-4 control-label fuente" })
+                    <div class="col-sm-8">
+                        @Html.TextBoxFor(model => model.NRO_SERIE, new { @class = "form-control fuente", @style = "width:100%", @autocomplete = "off", @placeholder = "SERIE" })
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-8">
+                <div class="form-group">
+                    @Html.LabelFor(model => model.ID_AERODROMO_ORIGEN, new { @class = "col-sm-2 control-label fuente" })
+                    <div class="col-sm-10">
+                        @Html.DropDownListFor(model => model.ID_AERODROMO_ORIGEN, new SelectList(Model.T_MAE_AERODROMO, "ID_AERODROMO", "DESCRIPCION"), "", new { @class = "form-control fuente" })
+                    </div>
+                </div>
+            </div>
+            @*<div class="col-sm-4">
+                <div class="form-group">
+                    @Html.LabelFor(model => model.ID_FASE_VUELO, new { @class = "col-sm-4 control-label fuente" })
+                    <div class="col-sm-8">
+                        @Html.DropDownListFor(model => model.XID_FASE_VUELO, new SelectList(Model.l_T_MAE_FASE_VUELO, "XID_FASE_VUELO", "DESCRIPCION"), "", new {  @class = "form-control fuente", onchange = "activarOtro(this.value , 'DESC_FASE_VUELO')"  })
+                    </div>
+                </div>
+            </div>*@
+        </div>
+
+        <div class="row">            
+            <div class="col-sm-8">
+                <div class="form-group">
+                    @Html.LabelFor(model => model.ID_AERODROMO_DESTINO, new { @class = "col-sm-2 control-label fuente" })
+                    <div class="col-sm-10">
+                        @Html.DropDownListFor(model => model.ID_AERODROMO_DESTINO, new SelectList(Model.T_MAE_AERODROMO, "ID_AERODROMO", "DESCRIPCION"), "", new { @class = "form-control fuente" })
+                    </div>
+                </div>
+            </div>
+            @*@if (Model.ID_FASE_MANTENIMIENTO != (int)EnumOtroCampo.Otro)
+            {
+                <div class="col-sm-4">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.ID_FASE_MANTENIMIENTO, new { @class = "col-sm-4 control-label fuente" })
+                        <div class="col-sm-8 divComboDESC_FASE_MANTENIMIENTO">
+                            @Html.DropDownListFor(model => model.XID_FASE_MANTENIMIENTO, new SelectList(Model.l_T_MAE_FASE_MANTENIMIENTO, "XID_FASE_MANTENIMIENTO", "DESCRIPCION"), "", new { @class = "form-control fuente", onchange = "activarOtro(this.value , 'DESC_FASE_MANTENIMIENTO')" })
+                        </div>
+                        <div class="col-sm-4 hidden divInputDESC_FASE_MANTENIMIENTO">
+                            @Html.TextBoxFor(model => model.DESC_FASE_MANTENIMIENTO, new { @class = "form-control fuente", @style = "width:100%", @autocomplete = "off", @placeholder = "OTRO" })
+                        </div>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="col-sm-4">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.ID_FASE_MANTENIMIENTO, new { @class = "col-sm-4 control-label fuente" })
+                        <div class="col-sm-4 divComboDESC_FASE_MANTENIMIENTO">
+                            @Html.DropDownListFor(model => model.XID_FASE_MANTENIMIENTO, new SelectList(Model.l_T_MAE_FASE_MANTENIMIENTO, "XID_FASE_MANTENIMIENTO", "DESCRIPCION"), "", new { @class = "form-control fuente", onchange = "activarOtro(this.value , 'DESC_FASE_MANTENIMIENTO')" })
+                        </div>
+                        <div class="col-sm-4 divInputDESC_FASE_MANTENIMIENTO">
+                            @Html.TextBoxFor(model => model.DESC_FASE_MANTENIMIENTO, new { @class = "form-control fuente", @style = "width:100%", @autocomplete = "off", @placeholder = "OTRO" })
+                        </div>
+                    </div>
+                </div>
+            }*@
+            
+        </div>
+        
+        <div class="row">
+            <div class="col-sm-4">
+                <div class="form-group">
+                    @Html.LabelFor(model => model.TSN_HORA, new { @class = "col-sm-4 control-label fuente" })
+                    <div class="col-sm-8">
+                        <div class="form-inline">
+                            @Html.TextBoxFor(model => model.TSN_HORA, new { @class = "form-control fuente clshora", @style = "width: 100px;", @maxlength = "100", @autocomplete = "off", @placeholder = "HH" }) :
+                            @Html.TextBoxFor(model => model.TSN_MINUTO, new { @class = "form-control fuente clsminuto", @style = "width: 45px;", @maxlength = "100", @autocomplete = "off", @placeholder = "MM" })
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="form-group">
+                    @Html.LabelFor(model => model.TSN_CICLO, new { @class = "col-sm-4 control-label fuente" })
+                    <div class="col-sm-8">
+                        @Html.TextBoxFor(model => model.TSN_CICLO, new { @class = "form-control fuente clsciclo", @style = "width: 100px;", @maxlength = "100", @autocomplete = "off", @placeholder = "CICLO" })
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="form-group">
+                    @Html.LabelFor(model => model.ID_PROCEDIMIENTO, new { @class = "col-sm-4 control-label fuente" })
+                    <div class="col-sm-8">
+                        @Html.DropDownListFor(model => model.ID_PROCEDIMIENTO, new SelectList(Model.l_T_MAE_SITUACION_IDS, "ID_SITUACION_IDS", "DESCRIPCION"), "", new { @class = "form-control fuente" })
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-4">
+                <div class="form-group">
+                    @Html.LabelFor(model => model.TSLMC_HORA, new { @class = "col-sm-4 control-label fuente" })
+                    <div class="col-sm-8">
+                        <div class="form-inline">
+                            @Html.TextBoxFor(model => model.TSLMC_HORA, new { @class = "form-control fuente clshora", @style = "width: 100px;", @maxlength = "100", @autocomplete = "off", @placeholder = "HH" }) :
+                            @Html.TextBoxFor(model => model.TSLMC_MINUTO, new { @class = "form-control fuente clsminuto", @style = "width: 45px;", @maxlength = "100", @autocomplete = "off", @placeholder = "MM" })
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="form-group">
+                    @Html.LabelFor(model => model.TSLMC_CICLO, new { @class = "col-sm-4 control-label fuente" })
+                    <div class="col-sm-8">
+                        @Html.TextBoxFor(model => model.TSLMC_CICLO, new { @class = "form-control fuente clsciclo", @style = "width: 100px;", @maxlength = "100", @autocomplete = "off", @placeholder = "CICLO" })
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <br />
+        <div>
+            <div id="divErrorDatosBasico" class="alert alert-warning alert-dismissible fuente" style="display: none">
+                <strong>No se puede grabar</strong>
+                <ul id="ulListaErrorDatosBasico"></ul>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-12 col-md-12">
+                <div id="gridDatosBasico">
+                </div>
+            </div>
+        </div>
+
+    </fieldset>
+        
+</div>
+

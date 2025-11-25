@@ -1,0 +1,84 @@
+﻿@using Entidades
+@model T_GENM_HORA
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="~/Content/EstiloLicencia.css" rel="stylesheet" />
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">Acumula Horas de Vuelo del año anterior (Uso exclusivo)</h3>
+    </div>
+    <div class="panel-body">
+        @using (Html.BeginForm("ACUMULA_HORAS_VUELO"))
+        {
+            <div class="form-horizontal">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder">Acumula Horas de Vuelo del año anterior</legend>
+
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label for="" class="col-sm-4 control-label">Año</label>
+                                <div class="col-sm-8">
+                                    @Html.DropDownListFor(model => model.ID_ANO, new SelectList(Model.l_MAE_ANO, "ID_ANO", "DESCRIPCION"), "[SELECCIONE]", new { @class = "kComboBox" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <div class="col-sm-offset-4 col-sm-8">
+                                    <button type="submit" class="btn btn-primary">Procesar</button>
+                                    @*<button type="submit" class="btn btn-primary">Carga de Horas de Vuelo</button>*@
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        }
+        <div class="row">
+            <div class="col-sm-12 mt">
+                <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaError"></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(function () {
+        $(".kComboBox").css("width", "100%").kendoComboBox();
+
+        $("#ACUMULA_HORAS_VUELO").submit(function (e) {
+            e.preventDefault();
+            var form = $(this);
+            if ($("#ID_ANO").val() != "") {
+                bootbox.confirm("<b>¿Esta seguro de ejecutar el acumulado de Horas de Vuelo?</b>", function (result) {
+                    if (result) {
+                        $.ajax({
+                            dataType: "json",
+                            url: "/HorasVuelo/ProcesarAcumulado",
+                            data: form.serialize(),
+                            success: function (data) {
+                                if (!data.rpta) {
+                                    errorAddModelo("divError", "ulListaError", data.errores);
+                                } else {
+                                    bootbox.alert("<b>Acumulado de horas de vuelo exitoso</b>");
+                                }
+                            }
+                        });
+                    }
+                });
+            } else {
+                bootbox.alert("<b>Todo los campos son obligatorios para la busqueda.</b>");
+            }
+        });
+    });
+</script>

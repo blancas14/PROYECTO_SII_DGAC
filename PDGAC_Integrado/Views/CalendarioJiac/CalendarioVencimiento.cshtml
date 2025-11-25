@@ -1,0 +1,304 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades
+@model T_GEND_CALENDARIO_ALERTA_JIAC
+@{
+    ViewBag.Title = "Index";
+}
+
+<style>
+    #navCalendarIndex {
+        font-weight: 600;
+    }
+
+        #navCalendarIndex li {
+            vertical-align: bottom;
+        }
+
+            #navCalendarIndex li a {
+                border: 1px solid;
+                background: #428bca;
+                color: #fff;
+            }
+</style>
+
+@using (Html.BeginForm("formCalendarIndex"))
+{
+    <input type="hidden" name="XID_ANO" value="@Model.XID_ANO">
+    <input type="hidden" name="XID_MES" value="@Model.XID_MES">
+    <input type="hidden" name="DESC_ANO" value="@Model.DESC_ANO">
+    <input type="hidden" name="ID_MES" value="@Model.ID_MES">
+
+    <div class="row">
+
+        <div class="col-lg-3">
+            <div class="form-group" id="accordion">
+                <div class="panel panel-default">
+                    @*LEYENDA DE COLORES*@
+                    <div class="panel-heading">
+                        <a class="" data-toggle="collapse"
+                           href="#collapseLeyenda">
+                            <span class="indicador glyphicon glyphicon-th-list" aria-hidden="true"></span> <b>&nbsp;LEYENDA DE COLORES</b>
+                        </a>
+
+                    </div>
+                    <div style="height: auto;" id="collapseLeyenda" class="panel-collapse collapse in">
+                        <div class="panel-body">
+                            <div class="form-horizontal">
+                                <div class="form-horizontal">
+                                    @foreach (var item in Model.l_GENM_ALERTA_JIAC)
+                                    {
+                                        <div class="col-md-12">
+                                            <span class="badge" style='background-color:@Html.DisplayFor(modelItem => item.COLOR)'>-</span>&nbsp;@Html.DisplayFor(modelItem => item.DESCRIPCION, new { @class = "text-size" })
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    @*PROGRAMACION DE EVENTOS*@
+                    <div class="panel-heading">
+                        <a class="" data-toggle="collapse"
+                           href="#collapseProgramacion">
+                            <span class="indicador glyphicon glyphicon-time" aria-hidden="true"></span> <b>&nbsp;PROGRAMACIÓN DE EVENTOS</b>
+                        </a>
+
+                    </div>
+                    <div style="height: auto;" id="collapseProgramacion" class="panel-collapse collapse in">
+                        <div class="panel-body">
+                            <div class="form-horizontal">
+                            <div class="row col-md-12">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">Desde:</label>
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(model => model.FEC_DESDE, new { @id = "FEC_DESDE" })
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">Hasta:</label>
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(model => model.FEC_HASTA, new { @id = "FEC_HASTA" })
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">Título:</label>
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(model => model.TITULO, new { @id = "TITULO" ,@class = "form-control" })
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label col-md-4">Observación:</label>
+                                    <div class="col-md-12">
+                                        @Html.TextAreaFor(model => model.OBSERVACION, new { @rows = 5, @class = "form-control", @maxlength = 250, @placeholder = "DESCRIPCIÓN ADICIONAL" })
+                                        <span id="chars"></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-sm-12 col-md-12">
+                                    <div id="divErrorSave" class="alert alert-warning alert-dismissible" style="display: none">
+                                        <strong>No se puede grabar</strong>
+                                        <ul id="ulListaErrorSave"></ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="panel-body col-md-12" align="center" >
+                                <button type="button" class="btn btn-primary" id="btnSaveEvento">
+                                    <span class="glyphicon glyphicon-floppy-save"></span>&nbsp;&nbsp;Guardar
+                                </button>
+                            </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-9">
+            <ul class="nav nav-pills nav-justified" id="navCalendarIndex">
+                <li role="presentation">
+                    @*<a href="@Url.Action("SelectVencimientos", new { str_ano = @Model.XID_ANO, str_mes = @Model.XID_MES })">
+                        Visualizar Vencimientos
+                        <span id="badgeVisualizarVencimientos" class="badge"> 0</span>
+                    </a>
+                    *@
+                    <div class="col-md-12 panel-footer" style="background-color:#337ab7;" align="center" >
+                        <font color="white"><strong>EVENTOS PROGRAMADOS</strong></font>
+                    </div>
+                </li>
+            </ul>
+            <div id="Calendar" style="margin-top:10px;margin-bottom:10px;"></div>
+        </div>
+
+    </div>
+
+
+
+}
+<script src="~/Content/Scripts/base64.js"></script>
+<script src="~/Content/Scripts/html2canvas.js"></script>
+<script src="~/Content/Scripts/canvas2image.js"></script>
+
+<script>
+    $(function () {
+
+        $("#FEC_DESDE").kendoDatePicker();
+        $("#FEC_DESDE").kendoMaskedTextBox({
+            mask: "00/00/0000"
+        });
+
+        $("#FEC_HASTA").kendoDatePicker();
+        $("#FEC_HASTA").kendoMaskedTextBox({
+            mask: "00/00/0000"
+        });
+
+
+        $("#btnSaveEvento").click(function () {
+            if (validDatosEvento()) {
+                var T_GEND_CALENDARIO_ALERTA_JIAC = {
+                    FEC_DESDE: $("#FEC_DESDE").val(),
+                    FEC_HASTA: $("#FEC_HASTA").val(),
+                    TITULO: $("#TITULO").val(),
+                    OBSERVACION: $("#OBSERVACION").val(),
+                }
+
+                console.log(T_GEND_CALENDARIO_ALERTA_JIAC);
+
+                $.ajax({
+                    datatype: 'json',
+                    contentType: "application/json",
+                    url: '/CalendarioJiac/SaveEventoExtra',
+                    type: 'POST',
+                    data: JSON.stringify({
+                        FEC_DESDE: T_GEND_CALENDARIO_ALERTA_JIAC.FEC_DESDE,
+                        FEC_HASTA: T_GEND_CALENDARIO_ALERTA_JIAC.FEC_HASTA,
+                        TITULO: T_GEND_CALENDARIO_ALERTA_JIAC.TITULO,
+                        OBSERVACION: T_GEND_CALENDARIO_ALERTA_JIAC.OBSERVACION
+                    }),
+                    beforeSend: function () {
+                        bloquoteObject();
+                    },
+                    success: function (data) {
+
+                        console.log(data);
+                        if (!data.rpta) {
+                            errorAddModelo("divErrorSave", "ulListaErrorSave", data.errores);
+                        } else {
+                            bootbox.alert("Se registro el evento con exito");
+                            $("#Calendar").fullCalendar("refetchEvents");
+
+                            $("#FEC_HASTA").val($("#FEC_DESDE").val());
+                            $("#TITULO").val('');
+                            $("#OBSERVACION").val('');
+
+                        }
+
+                        desbloqObject();
+
+                    }
+                }).fail(function (jqxhr, textStatus, error) {
+                    var err = textStatus + ', ' + error;
+                    console.log("Request Failed: " + err);
+                    desbloqObject();
+                });
+
+
+
+
+
+            }
+        });
+
+
+        $("#Calendar").fullCalendar({
+            lang: "es",
+            defaultDate: @Model.DESC_ANO + "/" + @Model.ID_MES + "/01",
+            selectable: true,
+            header: { right: '', center: 'title', left: '' },
+            events: {
+                url: "@Url.Action("GetVencimientos")?" + $("#formCalendarIndex").serialize(),
+                type: 'GET',
+                success: function () {
+
+                },
+                error: function () {
+                    bootbox.alert("Error al procesar los eventos");
+                }
+            },
+            eventRender: function eventRender(event, element, view) {
+                $(element).tooltip({ title: event.title });
+
+                var isTrue;
+                isTrue = true;
+                return isTrue;
+            },
+            eventClick: function (event, jsEvent, view) {
+
+                if (event.FLG_ALERTA)
+                {
+                        $.ajax({
+                            url: "@Url.Action("RptAlerta")?XID_CALENDARIO_ALERTA=" + event.XID_CALENDARIO_ALERTA,
+                            beforeSend: function () {
+                                bloquoteObject();
+                            },
+                        success: function (data) {
+                            desbloqObject();
+                            $(".seccionModal").html(data);
+                            $(".contenedor").modal('show');
+                            }
+                        });
+                }
+                else {
+                    $.ajax({
+                        url: "@Url.Action("RptAlertaExtra")?XID_CALENDARIO_ALERTA=" + event.XID_CALENDARIO_ALERTA,
+                        beforeSend: function () {
+                            bloquoteObject();
+                        },
+                    success: function (data) {
+                        desbloqObject();
+                        $(".seccionModal").html(data);
+                        $(".contenedor").modal('show');
+                    }
+                });
+                }
+
+                    
+            }
+        });
+    });
+
+
+
+    function validDatosEvento() {
+        $(".valError").removeClass("valError");
+        var objData = [];
+        var flg = true;
+
+        if ($("#FEC_DESDE").data("kendoDatePicker").value() == null) {
+            flg = false;
+            $("#FEC_DESDE").parents("span").addClass("valError");
+            objData.push({ "FEC_DESDE": [{ ErrorMessage: "Debe ingresar una fecha válida para la Alerta (DESDE)" }] })
+        }
+        if ($("#FEC_HASTA").data("kendoDatePicker").value() == null) {
+            flg = false;
+            $("#FEC_HASTA").parents("span").addClass("valError");
+            objData.push({ "FEC_HASTA": [{ ErrorMessage: "Debe ingresar una fecha válida para la Alerta (HASTA)" }] })
+        }
+        if ($("#TITULO").val().trim() == "") {
+            flg = false;
+            objData.push({ "TITULO": [{ ErrorMessage: "Debe Ingresar una Descripción para el Evento" }] })
+        }
+
+        if (flg) {
+            $("#divErrorSave").hide();
+        }
+        else {
+            $("#divErrorSave").html('<strong>No se puede grabar</strong><ul id="ulListaErrorSave"></ul>');
+            errorAddJS("divErrorSave", "ulListaErrorSave", objData)
+        }
+
+        return flg;
+    }
+
+</script>

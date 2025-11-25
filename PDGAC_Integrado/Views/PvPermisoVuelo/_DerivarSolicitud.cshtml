@@ -1,0 +1,239 @@
+﻿@using Entidades
+@model T_GENM_PV_SOLICITUD_PERMISO
+@Html.HiddenFor(model => model.XID_PV_SOLICITUD_PERMISO, new { @id = "XID_PV_SOLICITUD_PERMISO" })
+@Html.HiddenFor(model => model.TIPO_AMBITO, new { @id = "TIPO_AMBITO" })
+@Html.HiddenFor(model => model.XID_PV_TIPO_AMBITO, new { id = "XID_TIPO_AMBITO" })
+@Html.HiddenFor(model => model.L_GENM_PV_DERIVAR_SOLICITUD.Count, new { @id = "CANTIDAD_DERIVACIONES" })
+@Html.HiddenFor(model => model.FLG_REVISADO, new { @id = "FLG_REVISADO" })
+<script src="~/Content/Scripts/Base/PvPermisoVuelo/js_DerivarSolicitud.js"></script>
+<div class="modal-dialog modal-xl">
+    <div>@Model.L_GENM_PV_DERIVAR_SOLICITUD.Count</div>
+    <div>@Model.FLG_REVISADO</div>
+    <div class="modal-content">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="Prueba13">
+                <strong>
+                    Derivar para revisión
+                </strong>
+            </h4>
+        </div>
+        <div class="modal-body">
+            <form class="form-horizontal">
+                <div class="row">
+                    <div class="col-md-12">
+                        <fieldset class="dhhBorder">
+                            <legend class="dhhBorder"><strong>Datos Generales</strong></legend>
+                            <div class="col-md-12">
+                                <h5 class="text-primary"><span class="glyphicon glyphicon-user"></span>&nbsp;&nbsp;<strong>DATOS DE LA SOLICITUD</strong></h5>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        @Html.LabelFor(model => model.TIPO_AMBITO, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            <p class="form-control-static">@Model.TIPO_AMBITO</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        @Html.LabelFor(model => model.TIPO_AUTORIZACION, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            <p class="form-control-static">@Model.TIPO_AUTORIZACION</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        @Html.LabelFor(model => model.MOT_VUE_X_PER_AMB, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            <p class="form-control-static">@Model.MOT_VUE_X_PER_AMB</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        @Html.LabelFor(model => model.O_GEND_PV_DATOS_OPERADOR.NOMBRE_RAZON_SOCIAL, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            <p class="form-control-static">@Model.O_GEND_PV_DATOS_OPERADOR.NOMBRE_RAZON_SOCIAL</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        @Html.LabelFor(model => model.FECHA_PERMISO_INICIO, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            <p class="form-control-static">@Model.FECHA_PERMISO_INICIO</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        @Html.LabelFor(model => model.FECHA_PERMISO_FIN, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            <p class="form-control-static">@Model.FECHA_PERMISO_FIN</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        @Html.LabelFor(model => model.CANT_DIAS_OPERACION, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            <p class="form-control-static">@Model.CANT_DIAS_OPERACION</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        @Html.LabelFor(model => model.FECHA_SOLICITUD, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            <p class="form-control-static">@Model.FECHA_SOLICITUD</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        @Html.LabelFor(model => model.COMENTARIOS, new { @class = "control-label col-md-2" })
+                                        <div class="col-md-10">
+                                            <p class="form-control-static">@Model.COMENTARIOS</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <h5 class="text-primary"><span class="glyphicon glyphicon-book"></span>&nbsp;&nbsp;<strong>DERIVAR A</strong></h5>
+                                @if (Model.L_GENM_PV_DERIVAR_SOLICITUD.Count == 0)
+                                {
+                                    if (Model.FLG_REVISADO)
+                                    {
+                                        <P>ESTA SOLICITUD NO TUVO DERIVACIONES</P>
+                                    }
+                                    else
+                                    {
+                                        <div class="row" id="registrar">
+                                            <div class="col-md-12">
+                                                <div class="col-md-3">
+                                                    @Html.LabelFor(model => model.XID_AREA_EVALUACION_AUT, new { @class = "control-label asterisco" })
+                                                    @Html.DropDownListFor(model => model.XID_AREA_EVALUACION_AUT, new SelectList(Model.l_MAE_PV_AREA_EVALUACION, "XID_PV_AREA_EVALUACION", "DESCRIPCION"), "", new { @class = "form-control kDropDownList", placeholder = "[SELECCIONE]", id = "XID_PV_AREA_EVALUACION" })
+                                                </div>
+                                                <div class="col-md-3">
+                                                    @Html.LabelFor(model => model.XID_PV_ITEM_EVALUACION, new { @class = "control-label asterisco" })
+                                                    @Html.DropDownListFor(model => model.XID_PV_ITEM_EVALUACION, new SelectList(Model.l_MAE_PV_ITEM_EVALUACION, "XID_PV_ITEM_EVALUACION", "DESCRIPCION_ESP"), "", new { @class = "form-control kDropDownList", placeholder = "[SELECCIONE]", id = "XID_PV_ITEM_EVALUACION" })
+                                                </div>
+                                                <div class="col-md-3">
+                                                    @Html.LabelFor(model => model.XID_PV_AUTOR_EVALUACION, new { @class = "control-label asterisco" })
+                                                    @Html.DropDownListFor(model => model.XID_PV_AUTOR_EVALUACION, new SelectList(Model.l_GENM_PV_AUTOR_EVALUACION, "XID_PV_AUTOR_EVALUACION", "NOMBRE_EVALUADOR"), new { @class = "form-control kDropDownList", placeholder = "[SELECCIONE]", id = "XID_PV_AUTOR_EVALUACION" })
+                                                </div>
+                                                <div class="col-md-3">
+                                                    @Html.LabelFor(model => model.OBSERVACION_DERIVACION, new { @class = "control-label asterisco" })
+                                                    <div class="input-group">
+                                                        @Html.TextBoxFor(model => model.OBSERVACION_DERIVACION, new { @class = "form-control", placeholder = "OBSERVACIONES DE LA DERIVACION" })
+                                                        <div class="input-group-btn">
+                                                            <button type="button" class="btn btn-primary" id="btnAddDerivacion" data-toggle="tooltip" data-placement="bottom" title="Agregar Derivación">
+                                                                <i class="fa fa-plus"></i> <span class="hidden-md hidden-lg">Agregar Derivación</span>
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                    <span id="charsObs"></span>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-12">
+                                                <div id="divErrDerivacion" class="text-nowrap fw-semibold" style="display: none"></div>
+                                            </div>
+                                        </div>
+                                        <fieldset class="dhhBorder">
+                                            <legend class="dhhBorder"><strong>Derivaciones:</strong></legend>
+                                            <div class="mobile L_GENM_PV_DERIVAR_SOLICITUD">
+                                                <table id="gridDerivacion">
+                                                    <thead>
+                                                        <tr>
+                                                            <th data-field="XID_PV_AREA_EVALUACION">XID_PV_AREA_EVALUACION</th>
+                                                            <th data-field="AREA_EVALUACION">AREA DE EVALUACION</th>
+                                                            <th data-field="XID_PV_ITEM_EVALUACION">XID_PV_ITEM_EVALUACION</th>
+                                                            <th data-field="ITEM_EVALUACION">ASPECTO A EVALUAR</th>
+                                                            <th data-field="XID_PV_AUTOR_EVALUACION">XID_PV_AUTOR_EVALUACION</th>
+                                                            <th data-field="AUTOR_EVALUACION">DERIVADO A</th>
+                                                            <th data-field="OBSERVACION">OBSERVACION</th>
+                                                            <th data-field=""></th>
+                                                        </tr>
+                                                    </thead>
+                                                </table>
+                                            </div>
+                                        </fieldset>
+                                        <div class="col-sm-12 col-md-12">
+                                            <div id="divErrorDeriva" class="alert alert-warning alert-dismissible" style="display: none">
+                                                <strong>No se puede Derivar</strong>
+                                                <ul id="ulListaErrorDeriva"></ul>
+                                            </div>
+                                        </div>
+                                    }
+                                }
+                                else
+                                {
+                                    <fieldset class="dhhBorder" id="visualizar">
+                                        <legend class="dhhBorder"><strong>Derivaciones:</strong></legend>
+                                        <div class="table-responsive">
+                                            <table id="gridInformacionDerivacion" class="table table-bordered table-condensed table-hover table-striped">
+                                                <thead>
+                                                    <tr style="background:#ddd; font-weight:600; text-align:center;">
+                                                        <th> N°</th>
+                                                        <th>AREA DE EVALUACION</th>
+                                                        <th>ASPECTO A EVALUAR</th>
+                                                        <th>DERIVADO POR</th>
+                                                        <th>OBSERVACIONES DE LA DERIVACION</th>
+                                                        <th>FECHA DE DERIVACION</th>
+                                                        <th>RECIBIDO POR</th>
+                                                        <th>FECHA DE RECEPCION</th>
+                                                        <th>ESTADO</th>
+                                                        <th>OBSERVACIONES DE LA RESPUESTA</th>
+                                                        <th>FECHA DE RESPUESTA</th>
+                                                        <th>DOCUMENTO ADJUNTO</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    @{
+                                                        var cont = 0;
+                                                        foreach (T_GENM_PV_DERIVAR_SOLICITUD item in Model.L_GENM_PV_DERIVAR_SOLICITUD)
+                                                        {
+                                                            cont = cont + 1;
+                                                            <tr>
+                                                                <td>@cont.ToString()</td>
+                                                                <td>@item.AREA_EVALUACION</td>
+                                                                <td>@item.ITEM_EVALUACION</td>
+                                                                <td>@item.USUARIO_ORIGEN</td>
+                                                                <td>@item.OBSERVACION_DERIVACION</td>
+                                                                <td>@item.STR_FEC_DERIVACION</td>
+                                                                <td>@item.USUARIO_DESTINO</td>
+                                                                <td>@item.STR_FEC_RECEPCION</td>
+                                                                <td>@item.ESTADO_DERIVACION</td>
+                                                                <td>@item.OBSERVACION_RESPUESTA</td>
+                                                                <td>@item.STR_FEC_RESPUESTA</td>
+                                                                <td>
+                                                                    @if (!string.IsNullOrEmpty(item.NOMBRE_FILE))
+                                                                    {
+                                                                        <button type="button" id="docRptaDerivacion_@cont" class="btn btn-primary btn-sm" data-url="@Url.Action("File_Respuesta_Derivacion", "PvPermisoVuelo", new { })" data-nombre-file="@item.NOMBRE_FILE"><span class="fa fa-file-pdf-o fa-1x"></span>&nbsp;&nbsp;@item.NOMBRE_REFERENCIAL</button>
+                                                                    }
+                                                                    else
+                                                                    {
+                                                                        if (!string.IsNullOrEmpty(item.STR_FEC_RESPUESTA))
+                                                                        {
+                                                                            <P>SIN DOCUMENTACION ADJUNTA</P>
+                                                                        }
+                                                                    }
+                                                                </td>
+                                                            </tr>
+                                                        }
+                                                    }
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </fieldset>
+                                }
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+            </form>
+            <div class="row">
+                <div class="col-sm-12 col-md-12">
+                    <div id="divErrorDerivacion" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaErrorDerivacion"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            @if (Model.L_GENM_PV_DERIVAR_SOLICITUD.Count == 0 && !Model.FLG_DERIVADO)
+            {
+                <button type="button" class="btn btn-primary" id="btnSendDerivacion"><span class="fa fa-share"></span>&nbsp;Derivar</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+            }
+            else
+            {
+                <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
+            }
+        </div>
+    </div>
+</div>

@@ -1,0 +1,148 @@
+﻿@model Entidades.T_MAE_ESTRUCTURA_SECCION_PVE
+
+<script src="~/Content/Scripts/Base/PveEstructuraSeccion/js_EstructuraSeccionPve.js" type="text/javascript"></script>
+
+@using (Html.BeginForm("frmSaveEstructuraSeccionPve"))
+{
+    @Html.HiddenFor(m => m.XID_ESTRUCTURA_SECCION_PVE)
+    @Html.HiddenFor(m => m.XID_ESTRUCTURA_PARTE_PVE)
+    @Html.HiddenFor(m => m.NRO_SECCION)
+    @Html.HiddenFor(m => m.URL_MULTIMEDIA_ENUNCIADO)
+    @Html.HiddenFor(m => m.URL_AUDIO_ENUNCIADO)
+
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header-primary" style="cursor:pointer;">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                <h4 class="modal-title">
+                    <strong>
+                        @if (String.IsNullOrEmpty(Model.XID_ESTRUCTURA_SECCION_PVE))
+                        {
+                            <text>Nueva Sección de Examen</text>
+                        }
+                        else
+                        {
+                            <text>Editar Sección de Examen</text>
+                        }
+                    </strong>
+                </h4>
+            </div>
+            <div class="modal-body">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder"><strong>Datos Generales</strong></legend>
+                    <div class="form-group">
+                        <label for="DESCRIPCION" class="asterisco">Descripción</label>
+                        @Html.TextBoxFor(m => m.DESCRIPCION, new { @class = "form-control text-none", placeholder = "DESCRIPCIÓN", maxlength = "150" })
+                    </div>
+
+                    <div class="form-group">
+                        <label for="MULTIMEDIA_ENUNCIADO">Multimedia File</label>
+                        <div class="radio">
+                            <label class="radio-inline">
+                                @Html.RadioButtonFor(m => m.ID_TIPO_ARCHIVO_PVE, Convert.ToInt32(UtilFactoria.EnumTipoArchivoPve.Imagen), new { @checked = "checked" }) Image
+                            </label>
+                            <label class="radio-inline">
+                                @Html.RadioButtonFor(m => m.ID_TIPO_ARCHIVO_PVE, Convert.ToInt32(UtilFactoria.EnumTipoArchivoPve.Video)) Video
+                            </label>
+                        </div>
+                        <div data-for="URL_MULTIMEDIA_ENUNCIADO">
+                            @if (Model.FLG_MULTIMEDIA_ENUNCIADO)
+                            {
+                                <div>
+                                    @if (Model.ID_TIPO_ARCHIVO_PVE == (Int32)UtilFactoria.EnumTipoArchivoPve.Video)
+                                    {
+                                        <video src="@Url.Action("DirectDownloadArchivoExamenPve", "PveFileServer", new { URL_ARCHIVO = Model.URL_MULTIMEDIA_ENUNCIADO })" controls style="height: 180px;">
+                                            Your browser does not support the video tag.
+                                        </video>
+                                    }
+                                    else
+                                    {
+                                        <img src="@Url.Action("DirectDownloadArchivoExamenPve", "PveFileServer", new { URL_ARCHIVO = Model.URL_MULTIMEDIA_ENUNCIADO })" alt="@Model.MULTIMEDIA_ENUNCIADO" class="img-thumbnail" style="height: 180px;">
+                                    }
+                                </div>
+                            }
+                        </div>
+                        <div class="input-group">
+                            @Html.TextBoxFor(m => m.MULTIMEDIA_ENUNCIADO, new { @class = "form-control bg-white", placeholder = "", @readonly = true })
+                            <span class="input-group-btn">
+                                <button type="button" data-url="@Url.Action("FileManager", "PveFileServer", new { INPUT_TARGET = "URL_MULTIMEDIA_ENUNCIADO", OUTPUT_TARGET = "frmSaveEstructuraSeccionPve", ID_TIPO_ARCHIVO_PVE = (Model.FLG_MULTIMEDIA_ENUNCIADO ? Model.ID_TIPO_ARCHIVO_PVE : Convert.ToInt32(UtilFactoria.EnumTipoArchivoPve.Imagen)) })" class="btn btn-primary modalMTC2">
+                                    <i class="glyphicon glyphicon-folder-open"></i><span class="hidden-xs">Choose File</span>
+                                </button>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ENUNCIADO">Directions</label>
+                        @Html.TextAreaFor(m => m.ENUNCIADO, new { @class = "form-control text-none", placeholder = "Directions", rows = "10", maxlength = "4000" })
+                    </div>
+
+                    <div class="form-group">
+                        <label for="AUDIO_ENUNCIADO">Audio File</label>
+                        <div data-for="URL_AUDIO_ENUNCIADO">
+                            @if (Model.FLG_AUDIO_ENUNCIADO)
+                            {
+                                <div>
+                                    <audio src="@Url.Action("DirectDownloadArchivoExamenPve", "PveFileServer", new { URL_ARCHIVO = Model.URL_AUDIO_ENUNCIADO })" controls>
+                                        Your browser does not support the audio element.
+                                    </audio>
+                                </div>
+                            }
+                        </div>
+                        <div class="input-group">
+                            @Html.TextBoxFor(m => m.AUDIO_ENUNCIADO, new { @class = "form-control bg-white", placeholder = "", @readonly = true })
+                            <span class="input-group-btn">
+                                <button type="button" data-url="@Url.Action("FileManager", "PveFileServer", new { INPUT_TARGET = "URL_AUDIO_ENUNCIADO", OUTPUT_TARGET = "frmSaveEstructuraSeccionPve", ID_TIPO_ARCHIVO_PVE = Convert.ToInt32(UtilFactoria.EnumTipoArchivoPve.Audio) })" class="btn btn-primary modalMTC2">
+                                    <i class="glyphicon glyphicon-folder-open"></i><span class="hidden-xs">Choose File</span>
+                                </button>
+                            </span>
+                        </div>
+                    </div>
+
+                    @if (String.IsNullOrEmpty(Model.XID_ESTRUCTURA_SECCION_PVE))
+                    {
+                        @Html.HiddenFor(m => m.FLG_ESTADO)
+                    }
+                    else
+                    {
+                        <div class="form-group">
+                            <label for="FLG_ESTADO">Estado</label>
+                            <div class="checkbox">
+                                <label>@Html.CheckBoxFor(m => m.FLG_ESTADO, true) Activo</label>
+                            </div>
+                        </div>
+                    }
+                </fieldset>
+
+                <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaError"></ul>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="submit" class="btn btn-primary">Guardar</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+}
+
+<script id="templateArchivoExamenPve" type="text/x-kendo-tmpl">
+    <div>
+        #if(ID_TIPO_ARCHIVO_PVE == 3) {#
+            <img src="/PveFileServer/DirectDownloadArchivoExamenPve?URL_ARCHIVO=#=URL_ARCHIVO#" alt="#=DESCRIPCION#" class="img-thumbnail" style="height: 180px;">
+        #}#
+
+        #if(ID_TIPO_ARCHIVO_PVE == 4) {#
+            <video src="/PveFileServer/DirectDownloadArchivoExamenPve?URL_ARCHIVO=#=URL_ARCHIVO#" controls style="height: 180px;">
+                Your browser does not support the video tag.
+            </video>
+        #}#
+
+        #if(ID_TIPO_ARCHIVO_PVE == 5) {#
+            <audio src="/PveFileServer/DirectDownloadArchivoExamenPve?URL_ARCHIVO=#=URL_ARCHIVO#" controls>
+                Your browser does not support the audio element.
+            </audio>
+        #}#
+    </div>
+</script>

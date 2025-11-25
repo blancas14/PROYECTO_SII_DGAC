@@ -1,0 +1,495 @@
+﻿@using UtilFactoria
+@using Entidades
+@model Entidades.T_GENM_PERSONA_JURIDICA
+@using System.Web.Mvc
+@{
+    ViewBag.Title = "PersonaJuridica";
+}
+
+<script src="~/Content/Scripts/Base/JuntaInfraciones/js_JuntaInfraciones.js"></script>
+        @*@if (!Model.XPERSONAJURIDICA.Equals(" "))
+        {
+            <h3>Edición de Persona Jurídica</h3>
+        }
+        else
+        {
+            <h3>Registro de Persona Jurídica</h3>
+        }*@
+
+
+@Html.HiddenFor(model => model.XPERSONAJURIDICA, new { id = "XPERSONAJURIDICA" })
+            
+    <script src="~/Content/Scripts/Base/PersonaJuridica/js_PersonaJuridica.js"></script> 
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="panel panel-primary">
+
+                    @if (!Model.XPERSONAJURIDICA.Equals(" "))
+                    {
+                        @Html.Raw("<div class='panel-heading'><i class='fa fa-tasks fa'></i> Control Junta de Infracciones </div> ")
+                    }
+                    else
+                    {
+                        @Html.Raw("<div class='panel-heading'><i class='fa fa-tasks fa'></i> Registro de Persona Jurídica </div> ")
+                        
+                    }
+                
+
+
+                <div class="panel-body">
+
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder">Datos del Infractor</legend>
+                        <div class="row form-horizontal">
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.RAZON_SOCIAL, new { @class = "col-md-3 control-label small" })
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(model => model.RAZON_SOCIAL, new { @class = "form-control input-sm", @readonly = "readonly" })
+                                        @Html.ValidationMessageFor(model => model.RAZON_SOCIAL)
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.DIRECCION, new { @class = "col-md-3 control-label small" })
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(model => model.DIRECCION, new { @class = "form-control input-sm", @readonly = "readonly", @id = "DIRECCIONPJ" })
+                                        @Html.ValidationMessageFor(model => model.DIRECCION)
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.TELEFONO1, new { @class = "col-md-3 control-label small" })
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(model => model.TELEFONO1, new { @class = "form-control input-sm", placeholder = "Ingrese Teléfono", @onkeypress = "return campoNumero(event)", @maxlength = 9 })
+                                        @Html.ValidationMessageFor(model => model.TELEFONO1)
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.EMAIL, new { @class = "col-md-3 control-label small" })
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(model => model.EMAIL, new { @class = "form-control input-sm", @type = "email", placeholder = "Ingrese E-Mail" })
+                                        @Html.ValidationMessageFor(model => model.EMAIL)
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </fieldset>
+
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder">Junta de Infraccioniones</legend>
+                        <div class="row form-horizontal">
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-md-3 control-label small">Tramite Documentario</label>
+                                    <div class="col-md-6">
+                                        @Html.TextBoxFor(model => model.RUC, new { @class = "form-control input-sm", placeholder = "Ingrese el RUC", maxlength = "11", @onkeypress = "return campoNumero(event)" })
+                                        @Html.ValidationMessageFor(model => model.RUC)
+                                    </div>
+                                    <div class="btn-group" role="group" aria-label="...">
+                                        <button id="btnBuscarPorRuc" type="button" class="btn btn-primary btn-sm"><span class="glyphicon glyphicon-search"></span>&nbsp; Buscar</button>
+                                        <button id="btnCancelarPorRuc" type="button" class="btn btn-default btn-sm"><span class="glyphicon glyphicon-repeat"></span>&nbsp; Limpiar</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-md-3 control-label small">Número de Expediente</label>
+                                    <div class="col-md-9">
+                                        <input type="text" class="form-control input-sm" />
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <div class="col-sm-12 col-md-12">
+                                <fieldset class="dhhBorder">
+                                    <legend class="dhhBorder">Infracción</legend>
+                                    <div class="col-sm-6 col-md-6">
+                                        <div class="form-group">
+                                            <label class="col-md-3 control-label small">Descripcion</label>
+                                            <div class="col-md-9">
+                                                <input type="text" class="form-control input-sm" />
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                    <div class="col-sm-6 col-md-6">
+                                        <div class="form-group">
+                                            <label class="col-md-3 control-label small">Lugar</label>
+                                            <div class="col-md-9">
+                                                <input type="text" class="form-control input-sm" />
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                    <div class="col-sm-6 col-md-6">
+                                        <div class="form-group">
+                                            <label class="col-md-3 control-label small">Fecha Hecho</label>
+                                            <div class="col-md-9">
+                                                <input type="text" class="form-control input-sm" id="IdFecha" />
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                </fieldset>
+                            </div>
+
+                            
+                            <div class="col-sm-12 col-md-12">
+                                <fieldset class="dhhBorder">
+                                    <legend class="dhhBorder">Origen del Sometimiento</legend>
+                                    <div class="col-sm-6 col-md-6">
+                                        <div class="form-group">
+                                            <label class="col-md-3 control-label small">Area Solicitante</label>
+                                            <div class="col-md-9">
+                                                <input type="text" class="form-control input-sm" />
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                    <div class="col-sm-6 col-md-6">
+                                        <div class="form-group">
+                                            <label class="col-md-3 control-label small">Documento de incio</label>
+                                            <div class="col-md-9">
+                                                <input type="text" class="form-control input-sm" />
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                    <div class="col-sm-6 col-md-6">
+                                        <div class="form-group">
+                                            <label class="col-md-3 control-label small">Fecha</label>
+                                            <div class="col-md-9">
+                                                <input type="text" class="form-control input-sm" id="IdFecha2" />
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                </fieldset>
+                            </div>
+
+                            <div class="col-sm-6 col-md-6">
+                                <fieldset class="dhhBorder">
+                                    <legend class="dhhBorder">Sometimiento</legend>
+                                    <div class="col-sm-12 col-md-12">
+                                        <div class="form-group">
+                                            <label class="col-md-3 control-label small">Documento</label>
+                                            <div class="col-md-9">
+                                                <input type="text" class="form-control input-sm" />
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                    <div class="col-sm-12 col-md-12">
+                                        <div class="form-group">
+                                            <label class="col-md-3 control-label small">Fecha</label>
+                                            <div class="col-md-9">
+                                                <input type="text" class="form-control input-sm" id="IdFecha3" />
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                </fieldset>
+                            </div>
+
+                            <div class="col-sm-6 col-md-6">
+                                <fieldset class="dhhBorder">
+                                    <legend class="dhhBorder">Dictamen</legend>
+                                    <div class="col-sm-12 col-md-12">
+                                        <div class="form-group">
+                                            <label class="col-md-3 control-label small">Documento</label>
+                                            <div class="col-md-9">
+                                                <input type="text" class="form-control input-sm" />
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                    <div class="col-sm-12 col-md-12">
+                                        <div class="form-group">
+                                            <label class="col-md-3 control-label small">Fecha</label>
+                                            <div class="col-md-9">
+                                                <input type="text" class="form-control input-sm" id="IdFecha4" />
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                </fieldset>
+                            </div>
+
+                            <div class="col-sm-12 col-md-12">
+                                <fieldset class="dhhBorder">
+                                    <legend class="dhhBorder">Resolución Directorial</legend>
+                                    <div class="col-sm-6 col-md-6">
+                                        <div class="form-group">
+                                            <label class="col-md-3 control-label small">Número</label>
+                                            <div class="col-md-9">
+                                                <input type="text" class="form-control input-sm" />
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                    <div class="col-sm-6 col-md-6">
+                                        <div class="form-group">
+                                            <label class="col-md-3 control-label small">Fecha</label>
+                                            <div class="col-md-9">
+                                                <input type="text" class="form-control input-sm" id="IdFecha5" />
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                    <div class="col-sm-6 col-md-6">
+                                        <div class="form-group">
+                                            <label class="col-md-3 control-label small">Disposición/Sanción</label>
+                                            <div class="col-md-9">
+                                                <input type="text" class="form-control input-sm" />
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                    <div class="col-sm-6 col-md-6">
+                                        <div class="form-group">
+                                            <label class="col-md-3 control-label small">Monto</label>
+                                            <div class="col-md-9">
+                                                <input type="text" class="form-control input-sm" />
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                </fieldset>
+
+                                <fieldset class="dhhBorder">
+                                    <legend class="dhhBorder">Asesor Técnico Aeronautico</legend>
+                                    <div class="col-sm-6 col-md-6">
+                                        <div class="form-group">
+                                            <label class="col-md-3 control-label small">Trámite Documentario</label>
+                                            <div class="col-md-9">
+                                                <input type="text" class="form-control input-sm" />
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                    <div class="col-sm-6 col-md-6">
+                                        <div class="form-group">
+                                            <label class="col-md-3 control-label small">Número de Resolucion</label>
+                                            <div class="col-md-9">
+                                                <input type="text" class="form-control input-sm" />
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6 col-md-6">
+                                        <div class="form-group">
+                                            <label class="col-md-3 control-label small">Fecha de Resolucion</label>
+                                            <div class="col-md-9">
+                                                <input type="text" class="form-control input-sm" id="IdFecha6" />
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                    <div class="col-sm-6 col-md-6">
+                                        <div class="form-group">
+                                            <label class="col-md-3 control-label small">Resultado</label>
+                                            <div class="col-md-9">
+                                                <input type="text" class="form-control input-sm" />
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                </fieldset>
+
+                                <fieldset class="dhhBorder">
+                                    <legend class="dhhBorder">Vice Ministerio de Transportes</legend>
+                                    <div class="col-sm-6 col-md-6">
+                                        <div class="form-group">
+                                            <label class="col-md-3 control-label small">Trámite Documentario</label>
+                                            <div class="col-md-9">
+                                                <input type="text" class="form-control input-sm" />
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                    <div class="col-sm-6 col-md-6">
+                                        <div class="form-group">
+                                            <label class="col-md-3 control-label small">Número de Resolucion</label>
+                                            <div class="col-md-9">
+                                                <input type="text" class="form-control input-sm" />
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6 col-md-6">
+                                        <div class="form-group">
+                                            <label class="col-md-3 control-label small">Fecha de Resolucion</label>
+                                            <div class="col-md-9">
+                                                <input type="text" class="form-control input-sm" id="IdFecha7" />
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                    <div class="col-sm-6 col-md-6">
+                                        <div class="form-group">
+                                            <label class="col-md-3 control-label small">Resultado</label>
+                                            <div class="col-md-9">
+                                                <input type="text" class="form-control input-sm" />
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                </fieldset>
+
+                                <fieldset class="dhhBorder">
+                                    <legend class="dhhBorder">Pago Junta de Infracciones</legend>
+                                    <div class="col-sm-6 col-md-6">
+                                        <div class="form-group">
+                                            <label class="col-md-3 control-label small">Trámite Documentario</label>
+                                            <div class="col-md-9">
+                                                <input type="text" class="form-control input-sm" />
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                    <div class="col-sm-6 col-md-6">
+                                        <div class="form-group">
+                                            <label class="col-md-3 control-label small">Monto S/.</label>
+                                            <div class="col-md-9">
+                                                <input type="text" class="form-control input-sm" />
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6 col-md-6">
+                                        <div class="form-group">
+                                            <label class="col-md-3 control-label small">Recibo de Acotación</label>
+                                            <div class="col-md-9">
+                                                <input type="text" class="form-control input-sm" />
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                    <div class="col-sm-6 col-md-6">
+                                        <div class="form-group">
+                                            <label class="col-md-3 control-label small">Fecha</label>
+                                            <div class="col-md-9">
+                                                <input type="text" class="form-control input-sm" id="IdFecha8" />
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                </fieldset>
+
+                                <fieldset class="dhhBorder">
+                                    <legend class="dhhBorder">Procuraduría Pública del MTC</legend>
+                                    <div class="col-sm-6 col-md-6">
+                                        <div class="form-group">
+                                            <label class="col-md-3 control-label small">Trámite Documentario</label>
+                                            <div class="col-md-9">
+                                                <input type="text" class="form-control input-sm" />
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                    <div class="col-sm-6 col-md-6">
+                                        <div class="form-group">
+                                            <label class="col-md-3 control-label small">Nº del Expediente Judicial</label>
+                                            <div class="col-md-9">
+                                                <input type="text" class="form-control input-sm" />
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6 col-md-6">
+                                        <div class="form-group">
+                                            <label class="col-md-3 control-label small">Sentencia</label>
+                                            <div class="col-md-9">
+                                                <input type="text" class="form-control input-sm" />
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                </fieldset>
+
+                                <fieldset class="dhhBorder">
+                                    <legend class="dhhBorder">Ejecutor Coactivo del MTC</legend>
+                                    <div class="col-sm-6 col-md-6">
+                                        <div class="form-group">
+                                            <label class="col-md-3 control-label small">Trámite Documentario</label>
+                                            <div class="col-md-9">
+                                                <input type="text" class="form-control input-sm" />
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                    <div class="col-sm-6 col-md-6">
+                                        <div class="form-group">
+                                            <label class="col-md-3 control-label small">Monto S/.</label>
+                                            <div class="col-md-9">
+                                                <input type="text" class="form-control input-sm" />
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6 col-md-6">
+                                        <div class="form-group">
+                                            <label class="col-md-3 control-label small">Recibo de Acotación</label>
+                                            <div class="col-md-9">
+                                                <input type="text" class="form-control input-sm" />
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                    <div class="col-sm-6 col-md-6">
+                                        <div class="form-group">
+                                            <label class="col-md-3 control-label small">Fecha</label>
+                                            <div class="col-md-9">
+                                                <input type="text" class="form-control input-sm" id="IdFecha9" />
+                                            </div>
+
+                                        </div>
+                                    </div>
+
+                                </fieldset>
+                            </div>
+
+                    </div>
+
+                    </fieldset>                    
+                                           
+</div>
+                </div>
+            </div>
+    </div>

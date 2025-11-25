@@ -1,0 +1,193 @@
+﻿@using Entidades
+@model BERegistrarUsuarioIDE
+
+<style>
+    .icono-eliminar {
+        color: red;
+        margin-left: 10px;
+    }
+
+</style>
+<script src="~/Content/Scripts/Base/RegistrarIDE/js_Usuario.js"></script>
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header modal-header-primary" style="cursor: pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title"><i class="fa fa-pencil-square-o"></i>Registrar Usuario - <b>@Model.o_T_GENM_PERSONA_NATURAL.NOMBRE_COMPLETO</b></h4>
+        </div>
+        @Html.HiddenFor(model => model.o_T_GENM_USUARIO.XID_PERSONA_NATURAL, new { @id = "XID_PERSONA_NATURAL" })
+        @Html.HiddenFor(model => model.XID_BANDEJA_IDE, new { @id = "XID_BANDEJA_IDE" })
+        @Html.HiddenFor(model => model.XID_INS_EMPRESA_IDE, new { @id = "XID_INS_EMPRESA_IDE" })
+        @Html.HiddenFor(model => model.FLG_CLAVE, new { @id = "FLG_CLAVE" })
+        <div class="modal-body">
+            
+            <div class="panel panel-info">
+                <div class="panel-heading">
+                    <i class="fa fa-user-circle-o"></i> Datos del Usuario
+                </div>
+                <div class="panel-body">
+                    <div class="row form-horizontal">
+                        <div class="col-md-12">
+                            <div class="alert alert-info alert-dismissible">
+                                <strong>NOTA :</strong>
+                                <span>Adicionar al login la abreviatura de la empresa.</span><br>
+                                <span>EJEMPLO:<br> Para el usuario IVAN SOTO MATOS de <b>LAN PERU S.A.</b> corresponderia el login <strong>ISOTOM<font color="#AA351C">LP</font>1</strong></span><br>
+                                <span>Usuarios cuyo login no cumplan con lo indicado seran deshabilitados.</span>
+                            </div>
+                        </div>
+                    </div>
+                    <br />
+
+
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.NRO_CORRELATIVO, new { @class = "control-label" })
+                                @Html.TextBoxFor(model => model.NRO_CORRELATIVO, new { @class = "form-control", @placeholder = "NRO CORRELATIVO", @autocomplete = "off", @readonly = "readonly" })
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.o_T_GENM_USUARIO.XPERSONAJURIDICA, new { @class = "control-label asterisco" })
+                                @Html.DropDownListFor(model => model.o_T_GENM_USUARIO.XPERSONAJURIDICA, new SelectList(Model.o_T_GENM_USUARIO.T_GENM_PERSONA_JURIDICA, "XPERSONAJURIDICA", "RAZON_SOCIAL"), "", new { @class = "form-control", @id = "XPERSONA_JURIDICA" })
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.o_T_GENM_USUARIO.LOGIN, new { @class = "control-label asterisco" })
+                                @Html.TextBoxFor(model => model.o_T_GENM_USUARIO.LOGIN, new { @class = "form-control", @placeholder = "NOMBRE USUARIO", @autocomplete = "off", @maxlength = "250", @id = "LOGIN" })
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label class="control-label asterisco">
+                                    Clave
+                                    <span role="button" class="btn btn-default btn-xs glyphicon glyphicon-pencil" style="display:none;" id="btnChangePass" title="ACTUALIZAR CLAVE"></span>
+                                </label>
+                                @Html.PasswordFor(model => model.o_T_GENM_USUARIO.PASSWORD, new { @class = "form-control", @placeholder = "CLAVE", @autocomplete = "off", @maxlength = "250", @id = "PASSWORD" })
+                            </div>
+                        </div>
+                        <div class="col-sm-6" style="display:none;">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.ID_CARGO, new { @class = "control-label asterisco" })
+                                @Html.DropDownListFor(model => model.ID_CARGO, new SelectList(Model.l_T_GENM_CARGO, "ID_CARGO", "DESCRIPCION"), "", new { @class = "form-control", @data_width = "100%" })
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.ID_CARGO_IDE, new { @class = "control-label asterisco" })
+                                @Html.DropDownListFor(model => model.ID_CARGO_IDE, new SelectList(Model.l_T_MAE_CARGO_IDE, "ID_CARGO_IDE", "DESCRIPCION"), "", new { @class = "form-control", @data_width = "100%" })
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label for="" class="control-label">&nbsp; <a data-toggle="tooltip" data-placement="right" title='El tamaño máximo del archivo debe ser de 5MB. Archivos Permitidos: pdf'><i class="fa fa-exclamation-circle"></i></a> Adjuntar Archivo:</label>
+                                @Html.TextBoxFor(model => model.file_solicitud, new { type = "file", multiple = "multiple", @accept = "application/pdf" })
+                                <span class="help-block">@Html.Raw("Archivos Permitidos ('pdf'). <br> Mantenga pulsado el botón Ctrl para seleccionar hasta 3 archivos por subida.")</span>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.FECHA_CADUCIDAD, new { @class = "control-label asterisco" })
+                                @Html.TextBoxFor(model => model.FECHA_CADUCIDAD, new { @class = "form-control", @style = "width:100%", @autocomplete = "off" })
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row" id="archivosSubidos" style="display:none;">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <p><strong>Archivos Subidos:</strong></p>
+                                <ul></ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="form-group">
+                                <p><strong>Acceso a Formularios IDE:</strong></p>
+                                
+                                @foreach (var item in Model.l_T_MAE_ACCESO_LISTA_IDE)
+                                {
+                                    <div class="col-sm-4">
+                                        <div class="checkbox">
+                                            <label>
+                                                <input type="checkbox" name="checkboxList" value="0|@item.XID_ACCESO_LISTA_IDE" />
+                                                @item.DESCRIPCION
+                                            </label>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <br/>
+
+                    <div class="row">
+                        <div class="col-sm-6" align="left">
+                            <div id="btnCancelChanges" style="display:none;">
+                                <button type="button" id="btnModifyUser" class="btn btn-primary">
+                                    <span class="glyphicon glyphicon-saved"></span>&nbsp;Actualizar Cambios
+                                </button>
+                                <button type="button" id="btnCancelUser" class="btn btn-primary">
+                                    <span class="glyphicon glyphicon-ban-circle"></span>&nbsp;Cancelar
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-sm-6" align="right" id="btnSaveChanges">
+                            <button type="button" id="btnNewUser" class="btn btn-primary">
+                                <span class="glyphicon glyphicon-floppy-save"></span>&nbsp;Guardar Usuario
+                            </button>
+                        </div>
+                    </div>
+
+
+                    <br />
+
+                    <div class="row">
+                        <div class="col-sm-12 col-md-12">
+                            <div id="divErrorUsuario" class="alert alert-warning alert-dismissible" style="display: none">
+                                <a href="#" class="close close-alert">×</a>
+                                <strong>No se puede grabar</strong>
+                                <ul id="ulListaErrorUsuario"></ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <br />
+
+                    <div class="row">
+                        <div class="col-sm-12 col-md-12">
+                            <div id="gridUsuarios">
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            
+            
+
+
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">                
+                <button type="button" class="btn btn-default" data-dismiss="modal"><span class="glyphicon glyphicon-ban-circle" aria-hidden="true"></span> Cancelar</button>
+            </div>
+        </div>
+
+    </div>
+
+</div>

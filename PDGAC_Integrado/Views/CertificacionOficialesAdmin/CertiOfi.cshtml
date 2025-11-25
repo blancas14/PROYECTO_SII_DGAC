@@ -1,0 +1,157 @@
+﻿@model Entidades.T_GENM_CERTIFICACION_OFICIALES
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="~/Content/StyleCertiOfi.css" rel="stylesheet" />
+<script src="~/Content/Scripts/jquery.fileDownload.js"></script>
+<script src="~/Content/Scripts/Base/CertificacionOficialesAdmin/js_CertiOfi.js"></script>
+
+@using (Html.BeginForm("frmUpdateCertificacionOficiales"))
+{
+    @Html.HiddenFor(m => m.XID_CERTIFICACION_OFICIALES)
+    @Html.HiddenFor(m => m.XID_PERSONA_JURIDICA)
+    <div class="panel panel-primary">
+        <div class="panel-heading">
+            <h3 class="panel-title text-center fw-semibold">
+                Certificación de Oficiales
+                <br /> @Model.RAZON_SOCIAL
+                <br /> @Model.COD_CERTIFICACION_OFICIALES
+            </h3>
+        </div>
+        <div class="panel-body">
+            <div class="well well-sm">
+                <div class="row">
+                    <div class="col-md-4">
+                        <h4><strong>ENVIADO</strong></h4>
+                        <p>@Model.XFEC_REG</p>
+                    </div>
+                    <div class="col-md-4">
+                        <h4><strong>PROCESADO</strong></h4>
+                        <p>@(String.IsNullOrEmpty(Model.XFEC_ACT) ? Model.DESC_ESTADO_CERTI_OFI : Model.XFEC_ACT)</p>
+                    </div>
+                    <div class="col-md-4">
+                        @switch (Model.ID_ESTADO_CERTI_OFI)
+                        {
+                            case (Int32)UtilFactoria.EnumEstadoCertiOfi.Atendido:
+                                <div>
+                                    <h4><strong>@Model.DESC_ESTADO_CERTI_OFI</strong></h4>
+                                    <p>VIGENCIA: @Model.TXT_FECHA_EXPEDICION - @Model.TXT_FECHA_VENCIMIENTO</p>
+                                </div>
+                                break;
+                            case (Int32)UtilFactoria.EnumEstadoCertiOfi.Rechazado:
+                                <div>
+                                    <h4><strong>@Model.DESC_ESTADO_CERTI_OFI</strong></h4>
+                                    <p>@Model.OBSERVACION</p>
+                                </div>
+                                break;
+                            default:
+                                <div>
+                                    <h4><strong>RESPUESTA</strong></h4>
+                                    <p>@Model.DESC_ESTADO_CERTI_OFI</p>
+                                </div>
+                                break;
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <fieldset class="dhhBorder">
+                <legend class="dhhBorder">Entrenamiento Práctico en el Trabajo</legend>
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label for="DESC_RAP_CERTI_OFI">RAP</label>
+                            <p class="form-control-static">@Html.DisplayFor(m => m.DESC_RAP_CERTI_OFI)</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="XID_HABILITACION_EPT">HABILITACIÓN EPT</label>
+                            <ul>
+                                @foreach (var item in Model.T_GEND_CERTI_OFI_HAB_EPT)
+                                {
+                                    <li>@item.DESC_HABILITACION_EPT</li>
+                                }
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label for="DESC_CIUDAD">CIUDAD</label>
+                            <p class="form-control-static">@Html.DisplayFor(m => m.DESC_CIUDAD)</p>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset class="dhhBorder">
+                <legend class="dhhBorder">Personal de Seguridad</legend>
+                <div class="table-wrap">
+                    <table class="table table-bordered" id="gridCertificacionOficiales">
+                        <thead>
+                            <tr>
+                                <th>TIPO DOCUMENTO</th>
+                                <th>Nº DOCUMENTO</th>
+                                <th>NOMBRES</th>
+                                <th>APELLIDO PATERNO</th>
+                                <th>APELLIDO MATERNO</th>
+                                <th>ADJUNTO</th>
+                                @if (Model.T_GEND_CERTI_OFI_PERSONAL_SEG.Any(o => !o.FLG_ESTADO))
+                                {
+                                    <th></th>
+                                }
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.T_GEND_CERTI_OFI_PERSONAL_SEG)
+                            {
+                                <tr>
+                                    <td data-title="TIPO DOCUMENTO">@item.DESC_TIPO_DOCUMENTO</td>
+                                    <td data-title="Nº DOCUMENTO">@item.NUMERO_DOCUMENTO</td>
+                                    <td data-title="NOMBRES">@item.NOMBRES</td>
+                                    <td data-title="APELLIDO PATERNO">@item.APELLIDO_PATERNO</td>
+                                    <td data-title="APELLIDO MATERNO">@item.APELLIDO_MATERNO &nbsp;</td>
+                                    <td data-title="ADJUNTO">
+                                        <button type="button" class="btn btn-primary ui-linkdownload" data-url="@Url.Action("DownloadAdjuntoCertiOfi", new { XID_CERTI_OFI_PERSONAL_SEG = item.XID_CERTI_OFI_PERSONAL_SEG })"><i class="fa fa-paperclip"></i></button>
+                                    </td>
+                                    @if (!item.FLG_ESTADO)
+                                    {
+                                        <td data-title="" class="fw-semibold">
+                                            <button type="button" data-url="@Url.Action("CertiOfiPersonalSeg", new { XID_CERTI_OFI_PERSONAL_SEG = item.XID_CERTI_OFI_PERSONAL_SEG, XID_PERSONA_JURIDICA = Model.XID_PERSONA_JURIDICA })" class="btn btn-danger btn-outline modalMTC">REVOCADO</button>
+                                        </td>
+                                    }
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </fieldset>
+
+            <div id="divError" class="alert alert-warning alert-dismissible" style="display:none;">
+                <strong>No se pudo grabar</strong>
+                <ul id="ulListaError"></ul>
+            </div>
+        </div>
+        <div class="panel-footer">
+            <div class="row">
+                <div class="col-xs-6">
+                    <a href="@Url.Action("Index")" class="btn btn-default"><i class="fa fa-arrow-left"></i> Atrás</a>
+                </div>
+
+                <div class="col-xs-6 text-right">
+                    @if (Model.ID_ESTADO_CERTI_OFI == (Int32)UtilFactoria.EnumEstadoCertiOfi.Pendiente)
+                    {
+                        <button type="button" class="btn btn-primary" id="btnGenerarCertificacionOficiales"><i class="fa fa-check"></i> Generar Certificado</button>
+                        <button type="button" class="btn btn-danger" id="btnRechazarCertificacionOficiales"><i class="fa fa-times"></i> Rechazar Solicitud</button>
+                    }
+                    @if (Model.ID_ESTADO_CERTI_OFI == (Int32)UtilFactoria.EnumEstadoCertiOfi.Atendido)
+                    {
+                        <button type="button" class="btn btn-danger btn-outline" id="btnVerCertificacionOficiales"><i class="fa fa-file-pdf-o"></i> Ver Certificado</button>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+}

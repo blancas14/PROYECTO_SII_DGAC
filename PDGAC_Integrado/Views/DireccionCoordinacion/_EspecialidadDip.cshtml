@@ -1,0 +1,161 @@
+﻿@using Entidades;
+@model Entidades.T_GEND_DIRECCION_COORDINACION
+
+<style>
+    input[type=checkbox]{
+        cursor:pointer;
+    }
+</style>
+
+<div class="modal-dialog">
+    <div class="modal-content">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="Prueba13">
+                <strong>
+                    <text>Asociar Especialidades</text> 
+                </strong>
+            </h4>
+        </div>
+
+        <div class="modal-body">
+            <form class="form-horizontal">
+                <fieldset class="dhhBorder">
+                    <div class="row">
+                        <div class="col-md-12">
+                            @if (Model.l_GEND_COORD_TEC_ESPECIALIDAD.Count() > 0)
+                            {
+                                <p>Seleccione las funcionmes relacionadas al curso:</p>
+
+                                foreach (T_GEND_COORD_TEC_ESPECIALIDAD item in Model.l_GEND_COORD_TEC_ESPECIALIDAD)
+                                {
+                                    <div class="col-md-12">
+                                        <label class="control-label">
+                                            @if (@item.FLG_CHECK)
+                                            {
+                                                <input type="checkbox" name="cbkEspecialidad" value="@item.XID_COORD_TEC_ESPECIALIDAD" checked="checked"><span>&nbsp;&nbsp;</span>@item.STR_ESPECIALIDAD
+                                            }
+                                            else
+                                            {
+                                                <input type="checkbox" name="cbkEspecialidad" value="@item.XID_COORD_TEC_ESPECIALIDAD"><span>&nbsp;&nbsp;</span>@item.STR_ESPECIALIDAD
+                                            }
+                                        </label>
+                                    </div>
+                                }
+
+                            }
+                            else
+                            {
+                                <br>
+                                <div class="alert alert-info">
+                                    <p>No existen funciones relacionadas a la Dirección / Coordinación</p>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                    
+                </fieldset>
+            </form>
+            <div class="row">
+                <div class="col-sm-12 col-md-12">
+                    <div id="divErrorEsp" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaErrorEsp"></ul>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                @if (Model.l_GEND_COORD_TEC_ESPECIALIDAD.Count() > 0)
+                {
+                    <button type="button" class="btn btn-primary btn-sm" id="btnAsociarEspecialidad">
+                    <span class="fa fa-check"></span>&nbsp;Guardar</button>
+                }
+
+                    <button type="button" class="btn btn-default btn-sm" data-dismiss="modal">
+                        <span class="fa fa-close"></span>&nbsp;Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(function () {
+
+        $("#btnAsociarEspecialidad").bind("click", function () {
+            SaveAsocEsp();
+        });
+
+        function SaveAsocEsp() {
+            if (validDatosEsp()) {
+
+                var listEspcialidad = [];
+
+                $("input[name='cbkEspecialidad']:checked").each(function () {
+                    if ($(this).val().trim() != "") {
+                        var T_GEND_COORD_TEC_ESPECIALIDAD = {
+                            XID_COORD_TEC_ESPECIALIDAD: $(this).val()
+                        }
+                        listEspcialidad.push(T_GEND_COORD_TEC_ESPECIALIDAD);
+                    }
+                });
+
+                $.ajax({
+                    datatype: 'json',
+                    contentType: "application/json",
+                    url: "/DireccionCoordinacion/SaveAsocEspec",
+                    type: 'POST',
+                    data: JSON.stringify({ XID_DPROGRAMA_ESPECIALIDAD: $('input[name="RbtnCursos"]:checked').val(), listEspcialidad: listEspcialidad }),
+                    beforeSend: function () {
+                        bloquoteObject();
+                    },
+                    success: function (data) {
+
+                        console.log(data);
+                        if (!data.rpta) {
+                            errorAddModelo("divErrorEsp", "ulListaErrorEsp", data.errores);
+                        } else {
+
+                            $("#contenedor").modal('hide');
+                            CargaTemario(data.id_programa);
+
+                        }
+
+                        desbloqObject();
+
+                    }
+                }).fail(function (jqxhr, textStatus, error) {
+                    var err = textStatus + ', ' + error;
+                    console.log("Request Failed: " + err);
+                    desbloqObject();
+                });
+
+
+            }
+        }
+
+        function validDatosEsp() {
+            $(".valError").removeClass("valError");
+            var objData = [];
+            var flg = true;
+
+
+            if ($('input[name="cbkEspecialidad"]:checked').length == 0) {
+                flg = false;
+                objData.push({ "cbkEspecialidad": [{ ErrorMessage: "Debe asociar por lo menos una especialidad" }] })
+            }
+
+            if (flg) {
+                $("#divErrorEsp").hide();
+            }
+            else {
+                $("#divErrorEsp").html('<strong>No se puede grabar</strong><ul id="ulListaErrorEsp"></ul>');
+                errorAddJS("divErrorEsp", "ulListaErrorEsp", objData)
+            }
+
+            return flg;
+        }
+    });
+</script>

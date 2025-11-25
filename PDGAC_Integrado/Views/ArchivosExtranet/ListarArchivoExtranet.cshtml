@@ -1,0 +1,338 @@
+﻿@using Entidades
+@model T_GENM_ARCHIVO_EXTRANET
+<ul id="treeview">
+
+    @foreach (var pj in Model.T_Genm_Persona_Jurica)
+    {
+        if (Model.l_Genm_Archivo.Where(p => p.ID_PERSONA_JURIDICA == pj.ID_PERSONA_JURIDICA).Count() > 0)
+        {
+            if (Model.FLG_USUARIO)
+            {
+                <li>
+                    @pj.RAZON_SOCIAL
+                    <ul>
+                        @foreach (var usuario in Model.T_Genm_Usuario.Where(p => p.ID_PERSONA_JURIDICA == pj.ID_PERSONA_JURIDICA).ToList())
+                        {
+                            if (Model.l_Genm_Archivo.Where(p => p.ID_PERSONA_JURIDICA == usuario.ID_PERSONA_JURIDICA && p.ID_USUARIO == usuario.ID_USUARIO).Count() > 0)
+                            {
+                                <li>
+                                    @usuario.FULLNAME_PERSONA_NATURAL
+                                    <ul>
+                                        @foreach (var anio in Model.l_Mae_Ano_Archivo.Where(p => p.ID_PERSONA_JURIDICA == usuario.ID_PERSONA_JURIDICA && p.ID_USUARIO == usuario.ID_USUARIO ).OrderByDescending(p => p.DESC_ANIO).ToList())
+                                        {
+                                            if (Model.l_Genm_Archivo.Where(p => p.ID_PERSONA_JURIDICA == anio.ID_PERSONA_JURIDICA && p.ID_USUARIO == anio.ID_USUARIO && p.ID_ANO == anio.ID_ANO).Count() > 0)
+                                            {
+                                                <li>
+                                                    @anio.DESC_ANIO
+                                                    <ul>
+                                                        @foreach (var archivo_cab in Model.l_Mae_Tipo_Archivo_Cab.Where(p => p.ID_PERSONA_JURIDICA == anio.ID_PERSONA_JURIDICA && p.ID_USUARIO == anio.ID_USUARIO && p.ID_ANO == anio.ID_ANO).OrderBy(p => p.ID_TIPO_ARCHIVO_ORIGEN).ToList())
+                                                        {
+                                                            if (Model.l_Genm_Archivo.Where(p => p.ID_PERSONA_JURIDICA == archivo_cab.ID_PERSONA_JURIDICA && p.ID_USUARIO == archivo_cab.ID_USUARIO && p.ID_ANO == archivo_cab.ID_ANO && p.ID_TIPO_ARCHIVO_ORIGEN == archivo_cab.ID_TIPO_ARCHIVO_ORIGEN).Count() > 0)
+                                                            {
+                                                                <li>
+                                                                    @archivo_cab.DESCRIPCION
+                                                                    <ul>
+                                                                        @foreach (var tipo_archivo in Model.l_Mae_Tipo_Archivo.Where(p => p.ID_PERSONA_JURIDICA == usuario.ID_PERSONA_JURIDICA && p.ID_USUARIO == usuario.ID_USUARIO && p.ID_ANO == archivo_cab.ID_ANO && p.ID_TIPO_ARCHIVO_ORIGEN == archivo_cab.ID_TIPO_ARCHIVO_ORIGEN).ToList())
+                                                                        {
+                                                                            if( Model.l_Genm_Archivo.Where(p => p.ID_PERSONA_JURIDICA == tipo_archivo.ID_PERSONA_JURIDICA && p.ID_USUARIO == tipo_archivo.ID_USUARIO && p.ID_ANO == tipo_archivo.ID_ANO && p.ID_TIPO_ARCHIVO_ORIGEN == tipo_archivo.ID_TIPO_ARCHIVO_ORIGEN && p.ID_TIPO_ARCHIVO_EXTRANET == tipo_archivo.ID_TIPO_ARCHIVO_EXTRANET).Count() > 0 )
+                                                                            {
+                                                                
+                                                                                <li>
+                                                                                    @tipo_archivo.DESCRIPCION
+                                                                                    <ul>
+                                                                                        @foreach (var archivo in Model.l_Genm_Archivo.Where(p => p.ID_PERSONA_JURIDICA == tipo_archivo.ID_PERSONA_JURIDICA && p.ID_USUARIO == tipo_archivo.ID_USUARIO && p.ID_ANO == tipo_archivo.ID_ANO && p.ID_TIPO_ARCHIVO_ORIGEN == tipo_archivo.ID_TIPO_ARCHIVO_ORIGEN && p.ID_TIPO_ARCHIVO_EXTRANET == tipo_archivo.ID_TIPO_ARCHIVO_EXTRANET).ToList())
+                                                                                        {
+                                                                                            <li>
+                                                                                                @if (archivo.ID_TIPO_ARCHIVO_ORIGEN == 1)
+                                                                                                {
+                                                                                                    <input style='height:15px; width:15px;' type='checkbox' name='chkArchivos[]' id='chkArchivos[]' value="@archivo.XID_DET_ARCHIVO_EXTRANET" />
+                                                                                                    <a href="javascript:void(0)" onclick="abrirArchivo('@archivo.XID_DET_ARCHIVO_EXTRANET', '@archivo.ARCHIVO', '@archivo.RUTA')">
+                                                                                                        <i class="fa fa-file-pdf-o"></i>
+                                                                                                        @archivo.ARCHIVO
+                                                                                                        <i class="fa fa-close" onclick="eliminarArchivo('@archivo.XID_DET_ARCHIVO_EXTRANET', '@archivo.ARCHIVO', '@archivo.RUTA')"></i>
+                                                                                                        <i class="fa fa-download" onclick="descargarArchivo('@archivo.XID_DET_ARCHIVO_EXTRANET', '@archivo.ARCHIVO', '@archivo.RUTA')"></i>
+                                                                                                    </a>
+                                                                                                }
+                                                                                                else
+                                                                                                {
+                                                                                                    <input style='height:15px; width:15px;' type='checkbox' name='chkArchivos[]' id='chkArchivos[]' value="@archivo.XID_DET_ARCHIVO_EXTRANET" />
+                                                                                                    <a href="javascript:void(0)" onclick="abrirArchivo('@archivo.XID_DET_ARCHIVO_EXTRANET', '@archivo.ARCHIVO', '@archivo.RUTA')">
+                                                                                                        <i class="fa fa-file-pdf-o"></i>
+                                                                                                        @(archivo.ARCHIVO + " - " + archivo.XFECHA_REGISTRO)
+                                                                                                        <i class="fa fa-close" onclick="eliminarArchivo('@archivo.XID_DET_ARCHIVO_EXTRANET', '@archivo.ARCHIVO', '@archivo.RUTA')"></i>
+                                                                                                        <i class="fa fa-download" onclick="descargarArchivo('@archivo.XID_DET_ARCHIVO_EXTRANET', '@archivo.ARCHIVO', '@archivo.RUTA')"></i>
+                                                                                                    </a>
+                                                                                                }
+
+                                                                                            </li>
+                                                                                        }
+                                                                                    </ul>
+
+                                                                                </li>
+                                                                
+                                                                            }
+                                                            
+                                                                        }
+                                                                    </ul>
+                                                                </li>
+                                                            }                                                
+                                                        }
+
+                                                    </ul>
+                                                </li>
+                                            }                                    
+                                        }
+                                    </ul>
+                                </li>
+                            }                        
+                        }
+                    </ul>
+                </li>
+            }
+            else
+            {
+
+                <li data-expanded="true">
+                    @pj.RAZON_SOCIAL
+                    <ul>
+                        @foreach (var usuario in Model.T_Genm_Usuario.Where(p => p.ID_PERSONA_JURIDICA == pj.ID_PERSONA_JURIDICA).ToList())
+                        {
+                            if (Model.l_Genm_Archivo.Where(p => p.ID_PERSONA_JURIDICA == usuario.ID_PERSONA_JURIDICA && p.ID_USUARIO == usuario.ID_USUARIO).Count() > 0)
+                            {
+                                <li data-expanded="true">
+                                    @usuario.FULLNAME_PERSONA_NATURAL
+                                    <ul>
+                                        @foreach (var anio in Model.l_Mae_Ano_Archivo.Where(p => p.ID_PERSONA_JURIDICA == usuario.ID_PERSONA_JURIDICA && p.ID_USUARIO == usuario.ID_USUARIO).OrderByDescending(p => p.DESC_ANIO).ToList())
+                                        {
+                                            if (Model.l_Genm_Archivo.Where(p => p.ID_PERSONA_JURIDICA == anio.ID_PERSONA_JURIDICA && p.ID_USUARIO == anio.ID_USUARIO && p.ID_ANO == anio.ID_ANO).Count() > 0)
+                                            {
+                                                <li data-expanded="true">
+                                                    @anio.DESC_ANIO
+                                                    <ul>
+                                                        @foreach (var archivo_cab in Model.l_Mae_Tipo_Archivo_Cab.Where(p => p.ID_PERSONA_JURIDICA == anio.ID_PERSONA_JURIDICA && p.ID_USUARIO == anio.ID_USUARIO && p.ID_ANO == anio.ID_ANO).OrderBy(p => p.ID_TIPO_ARCHIVO_ORIGEN).ToList())
+                                                        {
+                                                            if (Model.l_Genm_Archivo.Where(p => p.ID_PERSONA_JURIDICA == archivo_cab.ID_PERSONA_JURIDICA && p.ID_USUARIO == archivo_cab.ID_USUARIO && p.ID_TIPO_ARCHIVO_ORIGEN == archivo_cab.ID_TIPO_ARCHIVO_ORIGEN && p.ID_ANO == archivo_cab.ID_ANO).Count() > 0)
+                                                            {
+                                                                <li data-expanded="true">
+                                                                    @archivo_cab.DESCRIPCION
+                                                                    <ul>
+                                                                        @foreach (var tipo_archivo in Model.l_Mae_Tipo_Archivo.Where(p => p.ID_PERSONA_JURIDICA == archivo_cab.ID_PERSONA_JURIDICA && p.ID_USUARIO == archivo_cab.ID_USUARIO && p.ID_TIPO_ARCHIVO_ORIGEN == archivo_cab.ID_TIPO_ARCHIVO_ORIGEN && p.ID_ANO == archivo_cab.ID_ANO).ToList())
+                                                                        {
+                                                                            if (Model.l_Genm_Archivo.Where(p => p.ID_PERSONA_JURIDICA == tipo_archivo.ID_PERSONA_JURIDICA && p.ID_USUARIO == tipo_archivo.ID_USUARIO && p.ID_TIPO_ARCHIVO_ORIGEN == tipo_archivo.ID_TIPO_ARCHIVO_ORIGEN && p.ID_TIPO_ARCHIVO_EXTRANET == tipo_archivo.ID_TIPO_ARCHIVO_EXTRANET && p.ID_ANO == tipo_archivo.ID_ANO).Count() > 0)
+                                                                            {
+                                                                                <li data-expanded="true">
+                                                                                    @tipo_archivo.DESCRIPCION
+                                                                                    <ul>
+                                                                                        @foreach (var archivo in Model.l_Genm_Archivo.Where(p => p.ID_PERSONA_JURIDICA == tipo_archivo.ID_PERSONA_JURIDICA && p.ID_USUARIO == tipo_archivo.ID_USUARIO && p.ID_TIPO_ARCHIVO_ORIGEN == tipo_archivo.ID_TIPO_ARCHIVO_ORIGEN && p.ID_TIPO_ARCHIVO_EXTRANET == tipo_archivo.ID_TIPO_ARCHIVO_EXTRANET && p.ID_ANO == tipo_archivo.ID_ANO).ToList())
+                                                                                        {
+                                                                                            <li data-expanded="true">
+                                                                                                @if (archivo.ID_TIPO_ARCHIVO_ORIGEN == 1)
+                                                                                                {
+                                                                                                    <a href="javascript:void(0)" onclick="abrirArchivo('@archivo.XID_DET_ARCHIVO_EXTRANET', '@archivo.ARCHIVO', '@archivo.RUTA')">
+                                                                                                        <i class="fa fa-file-pdf-o"></i>
+                                                                                                        @archivo.ARCHIVO
+                                                                                                        <i class="fa fa-download" onclick="descargarArchivo('@archivo.XID_DET_ARCHIVO_EXTRANET', '@archivo.ARCHIVO', '@archivo.RUTA')"></i>
+                                                                                                    </a>
+                                                                                                }
+                                                                                                else
+                                                                                                {
+                                                                                                    <a href="javascript:void(0)" onclick="abrirArchivo('@archivo.XID_DET_ARCHIVO_EXTRANET', '@archivo.ARCHIVO', '@archivo.RUTA')">
+                                                                                                        <i class="fa fa-file-pdf-o"></i>
+                                                                                                        @(archivo.ARCHIVO + " - " +  archivo.XFECHA_REGISTRO)
+                                                                                                        <i class="fa fa-download" onclick="descargarArchivo('@archivo.XID_DET_ARCHIVO_EXTRANET', '@archivo.ARCHIVO', '@archivo.RUTA')"></i>
+                                                                                                    </a>
+                                                                                                }
+                                                                                            </li>
+                                                                                        }
+                                                                                    </ul>
+
+                                                                                </li>
+                                                                            }
+                                                            
+                                                                        }
+                                                                    </ul>
+                                                                </li>
+                                                            }                                                
+                                                        }
+
+                                                    </ul>
+                                                </li>
+                                            }                                    
+                                        }
+                                    </ul>
+                                </li>
+                            }                        
+                        }
+                    </ul>
+                </li>
+
+            }
+        }
+        
+    }
+
+</ul>
+
+<script>
+
+    $("#treeview").kendoTreeView();
+
+    //$("#btnDeleteArchivos").click(function () {
+    //    EliminarArchivoMasivo();
+    //});
+
+    
+    /*
+    $("#treeview").find(".k-bot").css("<span></span>");
+        each(
+    function () {
+        //var e = tree.dataItem(this);
+        console.log(1);
+    });*/
+
+    function abrirArchivo(idx, filename, ruta) {
+        var url = "@Url.Action("ObtenerArchivoFisico")?Index=" + idx + "&NOMBRE=" + filename + "&RUTA=" + ruta;
+
+        var extension = filename.substr((filename.lastIndexOf('.') + 1));
+        console.log(extension);
+        $("#vistaPrevia").html("");
+
+        if (extension == "pdf") {
+            $("<iframe id='viewer' style='width:100%;height:100% !important' allowfullscreen webkitallowfullscreen></iframe>").attr('src', "/ViewerJS/#" + url).appendTo('#vistaPrevia').load(function () {
+                $(this).contents().find('#download').css("display", "none");
+                $(this).contents().find('#documentName').css("display", "none");
+                $(this).contents().find('#toolbarRight').css("display", "none");
+                $(this).contents().find('#pageNumberLabel').css("display", "none");
+                $(this).contents().find('#pageNumber').css("display", "none");
+                $(this).contents().find('#numPages').css("display", "none");
+            });
+        } else {
+            $("#vistaPrevia").html("No hay ninguna vista previa disponible");
+        }
+    };
+
+    function descargarArchivo(idx, filename, ruta) {
+        window.open("@Url.Action("ObtenerArchivoFisico")?Index=" + idx + "&NOMBRE=" + filename + "&RUTA=" + ruta, "_blank");
+    }
+
+    function eliminarArchivo(idx, filename, ruta) {
+        bootbox.confirm("¿Esta seguro que desea eliminar '" + filename + "'?.", function (res) {
+            if (res) {
+                $.ajax({
+                    datatype: 'json',
+                    contentType: "application/json",
+                    url: '@Url.Action("EliminarArchivo")',
+                    type: 'POST',
+                    data: JSON.stringify({ Index: idx }),
+                    beforeSend: function () {
+                        bloquoteObject();
+                    },
+                    success: function (data) {
+                        if (!data.rpta) {
+                            errorAddModelo("divError", "ulListaError", data.errores);
+                        } else {
+                            cargarDocumentos();
+                            abrirArchivo(1, "presentacion");
+                        }
+
+                        desbloqObject();
+                    }
+                }).fail(function (jqxhr, textStatus, error) {
+                    var err = textStatus + ', ' + error;
+                    console.log("Request Failed: " + err);
+                    desbloqObject();
+                });
+            }
+        });
+    }
+
+    //function EliminarArchivoMasivo() {
+        
+    //    if (validaArchivo()) {
+
+    //        bootbox.confirm("¿Esta seguro de eliminar los archivos seleccionadas?", function (result) {
+    //            if (result) {
+
+    //                var l_archivos = [];
+    //                $('input[name*="chkArchivos"]').each(function () {
+    //                    if ($(this).is(':checked')) {
+
+    //                        var idx = $(this).val();
+
+    //                        var T_GENM_ARCHIVO_EXTRANET = {
+    //                            XID_ARCHIVO_EXTRANET: idx
+    //                        }
+
+    //                        l_archivos.push(T_GENM_ARCHIVO_EXTRANET);
+    //                    }
+    //                });
+
+    //                $.ajax({
+    //                    datatype: 'json',
+    //                    contentType: "application/json",
+    //                    url: '/ArchivosExtranet/DeleteArcgivosMasivo',
+    //                    type: 'POST',
+    //                    data: JSON.stringify({
+    //                        l_archivos: l_archivos
+    //                    }),
+    //                    beforeSend: function () {
+    //                        bloquoteObject();
+    //                    },
+    //                    success: function (data) {
+
+    //                        if (!data.rpta) {
+    //                            errorAddModelo("divError", "ulListaError", data.errores);
+    //                        } else {
+    //                            cargarDocumentos();
+    //                        }
+
+    //                        desbloqObject();
+
+    //                    }
+    //                }).fail(function (jqxhr, textStatus, error) {
+    //                    var err = textStatus + ', ' + error;
+    //                    console.log("Request Failed: " + err);
+    //                    desbloqObject();
+    //                });
+
+
+    //            }
+    //        });
+    //    }
+        
+
+    //}
+
+    //function validaArchivo() {
+    //    $(".valError").removeClass("valError");
+    //    var objData = [];
+    //    var flg = true;
+
+    //    var l_archivos = [];
+    //    $('input[name*="chkArchivos"]').each(function () {
+    //        if ($(this).is(':checked')) {
+    //            l_archivos.push($(this).val());
+    //        }
+    //    });
+
+    //    if (l_archivos.length == 0) {
+    //        flg = false;
+    //        objData.push({ "chkArchivos": [{ ErrorMessage: "Debe Seleccionar al menos un archivo" }] })
+    //    }
+
+
+
+    //    if (flg) {
+    //        $("#divError").hide();
+    //    }
+    //    else {
+    //        $("#divError").html('<strong>No se puede grabar</strong><ul id="ulListaError"></ul>');
+    //        errorAddJS("divError", "ulListaError", objData)
+    //    }
+
+    //    return flg;
+    //}
+
+    
+
+</script>

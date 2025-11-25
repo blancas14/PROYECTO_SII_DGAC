@@ -1,0 +1,180 @@
+﻿@using Entidades;
+@model Entidades.T_GENM_LICENCIA
+
+<script src="~/Content/Scripts/Base/LicenciaHabilitacion/js_EditarLicencia.js"></script>
+
+@Html.HiddenFor(model => model.ID_LICENCIA, new { id = "ID_LICENCIA" })
+@Html.HiddenFor(model => model.ID_USUARIO_REG)
+@Html.HiddenFor(model => model.ID_USUARIO_ACT)
+@Html.HiddenFor(model => model.FEC_ACT)
+@Html.HiddenFor(model => model.FEC_REG)
+@Html.HiddenFor(model => model.XID_LICENCIA, new { id = "XID_LICENCIA" })
+@Html.HiddenFor(model => model.XID_TIPO_LICENCIA, new { id = "XID_TIPO_LICENCIA" })
+@Html.HiddenFor(model => model.XFLG_SUSPENCION, new { id = "XFLG_SUSPENCION" })
+
+<div class="modal-dialog">
+    <div class="modal-content">
+        <div class="modal-header modal-header-primary">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title">
+                @if (Model.FLG_AUTORIZACION)
+                {
+                    <text>Editar Autorización</text>
+                }
+                else
+                {
+                    <text>Editar Licencia</text>
+                }
+            </h4>
+        </div>
+        <div class="modal-body">
+            <form class="form-horizontal">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder">Datos Generales</legend>
+                    <div class="form-group">
+                        @if (true)
+                        {
+                            
+                        }
+                        <label class="col-sm-4 control-label">Licencia</label>
+                        <div class="col-md-8">
+                            <p class="form-control-static"> @Html.DisplayFor(model => model.TIPO_LICENCIA) </p>
+                        </div>
+                    </div>
+                    @if (!Model.NRO_LEGAJO.Equals(""))
+                    {
+                        <div class="form-group">
+                            <label class="col-sm-4 control-label">Nº de Legajo</label>
+                            <div class="col-md-3">
+                                @Html.TextBoxFor(model => model.NRO_LEGAJO, new { @class = "form-control", @maxlength = "100", @minlength = "3", @readonly = "readonly" })
+                            </div>
+                        </div>
+                    }
+                    @if (Model.FLG_AUTORIZACION)
+                    {
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.FLG_AUTORIZACION, new { @class = "col-md-4 control-label" })
+                            <div class="col-xs-8">
+                                @Html.CheckBoxFor(model => model.FLG_AUTORIZACION)
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
+                        @Html.HiddenFor(model => model.FLG_AUTORIZACION)
+                    }
+                    <div class="form-group">
+                        <label class="col-sm-4 control-label">Nº de Licencia</label>
+                        <div class="col-md-8">
+                            @Html.TextBoxFor(model => model.NRO_LICENCIA, new { @class = "form-control", @maxlength = "100", @minlength = "3" })
+                        </div>
+                    </div>
+                    @if (Model.FLG_AUTORIZACION)
+                    {
+                         <div class="form-group">
+                            @Html.LabelFor(model => model.FECHA_EXPEDICION, new { @class = "col-md-4 control-label  asterisco" })
+                            <div class="col-md-8">
+                                @Html.TextBoxFor(model => model.XFECHA_EXPEDICION, new { @class = "form-control" })
+                            </div>
+                        </div>
+                    }
+                    else
+                    {         
+                        @Html.HiddenFor(model => model.XFECHA_EXPEDICION)   
+                        <div class="form-group">
+                            <label class="col-sm-4 control-label">Fecha de Expedición</label>
+                            <div class="col-md-8">
+                                <p class="form-control-static"> @Html.DisplayFor(model => model.XFECHA_EXPEDICION, new { }) </p>
+                            </div>
+                        </div>
+                    }
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.OBSERVACION, new { @class = "col-md-4 control-label" })
+                        <div class="col-sm-8">
+                            @Html.TextAreaFor(model => model.OBSERVACION, new { @class = "form-control" })
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.ID_TIPO_RESTRICCION, new { @class = "col-md-4 control-label asterisco" })
+                        <div class="col-md-8">
+                            @Html.DropDownList("XID_TIPO_RESTRICCION", new SelectList(ViewBag.listaTipoRestriccion, "XID_TIPO_RESTRICCION", "DESCRIPCION_ESPANOL"), new { @class = "form-control", @data_width = "100%", @multiple = "multiple" })
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.ID_ESTADO_CARD, new { @class = "col-md-4 control-label asterisco" })
+                        <div class="col-md-8">
+                            @Html.DropDownList("XID_ESTADO_CARD", new SelectList(ViewBag.listaEstadoCard, "XID_ESTADO_CARD", "DESCRIPCION"), new { @class = "form-control", @data_width = "100%", @multiple = "multiple" })
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.ID_PERSONA_JURIDICA, new { @class = "col-md-4 control-label" })
+                        <div class="col-md-8">
+                            @Html.DropDownList("XID_PERSONA_JURIDICA", new SelectList(ViewBag.listaEmpresa, "XPERSONAJURIDICA", "RAZON_SOCIAL"), new { @class = "form-control", @data_width = "100%", @multiple = "multiple" })
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.FLG_HISTORICO, new { @class = "col-md-4 control-label" })
+                        <div class="col-md-2">
+                            <div class="radio">
+                                <label>
+                                    @Html.CheckBoxFor(model => model.FLG_HISTORICO)
+                                </label>
+                            </div>
+                        </div>
+                        @Html.LabelFor(model => model.FLG_REVOCACION, new { @class = "col-md-4 control-label text-danger" })
+                        <div class="col-md-2">
+                            <div class="radio">
+                                <label>
+                                    @Html.CheckBoxFor(model => model.FLG_REVOCACION)
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+                @if (Model.FLG_CONVALIDACION_LICENCIA == true)
+                    {
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder">Convalidación de Licencia</legend>
+                    <div class="form-group">
+                        <label class="col-sm-4 control-label">Nº de Lic. Extranjera</label>
+                        <div class="col-md-8">
+                            <p class="form-control-static"> @Html.DisplayFor(model => model.NRO_LICENCIA_EXTRANJERA, new { }) </p>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-sm-4 control-label">AAC Extranjera</label>
+                        <div class="col-md-8">
+                            <p class="form-control-static"> @Html.DisplayFor(model => model.DESCRIPCION_ACC_EXTRANJERA, new { }) </p>
+                        </div>
+                    </div>
+                </fieldset>
+                }
+                
+            <div class="col-sm-12 col-md-12">
+                <div id="divErrorLicencia" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaErrorLicencia"></ul>
+                </div>
+            </div>
+        </form>
+        </div>
+        <div class="modal-footer">
+            @*<button type="button" class="btn btn-default btn-md pull-left">Cambiar a Historico</button>*@
+            <button type="button" id="btnSuspender"
+                    data-url="@Url.Action("Suspender", "LicenciaHabilitacion", new { })"
+                    class="btn btn-warning btn-md pull-left">
+                Suspender
+            </button>
+            <button type="button" id="btnActivar"
+                    class="btn btn-success btn-md pull-left">
+                Activar
+            </button>
+
+            <div class="btn-group">
+                <button type="button" id="btnRegistrarLicencia" class="btn btn-primary btn-md">Aceptar</button>
+                <button type="button" class="btn btn-default btn-md" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>
+

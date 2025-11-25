@@ -1,0 +1,144 @@
+﻿@using PDGAC_Integrado.Helper
+@model IEnumerable<Entidades.T_GENM_BANDEJA>
+
+<div class="row">
+    <div class="col-md-12">
+        <button type="button" id="btnExlucionAeronave" class="btn btn-primary btn-sm" data-url="@Url.Action("SolicitudAeronave", "AeronaveInternacional", new { })"> Excluir Aeronave</button>
+        <div id="gridConsultaBandejaEmpresa">
+
+        </div>
+    </div>
+    <div class="col-sm-12 col-md-12">
+        <div id="divErrorConsulta" class="alert alert-warning alert-dismissible" style="display: none">
+            <ul id="ulListaErrorConsulta"></ul>
+        </div>
+    </div>
+</div>
+
+<script>
+
+    $(document).ready(function () {
+        cargarGridConsultaBandejaEmpresa();
+        $("#btnExlucionAeronave").click(function () {
+            var grid = $("#gridConsultaBandejaEmpresa").data("kendoGrid");
+
+            var itemData = grid.dataItem(grid.select());
+            if (itemData != null) {
+
+                var url = $(this).attr('data-url') + '?Index=' + itemData.XAERONAVE_PA;
+                $.ajax({
+                    datatype: 'json',
+                    url: '/AeronaveInternacional/SolicitudAeronave',
+                    type: 'POST',
+                    contentType: "application/json",
+                    data: JSON.stringify({
+                        XAERONAVEPA: itemData.XAERONAVE_PA
+                    }),
+                    beforeSend: function () {
+                        bloquoteObject()
+                    },
+                    success: function (data) {
+                        if (!data.rpta) {
+                            errorAddModelo("divErrorConsulta", "ulListaErrorConsulta", data.errores);
+                        } else {
+                            $('#gridConsultaBandejaEmpresa').data('kendoGrid').dataSource.read();
+                            $('#gridConsultaBandejaEmpresa').data('kendoGrid').refresh();
+                        }
+                        desbloqObject();
+                    }
+                }).fail(function (jqxhr, textStatus, error) {
+                    var err = textStatus + ', ' + error;
+                    desbloqObject();
+                    return datoflag;
+                });
+            }
+            else {
+                bootbox.alert("Seleccione un registro de la tabla");
+            }
+        });
+    });
+
+    function cargarGridConsultaBandejaEmpresa() {
+
+        $("#gridConsultaBandejaEmpresa").html('');
+
+        var dataSource = new kendo.data.DataSource({
+            transport: {
+                read: {
+                    type: "POST",
+                    url: "/ConsultaBandejaEmpresaInternacionalPA/ListarConsultaBandejaEmpresa",
+                    contentType: "application/json",
+                    dataType: 'json'
+                },
+                parameterMap: function (options, operation) {
+                    //string txtMatricula, string txtSerie, string XESTADO, int page = 0, int pageSize = 10
+                    return JSON.stringify({ txtMatricula: $('#txtMatricula').val(), txtSerie: "", In_TipoAeronave: $('#filtro_Tipo_Aeronave').val(), XESTADO: $('#filtro_Estado_Aeronave').val(), page: options.page, pageSize: options.pageSize });
+                }
+            },
+            schema: {
+                data: "l_GENM_CONSULBANDEJAEMPRESA",
+                total: "pageSize",
+                type: 'json',
+                model: {
+                    fields: {
+                        XBANDEJA_INTER_PA: { type: "string" },
+                        XAERONAVE_PA: { type: "string" },
+                        RAZON_SOCIAL: { type: "string" },
+                        MATRICULA: { type: "string" },
+                        ESTADO_BANDEJA: { type: "string" },
+                        DESCRIPCION_TIPO_AERONAVE: { type: "string" },
+                        DESCRIPCION_SOLICITUD: { type: "string" }
+                    }
+                }
+            },
+            pageSize: 10,
+            serverPaging: true,
+            serverFiltering: true,
+            serverSorting: true
+        });
+
+        var grid = $("#gridConsultaBandejaEmpresa").kendoGrid({
+
+            dataSource: dataSource,
+            scrollable: true,
+            pageable: true,
+            selectable: "multiple",
+            columns: [
+                 {
+                    field: "MATRICULA",
+                    width: 90,
+                    title: "ID_BANDEJA",
+                    hidden: true
+                }, {
+                    field: "XAERONAVE_PA",
+                    width: 90,
+                    title: "ID_AERONAVE_PA",
+                    hidden: true
+                }, {
+                    field: "ESTADO_BANDEJA",
+                    title: "ESTADO ",
+                    flex: 1,
+                    hidden: true
+                }, {
+                    field: "",
+                    width: 150,
+                    title: "ESTADO",
+                    template: "# if (XESTADO_BANDEJA_INTER_PA == 1) {# <div style='background-color:lightseagreen'>&nbsp;</div> # } else if (XESTADO_BANDEJA_INTER_PA == 2) {# <div style='background-color:crimson'>&nbsp;</div> # } else if (XESTADO_BANDEJA_INTER_PA == 3) {# <div style='background-color:dodgerblue'>&nbsp;</div> # } #"
+                }, {
+                    field: "MATRICULA",
+                    title: "MATRICULA",
+                    flex: 1
+                }, {
+                    field: "DESCRIPCION_TIPO_AERONAVE",
+                    title: "TIPO AERONAVE",
+                    flex: 1
+                }, {
+                    field: "DESCRIPCION_SOLICITUD",
+                    title: "TIPO DE SOLICITUD",
+                    flex: 1
+                }]
+        }).data("kendoGrid");
+
+    }
+
+</script>

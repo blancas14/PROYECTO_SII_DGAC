@@ -1,0 +1,148 @@
+﻿@using Entidades;
+@model Entidades.BETramitePVN
+
+@{
+    ViewBag.Title = "Trazanilidad de la solicitud";
+}
+
+<style>
+    .btn-secundary{
+        background: #dcdcdc;
+        border-color: #8e8e8e;
+        color: #333;
+    }
+</style>
+
+<link href="~/Content/EstiloParqueAereo.css" rel="stylesheet" />
+<script src="~/Content/Scripts/Base/TramitePVN/js_TrazabilidadPV.js"></script>
+
+@Html.HiddenFor(model => model.XID_PERMISO_VUELO, new { @disabled="disabled"})
+@Html.HiddenFor(model => model.XCONT_PERMISO, new { @disabled = "disabled" })
+
+<div class="row" style="padding-top:0px;">
+    <div class="contornoPA">
+        <div class="panel panel-primary">
+            <div class="panel-heading">
+                <i class="fa fa-tasks fa"></i>
+                Trazabilidad de la solicitud
+            </div>
+            <div class="panel-body">
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <button title="REGRESAR A MI BANDEJA" type="button" class="btn" id="btnReturn"><i class="fa fa-hand-o-left"></i>&nbsp;<b>REGRESAR</b></button>
+                    </div>
+                    <div class="col-md-12">
+                        <hr />
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-9">
+                        <fieldset class="dhhBorder">
+                            <legend class="dhhBorder"><strong>Datos Pincipales</strong></legend>
+                            <div class="row form-horizontal">
+                                <div class="col-md-12">
+                                    @Html.LabelFor(model => model.STR_EXPEDIENTE_TUPA, new { @class = "control-label col-md-4" })
+                                    <div class="col-md-8">
+                                        <p class="form-control-static">@Html.DisplayFor(model => model.STR_EXPEDIENTE_TUPA)</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    @Html.LabelFor(model => model.STR_FEC_TRAMITE, new { @class = "control-label col-md-4" })
+                                    <div class="col-md-8">
+                                        <p class="form-control-static">@Html.DisplayFor(model => model.STR_FEC_TRAMITE)</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    @Html.LabelFor(model => model.RAZON_SOCIAL, new { @class = "control-label col-md-4" })
+                                    <div class="col-md-8">
+                                        <p class="form-control-static">@Html.DisplayFor(model => model.RUC) &nbsp; @Html.DisplayFor(model => model.RAZON_SOCIAL) </p>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    @Html.LabelFor(model => model.DESC_AMBITO, new { @class = "control-label col-md-4" })
+                                    <div class="col-md-8">
+                                        <p class="form-control-static">@Html.DisplayFor(model => model.DESC_AMBITO)</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    @Html.LabelFor(model => model.DESC_AUTORIZACION, new { @class = "control-label col-md-4" })
+                                    <div class="col-md-8">
+                                        <p class="form-control-static">@Html.DisplayFor(model => model.DESC_AUTORIZACION) </p>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    @Html.LabelFor(model => model.DESC_ACTIVIDAD, new { @class = "control-label col-md-4" })
+                                    <div class="col-md-8">
+                                        <p class="form-control-static">@Html.DisplayFor(model => model.DESC_ACTIVIDAD)</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                    @*
+                    @if (ViewBag.FLG_CONPROMETIDO || ViewBag.FLG_EMITIDO)
+                    {
+                    *@
+                        <div class="col-md-3">
+                            <fieldset class="dhhBorder">
+                                <legend class="dhhBorder">Importante</legend>
+                                <div class="col-md-12 col-sm-8">
+                                    <div class="alert alert-success">
+                                        la solicitud de permiso de vuelo ya se encuentra <b>ARCHIVADO</b>; si desea notificar la situación actual puede presionar el siguiente boton:
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-4" align="center">
+                                    <a href="#" role="button" id="btnAprobar" class="btn btn-primary btn-sm modalMTC" data-url="@Url.Action("NotificarPV", "TramitePVN", new { Index = @Model.XID_PERMISO_VUELO })"><span class="fa fa-paper-plane"></span>&nbsp; &nbsp;NOTIFICAR</a>
+                                </div>
+                            </fieldset>
+                        </div>
+                    @*
+                    }
+                    else
+                    {
+                        <div class="col-md-3">
+                            <fieldset class="dhhBorder">
+                                <legend class="dhhBorder">Acciones</legend>
+                                <div class="col-md-12 col-sm-8">
+                                    <div class="alert alert-info">
+                                        Seleccione una de las siguiente acciones, para iniciar/continuar con la atención de la presente solicitud:
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-4" align="center">
+
+                                    <div class="dropdown">
+                                        <button title="ACCIONES DISPONIBLES" class="btn btn-default dropdown-toggle" type="button" id="dropdownMenu1" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true">
+                                            <span class="fa fa-list"></span>&nbsp;<span class="">ACCIONES</span>
+                                            <span class="caret"></span>
+                                        </button>
+                                        <ul class="dropdown-menu dropdown-menu-right" aria-labelledby="dropdownMenu1">
+                                            <li><a href="#" id="btnAprobar" class="modalMTC" data-url="@Url.Action("AprobarPV", "TramitePVN", new { Index = @Model.XID_PERMISO_VUELO })"><span class="text-success fa fa-check fa-2x"></span>&nbsp; &nbsp;APROBAR</a></li>
+                                            <li><a href="#" id="btnDerivar" class="modalMTC" data-url="@Url.Action("DerivarPVN", "TramitePVN", new { Index = @Model.XID_PERMISO_VUELO })"><span class="fa fa-send-o fa-2x"></span>&nbsp;&nbsp;ENVIAR PARA COLABORACIÓN</a></li>
+                                            <li><a href="#" id="btnModificar" class="modalMTC" data-url="@Url.Action("ModificaPV", "TramitePVN", new { Index = @Model.XID_PERMISO_VUELO })"><span class="fa fa-dashboard fa-2x"></span>&nbsp;&nbsp;PEDIR SU MODIFICACIÓN</a></li>
+                                            <li><a href="#" id="btnDesaprobar" class="modalMTC" data-url="@Url.Action("DesaprobarPV", "TramitePVN", new { Index = @Model.XID_PERMISO_VUELO })"><span class="text-danger fa fa-remove fa-2x"></span>&nbsp;&nbsp;DESAPROBAR</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </div>
+                    }
+                    *@
+                    
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <fieldset class="dhhBorder">
+                            <legend class="dhhBorder"><strong>Historial de acciones</strong></legend>
+                            <p></p>
+                            <div id="divAcciones"></div>
+
+                        </fieldset>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

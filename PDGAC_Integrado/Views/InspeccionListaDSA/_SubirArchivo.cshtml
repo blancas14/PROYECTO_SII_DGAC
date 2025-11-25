@@ -1,0 +1,62 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades
+@model T_GEND_ARCHIVO_DISCREPANCIA_DS
+
+<script src="~/Content/Scripts/Base/InspeccionListaDSA/js_SubirArchivo.js"></script>
+
+@Html.HiddenFor(model => model.XID_ARCHIVO_DISCREPANCIA_DS)
+@Html.HiddenFor(model => model.XID_DISCREPANCIA)
+@Html.HiddenFor(model => model.ID_CONTENIDO_LISTA_DSA, new { @id = "ID_CONTENIDO_LISTA_DSA_ARCH" })
+@Html.HiddenFor(model => model.ID_INSPECCION_LISTA_DSA, new { @id = "ID_INSPECCION_LISTA_DSA_ARCH" })
+
+<div class="modal-dialog modal-md">
+    <div class="modal-content">
+        <div class="modal-header-primary" style="cursor: pointer;">
+            <h4 class="modal-title" id="myModalLabel">Subir Archivos</h4>
+        </div>
+        <div class="modal-body">
+            <div class="row form-horizontal">
+                <div class="col-sm-12 col-md-12">
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-group">
+                            <label class="col-sm-3 control-label">Archivo </label>
+                            <div class="col-sm-9">
+                                @*<input type="file" id="ARCHIVO_DIS" name="ARCHIVO_DIS" />*@
+                                @Html.TextBoxFor(model => model.file_archivo, new { type = "file", multiple = "multiple" })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-12 col-md-12">
+                    <div id="divErrorFile" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaFile"></ul>
+                    </div>
+                </div>
+                
+                <div class="col-sm-12 col-md-12">
+                    <div class="col-sm-12 col-md-12">                                              
+                        <button type="button" class="btn btn-primary btn-sm"
+                                @*data-url="@Url.Action("DownloadArchivo", "Discrepancia", new { file = " " })"*@
+                                id="btnDescargarFileD">
+                            <span class="glyphicon glyphicon-download"></span>&nbsp;Descargar Archivo
+                        </button>
+                        <button type="button" class="btn btn-danger btn-sm"
+                                data-url="@Url.Action("DeleteArchivo", "InspeccionListaDSA", new { file = " " })"
+                                id="btnEliminarFileD">
+                            <span class="glyphicon glyphicon-trash"></span>&nbsp;Eliminar Archivo
+                        </button>
+                        <p></p>
+                        <div id="gridFilesDiscrepancia"></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-default btn-sm " id="btnCancelarModalArchivoDis" data-dismiss="modal"><span class="glyphicon glyphicon-remove"></span>&nbsp;Cancelar</button>
+            <button type="button" class="btn btn-primary btn-sm" id="btnRegistroArchivoDis"><span class="glyphicon glyphicon-floppy-save"></span>&nbsp;Guardar Archivo</button>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,285 @@
+﻿@{
+    ViewBag.Title = "ReporteAsistencia";
+
+    DateTime date = DateTime.Now;
+    var firstDayOfMonth = new DateTime(date.Year, date.Month, 1);
+    var lastDayOfMonth = date; // firstDayOfMonth.AddMonths(1).AddDays(-1);
+    
+    var Direccion = (Entidades.T_GENM_DIRECCION_MTC)ViewBag.Direccion;
+}
+
+<link href="~/Content/EstiloLicencia.css" rel="stylesheet" />
+
+<style>
+    .k-combobox {
+        width: 100%;
+    }   
+
+    .k-datepicker {
+        width: 100%;
+    }
+</style>
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            Reporte de Asistencia
+        </h3>
+    </div>
+    <div class="panel-body">
+        @using (Html.BeginForm("AUXFORM"))
+        {
+            <div class="form-horizontal">
+                <div class="row">
+                    <div class="col-sm-6 col-md-6">
+                        <div class="form-group">
+                            <label class="control-label col-sm-4 col-md-4">Dirección MTC</label>
+                            <div class="col-sm-8 col-md-8">
+                                <p class="form-control-static">@Direccion.DESCRIPCION</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-md-6">
+                        <div class="form-group">
+                            <label class="control-label col-sm-4 col-md-4">Coordinación Técnica</label>
+                            <div class="col-sm-8 col-md-8">
+                                @Html.DropDownList("IdCoordinacionTecnica", new SelectList(ViewBag.Coordinaciones, "ID_COORDINACION_TECNICA", "DESCRIPCION", ViewBag.IdSinCoordinacion), "[TODOS]", new { @class = "form-control" })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-6 col-md-6">
+                        <fieldset class="dhhBorder">
+                            <legend class="dhhBorder">Fechas</legend>
+                            <div class="row">
+                                <div class="col-sm-6 col-md-6">
+                                    <div class="form-group">
+                                        <label class="control-label col-sm-4 col-md-4">Fecha Inicio</label>
+                                        <div class="col-sm-8 col-md-8">
+                                            <input id="FechaInicio" name="FechaInicio" type="text" class="form-control" value="@firstDayOfMonth.ToString("dd/MM/yyyy")" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6 col-md-6">
+                                    <div class="form-group">
+                                        <label class="control-label col-sm-4 col-md-4">Fecha Término</label>
+                                        <div class="col-sm-8 col-md-8">
+                                            <input id="FechaTermino" name="FechaTermino" type="text" class="form-control" value="@lastDayOfMonth.ToString("dd/MM/yyyy")" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+
+                    <div class="col-sm-6 col-md-6">
+                        <div class="form-group">
+                            <label class="control-label col-sm-4 col-md-4">Por Trabajador</label>
+                            <div class="col-sm-8 col-md-8">
+                                <label class="radio-inline">
+                                    <input type="radio" name="inlineRadioOptions" id="inlineRadio1" value="option1"> Sí
+                                </label>
+                                <label class="radio-inline">
+                                    <input type="radio" name="inlineRadioOptions" id="inlineRadio2" value="option2" checked> No
+                                </label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-sm-offset-4 col-md-offset-4 col-sm-8 col-md-8">
+                                @Html.DropDownList("IdTrabajador", new SelectList(ViewBag.Trabajadores, "ID_TRABAJADOR", "NOMBRE_COMPLETO"), "[TODOS]", new { @class = "form-control" })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-12" align="center">
+                        <button type="submit" class="btn"><span class="glyphicon glyphicon-search"></span> Buscar</button>
+                        <button type="button" class="btn btn-default" onclick="location.reload();">Limpiar</button>
+                    </div>
+                </div>
+
+                <div class="col-sm-12 col-md-12">
+                    <div id="divErrorReporte" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>No se puede buscar</strong>
+                        <ul id="ulListaErrorReporte"></ul>
+                    </div>
+                </div>
+            </div>
+        }
+        <div id="ajaxDiv">
+
+
+        </div>
+    </div>
+</div>
+
+<script>
+    var IdSinCoordinacion = "@ViewBag.IdSinCoordinacion";
+    $(function () {
+        $("#IdCoordinacionTecnica").kendoComboBox({
+            placeholder: "[SELECCIONE]",
+            dataTextField: "text",
+            dataValueField: "value",
+            filter: "contains",
+            change: function () {
+                var cmb = this;
+                if (cmb.selectedIndex < 0) {
+                    cmb.value('');
+                } else {
+                    $.ajax({
+                        datatype: 'json',
+                        contentType: "application/json",
+                        url: '@Url.Action("ListarTrabajadores")',
+                        type: 'POST',
+                        data: JSON.stringify({
+                            Id_Coordinacion_Tecnica: $("#IdCoordinacionTecnica").data("kendoComboBox").value()
+                        }),
+                        beforeSend: function () {
+                            bloquoteObject();
+                        },
+                        success: function (data) {
+                            IdSinCoordinacion = 0;
+
+                            if (!data.rpta) {
+                                errorAddModelo("divError", "ulListaError", data.errores);
+                            } else {
+                                var lObjeto = [];
+                                lObjeto.push({
+                                    value: "",
+                                    text: "[TODOS]"
+                                });
+                                $.each(data.trabajadores, function (index, value) {
+                                    var Objeto = {
+                                        value: value.ID_TRABAJADOR,
+                                        text: value.NOMBRE_COMPLETO
+                                    }
+                                    lObjeto.push(Objeto);
+                                });
+                                $("#IdTrabajador").data("kendoComboBox").value('');
+                                $("#IdTrabajador").data("kendoComboBox").text('');
+                                $("#IdTrabajador").data("kendoComboBox").setDataSource(lObjeto);
+                            }
+
+                            desbloqObject();
+
+                        }
+                    }).fail(function (jqxhr, textStatus, error) {
+                        var err = textStatus + ', ' + error;
+                        console.log("Request Failed: " + err);
+                        desbloqObject();
+                    });
+                }
+            }
+        });
+
+        $("#IdTrabajador").kendoComboBox({
+            placeholder: "[TODOS]",
+            dataTextField: "text",
+            dataValueField: "value",
+            filter: "contains",
+            change: function () {
+                var cmb = this;
+                if (cmb.selectedIndex < 0) {
+                    cmb.value('');
+                }
+            }
+        });
+
+        $("#IdTrabajador").data("kendoComboBox").enable(false);
+
+        $("#FechaInicio").kendoDatePicker();
+        $("#FechaTermino").kendoDatePicker();
+
+        $("#inlineRadio1").change(function (e) {
+            e.preventDefault();
+            $("#IdTrabajador").data("kendoComboBox").enable(true);
+        });
+
+        $("#inlineRadio2").change(function (e) {
+            e.preventDefault();
+            $("#IdTrabajador").data("kendoComboBox").value('');
+            $("#IdTrabajador").data("kendoComboBox").enable(false);
+        });
+
+        $("#AUXFORM").submit(function (e) {
+            e.preventDefault();
+
+            if (validDatosReporte()) {
+                $.ajax({
+                    url: "@Url.Action("rptReporteAsistencia")",
+                    data: {
+                        FechaInicio: $("#FechaInicio").val(),
+                        FechaTermino: $("#FechaTermino").val(),
+                        IdDireccionMTC: "@Direccion.ID_DIRECCION_MTC",
+                        IdCoordinacionTecnica: (IdSinCoordinacion != 0 ? IdSinCoordinacion : $("#IdCoordinacionTecnica").val()),
+                        IdTrabajador: $("#IdTrabajador").val(),
+                        Desagrupar: $('#desagrupar').is(':checked') ? true : false
+                    },
+                    success: function (result) {
+                        $("#ajaxDiv").html("<iframe src='/Content/Reporte/rptInterface.aspx?NOMREPORT=" + result.REPORT_VIEW + "' style='width: 100%; height: 100vh; border: thin;'></iframe>");
+                    }
+                });
+            }
+        });
+
+        function fechaMayorIgual(fechaInicial, fechaFinal) {
+            var valuesStart = fechaInicial.split("/");
+            var valuesEnd = fechaFinal.split("/");
+
+            // Verificamos que la fecha no sea posterior a la actual
+            var dateStart = new Date(valuesStart[2], (valuesStart[1] - 1), valuesStart[0]);
+            var dateEnd = new Date(valuesEnd[2], (valuesEnd[1] - 1), valuesEnd[0]);
+            if (dateStart > dateEnd) {
+                return 0;
+            }
+            return 1;
+        }
+
+        function validDatosReporte() {
+            $(".valError").removeClass("valError");
+            var objData = [];
+            var flg = true;
+
+            var fechaInicio = $("#FechaInicio").val();
+            var fechaTermino = $("#FechaTermino").val();
+
+            if ($("#FechaInicio").data("kendoDatePicker").value() == null) {
+                flg = false;
+                $("#FechaInicio").parents("span").addClass("valError");
+                objData.push({ "FechaInicio": [{ ErrorMessage: "Debe ingresar una fecha inicio válida" }] })
+            }
+
+            if ($("#FechaTermino").data("kendoDatePicker").value() == null) {
+                flg = false;
+                $("#FechaTermino").parents("span").addClass("valError");
+                objData.push({ "FechaTermino": [{ ErrorMessage: "Debe ingresar una fecha término válida" }] })
+            }
+
+            var valida_fechas = fechaMayorIgual(fechaInicio, fechaTermino);
+
+            if (valida_fechas == 0) {
+                flg = false;
+                $("#FechaInicio").parents("span").addClass("valError");
+                $("#FechaTermino").parents("span").addClass("valError");
+                objData.push({ "FechaInicio": [{ ErrorMessage: "La fecha de inicio debe ser menor a la fecha de término" }] })
+            }
+
+            if (flg) {
+                $("#divErrorReporte").hide();
+            }
+            else {
+                $("#divErrorReporte").html('<strong>No se puede buscar</strong><ul id="ulListaErrorReporte"></ul>');
+                errorAddJS("divErrorReporte", "ulListaErrorReporte", objData)
+            }
+
+            return flg;
+        }
+
+        if (IdSinCoordinacion > 0) {
+            $("#AUXFORM").submit();
+        }
+    });
+</script>

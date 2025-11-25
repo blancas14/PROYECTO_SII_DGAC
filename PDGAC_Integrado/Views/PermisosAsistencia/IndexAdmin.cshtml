@@ -1,0 +1,357 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades;
+@model T_GENM_PERMISO_ASISTENCIA
+
+@{
+    ViewBag.Title = "Index";
+}
+
+<link href="/Content/bootstrap-toggle-master/css/bootstrap-toggle.min.css" rel="stylesheet">
+<script src="/Content/bootstrap-toggle-master/js/bootstrap-toggle.min.js"></script>
+
+<style>
+    .k-dropdown {
+        width: 100%;
+    }
+
+    .k-combobox {
+        width: 100%;
+    }
+
+    .badge {
+        border: 1px solid #ccc !important;
+        border-color: #000 !important;
+        border-radius: 10px;
+    }
+
+    .badge-success {
+        color: #fff;
+        background-color: #28a745;
+    }
+
+    .badge-danger {
+        color: #fff;
+        background-color: #d9534f;
+    }
+
+    .badge-light {
+        color: #212529;
+        background-color: #f8f9fa;
+    }
+
+    .customer-photo {
+        display: inline-block;
+        width: 50px;
+        height: 55px;
+        border-radius: 50%;
+        background-size: 32px 35px;
+        background-position: center center;
+        vertical-align: middle;
+        line-height: 32px;
+        box-shadow: inset 0 0 1px #999, inset 0 0 10px rgba(0,0,0,.2);
+        margin-left: 5px;
+    }
+</style>
+<br />
+<div class="row">
+    <div class="panel panel-primary">
+        <div class="panel-heading">
+            <h3 class="panel-title">
+                <span class="glyphicon glyphicon-check"></span>
+                Bandeja Aprobar Permisos
+            </h3>
+        </div>
+        <div class="panel-body">
+            @using (Html.BeginForm("searchPermisoAsistencia"))
+            {
+                <div class="form-horizontal">
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder">Criterios de Búsqueda</legend>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.FECHA_DESDE, new { @class = "control-label col-md-4" })
+                                    <div class="col-md-8">
+                                        @Html.TextBoxFor(model => model.FECHA_DESDE, new { @class = "form-control", autocomplete = "off", @style = "width:100%; text-transform: none;" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.FECHA_HASTA, new { @class = "control-label col-md-4" })
+                                    <div class="col-md-8">
+                                        @Html.TextBoxFor(model => model.FECHA_HASTA, new { @class = "form-control", autocomplete = "off", @style = "width:100%; text-transform: none;" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-12">
+                                <p class="text-center">
+                                    <button type="submit" class="btn"><span class="glyphicon glyphicon-search" aria-hidden="true"></span> Buscar</button>
+                                </p>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            }
+
+            <div class="row">
+                <div class="col-md-12">
+                    <button type="button" id="checkPermisoAsistencia" class="btn btn-primary btn-sm "
+                            data-url="@Url.Action("CheckPermisoAsistencia", "PermisosAsistencia", new { })">
+                        <span class="glyphicon glyphicon-check"></span> <span class="glyphicon glyphicon-user"></span> Confirmar Permiso
+                    </button>
+
+                    <p></p>
+
+                    <div class="row">
+                        <div class="col-sm-12 col-md-12">
+                            <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                                <strong>No se puede grabar</strong>
+                                <ul id="ulListaError"></ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="gridPermisoAsistencia"></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    $(function (e) {
+
+        function startChange() {
+            var startDate = start.value(),
+            endDate = end.value();
+
+            if (startDate) {
+                startDate = new Date(startDate);
+                startDate.setDate(startDate.getDate());
+                end.min(startDate);
+            } else if (endDate) {
+                start.max(new Date(endDate));
+            } else {
+                endDate = new Date();
+                start.max(endDate);
+                end.min(endDate);
+            }
+        }
+
+        function endChange() {
+            var endDate = end.value(),
+            startDate = start.value();
+
+            if (endDate) {
+                endDate = new Date(endDate);
+                endDate.setDate(endDate.getDate());
+                start.max(endDate);
+            } else if (startDate) {
+                end.min(new Date(startDate));
+            } else {
+                endDate = new Date();
+                start.max(endDate);
+                end.min(endDate);
+            }
+        }
+
+        var start = $("#FECHA_DESDE").kendoDatePicker({
+            change: startChange
+        }).data("kendoDatePicker");
+
+        var end = $("#FECHA_HASTA").kendoDatePicker({
+            change: endChange
+        }).data("kendoDatePicker");
+
+        cargarGridPermisoAsistencia();
+
+        $("#searchPermisoAsistencia").submit(function (e) {
+            e.preventDefault();
+            cargarGridPermisoAsistencia();
+        });
+
+        $("#checkPermisoAsistencia").click(function () {
+
+            var dataPermisoAsistencia = $("#gridPermisoAsistencia").data("kendoGrid");
+            var itemPermisoAsistencia = dataPermisoAsistencia.dataItem(dataPermisoAsistencia.select());
+            if (itemPermisoAsistencia != undefined) {
+
+                if (itemPermisoAsistencia.FLG_VALIDADO) {
+                    bootbox.alert("EL REGISTRO SELECCIONADO YA ESTA ATENDIDO");
+                } else {
+                    bootbox.confirm("¿Esta seguro que desea confirmar el permiso?", function (res) {
+                        if (res) {
+                            $.ajax({
+                                datatype: 'json',
+                                contentType: "application/json",
+                                url: '@Url.Action("CheckPermisoAsistencia")?ID_PERMISO_ASISTENCIA=' + itemPermisoAsistencia.ID_PERMISO_ASISTENCIA,
+                                type: 'POST',
+                                beforeSend: function () {
+                                    bloquoteObject();
+                                },
+                                success: function (data) {
+                                    console.log(data);
+                                    if (!data.rpta) {
+                                        errorAddModelo("divError", "ulListaError", data.errores);
+                                    } else {
+                                        cargarGridPermisoAsistencia();
+                                    }
+                                    desbloqObject();
+                                }
+                            }).fail(function (jqxhr, textStatus, error) {
+                                var err = textStatus + ', ' + error;
+                                console.log("Request Failed: " + err);
+                                desbloqObject();
+                            });
+                        }
+                    });
+                }
+            }
+            else {
+                bootbox.alert("SELECCIONE UN REGISTRO DE LA TABLA");
+            }
+        });
+    });
+
+    function cargarGridPermisoAsistencia() {
+
+        $("#gridPermisoAsistencia").html('');
+        var dataSource = new kendo.data.DataSource({
+            transport: {
+                read: {
+                    type: "POST",
+                    url: "@Url.Action("ListarPermisos")",
+                    contentType: "application/json",
+                    dataType: 'json'
+                },
+                parameterMap: function (options, operation) {
+                    return JSON.stringify({
+                        FECHA_DESDE: $('#FECHA_DESDE').val(),
+                        FECHA_HASTA: $('#FECHA_HASTA').val(),
+                        page: options.page,
+                        pageSize: options.pageSize
+                    });
+                }
+            },
+            schema: {
+                data: "data",
+                total: "total",
+                type: 'json',
+                model: {
+                    id: "ID_PERMISO_ASISTENCIA",
+                    fields: {
+                        IID_PERMISO_ASISTENCIA: { type: "number" },
+                        ID_TRABAJADOR: { type: "number" },
+                        ID_TIPO_PERMISO_ASISTENCIA: { type: "string" },
+                        FLG_RANGO_FECHAS: { type: "boolean" },
+                        XFECHA_INICIO: { type: "string" },
+                        XFECHA_FINAL: { type: "string" },
+                        HORA_SALIDA: { type: "string" },
+                        HORA_RETORNO: { type: "string" },
+                        DESCRIPCION: { type: "string" },
+                        FLG_GOCE_HABER: { type: "boolean" },
+                        FLG_CUENTA_VACACIONES: { type: "boolean" },
+                        ID_RESPONSABLE_ASISTENCIA: { type: "number" },
+                        RESPUESTA: { type: "string" },
+                        FLG_AUTORIZADO: { type: "boolean" },
+                        FLG_ATENDIDO: { type: "boolean" },
+                        FLG_ESTADO: { type: "boolean" },
+                        FLG_VALIDADO: { type: "boolean" },
+                        RESPONSABLE_ASISTENCIA: { type: "string" },
+                        NOMBRE_PERSONAL: { type: "string" },
+                        TIPO_PERMISO_ASISTENCIA: { type: "string" }
+                    }
+                }
+            },
+            pageSize: 10,
+            serverPaging: true,
+            serverFiltering: true,
+            serverSorting: true
+        });
+
+        var grid = $("#gridPermisoAsistencia").kendoGrid({
+            dataSource: dataSource,
+            scrollable: true,
+            pageable: true,
+            selectable: true,
+            columns: [
+                {
+                    field: "TIPO_PERMISO_ASISTENCIA",
+                    title: "TIPO DE AUSENCIA",
+                    flex: 1
+                }, {
+                    field: "NOMBRE_PERSONAL",
+                    title: "NOMBRES Y APELLIDOS",
+                    flex: 1
+                }, {
+                    field: "XFECHA_INICIO",
+                    title: "FEC. SOLICITUD",
+                    template: "# if (FLG_RANGO_FECHAS == true) { #<span>#=XFECHA_INICIO# - #=XFECHA_FINAL#</span># } else { #<span>#=XFECHA_INICIO#</span># } #",
+                    width: 130
+                }, {
+                    field: "HORA_SALIDA",
+                    title: "HORA INI.",
+                    width: 100
+                }, {
+                    field: "HORA_RETORNO",
+                    title: "HORA FIN",
+                    width: 100
+                }, {
+                    field: "FLG_AUTORIZADO",
+                    title: "RESPUESTA",
+                    template: "# if (FLG_ATENDIDO == true) { if (FLG_AUTORIZADO == true) { # AUTORIZADO JEFE # } else { # RECHAZADO # } } else {# PENDIENTE #} #",
+                    width: 120
+                }, {
+                    field: "FLG_ESTADO",
+                    title: "ESTADO",
+                    template: "# if (FLG_ATENDIDO == true) { if (FLG_VALIDADO == true) { # <span class='badge badge-success'>Procesado</span> # } else { # <span class='badge badge-light'>Pendiente</span # } } else {#  #} #",
+                    width: 110
+                }, {
+                    title: "<div align=center>ACCIONES</div>",
+                    template: "<div align=center> " +
+                              "<a class='btn btn-default  k-grid-Solicitud' data-toggle='tooltip' data-placement='bottom' title='Ver Solicitud'><span class='fa fa-eye'></span></a> " +
+                              "</div>",
+                    width: 130
+                }]
+        }).data("kendoGrid");
+
+        $("#gridPermisoAsistencia").on("click", ".k-grid-Solicitud", function (e) {
+            e.preventDefault();
+            var grid = $("#gridPermisoAsistencia").data("kendoGrid");
+            var dataItem = grid.dataItem($(e.currentTarget).closest("tr"));
+
+            var url = '@Url.Action("VerPermisoAsistencia")?ID_PERMISO_ASISTENCIA=' + dataItem.ID_PERMISO_ASISTENCIA;
+            var divModal = $(this).attr('data-div');
+            var divContenedor = $(this).attr('data-contenedor');
+
+            var seccionModal = ".seccionModal";
+            var seccionContenedor = ".contenedor";
+
+            if (divModal) {
+                seccionModal = "#" + divModal;
+            }
+
+            if (divContenedor) {
+                seccionContenedor = "#" + divContenedor;
+            }
+
+            $.ajax({
+                url: url,
+                beforeSend: function () {
+                    bloquoteObject();
+                },
+                success: function (data) {
+                    desbloqObject();
+                    $(seccionModal).html(data);
+                    $(seccionContenedor).modal('show');
+                }
+            });
+        });
+    }
+</script>

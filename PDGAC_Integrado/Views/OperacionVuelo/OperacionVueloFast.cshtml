@@ -1,0 +1,360 @@
+﻿@using Entidades
+@model T_GENM_OPERACION_VUELO_DRP
+@{
+    ViewBag.Title = "CargaOperacion";
+}
+
+<link href="~/Content/EstiloLicencia.css" rel="stylesheet" />
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            Carga de Operaciones de Vuelo
+        </h3>
+    </div>
+    <div class="panel-body">
+        @using (Html.BeginForm(null, null, FormMethod.Post, new { enctype = "multipart/form-data", id = "CARGA_HORAS", onsubmit = "return validacion()" }))
+        {
+            @Html.ValidationSummary();
+
+            <div class="form-horizontal no-print">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder">Carga de Operaciones de Vuelo</legend>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="col-md-6 col-sm-6">
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <label for="" class="col-sm-3 control-label">Archivo : </label>
+                                        <div class="col-sm-9">
+                                            <input type="file" id="XLSX_OPERACION" name="XLSX_OPERACION" accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <div class="col-sm-offset-3 col-sm-9">
+                                            <button type="submit" class="btn btn-md btn-primary" id="btnProcesar">
+                                                <span class="fa fa-play"></span> Procesar
+                                            </button>
+                                            @if (ViewBag.ErroresCargaHorasVuelo != null || ViewBag.MensajesCargaHorasVuelo != null)
+                                            {
+                                                <button type="button" class="btn btn-md" onclick="window.location.href='@Url.Action("OperacionVueloFast","OperacionVuelo")'">
+                                                   <span class="fa fa-refresh"></span> Realizar otra Carga
+                                                </button>
+                                            }
+                                            
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group col-md-6 col-sm-6">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                            <div class="col-md-12 alert alert-info">
+                                                <strong>Ayuda:</strong><br>
+                                                Si desea saber las consideraciones a tener en cuenta para realizar la carga de Operaciones, presione <a href="#" id="detailHelp"><strong>aqui</strong></a>.
+                                            </div>
+                                            
+                                    </div>
+                                    <div class="col-md-8 col-md-offset-4">
+                                        <button type="button" class="btn btn-md btn-block modalMTC" data-url="@Url.Action("HistorialCarga","OperacionVuelo")">
+                                            <span class="fa fa-clock-o"> </span> Ver Historial de Carga
+                                        </button>
+                                    </div>
+                                </div>
+
+
+                                
+                            </div>
+                        </div>
+                        
+                    </div>
+                </fieldset>
+            </div>
+        }
+
+
+        @if (ViewBag.ErroresCargaHorasVuelo != null || ViewBag.MensajesCargaHorasVuelo != null)
+        {
+
+            <div class="row">
+                <div class="form-group">
+                    <div class="col-sm-12">
+                        <p>
+                            <a href="javascript:void(0)" onclick="btnImprimir('divError')" class="btn btn-primary"> <i class="fa fa-print" aria-hidden="true"></i>Imprimir</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        }
+
+
+        @if (ViewBag.ErroresCargaHorasVuelo != null)
+        {
+            <div class="row">
+                <div class="col-sm-12">
+                    <div id="divError" class="alert alert-warning alert-dismissible">
+                        <strong>No se cargo el archivo</strong>
+                        <ul id="ulListaError">
+                            @foreach (var item in ViewBag.ErroresCargaHorasVuelo)
+                            {
+                                <li class="Lista">@Html.Raw(item.Value.ToString())</li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        }
+
+        @if (ViewBag.MensajesCargaHorasVuelo != null)
+        {
+            <div class="row" id="divError">
+                <div class="col-sm-12">
+                    <h4 align="center">Se procesó el archivo correctamente, reporte de registros</h4>
+
+                    <div class="form-group" align="left">
+                        <label class="control-label">Nombre del Archivo :</label> @ViewBag.NombreArchivo <br />
+                        <label class="control-label">Fecha de Proceso :</label> @ViewBag.FechaProceso
+                    </div>
+                    <p></p>
+
+                    @if (ViewBag.ExcluidosCargaHorasVuelo != null)
+                    {
+                        <div class="form-group col-md-12 alert alert-warning">
+                            <strong>Los siguientes registros fueron excluidos</strong>
+                            <ul>
+                                @foreach (var item in ViewBag.ExcluidosCargaHorasVuelo)
+                                {
+                                    <li class="Lista">@Html.Raw(item.Value.ToString())</li>
+                                }
+                            </ul>
+                        </div>
+                    }
+                    <h4 class="text-primary">Registros no guardados por presentar problemas.</h4>
+                    <table border="1" class="table table-bordered table-striped table-condensed">
+                        <tr style="background: yellow; font-weight: bold;">
+                            <th>#</th>
+                            <th>Mensaje</th>
+                            @*<th>Cod.</th>
+                                <th>Personal Aeronáutico</th>
+                                <th>Tipo de Aeronave</th>
+                                <th>Función</th>
+                                <th># Horas</th>
+                                <th>Resultado</th>*@
+                        </tr>
+                        @foreach (var item in ViewBag.MensajesCargaHorasVuelo)
+                        {
+                            string[] valor = item.Value.ToString().Split('*');
+                            string background = "";
+
+                            <tr style="@background">
+                                <td>@valor[0]</td>
+                                <td>@valor[1]</td>
+                                @*<td>@valor[2]</td>
+                                    <td>@valor[3]</td>
+                                    <td>@valor[4]</td>
+                                    <td>@valor[5]</td>
+                                    <td>@Html.Raw(valor[6].Replace("+", "<br/>"))</td>*@
+                            </tr>
+                        }
+                    </table>
+                    <h4 class="text-primary">Registros guardados con éxito.</h4>
+
+                    <span>Se registraron  @ViewBag.RegistrosCargaHorasVuelo de @ViewBag.TotalRegistros Registros.</span>
+
+                    @*<table border="1" class="table table-bordered table-striped table-condensed">
+                            <tr style="background: green; font-weight: bold;">
+                                <th>#</th>
+                                <th>Cod.</th>
+                                <th>Personal Aeronáutico</th>
+                                <th>Tipo de Aeronave</th>
+                                <th>Función</th>
+                                <th># Horas</th>
+                                <th>Resultado</th>
+                            </tr>
+                            @foreach (var item in ViewBag.RegistrosCargaHorasVuelo)
+                            {
+                                string[] valor = item.Value.ToString().Split('*');
+                                string background = "";
+
+                                <tr style="@background">
+                                    <td>@valor[0]</td>
+                                    <td>@valor[1]</td>
+                                    <td>@valor[2]</td>
+                                    <td>@valor[3]</td>
+                                    <td>@valor[4]</td>
+                                    <td>@valor[5]</td>
+                                    <td>@valor[6]</td>
+                                </tr>
+                            }
+                        </table>*@
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<div class="modal fade" id="HelpModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="myModalLabel">Autoayuda</h4>
+            </div>
+            <div class="modal-body ">
+
+                <div class="row panel-body form-horizontal">
+
+                    <div class="col-md-12 form-group">
+                        <strong>1.-¿Cómo saber cual es el ID de la Empresa?</strong><br />
+                        Para saber cual es el ID de la empresa involucrada en la carga de Operaciones, dirijase a la opcion "Empresas Aeronautica" ubicada al lado izquierdo en la seccion de "Regulación y Promoción".
+                    </div>
+                    <div class="col-md-12 form-group">
+                        <strong>2.-Sobre el nombre del Archivo</strong><br />
+                        El nombre del Archivo estará formado de la Siguiente manera:<br>
+                        (Id d ela Empresa)_(Mes y Año de las Operaciones)_(Id del Formato de Carga).xlsx<br />
+                        <u>Ejemplo:</u><br />
+                        2_012019_2.xlsx
+                    </div>
+                    <div class="col-md-12 form-group" align="center">
+                        <table border="1" class="table table-condensed table-hover table-striped" style="max-width:450px;">
+                            <thead>
+                                <tr style="background-color:#dae4e5;text-align:center;">
+                                    <th>ID</th>
+                                    <th>Nombre del Formato</th>
+                                    <th>Archivo</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model.l_MAE_FORMATO_OPERACION)
+                                {
+                                    <tr>
+                                        <td>@item.ID_FORMATO_OPERACION</td>
+                                        <td>@item.DESCRIPCION</td>
+                                        <td><a href="@Url.Action("ReporteEmpresaAeronautica", "EmpresaRegulacion", new { XFORMATO = item.XID_FORMATO_OPERACION})">Descargar</a></td>
+                                    </tr>
+                                }
+
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="col-md-12 form-group">
+                    <button type="button" class="btn btn-primary btn-md pull-right" data-dismiss="modal">
+                        <span class="fa fa-exclamation-circle"> </span> Cerrar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@*<div class="modal fade" id="HelpModalHistory" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title" id="myModalLabel">Historial de Carga</h4>
+            </div>
+            <div class="modal-body ">
+                <div class="row form-horizontal">
+                    <div class="col-md-12 form-group">
+                        Listado de los <strong>10</strong> últimos registros procesados
+                    </div>
+                    <div class="col-md-12 form-group" align="center">
+                        <table border="1" class="table table-condensed table-hover table-striped" style="max-width:450px;">
+                            <thead>
+                                <tr style="background-color:#dae4e5;text-align:center;">
+                                    <th style="display:none;">ID</th>
+                                    <th>Archivo</th>
+                                    <th>Usuario</th>
+                                    <th>Fecha</th>
+                                    <th>Registros<br>Procesados</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model.l_GENM_FILE_OPERA_VUELO_DRP)
+                                {
+                                    <tr>
+                                        <td style="display:none;">@item.XID_FILE_OPERACION</td>
+                                        <td>@item.NOM_FILE</td>
+                                        <td>@item.LOGIN</td>
+                                        <td>@item.STR_FEC_REG</td>
+                                        <td>@item.NRO_REG.ToString()</td>
+                                    </tr>
+                                }
+
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="col-md-12 form-group">
+                        <button type="button" class="btn btn-primary btn-lg pull-right" data-dismiss="modal">Cerrar</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>*@
+
+<script>
+    function btnImprimir(id) {
+        var windowImprimir = window.open();
+        $.get('@Url.Content("~/Content/boostrapTheme/bower_components/bootstrap/dist/css/bootstrap.min.css")', function (data) {
+            windowImprimir.document.write('<html><head><style>');
+            windowImprimir.document.write(data);
+            windowImprimir.document.write('</style></head><body>');
+            windowImprimir.document.write($('#' + id).html());
+            windowImprimir.document.write('</body></html>');
+            windowImprimir.print();
+            windowImprimir.close();
+        });
+    }
+
+    $(function () {
+        $("#detailHelp").click(function () {
+            if ($("#HelpModal").length > 0) {
+                $("#HelpModal").modal('show');
+            }
+        });
+        $("#detailhistory").click(function () {
+            if ($("#HelpModalHistory").length > 0) {
+                $("#HelpModalHistory").modal('show');
+            }
+        });
+        
+
+        /*
+        $(".kComboBox").css("width", "100%").kendoComboBox({
+            placeholder: "[SELECCIONE]"
+        });
+        $("#ID_ANO").data("kendoComboBox").input.attr("readonly", true);
+        $("#ID_MES").data("kendoComboBox").input.attr("readonly", true);
+        */
+    });
+
+    function validacion() {
+        bloquoteObject();
+
+        $("#btnProcesar").prop("disabled", true);
+
+        var totalFile = document.getElementById("XLSX_OPERACION").files.length;
+        
+        if (totalFile == 0 || totalFile==null) {
+
+            bootbox.alert("<b>No ha seleccionado ningun archivo.</b>");
+
+            $("#btnProcesar").prop("disabled", false);
+
+            desbloqObject();
+
+            return false;
+        }
+
+        return true;
+    }
+</script>

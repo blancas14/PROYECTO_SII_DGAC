@@ -1,0 +1,84 @@
+﻿@using Entidades.Helpers;
+@using Entidades
+
+@model T_GENM_EVALUACION_COMPLEMENTARIA
+@{
+    ViewBag.Title = "Evaluacion";
+}
+
+
+<link href="~/Content/EstiloLicencia.css" rel="stylesheet" />
+
+<link rel="stylesheet" href="~/Content/bootstrap-fileinput-master/css/fileinput.css" />
+
+<script src="~/Content/bootstrap-fileinput-master/js/fileinput.js" type="text/javascript"></script>
+<script src="~/Content/bootstrap-fileinput-master/js/locales/es.js" type="text/javascript"></script>
+
+<script src="~/Content/Scripts/Base/EvaluacionComplementaria/js_Index.js"></script>
+
+@Html.HiddenFor(model => model.XID_EVALUACION_COMPLEMENTARIA)
+@Html.HiddenFor(model => model.o_T_GENM_PROGRAMACION_IDE.ID_LISTA_VERIFICACION_DSA)
+@Html.HiddenFor(model => model.o_T_GENM_PROGRAMACION_IDE.ID_PROGRAMACION_IDE)
+@Html.HiddenFor(model => model.ID_TIPO)
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            <i class="fa fa-tasks fa"></i>
+            Formulario de @Model.o_T_GENM_PROGRAMACION_IDE.DESC_LISTA
+        </h3>
+    </div>
+    
+    <div class="panel-body">
+
+        @{Html.RenderPartial("DatosEvaluacion", Model);}
+
+        @{Html.RenderPartial("DatosAeronave", Model);}
+
+        @{Html.RenderPartial("DatosLicencia", Model);}
+
+        @{Html.RenderPartial("DatosListaVerificacion", Model.o_T_GEND_EVALUACION_RESULTADO);}
+
+        @{Html.RenderPartial("DatosObs", Model);}
+
+        @{Html.RenderPartial("DatosArchivos", Model.o_T_GEND_EVALUACION_ARCHIVO);}
+
+        <br />
+        <div class="form-horizontal">
+            <div class="row">
+                <div class="col-sm-12 col-md-12">
+                    <div id="divErrorRegEvaluacion" class="alert alert-warning alert-dismissible" style="display: none">
+                        <a href="#" class="close close-alert">×</a>
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaRegEvaluacion"></ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+    <div class="panel-footer">
+        @if (DataUtil.NullString(Model.XID_EVALUACION_COMPLEMENTARIA).Trim().Equals(string.Empty))
+        {
+            <div class="row">
+                <div class="col-sm-6" align="left">
+                    <button type="button" class="btn btn-default" id="btnCancelEvaluacion"><i class="fa fa-arrow-left"></i> <span class="hidden-xs">Cancelar</span></button>
+                </div>
+                <div class="col-sm-6" align="right">
+                    <button type="button" class="btn btn-primary" id="btnSaveEvaluacion"><i class="glyphicon glyphicon-floppy-save"></i><span class="hidden-xs">Guardar</span></button>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="row">
+                <div class="col-sm-6" align="left">
+                    <button type="button" class="btn btn-default" id="btnRegresarEvaluacion"><i class="fa fa-arrow-left"></i> <span class="hidden-xs">Regresar</span></button>
+                </div>
+            </div>
+        }
+        
+    </div>
+    
+</div>

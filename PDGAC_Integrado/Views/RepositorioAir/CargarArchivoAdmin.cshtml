@@ -1,0 +1,70 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades
+@model T_GENM_REPOSITORIO
+
+<link rel="stylesheet" href="~/Content/bootstrap-fileinput-master/css/fileinput.css" />
+
+<script src="~/Content/bootstrap-fileinput-master/js/fileinput.js" type="text/javascript"></script>
+<script src="~/Content/bootstrap-fileinput-master/js/locales/es.js" type="text/javascript"></script>
+<script src="~/Content/Scripts/Base/RepositorioAir/js_CargarArchivoAdmin.js"></script>
+
+
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header-primary" style="cursor: pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            <h4 class="modal-title" id="myModalLabel">Carga de Archivos</h4>
+        </div>
+        <div class="modal-body">
+            @using (Html.BeginForm(null, null, FormMethod.Post, new { id = "subirArchivo" }))
+            {
+                <input type="hidden" id="txtIdDirectorio" name="ID_CARPETA_DGAC" value="@Model.ID_CARPETA_DGAC" />
+                <div class="form-horizontal">
+
+                    <div class="row">
+                        <div class="col-sm-12 col-md-12">
+                            <div class="form-group">
+                                <div class="col-sm-12">
+                                    <button id="btnCarpeta" type="button" class="btn btn-block" title="Carpeta de destino">@Model.DESCRIPCION</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12 col-md-12">
+                            <div class="form-group">
+                                <label for="" class="col-sm-4 control-label">&nbsp; <a data-toggle="tooltip" data-placement="right" title='El tamaño máximo del archivo debe ser de 5MB. Archivos Permitidos .pdf,.docx,.xlsx,.pptx'><i class="fa fa-exclamation-circle"></i></a> Adjuntar Archivo:</label>
+                                <div class="col-sm-8" style="padding-top:7px;">
+                                    @Html.TextBoxFor(model => model.DocumentoAdjunto, new { type = "file", multiple = "multiple" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="form-horizontal">
+                    <div class="col-md-12">
+                        <div id="divErrorFile" class="alert alert-warning alert-dismissible" style="display: none">
+                            <strong>No se puede grabar</strong>
+                            <ul id="ulListaErrorFile"></ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <div class="btn-group">
+                        <button id="btnGuardar" type="submit" class="btn btn-primary"><span class="glyphicon glyphicon-floppy-disk"></span> Guardar</button>
+                        <button type="button" class="btn btn-default" id="btnCancelarRegArchivo" data-dismiss="modal"><span class="glyphicon glyphicon-ban-circle"></span> Cancelar</button>
+                    </div>
+
+                </div>
+            }
+
+
+
+
+        </div>
+    </div>
+</div>

@@ -1,0 +1,64 @@
+﻿@model IEnumerable<Entidades.T_GENM_EVALUACION_COMLING_PVE>
+
+<div class="row grid">
+    @foreach (var o_Genm_Evaluacion_Comling_Pve in Model)
+    {
+        <div class="col-sm-6 col-lg-4">
+            <div class="well well-sm quiz">
+                <div class="form-horizontal">
+                    <input type="hidden" name="ID_ESTADO_EXAMEN_PVE" value="@o_Genm_Evaluacion_Comling_Pve.ID_ESTADO_EXAMEN_PVE">
+                    <input type="hidden" name="XFECHA_EVALUACION" value="@DateTime.ParseExact(o_Genm_Evaluacion_Comling_Pve.XFECHA_EVALUACION, "dd/MM/yyyy HH:mm", System.Globalization.CultureInfo.InvariantCulture).ToString("yyyyMMddHHmm")">
+                    <div class="form-group">
+                        <label class="col-md-6 control-label">Test Code</label>
+                        <div class="col-md-6">
+                            <p class="form-control-static">@o_Genm_Evaluacion_Comling_Pve.COD_EVALUACION_COMLING</p>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-md-6 control-label">Test Taker</label>
+                        <div class="col-md-6">
+                            <p class="form-control-static">@o_Genm_Evaluacion_Comling_Pve.NOMBRE_COMPLETO</p>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-md-6 control-label">Test</label>
+                        <div class="col-md-6">
+                            <p class="form-control-static">@o_Genm_Evaluacion_Comling_Pve.DESC_EXAMEN_COMLING_PVE</p>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-md-6 control-label">Test Date</label>
+                        <div class="col-md-6">
+                            <p class="form-control-static">@o_Genm_Evaluacion_Comling_Pve.XFECHA_EVALUACION</p>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-md-6 control-label">Status</label>
+                        <div class="col-md-6">
+                            <p class="form-control-static step">@o_Genm_Evaluacion_Comling_Pve.DESC_ESTADO_EXAMEN_PVE</p>
+                        </div>
+                    </div>
+                </div>
+                @if (o_Genm_Evaluacion_Comling_Pve.ID_ESTADO_EXAMEN_PVE != (int)UtilFactoria.EnumEstadoExamenPve.Cancelado || o_Genm_Evaluacion_Comling_Pve.ID_ESTADO_EXAMEN_PVE != (int)UtilFactoria.EnumEstadoExamenPve.Terminado)
+                {
+                    <hr />
+                }
+
+                @if (o_Genm_Evaluacion_Comling_Pve.ID_ESTADO_EXAMEN_PVE == (int)UtilFactoria.EnumEstadoExamenPve.Pendiente)
+                {
+                    <button type="button" data-url="@Url.Action("EnableEvaluacionComlingPve", new { XID_EVALUACION_COMLING_PVE = o_Genm_Evaluacion_Comling_Pve.XID_EVALUACION_COMLING_PVE })" class="btn btn-primary modalMTC" title="HABILITAR EXAMEN"><i class="fa fa-check"></i></button>
+                }
+                else if(o_Genm_Evaluacion_Comling_Pve.ID_ESTADO_EXAMEN_PVE == (int)UtilFactoria.EnumEstadoExamenPve.Habilitado)
+                {
+                    <div class="text-center">waiting...</div>
+                }
+                else if (o_Genm_Evaluacion_Comling_Pve.ID_ESTADO_EXAMEN_PVE == (int)UtilFactoria.EnumEstadoExamenPve.Iniciado)
+                {
+                    <button type="button" data-url="@Url.Action("EnableEvaluacionComlingPve", new { XID_EVALUACION_COMLING_PVE = o_Genm_Evaluacion_Comling_Pve.XID_EVALUACION_COMLING_PVE })" class="btn btn-primary modalMTC" title="HABILITAR EXAMEN"><i class="fa fa-check"></i></button>
+                    <button type="button" data-url="@Url.Action("CancelEvaluacionComlingPve", new { XID_EVALUACION_COMLING_PVE = o_Genm_Evaluacion_Comling_Pve.XID_EVALUACION_COMLING_PVE })" class="btn btn-danger modalMTC" title="CANCELAR EXAMEN"><i class="fa fa-ban"></i></button>
+                    <button type="button" data-url="@Url.Action("FinishEvaluacionComlingPve", new { XID_EVALUACION_COMLING_PVE = o_Genm_Evaluacion_Comling_Pve.XID_EVALUACION_COMLING_PVE })" class="btn btn-success modalMTC" title="TERMINAR EXAMEN"><i class="fa fa-floppy-o"></i></button>
+                }
+            </div>
+        </div>
+    }
+</div>

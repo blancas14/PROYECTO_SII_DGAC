@@ -1,0 +1,895 @@
+﻿@using Entidades;
+@model Entidades.T_GENM_DATOS_INSPECCION_PA
+
+@Html.HiddenFor(model => model.ID_DATOS_INSPECCION_PA, new { id = "ID_DATOS_INSPECCION_PA" })
+@Html.HiddenFor(model => model.ID_USUARIO_REG)
+@Html.HiddenFor(model => model.ID_USUARIO_ACT)
+@Html.HiddenFor(model => model.FEC_ACT)
+@Html.HiddenFor(model => model.FEC_REG)
+@Html.HiddenFor(model => model.XDATOSINSPECCIONPA, new { id = "XDATOSINSPECCIONPA" })
+
+<style>
+    .k-combobox {
+        width: 100%;
+    }
+</style>
+
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content" id="modalDatosInspecciones">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" id="closeDatosinspecciones" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="Prueba13">
+                <strong>
+                    @if (Model.XDATOSINSPECCIONPA.Trim().Equals(string.Empty))
+                    { <text>Nuevo Registro de Inspección</text> }
+                    else
+                    { <text>Datos de Registro de Inspección</text> }
+
+                </strong>
+            </h4>
+        </div>
+
+        <div class="modal-body">
+            @Html.Hidden("txtPeru", @ViewData["XPAIS_"], new { @class = "form-control", @readonly = "readonly" })
+            @Html.Hidden("txtAsignaInspeccion", @ViewData["XASIGINSPECCION_"], new { @class = "form-control", @readonly = "readonly" })
+            
+            <div class="row">
+                <form id="frmRegDatosInspecciones">
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+                            <div class="col-sm-4 col-md-4">
+                                <div class="form-group">
+                                    <label class="col-xs-8 control-label" for="FECHAPROBABLES">Fechas Probables de Auditoría:</label>
+
+                                </div>
+                            </div>
+
+                            <div class="col-sm-4 col-md-4">
+                                <div class="form-group">
+                                    <label class="col-xs-2 control-label" for="DESDE">De:</label>
+                                    <div class="col-xs-8">
+                                        @Html.TextBoxFor(model => model.FECHA_INICIO_INSPEC, "{0:dd/MM/yyyy}", new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-4 col-md-4">
+                                <div class="form-group">
+                                    <label class="col-xs-2 control-label" for="HASTA">A:</label>
+                                    <div class="col-xs-8">
+                                        @Html.TextBoxFor(model => model.FECHA_FIN_INSPEC, "{0:dd/MM/yyyy}", new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+
+                            <div class="col-sm-4 col-md-4">
+                                <div class="form-group">
+                                    <label class="col-xs-8 control-label" for="LUGARAUDI">Lugar de Auditoría/Inspección:</label>
+
+                                </div>
+                            </div>
+
+
+                            <div class="col-sm-4 col-md-4">
+                                <div class="form-group">
+                                    <label class="col-xs-6 control-label" for="Laudi">
+                                        @Html.RadioButtonFor(model => model.ID_LUGAR_INSP_PA, "1", new { @id = "nacional", @checked = "checked" }) Nacional
+                                    </label>
+                                    @*Html.TextBoxFor(model => model.FECHA_INICIO_INSPEC, "{0:dd/MM/yyyy}", new { @class = "form-control" })*@
+
+                                </div>
+                            </div>
+
+                            <div class="col-sm-4 col-md-4">
+                                <div class="form-group">
+                                    <label class="col-xs-6 control-label" for="Laudix">
+                                        @Html.RadioButtonFor(model => model.ID_LUGAR_INSP_PA, "2", new { @id = "internacional" }) Internacional
+                                        @*Html.RadioButton("rdbLugaraudi", "0", new { @id = "internacional" }) Internacional*@
+                                    </label>
+                                </div>
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="ESTAERONAVE">Estado Aeronave:</label>
+                                    <div class="col-xs-8">
+                                        @Html.DropDownListFor(model => model.XID_SITUACION_AERONAVE_PA, new SelectList(ViewBag.ListaSituacionAeronave, "XSITUACION_AERONAVE_PA", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control" })
+                                        @Html.Hidden("txtEstados", @ViewData["XESTADO_"], new { @class = "form-control", @readonly = "readonly" })
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="PAIS">País:</label>
+                                    <div class="col-xs-8">
+                                        @Html.TextBoxFor(model => model.XPAIS, new { @class = "form-control" })                                        
+                                    </div>
+                                </div>
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+
+                            <div class="col-sm-12 col-md-12">
+                                <div class="form-group">
+                                    <label class="col-xs-2 control-label" for="AERODROMO">Aerodromo:</label>
+                                    <div class="col-xs-10">
+                                        @Html.DropDownListFor(model => model.XID_AERODROMO, new SelectList(ViewBag.ListaAerodromo, "XAERODROMO", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control" })
+                                    </div>
+                                </div>
+
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+
+                            <div class="col-sm-12 col-md-12">
+                                <div class="form-group">
+                                    <label class="col-xs-2 control-label" for="PAIS">Nº Reg. de Inscrip. ORLC:</label>
+                                    <div class="col-xs-10">
+                                        @Html.TextBoxFor(model => model.OBS_REG_INSCRIP_ORLC, new { @class = "form-control", placeholder = "Ingrese Nº Inscripción", data_valid = "", @maxlength = "100", @minlength = "3" })
+                                    </div>
+                                </div>
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="LUGARTRAMO">Lugar/Tramo:</label>
+                                    <div class="col-xs-8">
+                                        @Html.DropDownListFor(model => model.XLUGARTRAMO, new SelectList(ViewBag.ListaLugarTramo, "XLUGARTRAMO", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control" })
+                                        @*Html.ValidationMessageFor(model => model.DESCRIPCION)*@
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="FECHINSCRIP">Fecha Inscripción:</label>
+                                    <div class="col-xs-8">
+                                        @Html.TextBoxFor(model => model.FECHA_INSCRIPCION, "{0:dd/MM/yyyy}", new { @class = "form-control" })
+                                        @*Html.ValidationMessageFor(model => model.DESCRIPCION)*@
+                                    </div>
+                                </div>
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="INFORME">Informe:</label>
+                                    <div class="col-xs-8">
+                                        @Html.TextBoxFor(model => model.INFORME, new { @class = "form-control", placeholder = "Ingrese informe", data_valid = "num_car_gui", @maxlength = "100", @minlength = "3" })
+                                        @*Html.ValidationMessageFor(model => model.DESCRIPCION)*@
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="FECHA INFORME">Fecha Informe:</label>
+                                    <div class="col-xs-8">
+                                        @Html.TextBoxFor(model => model.FECHA_INFORME, "{0:dd/MM/yyyy}", new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="INSPECTOR1">Inspector 1:</label>
+                                    <div class="col-xs-8">
+                                        @Html.TextBox("txtInspector1", @ViewData["XNOMBREINSPECTORUNO_"], new { @class = "form-control", @readonly = "readonly" })
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="INSPECTOR2">Inspector 2:</label>
+                                    <div class="col-xs-8">
+                                        @Html.TextBox("txtInspector2", @ViewData["XNOMBREINSPECTORDOS_"], new { @class = "form-control", @readonly = "readonly" })
+                                    </div>
+                                </div>
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="FECINSPECCION">Fecha Inspección:</label>
+                                    <div class="col-xs-8">
+                                        @Html.TextBoxFor(model => model.FECHA_INSPECCION, "{0:dd/MM/yyyy}", new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="FECHACERTOTOR">Fecha Certificación Otorgado:</label>
+                                    <div class="col-xs-8">
+                                        @Html.TextBoxFor(model => model.FECHA_CERT_OTOR, "{0:dd/MM/yyyy}", new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="ESTAINSPECCION">Estado Inspección:</label>
+                                    <div class="col-xs-8">
+                                        @Html.DropDownListFor(model => model.XESTADOINSPECCIONPA, new SelectList(ViewBag.ListaEstadoInspeccion, "XESTADOINSPECCIONPA", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control input-sm selectpicker" })
+                                        @*Html.ValidationMessageFor(model => model.DESCRIPCION)*@
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="FECHCERTVENC">Fecha Certificación Vencimiento:</label>
+                                    <div class="col-xs-8">
+                                        @Html.TextBoxFor(model => model.FECHA_CERT_VENC, "{0:dd/MM/yyyy}", new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="FECPESO">Fecha Venc. Peso-Bal:</label>
+                                    <div class="col-xs-8">
+                                        @Html.TextBoxFor(model => model.FEC_VENC_PESO_BAL, "", new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="FECALTIMERO">Fecha Venc. Altimero:</label>
+                                    <div class="col-xs-8">
+                                        @Html.TextBoxFor(model => model.FEC_VENC_ALTIMERO, "", new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="FECESTATICA">Fecha Venc. P Estática:</label>
+                                    <div class="col-xs-8">
+                                        @Html.TextBoxFor(model => model.FEC_VENC_ESTATICA, "", new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="FECOMPMAG">Fecha Venc. Comp-Mag:</label>
+                                    <div class="col-xs-8">
+                                        @Html.TextBoxFor(model => model.FEC_VENC_COMP_MAG, "", new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="FECVELOC">Fecha Venc. Velocímetro:</label>
+                                    <div class="col-xs-8">
+                                        @Html.TextBoxFor(model => model.FEC_VENC_VELOCIMETRO, "", new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="FECATC">Fecha Venc. ATC:</label>
+                                    <div class="col-xs-8">
+                                        @Html.TextBoxFor(model => model.FEC_VENC_ATC, "", new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+
+                            <div class="col-sm-12 col-md-12">
+                                <div class="form-group">
+                                    <label class="col-xs-2 control-label" for="OBSERVACIONS">Observación:</label>
+                                    <div class="col-md-10">
+                                        @Html.TextBoxFor(model => model.OBSERVACION, new { @class = "form-control", placeholder = "Ingrese la observación", data_valid = "", @maxlength = "100", @minlength = "3" })
+                                        @*Html.ValidationMessageFor(model => model.DESCRIPCION)*@
+                                    </div>
+                                </div>
+
+                            </div>
+
+
+
+
+                        </div>
+
+                    </div>
+
+
+
+
+
+
+
+
+                </form>
+
+            </div>
+
+
+
+            <div class="row form-horizontal">
+                <div class="col-sm-12 col-md-12">
+                    <div id="divErrorDatosInspeccion" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaErrorDatosInspeccion"></ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button type="button" class="btn btn-primary btn-sm" id="btnRegistrarDataInspeccion">Guardar</button>
+                <button type="button" class="btn btn-default btn-sm" id="btnCancelarDatosinspecciones">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+
+        $("#FECHA_INICIO_INSPEC").kendoDatePicker();
+        $("#FECHA_FIN_INSPEC").kendoDatePicker();
+        $("#FECHA_INFORME").kendoDatePicker();
+        $("#FECHA_CERT_OTOR").kendoDatePicker();
+        $("#FECHA_CERT_VENC").kendoDatePicker();
+        $("#FECHA_INSPECCION").kendoDatePicker();
+        $("#FECHA_INSCRIPCION").kendoDatePicker();
+
+        $("#FEC_VENC_PESO_BAL").kendoDatePicker();
+        $("#FEC_VENC_ALTIMERO").kendoDatePicker();
+        $("#FEC_VENC_ESTATICA").kendoDatePicker();
+        $("#FEC_VENC_COMP_MAG").kendoDatePicker();
+        $("#FEC_VENC_VELOCIMETRO").kendoDatePicker();
+        $("#FEC_VENC_ATC").kendoDatePicker();
+
+        if ($("#FEC_VENC_PESO_BAL").data("kendoDatePicker").value() == null || $("#FEC_VENC_PESO_BAL").val() == "01/01/1900") {
+            $("#FEC_VENC_PESO_BAL").data("kendoDatePicker").value("");
+            $("#FEC_VENC_PESO_BAL").val('');
+        }
+        if ($("#FEC_VENC_ALTIMERO").data("kendoDatePicker").value() == null || $("#FEC_VENC_ALTIMERO").val() == "01/01/1900") {
+            $("#FEC_VENC_ALTIMERO").data("kendoDatePicker").value("");
+            $("#FEC_VENC_ALTIMERO").val('');
+        }
+        if ($("#FEC_VENC_ESTATICA").data("kendoDatePicker").value() == null || $("#FEC_VENC_ESTATICA").val() == "01/01/1900") {
+            $("#FEC_VENC_ESTATICA").data("kendoDatePicker").value("");
+            $("#FEC_VENC_ESTATICA").val('');
+        }
+        if ($("#FEC_VENC_COMP_MAG").data("kendoDatePicker").value() == null || $("#FEC_VENC_COMP_MAG").val() == "01/01/1900") {
+            $("#FEC_VENC_COMP_MAG").data("kendoDatePicker").value("");
+            $("#FEC_VENC_COMP_MAG").val('');
+        }
+        if ($("#FEC_VENC_VELOCIMETRO").data("kendoDatePicker").value() == null || $("#FEC_VENC_VELOCIMETRO").val() == "01/01/1900") {
+            $("#FEC_VENC_VELOCIMETRO").data("kendoDatePicker").value("");
+            $("#FEC_VENC_VELOCIMETRO").val('');
+        }
+        if ($("#FEC_VENC_ATC").data("kendoDatePicker").value() == null || $("#FEC_VENC_ATC").val() == "01/01/1900") {
+            $("#FEC_VENC_ATC").data("kendoDatePicker").value("");
+            $("#FEC_VENC_ATC").val('');
+        }
+
+        $("#XID_AERODROMO").kendoComboBox({
+            placeholder: "[SELECCIONE]",
+            dataTextField: "text",
+            dataValueField: "value",
+            filter: "contains",
+            change: function () {
+                var cmb = this;
+                if (cmb.selectedIndex < 0) {
+                    cmb.value('');
+                }
+            }
+        });
+
+        $("#XID_SITUACION_AERONAVE_PA").kendoComboBox({
+            placeholder: "[SELECCIONE]",
+            dataTextField: "text",
+            dataValueField: "value",
+            filter: "contains",
+            change: function () {
+                var cmb = this;
+                if (cmb.selectedIndex < 0) {
+                    cmb.value('');
+                }
+            }
+        });
+
+        $("#XLUGARTRAMO").kendoComboBox({
+            placeholder: "[SELECCIONE]",
+            dataTextField: "text",
+            dataValueField: "value",
+            filter: "contains",
+            change: function () {
+                var cmb = this;
+                // selectedIndex of -1 indicates custom value
+                if (cmb.selectedIndex < 0) {
+                    cmb.value('');
+                }
+            },
+        });
+        
+        $("#txtEstados").toggleDisable();
+        $("#txtInspector1").toggleDisable();
+        $("#txtInspector2").toggleDisable();
+        $("#XPAIS").toggleDisable();
+
+
+        cargaPeru();
+
+       
+
+        var data = $("#XDATOSINSPECCIONPA").val();
+        var lugar =  $('input[name=ID_LUGAR_INSP_PA]:checked').val()
+        
+        if (data.length > 1) {            
+            disabledDivDatosInspeccion();
+            //cargaPaises();
+        }
+        else {
+            $("#nacional").click(function () {
+                var peru = $("#txtPeru").val();
+                $("#XPAIS").val(peru);
+                cargaPeru();
+                $("#XPAIS").toggleDisable();
+            });
+
+            $("#internacional").click(function () {
+                $("#XPAIS").val('');
+                cargaPaises();
+                $("#XPAIS").toggleEnable();
+            });
+
+        }
+        
+        if (lugar == 1) {
+            var peru = $("#txtPeru").val();            
+            $("#XPAIS").val(peru);
+        } else {
+          // $("#XPAIS").val('');
+        }
+        
+        
+        
+    });
+
+    
+    $("#btnCancelarDatosinspecciones").click(function () {
+        $("#contenedorModalDataInspec").modal('hide');
+    });
+    $("#closeDatosinspecciones").click(function () {
+        $("#contenedorModalDataInspec").modal('hide');
+    });
+
+    function disabledDivDatosInspeccion() {
+        $("#PAIS").toggleDisable();
+        $("#nacional").toggleDisable();
+        $("#internacional").toggleDisable();
+        $("#XLUGARTRAMO").toggleDisable();
+        $("#XESTADOINSPECCIONPA").toggleDisable();
+        $("#OBSERVACION").toggleDisable();
+        $("#INFORME").toggleDisable();
+        $("#OBS_REG_INSCRIP_ORLC").toggleDisable();
+        
+        $("#XLUGARTRAMO").data("kendoComboBox").enable(false);
+        $("#XID_SITUACION_AERONAVE_PA").data("kendoComboBox").enable(false);
+        $("#XID_AERODROMO").data("kendoComboBox").enable(false);
+
+        $("#FECHA_INICIO_INSPEC").data("kendoDatePicker").enable(false);
+        $("#FECHA_FIN_INSPEC").data("kendoDatePicker").enable(false);
+        $("#FECHA_INFORME").data("kendoDatePicker").enable(false);
+        $("#FECHA_CERT_OTOR").data("kendoDatePicker").enable(false);
+        $("#FECHA_CERT_VENC").data("kendoDatePicker").enable(false);
+        $("#FECHA_INSPECCION").data("kendoDatePicker").enable(false);
+        $("#FECHA_INSCRIPCION").data("kendoDatePicker").enable(false);
+
+        $("#FEC_VENC_PESO_BAL").data("kendoDatePicker").enable(false);
+        $("#FEC_VENC_ALTIMERO").data("kendoDatePicker").enable(false);
+        $("#FEC_VENC_ESTATICA").data("kendoDatePicker").enable(false);
+        $("#FEC_VENC_COMP_MAG").data("kendoDatePicker").enable(false);
+        $("#FEC_VENC_VELOCIMETRO").data("kendoDatePicker").enable(false);
+        $("#FEC_VENC_ATC").data("kendoDatePicker").enable(false);
+
+
+        $("#btnRegistrarDataInspeccion").hide();
+    }
+
+
+    function validDatosInspeccion() {
+        $(".valError").removeClass("valError");
+        var objData = [];
+        var flg = true;
+
+        if ($("#FECHA_INICIO_INSPEC").data("kendoDatePicker").value() == null) {
+            flg = false;
+            $("#FECHA_INICIO_INSPEC").parents("span").addClass("valError");
+            objData.push({ "FECHA_INICIO_INSPEC": [{ ErrorMessage: "Debe ingresar una fecha valida para la fecha inicio de la inspeccion" }] })
+        }
+        if ($("#FECHA_FIN_INSPEC").data("kendoDatePicker").value() == null) {
+            flg = false;
+            $("#FECHA_FIN_INSPEC").parents("span").addClass("valError");
+            objData.push({ "FECHA_FIN_INSPEC": [{ ErrorMessage: "Debe ingresar una fecha valida para la fecha fin de la inspeccion" }] })
+        }
+        if ($("#XPAIS").data("kendoComboBox").value() == null || $("#XPAIS").data("kendoComboBox").value() == "") {
+            flg = false;
+            $('[aria-owns="XPAIS_listbox"]').parents("span").addClass("valError");
+            objData.push({ "XPAIS": [{ ErrorMessage: "Debe ingresar el país" }] })
+        }
+        if ($("#XLUGARTRAMO").data("kendoComboBox").value() == null || $("#XLUGARTRAMO").data("kendoComboBox").value() == "") {
+            flg = false;
+            $('[aria-owns="XLUGARTRAMO_listbox"]').parents("span").addClass("valError");
+            objData.push({ "XLUGARTRAMO": [{ ErrorMessage: "Debe seleccionar el lugar/tramo" }] })
+        }
+        if ($("#XID_SITUACION_AERONAVE_PA").data("kendoComboBox").value() == null || $("#XID_SITUACION_AERONAVE_PA").data("kendoComboBox").value() == "") {
+            flg = false;
+            $('[aria-owns="XID_SITUACION_AERONAVE_PA_listbox"]').parents("span").addClass("valError");
+            objData.push({ "XID_SITUACION_AERONAVE_PA": [{ ErrorMessage: "Debe seleccionar el estado de la aeronave" }] })
+        }
+        if ($("#FECHA_INSCRIPCION").data("kendoDatePicker").value() == null) {
+            flg = false;
+            $("#FECHA_INSCRIPCION").parents("span").addClass("valError");
+            objData.push({ "FECHA_INSCRIPCION": [{ ErrorMessage: "Debe ingresar una fecha valida para la fecha de inscripción" }] })
+        }
+        if ($("#INFORME").val().trim() == "") {
+            flg = false;
+            objData.push({ "INFORME": [{ ErrorMessage: "Debe ingresar el informe" }] })
+        }
+        if ($("#FECHA_INFORME").data("kendoDatePicker").value() == null) {
+            flg = false;
+            $("#FECHA_INFORME").parents("span").addClass("valError");
+            objData.push({ "FECHA_INFORME": [{ ErrorMessage: "Debe ingresar una fecha valida para la fecha del informe" }] })
+        }
+        if ($("#FECHA_INSPECCION").data("kendoDatePicker").value() == null) {
+            flg = false;
+            $("#FECHA_INSPECCION").parents("span").addClass("valError");
+            objData.push({ "FECHA_INSPECCION": [{ ErrorMessage: "Debe ingresar una fecha valida para la fecha de inspeccion" }] })
+        }
+        if ($("#FECHA_CERT_OTOR").data("kendoDatePicker").value() == null) {
+            flg = false;
+            $("#FECHA_CERT_OTOR").parents("span").addClass("valError");
+            objData.push({ "FECHA_CERT_OTOR": [{ ErrorMessage: "Debe ingresar una fecha valida para la fecha de certificado de otorgamiento" }] })
+        }
+        if ($("#XESTADOINSPECCIONPA  option:selected").val() == "") {
+            flg = false;
+            objData.push({ "XESTADOINSPECCIONPA": [{ ErrorMessage: "Debe seleccionar el estado de inspección" }] })
+        }
+        if ($("#FECHA_CERT_VENC").data("kendoDatePicker").value() == null) {
+            flg = false;
+            $("#FECHA_CERT_VENC").parents("span").addClass("valError");
+            objData.push({ "FECHA_CERT_VENC": [{ ErrorMessage: "Debe ingresar una fecha valida para la fecha de certificado de vencimiento" }] })
+        }
+        /*
+        if (validate_fechaMayorQue($("#FECHA_CERT_OTOR").val(), $("#FECHA_CERT_VENC").val()) == 0) {
+           flg = false;
+           objData.push({ "FECHA_CERT_VENC": [{ ErrorMessage: "La Feha de Inicio de Autorización debe ser menor o igual que la Fecha de Fin" }] })
+        }
+        */
+        if ($("#OBSERVACION").val().trim() == "") {
+            flg = false;
+            objData.push({ "OBSERVACION": [{ ErrorMessage: "Debe ingresar la observación" }] })
+        }
+
+        if (flg) {
+            $("#divErrorDatosInspeccion").hide();
+        }
+        else {
+            $("#divErrorDatosInspeccion").html('<strong>No se puede grabar</strong><ul id="ulListaErrorDatosInspeccion"></ul>');
+            errorAddJS("divErrorDatosInspeccion", "ulListaErrorDatosInspeccion", objData)
+        }
+
+        return flg;
+    }
+
+    $("#btnRegistrarDataInspeccion").bind("click", function () {
+
+       
+        if (validDatosInspeccion()) {
+
+          
+           
+
+                var DATOS_INSPECCION_PA = {
+                    ID_DATOS_INSPECCION_PA: 0,
+                    ID_ASIG_INSPECTOR_PA: 0,
+                    ID_LUGAR_INSP_PA: $('input[name=ID_LUGAR_INSP_PA]:checked').val(),
+                    ID_LUGAR_TRAMO: 0,
+                    ID_AERONAVE_PA: 0,
+                    CONTREGISTRO: 0,
+                    ID_PAIS: 0,
+                    ID_ESTADO_INSPECCION_PA: 0,
+                    INFORME: $("#INFORME").val().trim(),
+                    OBSERVACION: $("#OBSERVACION").val(),
+                    FECHA_INICIO_INSPEC: $("#FECHA_INICIO_INSPEC").val(),
+                    FECHA_FIN_INSPEC: $("#FECHA_FIN_INSPEC").val(),
+                    FECHA_INFORME: $("#FECHA_INFORME").val(),
+                    FECHA_CERT_OTOR: $("#FECHA_CERT_OTOR").val(),
+                    FECHA_CERT_VENC: $("#FECHA_CERT_VENC").val(),
+                    FECHA_INSPECCION: $("#FECHA_INSPECCION").val(),
+                    FECHA_INSCRIPCION: $("#FECHA_INSCRIPCION").val(),
+                    FLG_ESTADO: null,
+                    ID_USUARIO_REG: null,
+                    FEC_REG: null,
+                    ID_USUARIO_ACT: null,
+                    FEC_ACT: null,
+                    XPAIS: $("#XPAIS").val().trim(),
+                    XASIGINSPECTORPA: $("#txtInspectoresx").val().trim(),
+                    XDATOSINSPECCIONPA: 0,
+                    XASIGINSPECCIONPA: $("#txtAsignaInspeccion").val().trim(),
+                    XLUGARINSPPA: 0,
+                    XLUGARTRAMO: $("#XLUGARTRAMO").data("kendoComboBox").value(),
+                    MATRICULA: 0,
+                    NUMERO_SERIE: 0,
+                    XRAZONSOCIAL: 0,
+                    XCATEGORIAAERONAVE: 0,
+                    XDESRAP: 0,
+                    XESTADOAERONAVE: 0,
+                    XAERONAVE_PA_BANDEJA: $("#txtAeronavepabandeja").val().trim(),
+                    XCOUNT: 0,
+                    XESTADOINSPECCIONPA: $("#XESTADOINSPECCIONPA").val().trim(),
+                    XCONTREGISTRO: $("#txtContaregistro").val().trim(),
+                    XAERONAVEPA: $("#txtAeronave").val().trim(),
+                    XID_SITUACION_AERONAVE_PA: $("#XID_SITUACION_AERONAVE_PA").data("kendoComboBox").value(),
+                    XID_AERODROMO: $("#XID_AERODROMO").data("kendoComboBox").value(),
+                    XFEC_VENC_PESO_BAL: $("#FEC_VENC_PESO_BAL").val(),
+                    XFEC_VENC_ALTIMERO: $("#FEC_VENC_ALTIMERO").val(),
+                    XFEC_VENC_ESTATICA: $("#FEC_VENC_ESTATICA").val(),
+                    XFEC_VENC_COMP_MAG: $("#FEC_VENC_COMP_MAG").val(),
+                    XFEC_VENC_VELOCIMETRO: $("#FEC_VENC_VELOCIMETRO").val(),
+                    XFEC_VENC_ATC: $("#FEC_VENC_ATC").val(),
+                    OBS_REG_INSCRIP_ORLC: $("#OBS_REG_INSCRIP_ORLC").val()
+                }
+                          
+            
+                console.log(DATOS_INSPECCION_PA);
+
+            
+            
+            $.ajax({
+                datatype: 'json',
+                contentType: "application/json",
+                url: '/ConsultaBandejaInspectorPA/SaveRegistraDatosInspeccion',
+                type: 'POST',
+                data: JSON.stringify({ objDatosInspeccion: DATOS_INSPECCION_PA, objPersonaJuridica: $('#txtPersonaJuridica').val() }),
+                beforeSend: function () {
+                    bloquoteObject();
+                },
+                success: function (data) {
+
+                    console.log(data);
+                    if (!data.rpta) {
+                        errorAddModelo("divErrorDatosInspeccion", "ulListaErrorDatosInspeccion", data.errores);
+                    } else {
+                        //$("#contenedorModalDataInspec").modal('hide');
+                        //cargarGridListaInspecciones();
+                        //reload();
+                        //$("#contenedor").modal('hide');
+                        
+                        
+                        window.location = window.location;
+                    }
+
+                    desbloqObject();
+
+                }
+            }).fail(function (jqxhr, textStatus, error) {
+                var err = textStatus + ', ' + error;
+                console.log("Request Failed: " + err);
+                desbloqObject();
+            });
+            
+        }
+    });
+
+
+    function cargaPeru() {
+        var ObjPais;
+        $.ajax({
+            datatype: 'json',
+            url: '/ConsultaBandejaInspectorPA/cargaPeru',
+            type: 'POST',
+            beforeSend: function () {
+               // bloquoteModal('frmModCiudad');
+            },
+            success: function (JsonResponse) {
+               
+                   // desbloqModal('frmModCiudad');
+                    //ObjPais = JsonResponse.Object;
+                    $("#XPAIS").html('');
+
+                    $("#XPAIS").kendoComboBox({
+                        placeholder: "Seleccione Pais",
+                        dataTextField: "DESCRIPCION",
+                        dataValueField: "XPAIS",
+                        filter: "contains",
+                        dataSource: JsonResponse.l_Peru,
+                        change: function () {
+                            var cmb = this;
+                            //alert(cmb);
+                            // selectedIndex of -1 indicates custom value
+                            if (cmb.selectedIndex < 0) {
+                                cmb.value('');
+                            } /*else {
+                                onChangecb();
+                            }*/
+                        },
+
+                    });
+
+                   // console.log(JsonResponse.l_Peru);
+           
+                
+            }
+        }).fail(function (jqxhr, textStatus, error) {
+            var err = textStatus + ', ' + error;
+            console.log("Request Failed: " + err);
+        });
+    }
+
+    function cargaPaises() {
+        var ObjPais;
+        $.ajax({
+            datatype: 'json',
+            url: '/ConsultaBandejaInspectorPA/cargaPaises',
+            type: 'POST',
+            beforeSend: function () {
+                // bloquoteModal('frmModCiudad');
+            },
+            success: function (JsonResponse) {
+
+                // desbloqModal('frmModCiudad');
+                //ObjPais = JsonResponse.Object;
+                $("#XPAIS").html('');
+
+                $("#XPAIS").kendoComboBox({
+                    placeholder: "Seleccione Pais",
+                    dataTextField: "DESCRIPCION",
+                    dataValueField: "XPAIS",
+                    filter: "contains",
+                    dataSource: JsonResponse.l_Pais,
+                    change: function () {
+                        var cmb = this;
+                        //alert(cmb);
+                        // selectedIndex of -1 indicates custom value
+                        if (cmb.selectedIndex < 0) {
+                            cmb.value('');
+                        } /*else {
+                                onChangecb();
+                            }*/
+                    },
+
+                });
+
+                //console.log(JsonResponse.l_Pais);
+
+
+            }
+        }).fail(function (jqxhr, textStatus, error) {
+            var err = textStatus + ', ' + error;
+            console.log("Request Failed: " + err);
+        });
+    }
+    /*
+    function reload() {
+        var checkedIds = {};
+        $(".k-state-selected input[type=checkbox]").each(function () {
+            if (typeof this.checked != "undefined") {
+                if (this.checked) {
+                    this.checked = false;
+                }
+            }
+        });
+        $(".k-state-selected").removeClass("k-state-selected");
+
+        cargarGridConsultaInspector();
+    }
+    */
+</script>

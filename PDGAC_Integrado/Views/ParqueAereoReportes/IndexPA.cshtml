@@ -1,0 +1,369 @@
+﻿@using Entidades
+@model BEReporteParqueAereo
+
+<script src="~/Content/Scripts/Base/ParqueAereoReportes/js_IndexPA.js"></script>
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            <i class="fa fa-tasks fa"></i>
+            Reportes de Parque Aereo
+        </h3>
+    </div>
+    <div class="panel-body">
+        <div>
+            <ul class="nav nav-tabs" id="tabReporte">
+                <li class="active"><a data-target="#rpt1" data-toggle="tab">Parque Aereo</a></li>
+                <li><a data-target="#rpt2" data-toggle="tab">Parque Aereo - Ubigeo</a></li>
+                <li><a data-target="#rpt3" data-toggle="tab">Aeronaves por Año</a></li>
+                <li><a data-target="#rpt4" data-toggle="tab">Vencimiento de Certificado</a></li>
+            </ul>
+
+            <div class="tab-content">
+                <div class="tab-pane active" id="rpt1">
+                    @using (Html.BeginForm("formRpt1"))
+                    {
+                        <br />
+                        <div class="form-horizontal">
+                            <fieldset class="dhhBorder">
+                                <legend class="dhhBorder"><b>Filtros para Reporte de Parque Aereo</b></legend>
+
+                                <div class="row col-md-6">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.MATRICULA, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.TextBoxFor(model => model.MATRICULA, new { @class = "form-control", @maxlength = "100", @minlength = "3", data_valid = "num_car_gui" })
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row col-md-6">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.T_Genm_Persona_Juridica, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.ListBoxFor(model => model.l_T_Genm_Persona_Juridica_Id, new MultiSelectList(Model.T_Genm_Persona_Juridica, "ID_PERSONA_JURIDICA", "RAZON_SOCIAL"), new { @class = "form-control" })
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row col-md-6">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.T_Mae_Tipo_Aeronave_pa, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.ListBoxFor(model => model.l_T_Mae_Tipo_Aeronave_Id, new MultiSelectList(Model.T_Mae_Tipo_Aeronave_pa, "ID_TIPO_AERONAVE_PA", "DESCRIPCION"), new { @class = "form-control" })
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row col-md-6">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.T_Mae_Tipo_Servicio_pa, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.ListBoxFor(model => model.l_T_Mae_Tipo_Servicio_Id, new MultiSelectList(Model.T_Mae_Tipo_Servicio_pa, "ID_TIPO_SERVICIO_PA", "DESCRIPCION"), new { @class = "form-control" })
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row col-md-6">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.T_Mae_Situacion_Aeronave_pa, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.ListBoxFor(model => model.l_T_Mae_Situacion_Aeronave_Id, new MultiSelectList(Model.T_Mae_Situacion_Aeronave_pa, "ID_SITUACION_AERONAVE_PA", "DESCRIPCION"), new { @class = "form-control" })
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row col-md-6">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.T_Mae_Ano, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.DropDownListFor(model => model.l_T_Mae_Ano_Id, new SelectList(Model.T_Mae_Ano, "ID_ANO", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control" })
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row col-md-6">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.T_Mae_Mes, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.DropDownListFor(model => model.l_T_Mae_Mes_Id, new SelectList(Model.T_Mae_Mes, "ID_MES", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control" })
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row col-md-6">
+                                    <div class="form-group">
+                                        <label for="" class="control-label col-md-4">Tipo Reporte</label>
+                                        <div class="col-md-8">
+                                            @Html.DropDownList("TIPOREPORTE", new SelectList(new List<Object>{
+                                                new { value = "" , text = "[SELECCIONE]" },
+                                                new { value = 1 , text = "POR MATRICULAS NACIONALES" },
+                                                new { value = 2 , text = "POR MATRICULAS EXTRANJERAS"},
+                                                new { value = 3 , text = "POR COMPAÑIAS"},
+                                                new { value = 5 , text = "POR CLASE DE AERONAVE"},
+                                                new { value = 6 , text = "POR CLASE DE AERONAVES CONSOLIDADO"},
+                                                new { value = 7 , text = "POR ORDEN NUMERICO GENERAL NACIONAL"},
+                                                new { value = 8 , text = "POR ORDEN NUMERICO GENERAL EXTRANJERA"}
+                                                }, "value", "text"
+                                                ), new { @class = "form-control selectpicker", @data_width = "100%" })
+                                        </div>
+                                    </div>
+                                </div>
+
+
+
+
+                                <div class="col-sm-12 col-md-12">
+                                    <div id="divErrorReporte1" class="alert alert-warning alert-dismissible" style="display: none">
+                                        <strong>No se puede grabar</strong>
+                                        <ul id="ulListaErrorReporte1"></ul>
+                                    </div>
+                                </div>
+
+                                <div class="row col-md-12">
+                                    <div class="form-group">
+                                        <div class="col-md-2">
+                                        </div>
+                                        <div class="col-md-10">
+                                            <button type="button" id="btnGenerarReporteGeneralPA" class="btn btn-primary" aria-label="Left Align">
+                                                <span class="glyphicon glyphicon-stats" aria-hidden="true"></span>
+                                                Generar Reporte
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </div>
+                    }
+
+                    <div id="ajaxDiv">
+
+
+                    </div>
+
+                </div>
+                <div class="tab-pane" id="rpt2">
+                    @using (Html.BeginForm("formRpt2"))
+                    {
+                        <br />
+                        <div class="form-horizontal">
+                            <fieldset class="dhhBorder">
+                                <legend class="dhhBorder"><b>Reporte de Parque Aereo - Ubigeo</b></legend>
+
+                                <div class="row col-md-12">
+                                    <div class="row col-md-4">
+                                        <div class="form-group">
+                                            <label for="cbxProvincia" class="col-md-4 control-label">Departamento</label>
+                                            <div class="col-md-8">
+                                                @Html.DropDownList("XDEPARTAMENTO", new SelectList(ViewBag.ListaDepartamento, "XDEPARTAMENTO", "DESCRIPCION"), "", new { @placeholder = "[DEPARTAMENTO]", @id = "XDEPARTAMENTO", @class = "form-control" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row col-md-4">
+                                        <div class="form-group">
+                                            <label for="cbxProvincia" class="col-md-4 control-label">Provincia</label>
+                                            <div class="col-md-8">
+                                                @Html.DropDownList("XPROVINCIA", new SelectList(ViewBag.ListaProvincia, "XPROVINCIA", "DESCRIPCION"), "", new { @placeholder = "[PROVINCIA]", @id = "XPROVINCIA", @class = "form-control" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row col-md-4">
+                                        <div class="form-group">
+                                            <label for="cbxProvincia" class="col-md-4 control-label">Distrito</label>
+                                            <div class="col-md-8">
+                                                @Html.DropDownList("XDISTRITO", new SelectList(ViewBag.ListaDistrito, "XDISTRITO", "DESCRIPCION"), "", new { @placeholder = "[DISTRITO]", @id = "XDISTRITO", @class = "form-control" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row col-md-12">
+                                    <div class="row col-md-4">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.T_Mae_Ano, new { @class = "control-label col-md-4" })
+                                            <div class="col-md-8">
+                                                @Html.DropDownListFor(model => model.l_T_Mae_Ano_Id, new SelectList(Model.T_Mae_Ano, "ID_ANO", "DESCRIPCION"), "", new { @placeholder = "[ANÑO]", @class = "form-control", @id = "XANO2" })
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row col-md-4">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.T_Mae_Mes, new { @class = "control-label col-md-4" })
+                                            <div class="col-md-8">
+                                                @Html.DropDownListFor(model => model.l_T_Mae_Mes_Id, new SelectList(Model.T_Mae_Mes, "ID_MES", "DESCRIPCION"), "", new { @placeholder = "[MES]", @class = "form-control", @id = "XMES2" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-12 col-md-12">
+                                    <div id="divErrorReporte2" class="alert alert-warning alert-dismissible" style="display: none">
+                                        <strong>No se puede Mostrar el Reporte</strong>
+                                        <ul id="ulListaErrorReporte2"></ul>
+                                    </div>
+                                </div>
+
+                                <div class="row col-md-12">
+                                    <div class="form-group">
+                                        <div class="col-md-2">
+                                        </div>
+                                        <div class="col-md-10">
+                                            <button type="button" id="btnGenerarReporteUbigeo" class="btn btn-primary" aria-label="Left Align">
+                                                <span class="glyphicon glyphicon-stats" aria-hidden="true"></span>
+                                                Generar Reporte
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                            </fieldset>
+                        </div>
+                    }
+
+                    <div id="ajaxDiv2">
+
+
+                    </div>
+                </div>
+
+                <div class="tab-pane" id="rpt3">
+                    @using (Html.BeginForm("formRpt3"))
+                    {
+
+                        <br />
+                        <div class="form-horizontal">
+                            <fieldset class="dhhBorder">
+                                <legend class="dhhBorder"><b>Aeronaves por Año</b></legend>
+                                <div class="row col-md-12">
+                                    <div class="row col-md-4">
+                                        <div class="form-group">
+                                            <label for="Tipo_Origen" class="col-md-4 control-label">Tipo Origen :</label>
+                                            <div class="col-md-8">
+                                                @Html.DropDownList("TIPO_ORIGEN", new SelectList(new List<Object>{
+                                                new { value = "" , text = "" },
+                                                new { value = 1 , text = "NACIONAL" },
+                                                new { value = 2 , text = "EXTRANJERA"},
+                                                }, "value", "text"
+                                                ), new { @class = "form-control ComboBox", @data_width = "100%" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row col-md-4">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.T_Mae_Ano, new { @class = "control-label col-md-4" })
+                                            <div class="col-md-8">
+                                                @Html.DropDownListFor(model => model.l_T_Mae_Ano_Id, new SelectList(Model.T_Mae_Ano, "ID_ANO", "DESCRIPCION"), "", new { @placeholder = "[ANÑO]", @class = "form-control", @id = "XANO3" })
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row col-md-4">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.T_Mae_Mes, new { @class = "control-label col-md-4" })
+                                            <div class="col-md-8">
+                                                @Html.DropDownListFor(model => model.l_T_Mae_Mes_Id, new SelectList(Model.T_Mae_Mes, "ID_MES", "DESCRIPCION"), "", new { @placeholder = "[MES]", @class = "form-control", @id = "XMES3" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                                <div class="col-sm-12 col-md-12">
+                                    <div id="divErrorReporte3" class="alert alert-warning alert-dismissible" style="display: none">
+                                        <strong>No se puede Mostrar el Reporte</strong>
+                                        <ul id="ulListaErrorReporte3"></ul>
+                                    </div>
+                                </div>
+
+                                <div class="row col-md-12">
+                                    <div class="form-group">
+                                        <div class="col-md-2">
+                                        </div>
+                                        <div class="col-md-10">
+                                            <button type="button" id="btnGenerarReporte3" class="btn btn-primary" aria-label="Left Align">
+                                                <span class="glyphicon glyphicon-stats" aria-hidden="true"></span>
+                                                Generar Reporte
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </div>
+                    }
+                    <div id="ajaxDiv3">
+
+
+                    </div>
+                </div>
+
+
+                <div class="tab-pane" id="rpt4">
+                    @using (Html.BeginForm("formRpt4"))
+                    {
+                        <br />
+                        <div class="form-horizontal">
+                            <fieldset class="dhhBorder">
+                                <legend class="dhhBorder"><b>Vencimiento de Certificado</b></legend>
+                                <div class="row col-md-12">
+                                    <div class="row col-md-4">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.T_Mae_Ano, new { @class = "control-label col-md-4" })
+                                            <div class="col-md-8">
+                                                @Html.DropDownListFor(model => model.l_T_Mae_Ano_Id, new SelectList(Model.T_Mae_Ano, "ID_ANO", "DESCRIPCION"), "", new { @placeholder = "[ANÑO]", @class = "form-control", @id = "XANO4" })
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row col-md-4">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.T_Mae_Mes, new { @class = "control-label col-md-4" })
+                                            <div class="col-md-8">
+                                                @Html.DropDownListFor(model => model.l_T_Mae_Mes_Id, new SelectList(Model.T_Mae_Mes, "ID_MES", "DESCRIPCION"), "", new { @placeholder = "[MES]", @class = "form-control", @id = "XMES4" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row col-md-4">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.T_Mae_Situacion_Aeronave_pa, new { @class = "control-label col-md-4" })
+                                            <div class="col-md-8">
+                                                @Html.ListBoxFor(model => model.l_T_Mae_Situacion_Aeronave_Id, new MultiSelectList(Model.T_Mae_Situacion_Aeronave_pa, "ID_SITUACION_AERONAVE_PA", "DESCRIPCION"), new { @class = "form-control", @id = "l_T_Mae_Situacion_Aeronave_Id2" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                                <div class="col-sm-12 col-md-12">
+                                    <div id="divErrorReporte4" class="alert alert-warning alert-dismissible" style="display: none">
+                                        <strong>No se puede Mostrar el Reporte</strong>
+                                        <ul id="ulListaErrorReporte4"></ul>
+                                    </div>
+                                </div>
+
+                                <div class="row col-md-12">
+                                    <div class="form-group">
+                                        <div class="col-md-2">
+                                        </div>
+                                        <div class="col-md-10">
+                                            <button type="button" id="btnGenerarReporte4" class="btn btn-primary" aria-label="Left Align">
+                                                <span class="glyphicon glyphicon-stats" aria-hidden="true"></span>
+                                                Generar Reporte
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </div>
+                    }
+                    <div id="ajaxDiv4">
+
+                    </div>
+                </div>
+
+
+                <div class="tab-pane" id="rpt3">Message</div>
+                <div class="tab-pane" id="rpt4">Settings</div>
+            </div>
+        </div>
+    </div>
+</div>

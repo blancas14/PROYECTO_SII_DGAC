@@ -1,0 +1,155 @@
+﻿@model Entidades.T_GENM_COMPONENTE_FALLA_NO
+
+<div class="panel panel-info boxes">
+    <div class="panel-heading">
+        <b><i class="fa fa-pencil-square-o"></i>Componente / Parte </b>
+    </div>
+    <div class="panel-body">
+        <div class="form-horizontal">
+            
+            <div id="FallaToolbar">
+                <button type="button" id="addComponenteAeronave" class="btn btn-primary addComponenteAeronave"><i class="fa fa fa-plus"></i> Agregar Componente / Parte </button>
+            </div>
+            <p></p>
+            <div id="gridDataComponente" class="table-responsive">
+                <table class='table table-striped table-bordered table-hover table-condensed fuente' id='tblComponente'>
+                    <tr>
+                        <th style='display: none;'>XID_COMPONENTE</th>
+                        <th style='text-align: center;'>Item</th>
+                        <th style='text-align: center; min-width: 140px;display:none;'>Código ATA</th>
+                        <th style='text-align: center; min-width: 140px;display:none;'>Sub Código ATA</th>
+                        <th style='text-align: center;display:none;'>Sistema</th>
+                        <th style='text-align: center;'>Nombre</th>
+                        <th style='text-align: center;'>Fabricante</th>
+                        <th style='text-align: center;'>Modelo</th>
+                        <th style='text-align: center;'>Número Parte</th>
+                        <th style='text-align: center;'>Número Serie</th>                        
+                        <th style='text-align: center;'>TSN Hora</th>
+                        <th style='text-align: center;'>TSN Minuto</th>
+                        <th style='text-align: center;'>TSO Hora</th>
+                        <th style='text-align: center;'>TSO Minuto</th>
+                        <th style='text-align: center; min-width: 140px;'>Estado</th>
+                        <th style='text-align: center;'>Acciones</th>
+                    </tr>
+                    @{
+                        var cont = 0;
+                    }
+                    @foreach (var objComponente in Model.l_T_GENM_COMPONENTE_FALLA_NO)
+                    {
+                        cont = cont + 1;
+                        <tr class='recorrerfila' id='filaComponente_@cont' identificador='@cont'>
+                            <td style='display:none;'>
+                                <input type='text' class='form-control' id='XID_COMPONENTE_FALLA_NO_@cont' name='XID_COMPONENTE_FALLA_NO_@cont' value='@objComponente.XID_COMPONENTE_FALLA_NO' />
+                            </td>
+                            <td style='text-align: center;'>
+                                @cont
+                            </td>
+                            <td style="display:none;">
+                                <select class='form-control micombocodigoata' id='XID_CODIGO_ATA_@cont' name='XID_CODIGO_ATA_@cont' onchange='cargarComboSubCodAta(@cont)'>
+                                    <option value='0'></option>
+                                    @foreach (var objCodigo in Model.l_T_MAE_CODIGO_ATA)
+                                    {
+                                        if (objComponente.XID_CODIGO_ATA == objCodigo.XID_CODIGO_ATA)
+                                        {
+                                            <option value='@objCodigo.XID_CODIGO_ATA' selected='selected'>
+                                                @objCodigo.CODIGO
+                                            </option>
+                                        }
+                                        else
+                                        {
+                                            <option value='@objCodigo.XID_CODIGO_ATA'>
+                                                @objCodigo.CODIGO
+                                            </option>
+                                        }
+                                    }
+                                </select>
+                            </td>
+                            <td style="display:none;">
+                                <select class='form-control micombosubcodigoata' id='XID_SUB_CODIGO_ATA_@cont' name='XID_SUB_CODIGO_ATA_@cont'>
+                                    <option value='0'></option>
+                                    @foreach (var objSubCodigo in Model.l_T_MAE_SUB_CODIGO_ATA)
+                                    {
+                                        if (objComponente.XID_SUB_CODIGO_ATA == objSubCodigo.XID_SUB_CODIGO_ATA)
+                                        {
+                                            <option value='@objSubCodigo.XID_SUB_CODIGO_ATA' selected='selected'>
+                                                @objSubCodigo.SUB_CODIGO
+                                            </option>
+                                        }
+                                        else
+                                        {
+                                            <option value='@objSubCodigo.XID_SUB_CODIGO_ATA'>
+                                                @objSubCodigo.SUB_CODIGO
+                                            </option>
+                                        }
+                                    }
+                                </select>
+                            </td>
+                            <td style="display:none;">
+                                <input type='text' class='form-control' id='SISTEMA_@cont' name='SISTEMA_@cont' value='@objComponente.SISTEMA' />
+                            </td>
+                            <td>
+                                <input type='text' class='form-control' id='NOMBRE_@cont' name='NOMBRE_@cont' value='@objComponente.NOMBRE' />
+                            </td>
+                            <td>
+                                <input type='text' class='form-control' id='FABRICANTE_@cont' name='FABRICANTE_@cont' value='@objComponente.FABRICANTE' />
+                            </td>
+                            <td>
+                                <input type='text' class='form-control' id='MODELO_@cont' name='MODELO_@cont' value='@objComponente.MODELO' />
+                            </td>
+                            <td>
+                                <input type='text' class='form-control' id='NUMERO_PARTE_@cont' name='NUMERO_PARTE_@cont' value='@objComponente.NUMERO_PARTE' />
+                            </td>
+                            <td>
+                                <input type='text' class='form-control' id='NUMERO_SERIE_@cont' name='NUMERO_SERIE_@cont' value='@objComponente.NUMERO_SERIE' />
+                            </td>                            
+                            <td>
+                                <input type='text' class='form-control clshora' id='TSN_HORA_@cont' name='TSN_HORA_@cont' value='@objComponente.TSN_HORA' />
+                            </td>
+                            <td>
+                                <input type='text' class='form-control clsminuto' id='TSN_MINUTO_@cont' name='TSN_MINUTO_@cont' value='@objComponente.TSN_MINUTO' />
+                            </td>
+                            <td>
+                                <input type='text' class='form-control clshora' id='TSO_HORA_@cont' name='TSO_HORA_@cont' value='@objComponente.TSO_HORA' />
+                            </td>
+                            <td>
+                                <input type='text' class='form-control clsminuto' id='TSO_MINUTO_@cont' name='TSO_MINUTO_@cont' value='@objComponente.TSO_MINUTO' />
+                            </td>
+                            <td>
+                                <select class='form-control micombocomponente' id='XID_COMPONENTE_PARTE_IDS_@cont' name='XID_COMPONENTE_PARTE_IDS_@cont'>
+                                    <option value='0'></option>
+                                    @foreach (var objParte in Model.l_T_MAE_COMPONENTE_PARTE_IDS)
+                                    {
+                                        if (objComponente.XID_COMPONENTE_PARTE_IDS == objParte.XID_COMPONENTE_PARTE_IDS)
+                                        {
+                                            <option value='@objParte.XID_COMPONENTE_PARTE_IDS' selected='selected'>
+                                                @objParte.DESCRIPCION
+                                            </option>
+                                        }
+                                        else
+                                        {
+                                            <option value='@objParte.XID_COMPONENTE_PARTE_IDS'>
+                                                @objParte.DESCRIPCION
+                                            </option>
+                                        }
+                                    }
+                                </select>
+                            </td>
+                            <td>
+                                <button type='button' id='btnEliminar' class='btn btn-default btn-xs' data-toggle='tooltip' data-placement='top' title='Eliminar Registro' onclick='eliminarfilaComponente(@cont)'> <span class='glyphicon glyphicon-trash'></span></button>
+                            </td>
+                        </tr>
+                    }
+
+                </table>
+            </div>
+
+            <div>
+                <div id="divErrorTabFalla" class="alert alert-warning alert-dismissible fuente" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaErrorTabFalla"></ul>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

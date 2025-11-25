@@ -1,0 +1,165 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades
+@model T_MAE_TIPO_INSPECCION
+
+<div class="modal-dialog modal-md">
+    <div class="modal-content">
+        <div class="modal-header modal-header-primary" style="cursor: pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title">Nuevo Tipo Inspección</h4>
+        </div>
+
+        <div class="modal-body">
+            @using (Html.BeginForm("new_tipo"))
+            {
+                <div class="form-horizontal">
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder">Datos Generales</legend>
+
+                        <div class="row col-md-12">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.DESCRIPCION, new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    @Html.TextBoxFor(model => model.DESCRIPCION, new { @class = "form-control", placeholder = "Tipo Inspección" })
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.ID_MOTIVO_INSPECCION, new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    @Html.ListBoxFor(model => model.ID_MOTIVO_INSPECCION, new MultiSelectList(Model.T_MAE_MOTIVO_INSPECCIONES, "ID_MOTIVO_INSPECCION", "DESCRIPCION"), new { @class = "form-control" })
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.ID_GIRO, new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    @Html.ListBoxFor(model => model.ID_GIRO, new MultiSelectList(Model.T_GENM_GIROS, "ID_GIRO", "DESCRIPCION"), new { @class = "form-control" })
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.ID_COORDINACION_TECNICAS, new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    @Html.ListBoxFor(model => model.ID_COORDINACION_TECNICAS, new MultiSelectList(Enumerable.Empty<SelectListItem>(), "ID_COORDINACION_TECNICA", "DESCRIPCION"), new { @class = "form-control" })
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.COLOR, new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    @Html.TextBoxFor(model => model.COLOR, new { @class = "form-control", placeholder = "Color" })
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.FLG_BASE, new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    @Html.CheckBoxFor(model => model.FLG_BASE)
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.FLG_HABILITADO, new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    @Html.CheckBoxFor(model => model.FLG_HABILITADO)
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            }
+            <div class="row form-horizontal">
+                <div class="col-md-12">
+                    <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaError"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button type="submit" class="btn btn-primary btn-md" onclick="SaveTipoInspeccion('#new_tipo')">Aceptar</button>
+                <button type="button" class="btn btn-default btn-md" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(function () {
+        $("#ID_COORDINACION_TECNICAS").kendoMultiSelect({
+            dataTextField: "DESCRIPCION",
+            dataValueField: "ID_COORDINACION_TECNICA"
+        });
+
+        $("#ID_MOTIVO_INSPECCION").kendoMultiSelect({
+            dataTextField: "DESCRIPCION",
+            dataValueField: "ID_MOTIVO_INSPECCION"
+        });
+
+        $("#ID_GIRO").kendoMultiSelect({
+            dataTextField: "DESCRIPCION",
+            dataValueField: "ID_GIRO",
+            change: function (e) {
+                //console.log($("#ID_GIRO").data("kendoMultiSelect").value());
+                if ($.trim($("#ID_GIRO").data("kendoMultiSelect").value()) != "" && $("#ID_GIRO").data("kendoMultiSelect").value() != null) {
+
+                    var lGiro = $("#ID_GIRO").data('kendoMultiSelect');
+
+                    var objDataGiroAjax = [];
+                    $.each(lGiro.value(), function (index, value) {
+                        var oDataGiro = {
+                            ID_GIRO: value
+                        }
+                        objDataGiroAjax.push(oDataGiro);
+                    });
+                   // console.log(objDataGiroAjax);
+                    $.ajax({
+                        datatype: 'json',
+                        url: '/TipoInspeccion/ComboCoordinacionTecnicas',
+                        type: 'POST',
+                        contentType: "application/json",
+                        data: JSON.stringify({
+                            objGiro: objDataGiroAjax,
+
+                        }),
+                        beforeSend: function () {
+                            bloquoteObject();
+                        },
+                        success: function (data) {
+
+                            if (!data.rpta) {
+                                errorAddModelo("divError", "ulListaError", data.errores);
+                            } else {
+                                //console.log(data.T_GENM_COORDINACION_TECNICAS);
+                                var coordinaciones = [];
+                                $.each(data.T_GENM_COORDINACION_TECNICAS, function (i, item) {
+                                    coordinaciones.push({
+                                        ID_COORDINACION_TECNICA: item.ID_COORDINACION_TECNICA,
+                                        DESCRIPCION: item.DESCRIPCION
+                                    });
+                                });
+                                var multiselect = $("#ID_COORDINACION_TECNICAS").data("kendoMultiSelect");
+                                multiselect.setDataSource(coordinaciones);
+                                multiselect.value([]);
+
+                            }
+
+                            desbloqObject();
+                        }
+                    }).fail(function (jqxhr, textStatus, error) {
+                        var err = textStatus + ', ' + error;
+                        desbloqObject();
+                    });
+                }
+            }
+        });
+
+        $("#COLOR").kendoColorPicker({
+            //palette: "websafe"
+        });
+       
+    });
+</script>

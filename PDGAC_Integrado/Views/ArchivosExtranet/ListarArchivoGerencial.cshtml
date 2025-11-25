@@ -1,0 +1,126 @@
+﻿@using Entidades
+@model T_GENM_ARCHIVO_EXTRANET
+<ul id="treeview">
+
+    @foreach (var pj in Model.T_Genm_Persona_Jurica)
+    {
+        if (Model.l_Genm_Archivo.Where(p => p.ID_PERSONA_JURIDICA == pj.ID_PERSONA_JURIDICA).Count() > 0)
+        {
+
+            <li data-expanded="true">
+                @pj.RAZON_SOCIAL
+                <ul>
+                    @foreach (var usuario in Model.T_Genm_Usuario.Where(p => p.ID_PERSONA_JURIDICA == pj.ID_PERSONA_JURIDICA).ToList())
+                    {
+                        if (Model.l_Genm_Archivo.Where(p => p.ID_PERSONA_JURIDICA == usuario.ID_PERSONA_JURIDICA && p.ID_USUARIO == usuario.ID_USUARIO).Count() > 0)
+                        {
+                            <li>
+                                @usuario.FULLNAME_PERSONA_NATURAL
+                                <ul>
+                                    @foreach (var anio in Model.l_Mae_Ano_Archivo.Where(p => p.ID_PERSONA_JURIDICA == usuario.ID_PERSONA_JURIDICA && p.ID_USUARIO == usuario.ID_USUARIO).OrderByDescending(p => p.DESC_ANIO).ToList())
+                                    {
+                                        if (Model.l_Genm_Archivo.Where(p => p.ID_PERSONA_JURIDICA == anio.ID_PERSONA_JURIDICA && p.ID_USUARIO == anio.ID_USUARIO && p.ID_ANO == anio.ID_ANO).Count() > 0)
+                                        {
+                                            <li>
+                                                @anio.DESC_ANIO
+                                                <ul>
+                                                    @foreach (var archivo_cab in Model.l_Mae_Tipo_Archivo_Cab.Where(p => p.ID_PERSONA_JURIDICA == anio.ID_PERSONA_JURIDICA && p.ID_USUARIO == anio.ID_USUARIO && p.ID_ANO == anio.ID_ANO).OrderBy(p => p.ID_TIPO_ARCHIVO_ORIGEN).ToList())
+                                                    {
+                                                        if (Model.l_Genm_Archivo.Where(p => p.ID_PERSONA_JURIDICA == archivo_cab.ID_PERSONA_JURIDICA && p.ID_USUARIO == archivo_cab.ID_USUARIO && p.ID_ANO == archivo_cab.ID_ANO && p.ID_TIPO_ARCHIVO_ORIGEN == archivo_cab.ID_TIPO_ARCHIVO_ORIGEN).Count() > 0)
+                                                        {
+                                                            <li>
+                                                                @archivo_cab.DESCRIPCION
+                                                                <ul>
+                                                                    @foreach (var tipo_archivo in Model.l_Mae_Tipo_Archivo.Where(p => p.ID_PERSONA_JURIDICA == usuario.ID_PERSONA_JURIDICA && p.ID_USUARIO == usuario.ID_USUARIO && p.ID_ANO == archivo_cab.ID_ANO && p.ID_TIPO_ARCHIVO_ORIGEN == archivo_cab.ID_TIPO_ARCHIVO_ORIGEN).ToList())
+                                                                    {
+                                                                        if (Model.l_Genm_Archivo.Where(p => p.ID_PERSONA_JURIDICA == tipo_archivo.ID_PERSONA_JURIDICA && p.ID_USUARIO == tipo_archivo.ID_USUARIO && p.ID_ANO == tipo_archivo.ID_ANO && p.ID_TIPO_ARCHIVO_ORIGEN == tipo_archivo.ID_TIPO_ARCHIVO_ORIGEN && p.ID_TIPO_ARCHIVO_EXTRANET == tipo_archivo.ID_TIPO_ARCHIVO_EXTRANET).Count() > 0)
+                                                                        {
+
+                                                                            <li>
+                                                                                @tipo_archivo.DESCRIPCION
+                                                                                <ul>
+                                                                                    @foreach (var archivo in Model.l_Genm_Archivo.Where(p => p.ID_PERSONA_JURIDICA == tipo_archivo.ID_PERSONA_JURIDICA && p.ID_USUARIO == tipo_archivo.ID_USUARIO && p.ID_ANO == tipo_archivo.ID_ANO && p.ID_TIPO_ARCHIVO_ORIGEN == tipo_archivo.ID_TIPO_ARCHIVO_ORIGEN && p.ID_TIPO_ARCHIVO_EXTRANET == tipo_archivo.ID_TIPO_ARCHIVO_EXTRANET).ToList())
+                                                                                    {
+                                                                                        <li>
+                                                                                            @if (archivo.ID_TIPO_ARCHIVO_ORIGEN == 1)
+                                                                                            {
+                                                                                                <a href="javascript:void(0)" onclick="abrirArchivo('@archivo.XID_DET_ARCHIVO_EXTRANET', '@archivo.ARCHIVO', '@archivo.RUTA')">
+                                                                                                    <i class="fa fa-file-pdf-o"></i>
+                                                                                                    @archivo.ARCHIVO
+                                                                                                    <i class="fa fa-download" onclick="descargarArchivo('@archivo.XID_DET_ARCHIVO_EXTRANET', '@archivo.ARCHIVO', '@archivo.RUTA')"></i>
+                                                                                                </a>
+                                                                                            }
+                                                                                            else
+                                                                                            {
+                                                                                                <a href="javascript:void(0)" onclick="abrirArchivo('@archivo.XID_DET_ARCHIVO_EXTRANET', '@archivo.ARCHIVO', '@archivo.RUTA')">
+                                                                                                    <i class="fa fa-file-pdf-o"></i>
+                                                                                                    @(archivo.ARCHIVO + " - " + archivo.XFECHA_REGISTRO)
+                                                                                                    <i class="fa fa-download" onclick="descargarArchivo('@archivo.XID_DET_ARCHIVO_EXTRANET', '@archivo.ARCHIVO', '@archivo.RUTA')"></i>
+                                                                                                </a>
+                                                                                            }
+
+                                                                                        </li>
+                                                                                    }
+                                                                                </ul>
+
+                                                                            </li>
+
+                                                                        }
+
+                                                                    }
+                                                                </ul>
+                                                            </li>
+                                                        }
+                                                    }
+
+                                                </ul>
+                                            </li>
+                                        }
+                                    }
+                                </ul>
+                            </li>
+                        }
+                    }
+                </ul>
+            </li>
+
+        }
+
+    }
+
+</ul>
+
+<script>
+
+    $("#treeview").kendoTreeView();
+
+    
+
+    function abrirArchivo(idx, filename, ruta) {
+        var url = "@Url.Action("ObtenerArchivoFisico")?Index=" + idx + "&NOMBRE=" + filename + "&RUTA=" + ruta;
+
+        var extension = filename.substr((filename.lastIndexOf('.') + 1));
+        console.log(extension);
+        $("#vistaPrevia").html("");
+
+        if (extension == "pdf") {
+            $("<iframe id='viewer' style='width:100%;height:100% !important' allowfullscreen webkitallowfullscreen></iframe>").attr('src', "/ViewerJS/#" + url).appendTo('#vistaPrevia').load(function () {
+                $(this).contents().find('#download').css("display", "none");
+                $(this).contents().find('#documentName').css("display", "none");
+                $(this).contents().find('#toolbarRight').css("display", "none");
+                $(this).contents().find('#pageNumberLabel').css("display", "none");
+                $(this).contents().find('#pageNumber').css("display", "none");
+                $(this).contents().find('#numPages').css("display", "none");
+            });
+        } else {
+            $("#vistaPrevia").html("No hay ninguna vista previa disponible");
+        }
+    };
+
+    function descargarArchivo(idx, filename, ruta) {
+        window.open("@Url.Action("ObtenerArchivoFisico")?Index=" + idx + "&NOMBRE=" + filename + "&RUTA=" + ruta, "_blank");
+    }
+
+
+
+</script>

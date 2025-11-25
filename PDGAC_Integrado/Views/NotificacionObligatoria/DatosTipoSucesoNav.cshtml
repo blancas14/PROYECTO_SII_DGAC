@@ -1,0 +1,73 @@
+﻿@using Entidades.Helpers
+@model Entidades.T_GENM_SUCESO_NO
+
+<div class="panel panel-info boxes">
+    <div class="panel-heading">
+        <b><i class="fa fa-pencil-square-o"></i> Originador del Suceso</b>
+    </div>
+    <div class="panel-body">
+        <div class="form-horizontal fuente">
+            <div class="row">
+                @{
+                    var count = 0;
+                    var stilo = "";
+                }
+                <div class="col-sm-12">
+                    @foreach (var lista in Model.l_T_MAE_TITULO_SUCESO_NO)
+                    {
+                        stilo = (DataUtil.NullString(lista.XID_DET_TITULO_SUCESO_NO).Equals(string.Empty) ? "" : "checked");
+                        if (DataUtil.NullString(Model.XID_SUCESO_NO).Equals(string.Empty))
+                        {
+                            count = count + 1;
+                            if (count == 1)
+                            {
+                                <div class="col-sm-2 radio">
+                                    <label>
+                                        <input type="radio" name="inlineRadioOptions" data-nombre="@lista.DESCRIPCION" value="@lista.ID_TITULO_SUCESO_NO" checked> @lista.DESCRIPCION
+                                    </label>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="col-sm-2 radio">
+                                    <label>
+                                        <input type="radio" name="inlineRadioOptions" data-nombre="@lista.DESCRIPCION" value="@lista.ID_TITULO_SUCESO_NO"> @lista.DESCRIPCION
+                                    </label>
+                                </div>
+                            }
+                        }
+                        else
+                        {
+                            <div class="col-sm-2 radio">
+                                <label>
+                                    <input type="radio" name="inlineRadioOptions" data-nombre="@lista.DESCRIPCION" value="@lista.ID_TITULO_SUCESO_NO" @stilo> @lista.DESCRIPCION
+                                </label>
+                            </div>
+                        }
+
+
+
+
+                    }
+                </div>
+
+            </div>
+            <br />
+            <div class="row">
+                <div class="col-sm-12">
+                    <label class="control-label asterisco fuente labelTitulo" data-tool="tooltip" data-placement="right" title="Esta sección se refiere a Qué o quién origina el suceso a reportar. Por ejemplo:La dependencia ATS denominada TWR SPAA no tiene contacto con la dependencia adyacente (TWR SPBB) ya que TWR SPBB no contesta luego de haberla llamado varias veces sin éxito. Por lo que el originador para este ejemplo sería: TWR SPBB. Adicionalmente al tratarse de una dependencia ATS se deberá seleccionar la casilla Servicio ATS en la parte superior de la sección.">Originador</label>
+                    @Html.TextAreaFor(model => model.OBS_TITULO, new { @class = "form-control fuente", @style = "width:100%; text-transform: none;", @maxlength = "4000", @rows = "2", @placeholder = "Ingrese una descripción", @autocomplete = "off" })
+                </div>
+            </div>
+            <br />
+            <div class="row">
+                <div class="col-sm-12 col-md-12">
+                    <div id="divDatosEvento" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>Observación</strong>
+                        <ul id="ulListaDatosEvento"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,228 @@
+﻿@using Entidades
+<fieldset id="divDatosHelicopCola" class="dhhBorder" data-div="obsDatosHelicopCola" data-hd="crDatosHelicopCola">
+    <input type="hidden" id="crDatosHelicopCola" name="crDatosHelicopCola" value="0" />
+    <legend class="dhhBorder"><strong> Datos de Helicópteros - Rotor Cola </strong></legend>
+    <div id="MotoresToolbar">
+        <button type="button" id="addHelicopColaAeronave" class="btn btn-primary btn-sm addMotorAeronave">Agregar Nuevo </button>
+        <button type="button" id="modifyHelicopColaAeronave" class="btn btn-default btn-sm ModifyMotorAeronave">Modificar Datos </button>
+    </div>
+    <div id="gridHelicopCola"></div>
+    <div class="row">
+        <div id="obsDatosHelicopCola" class="col-sm-12 col-md-12" style="display:none;">
+            <div class="alert alert-danger alert-dismissible fade in" role="alert">
+                <h4>Observación</h4>
+                <p></p>
+            </div>
+        </div>
+        <div class="col-sm-12 col-md-12">
+            <div id="divErrorHelicopColaGeneral" class="alert alert-warning alert-dismissible" style="display: none">
+                <strong>No se puede grabar</strong>
+                <ul id="ulListaHelicopColaGeneral"></ul>
+            </div>
+        </div>
+    </div>
+
+    <!--Modal para Helicopteros-->
+    <div id="modalHelicopColaAeronave" class="modal fade bs-example-modal-lg" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h4 class="modal-title" id="myModalLabel">Datos de Helicópteros - Rotor Cola</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <form id="frmRegHelicop">
+                            <input type="hidden" id="XHELICOP_ROTOR_COLA_PA" value="" />
+                            <input type="hidden" id="hdActionRegHelicopCola" value="" />
+                            <div class="col-sm-12 col-md-12">
+                                <div class="form-horizontal">
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label" for="POSICION_HELICOP">Posición</label>
+                                            <div class="col-xs-8">
+                                                @Html.DropDownList("POSICION_HELICOPCOLA", new SelectList(ViewBag.ListaPosicionHelicopCola, "XPOS_HC_ROTOR_COLA_PA", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label" for="MODELO_HELICOP">Modelo</label>
+                                            <div class="col-xs-8">
+                                                @Html.TextBox("NUMERO_PARTE_HELICOPCOLA", "", new { @class = "form-control", data_valid = "num_car_gui", @maxlength = "100", @minlength = "1" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label" for="NUMERO_SERIE_HELICOP">Núm. Serie</label>
+                                            <div class="col-xs-8">
+                                                @Html.TextBox("NUMERO_SERIE_HELICOPCOLA", "", new { @class = "form-control", data_valid = "num_car_gui", @maxlength = "100", @minlength = "1" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-12 col-md-12">
+                                <div class="form-horizontal">
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label" for="TIPO_HELICOPCOLA">Vida Limite(Horas)</label>
+                                            <div class="col-xs-8">
+                                                @Html.TextBox("VIDA_LIMITE_HORAS_HELICOPCOLA", "", new { @class = "form-control", data_valid = "num_car", @maxlength = "100", @minlength = "1" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label" for="MODELO_HELICOPCOLA">Vida Limite(Ciclo)</label>
+                                            <div class="col-xs-8">
+                                                @Html.TextBox("VIDA_LIMITE_CICLO_HELICOPCOLA", "", new { @class = "form-control", data_valid = "num_car", @maxlength = "100", @minlength = "1" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label" for="NUMERO_SERIE_HELICOPCOLA">Fec. Vida Limite</label>
+                                            <div class="col-xs-8">
+                                                @Html.TextBox("FECHA_VIDA_LIMITE_HELICOPCOLA", "", new { @class = "form-control" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-12 col-md-12">
+                                <div class="form-horizontal">
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label" for="TSN_HELICOP">T.S.N. (Horas Totales)</label>
+                                            <div class="col-xs-8">
+                                                @Html.TextBox("TSN_HELICOPCOLA", "", new { @class = "form-control", data_valid = "" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label" for="CSN_HELICOP">C.S.N. (Ciclos Totales)</label>
+                                            <div class="col-xs-8">
+                                                @Html.TextBox("CSN_HELICOPCOLA", "", new { @class = "form-control", data_valid = "" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label" for="FECHA_LIMITE_SN_HELICOP">Fec. Limite</label>
+                                            <div class="col-xs-8">
+                                                @Html.TextBox("FECHA_LIMITE_SN_HELICOPCOLA", "", new { @class = "form-control", data_valid = "" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-12 col-md-12">
+                                <div class="form-horizontal">
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label" for="TBO_HELICOP">T.B.O.</label>
+                                            <div class="col-xs-8">
+                                                @Html.TextBox("TBO_HELICOPCOLA", "", new { @class = "form-control", data_valid = "" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label" for="CBO_HELICOPPRI">C.B.O.</label>
+                                            <div class="col-xs-8">
+                                                @Html.TextBox("CBO_HELICOPCOLA", "", new { @class = "form-control", data_valid = "" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label" for="FECHA_LIMITE_BO_HELICOPPRI">Fec. Limite</label>
+                                            <div class="col-xs-8">
+                                                @Html.TextBox("FECHA_LIMITE_BO_HELICOPCOLA", "", new { @class = "form-control", data_valid = "" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-12 col-md-12">
+                                <div class="form-horizontal">
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label" for="TSO_HELICOPPRI">T.S.O.</label>
+                                            <div class="col-xs-8">
+                                                @Html.TextBox("TSO_HELICOPCOLA", "", new { @class = "form-control", data_valid = "" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label" for="CSO_HELICOPPRI">C.S.O.</label>
+                                            <div class="col-xs-8">
+                                                @Html.TextBox("CSO_HELICOPCOLA", "", new { @class = "form-control", data_valid = "" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label" for="FECHA_LIMITE_SO_HELICOPPRI">Fec. Limite</label>
+                                            <div class="col-xs-8">
+                                                @Html.TextBox("FECHA_LIMITE_SO_HELICOPCOLA", "", new { @class = "form-control", data_valid = "" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-12 col-md-12">
+                                <div class="form-horizontal">
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label" for="VIDA_LIMITE_HELICOPCOLA">Remanente (Horas)</label>
+                                            <div class="col-xs-8">
+                                                @Html.TextBox("REMANENTE_HORAS_HELICOPCOLA", "", new { @class = "form-control", data_valid = "num_car", @maxlength = "100", @minlength = "1" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label" for="REMANENTE_HELICOPCOLA">Remanente (Ciclos)</label>
+                                            <div class="col-xs-8">
+                                                @Html.TextBox("REMANENTE_CICLO_HELICOPCOLA", "", new { @class = "form-control", data_valid = "num_car", @maxlength = "100", @minlength = "1" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <label class="col-xs-4 control-label"></label>
+                                            <div class="col-xs-8">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-12 col-md-12">
+                                <div id="divErrorHelicopCola" class="alert alert-warning alert-dismissible" style="display: none">
+                                    <strong>No se puede grabar</strong>
+                                    <ul id="ulListaErrorHelicopCola"></ul>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default " data-dismiss="modal">Cancelar</button>
+                    <button type="button" class="btn btn-primary" id="btnRegistroModalHelicopCola">Guardar Datos</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</fieldset>

@@ -1,0 +1,162 @@
+﻿@using Entidades;
+@model Entidades.T_GENM_TIPO_INSPECTOR_EMP_DS
+
+<script src="~/Content/Scripts/Base/TipoInspectorEmpCoordDS/js_EmpresaGiroAirOpe.js"></script>
+
+
+@Html.HiddenFor(model => model.ID_TIPO_INSPECTOR_EMP, new { id = "ID_TIPO_INSPECTOR_EMP" })
+@Html.HiddenFor(model => model.ID_USUARIO_REG)
+@Html.HiddenFor(model => model.ID_USUARIO_ACT)
+@Html.HiddenFor(model => model.FEC_ACT)
+@Html.HiddenFor(model => model.FEC_REG)
+@Html.HiddenFor(model => model.XTIPO_INSPECTOR_EMP_DS, new { id = "XTIPO_INSPECTOR_EMP_DS" })
+
+<input type="hidden" name="FLG_RESULT" id="FLG_RESULT" value="@Model.FLG_RESULT" />
+
+<div class="modal-dialog">
+    <div class="modal-content" id="modalRegHelice">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="Prueba13">
+                <strong>
+                    @if (Model.FLG_RESULT == "N")
+                    { <text>Nuevo Registro Giro</text> }
+                    else
+                    { <text>Editar Registro Giro</text> }
+
+                </strong>
+            </h4>
+        </div>
+
+        <div class="modal-body">
+            <form class="form-horizontal">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder"><strong>Datos Generales:</strong></legend>
+                    @if (Model.FLG_RESULT == "N")
+                    {
+                        <div class="form-group">
+                            <label class="col-md-3 col-xs-3 control-label">Razón Social:</label>
+                            <div class="col-md-9 col-xs-9">
+                                @Html.DropDownListFor(model => model.XPERSONA_JURIDICA, new SelectList(Model.T_GENM_PERSONA_JURIDICA, "XPERSONAJURIDICA", "RAZON_SOCIAL"), "[SELECCIONE]", new { @class = "form-control " })
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="form-group">
+                            <label class="col-md-3 col-xs-3 control-label">Razón Social:</label>
+                            <div class="col-md-9 col-xs-9">
+                                <p class="form-control-static">@Html.DisplayFor(model => model.XRAZONSOCIAL)</p>
+                            </div>
+                        </div>
+                    }
+                    @if (Model.FLG_RESULT == "N")
+                    {
+                        <div class="form-group">
+                            <label class="col-md-3 col-xs-3 control-label">Giro:</label>
+                            <div class="col-md-9 col-xs-9">
+                                @Html.ListBoxFor(model => model.XIDGIRO, new MultiSelectList(Model.T_GENM_GIRO, "XGIRO", "DESCRIPCION"), new { @class = "form-control", @style = "width:100%" })
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="form-group">
+                            <label class="col-md-3 col-xs-3 control-label">Giro:</label>
+                            <div class="col-md-9 col-xs-9">
+                                <p class="form-control-static">@Html.DisplayFor(model => model.DESCRIPCION_GIRO)</p>
+                            </div>
+                        </div>
+                    }
+
+                    <div class="form-group">
+                        <label class="col-md-3 col-xs-3 control-label">Fecha Asignación:</label>
+                        <div class="col-sm-9 col-xs-9">
+                            @Html.TextBoxFor(model => model.FECHA_ASIGNACION, new { @class = "form-control" })
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="col-md-3 col-xs-3 control-label">Fecha Inicio:</label>
+                        <div class="col-sm-9 col-xs-9">
+                            @Html.TextBoxFor(model => model.FECHA_INICIO, new { @class = "form-control" })
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="col-md-3 col-xs-3 control-label">Fecha Fin:</label>
+                        <div class="col-sm-9 col-xs-9">
+                            @Html.TextBoxFor(model => model.FECHA_FIN, new { @class = "form-control" })
+                        </div>
+                    </div>
+
+                    
+                    <div class="form-group">
+                        <label class="col-md-3 col-xs-3 control-label">Tipo Inspector:</label>
+                        <div class="col-sm-9 col-xs-9">
+                            @Html.DropDownListFor(model => model.XID_TIPO_INSPECTOR
+                                                , new SelectList((List<T_MAE_TIPO_INSPECTOR>)ViewBag.ListaTipoInspector, "XID_TIPO_INSPECTOR", "DESC_CORTA"), "[SELECCIONE]", new { @placeholder = "[SELECCIONE]", @data_width = "100%" })
+                        </div>
+                    </div>
+
+                    
+                    <div class="form-group">
+                        <label class="col-md-3 col-xs-3 control-label">Activo?:</label>
+                        <div class="col-sm-9 col-xs-9">
+                            @Html.CheckBoxFor(model => model.FLG_ESTADO)
+                        </div>
+                    </div>
+                    
+                    @*
+                        @if ((int)ViewBag.CordinacionTecnica == 49 )
+                        {
+                            <div class="form-group">
+                                <label class="col-md-3 col-xs-3 control-label">IPM ?</label>
+                                <div class="col-md-9 col-xs-9">
+                                    @Html.CheckBoxFor(model => model.FLG_RESPONSABLE)
+                                </div>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="form-group">
+                                <label class="col-md-3 col-xs-3 control-label">IPO ?</label>
+                                <div class="col-md-9 col-xs-9">
+                                    @Html.CheckBoxFor(model => model.FLG_RESPONSABLE)
+                                </div>
+                            </div>
+                        }
+
+                    *@
+
+                </fieldset>
+            </form>
+
+
+            <div class="col-sm-12 col-md-12">
+                <div id="divErrorEmpresaGiroAirOpe" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaErrorEmpresaGiroAirOpe"></ul>
+                </div>
+            </div>
+
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                @if (Model.FLG_RESULT == "N")
+                {
+                    <button type="button" class="btn btn-primary btn-sm" id="btnRegistrarEmpresaGiroAirOpe">Guardar</button>
+                }
+                else
+                {
+                    if (Model.FLG_VIEW)
+                    {
+                        <button type="button" class="btn btn-primary btn-sm" id="btnRegistrarEmpresaGiroAirOpe">Guardar</button>
+                    }
+                }
+                <button type="button" class="btn btn-default btn-sm" data-dismiss="modal">Cancelar</button>
+
+            </div>
+        </div>
+    </div>
+</div>

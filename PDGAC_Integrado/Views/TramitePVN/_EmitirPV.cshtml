@@ -1,0 +1,81 @@
+﻿@using Entidades;
+@model Entidades.T_GENM_EMISION_PV
+
+<script src="~/Content/Scripts/Base/TramitePVN/js_EmitirPV.js"></script>
+
+@Html.HiddenFor(model => model.XID_PERMISO_VUELO, new { @disabled="disabled"})
+@Html.HiddenFor(model => model.XCONT_PERMISO, new { @disabled = "disabled" })
+
+<style>
+    textarea{
+        text-transform:none !important;
+    }
+</style>
+
+<div class="modal-dialog">
+    <div class="modal-content">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="Prueba13">
+                <span class="fa fa-cog"> </span>
+                <strong>
+                    Permiso de Vuelo
+                </strong>
+            </h4>
+        </div>
+        <div class="modal-body">
+
+            <fieldset class="dhhBorder">
+                <legend class="dhhBorder">Permiso de Vuelo</legend>
+                <div class="row form-horizontal">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.NUMERACION, new { @class="control-label col-md-6 asterisco"})
+                            <div class="col-md-3">
+                                @Html.TextBoxFor(model => model.NUMERACION, new { @class="form-control" ,@maxlength = "3",@data_valid="num", @autocomplete="off"})
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.XID_ANO, new { @class = "control-label col-md-6 asterisco" })
+                            <div class="col-md-3">
+                                @Html.DropDownListFor(model => model.XID_ANO, new SelectList(ViewBag.l_Ano, "XANO", "DESCRIPCION"), new { @class="form-control"})
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.OBS_EMISION, new { @class = "col-md-6" })<br>
+                            @Html.TextAreaFor(model => model.OBS_EMISION, new { @class = "form-control", @maxlength = "200",@rows="4" })
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label class="col-md-6 asterisco">Transmision AMHS:</label><span class="fa fa-info-circle"></span>&nbsp;&nbsp;<span class="text-info control-label">Solo archivos .PDF</span>
+                            <input id="fileEmision" name="fileEmision" type="file" class="form-control" />
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12 col-md-12">
+                        <div id="divErrorEmision" class="alert alert-warning alert-dismissible" style="display: none">
+                            <strong>No se puede grabar</strong>
+                            <ul id="ulListaErrorEmision"></ul>
+                        </div>
+                    </div>
+                </div>
+
+            </fieldset>
+
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-primary" id="btnEmitirPV"><span class="fa fa-check"></span>&nbsp;Emitir</button>
+            <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,113 @@
+﻿@using Entidades;
+@model Entidades.T_GEND_CALENDARIO_ALERTA_JIAC
+
+<style>
+    #navCalendarIndex {
+        font-weight: 600;
+    }
+
+        #navCalendarIndex li {
+            vertical-align: bottom;
+        }
+
+            #navCalendarIndex li a {
+                border: 1px solid;
+                background: #428bca;
+                color: #fff;
+            }
+</style>
+
+
+@using (Html.BeginForm("formCalendarIndex"))
+{
+    <input type="hidden" name="XFEC_REG" id="XFEC_REG" value="@Model.FEC_REG">
+    <input type="hidden" name="XID_INFRACCION_MULTI" id="XID_INFRACCION_MULTI" value="@Model.XID_INFRACCION">
+
+    <div class="row">
+        <div class="col-lg-12">
+            <div id="Calendar" style="margin-top:10px;margin-bottom:10px;"></div>
+        </div>
+    </div>
+}
+
+<script src="~/Content/Scripts/base64.js"></script>
+<script src="~/Content/Scripts/html2canvas.js"></script>
+<script src="~/Content/Scripts/canvas2image.js"></script>
+
+<script>
+    $(function () {
+
+        $("#Calendar").fullCalendar({
+            lang: "es",
+            defaultDate: @Model.DESC_ANO + "/" + @Model.ID_MES + "/01",
+            selectable: true,
+            header: { right: '', center: 'title', left: '' },
+            events:{
+                url: "@Url.Action("GetAlertas")?" + $("#formCalendarIndex").serialize(),
+                type: 'GET',
+                success: function () {
+                    console.log('trajo los datos');
+                },
+                error: function () {
+                    bootbox.alert("Ocurrio un error al procesar las alertas");
+                }
+            },
+            eventRender: function eventRender(event, element, view) {
+                $(element).tooltip({ title: event.title });
+
+                var isTrue;
+                isTrue = true;
+                return isTrue;
+            },
+            eventClick: function (event, jsEvent, view) {
+                
+                        $.ajax({
+                            url: "@Url.Action("RptAlerta")?XID_CALENDARIO_ALERTA=" + event.XID_CALENDARIO_ALERTA,
+                            beforeSend: function () {
+                                bloquoteObject();
+                            },
+                            success: function (data) {
+                                desbloqObject();
+                                $(".seccionModal2").html(data);
+                                $(".contenedor2").modal('show');
+                            }
+                        });
+                 
+            },
+            select: function (start, end, allDay) {
+                var _day = start.format("L");
+                var _xInfraccion = $("#XID_INFRACCION_MULTI").val();
+
+                var url = 'InsertAlert?_day=' + _day + '&xinfraccion=' + _xInfraccion;
+                var divModal = $(this).attr('data-div');
+                var divContenedor = $(this).attr('data-contenedor');
+
+                var seccionModal = ".seccionModal2";
+                var seccionContenedor = ".contenedor2";
+
+                if (divModal) {
+                    seccionModal = "#" + divModal;
+                }
+
+                if (divContenedor) {
+                    seccionContenedor = "#" + divContenedor;
+                }
+
+                $.ajax({
+                    url: url,
+                    beforeSend: function () {
+                        bloquoteObject();
+                    },
+                    success: function (data) {
+                        $(seccionModal).html(data);
+                        $(seccionContenedor).modal('show');
+                        desbloqObject();
+                    }
+                });
+
+
+            }
+        });
+    });
+
+</script>

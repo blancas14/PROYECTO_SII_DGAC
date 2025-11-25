@@ -1,0 +1,107 @@
+﻿@using Entidades
+@model IEnumerable<T_MAE_CARPETA_DG>
+
+@{
+    if (Model.Where(o => o.SELECTED).Any())
+    {
+        var carpetaActual = Model
+            .Where(o => o.SELECTED)
+            .First();
+        ViewBag.NombreCarpetaActual = carpetaActual.DESCRIPCION;
+        ViewBag.IdCarpetaActual = carpetaActual.ID_CARPETA_DGAC;
+    }
+}
+@helper CrearListaCarpetas(IEnumerable<T_MAE_CARPETA_DG> carpetas, int contenedorId = 0)
+{
+    var listaCarpetas = carpetas.Where(o => o.ID_CARPETA_ORIGEN == contenedorId).OrderBy(o => o.ORDEN).ToList();
+
+    if (listaCarpetas.Any())
+    {
+        <ul style="list-style-type: none;">
+            @foreach (var carpeta in listaCarpetas)
+            {
+                <li>
+                    @if (carpeta.ID_PERSONA_NATURAL == 0)
+                    {
+                        <i class="fa fa-fw fa-folder-o"></i>
+                        @carpeta.DESCRIPCION
+                    }
+                    else
+                    {
+                        if (carpeta.SELECTED)
+                        {
+                            <i class="fa fa-fw fa-folder"></i>
+                        }
+                        else
+                        {
+                            <i class="fa fa-fw fa-folder-o"></i>
+                        }
+
+                        <button type="button" class="btn btn-link" onclick="seleccionarCarpeta('@carpeta.ID_CARPETA_DGAC', '@carpeta.DESCRIPCION')">@carpeta.DESCRIPCION</button>
+                    }
+
+                </li>
+                @CrearListaCarpetas(carpetas, carpeta.ID_CARPETA_DGAC)
+            }
+        </ul>
+    }
+}
+<div class="modal-dialog">
+    <div class="modal-content">
+        @using (Html.BeginForm(null, null, FormMethod.Post, new { id = "cambiarCarpeta" }))
+        {
+            <div class="modal-header modal-header-primary">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                <h4 class="modal-title">Seleccionar carpeta</h4>
+            </div>
+            <div class="modal-body">
+                <div class="form-horizontal">
+                    <div class="form-group">
+                        <label class="control-label col-sm-4">Carpeta de destino</label>
+                        <div class="col-sm-8">
+                            <input id="txtIdCarpeta" type="hidden" value="@ViewBag.IdCarpetaActual" />
+                            <div class="input-group">
+                                <input type="text" class="form-control" id="txtNombreCarpeta" value="@ViewBag.NombreCarpetaActual" readonly>
+                                <span class="input-group-btn">
+                                    <button type="button" onclick="seleccionarCarpeta('0', '')" class="btn btn-default" title="Cancelar"><i class="fa fa-minus-circle"></i></button>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-sm-offset-1 col-sm-11">
+                            <div class="pre-scrollable">
+                                @CrearListaCarpetas(Model)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default btn-md" data-dismiss="modal">Cerrar</button>
+                <button type="submit" class="btn btn-primary btn-md">Aceptar</button>
+            </div>
+        }
+    </div>
+</div>
+
+<script>
+    function seleccionarCarpeta(id, nombre) {
+        $('#txtIdCarpeta').val(id);
+        $('#txtNombreCarpeta').val(nombre);
+    }
+
+    $(document).ready(function () {
+        $('#cambiarCarpeta').submit(function (e) {
+            e.preventDefault();
+            var $nombreCarpeta = $('#txtNombreCarpeta');
+            if ($nombreCarpeta.val() == "") {
+                $('#btnCarpeta').text('Carpeta de destino');
+            } else {
+                $('#btnCarpeta').text($('#txtNombreCarpeta').val());
+            }
+            $('#txtIdDirectorio').val($('#txtIdCarpeta').val());
+            $('.contenedor3').modal('hide');
+        });
+    });
+</script>

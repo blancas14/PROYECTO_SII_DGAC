@@ -1,0 +1,239 @@
+﻿@using Entidades;
+@model Entidades.T_GENM_SUCESO_NO
+@{
+    ViewBag.Title = "Index";
+}
+
+<link href="~/Content/EstiloLicencia.css" rel="stylesheet" />
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            @*<a href="javascript:void(0)" onclick="descargarExcel()">*@
+                <i class="fa fa-download"></i>
+                Subir Excel de Notificacion Obligatoria
+            @*</a>*@
+            
+        </h3>
+    </div>
+    <div class="panel-body">
+        @using (Html.BeginForm(null, null, FormMethod.Post, new { enctype = "multipart/form-data", id = "CARGA_NO", onsubmit = "return validacion()" }))
+        {
+            @Html.ValidationSummary();
+
+            <div class="form-horizontal no-print">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder">Carga de Notificacion Obligatoria</legend>
+
+                    <div class="row">
+                        <div class="col-sm-12">
+
+                            <div class="col-md-12 alert alert-info">
+                                <strong>Para realizar la carga masiva de datos, descargue el formato:</strong>  
+                                <div>
+                                    <button class="btn btn-success dropdown-toggle" type="button" id="REPORTE_EMPRESA" data-toggle="dropdown" aria-haspopup="true">
+                                        <i class="fa fa-file-excel-o"></i> Reporte Empresa
+                                        <span class="caret"></span>
+                                    </button>
+                                    <ul class="dropdown-menu" aria-labelledby="dropdownMenu1">
+                                        @*@foreach (var itemFormato in ViewBag.L_FORMATO_OPERA_DRP)
+                                        {
+                                            <li><a href="#" data-value="" class="frmReporte" data-url="@Url.Action("ReporteEmpresaAeronautica", "EmpresaRegulacion", new { XFORMATO = @itemFormato.XID_FORMATO_OPERACION})"><span class="fa fa-download"></span> @itemFormato.DESCRIPCION</a></li>
+                                        }*@
+
+                                        <li><a href="javascript:void(0)" onclick="descargarExcel()"> <i class="fa fa-download"></i> Formulario Tipo I </a></li>
+
+                                        @*<li><a href="#" data-value="" class="frmReporte" data-url="@Url.Action("DownloadExcel", "UploadNO", new { })"><span class="fa fa-download"></span> Formulario Tipo I </a></li>*@
+                                        @*<li><a href="#" data-value="" class="frmReporte"><span class="fa fa-download"></span> Formato Nacional</a></li>*@
+                                    </ul>
+                                </div>                          
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label for="" class="col-sm-4 control-label">Archivo</label>
+                                <div class="col-sm-8">
+                                    <input type="file" id="TXT_NO" name="TXT_NO" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <div class="col-sm-offset-4 col-sm-8">
+                                    <button type="submit" class="btn btn-md btn-primary" id="btnProcesar"> <span class="fa fa-play"></span> Procesar</button>
+                                    @if (ViewBag.Exito != null)
+                                    {
+                                        <button type="button" class="btn btn-md" onclick="window.location.href='@Url.Action("Index", "UploadNO")'">
+                                            <span class="fa fa-refresh"></span> Realizar otra Carga
+                                        </button>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </fieldset>
+            </div>
+
+        }
+
+        @if (ViewBag.ErroresCargaNO != null)
+        {
+            <div class="row">
+                <div class="col-sm-12">
+                    <div id="divError" class="alert alert-warning alert-dismissible">
+                        <strong>No se cargo el archivo</strong>
+                        <ul id="ulListaError">
+                            @foreach (var item in ViewBag.ErroresCargaNO)
+                            {
+                                <li class="Lista">@Html.Raw(item.Value.ToString())</li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        }
+        
+        @if (ViewBag.Errores != null)
+        {
+            <div class="row">
+                <div class="col-sm-12">
+                    <div id="divError" class="alert alert-warning alert-dismissible">
+                        <strong>No se cargo el archivo</strong>
+                        <ul id="ulListaError">
+                            @foreach (var item in ViewBag.Errores)
+                            {
+                                <li class="Lista">@Html.Raw(item.Value.ToString())</li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        }
+        
+        @if (ViewBag.Exito != null)
+        {
+
+            <div class="row">
+                <div class="form-group">
+                    <div class="col-sm-12">
+                        <p>
+                            <a href="javascript:void(0)" onclick="btnImprimir('divError')" class="btn btn-primary"> <i class="fa fa-print" aria-hidden="true"></i>Imprimir</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        }
+
+        @if (ViewBag.Exito != null)
+        {
+            <div class="row" id="divError">
+                <div class="col-sm-12">
+                    
+                    <h4 class="text-primary"><b>Registros subidos con éxito.</b></h4>
+                    <table border="1" class="table table-bordered table-striped table-condensed">
+                        <tr style="background: powderblue; font-weight: bold;">
+                            <th>Item</th>
+                            <th>Numero Generado</th>
+                            <th>Tipo Suceso</th>
+                            <th>Empresa</th>
+                            <th>Fecha Suceso</th>
+                        </tr>
+                        @foreach (var item in ViewBag.Exito)
+                        {
+                            string[] valor = item.Value.ToString().Split('*');
+                            string background = "";
+
+                            <tr style="@background">
+                                <td>@valor[0]</td>
+                                <td>@valor[1]</td>
+                                <td>@valor[2]</td>
+                                <td>@valor[3]</td>
+                                <td>@valor[4]</td>
+                            </tr>
+                        }
+                    </table>
+
+                    <br />
+
+                    <h4 class="text-primary"><b>Registros que presentaron inconvenientes.</b></h4>
+                    @if (ViewBag.SinExito.Count > 0)
+                    {
+                        <table border="1" class="table table-bordered table-striped table-condensed">
+                            <tr style="background: powderblue; font-weight: bold;">                               
+                                <th>Observación</th>
+                            </tr>
+                            @foreach (var item in ViewBag.Exito)
+                            {
+                                string background = "";
+
+                                <tr style="@background">
+                                    <td>item.Value.ToString()</td>
+                                </tr>
+                            }
+                        </table>
+                    }
+                    else
+                    {
+                        <strong>Ningún registro presento inconvenientes.</strong>
+                    }
+                    
+                    
+
+
+                </div>
+            </div>
+        }
+
+    </div>
+
+</div>
+
+<script>
+
+    function btnImprimir(id) {
+        var windowImprimir = window.open();
+        $.get('@Url.Content("~/Content/boostrapTheme/bower_components/bootstrap/dist/css/bootstrap.min.css")', function (data) {
+            windowImprimir.document.write('<html><head><style>');
+            windowImprimir.document.write(data);
+            windowImprimir.document.write('</style></head><body>');
+            windowImprimir.document.write($('#' + id).html());
+            windowImprimir.document.write('</body></html>');
+            windowImprimir.print();
+            windowImprimir.close();
+        });
+    }
+
+    function descargarExcel() {
+        var strRuta = "/UploadNO/DownloadExcel"
+        window.open(strRuta);
+    }
+
+    function validacion() {
+        bloquoteObject();
+
+        $("#btnProcesar").prop("disabled", true);
+
+        if ($("#TXT_NO").val() == "")
+        {
+
+            bootbox.alert("<b>Todo los campos son obligatorios para la subir el archivo.</b>");
+
+            $("#btnProcesar").prop("disabled", false);
+
+            desbloqObject();
+
+            return false;
+        }
+
+        return true;
+    }
+
+</script>

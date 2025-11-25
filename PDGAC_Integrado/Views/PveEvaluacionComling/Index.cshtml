@@ -1,0 +1,82 @@
+﻿@model Entidades.T_GENM_EVALUACION_COMLING_PVE
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="~/Content/StylePveDGAC.css" rel="stylesheet" />
+<script src="~/Content/Scripts/Base/PveEvaluacionComling/js_Index.js" type="text/javascript"></script>
+
+<br />
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            <i class="fa fa-tasks fa"></i> <strong>Tests</strong>
+        </h3>
+    </div>
+    <div class="panel-body">
+        <fieldset class="dhhBorder">
+            <legend class="dhhBorder fw-semibold">Search Criteria</legend>
+            @using (Html.BeginForm("frmSearchEvaluacionComlingPve"))
+            {
+                @Html.HiddenFor(m => m.XID_USUARIO_PVE)
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="APE_NOMBRES">Test Taker</label>
+                            @Html.TextBoxFor(m => m.NOMBRE_COMPLETO, new { @class = "form-control", placeholder = "TEST TAKER", maxlength = "200" })
+                        <p class="help-block">Type part of test taker’s last name.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="XID_EXAMEN_COMLING_PVE">Test</label>
+                            @Html.DropDownListFor(m => m.XID_EXAMEN_COMLING_PVE, new SelectList(ViewBag.SelExamenComlingPve, "XID_EXAMEN_COMLING_PVE", "DESCRIPCION"), "", new { @class = "form-control", placeholder = "-- SELECT --" })
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="XID_ESTADO_EXAMEN_PVE">Test Status</label>
+                            @Html.DropDownListFor(m => m.XID_ESTADO_EXAMEN_PVE, new SelectList(ViewBag.SelEstadoExamenPve, "XID_ESTADO_EXAMEN_PVE", "DESCRIPCION"), "-- SELECT --", new { @class = "form-control", placeholder = "-- TEST STATUS --" })
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label>Input Status</label>
+                            <div>
+                                <label class="radio-inline">
+                                    @Html.RadioButtonFor(m => m.FLG_ESTADO, true, new { @checked = "checked", id = "FLG_ESTADO_ACTIVO" }) Active
+                                </label>
+                                <label class="radio-inline">
+                                    @Html.RadioButtonFor(m => m.FLG_ESTADO, false, new { id = "FLG_ESTADO_INACTIVO" }) Inactive
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fa fa-search"></i> Search
+                    </button>
+                    <button type="reset" class="btn btn-default">
+                        <i class="fa fa-refresh"></i> Refresh
+                    </button>
+                </div>
+            }
+        </fieldset>
+
+        <div id="gridEvaluacionComlingPve"></div>
+    </div>
+</div>
+
+<script id="template" type="text/x-kendo-tmpl">
+    <div>
+        <div>#=DESC_EXAMEN_COMLING_PVE#</div>
+        <div><i class="fa fa-calendar"></i> #=XFECHA_EVALUACION#</div>
+    </div>
+</script>

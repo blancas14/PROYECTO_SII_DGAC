@@ -1,0 +1,105 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades
+@model T_GENM_COMISION_OSOA
+@{
+    ViewBag.Title = "Index";
+}
+
+<style>
+    #navCalendarIndex {
+        font-weight: 600;
+    }
+
+    #navCalendarIndex li {
+        vertical-align: bottom;
+    }
+
+    #navCalendarIndex li a {
+        border: 1px solid;
+        background: #428bca;
+        color: #fff;
+    }
+</style>
+
+@using (Html.BeginForm("formCalendarIndex"))
+{
+    <input type="hidden" name="ID_COORDINACION_TECNICA" value="@Model.ID_COORDINACION_TECNICA">
+    <input type="hidden" name="DESC_ANO" value="@Model.DESC_ANO">
+    <input type="hidden" name="ID_MESES" value="@Model.ID_MESES">
+    <input type="hidden" name="XID_PERSONA_JURIDICA" value="@Model.XID_PERSONA_JURIDICA">
+    <input type="hidden" name="XID_GIRO" value="@Model.XID_GIRO">
+
+    <div class="row">
+        <div class="col-lg-12">
+            <ul class="nav nav-pills nav-justified" id="navCalendarIndex">                
+                <li role="presentation"><a href="@Url.Action("AddRolComision")">Registrar Servicio</a></li>                
+                <li role="presentation"><a href="@Url.Action("AddVacacion")">Registrar Vacación</a></li>
+            </ul>
+            <div id="Calendar" style="margin-top:10px;margin-bottom:10px;"></div>
+        </div>
+    </div>
+}
+
+
+
+<script>
+    $(function () {
+
+        $("#navCalendarIndex a").on("click", function (e) {
+            e.preventDefault();
+            var url = $(this).attr("href");
+            console.log(url);
+            $.ajax({
+                url: url,                
+                beforeSend: function () {
+                    bloquoteObject();
+                },
+                success: function (data) {
+                    desbloqObject();
+                    $(".seccionModal").html(data);
+                    $(".contenedor").modal('show');
+                }
+            });
+        });
+
+        $("#Calendar").fullCalendar({
+            lang: "es",
+            defaultDate: @Model.DESC_ANO + "/" + @Model.ID_MESES + "/01",
+            selectable: true,
+            header: { right: '', center: 'title', left: '' },
+            events:{
+                url: "",
+                type: 'GET',
+                success: function () {
+                    console.log('trajo los datos');
+                },
+                error: function () {
+                    bootbox.alert("Ocurrio un error al procesar las alertas");
+                }
+            },
+            eventRender: function eventRender(event, element, view) {
+                $(element).tooltip({ title: event.title });
+
+                var isTrue;
+                isTrue = true;
+                return isTrue;
+            },
+            eventClick: function (event, jsEvent, view) {
+
+                        $.ajax({
+                            url: "",
+                            beforeSend: function () {
+                                bloquoteObject();
+                            },
+                            success: function (data) {
+                                desbloqObject();
+                                $(".seccionModal").html(data);
+                                $(".contenedor").modal('show');
+                            }
+                        });
+
+            }
+        });
+    });
+
+</script>

@@ -1,0 +1,111 @@
+﻿@using Entidades
+@model IEnumerable<T_GENM_REPOSITORIO>
+
+@helper CrearListaCarpetasTotal(IEnumerable<T_GENM_REPOSITORIO> carpetas, int contenedorId = 0)
+{
+    var listaCarpetas = carpetas.Where(o => o.ID_CARPETA_ORIGEN == contenedorId).OrderBy(o => o.DESCRIPCION).ToList();
+
+    if (listaCarpetas.Any())
+    {
+        <ul style="list-style-type: none;">
+            @foreach (var carpeta in listaCarpetas)
+            {
+                <li>
+                    @if (carpeta.ID_PERSONA_NATURAL == 0)
+                    {
+                        <i class="fa fa-fw fa-folder-o"></i>
+                        @carpeta.DESCRIPCION
+
+
+                    }
+                    else
+                    {
+                        if (carpeta.SELECTED)
+                        {
+                            <i class="fa fa-fw fa-folder"></i>
+                        }
+                        else
+                        {
+                            <i class="fa fa-fw fa-folder-o"></i>
+                        }
+
+                        <button type="button" class="btn btn-link" onclick="seleccionarCarpeta('@carpeta.ID_CARPETA_DGAC', '@carpeta.DESCRIPCION')">@carpeta.DESCRIPCION</button>
+                    }
+                    
+                </li>
+                @CrearListaCarpetasTotal(carpetas, carpeta.ID_CARPETA_DGAC)
+            }
+        </ul>
+    }
+}
+
+
+<script>
+
+    $("#treeview").kendoTreeView();
+    /*
+    $("#treeview").find(".k-bot").css("<span></span>");
+        each(
+    function () {
+        //var e = tree.dataItem(this);
+        console.log(1);
+    });*/
+    
+    function abrirArchivo(idx, filename) {
+        console.log('ssss');
+        var url = "@Url.Action("ObtenerArchivoFisico")?Index=" + idx;
+        
+        var extension = filename.split('.').pop().toLowerCase();
+        console.log(extension);
+        $("#vistaPrevia").html("");
+        if (extension == "pdf") {
+            $("<iframe id='viewer' style='width:100%;height:100% !important' allowfullscreen webkitallowfullscreen></iframe>").attr('src', "/ViewerJS/#" + url).appendTo('#vistaPrevia').load(function () {
+                $(this).contents().find('#download').css("display", "none");
+                $(this).contents().find('#documentName').css("display", "none");
+                $(this).contents().find('#toolbarRight').css("display", "none");
+                $(this).contents().find('#pageNumberLabel').css("display", "none");
+                $(this).contents().find('#pageNumber').css("display", "none");
+                $(this).contents().find('#numPages').css("display", "none");
+            });
+        } else {
+            $("#vistaPrevia").html("No hay ninguna vista previa disponible");
+        }
+        
+    };
+
+    function descargarArchivo(idx, filename) {
+        window.open("@Url.Action("ObtenerArchivoFisico")?Index=" + idx , "_blank");
+    }
+
+    function eliminarArchivo(idx, filename) {
+        bootbox.confirm("¿Esta seguro que desea eliminar '" + filename + "'?.", function (res) {
+            if (res) {
+                $.ajax({
+                    datatype: 'json',
+                    contentType: "application/json",
+                    url: '@Url.Action("EliminarArchivo")',
+                    type: 'POST',
+                    data: JSON.stringify({ Index: idx }),
+                    beforeSend: function () {
+                        bloquoteObject();
+                    },
+                    success: function (data) {
+                        if (!data.rpta) {
+                            errorAddModelo("divError", "ulListaError", data.errores);
+                        } else {
+                            cargarDocumentos();
+                            abrirArchivo(1, "presentacion");
+                        }
+
+                        desbloqObject();
+                    }
+                }).fail(function (jqxhr, textStatus, error) {
+                    var err = textStatus + ', ' + error;
+                    console.log("Request Failed: " + err);
+                    desbloqObject();
+                });
+            }
+        });
+    }
+
+</script>

@@ -1,0 +1,175 @@
+﻿@using Entidades;
+@model Entidades.T_GENM_CAMBIO_MATRICULA_PA
+
+<script src="~/Content/Scripts/Base/ConsultaCambioAeronavePAMatricula/js_Matricula.js"></script>
+
+
+@Html.HiddenFor(model => model.ID_CAMBIO_MATRICULA_PA, new { id = "ID_CAMBIO_MATRICULA_PA" })
+@Html.HiddenFor(model => model.ID_USUARIO_REG)
+@Html.HiddenFor(model => model.ID_USUARIO_ACT)
+@Html.HiddenFor(model => model.FEC_ACT)
+@Html.HiddenFor(model => model.FEC_REG)
+@Html.HiddenFor(model => model.XCAMBIO_MATRICULA_PA, new { id = "XCAMBIO_MATRICULA_PA" })
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content" id="modalRegMatricula">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="Prueba13">
+                <strong>
+                    @if (Model.XCAMBIO_MATRICULA_PA.Trim().Equals(string.Empty))
+                    { <text>Nuevo Cambio de Matricula</text> }
+                    else
+                    { <text>Datos del Cambio de Matricula</text> }
+
+
+                </strong>
+            </h4>
+        </div>
+
+        <div class="modal-body">
+            <div class="row">
+                <form id="frmRegMatricula">
+                                      
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+                            <div class="col-sm-12 col-md-12">
+                                <div class="form-group">
+                                    <label class="col-xs-5 control-label" for="MODALIDAD">Modalidad de Cambio:</label>
+                                    <div class="col-xs-4">
+                                        @Html.DropDownListFor(model => model.XTIPOCAMBIOMATRICULAPA, new SelectList(ViewBag.Listatipocambiomatricula, "XTIPOCAMBIOMATRICULAPA", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="ANTMATRICULA">Matrícula Anterior:</label>
+                                    <div class="col-xs-8">
+                                        @Html.TextBoxFor(model => model.MATRICULA_ANTERIOR, new { @class = "form-control", @Value = ViewBag.MatriculaAnterior })
+                                       
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="ACTMATRICULA">Matrícula Actual:</label>
+                                    <div class="col-xs-8">
+                                        @Html.TextBoxFor(model => model.MATRICULA_NUEVA, new { @class = "form-control"})
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="DOCINSCRIP">Documento Inscripción:</label>
+                                    <div class="col-xs-8">
+                                        @Html.DropDownListFor(model => model.ID_TIPO_CAMBIO_PA, new SelectList(ViewBag.Listatipocambio, "ID_TIPO_CAMBIO_PA", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="NTITULO">Nº Título:</label>
+                                    <div class="col-xs-8">
+                                        @Html.TextBoxFor(model => model.NRO_TITULO, new { @class = "form-control", placeholder = "Ingrese el Nro Titulo", @maxlength = "100", @minlength = "3", data_valid = "num_car" })
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="DICTAMEN">Partida:</label>
+                                    <div class="col-xs-8">
+                                        @Html.TextBoxFor(model => model.DICTAMEN, new { @class = "form-control", placeholder = "Ingrese la Partida", @maxlength = "100", @minlength = "3", data_valid = "num_car" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="FECHDOC">Fecha Expedición:</label>
+                                    <div class="col-xs-8">
+                                        @Html.TextBoxFor(model => model.FECHA_EXPEDICION, "{0:dd/MM/yyyy}", new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="DICTAMEN">Tomo</label>
+                                    <div class="col-xs-8">
+                                        @Html.TextBoxFor(model => model.TOMO, new { @class = "form-control", placeholder = "Ingrese el Tomo", @maxlength = "100", @minlength = "3", data_valid = "num_car" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="FECHDOC">Fecha Vigencia:</label>
+                                    <div class="col-xs-8">
+                                        @Html.TextBoxFor(model => model.FECHA_VIGENCIA, "{0:dd/MM/yyyy}", new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-horizontal">
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="ASIENTO">Asiento:</label>
+                                    <div class="col-xs-8">
+                                        @Html.TextBoxFor(model => model.ASIENTO, new { @class = "form-control", placeholder = "Ingrese el Asiento", @maxlength = "100", @minlength = "3", data_valid = "num_car" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-xs-4 control-label" for="OBSERV">Observación:</label>
+                                    <div class="col-xs-8">
+                                        @Html.TextBoxFor(model => model.OBSERVACION, new { @class = "form-control", placeholder = "Ingrese la Observación", @maxlength = "100", @minlength = "3", data_valid = "" })
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+
+                    <div class="col-sm-12 col-md-12">
+                        <div id="divErrorMatricula" class="alert alert-warning alert-dismissible" style="display: none">
+                            <strong>No se puede grabar</strong>
+                            <ul id="ulListaErrorMatricula"></ul>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button type="button" class="btn btn-primary btn-sm" id="btnRegistrarRegMatricula">Guardar</button>
+                <button type="button" class="btn btn-default btn-sm" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>

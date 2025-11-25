@@ -1,0 +1,67 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades;
+@model T_GENM_RES_EVAL_EXAMEN
+
+@{
+        ViewBag.Title = "Index";        
+}
+
+<link href="~/Content/EstiloLicencia.css" rel="stylesheet" />
+<script src="~/Content/Scripts/Base/EvaluacionMedica/js_Index.js"></script>
+
+<div class="panel panel-primary">
+
+
+    <div class="panel-heading">
+        <h3 class="panel-title">Evaluaciones Médicas: @ViewData["XNOMBRE_COMPLETO"] ( CÓDIGO: @ViewData["XPERSONAL_AERONAUTICO"] ) </h3>
+    </div>
+    <div class="panel-body">
+    
+        <input type="hidden" id="NUMERODOCUMENTO" value="@ViewData["XNUMERO_DOCUMENTO"]" />
+        <ul class="nav nav-tabs">
+            <li role="presentation" class="active"><a href="#EvaSinAsociar" data-toggle="tab">Eva. sin asociar a una licencia</a></li>
+            <li role="presentation"><a href="#EvaAsociadas" data-toggle="tab">Eva. asociadas a una licencia</a></li>
+            <li role="presentation"><a href="#EvaRechazadas" data-toggle="tab">Eva. rechazadas</a></li>
+        </ul>
+        <div class="tab-content">
+            <!-- SIN ASOCIAR -->
+            <div role="tabpanel" class="tab-pane active" id="EvaSinAsociar">
+                <input type="hidden" id="txtSinAsociar" value="@ViewData["XSINASOCIADO"]" />
+                <div class="form-horizontal">                    
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder">Acciones</legend> 
+                                              
+                        <button type="button" id="btnRechazarEvaluacion" class="btn btn-danger"
+                                data-url="@Url.Action("RechazarEvaluacion", "EvaluacionMedica", new { })"><i class="fa fa-trash"></i>
+                            Rechazar Evaluación
+                        </button>
+
+                        <a href="@Url.Action("Index", "PersonalAeronautico")" class="btn btn-default"><i class="fa fa-arrow-circle-left"></i> Regresar</a>
+                    </fieldset>
+                </div>
+                <div id="gridEvalMedSinAsociar"></div>
+                <br>
+                <div id="reporteSinAsociar" >
+                </div>
+            </div>
+            <!-- ASOCIADAS -->
+            <div role="tabpanel" class="tab-pane" id="EvaAsociadas">
+                <input type="hidden" id="txtAsociado" value="@ViewData["XASOCIADO"]" />
+                <div id="gridAsociadas"></div>
+                <br>
+                <div id="reporteAsociado">
+                </div>
+            </div>
+            <!-- RECHAZADAS -->
+            <div role="tabpanel" class="tab-pane" id="EvaRechazadas">
+                <input type="hidden" id="txtRechazado" value="@ViewData["XRECHAZADO"]" />
+                <div id="gridEvalMedRechazadas"></div>
+                <br>
+                <div id="reporteRechazado" style="width: 100%; height: 720px; ">
+                </div>
+            </div>
+        </div>        
+        
+        
+    </div>
+</div>

@@ -1,0 +1,629 @@
+﻿@using UtilFactoria
+@using Entidades;
+@model Entidades.T_GENM_CONTACTO_PNATURAL
+
+@{
+    string mensajeObligatorio = Variables.MensajeObligatorio;
+}
+
+@Html.HiddenFor(model => model.ID_PERSONA_NATURAL_C, new { id = "ID_PERSONA_NATURAL_C" })
+@Html.HiddenFor(model => model.ID_USUARIO_REG_C)
+@Html.HiddenFor(model => model.ID_USUARIO_ACT_C)
+@Html.HiddenFor(model => model.FEC_ACT_C)
+@Html.HiddenFor(model => model.FEC_REG_C)
+@Html.HiddenFor(model => model.XID_CPNATURAL, new { id = "XID_CPNATURAL" })
+
+
+<script src="~/Content/Scripts/Base/AeronavePADM/js_RegContacto.js"></script>
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content" id="modalRegistroCertificacion">
+        <div class="modal-header-primary" style="cursor: pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            @if (Model.XCONTACTO.Equals(string.Empty))
+            {
+                <h4 class="modal-title" id="Prueba2">Nuevo Contacto</h4>
+            }
+            else
+            {
+                <h4 class="modal-title" id="Prueba2">Editar Contacto</h4>
+            }
+        </div>
+        <div class="modal-body">
+
+            
+            <fieldset class="dhhBorder">
+                <legend class="dhhBorder">Buscar Persona:</legend>
+
+                <div class="row">
+                    <div class="form-horizontal">
+                        <div class="col-sm-12 col-md-12">
+                            <div class="form-group">
+                                <label class="col-sm-4 control-label" for="APEPATERNO">Ingrese por apellidos</label>
+                                <div class="col-sm-8">
+                                    <input autocomplete="off" class="form-control" id="txtBuscarNombreCompleto" name="txtBuscarNombreCompleto" type="text">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </fieldset>
+
+            <div class="row">
+                <div class="col-md-12 ">
+                    <div class="alert alert-info div_info">
+                        <a href="#" class="close" data-dismiss="alert">&times;</a>
+                        <p><span class="fa fa-info-circle"></span>&nbsp;Por favor asegúrese que la información del contacto sea legible antes de guardar</p>
+                    </div>
+                </div>
+                <div class="col-md-12 " id="mesage_pa" style="display:none;">
+                    <div class="alert alert-info">
+                        <a href="#" class="close" data-dismiss="alert">&times;</a>
+                        <p><span class="fa fa-info-circle"></span>&nbsp;&nbsp;<span id="text_mesage_pa"></span></p>
+                    </div>
+                </div>
+                <div class="col-md-12 ">
+                    <div id="div_error_RENIEC" class="alert alert-warning div_reniec" style="display:none;">
+                        <a href="#" class="close" data-dismiss="alert">&times;</a>
+                        <p id="mesage_RENIEC"></p>
+                    </div>
+                </div>
+                <div class="col-sm-12 col-md-12">
+                    <div id="divErrorPersonaNatural" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaErrorPersonaNatural"></ul>
+                    </div>
+                </div>
+            </div>
+
+            @*DATOS PERSONALES*@
+            <input type="hidden" id="Id_Pasaporte" value="@ViewData["Id_Pasaporte"]" />
+            <fieldset class="dhhBorder">
+                <legend class="dhhBorder">Datos Personales:</legend>
+
+                <div id="div_datos_personales">
+
+                    <div class="row form-horizontal">
+                        <div class="col-sm-6 col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.XID_CTDOCUMENTO, new { @class = "col-md-3 control-label small" })
+                                <div class="col-md-9">
+                                    @Html.DropDownListFor(model => model.XID_CTDOCUMENTO
+                                  , new SelectList((List<T_MAE_TIPO_DOCUMENTO>)ViewBag.ListaTipoDocumento, "XID_CTDOCUMENTO", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control input-sm selectpicker", @data_width = "100%" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.NUMERO_DOCUMENTO_C, new { @class = "col-md-3 control-label small" })
+                                <div class="col-md-9">
+                                    <div class="input-group">
+                                        @Html.TextBoxFor(model => model.NUMERO_DOCUMENTO_C, new { id = "NUMERO_DOCUMENTO_C", @class = "form-control input-sm", @placeholder = mensajeObligatorio, @autocomplete = "off" })
+                                        @if (ViewBag.FLG_DNI)
+                                        {
+                                            <div class="input-group-btn">
+                                                <buton class="btn btn-primary btn-sm" type="button" id="ConsultaDNI" title="CONSULTAR"><span class="fa fa-search"></span></buton>
+                                            </div>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row form-horizontal">
+                        <div class="col-sm-6 col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.XID_CGENERO, new { @class = "col-md-3 control-label small" })
+                                <div class="col-md-9">
+                                    @Html.DropDownListFor(model => model.XID_CGENERO
+                                       , new SelectList((List<T_MAE_TIPO_GENERO>)ViewBag.ListaTipoGenero, "XID_CGENERO", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control input-sm selectpicker", @data_width = "100%" })
+
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.XID_CESTADOCIVIL, new { @class = "col-md-3 control-label small" })
+                                <div class="col-md-9">
+                                    @Html.DropDownListFor(model => model.XID_CESTADOCIVIL
+                                                                   , new SelectList((List<T_MAE_TIPO_ESTADO_CIVIL>)ViewBag.ListaTipoEstado, "XTIPOESTADOCIVIL", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control input-sm selectpicker", @data_width = "100%" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row form-horizontal">
+                        <div class="col-sm-6 col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.APELLIDO_PATERNO_C, new { @class = "col-md-3 control-label small" })
+                                <div class="col-md-9">
+                                    @Html.TextBoxFor(model => model.APELLIDO_PATERNO_C, new { id = "APELLIDO_PATERNO_C", @class = "form-control input-sm", @placeholder = mensajeObligatorio, @onkeypress = "return validaTeclas(event,'text')", @maxlength = 150, @autocomplete = "off", @readonly = "readonly" })
+
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.APELLIDO_MATERNO_C, new { @class = "col-md-3 control-label small" })
+                                <div class="col-md-9">
+                                    @Html.TextBoxFor(model => model.APELLIDO_MATERNO_C, new { id = "APELLIDO_MATERNO_C", @class = "form-control input-sm", @placeholder = mensajeObligatorio, @onkeypress = "return validaTeclas(event,'text')", @maxlength = 150, @autocomplete = "off", @readonly = "readonly" })
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row form-horizontal">
+                        <div class="col-sm-6 col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.NOMBRES_C, new { @class = "col-md-3 control-label small" })
+                                <div class="col-md-9">
+                                    @Html.TextBoxFor(model => model.NOMBRES_C, new { @class = "form-control input-sm", @placeholder = mensajeObligatorio, @onkeypress = "return validaTeclas(event,'text')", @maxlength = 150, @autocomplete = "off", @readonly = "readonly" })
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-6 col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.DIRECCION_C, new { @class = "col-md-3 control-label small" })
+                                <div class="col-md-9">
+                                    @Html.TextBoxFor(model => model.DIRECCION_C, new { @class = "form-control input-sm", @placeholder = mensajeObligatorio, @id = "DIRECCION_C", @maxlength = 300, @autocomplete = "off" })
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                    <div class="row form-horizontal">
+                        <div class="col-sm-6 col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.TELEFONO_C, new { @class = "col-md-3 control-label small" })
+                                <div class="col-md-9">
+                                    @Html.TextBoxFor(model => model.TELEFONO_C, new { @class = "form-control input-sm", @onkeypress = "return validaTeclas(event,'telefono')", @maxlength = 15, @autocomplete = "off" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.TELEFONO_ADICIONAL_C, new { @class = "col-md-3 control-label small" })
+                                <div class="col-md-9">
+                                    @Html.TextBoxFor(model => model.TELEFONO_ADICIONAL_C, new { @class = "form-control input-sm", @onkeypress = "return validaTeclas(event,'telefono')", @maxlength = 15, @autocomplete = "off" })
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+
+                    <div class="row form-horizontal">
+                        <div class="col-sm-6 col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.CORREO_C, new { @class = "col-md-3 control-label small" })
+                                <div class="col-md-9">
+                                    @Html.TextBoxFor(model => model.CORREO_C, new { @class = "form-control input-sm", @placeholder = mensajeObligatorio, @type = "email", @autocomplete = "off" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.FECHA_NACIMIENTO_C, new { @class = "col-md-3 control-label small" })
+                                <div class="col-md-9">
+                                    @Html.TextBoxFor(model => model.FECHA_NACIMIENTO_C, new { @class = "form-control", @autocomplete = "off" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row form-horizontal">
+                        <div class="col-sm-6 col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.FLG_ESTADO_C, new { @class = "col-md-3 control-label small" })
+                                <div class="col-md-9">
+
+                                    @Html.CheckBoxFor(model => model.FLG_ESTADO_C)
+
+                                    @Html.ValidationMessageFor(model => model.FLG_ESTADO_C)
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-md-6" id="div_UBIGEO" style="display:none;">
+                            <div class="form-group">
+                                <label class="col-md-3 control-label small">UBIGEO:</label>
+                                <div class="col-md-9">
+                                    <p class="form-control-static text-primary" id="data_UBIGEO"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <div class="row form-horizontal">
+                        <div class="col-sm-6 col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.XID_CPAIS, new { @class = "col-md-3 control-label small" })
+                                <div class="col-md-9">
+                                    @Html.DropDownListFor(model => model.XID_CPAIS
+                                                , new SelectList((List<T_GENM_PAIS>)ViewBag.ListaPaisOrigen, "XID_CPAIS", "DESCRIPCION"), "[SELECCIONE]", new { @id = "XID_CPAIS", @class = "form-control input-sm selectpicker" })
+
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.XID_CNACIONALIDAD, new { @class = "col-md-3 control-label small" })
+                                <div class="col-md-9">
+                                    @Html.DropDownListFor(model => model.XID_CNACIONALIDAD
+                                     , new SelectList((List<T_MAE_NACIONALIDAD>)ViewBag.ListaNacionalidad, "XID_CNACIONALIDAD", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control input-sm selectpicker" })
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="row form-horizontal">
+                        <div class="col-sm-6 col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.XID_CDEPARTAMENTO, new { @class = "col-md-3 control-label small" })
+                                <div class="col-md-9">
+                                    @Html.DropDownListFor(model => model.XID_CDEPARTAMENTO
+                                             , new SelectList((List<T_GENM_DEPARTAMENTO>)ViewBag.ListaDepartamento, "XID_CDEPARTAMENTO", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control input-sm selectpicker", @data_width = "100%" })
+
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.XID_CPROVINCIA, new { @class = "col-md-3 control-label small" })
+                                <div class="col-md-9">
+                                    @Html.DropDownList("XID_CPROVINCIA", new SelectList(ViewBag.ListaProvincia, "XID_CPROVINCIA", "DESCRIPCION"), "[SELECCIONE]", new { id = "XID_CPROVINCIA", @class = "form-control input-sm selectpicker", data_valid = "num_car", @maxlength = "100" })
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row form-horizontal">
+                        <div class="col-sm-6 col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.XID_CDISTRITO, new { @class = "col-md-3 control-label small" })
+                                <div class="col-md-9">
+                                    @Html.DropDownList("XID_CDISTRITO", new SelectList(ViewBag.ListaDistrito, "XID_CDISTRITO", "DESCRIPCION"), "[SELECCIONE]", new { id = "XID_CDISTRITO", @class = "form-control input-sm selectpicker", data_valid = "num_car", @maxlength = "100" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="row form-horizontal">
+                        <div class="col-sm-12 col-md-12">
+                            <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                                <strong>No se puede grabar</strong>
+                                <ul id="ulListaError"></ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+
+            @*CONTACTO*@
+            <fieldset class="dhhBorder">
+                <legend class="dhhBorder">Datos de Representación</legend>
+                <div class="row form-horizontal">
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-group">
+                            <label class="col-md-2 control-label small">Cargo:</label>
+                            <div class="col-md-9">
+                                @Html.DropDownListFor(model => model.XCARGO
+                                         , new SelectList((List<T_GENM_CARGO>)ViewBag.ListaCargo, "XCARGO", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control input-sm selectKombo", @data_width = "100%" })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </fieldset>
+            <p></p>
+
+
+
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-primary btn-sm" id="btnGrabarContacto"><span class="fa fa-check"></span>&nbsp;Guardar Contacto</button>
+            <button type="button" class="btn btn-default btn-sm" data-dismiss="modal"><span class="fa fa-close"></span>&nbsp;Cancelar Registro</button>
+        </div>
+    </div>
+
+</div>
+
+
+<script>
+    $(document).ready(function () {
+
+        $("#XID_CTDOCUMENTO").change(function () {
+            $("#NUMERO_DOCUMENTO_C").val('');
+            $("#APELLIDO_PATERNO_C").val('');
+            $("#APELLIDO_MATERNO_C").val('');
+            $("#NOMBRES_C").val('');
+            $("#DIRECCION_C").val('');
+            $("#XID_CESTADOCIVIL").val('');
+            var id = $(this).val();
+
+            if (id == $("#Id_Pasaporte").val()) {
+                $("#APELLIDO_PATERNO_C").prop("readonly", false);
+                $("#APELLIDO_MATERNO_C").prop("readonly", false);
+                $("#NOMBRES_C").prop("readonly", false);
+                $("#XID_CESTADOCIVIL").prop("disabled", false);
+                $("#ConsultaDNI").toggleDisable();
+            } else {
+                $("#APELLIDO_PATERNO_C").prop("readonly", true);
+                $("#APELLIDO_MATERNO_C").prop("readonly", true);
+                $("#NOMBRES_C").prop("readonly", true);
+                $("#ConsultaDNI").toggleEnable();
+            }
+        });
+
+        $(".selectKombo").css("width", "100%").kendoComboBox({
+            dataTextField: "text",
+            dataValueField: "value",
+            filter: "contains",
+            change: function () {
+                var cmb = this;
+                if (cmb.selectedIndex < 0) {
+                    cmb.value('');
+                }
+            },
+        });
+
+        $("#APELLIDO_PATERNO_C").focus();
+
+            $("#XID_CDEPARTAMENTO").change(function () {
+                ChangeDepartamento();
+            });
+            $("#XID_CPROVINCIA").change(function () {
+                ChangeProvincia();
+            });
+
+            $("#FECHA_NACIMIENTO_C").kendoDatePicker();
+
+
+            $("#CancelarContacto").click(function (e) {
+                $("#contenedorModalPersonaNatural").modal('hide');
+            });
+
+            $("#btnGrabarContacto").click(function (e) {
+
+                if (validDatosContactoPNCargo()) {
+
+                bootbox.confirm("¿Desea grabar a la nueva persona?", function (res) {
+                    if (res) {
+                        var oContactoPNatural = {
+                            ID_PERSONA_NATURAL_C: $("#ID_PERSONA_NATURAL_C").val(),
+                            XID_CPNATURAL: $("#XID_CPNATURAL").val(),
+                            NOMBRES_C: $("#NOMBRES_C").val(),
+                            APELLIDO_PATERNO_C: $("#APELLIDO_PATERNO_C").val(),
+                            APELLIDO_MATERNO_C: $("#APELLIDO_MATERNO_C").val(),
+                            XID_CTDOCUMENTO: $("#XID_CTDOCUMENTO").val(),
+                            NUMERO_DOCUMENTO_C: $("#NUMERO_DOCUMENTO_C").val(),
+                            CORREO_C: $("#CORREO_C").val(),
+                            TELEFONO_C: $("#TELEFONO_C").val(),
+                            DIRECCION_C: $("#DIRECCION_C").val(),
+                            XID_CDEPARTAMENTO: $("#XID_CDEPARTAMENTO").val(),
+                            FECHA_NACIMIENTO_C: $("#FECHA_NACIMIENTO_C").val(),
+
+                            FLG_ESTADO_C: $('#FLG_ESTADO_C').is(':checked') == true ? true : false,
+                            ID_USUARIO_REG_C: $("#ID_USUARIO_REG_C").val(),
+                            FEC_REG_C: $("#FEC_REG_C").val(),
+                            ID_USUARIO_ACT_C: $("#ID_USUARIO_ACT_C").val(),
+                            FEC_ACT_C: $("#FEC_ACT_C").val(),
+                            TELEFONO_ADICIONAL_C: $("#TELEFONO_ADICIONAL_C").val(),
+
+                            XID_CGENERO: $('#XID_CGENERO').val(),
+                            XID_CESTADOCIVIL: $('#XID_CESTADOCIVIL').val(),
+                            XID_CPAIS: $('#XID_CPAIS').val(),
+                            XID_CDEPARTAMENTO: $('#XID_CDEPARTAMENTO').val(),
+                            XID_CPROVINCIA: $('#XID_CPROVINCIA').val(),
+                            XID_CDISTRITO: $('#XID_CDISTRITO').val(),
+                            XID_CNACIONALIDAD: $('#XID_CNACIONALIDAD').val(),
+                            XCARGO: $('#XCARGO').data("kendoComboBox").value()
+                        };
+
+                        var XPERSONAJURIDICA = $("#XPERSONAJURIDICA").val();
+                        
+
+                        $.ajax({
+                            datatype: 'json',
+                            contentType: "application/json",
+                            url: '/AeronavePADM/SaveAddContactoPA',
+                            type: 'POST',
+                            data: JSON.stringify({ oContactoPNatural: oContactoPNatural, XPERSONAJURIDICA: XPERSONAJURIDICA }),
+                            beforeSend: function () {
+                                bloquoteObject();
+                            },
+                            success: function (data) {
+                                if (!data.rpta) {
+                                    $(".div_reniec").hide();
+                                    $(".div_info").hide();
+                                    errorAddModelo("divErrorPersonaNatural", "ulListaErrorPersonaNatural", data.errores);
+                                } else {
+                                    $("#contenedor").modal('hide');
+                                    $("#XPERSONAJURIDICA").trigger("click");
+                                    
+                                }
+                                desbloqObject();
+                            }
+                        }).fail(function (jqxhr, textStatus, error) {
+                            var err = textStatus + ', ' + error;
+                            console.log("Request Failed: " + err);
+                        });
+
+
+
+                    }
+
+
+
+                    });
+                }
+
+            });
+
+    });
+
+
+    function validDatosContactoPNatural() {
+        $(".valError").removeClass("valError");
+        var objData = [];
+        var flg = true;
+
+        if ($("#FECHA_NACIMIENTO_C").data("kendoDatePicker").value() == null) {
+                flg = false;
+                $("#FECHA_NACIMIENTO_C").parents("span").addClass("valError");
+                objData.push({ "FECHA_NACIMIENTO_C": [{ ErrorMessage: "Debe ingresar la Fecha de Nacimiento" }] })
+        }
+
+        if (flg) {
+            $("#divErrorPersonaNatural").hide();
+        }
+        else {
+            $("#divErrorPersonaNatural").html('<strong>No se puede grabar</strong><ul id="ulListaErrorPersonaNatural"></ul>');
+            errorAddJS("divErrorPersonaNatural", "ulListaErrorPersonaNatural", objData)
+        }
+
+        return flg;
+    }
+
+
+    function validDatosContactoPNCargo() {
+        $(".valError").removeClass("valError");
+        var objData = [];
+        var flg = true;
+
+        if ($("#XCARGO").data("kendoComboBox").value() == null || $("#XCARGO").data("kendoComboBox").value() == "") {
+            flg = false;
+            $('[aria-owns="XCARGO_listbox"]').parents("span").addClass("valError");
+            objData.push({ "XCARGO": [{ ErrorMessage: "Debe Seleccionar un Cargo" }] })
+        }
+
+        if (flg) {
+            $("#divErrorPersonaNatural").hide();
+        }
+        else {
+            $("#divErrorPersonaNatural").html('<strong>No se puede grabar</strong><ul id="ulListaErrorPersonaNatural"></ul>');
+            errorAddJS("divErrorPersonaNatural", "ulListaErrorPersonaNatural", objData)
+        }
+
+        return flg;
+    }
+
+
+
+    //Change Departamento
+    function ChangeDepartamento() {
+        //alert($("#XID_CDEPARTAMENTO").val());
+        CargarProvincia($("#XID_CDEPARTAMENTO").val());
+    }
+
+    //Change Provincia
+    function ChangeProvincia() {
+        CargarDistrito($("#XID_CPROVINCIA").val());
+    }
+
+    //Cargar Datos de Provincia
+    function CargarProvincia(depart) {
+        var departamento = depart;
+        console.log(departamento);
+        var data;
+        $.ajax({
+            datatype: 'json',
+            contentType: "application/json",
+            url: '/PersonaNatural/CargarProvincia',
+            type: 'POST',
+            data: JSON.stringify({ XDEPARTAMENTO: departamento }),
+            beforeSend: function () {
+
+            },
+            success: function (JsonResponse) {
+
+                data = JsonResponse.l_GENM_PROVINCIA;
+                console.log(data);
+                $("#XID_CPROVINCIA").find('option').remove();
+                $('#XID_CPROVINCIA').append($('<option>', {
+                    value: '',
+                    text: '[SELECCIONE]'
+                }));
+                $.each(data, function (index, value) {
+                    $('#XID_CPROVINCIA').append($('<option>', {
+                        value: value.XID_CPROVINCIA,
+                        text: value.DESCRIPCION
+                    }));
+                });
+
+                $("#XID_CPROVINCIA").removeAttr("disabled");
+
+            }
+        }).fail(function (jqxhr, textStatus, error) {
+            var err = textStatus + ', ' + error;
+            console.log("Request Failed: " + err);
+        });
+    }
+
+    //Cargar Datos de Distrito
+    function CargarDistrito(provin) {
+        var provincia = provin;
+        var data;
+        $.ajax({
+            datatype: 'json',
+            contentType: "application/json",
+            url: '/PersonaNatural/CargarDistrito',
+            type: 'POST',
+            data: JSON.stringify({ XPROVINCIA: provincia }),
+            beforeSend: function () {
+            },
+            success: function (JsonResponse) {
+                data = JsonResponse.l_GENM_DISTRITO;
+
+                $("#XID_CDISTRITO").find('option').remove();
+                $('#XID_CDISTRITO').append($('<option>', {
+                    value: '',
+                    text: '[SELECCIONE]'
+                }));
+                $.each(data, function (index, value) {
+                    $('#XID_CDISTRITO').append($('<option>', {
+                        value: value.XID_CDISTRITO,
+                        text: value.DESCRIPCION
+                    }));
+                });
+                $("#XID_CDISTRITO").removeAttr("disabled");
+            }
+        }).fail(function (jqxhr, textStatus, error) {
+            var err = textStatus + ', ' + error;
+            console.log("Request Failed: " + err);
+        });
+    }
+
+
+
+</script>
+@*
+    @if (Model.FLG_PERSONAL_AERONAUTICO)
+    {
+        <script>
+            disableDiv('div_datos_personales');
+            $("#ConsultaDNI").hide();
+            $('#FECHA_NACIMIENTO_C').data('kendoDatePicker').enable(false);
+            $("#mesage_pa").show();
+            $("#text_mesage_pa").html("Los datos personales corresponden a un personal aeronáutico, por ende no estan habilitados para ser modificados.<br> Para mayor información comuniquese con el Departamento de Licencias - DGAC.");
+        </script>
+    }
+    else
+    {
+        <script>
+            $("#mesage_pa").hide();
+        </script>
+    }*@

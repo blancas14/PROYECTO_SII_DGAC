@@ -1,0 +1,64 @@
+﻿@using Entidades;
+@model List<Entidades.T_GENM_TIPO_ADJUNTO_PERMISO>
+
+<script src="~/Content/Scripts/Base/AsociacionDocPermiso/js_Asociacion.js"></script>
+
+<style>
+    input[type=checkbox]{
+        height:15px;
+        width:15px;
+        cursor:pointer;
+    }
+</style>
+
+@Html.HiddenFor(model => Model.First().XID_PERMISO_AMBITO, new { @id = "XID_PERMISO_AMBITO" })
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="Prueba13">
+                <strong>
+                    <text>Listado de Documentos</text>
+                </strong>
+            </h4>
+        </div>
+
+        <div class="modal-body">
+
+            <fieldset class="dhhBorder">
+                
+                <h4 class="text-primary"><span class="fa fa-edit"></span>&nbsp;Seleccione los documentos necesarios a remitir:</h4>
+
+                <div class="form-horizontal">
+                    <ul>
+                        @foreach (var item in Model)
+                        {
+                            if (item.FLG_CHECK)
+                            {
+                                <li><input type="checkbox" name="chbxTipoDoc" checked value="@item.XID_TIPO_ADJUNTO_AUT" />&nbsp;@item.DESC_DOCUMENTO</li>
+                            }
+                            else
+                            {
+                                <li><input type="checkbox" name="chbxTipoDoc" value="@item.XID_TIPO_ADJUNTO_AUT" />&nbsp;@item.DESC_DOCUMENTO</li>
+                            }
+                        }
+                    </ul>
+                </div>
+            </fieldset>
+            <div class="row">
+                <div class="col-sm-12 col-md-12">
+                    <div id="divErrorSaveList" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaErrorSaveList"></ul>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-primary btn-sm" id="btnRegistrarDocRemitir">Guardar</button>
+            <button type="button" class="btn btn-default btn-sm" data-dismiss="modal">Cerrar</button>
+        </div>
+    </div>
+</div>

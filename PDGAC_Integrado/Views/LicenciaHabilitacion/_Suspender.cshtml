@@ -1,0 +1,137 @@
+﻿@using Entidades;
+@model Entidades.T_GEND_SUSPENCION_LICENCIA
+
+@Html.HiddenFor(model => model.XID_LICENCIA);
+@Html.HiddenFor(model => model.XID_SUSPENCION_LICENCIA)
+
+<div class="modal-dialog modal-pq">
+    <div class="modal-content">
+        <div class="modal-header modal-header-primary">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title">Suspender</h4>
+        </div>
+        <div class="modal-body">
+            <form class="form-horizontal">
+            <fieldset class="dhhBorder">
+                <legend class="dhhBorder">Suspensión de Licencia</legend>
+                <div class="form-group">
+                    @Html.LabelFor(model => model.FECHA_SUSPENCION, new { @class = "col-md-4 col-xs-4 control-label" })
+                    <div class="col-sm-8">
+                        @Html.TextBoxFor(model => model.FECHA_SUSPENCION, new {@class ="form-control"})
+                    </div>
+                </div>
+                <div class="form-group">
+                    @Html.LabelFor(model => model.MOTIVO, new { @class = "col-md-4 col-xs-4 control-label"})
+                    <div class="col-sm-8">
+                        @Html.TextAreaFor(model => model.MOTIVO, new { @class = "form-control"})
+                    </div>
+                </div>                
+            </fieldset>
+                <div class="col-sm-12 col-md-12">
+                    <div id="divErrorSuspencion" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaErrorSuspencion"></ul>
+                    </div>
+                </div>
+        </form>
+            
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button type="button" id="btnGuardarSuspencion" class="btn btn-primary btn-md">Aceptar</button>
+                <button type="button" class="btn btn-default btn-md" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        $("#FECHA_SUSPENCION").css({ "width": "100%", "heigth": "auto" }).kendoDatePicker();
+        $("#FECHA_SUSPENCION").val('');
+    });
+
+    function validarSuspencion() {
+        $(".valError").removeClass("valError");
+        var objData = [];
+        var flg = true;
+
+        if (isDate($("#FECHA_SUSPENCION").val()) == false) {
+            flg = false;
+            $("#FECHA_SUSPENCION").parents("span").addClass("valError");
+            objData.push({ "FECHA_SUSPENCION": [{ ErrorMessage: "Debe ingresar una fecha de suspención válida" }] })
+        }
+
+        if ($("#MOTIVO").val().trim() == "") {
+            flg = false;
+            objData.push({ "MOTIVO": [{ ErrorMessage: "Debe ingresar un motivo de suspención" }] })
+        }
+
+        if (flg) {
+            $("#divErrorSuspencion").hide();
+        }
+        else {
+            $("#divErrorSuspencion").html('<strong>No se puede grabar</strong><ul id="ulListaErrorSuspencion"></ul>');
+            errorAddJS("divErrorSuspencion", "ulListaErrorSuspencion", objData)
+        }
+
+        return flg;
+
+    };
+
+    $("#btnGuardarSuspencion").on("click", function () {
+        if (validarSuspencion()) {
+            var T_GEND_SUSPENCION_LICENCIA = {
+                ID_SUSPENCION_LICENCIA: 0,
+                XID_LICENCIA: $("#XID_LICENCIA").val().trim(),
+                FECHA_SUSPENCION: $("#FECHA_SUSPENCION").val(),
+                MOTIVO: $("#MOTIVO").val().trim(),
+                ID_USUARIO_REG: null,
+                FEC_REG: null,
+                XID_SUSPENCION_LICENCIA: $("#XID_SUSPENCION_LICENCIA").val().trim()
+            }
+
+            console.log(T_GEND_SUSPENCION_LICENCIA);
+
+            $.ajax({
+                datatype: 'json',
+                contentType: "application/json",
+                url: '/LicenciaHabilitacion/SaveSuspencion',
+                type: 'POST',
+                data: JSON.stringify({ objSuspencion: T_GEND_SUSPENCION_LICENCIA }),
+                beforeSend: function () {
+                    bloquoteObject();
+                },
+                success: function (data) {
+                    console.log(data);
+                    if (!data.rpta) {
+                        errorAddModelo("divErrorSuspencion", "ulListaErrorSuspencion", data.errores);
+                    } else {
+
+                        bootbox.alert("La Suspención de la Licencia se realizó con éxito", function () {
+                            $("#contenedor2").modal('hide');
+                            $("#btnSuspender").hide();
+                            $("#btnActivar").show();
+                            $("body").find("#gridLicencias").data('kendoGrid').dataSource.read();
+                            $("body").find("#gridLicencias").data('kendoGrid').refresh();
+                        });                                  
+                        
+                    }
+
+                    desbloqObject();
+
+                }
+            }).fail(function (jqxhr, textStatus, error) {
+                var err = textStatus + ', ' + error;
+                console.log("Request Failed: " + err);
+                desbloqObject();
+            });
+
+        }
+
+    });
+
+    
+
+
+</script>

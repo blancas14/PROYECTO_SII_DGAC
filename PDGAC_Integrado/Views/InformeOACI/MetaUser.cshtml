@@ -1,0 +1,136 @@
+﻿@using UtilFactoria;
+@using Entidades;
+@using Entidades.Helpers
+
+@model T_GENM_META_OACI
+
+<script src="~/Content/Scripts/Base/InformeOACI/js_Meta.js"></script>
+
+<div class="modal-dialog">
+    <div class="modal-content">
+        <div class="modal-header modal-header-primary" style="cursor: pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title"><i class="fa fa-pencil-square-o"></i>Registrar Meta</h4>
+        </div>
+        @Html.HiddenFor(model => model.XID_META_OACI, new { @id = "XID_META_OACI" })
+        <div class="modal-body">
+            <div class="form-horizontal">
+                @if (DataUtil.NullString(Model.XID_META_OACI).Trim().Equals(string.Empty))
+                {
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.META, new { @class = "col-xs-4 control-label asterisco" })
+                        <div class="col-xs-8">
+                            @Html.TextAreaFor(model => model.META, new { @class = "form-control", @style = "width:100%; text-transform: none;", @maxlength = "4000", @rows = "2", @placeholder = "Ingrese la meta", @autocomplete = "off" })
+                            <span id="charsMeta"></span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.FECHA_META_INICIO, new { @class = "col-xs-4 control-label asterisco" })
+                        <div class="col-xs-8">
+                            @Html.TextBoxFor(model => model.FECHA_META_INICIO, new { @class = "form-control", @style = "width:100%", @autocomplete = "off" })
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.FECHA_META_FINAL, new { @class = "col-xs-4 control-label asterisco" })
+                        <div class="col-xs-8">
+                            @Html.TextBoxFor(model => model.FECHA_META_FINAL, new { @class = "form-control", @style = "width:100%", @autocomplete = "off" })
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    if (Model.FLG_COORDINADOR == "0")
+                    {
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.META, new { @class = "col-xs-4 control-label asterisco" })
+                            <div class="col-xs-8">
+                                @Html.TextAreaFor(model => model.META, new { @class = "form-control", @style = "width:100%; text-transform: none;", @maxlength = "4000", @rows = "2", @placeholder = "Ingrese la meta", @autocomplete = "off" })
+                                <span id="charsMeta"></span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.FECHA_META_INICIO, new { @class = "col-xs-4 control-label asterisco" })
+                            <div class="col-xs-8">
+                                <p class="form-control-static">
+                                    @Model.XFECHA_META_INICIO
+                                </p>
+                                @Html.TextBoxFor(model => model.FECHA_META_INICIO, new { @class = "form-control", @style = "width:100%; display:none;", @autocomplete = "off" })
+
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.FECHA_META_FINAL, new { @class = "col-xs-4 control-label asterisco" })
+                            <div class="col-xs-8">
+                                @Html.TextBoxFor(model => model.FECHA_META_FINAL, new { @class = "form-control", @style = "width:100%", @autocomplete = "off" })
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="form-group">
+                            <div class="col-sm-12">
+                                <div class="col-md-12 alert alert-success">
+                                    <strong>Esta meta fue registrada por su coordinador técnico</strong>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.META, new { @class = "col-xs-4 control-label asterisco" })
+                            <div class="col-sm-8">
+                                <p class="form-control-static">
+                                    @Model.META
+                                </p>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.FECHA_META_INICIO, new { @class = "col-xs-4 control-label asterisco" })
+                            <div class="col-sm-8">
+                                <p class="form-control-static">
+                                    @Model.XFECHA_META_INICIO
+                                </p>
+                                @Html.TextBoxFor(model => model.FECHA_META_INICIO, new { @class = "form-control", @style = "width:100%; display:none;", @autocomplete = "off" })
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.FECHA_META_FINAL, new { @class = "col-xs-4 control-label asterisco" })
+                            <div class="col-sm-8">
+                                <p class="form-control-static">
+                                    @Model.XFECHA_META_FINAL
+                                </p>
+                                @Html.TextBoxFor(model => model.FECHA_META_FINAL, new { @class = "form-control", @style = "width:100%; display:none;", @autocomplete = "off" })
+                            </div>
+                        </div>
+                    }
+                }
+
+
+
+            </div>
+
+            <div class="row">
+                <div class="col-sm-12 col-md-12">
+                    <div id="divErrorMeta" class="alert alert-warning alert-dismissible" style="display: none">
+                        <a href="#" class="close close-alert">×</a>
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaErrorMeta"></ul>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                @if (Model.FLG_COORDINADOR == "1")
+                {
+                    <button type="button" class="btn btn-default" data-dismiss="modal"><span class="glyphicon glyphicon-ban-circle" aria-hidden="true"></span> Cancelar</button>
+                }
+                else
+                {
+                    <button type="button" id="btnSaveMeta" class="btn btn-primary"><span class="glyphicon glyphicon-plus"></span> Guardar</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal"><span class="glyphicon glyphicon-ban-circle" aria-hidden="true"></span> Cancelar</button>
+                }
+            </div>
+        </div>
+    </div>
+</div>

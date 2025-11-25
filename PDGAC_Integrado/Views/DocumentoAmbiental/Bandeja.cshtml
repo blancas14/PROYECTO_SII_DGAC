@@ -1,0 +1,92 @@
+﻿@using Entidades
+@model T_GENM_DOCUMENTO_AMBIENTAL
+
+<link href="~/Content/EstiloLicencia.css" rel="stylesheet" />
+<script src="~/Content/Scripts/Base/DocumentoAmbiental/js_Bandeja.js"></script>
+<style>    
+
+    thead th {
+        font-weight: bold !important;
+        text-align: center !important;
+    }
+</style>
+
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            <i class="fa fa-bars"></i> Bandeja de Formatos
+        </h3>
+    </div>
+    <div class="panel-body">
+                   
+        <div class="form-horizontal">
+            <fieldset class="dhhBorder">
+                <legend class="dhhBorder">Criterios de Búsqueda</legend>
+                <div class="row">
+                    @if (Model.FLG_EMPRESA)
+                    {
+                        <div class="col-sm-4">
+                            <div class="form-group">
+                                <label class="col-sm-4 control-label" for="ID_PERSONA_JURIDICA">Empresa</label>
+                                <div class="col-sm-8">
+                                    @Html.DropDownListFor(model => model.ID_PERSONA_JURIDICA, new SelectList(@ViewBag.PersonaJuridica, "ID_PERSONA_JURIDICA", "RAZON_SOCIAL"), "", new { @class = "form-control", @id = "txtPersonaJuridica" })
+                                </div>
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="col-sm-4">
+                            <div class="form-group">
+                                <label class="col-sm-4 control-label" for="ID_PERSONA_JURIDICA">Empresa</label>
+                                <div class="col-sm-8">
+                                    <p class="form-control-static">
+                                        @Model.DESC_PERSONA_JURIDICA
+                                    </p>
+                                    <div style="display:none;">
+                                        @Html.DropDownListFor(model => model.ID_PERSONA_JURIDICA, new SelectList(@ViewBag.PersonaJuridica, "ID_PERSONA_JURIDICA", "RAZON_SOCIAL"), "", new { @class = "form-control", @id = "txtPersonaJuridica", disabled = "disabled" })
+                                    </div>
+                                    
+                                </div>
+                            </div>
+                        </div>
+                    }
+
+                    
+                </div>
+                <div class="row">
+                    <div class="col-sm-12" style="text-align:center;">
+                        <div class="form-group">
+                            <div class="col-sm-12">
+                                <button id="btnBuscar" class="btn btn-default"><i class="fa fa-search"></i> Buscar</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+
+        <div class="col-sm-12 col-md-12">
+            <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                <strong>No se puede grabar</strong>
+                <ul id="ulListaError"></ul>
+            </div>
+        </div>
+
+        
+
+        <fieldset class="dhhBorder">
+            <legend class="dhhBorder">Acciones</legend>
+            <button type="button" class="btn btn-primary" id="btnVerFormato"><i class="fa fa-eye"></i> Ver Registro</button>
+            <button type="button" class="btn btn-primary" id="btnRegFormatoAbreviado"><span class="glyphicon glyphicon-plus"></span> Registrar Formato Abreviado (I)</button>
+            <button type="button" class="btn btn-primary" id="btnRegFormatoAmpliado"><span class="glyphicon glyphicon-plus"></span> Registrar Formato Ampliado (II)</button>            
+            <button type="button" class="btn pull-right" id="btnRepeat"><i class="fa fa-repeat"></i></button>
+        </fieldset>
+
+
+
+        <div id="grid"></div>
+        
+    </div>
+</div>

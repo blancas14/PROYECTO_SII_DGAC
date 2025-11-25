@@ -1,0 +1,316 @@
+﻿@model Entidades.T_GENM_VIGILANCIA_RBS
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="~/Content/EstiloLicencia.css" rel="stylesheet" />
+<script src="~/Content/Scripts/Base/DashboardRBS/js_Index.js" type="text/javascript"></script>
+
+<style>
+    .fw-semibold {
+        font-weight: bolder;
+    }
+
+    .tblTalaContainer {
+        max-height: 100px;
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    .tblTala {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 5px;
+    }
+
+        .tblTala th, .tblTala td {
+            border: 1px solid black;
+            padding: 5px;
+            text-align: center;
+            cursor: pointer;
+            color: #333;
+            font-weight: bold;
+            border-color: #adadad;
+            border-radius: 5px;
+        }
+
+            .tblTala td:hover {
+                color: #333;
+                background-color: #e6e6e6;
+            }
+
+            .tblTala td.clicked01 {
+                background-color: #D7E4BD;
+                color: #77933C;
+            }
+
+    .chart-wrapper {
+        height: 300px;
+        background: #fff;
+    }
+
+    .chart-wrapper2 {
+        height: 600px;
+        background: #fff;
+    }
+
+    .btnColor01 {
+        background-color: #D7E4BD;
+    }
+
+        .btnColor01 .fa {
+            color: #5cb85c;
+        }
+
+    .btnUncolor01 {
+        background-color: #A6A6A6;
+    }
+
+        .btnUncolor01 .fa {
+            color: #D9D9D9;
+        }
+
+    .btn-margin {
+        margin-bottom: 8px;
+    }
+</style>
+
+<input type="hidden" id="txtAnio" name="txtAnio" value="0" />
+<input type="hidden" id="txtEmpresa" name="txtEmpresa" value="0" />
+<input type="hidden" id="txtTipoPeligro" name="txtTipoPeligro" value="0" />
+<input type="hidden" id="txtEstadoIDR" name="txtEstadoIDR" value="0" />
+<input type="hidden" id="txtPeligro" name="txtPeligro" value="0" />
+
+<div class="panel panel-primary boxes">
+    <div class="panel-heading clearfix fuente">
+        <i class="fa fa-tasks fa"></i>
+        <b>Gráfico RBS </b>
+    </div>
+    <div class="panel-body fuente">
+
+        <div class="row">
+            <div class="col-md-4">
+                <div class="col-md-12">
+                    <div class="well well-sm">
+                        <label class="fw-semibold">Año</label> <button type="button" id="SelectAllAnio" class="btn btnColor01" data-toggle="tooltip" data-placement="top" title="Marcar Todos"><i class="fa fa-check-circle"></i></button> <button type="button" id="UnselectAllAnio" class="btn btnUncolor01" data-toggle="tooltip" data-placement="top" title="Desmarcar Todos"><i class="fa fa-window-close"></i></button>
+                        <table class="tblTala" id="tblAnio">
+                            <tbody>
+                                @for (int i = 0; i < Model.l_T_Mae_Ano.Count; i += 3)
+                                {
+                                    <tr>
+                                        <td class="clsAnio clicked01" data-id="@Model.l_T_Mae_Ano[i].DESCRIPCION">@Model.l_T_Mae_Ano[i].DESCRIPCION</td>
+                                        @if (i + 1 < Model.l_T_Mae_Ano.Count)
+                                        {
+                                            <td class="clsAnio clicked01" data-id="@Model.l_T_Mae_Ano[i + 1].DESCRIPCION">@Model.l_T_Mae_Ano[i + 1].DESCRIPCION</td>
+                                        }
+                                        @if (i + 2 < Model.l_T_Mae_Ano.Count)
+                                        {
+                                            <td class="clsAnio clicked01" data-id="@Model.l_T_Mae_Ano[i + 2].DESCRIPCION">@Model.l_T_Mae_Ano[i + 2].DESCRIPCION</td>
+                                        }
+                                    </tr>
+
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="col-md-12">
+                    <div class="well well-sm">
+                        <label class="fw-semibold">Empresa</label> <button type="button" id="SelectAllEmpresa" class="btn btnColor01" data-toggle="tooltip" data-placement="top" title="Marcar Todos"><i class="fa fa-check-circle"></i></button> <button type="button" id="UnselectAllEmpresa" class="btn btnUncolor01" data-toggle="tooltip" data-placement="top" title="Desmarcar Todos"><i class="fa fa-window-close"></i></button>
+                        <table class="tblTala" id="tblEmpresa">
+                            <tbody>
+                                @for (int i = 0; i < Model.l_T_Genm_Persona_Juridica.Count; i += 3)
+                                {
+                                    <tr>
+                                        <td class="clsEmpresa clicked01" data-id="@Model.l_T_Genm_Persona_Juridica[i].ID_PERSONA_JURIDICA" data-toggle="tooltip" data-placement="top" title="@Model.l_T_Genm_Persona_Juridica[i].RAZON_SOCIAL">@Model.l_T_Genm_Persona_Juridica[i].NUMERO_CERTIFICADO</td>
+                                        @if (i + 1 < Model.l_T_Genm_Persona_Juridica.Count)
+                                        {
+                                            <td class="clsEmpresa clicked01" data-id="@Model.l_T_Genm_Persona_Juridica[i + 1].ID_PERSONA_JURIDICA" data-toggle="tooltip" data-placement="top" title="@Model.l_T_Genm_Persona_Juridica[i].RAZON_SOCIAL">@Model.l_T_Genm_Persona_Juridica[i + 1].NUMERO_CERTIFICADO</td>
+                                        }
+                                        @if (i + 2 < Model.l_T_Genm_Persona_Juridica.Count)
+                                        {
+                                            <td class="clsEmpresa clicked01" data-id="@Model.l_T_Genm_Persona_Juridica[i + 2].ID_PERSONA_JURIDICA" data-toggle="tooltip" data-placement="top" title="@Model.l_T_Genm_Persona_Juridica[i].RAZON_SOCIAL">@Model.l_T_Genm_Persona_Juridica[i + 2].NUMERO_CERTIFICADO</td>
+                                        }
+                                    </tr>
+
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>                
+            </div>
+            <div class="col-md-4">
+                <div class="well well-sm">
+                    <label class="fw-semibold">Tipo Peligro</label> <button type="button" id="SelectAllTipoPeligro" class="btn btnColor01" data-toggle="tooltip" data-placement="top" title="Marcar Todos"><i class="fa fa-check-circle"></i></button> <button type="button" id="UnselectAllTipoPeligro" class="btn btnUncolor01" data-toggle="tooltip" data-placement="top" title="Desmarcar Todos"><i class="fa fa-window-close"></i></button>
+                    <table class="tblTala" id="tblTipoPeligro">
+                        <tbody>
+                            @for (int i = 0; i < Model.l_T_MAE_TIPO_PELIGRO_RBS.Count; i += 3)
+                            {
+                                <tr>
+                                    <td class="clsTipoPeligro clicked01" data-id="@Model.l_T_MAE_TIPO_PELIGRO_RBS[i].ID_TIPO_PELIGRO_RBS" data-toggle="tooltip" data-placement="top" title="@Model.l_T_MAE_TIPO_PELIGRO_RBS[i].DESCRIPCION">@Model.l_T_MAE_TIPO_PELIGRO_RBS[i].ABREVIATURA</td>
+                                    @if (i + 1 < Model.l_T_MAE_TIPO_PELIGRO_RBS.Count)
+                                    {
+                                        <td class="clsTipoPeligro clicked01" data-id="@Model.l_T_MAE_TIPO_PELIGRO_RBS[i + 1].ID_TIPO_PELIGRO_RBS" data-toggle="tooltip" data-placement="top" title="@Model.l_T_MAE_TIPO_PELIGRO_RBS[i].DESCRIPCION">@Model.l_T_MAE_TIPO_PELIGRO_RBS[i + 1].ABREVIATURA</td>
+                                    }
+                                    @if (i + 2 < Model.l_T_MAE_TIPO_PELIGRO_RBS.Count)
+                                    {
+                                        <td class="clsTipoPeligro clicked01" data-id="@Model.l_T_MAE_TIPO_PELIGRO_RBS[i + 2].ID_TIPO_PELIGRO_RBS" data-toggle="tooltip" data-placement="top" title="@Model.l_T_MAE_TIPO_PELIGRO_RBS[i].DESCRIPCION">@Model.l_T_MAE_TIPO_PELIGRO_RBS[i + 2].ABREVIATURA</td>
+                                    }
+                                </tr>
+
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="well well-sm">
+                    <label class="fw-semibold">Estado de Implementación / IdR</label> <button type="button" id="SelectAllEstadoIDR" class="btn btnColor01" data-toggle="tooltip" data-placement="top" title="Marcar Todos"><i class="fa fa-check-circle"></i></button> <button type="button" id="UnselectAllEstadoIDR" class="btn btnUncolor01" data-toggle="tooltip" data-placement="top" title="Desmarcar Todos"><i class="fa fa-window-close"></i></button>
+                    <table class="tblTala" id="tblEstadoIDR">
+                        <tbody>
+                            @for (int i = 0; i < Model.l_T_Mae_Estado_RBS.Count; i += 3)
+                            {
+                                <tr>
+                                    <td class="clsEstadoIDR clicked01" data-id="@Model.l_T_Mae_Estado_RBS[i].ID_ESTADO_RBS">@Model.l_T_Mae_Estado_RBS[i].DESCRIPCION</td>
+                                    @if (i + 1 < Model.l_T_Mae_Estado_RBS.Count)
+                                    {
+                                        <td class="clsEstadoIDR clicked01" data-id="@Model.l_T_Mae_Estado_RBS[i + 1].ID_ESTADO_RBS">@Model.l_T_Mae_Estado_RBS[i + 1].DESCRIPCION</td>
+                                    }
+                                    @if (i + 2 < Model.l_T_Mae_Estado_RBS.Count)
+                                    {
+                                        <td class="clsEstadoIDR clicked01" data-id="@Model.l_T_Mae_Estado_RBS[i + 2].ID_ESTADO_RBS">@Model.l_T_Mae_Estado_RBS[i + 2].DESCRIPCION</td>
+                                    }
+                                </tr>
+
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12">
+                <div class="well well-sm">
+                    <label class="fw-semibold">Peligro</label> <button type="button" id="SelectAllPeligro" class="btn btnColor01" data-toggle="tooltip" data-placement="top" title="Marcar Todos"><i class="fa fa-check-circle"></i></button> <button type="button" id="UnselectAllPeligro" class="btn btnUncolor01" data-toggle="tooltip" data-placement="top" title="Desmarcar Todos"><i class="fa fa-window-close"></i></button>
+                    <table class="tblTala" id="tblPeligro">
+                        <tbody>
+                            @for (int i = 0; i < Model.l_T_GENM_PELIGRO_RBS.Count; i += 15)
+                            {
+                                <tr>
+                                    <td class="clsPeligro clicked01" data-id="@Model.l_T_GENM_PELIGRO_RBS[i].ID_PELIGRO_RBS" data-toggle="tooltip" data-placement="top" title="@Model.l_T_GENM_PELIGRO_RBS[i].TEXTO">@Model.l_T_GENM_PELIGRO_RBS[i].CODIGO</td>
+                                    @if (i + 1 < Model.l_T_GENM_PELIGRO_RBS.Count)
+                                    {
+                                        <td class="clsPeligro clicked01" data-id="@Model.l_T_GENM_PELIGRO_RBS[i + 1].ID_PELIGRO_RBS" data-toggle="tooltip" data-placement="top" title="@Model.l_T_GENM_PELIGRO_RBS[i].TEXTO">@Model.l_T_GENM_PELIGRO_RBS[i + 1].CODIGO</td>
+                                    }
+                                    @if (i + 2 < Model.l_T_GENM_PELIGRO_RBS.Count)
+                                    {
+                                        <td class="clsPeligro clicked01" data-id="@Model.l_T_GENM_PELIGRO_RBS[i + 2].ID_PELIGRO_RBS" data-toggle="tooltip" data-placement="top" title="@Model.l_T_GENM_PELIGRO_RBS[i].TEXTO">@Model.l_T_GENM_PELIGRO_RBS[i + 2].CODIGO</td>
+                                    }
+                                    @if (i + 3 < Model.l_T_GENM_PELIGRO_RBS.Count)
+                                    {
+                                        <td class="clsPeligro clicked01" data-id="@Model.l_T_GENM_PELIGRO_RBS[i + 3].ID_PELIGRO_RBS" data-toggle="tooltip" data-placement="top" title="@Model.l_T_GENM_PELIGRO_RBS[i].TEXTO">@Model.l_T_GENM_PELIGRO_RBS[i + 3].CODIGO</td>
+                                    }
+                                    @if (i + 4 < Model.l_T_GENM_PELIGRO_RBS.Count)
+                                    {
+                                        <td class="clsPeligro clicked01" data-id="@Model.l_T_GENM_PELIGRO_RBS[i + 4].ID_PELIGRO_RBS" data-toggle="tooltip" data-placement="top" title="@Model.l_T_GENM_PELIGRO_RBS[i].TEXTO">@Model.l_T_GENM_PELIGRO_RBS[i + 4].CODIGO</td>
+                                    }
+                                    @if (i + 5 < Model.l_T_GENM_PELIGRO_RBS.Count)
+                                    {
+                                        <td class="clsPeligro clicked01" data-id="@Model.l_T_GENM_PELIGRO_RBS[i + 5].ID_PELIGRO_RBS" data-toggle="tooltip" data-placement="top" title="@Model.l_T_GENM_PELIGRO_RBS[i].TEXTO">@Model.l_T_GENM_PELIGRO_RBS[i + 5].CODIGO</td>
+                                    }
+                                    @if (i + 6 < Model.l_T_GENM_PELIGRO_RBS.Count)
+                                    {
+                                        <td class="clsPeligro clicked01" data-id="@Model.l_T_GENM_PELIGRO_RBS[i + 6].ID_PELIGRO_RBS" data-toggle="tooltip" data-placement="top" title="@Model.l_T_GENM_PELIGRO_RBS[i].TEXTO">@Model.l_T_GENM_PELIGRO_RBS[i + 6].CODIGO</td>
+                                    }
+                                    @if (i + 7 < Model.l_T_GENM_PELIGRO_RBS.Count)
+                                    {
+                                        <td class="clsPeligro clicked01" data-id="@Model.l_T_GENM_PELIGRO_RBS[i + 7].ID_PELIGRO_RBS" data-toggle="tooltip" data-placement="top" title="@Model.l_T_GENM_PELIGRO_RBS[i].TEXTO">@Model.l_T_GENM_PELIGRO_RBS[i + 7].CODIGO</td>
+                                    }
+                                    @if (i + 8 < Model.l_T_GENM_PELIGRO_RBS.Count)
+                                    {
+                                        <td class="clsPeligro clicked01" data-id="@Model.l_T_GENM_PELIGRO_RBS[i + 8].ID_PELIGRO_RBS" data-toggle="tooltip" data-placement="top" title="@Model.l_T_GENM_PELIGRO_RBS[i].TEXTO">@Model.l_T_GENM_PELIGRO_RBS[i + 8].CODIGO</td>
+                                    }
+                                    @if (i + 9 < Model.l_T_GENM_PELIGRO_RBS.Count)
+                                    {
+                                        <td class="clsPeligro clicked01" data-id="@Model.l_T_GENM_PELIGRO_RBS[i + 9].ID_PELIGRO_RBS" data-toggle="tooltip" data-placement="top" title="@Model.l_T_GENM_PELIGRO_RBS[i].TEXTO">@Model.l_T_GENM_PELIGRO_RBS[i + 9].CODIGO</td>
+                                    }
+                                    @if (i + 10 < Model.l_T_GENM_PELIGRO_RBS.Count)
+                                    {
+                                        <td class="clsPeligro clicked01" data-id="@Model.l_T_GENM_PELIGRO_RBS[i + 10].ID_PELIGRO_RBS" data-toggle="tooltip" data-placement="top" title="@Model.l_T_GENM_PELIGRO_RBS[i].TEXTO">@Model.l_T_GENM_PELIGRO_RBS[i + 10].CODIGO</td>
+                                    }
+                                    @if (i + 11 < Model.l_T_GENM_PELIGRO_RBS.Count)
+                                    {
+                                        <td class="clsPeligro clicked01" data-id="@Model.l_T_GENM_PELIGRO_RBS[i + 11].ID_PELIGRO_RBS" data-toggle="tooltip" data-placement="top" title="@Model.l_T_GENM_PELIGRO_RBS[i].TEXTO">@Model.l_T_GENM_PELIGRO_RBS[i + 11].CODIGO</td>
+                                    }
+                                    @if (i + 12 < Model.l_T_GENM_PELIGRO_RBS.Count)
+                                    {
+                                        <td class="clsPeligro clicked01" data-id="@Model.l_T_GENM_PELIGRO_RBS[i + 12].ID_PELIGRO_RBS" data-toggle="tooltip" data-placement="top" title="@Model.l_T_GENM_PELIGRO_RBS[i].TEXTO">@Model.l_T_GENM_PELIGRO_RBS[i + 12].CODIGO</td>
+                                    }
+                                    @if (i + 13 < Model.l_T_GENM_PELIGRO_RBS.Count)
+                                    {
+                                        <td class="clsPeligro clicked01" data-id="@Model.l_T_GENM_PELIGRO_RBS[i + 13].ID_PELIGRO_RBS" data-toggle="tooltip" data-placement="top" title="@Model.l_T_GENM_PELIGRO_RBS[i].TEXTO">@Model.l_T_GENM_PELIGRO_RBS[i + 13].CODIGO</td>
+                                    }
+                                    @if (i + 14 < Model.l_T_GENM_PELIGRO_RBS.Count)
+                                    {
+                                        <td class="clsPeligro clicked01" data-id="@Model.l_T_GENM_PELIGRO_RBS[i + 14].ID_PELIGRO_RBS" data-toggle="tooltip" data-placement="top" title="@Model.l_T_GENM_PELIGRO_RBS[i].TEXTO">@Model.l_T_GENM_PELIGRO_RBS[i + 14].CODIGO</td>
+                                    }
+                                </tr>
+
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-content">
+
+            <div class="row">
+                <div class="col-md-6" id="divChart">
+                    <div class="well well-sm">
+                        <p class="fw-semibold">Análisis Por Estado de Implantación</p>
+                        <div id="chartEstado" class="chart-wrapper"></div>
+                    </div>
+                </div>
+                <div class="col-md-6" id="divChart">
+                    <div class="well well-sm">
+                        <p class="fw-semibold">Análisis Por Tipo Peligro</p>
+                        <div id="chartTipoPeligro" class="chart-wrapper"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12" id="divChart">
+                    <div class="well well-sm">
+                        <p class="fw-semibold">Análisis Por Taxonomía de Peligro</p>
+                        <div id="chartPeligro" class="chart-wrapper"></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="row fuente">
+            <div class="col-sm-12 col-md-12">
+                <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaError"></ul>
+                </div>
+            </div>
+        </div>
+
+
+
+    </div>
+    <div class="panel-footer">
+        <div class="row">
+            <div class="col-sm-6" align="left">
+                <button type="button" class="btn btn-default" id="btnBack"><i class="fa fa-arrow-left"></i> <span class="hidden-xs">Regresar</span></button>
+            </div>
+
+        </div>
+    </div>
+</div>

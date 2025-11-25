@@ -1,0 +1,404 @@
+﻿@using Entidades
+@using UtilFactoria
+
+@model Entidades.T_GENM_INFORME_LISTA_EVA_RPAS
+
+<div class="modal-dialog">
+    <div class="modal-content">
+        @using (Html.BeginForm("EMITE_INFORME"))
+        {
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="Prueba13">
+                <strong>
+                    DATOS DEL INFORME RPAS
+                </strong>
+            </h4>
+        </div>
+
+        <div class="modal-body">
+            @Html.HiddenFor(model => model.XID_SOLICITUD_RPAS)
+            @Html.HiddenFor(model => model.XID_INFORME_LISTA_EVA_RPAS)
+
+            <div class="form-horizontal">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder"><strong>Datos Adicionales:</strong></legend>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label class="control-label col-md-4 col-xs-3 asterisco">Informe:</label>
+                                <div class=" form-inline col-md-8 col-xs-9">
+                                    @Html.TextBoxFor(model => model.DESC_INFORME, new { @class = "form-control", @style = "max-width:150px;", @data_valid = "num", @maxlength = "4" })
+                                    @Html.DropDownListFor(model => model.XANO, new SelectList(ViewBag.anio, "XANO", "DESCRIPCION"), "", new { @class = "form-control", @style = "max-width:150px;" })
+                                </div>
+                            </div>
+                        </div>
+                        @if (ViewBag.flgEmpresa)
+                        {
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <div class="col-md-8 col-md-offset-4 col-xs-9 col-xs-offset-3">
+                                        <p style="font-weight:600;font-style:italic;">La solicitud fue realizada a nombre de una Razon Social; es necesario registrar los datos del representante</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="control-label col-md-4 col-xs-3 asterisco">Representante Legal:</label>
+                                    <div class=" form-inline col-md-8 col-xs-9">
+                                        @Html.DropDownListFor(model => model.XTIPODOCUMENTO, new SelectList(ViewBag.LDocumento, "XTIPODOCUMENTO", "DESCRIPCION"), "", new { @class = "form-control", @style = "max-width:150px;" })
+                                        <div class=" input-group">
+                                            @Html.TextBoxFor(model => model.NUMERO_DOCUMENTO, new { @class = "form-control", @style = "max-width:120px;" , @disabled="disabled", @autocomplete = "off"})
+                                            <span class="input-group-btn">
+                                                <button class="btn btn-primary" data-url="ServiciosDoc" style="display:none;" type="button" id="btnSearch"><span class="fa fa-search"></span></button>
+                                                <button class="btn btn-default" type="button" id="btnRefreshDoc"><span class="fa fa-refresh"></span></button>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <div class="col-md-8 col-md-offset-4 col-xs-9 col-xs-offset-3">
+                                        <div class="row">
+                                            <div class="col-md-12 col-xs-12">
+                                                <div class="form-group">
+                                                    <div class="col-md-12">
+                                                        @Html.TextBoxFor(model=>model.NOMBRE_REPRESENTANTE, "", new { @class = "form-control", @maxlength = "70", @placeholder = "NOMBRES" })
+                                                    </div>
+                                                    
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6 col-xs-6">
+                                                <div class="form-group">
+                                                    <div class="col-md-12">
+                                                        @Html.TextBoxFor(model => model.APATERNO_REPRESENTANTE, "", new { @class = "form-control", @maxlength = "50", @placeholder = "APE. PATERNO"})
+                                                    </div>
+                                                    
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6 col-xs-6">
+                                                <div class="form-group">
+                                                    <div class="col-md-12">
+                                                        @Html.TextBoxFor(model => model.AMATERNO_REPRESENTANTE, "", new { @class = "form-control", @maxlength = "50", @placeholder = "APE. MATERNO" })
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-12 col-xs-12" style="display:none;">
+                                                <div class="form-group">
+                                                    <div class="col-md-12">
+                                                        @Html.TextBoxFor(model => model.DIRECCION_REPRESENTANTE, "", new { @class = "form-control", @maxlength = "250", @placeholder = "NOMBRES", @disabled = "disabled" })
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label class="control-label col-md-4 col-xs-3">Fecha:</label>
+                                <div class="col-md-8 col-xs-9">
+                                    <p class="form-control-static">
+                                        @Variables.FechaHoy.ToString("dd/MM/yyyy")
+                                    </p>
+
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label class="control-label col-md-4 col-xs-3">Responsable:</label>
+                                <div class="col-md-8 col-xs-9">
+                                    <p class="form-control-static">
+                                        <strong>INSP.</strong> @ViewBag.NombreInspector
+                                    </p>
+
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="form-group ">
+                                <label class="control-label col-md-4 col-xs-3">Observación:</label>
+                                <div class="col-md-8 col-xs-9">
+                                    @Html.TextAreaFor(model => model.OBS_INFORME, new { @rows = "5", @class = "form-control", @maxlength = "450" })
+                                    <span id="lblchars"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label class="control-label col-md-4 col-xs-3 asterisco">Resultado:</label>
+                                <div class="col-md-8 col-xs-9">
+                                    @Html.CheckBoxFor(model => model.FLG_SATISFACTORIO)
+                                </div>
+                            </div>
+                        </div>
+                    </div>    
+                    
+                </fieldset>
+            </div>
+
+            <div class="col-sm-12 col-md-12">
+                <div id="divErrorEmite" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaErrorEmite"></ul>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+                <button type="submit" class="btn btn-primary"><span class="fa fa-check"></span> Guardar</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal"><span class="fa fa-remove"></span> Cancelar</button>
+        </div>
+        }
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+
+        $('#FLG_SATISFACTORIO').bootstrapToggle({
+            on: 'SATISFACTORIO',
+            off: 'INSATISFACTORIO'
+        });
+
+
+        var maxLength = 450;
+        $('#OBS_INFORME').keyup(function () {
+            var length = $(this).val().length;
+            var length = maxLength - length;
+            $('#lblchars').text(length + ' caracteres restantes');
+        });
+
+        $("#XTIPODOCUMENTO").change(function () {
+            if ($.trim($(this).val()).length > 0)
+            {
+                $("#NUMERO_DOCUMENTO").attr("disabled", false);
+                $("#NUMERO_DOCUMENTO").val('');
+                $("#NOMBRE_REPRESENTANTE").val('');
+                $("#APATERNO_REPRESENTANTE").val('');
+                $("#AMATERNO_REPRESENTANTE").val('');
+                $("#DIRECCION_REPRESENTANTE").val('');
+                EvaluaDocumentoPersonal();
+                EvaluTipoDocumento($(this).val());
+                $("#NUMERO_DOCUMENTO").focus();
+            }
+            else {
+                $("#NUMERO_DOCUMENTO").val('');
+                $("#NUMERO_DOCUMENTO").attr("disabled", true);
+            }
+            
+        });
+
+        $("#btnSearch").click(function () {
+            BuscarPN(this);
+        });
+
+        $("#btnRefreshDoc").click(function () {
+            $("#btnSearch").attr("disabled", false);
+            $("#NUMERO_DOCUMENTO").attr("readonly", false);
+            $("#NUMERO_DOCUMENTO").val('');
+            $("#NOMBRE_REPRESENTANTE").val('');
+            $("#APATERNO_REPRESENTANTE").val('');
+            $("#AMATERNO_REPRESENTANTE").val('');
+            $("#DIRECCION_REPRESENTANTE").val('');
+            if ($("#XTIPODOCUMENTO option:selected").text() == 'PASAPORTE')
+            {
+                $("#NOMBRE_REPRESENTANTE").attr("readonly", false);
+                $("#APATERNO_REPRESENTANTE").attr("readonly", false);
+                $("#AMATERNO_REPRESENTANTE").attr("readonly", false);
+            }
+            else {
+                $("#NOMBRE_REPRESENTANTE").attr("readonly", true);
+                $("#APATERNO_REPRESENTANTE").attr("readonly", true);
+                $("#AMATERNO_REPRESENTANTE").attr("readonly", true);
+            }
+            
+            $("#DIRECCION_REPRESENTANTE").attr("readonly", true);
+            $("#NUMERO_DOCUMENTO").focus();
+        });
+    });
+
+    $(function () {
+        $("#EMITE_INFORME").submit(function (e) {
+            var formData = new FormData(document.getElementById("EMITE_INFORME"));
+           
+            $("#tblLista").find("tr.trCalifica").each(function () {
+                var _data = $(this).attr("data-input");
+                var oItem = {
+                    XID_ITEM_LISTA_EVA_RPAS: _data,
+                    FLG_SI: $("input[id='" + "ChbxSi_" + _data + "']").prop('checked'),
+                    FLG_NO: $("input[id='" + "ChbxNo_" + _data + "']").prop('checked'),
+                    FLG_NA: $("input[id='" + "ChbxNa_" + _data + "']").prop('checked')
+                };
+
+                formData.append('str_Item', JSON.stringify(oItem));
+
+            });
+
+            formData.append('NUMERO_DOCUMENTO', $("#NUMERO_DOCUMENTO").val());
+            formData.append('APATERNO_REPRESENTANTE', $("#APATERNO_REPRESENTANTE").val());
+            formData.append('AMATERNO_REPRESENTANTE', $("#AMATERNO_REPRESENTANTE").val());
+            formData.append('DIRECCION_REPRESENTANTE', $("#DIRECCION_REPRESENTANTE").val());
+            formData.append('NOMBRE_REPRESENTANTE', $("#NOMBRE_REPRESENTANTE").val());
+
+            e.preventDefault();
+            $.ajax({
+                type: 'POST',
+                url: "/BandejaOnlineRPAS/GenerateCheckList",
+                data: formData,
+                dataType: "json",
+                contentType: false,
+                processData: false,
+                success: function (data) {
+                    console.log(data);
+                    if (!data.rpta) {
+                        errorAddJSToast(data.errores);
+                    } else {
+                        $("#contenedor").modal('hide');
+                        toastr.info("Ya puedes generar el oficio", "SII-DGAC");
+                        bootbox.alert({
+                            message: data.message,
+                            callback: function () {
+                                location.reload();
+                            }
+                        })
+                    }
+                }
+            });
+        });
+    });
+
+    function EvaluTipoDocumento(tipo_documento) {
+        $.ajax({
+            dataType: "json",
+            url: "/Escalafon/EvaluaTipoDoc",
+            data: {
+                XID_TIPO_DOCUMENTO: tipo_documento
+            },
+            beforeSend: function () {
+                bloquoteObject();
+            },
+            success: function (data) {
+                console.log(data);
+                /*PROPIEADES DEL INPUT*/
+                $("#NUMERO_DOCUMENTO").attr('maxlength', data.max_caracter);
+                $("#NUMERO_DOCUMENTO").attr('minlength', data.min_caracter);
+                $("#NUMERO_DOCUMENTO").attr('data-valid', data.data_valid);
+                desbloqObject();
+            }
+        });
+    }
+
+    function EvaluaDocumentoPersonal() {
+        var texto = $("#XTIPODOCUMENTO option:selected").text();
+        if (texto == 'PASAPORTE') {
+            $("#btnSearch").attr("disabled", true);
+            $("#btnSearch").hide();
+            $("#btnRefresh").attr("disabled", true);
+            $("#btnRefresh").hide();
+
+            $("#AMATERNO_REPRESENTANTE").attr("disabled", false);
+            $("#APATERNO_REPRESENTANTE").attr("disabled", false);
+            $("#NOMBRE_REPRESENTANTE").attr("disabled", false);
+
+            
+        }
+        else {
+            $("#btnSearch").attr("disabled", false);
+            $("#btnSearch").show();
+            $("#btnRefresh").attr("disabled", false);
+            $("#btnRefresh").show();
+
+            $("#AMATERNO_REPRESENTANTE").attr("disabled", true);
+            $("#APATERNO_REPRESENTANTE").attr("disabled", true);
+            $("#NOMBRE_REPRESENTANTE").attr("disabled", true);
+        }
+    }
+
+    function BuscarPN(btn) {
+        if (ValidaSearchDocumento()) {
+
+            var DNI = $.trim($("#NUMERO_DOCUMENTO").val());
+            if (DNI == "") {
+                toastr.warning('Numero de documento no valido', 'SII_DGAC');
+                $("#NUMERO_DOCUMENTO").focus();
+            } else {
+                $.ajax({
+                    dataType: "json",
+                    url: $(btn).attr("data-url"),
+                    data: {
+                        XID_TIPO_DOCUMENTO: $("#XTIPODOCUMENTO").val(),
+                        NUMERO_DOCUMENTO: DNI
+                    },
+                    beforeSend: function () {
+                        bloquoteObject();
+                    },
+                    success: function (data) {
+
+                        console.log(data);
+
+                        if (!data.rpta) {
+
+                            if (!data.flg_consulta) {
+                                errorAddJSToast(data.errores);
+                            }
+                            else {
+                                //ClearInput();
+
+                                errorAddJSToast(data.errores);
+
+                                $("#NUMERO_DOCUMENTO").attr("readonly", true);
+                                $("#APATERNO_REPRESENTANTE").attr("readonly", false);
+                                $("#AMATERNO_REPRESENTANTE").attr("readonly", false);
+                                $("#DIRECCION_REPRESENTANTE").attr("readonly", false);
+                                $("#NOMBRE_REPRESENTANTE").attr("readonly", false);
+                            }
+
+                            $("#btnSearch").attr("disabled", false);
+
+                        } else {
+                            var PERSONA_NATURAL = data.data;
+                            $("#APATERNO_REPRESENTANTE").val(PERSONA_NATURAL.APELLIDO_PATERNO);
+                            $("#AMATERNO_REPRESENTANTE").val(PERSONA_NATURAL.APELLIDO_MATERNO);
+                            $("#DIRECCION_REPRESENTANTE").val(PERSONA_NATURAL.DIRECCION);
+                            $("#NOMBRE_REPRESENTANTE").val(PERSONA_NATURAL.NOMBRE);
+                          
+                            $("#NUMERO_DOCUMENTO").attr("readonly", true);
+                            $("#APATERNO_REPRESENTANTE").attr("readonly", true);
+                            $("#AMATERNO_REPRESENTANTE").attr("readonly", true);
+                            $("#DIRECCION_REPRESENTANTE").attr("readonly", true);
+                            $("#NOMBRE_REPRESENTANTE").attr("readonly", true);
+
+
+                            $("#btnSearch").attr("disabled", true);
+                        }
+
+
+                        desbloqObject();
+                    }
+                });
+            }
+        }
+    }
+
+    function ValidaSearchDocumento() {
+        $(".valError").removeClass("valError");
+        var objData = [];
+        var flg = true;
+
+        if ($("#XTIPODOCUMENTO").val() == null || $("#XTIPODOCUMENTO").val() == "") {
+            flg = false;
+            $('#XTIPODOCUMENTO').addClass("valError");
+        }
+        if ($.trim($("#NUMERO_DOCUMENTO").val()) == "") {
+            flg = false;
+            $('#NUMERO_DOCUMENTO').addClass("valError");
+        }
+
+        if (!flg)
+            toastr.warning('Debe ingresar los datos solicitados', 'RPAS');
+        return flg;
+    }
+</script>

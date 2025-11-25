@@ -1,0 +1,575 @@
+﻿@using Entidades
+@model T_GENM_PV_EMISION_PERMIS_VUELO
+@{
+    ViewBag.Title = "Registro";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<script src="~/Content/Scripts/Base/PvEmisionPermisoAdmin/js_Registrar.js" type="text/javascript"></script>
+<style>
+    .pb-1 {
+        padding-bottom: 10px;
+    }
+
+    .fw-semibold {
+        font-weight: 600;
+    }
+
+    fieldset.dhhBorder {
+        margin-bottom: 2rem;
+    }
+
+    .dhhBorder .text-center {
+        text-align: center !important;
+    }
+
+    .has-error .k-dropdown-wrap, .has-error .k-multiselect-wrap, .has-error .k-picker-wrap {
+        border: 1px solid #a94442;
+    }
+
+    .text-normal {
+        text-transform: none !important;
+    }
+
+    .text-nowrap {
+        white-space: nowrap;
+    }
+
+    .div-error {
+        color: #a94442;
+    }
+
+    #tblEvaluacionClinica4 td {
+        text-align: center;
+        padding: 5px;
+        font-size: 14px;
+        position: relative;
+    }
+
+        #tblEvaluacionClinica4 td input {
+            width: 50px;
+        }
+</style>
+
+@using (Html.BeginForm("frmFicha"))
+{
+    @Html.HiddenFor(model => model.XID_PV_EMISION_PERMIS_VUELO)
+    <div class="panel panel-primary">
+        @if (string.IsNullOrEmpty(Model.XID_PV_EMISION_PERMIS_VUELO))
+        {
+            <div class="panel-heading text-center fw-semibold">
+                EMISION DE PERMISO DE VUELO
+            </div>
+        }
+        else
+        {
+            <div class="panel-heading text-center fw-semibold">
+                VISUALIZADOR DE PERMISO DE VUELO
+            </div>
+        }
+        <div class="panel-body">
+            <fieldset class="dhhBorder">
+                <legend class="dhhBorder fw-semibold"> <strong>Datos del permiso | Tipo:  @Html.RadioButtonFor(model => model.FLG_ACTUALIZACION, "0") Nuevo @Html.RadioButtonFor(model => model.FLG_ACTUALIZACION, "1") Actualización</strong></legend>
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.XID_PV_TIPO_AMBITO, new { @class = "asterisco" })
+                            @Html.DropDownListFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.XID_PV_TIPO_AMBITO, new SelectList(Model.O_GENM_PV_SOLICITUD_PERMISO.l_MAE_PV_TIPO_AMBITO, "XID_PV_TIPO_AMBITO", "DESCRIPCION"), "", new { @class = "form-control kDropDownList" })
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.XID_PV_PERMISO_AMBITO, new { @class = "asterisco" })
+                            @Html.TextBoxFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.XID_PV_PERMISO_AMBITO, new { @class = "form-control", @placeholder = "TIPO DE AUTORIZACIÓN", @autocomplete = "off" })
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.XID_PV_MOT_VUE_X_PER_AMB, new { @class = "asterisco" })
+                            @Html.TextBoxFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.XID_PV_MOT_VUE_X_PER_AMB, new { @class = "form-control", @placeholder = "MOTIVO DE VUELO", @autocomplete = "off" })
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.TIPO_CODIGO, new { @class = "asterisco" })
+                            @Html.DropDownListFor(model => model.TIPO_CODIGO, new SelectList(new List<SelectListItem> { new SelectListItem { Value = "PVN", Text = "PVN" }, new SelectListItem { Value = "PVI", Text = "PVI" }, new SelectListItem { Value = "PVO", Text = "PVO" } }, "Value", "Text"), "", new { @class = "form-control kDropDownList" })
+                        </div>
+                    </div>
+                    <div class="col-md-4" id="campoNumeracion">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.NUMERACION, new { @class = "asterisco" })
+                            @Html.TextBoxFor(model => model.NUMERACION, new { @class = "form-control", @placeholder = "NUMERACION DEL PERMISO", @autocomplete = "off", maxlength = 4 })
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.XID_ANO, new { @class = "asterisco" })
+                            <div class="input-group col-md-12">
+                                @Html.DropDownListFor(model => model.XID_ANO, new SelectList(Model.L_MAE_ANO, "XANO", "DESCRIPCION"), "", new { @class = "form-control kDropDownList" })
+                                <div class="input-group-btn" id="seccionBusquedaPermiso">
+                                    <button type="button" class="btn btn-primary" id="btnBuscarPermiso" data-toggle="tooltip" data-placement="bottom" title="Buscar Permiso">
+                                        <i class="fa fa-search"></i> <span class="hidden-md hidden-lg">Buscar Permiso</span>
+                                    </button>
+                                    <button type="button" class="btn btn-secondary" id="btnLimpiarPermiso" data-toggle="tooltip" data-placement="bottom" title="Limpiar Permiso">
+                                        <i class="fa fa-refresh"></i> <span class="hidden-md hidden-lg">Limpiar Formulario</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div id="divErrPermiso" class="text-nowrap fw-semibold" style="display: none"></div>
+                    </div>
+                </div>
+            </fieldset>
+            <fieldset class="dhhBorder">
+                <legend class="dhhBorder fw-semibold">Datos del Operador</legend>
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_DATOS_OPERADOR.XID_PV_USUARIO_PREVALID, new { @class = "asterisco" })
+                            @Html.DropDownListFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_DATOS_OPERADOR.XID_PV_USUARIO_PREVALID, new SelectList(Model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_DATOS_OPERADOR.L_GENM_PV_USUARIO_PREVALID, "XUSUARIO", "LOGIN"), "", new { @class = "form-control kDropDownList" })
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_DATOS_OPERADOR.NOMBRE_RAZON_SOCIAL, new { @class = "asterisco" })
+                            @Html.TextBoxFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_DATOS_OPERADOR.NOMBRE_RAZON_SOCIAL, new { @class = "form-control", @placeholder = "NOMBRE / RAZÓN SOCIAL", @autocomplete = "off", maxlength = 250 })
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_DATOS_OPERADOR.XID_PAIS, new { @class = "asterisco" })
+                            @Html.DropDownListFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_DATOS_OPERADOR.XID_PAIS, new SelectList(Model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_DATOS_OPERADOR.L_GENM_PAIS, "XPAIS", "DESCRIPCION"), "", new { @class = "form-control kDropDownList" })
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_DATOS_OPERADOR.DOMICILIO, new { @class = "asterisco" })
+                            @Html.TextBoxFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_DATOS_OPERADOR.DOMICILIO, new { @class = "form-control", @placeholder = "DOMICILIO LEGAL", @autocomplete = "off", maxlength = 250 })
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_DATOS_OPERADOR.TELEFONO, new { @class = "asterisco" })
+                            @Html.TextBoxFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_DATOS_OPERADOR.TELEFONO, new { @class = "form-control", @placeholder = "TELÉFONO", @autocomplete = "off", maxlength = 250 })
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_DATOS_OPERADOR.EMAIL, new { @class = "asterisco" })
+                            @Html.TextBoxFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_DATOS_OPERADOR.EMAIL, new { @class = "form-control", @placeholder = "EMAIL", @autocomplete = "off", maxlength = 250 })
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+            <fieldset class="dhhBorder">
+                <legend class="dhhBorder fw-semibold">Datos del Solicitante</legend>
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_DATOS_SOLICITANTE.NOMBRE_RAZON_SOCIAL, new { @class = "asterisco" })
+                            @Html.TextBoxFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_DATOS_SOLICITANTE.NOMBRE_RAZON_SOCIAL, new { @class = "form-control", @placeholder = "NOMBRE / RAZÓN SOCIAL", @autocomplete = "off", maxlength = 250 })
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_DATOS_SOLICITANTE.FBO)
+                            @Html.TextBoxFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_DATOS_SOLICITANTE.FBO, new { @class = "form-control", @placeholder = "FBO (SI APLICA)", @autocomplete = "off", maxlength = 250 })
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_DATOS_SOLICITANTE.CARGO, new { @class = "asterisco" })
+                            @Html.TextBoxFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_DATOS_SOLICITANTE.CARGO, new { @class = "form-control", @placeholder = "CARGO", @autocomplete = "off", maxlength = 250 })
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_DATOS_SOLICITANTE.TELEFONO, new { @class = "asterisco" })
+                            @Html.TextBoxFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_DATOS_SOLICITANTE.TELEFONO, new { @class = "form-control", @placeholder = "TELÉFONO", @autocomplete = "off", maxlength = 250 })
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_DATOS_SOLICITANTE.EMAIL, new { @class = "asterisco" })
+                            @Html.TextBoxFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_DATOS_SOLICITANTE.EMAIL, new { @class = "form-control", @placeholder = "EMAIL", @autocomplete = "off", maxlength = 250 })
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+            <fieldset class="dhhBorder">
+                <legend class="dhhBorder fw-semibold">Facturar A</legend>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_DATOS_FACTURACION.NOMBRE_RAZON_SOCIAL, new { @class = "asterisco" })
+                            @Html.TextBoxFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_DATOS_FACTURACION.NOMBRE_RAZON_SOCIAL, new { @class = "form-control", @placeholder = "NOMBRE / RAZÓN SOCIAL", @autocomplete = "off", maxlength = 250 })
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_DATOS_FACTURACION.DOMICILIO, new { @class = "asterisco" })
+                            @Html.TextBoxFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_DATOS_FACTURACION.DOMICILIO, new { @class = "form-control", @placeholder = "DOMICILIO LEGAL", @autocomplete = "off", maxlength = 250 })
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_DATOS_FACTURACION.TELEFONO, new { @class = "asterisco" })
+                            @Html.TextBoxFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_DATOS_FACTURACION.TELEFONO, new { @class = "form-control", @placeholder = "TELÉFONO", @autocomplete = "off", maxlength = 250 })
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_DATOS_FACTURACION.EMAIL, new { @class = "asterisco" })
+                            @Html.TextBoxFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_DATOS_FACTURACION.EMAIL, new { @class = "form-control", @placeholder = "EMAIL", @autocomplete = "off", maxlength = 250 })
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+            <fieldset class="dhhBorder">
+                <legend class="dhhBorder fw-semibold">Información del Vuelo</legend>
+                <div class="row" id="seccionOrigenDestino">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_INFORMACION_VUELO.ORIGEN)
+                            @Html.TextBoxFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_INFORMACION_VUELO.ORIGEN, new { @class = "form-control", @placeholder = "ORIGEN", @autocomplete = "off", maxlength = 2900 })
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_INFORMACION_VUELO.DESTINO)
+                            <div class="input-group">
+                                @Html.TextBoxFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_INFORMACION_VUELO.DESTINO, new { @class = "form-control", @placeholder = "DESTINO", @autocomplete = "off", maxlength = 2900 })
+                                <div class="input-group-btn">
+                                    <button type="button" class="btn btn-primary" id="btnEditInformacionVueloOrigenDestino" style="display: none" data-toggle="tooltip" data-placement="bottom" title="Editar Ruta">
+                                        <i class="fa fa-pencil"></i> <span class="hidden-md hidden-lg">Editar Ruta</span>
+                                    </button>
+                                    <button type="button" class="btn btn-primary" id="btnAddInformacionVueloOrigenDestino" data-toggle="tooltip" data-placement="bottom" title="Agregar Ruta">
+                                        <i class="fa fa-plus"></i> <span class="hidden-md hidden-lg">Agregar Aeronave</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row" id="seccionRutaPlanificada">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_INFORMACION_VUELO.RUTA_PLANIFICADA)
+                            <div class="input-group">
+                                @Html.TextBoxFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_INFORMACION_VUELO.RUTA_PLANIFICADA, new { @class = "form-control", @placeholder = "RUTA PLANIFICADA", @autocomplete = "off", maxlength = 2900 })
+                                <div class="input-group-btn">
+                                    <button type="button" class="btn btn-primary" id="btnEditInformacionVueloRutaPlanificada" style="display: none" data-toggle="tooltip" data-placement="bottom" title="Editar Ruta">
+                                        <i class="fa fa-pencil"></i> <span class="hidden-md hidden-lg">Editar Ruta</span>
+                                    </button>
+                                    <button type="button" class="btn btn-primary" id="btnAddInformacionVueloRutaPlanificada" data-toggle="tooltip" data-placement="bottom" title="Agregar Ruta">
+                                        <i class="fa fa-plus"></i> <span class="hidden-md hidden-lg">Agregar Ruta</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_INFORMACION_VUELO.FECHA_ENTRADA)
+                            @Html.TextBoxFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_INFORMACION_VUELO.FECHA_ENTRADA, new { @class = "form-control kDatePicker", @placeholder = "FECHA DE ENTRADA", @autocomplete = "off" })
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_INFORMACION_VUELO.FECHA_SALIDA)
+                            @Html.TextBoxFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_INFORMACION_VUELO.FECHA_SALIDA, new { @class = "form-control kDatePicker", @placeholder = "FECHA DE SALIDA", @autocomplete = "off" })
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div id="divErrInformacionVuelo" class="text-nowrap fw-semibold" style="display: none"></div>
+                    </div>
+                </div>
+                <div class="mobile L_GEND_PV_INFORMACION_VUELO">
+                    <table id="gridInformacionVuelo">
+                        <thead>
+                            <tr>
+                                <th data-field="ORIGEN">ORIGEN</th>
+                                <th data-field="DESTINO">DESTINO</th>
+                                <th data-field="RUTA_PLANIFICADA">RUTA PLANIFICADA</th>
+                                <th data-field="FECHA_ENTRADA">FECHA DE ENTRADA</th>
+                                <th data-field="FECHA_SALIDA">FECHA DE SALIDA</th>
+                                <th data-field=""></th>
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
+            </fieldset>
+            <fieldset class="dhhBorder">
+                <legend class="dhhBorder fw-semibold">Datos de la Aeronave</legend>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="row">
+                            <div class="col-md-4 hidden">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_AERONAVE.XID_PV_PREVALIDAR_AERONAVE, new { @class = "text-nowrap" })
+                                    @Html.TextBoxFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_AERONAVE.XID_PV_PREVALIDAR_AERONAVE, new { @class = "form-control", placeholder = "", @disabled = true })
+                                </div>
+                            </div>
+                            <div class="col-md-4 hidden">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_AERONAVE.XID_AERONAVE_PA, new { @class = "text-nowrap" })
+                                    @Html.TextBoxFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_AERONAVE.XID_AERONAVE_PA, new { @class = "form-control", placeholder = "", @disabled = true })
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_AERONAVE.MATRICULA)
+                                    <div class="input-group">
+                                        @Html.TextBoxFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_AERONAVE.MATRICULA, new { @class = "form-control", placeholder = "AA-0000" })
+                                        <div class="input-group-btn">
+                                            <button type="button" class="btn btn-primary" id="btnEditMatricula" style="display: none" data-toggle="tooltip" data-placement="bottom" title="Editar Matrícula">
+                                                <i class="fa fa-pencil"></i> <span class="hidden-md hidden-lg">Editar Matrícula</span>
+                                            </button>
+                                            <button type="button" class="btn btn-primary" id="btnSelMatricula" data-toggle="tooltip" data-placement="bottom" title="Buscar Matrícula">
+                                                <i class="fa fa-search"></i> <span class="hidden-md hidden-lg">Buscar Matrícula</span>
+                                            </button>
+                                            <button type="button" class="btn btn-primary" id="btnAddMatricula" data-toggle="tooltip" data-placement="bottom" title="Agregar Matrícula" disabled>
+                                                <i class="fa fa-plus"></i> <span class="hidden-md hidden-lg">Agregar Aeronave</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_AERONAVE.XID_FABRICANTE_PA)
+                                    @Html.DropDownListFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_AERONAVE.XID_FABRICANTE_PA, new SelectList(Model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_AERONAVE.L_GENM_FABRICANTE_PA, "XFABRICANTEPA", "DESCRIPCION"), "", new { @class = "form-control kendoComboBox" })
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_AERONAVE.XID_MODELO_TIPO_AERONAVE_PA)
+                                    @Html.DropDownListFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_AERONAVE.XID_MODELO_TIPO_AERONAVE_PA, new SelectList(Model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_AERONAVE.L_MAE_MODELO_TIPO_AERONAVE_PA, "XMODELOTIPOAERONAVEPA", "DESCRIPCION"), "", new { @class = "form-control kDropDownList" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_AERONAVE.PESO_BASICO_VACIO, new { @class = "text-nowrap" })
+                                    @Html.TextBoxFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_AERONAVE.PESO_BASICO_VACIO, new { @class = "form-control", placeholder = "PESO BASICO VACIO", @disabled = true })
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_AERONAVE.CALLSIGN, new { @class = "text-nowrap" })
+                                    @Html.TextBoxFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_AERONAVE.CALLSIGN, new { @class = "form-control", placeholder = "CALLSIGN", @disabled = true })
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_AERONAVE.NUMERO_VUELO, new { @class = "text-nowrap" })
+                                    @Html.TextBoxFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_AERONAVE.NUMERO_VUELO, new { @class = "form-control", placeholder = "NUMERO DE VUELO", @disabled = true })
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_AERONAVE.FECHA_VENCIMIENTO)
+                                    @Html.TextBoxFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_AERONAVE.FECHA_VENCIMIENTO, new { @class = "form-control kDatePicker", @placeholder = "VIGENCIA HASTA", @autocomplete = "off", @disabled = true })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div id="divErrMatricula" class="text-nowrap fw-semibold" style="display: none"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mobile L_GEND_PV_AERONAVE">
+                    <table id="gridAeronave">
+                        <thead>
+                            <tr>
+                                <th data-field="XID_PV_PREVALIDAR_AERONAVE">XID_PV_PREVALIDAR_AERONAVE</th>
+                                <th data-field="XID_AERONAVE_PA">XID_AERONAVE_PA</th>
+                                <th data-field="XID_FABRICANTE_PA">XID_FABRICANTE_PA</th>
+                                <th data-field="FABRICANTE">FABRICANTE</th>
+                                <th data-field="XID_MODELO_TIPO_AERONAVE_PA">XID_MODELO_TIPO_AERONAVE_PA</th>
+                                <th data-field="TIPO_AERONAVE">TIPO DE AERONAVE</th>
+                                <th data-field="MATRICULA">MATRICULA</th>
+                                <th data-field="PESO_BASICO_VACIO">PESO BASICO VACIO</th>
+                                <th data-field="CALLSIGN">CALLSIGN</th>
+                                <th data-field="NUMERO_VUELO">NUMERO DE VUELO</th>
+                                <th data-field="FECHA_VENCIMIENTO">VIGENCIA HASTA</th>
+                                <th data-field=""></th>
+                            </tr>
+                        </thead>
+                    </table>
+            </fieldset>
+            <fieldset class="dhhBorder" id="seccionTripulacion">
+                <legend class="dhhBorder fw-semibold">
+                    @*<strong>
+                            Datos de la Tripulación | Tipo de búsqueda:
+                            @Html.RadioButton("tipoBusqueda", "0") Por Número de Licencia
+                            @Html.RadioButton("tipoBusqueda", "1") Por Nombre
+                        </strong>*@
+                    <strong>Datos de la Tripulación </strong>
+                </legend>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="row">
+                            <div class="col-md-4 hidden">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_TRIPULANTE.XID_PV_PREVALIDAR_TRIPU, new { @class = "text-nowrap" })
+                                    @Html.TextBoxFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_TRIPULANTE.XID_PV_PREVALIDAR_TRIPU, new { @class = "form-control", placeholder = "", @disabled = true })
+                                </div>
+                            </div>
+                            <div class="col-md-4 hidden">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_TRIPULANTE.XID_LICENCIA, new { @class = "text-nowrap" })
+                                    @Html.TextBoxFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_TRIPULANTE.XID_LICENCIA, new { @class = "form-control", placeholder = "", @disabled = true })
+                                </div>
+                            </div>
+                            <div class="col-md-4 hidden">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_TRIPULANTE.XID_PERSONAL_AERONAUTICO, new { @class = "text-nowrap" })
+                                    @Html.TextBoxFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_TRIPULANTE.XID_PERSONAL_AERONAUTICO, new { @class = "form-control", placeholder = "", @disabled = true })
+                                </div>
+                            </div>
+                            <div class="col-md-4 hidden">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_TRIPULANTE.XID_PERSONA_NATURAL, new { @class = "text-nowrap" })
+                                    @Html.TextBoxFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_TRIPULANTE.XID_PERSONA_NATURAL, new { @class = "form-control", placeholder = "", @disabled = true })
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_TRIPULANTE.XID_PAIS_EMISION)
+                                    @Html.DropDownListFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_TRIPULANTE.XID_PAIS_EMISION, new SelectList(Model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_TRIPULANTE.L_GENM_PAIS_EMISION, "XPAIS", "DESCRIPCION"), "", new { @class = "form-control kDropDownList" })
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_TRIPULANTE.XID_TIPO_LICENCIA)
+                                    @Html.DropDownListFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_TRIPULANTE.XID_TIPO_LICENCIA, new SelectList(Model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_TRIPULANTE.L_MAE_TIPO_LICENCIA, "XID_TIPO_LICENCIA", "DESCRIPCION_ESPANOL"), "", new { @class = "form-control kDropDownList" })
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_TRIPULANTE.NUMERO_LICENCIA)
+                                    <div class="input-group">
+                                        @Html.TextBoxFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_TRIPULANTE.NUMERO_LICENCIA, new { @class = "form-control", placeholder = "NUMERO DE LICENCIA" })
+                                        <div class="input-group-btn">
+                                            <button type="button" class="btn btn-primary" id="btnEditTripulanteLicencia" style="display: none" data-toggle="tooltip" data-placement="bottom" title="Editar Tripulante">
+                                                <i class="fa fa-pencil"></i> <span class="hidden-md hidden-lg">Editar Matrícula</span>
+                                            </button>
+                                            <button type="button" class="btn btn-primary" id="btnSelTripulanteLicencia" data-toggle="tooltip" data-placement="bottom" title="Buscar Tripulante">
+                                                <i class="fa fa-search"></i> <span class="hidden-md hidden-lg">Buscar Matrícula</span>
+                                            </button>
+                                            <button type="button" class="btn btn-primary" id="btnAddTripulanteLicencia" data-toggle="tooltip" data-placement="bottom" title="Agregar Tripulante" disabled>
+                                                <i class="fa fa-plus"></i> <span class="hidden-md hidden-lg">Agregar Aeronave</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_TRIPULANTE.NOMBRE, new { @class = "text-nowrap" })
+                                    @*<div class="input-group">*@
+                                    @Html.TextBoxFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_TRIPULANTE.NOMBRE, new { @class = "form-control", placeholder = "NOMBRE", @disabled = true })
+                                    @*<div class="input-group-btn">
+                        <button type="button" class="btn btn-primary" id="btnEditTripulanteNombre" style="display: none" data-toggle="tooltip" data-placement="bottom" title="Editar Tripulante">
+                            <i class="fa fa-pencil"></i> <span class="hidden-sm hidden-md hidden-lg">Editar Matrícula</span>
+                        </button>
+                        <button type="button" class="btn btn-primary" id="btnSelTripulanteNombre" data-toggle="tooltip" data-placement="bottom" title="Buscar Tripulante">
+                            <i class="fa fa-search"></i> <span class="hidden-sm hidden-md hidden-lg">Buscar Matrícula</span>
+                        </button>
+                        <button type="button" class="btn btn-primary" id="btnAddTripulanteNombre" data-toggle="tooltip" data-placement="bottom" title="Agregar Tripulante" disabled>
+                            <i class="fa fa-plus"></i> <span class="hidden-sm hidden-md hidden-lg">Agregar Aeronave</span>
+                        </button>
+                    </div>
+                </div>*@
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_TRIPULANTE.APELLIDO_PATERNO, new { @class = "text-nowrap" })
+                                    @Html.TextBoxFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_TRIPULANTE.APELLIDO_PATERNO, new { @class = "form-control", placeholder = "APELLIDO PATERNO", @disabled = true })
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_TRIPULANTE.APELLIDO_MATERNO, new { @class = "text-nowrap" })
+                                    @Html.TextBoxFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_TRIPULANTE.APELLIDO_MATERNO, new { @class = "form-control", placeholder = "APELLIDO MATERNO", @disabled = true })
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_TRIPULANTE.FECHA_VENCIMIENTO)
+                                    @Html.TextBoxFor(model => model.O_GENM_PV_SOLICITUD_PERMISO.O_GEND_PV_TRIPULANTE.FECHA_VENCIMIENTO, new { @class = "form-control kDatePicker", @placeholder = "VIGENCIA HASTA", @autocomplete = "off", @disabled = true })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div id="divErrTripulante" class="text-nowrap fw-semibold" style="display: none"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mobile L_GEND_PV_TRIPULANTE">
+                    <table id="gridTripulante">
+                        <thead>
+                            <tr>
+                                <th data-field="XID_PV_PREVALIDAR_TRIPU">XID_PV_PREVALIDAR_TRIPU</th>
+                                <th data-field="XID_LICENCIA">XID_LICENCIA</th>
+                                <th data-field="XID_PERSONAL_AERONAUTICO">XID_PERSONAL_AERONAUTICO</th>
+                                <th data-field="XID_PERSONA_NATURAL">XID_PERSONA_NATURAL</th>
+                                <th data-field="XID_PAIS_EMISION">XID_PAIS_EMISION</th>
+                                <th data-field="PAIS_EMISION">PAIS DE EMISION</th>
+                                <th data-field="XID_TIPO_LICENCIA">XID_TIPO_LICENCIA</th>
+                                <th data-field="TIPO_LICENCIA">TIPO DE LICENCIA</th>
+                                <th data-field="NUMERO_LICENCIA">NUMERO DE LICENCIA</th>
+                                <th data-field="NOMBRE">NOMBRE</th>
+                                <th data-field="APELLIDO_PATERNO">APELLIDO PATERNO</th>
+                                <th data-field="APELLIDO_MATERNO">APELLIDO MATERNO</th>
+                                <th data-field="FECHA_VENCIMIENTO">VIGENCIA HASTA</th>
+                                <th data-field=""></th>
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
+            </fieldset>
+            <div id="divErrorFicha" class="alert alert-warning" style="display: none">
+                <strong>No se puede grabar</strong>
+                <ul id="ulErrorFicha"></ul>
+            </div>
+        </div>
+        <div class="panel-footer">
+            <div class="row">
+                <div class="col-sm-6" align="left">
+                    <button type="button" class="btn btn-default" id="btnBack"><i class="fa fa-arrow-left"></i> <span class="hidden-xs">Regresar</span></button>
+                </div>
+                @if (string.IsNullOrEmpty(Model.XID_PV_EMISION_PERMIS_VUELO))
+                {
+                    <div class="col-sm-6" align="right">
+                        <button type="button" class="btn btn-primary" id="SaveRegistro"><i class="glyphicon glyphicon-floppy-save"></i><span class="hidden-xs">Guardar</span></button>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+}

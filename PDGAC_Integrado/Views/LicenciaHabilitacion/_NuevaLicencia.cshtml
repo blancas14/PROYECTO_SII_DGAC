@@ -1,0 +1,128 @@
+﻿@using Entidades;
+@model Entidades.T_GENM_LICENCIA
+<script src="~/Content/Scripts/Base/LicenciaHabilitacion/js_NuevaLicencia.js?v=3"></script>
+
+@Html.HiddenFor(model => model.XID_LICENCIA)
+@Html.HiddenFor(model => model.XID_PERSONAL_AERONAUTICO)
+
+
+<div class="modal-dialog">
+    <div class="modal-content">
+        <div class="modal-header modal-header-primary">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title">Nueva Licencia</h4>
+        </div>
+        <div class="modal-body">
+            <form class="form-horizontal">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder">Datos Generales</legend>
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.ID_TIPO_LICENCIA, new { @class = "col-md-4 control-label asterisco" })
+                        <div class="col-md-8">
+                            @Html.DropDownList("XID_TIPO_LICENCIA", new SelectList(ViewBag.listaTipoLicencia, "XID_TIPO_LICENCIA", "DESCRIPCION_ESPANOL"), new { @class = "form-control", @data_width = "100%", @multiple = "multiple" })
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.FLG_CONVALIDACION_LICENCIA, new { @class = "col-md-4 control-label" })
+                        <div class="col-md-1">
+                            @Html.CheckBoxFor(model => model.FLG_CONVALIDACION_LICENCIA)
+                        </div>
+                        @Html.LabelFor(model => model.FLG_AUTORIZACION, new { @class = "col-md-4 control-label" })
+                        <div class="col-md-1">
+                            @Html.CheckBoxFor(model => model.FLG_AUTORIZACION)
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.NRO_LICENCIA, new { @class = "col-md-4 control-label  asterisco" })
+                        <div class="col-md-8">
+                            <div class="input-group">
+                                @Html.TextBoxFor(model => model.NRO_LICENCIA, new { @class = "form-control", @maxlength = "100", @minlength = "3" })
+                                <div class="input-group-btn">
+                                    <button class="btn btn-primary" type="button" title="Generar Código" onclick="generateNroLicencia()"><i class="fa fa-refresh"></i></button>
+                                </div>
+                            </div>
+                            <div class="text-danger" id="divErrorNroLicencia" style="display: none;"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.FECHA_EXPEDICION, new { @class = "col-md-4 control-label asterisco" })
+                        <div class="col-md-8">
+                            @Html.TextBoxFor(model => model.FECHA_EXPEDICION, new { @class = "form-control"})
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.OBSERVACION, new { @class = "col-md-4 control-label" })
+                        <div class="col-md-8">
+                            @Html.TextAreaFor(model => model.OBSERVACION, new { @class = "form-control" })
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.ID_TIPO_RESTRICCION, new { @class = "col-md-4 control-label asterisco" })
+                        <div class="col-md-8">
+                            @Html.DropDownList("XID_TIPO_RESTRICCION", new SelectList(ViewBag.listaTipoRestriccion, "XID_TIPO_RESTRICCION", "DESCRIPCION_ESPANOL"), new { @class = "form-control", @data_width = "100%", @multiple = "multiple" })
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.ID_ESTADO_CARD, new { @class = "col-md-4 control-label asterisco" })
+                        <div class="col-md-8">
+                            @Html.DropDownList("XID_ESTADO_CARD", new SelectList(ViewBag.listaEstadoCard, "XID_ESTADO_CARD", "DESCRIPCION"), new { @class = "form-control", @data_width = "100%", @multiple = "multiple" })
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.ID_PERSONA_JURIDICA, new { @class = "col-md-4 control-label" })
+                        <div class="col-md-8">
+                            @Html.DropDownList("XID_PERSONA_JURIDICA", new SelectList(ViewBag.listaEmpresa, "XPERSONAJURIDICA", "RAZON_SOCIAL"), new { @class = "form-control", @data_width = "100%", @multiple = "multiple" })
+                        </div>
+                    </div>
+                </fieldset>
+
+                <div class="form-horizontal hidden" id="convalidacion">
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder">Convalidación de Licencia</legend>
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.NRO_LICENCIA_EXTRANJERA, new { @class = "col-md-4 control-label  asterisco" })
+                            <div class="col-md-8">
+                                @Html.TextBoxFor(model => model.NRO_LICENCIA_EXTRANJERA, new { @class = "form-control", @maxlength = "100", @minlength = "3", data_valid = "num_car" })
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.ID_ACC_EXTRANJERA, new { @class = "col-md-4 control-label asterisco" })
+                            <div class="col-md-8">
+                                @Html.DropDownList("XID_ACC_EXTRANJERA", new SelectList(ViewBag.listaAccExtranjera, "XID_ACC_EXTRANJERA", "DESCRIPCION"), new { @class = "form-control", @data_width = "100%", @multiple = "multiple" })
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </form>
+            <div class="col-sm-12 col-md-12">
+                <div id="divErrorLicencia" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaErrorLicencia"></ul>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button type="button" id="btnRegistrarLicencia" class="btn btn-primary btn-md">Aceptar</button>
+                <button type="button" class="btn btn-default btn-md" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@*<script type="text/javascript">
+    $(function () {
+        $(".comboBox").css("width", "100%").kendoComboBox();
+
+        $(".datepicker").css("width", "100%").kendoDatePicker();
+
+        
+    });
+</script>*@

@@ -1,0 +1,592 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades
+@model T_GEND_ACTIVIDAD_DS
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header modal-header-primary" style="cursor: pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="labelOrdenInspeccion">Registro - Orden Inspección</h4>
+        </div>
+
+        <div class="modal-body">
+            @using (Html.BeginForm("formOrdenInspeccion"))
+            {
+                <div class="form-horizontal">
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder">Datos Generales</legend>
+
+                        <input type="hidden" name="ID_ACTIVIDAD_DS" value="@Model.ID_ACTIVIDAD_DS">
+                        <input type="hidden" name="XID_PLAN_VIGILANCIA_DS" value="@Model.XID_PLAN_VIGILANCIA_DS">
+                        <input type="hidden" name="XID_DIRECCION_COORDINACION" value="@Model.XID_DIRECCION_COORDINACION">
+                        <input type="hidden" name="ID_MES" value="@Model.ID_MES">
+                        <input type="hidden" name="XID_ANO" value="@Model.XID_ANO">
+                        <input type="hidden" name="ID_TIPO_ACTIVIDAD_DS" value="@Model.ID_TIPO_ACTIVIDAD_DS" />
+                        <input type="hidden" name="DESC_ANO" value="@Model.DESC_ANO">
+                        @*<input type="hidden" name="XID_PERSONA_JURIDICA" value="@Model.XID_PERSONA_JURIDICA">*@
+                        <input type="hidden" name="XID_GIROS" value="@Model.XID_GIROS">
+                        <input type="hidden" name="XID_HABILITACIONES" value="@Model.XID_HABILITACIONES">
+                        <input type="hidden" name="XID_AERODROMO" value="@Model.XID_AERODROMO">
+                        <input type="hidden" name="XID_HELIPUERTO" value="@Model.XID_HELIPUERTO">
+                        <input type="hidden" name="ID_INSPECTOR" value="@Model.ID_INSPECTOR" />
+                        <input type="hidden" name="ID_INSPECTOR_VALIDO" id="ID_INSPECTORES_VALIDO" value="@Model.ID_INSPECTOR" />
+                        <input type="hidden" name="FLG_RESULT_INSPECCION_BASE" id="FLG_RESULT_INSPECCION_BASE" value="false" />
+
+                        <div class="row col-md-12">
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.XID_PERSONA_JURIDICA_AERO, new { @class = "control-label col-md-4 asterisco" })
+                                <div class="col-md-8">
+                                    <select name="XID_PERSONA_JURIDICA_AERO" id="personaJuridicaOrdenInspeccion" class="form-control XID_PERSONA_JURIDICA_AERO">
+                                        <!--<option value="">[SELECCIONE]</option>-->
+                                        @foreach (var item in Model.T_GENM_PERSONA_JURIDICAS)
+                                        {
+                                            <option value="@item.XPERSONAJURIDICA">@item.RAZON_SOCIAL</option>
+                                        }
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.XID_GIRO, new { @class = "control-label col-md-4 asterisco" })
+                                <div class="col-md-8">
+                                    <select name="XID_GIRO" id="giroOrdenInspeccion" class="form-control XID_GIRO">
+                                        <!--<option value="">[SELECCIONE]</option>-->
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.ID_TIPO_INSPECCION, new { @class = "control-label col-md-4 asterisco" })
+                                <div class="col-md-8">
+                                    <select name="ID_TIPO_INSPECCION" id="inspeccionProgramadaOrdenInspeccion" class="form-control ID_TIPO_INSPECCION">
+                                        <option value="">[SELECCIONE]</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group" id="DIV_INSPECTOR_OTRO" style="display:none;">
+                                <label class="control-label col-md-4 asterisco" for="InspectorRes">Inspector Resp.:</label>
+                                <div class="col-md-8">
+                                    <select name="ID_INSPECTOR_OTRO" id="ID_INSPECTOR_OTRO" class="form-control">
+                                        <option value="">[SELECCIONE]</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group" id="divInspectorOtros" style="display:none;">
+                                <label class="control-label col-md-4" id="LABEL_INSPECTOR_OTRO"></label>
+                                <div class="col-md-8">
+                                    @Html.ListBoxFor(model => model.XID_INSPECTOR_OTRO, new MultiSelectList(Model.T_GENM_INSPECTORES, "ID_INSPECTOR", "XNOMBRECOMPLETO"), new { @class = "form-control XID_INSPECTOR_OTRO", @style = "width:100%" })
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.ID_TIPO_LUGAR_DS, new { @class = "control-label col-md-4 asterisco" })
+                                <div class="col-md-8">
+                                    <select name="ID_TIPO_LUGAR_DS" id="tipoLugarOrdenInspeccion" class="form-control ID_TIPO_LUGAR_DS">
+                                        <option value="">[SELECCIONE]</option>
+                                        @foreach (var item in @Model.T_MAE_TIPO_LUGAR_DS)
+                                        {
+                                            <option value="@item.ID_TIPO_LUGAR_DS">@item.DESCRIPCION</option>
+                                        }
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group optOrdenInspeccion" id="optAerodromoOrdenInspeccion" style="display: none">
+                                @Html.LabelFor(model => model.ID_AERODROMO, new { @class = "control-label col-md-4 asterisco" })
+                                <div class="col-md-8">
+                                    <select name="ID_AERODROMO" id="aerodromoOrdenInspeccion" class="form-control ID_AERODROMO">
+                                        <option value="0">[SELECCIONE]</option>
+                                        @foreach (var item in @Model.T_MAE_AERODROMO)
+                                        {
+                                            <option value="@item.ID_AERODROMO">@item.DESCRIPCION</option>
+                                        }
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group optOrdenInspeccion" id="optHelipuertoOrdenInspeccion" style="display: none">
+                                @Html.LabelFor(model => model.ID_HELIPUERTO, new { @class = "control-label col-md-4 asterisco" })
+                                <div class="col-md-8">
+                                    <select name="ID_HELIPUERTO" id="helipuertoOrdenInspeccion" class="form-control ID_HELIPUERTO">
+                                        <option value="0">[SELECCIONE]</option>
+                                        @foreach (var item in @Model.T_GENM_HELIPUERTO)
+                                        {
+                                            <option value="@item.ID_HELIPUERTO">@item.DESCRIPCION</option>
+                                        }
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="optOrdenInspeccion" id="optUbigeoNacionalOrdenInspeccion" style="display: none">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.XDEPARTAMENTO, new { @class = "control-label col-md-4 asterisco" })
+                                    <div class="col-md-8">
+                                        <select name="XDEPARTAMENTO" id="departamentoOrdenInspeccion" class="form-control XDEPARTAMENTO">
+                                            <option value="">[SELECCIONE]</option>
+                                            @foreach (var item in @Model.T_GENM_DEPARTAMENTO)
+                                            {
+                                                <option value="@item.XDEPARTAMENTO">@item.DESCRIPCION</option>
+                                            }
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.XPROVINCIA, new { @class = "control-label col-md-4 asterisco" })
+                                    <div class="col-md-8">
+                                        <select name="XPROVINCIA" id="provinciaOrdenInspeccion" class="form-control XPROVINCIA">
+                                            <option value="">[SELECCIONE]</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.XDISTRITO, new { @class = "control-label col-md-4 asterisco" })
+                                    <div class="col-md-8">
+                                        <select name="XDISTRITO" id="distritoOrdenInspeccion" class="form-control XDISTRITO">
+                                            <option value="">[SELECCIONE]</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.FECHA_INICIO, new { @class = "control-label col-md-4 asterisco" })
+                                <div class="col-md-3">
+                                    <input type="text" name="XFECHA_INICIO" value="@Model.FECHA_INICIO" class="form-control datepickerOrdenInspeccion XFECHA_INICIO" onkeypress="return false;" />
+                                </div>
+                                @Html.LabelFor(model => model.FECHA_FIN, new { @class = "control-label col-md-2 asterisco" })
+                                <div class="col-md-3">
+                                    <input type="text" name="XFECHA_FIN" value="@Model.FECHA_FIN" class="form-control datepickerOrdenInspeccion XFECHA_FIN" onkeypress="return false;" />
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.OBSERVACION, new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    <textarea class="form-control" name="OBSERVACION" maxlength="300">@Model.OBSERVACION</textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            }
+            <div class="row form-horizontal">
+                <div class="col-md-12">
+                    <div id="divErrorOrdenInspeccion" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaErrorOrdenInspeccion"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button type="button" class="btn btn-primary btn-md" onclick="$('#formOrdenInspeccion').submit()">Aceptar</button>
+                <button type="button" class="btn btn-default btn-md" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(function () {
+        var aaaa = "@Model.DESC_ANO";
+        var mm = "@Model.ID_MES";
+
+        $(".datepickerOrdenInspeccion").css("width", "100%").kendoDatePicker({
+            min: new Date(aaaa, parseInt(mm) - 1, 1),
+            max: new Date(aaaa, mm, 0),
+            change: function (e) {
+                var dt = e.sender;
+                var value = dt.value();
+                if (value === null) {
+                    value = kendo.parseDate(dt.element.val(), dt.options.parseFormats);
+                }
+
+                if (value < dt.min()) {
+                    dt.value(dt.min());
+                } else if (value > dt.max()) {
+                    dt.value(dt.max());
+                }
+            }
+        });
+
+        $("#giroOrdenInspeccion").css("width", "100%").kendoComboBox({
+            filter: "contains",
+            dataTextField: "DESCRIPCION",
+            dataValueField: "XID_GIRO",
+            change: function (e) {
+                if (this.value() && this.value().trim().length > 0) {
+                    var url = "@Url.Action("ComboInspPlanVigiProgramada")?XID_GIRO=" + this.value() + "&XID_ANO=@Model.XID_ANO&ID_MES=@Model.ID_MES&ID_PERSONA_JURIDICA=" + $("#personaJuridicaOrdenInspeccion").val() + "&XID_PLAN_VIGILANCIA_DS=@Model.XID_PLAN_VIGILANCIA_DS";
+                    $.getJSON(url, function (data) {
+                        var options = [{
+                            ID_TIPO_INSPECCION: 0,
+                            DESCRIPCION: "[SELECCIONE]"
+                        }];
+
+                        $.each(data.T_MAE_TIPO_INSPECCION, function (i, item) {
+                            options.push({
+                                ID_TIPO_INSPECCION: item.ID_TIPO_INSPECCION,
+                                DESCRIPCION: item.DESCRIPCION
+                            });
+                        });
+
+                        select = $("#inspeccionProgramadaOrdenInspeccion").data("kendoComboBox");
+                        select.setDataSource(options);
+                        select.value([]);
+
+                        if (data.IdAerodromo > 0) {
+                            $("#tipoLugarOrdenInspeccion").data("kendoComboBox").value(883);
+                            $("#aerodromoOrdenInspeccion").data("kendoComboBox").value(data.IdAerodromo);
+                            $("#optAerodromoOrdenInspeccion").show();
+                        }
+                        else if (data.IdHelipuerto > 0) {
+                            $("#tipoLugarOrdenInspeccion").data("kendoComboBox").value(901);
+                            $("#helipuertoOrdenInspeccion").data("kendoComboBox").value(data.IdHelipuerto);
+                            $("#optHelipuertoOrdenInspeccion").show();
+                        }
+                        else {
+                            //$("#optAerodromoOrdenInspeccion").data("kendoComboBox").value({});
+                            $("#optAerodromoOrdenInspeccion").hide();
+                            $("#optHelipuertoOrdenInspeccion").hide();
+                        }
+                    });
+                }
+                else {
+
+
+                    select = $("#inspeccionProgramadaOrdenInspeccion").data("kendoComboBox");
+                    select.setDataSource([]);
+                    select.value([]);
+                }
+
+            }
+        });
+
+        $("#personaJuridicaOrdenInspeccion").css("width", "100%").kendoComboBox({
+            filter: "contains",
+            dataTextField: "RAZON_SOCIAL",
+            dataValueField: "XPERSONAJURIDICA",
+            change: function (e) {
+                if (this.value() && this.value().trim().length > 0) {
+
+                    var url = "@Url.Action("ComboPersonaJuridicaXGiro")?XID_GIRO=@Model.XID_GIROS&XID_PERSONA_JURIDICA=" + this.value() + "&XID_AERODROMO=@Model.XID_AERODROMO" + "&XID_HELIPUERTO=@Model.XID_HELIPUERTO" + "&XID_HABILITACIONES=@Model.XID_HABILITACIONES";
+                    $.getJSON(url, function (data) {
+                        /*
+                        var options = [{
+                            XID_GIRO: "",
+                            DESCRIPCION: "[SELECCIONE]"
+                        }];
+                        */
+                        var options = [];
+
+                        $.each(data.T_GENM_GIRO, function (i, item) {
+                            options.push({
+                                XID_GIRO: item.XGIRO,
+                                DESCRIPCION: item.DESCRIPCION
+                            });
+                        });
+                        var select = $("#giroOrdenInspeccion").data("kendoComboBox");
+                        select.setDataSource(options);
+                        select.value([]);
+                        select.select(0);
+
+                        select.trigger("change");
+
+                        options = [{
+                            ID_TIPO_INSPECCION: 0,
+                            DESCRIPCION: "[SELECCIONE]"
+                        }];
+
+                        select = $("#inspeccionProgramadaOrdenInspeccion").data("kendoComboBox");
+                        select.setDataSource(options);
+                        select.value([]);
+                    });
+
+                } else {
+                    var select = $("#giroOrdenInspeccion").data("kendoComboBox");
+                    select.setDataSource([]);
+                    select.value([]);
+                }
+
+            }
+        });
+
+        var pj_air_ope = $("#personaJuridicaOrdenInspeccion").data("kendoComboBox");
+        pj_air_ope.trigger("change");
+
+        $("#XID_INSPECTOR_OTRO").kendoMultiSelect({
+            filter: "contains",
+            dataTextField: "XNOMBRECOMPLETO",
+            dataValueField: "ID_INSPECTOR",
+            filter: "contains"
+        });
+
+
+        $("#inspeccionProgramadaOrdenInspeccion").css({ "width": "100%" }).kendoComboBox({
+            filter: "contains",
+            dataTextField: "DESCRIPCION",
+            dataValueField: "ID_TIPO_INSPECCION",
+            change: function (e) {
+                var cmb = this;
+                // selectedIndex of -1 indicates custom value
+                if (cmb.selectedIndex < 0) {
+                    cmb.value('');
+                } else {
+                    var inspector = [];
+                    var multiselecti = $("#ID_INSPECTOR_OTRO").data("kendoComboBox");
+                    multiselecti.setDataSource(inspector);
+                    multiselecti.value([]);
+
+                    if ($("#inspeccionProgramadaOrdenInspeccion").val() == 61 || $("#inspeccionProgramadaOrdenInspeccion").val() == 96 || $("#inspeccionProgramadaOrdenInspeccion").val() == 95 || $("#inspeccionProgramadaOrdenInspeccion").val() == 94 || $("#inspeccionProgramadaOrdenInspeccion").val() == 441 || $("#inspeccionProgramadaOrdenInspeccion").val() == 521 || $("#inspeccionProgramadaOrdenInspeccion").val() == 522) {
+                        var url = "@Url.Action("ComboInspeccionBase")?ID_TIPO_INSPECCION=" + String((this.value() == "" || this.value() == null) ? "0" : this.value()) + "&INSPECTOR=" + $("#ID_INSPECTORES_VALIDO").val();
+                        $.getJSON(url, function (data) {
+                            $("#FLG_RESULT_INSPECCION_BASE").val(data.flg_result);
+                            if (data.flg_result) {
+                                //console.log(data.T_GENM_INSPECTORES);
+
+                                var options = [{
+                                    ID_INSPECTOR: 0,
+                                    XNOMBRECOMPLETO: "[SELECCIONE]"
+                                }];
+                                $.each(data.T_GENM_INSPECTORES, function (i, item) {
+                                    options.push({
+                                        ID_INSPECTOR: item.ID_INSPECTOR,
+                                        XNOMBRECOMPLETO: item.XNOMBRECOMPLETO
+                                    });
+                                });
+                                var selectOtro = $("#ID_INSPECTOR_OTRO").data("kendoComboBox");
+                                selectOtro.setDataSource(options);
+                                selectOtro.value([]);
+
+
+                                $("#LABEL_INSPECTOR_OTRO").html("Otros Inspectores");
+                                $("#DIV_INSPECTOR_OTRO").show();
+                                $("#divInspectorOtros").show();
+                            }
+                            else {
+                                $("#DIV_INSPECTOR_OTRO").hide();
+                                $("#divInspectorOtros").hide();
+                            }
+
+                        });
+                    } else {
+                        $("#formOrdenInspeccion").find('input[name="ID_INSPECTOR"]').val($("#formOrdenInspeccion").find('input[name="ID_INSPECTOR_VALIDO"]').val());
+
+                        var inspectores = [{
+                            ID_INSPECTOR: 0,
+                            XNOMBRECOMPLETO: "[SELECCIONE]"
+                        }];
+                        multiselect = $("#ID_INSPECTOR_OTRO").data("kendoComboBox");
+                        multiselect.setDataSource(inspectores);
+                        multiselect.value([]);
+
+                        inspectores = [];
+                        multiselect = $("#XID_INSPECTOR_OTRO").data("kendoMultiSelect");
+                        multiselect.setDataSource(inspectores);
+                        multiselect.value([]);
+
+                        $("#FLG_RESULT_INSPECCION_BASE").val("FALSE");
+                        $("#DIV_INSPECTOR_OTRO").hide();
+                        $("#divInspectorOtros").hide();
+                    }
+                }
+            }
+        });
+
+
+        $("#ID_INSPECTOR_OTRO").css({ "width": "100%" }).kendoComboBox({
+            filter: "contains",
+            dataTextField: "XNOMBRECOMPLETO",
+            dataValueField: "ID_INSPECTOR",
+            filter: "contains",
+            change: function (e) {
+                var cmb = this;
+                // selectedIndex of -1 indicates custom value
+                if (cmb.selectedIndex < 0) {
+                    cmb.value('');
+                } else{
+                    if ($.trim($("#ID_INSPECTOR_OTRO").data("kendoComboBox").value()) != "" && $("#ID_INSPECTOR_OTRO").data("kendoComboBox").value() != null) {
+                        $("#formOrdenInspeccion").find('input[name="ID_INSPECTOR"]').val(this.value());
+
+                        var url = "@Url.Action("ComboInspeccionBase")?ID_TIPO_INSPECCION=" + $("#inspeccionProgramadaOrdenInspeccion").val() + "&INSPECTOR=" + $("#ID_INSPECTORES_VALIDO").val() + "&INSPECTORPRINCIPAL=" + String((this.value() == "" || this.value() == null) ? "0" : this.value());
+                        $.getJSON(url, function (data) {
+                            $("#FLG_RESULT_INSPECCION_BASE").val(data.flg_result);
+                            if (data.flg_result) {
+                                //console.log(data.T_GENM_INSPECTORES);
+
+                                var inspectores = [];
+                                $.each(data.T_GENM_INSPECTORES, function (i, item) {
+                                    inspectores.push({
+                                        ID_INSPECTOR: item.ID_INSPECTOR,
+                                        XNOMBRECOMPLETO: item.XNOMBRECOMPLETO
+                                    });
+                                });
+
+
+                                var multiselect = $("#XID_INSPECTOR_OTRO").data("kendoMultiSelect");
+                                multiselect.setDataSource(inspectores);
+                                multiselect.value([]);
+
+                                $("#LABEL_INSPECTOR_OTRO").html(data.labelCombo);
+                            }
+
+
+                        });
+                    }
+                }
+            }
+        });
+
+        $("#tipoLugarOrdenInspeccion").css({ "width": "100%" }).kendoComboBox({
+            filter: "contains",
+            dataTextField: "DESCRIPCION",
+            dataValueField: "ID_TIPO_LUGAR_DS",
+            change: function (e) {
+                var selected = this.value();
+                $(".optOrdenInspeccion").css("display", "none");
+                switch (selected) {
+                    case "883":
+                        $("#optAerodromoOrdenInspeccion").css("display", "block");
+                        break;
+                    case "901":
+                        $("#optHelipuertoOrdenInspeccion").css("display", "block");
+                        break;
+                    case "902":
+                        $("#optUbigeoNacionalOrdenInspeccion").css("display", "block");
+                        break;
+                }
+            }
+        });
+
+        $("#helipuertoOrdenInspeccion").css({ "width": "100%" }).kendoComboBox({
+            filter: "contains",
+            dataTextField: "DESCRIPCION",
+            dataValueField: "ID_HELIPUERTO"
+        });
+
+        $("#aerodromoOrdenInspeccion").css({ "width": "100%" }).kendoComboBox({
+            filter: "contains",
+            dataTextField: "DESCRIPCION",
+            dataValueField: "ID_AERODROMO"
+        });
+
+        $("#departamentoOrdenInspeccion").css({ "width": "100%" }).kendoComboBox({
+            filter: "contains",
+            dataTextField: "DESCRIPCION",
+            dataValueField: "XDEPARTAMENTO",
+            change: function (e) {
+                var url = "@Url.Action("ComboProvincia")?XDEPARTAMENTO=" + this.value();
+                $.getJSON(url, function (data) {
+                    var options = [{
+                        XPROVINCIA: "",
+                        DESCRIPCION: "[SELECCIONE]"
+                    }];
+                    $.each(data.T_GENM_PROVINCIA, function (i, item) {
+                        options.push({
+                            XPROVINCIA: item.XPROVINCIA,
+                            DESCRIPCION: item.DESCRIPCION
+                        });
+                    });
+                    var select = $("#provinciaOrdenInspeccion").data("kendoComboBox");
+                    select.setDataSource(options);
+                    select.value([]);
+                });
+            }
+        });
+
+        $("#provinciaOrdenInspeccion").css({ "width": "100%" }).kendoComboBox({
+            filter: "contains",
+            dataTextField: "DESCRIPCION",
+            dataValueField: "XPROVINCIA",
+            change: function (e) {
+                var url = "@Url.Action("ComboDistrito")?XPROVINCIA=" + this.value();
+                $.getJSON(url, function (data) {
+                    var options = [{
+                        XDISTRITO: "",
+                        DESCRIPCION: "[SELECCIONE]"
+                    }];
+                    $.each(data.T_GENM_DISTRITO, function (i, item) {
+                        options.push({
+                            XDISTRITO: item.XDISTRITO,
+                            DESCRIPCION: item.DESCRIPCION
+                        });
+                    });
+                    var select = $("#distritoOrdenInspeccion").data("kendoComboBox");
+                    select.setDataSource(options);
+                    select.value([]);
+                });
+            }
+        });
+
+        $("#distritoOrdenInspeccion").css({ "width": "100%" }).kendoComboBox({
+            filter: "contains",
+            dataTextField: "DESCRIPCION",
+            dataValueField: "XDISTRITO"
+        });
+
+        $("#formOrdenInspeccion").submit(function (e) {
+            e.preventDefault();
+            if (validaOrden()) {
+
+                var lInspectores = $("#XID_INSPECTOR_OTRO").data('kendoMultiSelect');
+
+                var objDataInspectorAjax = [];
+                $.each(lInspectores.value(), function (index, value) {
+                    var oDataInspector = {
+                        XID_INSPECTOR_OTRO: value
+                    }
+                    objDataInspectorAjax.push(oDataInspector);
+                });
+                console.log(objDataInspectorAjax);
+
+                $.ajax({
+                    dataType: "json",
+                    url: "@Url.Action("SaveOrdenInspAirOps")",
+                    data: $(this).serialize(),
+                    beforeSend: function (data) {
+
+                    },
+                    success: function (data) {
+                        if (!data.rpta) {
+                            errorAddModeloKendo("divErrorOrdenInspeccion", "ulListaErrorOrdenInspeccion", "formOrdenInspeccion", data.errores);
+                        } else {
+                            $("#Calendar").fullCalendar("refetchEvents");
+                            $("#contenedor").modal('hide');
+                        }
+                    }
+                });
+            }
+        });
+    });
+    function validaOrden() {
+        $(".valError").removeClass("valError");
+        var objData = [];
+        var flg = true;
+
+        if ($("#FLG_RESULT_INSPECCION_BASE").val() == 'true') {
+            if ($("#ID_INSPECTOR_OTRO").data("kendoComboBox").value() == null || $("#ID_INSPECTOR_OTRO").data("kendoComboBox").value() == "" || $("#ID_INSPECTOR_OTRO").data("kendoComboBox").value() == "0") {
+                flg = false;
+                $('[aria-owns="ID_INSPECTOR_OTRO_listbox"]').parents("span").addClass("valError");
+                objData.push({ "ID_INSPECTOR_OTRO": [{ ErrorMessage: "El campo Inspector es obligatorio." }] })
+            }/*
+            if ($("#XID_INSPECTOR_OTRO").data("kendoMultiSelect").value() == null || $("#XID_INSPECTOR_OTRO").data("kendoMultiSelect").value() == "") {
+                flg = false;
+                $('[aria-owns="XID_INSPECTOR_OTRO_taglist XID_INSPECTOR_OTRO_listbox"]').parent("div").addClass("valError");
+                objData.push({ "XID_INSPECTOR_OTRO": [{ ErrorMessage: "El campo Otros Inspectores es obligatorio." }] })
+            }*/
+        }
+
+        if (flg) {
+            $("#divErrorOrdenInspeccion").hide();
+        }
+        else {
+            errorAddJS("divErrorOrdenInspeccion", "ulListaErrorOrdenInspeccion", objData)
+        }
+        return flg;
+    }
+</script>

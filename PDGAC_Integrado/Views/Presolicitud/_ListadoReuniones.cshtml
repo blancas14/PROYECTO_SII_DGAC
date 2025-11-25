@@ -1,0 +1,275 @@
+﻿@using Entidades;
+@model Entidades.T_MAE_COLOR_CABELLO
+
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="Prueba13">
+                <strong>
+                    LISTADO DE ACTIVIDADES REGISTRADAS
+                </strong>
+            </h4>
+        </div>
+
+        <div class="modal-body">
+            <form class="form-horizontal">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="form-horizontal">
+                            <div class="form-group">
+                                <div class="col-md-12">
+                                    <button type="button"
+                                            class="btn btn-default btn-sm"
+                                            data-url="@Url.Action("NuevaActividad", "PreSolicitud", new { })"
+                                            name="btnNewActividad" id="btnNewActividad">
+                                        <span class="glyphicon glyphicon-search"></span>&nbsp;NUEVA ACTIVIDAD
+                                    </button>&nbsp;&nbsp;
+                                    <button type="button"
+                                            class="btn btn-default btn-sm"
+                                            data-url="@Url.Action("NuevaActividad2", "PreSolicitud", new { })"
+                                            name="btnNewActividad2" id="btnNewActividad2">
+                                        <span class="glyphicon glyphicon-search"></span>&nbsp;MODIFICAR ACTIVIDAD
+                                    </button>&nbsp;&nbsp;
+                                    <button type="button"
+                                            class="btn btn-default btn-sm"
+                                            data-url="@Url.Action("AsignaInspector", "PreSolicitud", new { })"
+                                            name="btnAsignaInspector" id="btnAsignaInspector">
+                                        <span class="glyphicon glyphicon-search"></span>&nbsp;ASIGNAR INSPECTOR
+                                    </button>&nbsp;&nbsp;
+                                    <button type="button"
+                                            class="btn btn-default btn-sm"
+                                            data-url="@Url.Action("AsignaInspector", "PreSolicitud", new { })"
+                                            name="btnAsignaInspector" id="btnAsignaInspector">
+                                        <span class="glyphicon glyphicon-search"></span>&nbsp;VER DETALLE
+                                    </button>&nbsp;&nbsp;
+
+                                </div>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                <p></p>
+                <div id="gridReuniones">
+                </div>
+            </form>
+
+        </div>
+        <div class="modal-footer">
+            <div align="right">
+                <button type="button"  id="btnaniquila" class="btn btn-danger btn-sm" >Rechazar proceso de certificacion</button>
+                <button type="button" id="btnAcept" class="btn btn-success btn-sm">Continuar proceso de Certificacion</button>
+                <button type="button" class="btn btn-default btn-sm" data-dismiss="modal">Cerrar</button>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script>
+
+    $(document).ready(function () {
+
+            CargaListadoReuniones();
+
+    });
+
+
+    $("#btnAcept").click(function () {
+        bootbox.confirm("¿Desea continuar con la FASE 2 del proceso de Certificacion?", function (result) {
+            if (result) {
+                $("#contenedor").modal('hide');
+            }
+        });
+    });
+
+    $("#btnaniquila").click(function () {
+        bootbox.confirm("¿Rechazar el Proceso de Certificación?", function (result) {
+            if (result) {
+                $("#contenedor").modal('hide');
+            }
+        });
+    });
+
+
+    $("#btnNewActividad").click(function () {
+        var url = $(this).attr('data-url');
+        var divModal = $(this).attr('data-div');
+        var divContenedor = $(this).attr('data-contenedor');
+
+        var seccionModal = ".seccionModal2";
+        var seccionContenedor = ".contenedor2";
+
+        if (divModal) {
+            seccionModal = "#" + divModal;
+        }
+
+        if (divContenedor) {
+            seccionContenedor = "#" + divContenedor;
+        }
+
+        $.ajax({
+            url: url,
+            beforeSend: function () {
+                bloquoteObject();
+            },
+            success: function (data) {
+                desbloqObject();
+                $(seccionModal).html(data);
+                $(seccionContenedor).modal('show');
+            }
+        });
+    });
+
+    $("#btnNewActividad2").click(function () {
+        var url = $(this).attr('data-url');
+        var divModal = $(this).attr('data-div');
+        var divContenedor = $(this).attr('data-contenedor');
+
+        var seccionModal = ".seccionModal2";
+        var seccionContenedor = ".contenedor2";
+
+        if (divModal) {
+            seccionModal = "#" + divModal;
+        }
+
+        if (divContenedor) {
+            seccionContenedor = "#" + divContenedor;
+        }
+
+        $.ajax({
+            url: url,
+            beforeSend: function () {
+                bloquoteObject();
+            },
+            success: function (data) {
+                desbloqObject();
+                $(seccionModal).html(data);
+                $(seccionContenedor).modal('show');
+            }
+        });
+    });
+
+    $("#btnAsignaInspector").click(function () {
+
+        var url = $(this).attr('data-url');
+        var divModal = $(this).attr('data-div');
+        var divContenedor = $(this).attr('data-contenedor');
+
+        var seccionModal = ".seccionModal2";
+        var seccionContenedor = ".contenedor2";
+
+        if (divModal) {
+            seccionModal = "#" + divModal;
+        }
+
+        if (divContenedor) {
+            seccionContenedor = "#" + divContenedor;
+        }
+
+        $.ajax({
+            url: url,
+            beforeSend: function () {
+                bloquoteObject();
+            },
+            success: function (data) {
+                desbloqObject();
+                $(seccionModal).html(data);
+                $(seccionContenedor).modal('show');
+            }
+        });
+
+    });
+
+    $("#btnViewDetaill").click(function () {
+
+        var url = $(this).attr('data-url');
+        var divModal = $(this).attr('data-div');
+        var divContenedor = $(this).attr('data-contenedor');
+
+        var seccionModal = ".seccionModalReporte";
+        var seccionContenedor = ".contenedorReporte";
+
+        if (divModal) {
+            seccionModal = "#" + divModal;
+        }
+
+        if (divContenedor) {
+            seccionContenedor = "#" + divContenedor;
+        }
+
+        $.ajax({
+            url: url,
+            beforeSend: function () {
+                bloquoteObject();
+            },
+            success: function (data) {
+                desbloqObject();
+                $(seccionModal).html(data);
+                $(seccionContenedor).modal('show');
+            }
+        });
+    });
+
+    function CargaListadoReuniones() {
+
+        $("#gridReuniones").html('');
+
+
+        var Certi = [
+                        { "DOC_SOLICITANTE": 'GR-AT-002-2016', "STD": 'E-007829-2016', "Fecha_Ing": '11/01/2016', "Resumen": 'Solicita Reuniòn de Pre solicitud', "f_desig": '', "Recepcionado": '0', "Estado": 'Pendiente' },
+                        { "DOC_SOLICITANTE": 'GR-AT-042-2016', "STD": 'E-223861-2016', "Fecha_Ing": '17-08-2016', "Resumen": 'Solicita reuniòn Formal (Inicio Fase II)', "f_desig": '19-08-2016', "Recepcionado": '1', "Estado": 'Pendiente' },
+                        { "DOC_SOLICITANTE": 'GR-AT-048-2016', "STD": 'E-243792-2016', "Fecha_Ing": '01-09-2016', "Resumen": 'Solicita Reuniòn de Pre solicitud', "f_desig": '02/09/2016', "Recepcionado": '1', "Estado": 'Aprobado' },
+                        { "DOC_SOLICITANTE": 'GR-AT-051-2016', "STD": 'E-243892-2016', "Fecha_Ing": '07-09-2016', "Resumen": 'Solicita Reuniòn de Pre solicitud', "f_desig": '08/09/2016', "Recepcionado": '1', "Estado": 'Aceptado' }
+        ];
+
+        var dataSource = new kendo.data.DataSource({
+            data: Certi
+        });
+
+
+
+        var grid = $("#gridReuniones").kendoGrid({
+
+            dataSource: dataSource,
+            scrollable: true,
+            pageable: true,
+            selectable: "multiple",
+            //height: 400,
+            columns: [
+                {
+                    field: "DOC_SOLICITANTE",
+                    title: "<div style='text-align:center;'><strong>DOC. SOLICITANTE</strong></div>",
+                    width: 150
+                }, {
+                    field: "STD",
+                    title: "<div style='text-align:center;'><strong>S.T.D.</strong></div>",
+                    width: 150
+                }, {
+                    field: "Fecha_Ing",
+                    title: "<div style='text-align:center;'><strong>FECHA <br>INGRESO </strong></div>",
+                    width: 100
+                }, {
+                    field: "Resumen",
+                    title: "<div style='text-align:center;'><strong>ASUNTO</strong></div>",
+                    width: 300
+                }, {
+                    field: "f_desig",
+                    title: "<div style='text-align:center;'><strong>FECHA <br>DESIGNACION</strong></div>",
+                    width: 120
+                }, {
+                    field: "Recepcionado",
+                    title: "<div style='text-align:center;'><strong> RECEPCIONADO? </strong></div>",
+                    template: "# if (Recepcionado == '1') {# <input type='checkbox' checked='checked' disabled='disabled'/> # } else {# <input type='checkbox' disabled='disabled'/> #} #",
+                    width: 100
+                }, {
+                    field: "Estado",
+                    title: "<div style='text-align:center;'><strong>ESTADO</strong></div>",
+                    width: 150
+                }]
+        }).data("kendoGrid");
+    }
+
+</script>

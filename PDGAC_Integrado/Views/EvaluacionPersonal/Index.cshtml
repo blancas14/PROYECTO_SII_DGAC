@@ -1,0 +1,130 @@
+﻿@using Entidades;
+@model Entidades.T_GENM_EVALUACION_PER 
+@{
+    ViewBag.Title = "Index";
+}
+
+<link href="~/Content/EstiloSSP.css" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css?family=DM+Serif+Display&display=swap" rel="stylesheet">
+
+<script src="~/Content/Scripts/Base/EvaluacionPersonal/js_Index.js"></script>
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            <i class="fa fa-tasks fa"></i>
+            REVISIÓN DEL CUMPLIMIENTO DE ACTIVIDADES Y FUNCIONES DEL PERSONAL DEL PROYECTO PER/17/801
+        </h3>
+    </div>
+    <div class="panel-body">
+        @Html.HiddenFor(model => model.ID_SUPERVISOR, new { @class = "form-control", @disabled = "disabled" })
+        @Html.HiddenFor(model => model.XID_EVALUACION_PER, new { @class = "form-control", @disabled = "disabled" })
+
+
+        <div class="panel panel-info boxes">
+            <div class="panel-heading">
+                <b><i class="fa fa-address-card-o"></i> Datos Generales </b>
+            </div>
+            <div class="panel-body">
+                <div class="form-horizontal">
+
+                    <div class="row fuente">
+                        <div class="col-sm-12">
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label fuente" >Supervisor</label>
+                                <div class="col-sm-10" id="divSupervisor">
+                                    <p class="form-control-static">
+                                        @Model.NOMBRE_SUPERVISOR
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    @if (Model.FLG_DEPENDENCIA)
+                    {
+                        <div class="row fuente">
+                            <div class="col-sm-12">
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label fuente">Dependencia</label>
+                                    <div class="col-sm-10">
+                                        @Html.DropDownListFor(model => model.XID_DEPENDENCIA, new SelectList(Model.l_T_GENM_ORGANIGRAMA_PER, "XID_ORGANIGRAMA_PER", "DEPENDENCIA"), "", new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row fuente">
+                            <div class="col-sm-12">
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label fuente">Supervisado</label>
+                                    <div class="col-sm-10">
+                                        @Html.DropDownListFor(model => model.XID_PERSONA_SUPERVISADA, new SelectList(Enumerable.Empty<SelectListItem>(), "XPERSONANATURAL", "NOMBRE_COMPLETO"), "", new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="row fuente">
+                            <div class="col-sm-12">
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label fuente">Dependencia</label>
+                                    <div class="col-sm-10" id="divDependencia">
+                                        <p class="form-control-static">
+                                            @Model.DESC_DIRECCION @(Model.l_T_GENM_COORDINACION_TECNICA.Count() == 0 ? "" : " / ")  @(Model.l_T_GENM_COORDINACION_TECNICA.Count() == 0 ? "" : Model.DESC_COORDINACION)
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row fuente">
+                            <div class="col-sm-12">
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label fuente">Supervisado</label>
+                                    <div class="col-sm-10">
+                                        @Html.DropDownListFor(model => model.XID_PERSONA_SUPERVISADA, new SelectList(Model.l_T_GENM_PERSONA_SUPERVISADA, "XPERSONANATURAL", "NOMBRE_COMPLETO"), "", new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                    
+                </div>
+            </div>
+        </div>
+
+        <div id="divFormato">
+
+        </div>
+
+
+        <div class="row fuente">            
+            <div class="col-sm-12 col-md-12">
+                <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                    <a href="#" class="close close-alert" id="txtError">×</a>
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaError"></ul>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    
+
+    <div class="panel-footer">
+        <div class="row fuente">
+
+            <div class="col-sm-6" align="left">
+                <button type="button" class="btn btn-default" id="btnBack"><i class="fa fa-arrow-left"></i> <span class="hidden-xs">Regresar</span></button>
+            </div>
+            <div class="col-sm-6" align="right">
+                <button type="button" class="btn btn-primary" disabled id="btnVerResultado"><i class="glyphicon glyphicon-ok"></i><span class="hidden-xs">Ver Resultado</span></button>
+            </div>
+
+        </div>
+    </div>
+</div>

@@ -1,0 +1,75 @@
+﻿@model Entidades.T_GENM_PLAN_PRUEBA_SEGURIDAD
+
+<link href="~/Content/EstiloLicencia.css" rel="stylesheet" />
+<script src="~/Content/Scripts/Base/PruebaSeguridad/js_Index.js"></script>
+
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            <i class="fa fa-tasks fa"></i>
+            Plan de Pruebas de Seguridad
+        </h3>        
+    </div>
+    <input type="hidden" id="Id_Anio_PA" value="@ViewData["ANIOACTUALPLAN"]">
+    <div class="panel-body">
+
+        <p>                
+            <button class="btn btn-primary modalMTC"
+                    type="button"
+                    data-url="@Url.Action("NuevoPlan", "PruebaSeguridad", new { Index = "" })">
+                <span class="glyphicon glyphicon-plus"></span>
+                Nuevo Plan
+            </button>
+            <button class="btn btn-primary"
+                    type="button"
+                    id="btnEditarPlan"
+                    data-url="@Url.Action("NuevoPlan", "PruebaSeguridad", new { Index = "" })">
+                <span class="glyphicon glyphicon-pencil"></span>
+                Editar Plan
+            </button>
+            <button id="btnPlanAnual" class="btn btn-default"
+                    type="button"
+                    data-url="@Url.Action("PlanAnual", "PruebaSeguridad")">
+                <span class="glyphicon glyphicon-pencil"></span>
+                <span class="glyphicon glyphicon-calendar"></span>
+                Planificación Anual
+            </button>
+            @*<button id="btnPlanificacionPlanVigilanciaAnual" class="btn btn-success"
+                    type="button"
+                    data-url="@Url.Action("IndexAvsec", "PLanVigilanciaDetalleMes")">
+                <span class="glyphicon glyphicon-pencil"></span>
+                <span class="glyphicon glyphicon-list-alt"></span>
+                Programación Mensual
+            </button>*@
+        </p>
+        <div class="table-responsive">
+            <div id="gridPlanPruebaSeguridad"></div>
+        </div>
+    </div>
+</div>
+
+
+<div class="panel panel-primary" @*style="display:none;"*@>
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            <i class="fa fa-tasks fa"></i>
+            Registro de Inspecciones <span id="spanAnio"> @ViewData["ANIOACTUALPLAN"] </span>
+            @*<input type="hidden" id="XID_PLAN_VIGILANCIA_DS" name="XID_PLAN_VIGILANCIA_DS" value="@ViewData["XID_PV"]" />*@
+        </h3>
+    </div>
+    <div class="panel-body">
+        <ul class="nav nav-tabs disabled">
+            <li role="presentation" class="active ">
+                <a href="#listProgramadas" role="tab" data-toggle="tab">1.- Inspecciones Prueba de Seguridad</a>
+            </li>
+        </ul>
+
+
+        <div class="tab-content" style="padding-top:0px;">
+            <div id="HtmlPS">
+                @{Html.RenderPartial("_RegInspPS", Model);}
+            </div>
+        </div>
+    </div>
+</div>

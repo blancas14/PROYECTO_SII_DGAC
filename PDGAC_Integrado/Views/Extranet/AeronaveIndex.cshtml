@@ -1,0 +1,91 @@
+﻿@using Entidades;
+@model Entidades.T_GENM_AERONAVE_PA
+@{
+    ViewBag.Title = "Index";
+}
+
+<script src="~/Content/Scripts/Base/Extranet/js_AeronaveIndex.js"></script>
+
+<br />
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <i class="fa fa-tasks fa"></i>
+        Gestion de Informacion Básica de Aeronave
+    </div>
+    <div class="panel-body">
+    @using (Ajax.BeginForm("ListarInformacion", "Extranet", new AjaxOptions
+        {
+            HttpMethod = "GET",
+            InsertionMode = InsertionMode.Replace,
+            UpdateTargetId = "div_Informacion",
+            OnBegin = "validaSearchForm();",
+            OnSuccess = "$.unblockUI();"
+        }))
+    {
+        <fieldset class="dhhBorder">
+            <legend class="dhhBorder"><strong>Criterios de Búsqueda</strong></legend>            
+            <div class="row">
+                <div class="col-sm-6 col-md-6">
+                    <div class="form-horizontal">
+                        <div class="col-md-12">                                                       
+                                <label class="col-lg-4 col-md-4  control-label" for="DESCRIPCION">EMPRESA:</label>
+                                <div class=" col-lg-4 col-md-4">  
+                                    <p class="form-control-static">
+                                        @Html.DisplayFor(model => model.XRAZONSOCIAL, new { })
+                                    </p>
+                                </div>
+                        </div>
+                       
+                        <div class="col-md-12">
+                            <div class="col-md-12" align="center" style="height:20px;">
+                                <span id="span_consulta" style="display:none; text-align:center;">Consultando...</span>
+                            </div>
+                                <label class="col-lg-4 col-md-4  control-label" for="DESCRIPCION">MATRÍCULA:</label>
+                                <div class=" col-lg-8 col-md-8">
+                                    @Html.TextBoxFor(model => model.MATRICULA, new { @class = "form-control", autocomplete = "off", placeholder = "INGRESE LA MATRÍCULA", maxlength="10" })
+                                </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-6 col-md-6">
+                    <div class="panel-body">
+                        <p style="text-align:center">
+                            <strong>MATRÍCULAS REGISTRADAS</strong>
+                        </p>
+                        <div class="col-md-12">
+                            <div style="padding:5px 5px 5px 5px; overflow:auto; width:100%;height:200px;background-color:#E5E7E9;border:solid;border-color:black;">
+                                <ul>
+                                @foreach (var item in Model.listaMatricula)
+                                {
+                                    <li><a href="#" onclick="openSearch('@item.XCONTREGISTRO');">@item.MATRICULA</a></li>
+                                }
+                                </ul>
+                            </div>
+                        </div>
+                        <p style="text-align:right; padding-right:20px;"><br><strong>@Model.listaMatricula.Count() Matriculas </strong></p>
+                    </div>
+                </div>
+
+                <div class="col-sm-12 col-md-12" style="text-align:center;">
+                    <span class="glyphicon glyphicon-export"></span>&nbsp;<a href="#" onclick="ExportReport('@Model.XPERSONAJURIDICA');">EXPORTAR</a>
+                </div>
+
+            </div>
+
+            <div class="col-sm-12 col-md-12">
+                <div id="divErrorConsulta" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaErrorConsulta"></ul>
+                </div>
+            </div>
+
+        </fieldset>
+    }
+
+
+        <div id="div_Informacion"></div>
+
+
+    </div>
+</div>

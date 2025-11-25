@@ -1,0 +1,48 @@
+﻿@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            <i class="fa fa-bars"></i> Panel de Control
+        </h3>
+    </div>
+    <div class="panel-body">
+        @using (Html.BeginForm("MigracionExpedientes"))
+        {
+            <div class="form-horizontal">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder">Consulta</legend>                    
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <div class="col-sm-offset-4 col-sm-8">
+                                    <button type="submit" class="btn btn-primary"><i class="fa fa-search"></i> Ejecutar Migracion</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        }
+    </div>
+
+    <script>
+        $(function () {
+            $("#MigracionExpedientes").submit(function (e) {
+                e.preventDefault();
+
+                $.ajax({
+                    dataType: "json",
+                    url: "@Url.Action("EjecutarMigracion")",
+                    data: {  },
+                    success: function (data) {
+                        bootbox.alert(data.rpta);
+                    }
+                });
+            });
+        });
+    </script>
+</div>

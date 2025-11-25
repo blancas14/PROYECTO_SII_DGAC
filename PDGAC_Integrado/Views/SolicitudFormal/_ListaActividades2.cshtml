@@ -1,0 +1,186 @@
+﻿@using Entidades;
+@model Entidades.T_MAE_COLOR_CABELLO
+
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="Prueba13">
+                <strong>
+                    Listado de Reuniones
+                </strong>
+            </h4>
+        </div>
+
+        <div class="modal-body">
+            <form class="form-horizontal">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="form-horizontal">
+                            <div class="form-group">
+                                <div class="col-md-12">
+                                    <button type="button"
+                                            class="btn btn-default btn-sm"
+                                            data-url="@Url.Action("NuevaActividad", "SolicitudFormal", new { })"
+                                            name="btnNewActividad" id="btnNewActividad">
+                                        <span class="glyphicon glyphicon-search"></span>&nbsp;Registrar Nueva Actividad
+                                    </button>&nbsp;&nbsp;
+
+                                    <button type="button"
+                                            class="btn btn-primary btn-sm"
+                                            data-url="@Url.Action("DetalleActividad2", "SolicitudFormal", new { })"
+                                            name="btnViewDetaill" id="btnViewDetaill">
+                                        <span class="glyphicon glyphicon-search"></span>&nbsp;Visualizar Informacion Detallada
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <p></p>
+                <div id="gridReuniones">
+                </div>
+            </form>
+
+        </div>
+        <div class="modal-footer">
+            <div align="right">
+                <button type="button" id="btnaniquila" class="btn btn-danger btn-sm">Rechazar proceso de certificacion</button>
+                <button type="button" id="btnAcept" class="btn btn-success btn-sm">Continuar proceso de Certificacion</button>
+                <button type="button" class="btn btn-default btn-sm" data-dismiss="modal">Cerrar</button>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script>
+
+    $(document).ready(function () {
+
+        CargaListadoReuniones();
+
+    });
+
+
+    $("#btnAcept").click(function () {
+        bootbox.confirm("¿Desea continuar con la FASE 2 del proceso de Certificacion?", function (result) {
+            if (result) {
+                $("#contenedor").modal('hide');
+            }
+        });
+    });
+
+    $("#btnaniquila").click(function () {
+        bootbox.confirm("¿Rechazar el Proceso de Certificación?", function (result) {
+            if (result) {
+                $("#contenedor").modal('hide');
+            }
+        });
+    });
+
+
+    $("#btnNewActividad").click(function () {
+        var url = $(this).attr('data-url');
+        var divModal = $(this).attr('data-div');
+        var divContenedor = $(this).attr('data-contenedor');
+
+        var seccionModal = ".seccionModal2";
+        var seccionContenedor = ".contenedor2";
+
+        if (divModal) {
+            seccionModal = "#" + divModal;
+        }
+
+        if (divContenedor) {
+            seccionContenedor = "#" + divContenedor;
+        }
+
+        $.ajax({
+            url: url,
+            beforeSend: function () {
+                bloquoteObject();
+            },
+            success: function (data) {
+                desbloqObject();
+                $(seccionModal).html(data);
+                $(seccionContenedor).modal('show');
+            }
+        });
+    });
+
+
+    $("#btnViewDetaill").click(function () {
+
+        var url = $(this).attr('data-url');
+        var divModal = $(this).attr('data-div');
+        var divContenedor = $(this).attr('data-contenedor');
+
+        var seccionModal = ".seccionModalReporte";
+        var seccionContenedor = ".contenedorReporte";
+
+        if (divModal) {
+            seccionModal = "#" + divModal;
+        }
+
+        if (divContenedor) {
+            seccionContenedor = "#" + divContenedor;
+        }
+
+        $.ajax({
+            url: url,
+            beforeSend: function () {
+                bloquoteObject();
+            },
+            success: function (data) {
+                desbloqObject();
+                $(seccionModal).html(data);
+                $(seccionContenedor).modal('show');
+            }
+        });
+    });
+
+    function CargaListadoReuniones() {
+
+        $("#gridReuniones").html('');
+
+
+        var Certi = [
+                        { "DOC_SOLICITANTE": 'GR-AT-002-2016', "STD": 'E-007829-2016', "Fecha_Ing": '11/01/2016', "Resumen": 'Solicita Reuniòn de Pre solicitud' },
+                        { "DOC_SOLICITANTE": 'GR-AT-042-2016', "STD": 'E-223861-2016', "Fecha_Ing": '17/08/2016', "Resumen": 'Solicita reuniòn Formal (Inicio Fase II)' },
+                        { "DOC_SOLICITANTE": 'GR-AT-051-2016', "STD": 'E-243892-2016', "Fecha_Ing": '07/09/2016', "Resumen": 'Solicita Reuniòn de Pre solicitud' }
+        ];
+
+        var dataSource = new kendo.data.DataSource({
+            data: Certi
+        });
+
+
+
+        var grid = $("#gridReuniones").kendoGrid({
+
+            dataSource: dataSource,
+            scrollable: true,
+            pageable: true,
+            selectable: "multiple",
+            //height: 400,
+            columns: [
+                {
+                    field: "DOC_SOLICITANTE",
+                    title: "Doc. Solicitante"
+                }, {
+                    field: "STD",
+                    title: "S.T.D."
+                }, {
+                    field: "Fecha_Ing",
+                    title: "Fecha "
+                }, {
+                    field: "Resumen",
+                    title: "Contenido"
+                }]
+        }).data("kendoGrid");
+    }
+
+</script>

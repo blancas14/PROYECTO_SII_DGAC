@@ -1,0 +1,62 @@
+﻿@using UtilFactoria
+@using Entidades
+@model IEnumerable<Entidades.T_GENM_PERFIL>
+@using System.Web.Mvc
+@{
+    ViewBag.Title = "Index";
+}
+
+
+<br>
+    <div class="panel panel-primary">
+        <div class="panel-heading">
+            <i class="fa fa-tasks fa"></i>
+            Gestión de Perfiles
+        </div>
+        <!-- /.panel-heading -->
+        <div class="panel-body">
+            @using (Ajax.BeginForm(new AjaxOptions { HttpMethod = "GET", InsertionMode = InsertionMode.Replace, UpdateTargetId = "seccionDetalle" }))
+            {
+                <div class="row form-horizontal">
+                    <div class="col-md-12">
+                        <div id="divError" class="alert alert-warning alert-dismissible">
+                            <strong>NOTA :</strong>
+                            <span>La descripción del Perfil debe Contener la abreviatura de la Empresa.</span><br>
+                            <span>Ejm:  Para el perfil "MI PERFIL" correspondería la descripción <strong>MI PERFIL<font color="#AA351C">-LP</font></strong></span><br>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row form-horizontal">
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <div class="col-md-10">
+
+                                <div class="input-group">
+                                    <input type="text" id="txtFiltro" name="filtro" class="form-control input-sm" placeholder="Busqueda por descripción">
+                                    <span class="input-group-btn">
+                                        <button type="submit"
+                                                class="btn btn-default btn-sm"
+                                                name="btnBuscar" value="btnBuscar">
+                                            <span class="glyphicon glyphicon-search"></span>&nbsp;Buscar
+
+                                        </button>
+                                        <button class="btn btn-primary btn-sm modalMTC"
+                                                type="button"
+                                                data-url="@Url.Action("Perfil", "PerfilE", new { Perfil = " " })">
+                                            Nuevo
+                                        </button>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="seccionDetalle">
+                    @Html.Partial("_ListaPerfil", Model)
+                </div>
+            }
+        </div>
+</div>
+
+

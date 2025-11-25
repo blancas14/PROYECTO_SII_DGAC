@@ -1,0 +1,72 @@
+﻿@model Entidades.T_GEND_CATEGORIA_TEMA_RPAS
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="~/Content/StylePveDGAC.css" rel="stylesheet" />
+<script src="~/Content/Scripts/Base/PveCategoriaTemaRPAS/js_Index.js?t=202507131459" type="text/javascript"></script>
+
+<br />
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            <i class="fa fa-tasks fa"></i> <strong>TEMAS POR CATEGORÍA</strong>
+        </h3>
+    </div>
+    <div class="panel-body">
+        <fieldset class="dhhBorder">
+            <legend class="dhhBorder fw-semibold">Criterios de Búsqueda</legend>
+            @using (Html.BeginForm("frmSearchCategoriaTemaRPAS"))
+            {
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="XID_CATEGORIA_RPAS_PVE">Categoría</label>
+                            @Html.DropDownListFor(m => m.XID_CATEGORIA_RPAS_PVE, new SelectList(ViewBag.SelCategoriaRPASPve, "XID_CATEGORIA_RPAS_PVE", "DESCRIPCION"), "", new { @class = "form-control", placeholder = "-- SELECCIONE --" })
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="XID_TEMA_RPAS_PVE">Tema</label>
+                            @Html.DropDownListFor(m => m.XID_TEMA_RPAS_PVE, new SelectList(ViewBag.SelTemaRPASPve, "XID_TEMA_RPAS_PVE", "DESCRIPCION"), "", new { @class = "form-control", placeholder = "-- SELECCIONE --" })
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label>Estado</label>
+                            <div>
+                                <label class="radio-inline">
+                                    @Html.RadioButtonFor(m => m.FLG_ESTADO, true, new { @checked = "checked", id = "FLG_ESTADO_ACTIVO" }) Activo
+                                </label>
+                                <label class="radio-inline">
+                                    @Html.RadioButtonFor(m => m.FLG_ESTADO, false) Inactivo
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fa fa-search"></i> Buscar
+                    </button>
+                    <button type="reset" class="btn btn-default">
+                        <i class="fa fa-refresh"></i> Reiniciar
+                    </button>
+                </div>
+            }
+        </fieldset>
+
+        <div class="ui-toolbar">
+            <button data-url="@Url.Action("CategoriaTemaRPAS")" type="button" class="btn btn-primary modalMTC">
+                <span class="fa fa-plus"></span> AGREGAR TEMA POR CATEGORÍA
+            </button>
+        </div>
+
+        <div id="gridCategoriaTemaRPAS"></div>
+    </div>
+</div>

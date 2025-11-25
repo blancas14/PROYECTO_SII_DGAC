@@ -1,0 +1,46 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades
+@model T_GENM_PLAN_VIGI_ANUAL_DS
+
+<table class="mitabla">
+    <thead>
+        <tr>
+            <th class="centrado">Empresa</th>
+            @foreach (var mes in Model.l_T_Mae_Mes)
+            {
+                <th class="rotate-text">@mes.DESCRIPCION</th>
+            }
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var empresa in Model.l_T_GENM_PLAN_VIGI_ANUAL_DS)
+        {
+            <tr>
+                <td>@empresa.DESC_EMPRESA</td>
+                @foreach (var mes in Model.l_T_Mae_Mes)
+                {
+                    
+                    var tieneRelacion = Model.l_T_GENM_PLAN_VIGI_ANUAL_DS
+                        .Any(e => e.ID_PERSONA_JURIDICA == empresa.ID_PERSONA_JURIDICA && e.ID_MES == mes.ID_MES);
+                
+
+                    if (tieneRelacion)
+                    {
+                        <td class="centrado">
+                            <img src="~/Content/images/wrench.png" class="icono-check" alt="check">
+                        </td>
+                    }
+                    else
+                    {
+                        <td class="centrado">
+                        </td>
+                    }
+
+
+
+
+                }
+            </tr>
+        }
+    </tbody>
+</table>

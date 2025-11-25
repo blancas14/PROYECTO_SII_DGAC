@@ -1,0 +1,63 @@
+﻿@model List<Entidades.T_GENM_VUELO_PERTUBADOR>
+
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            <i class="fa fa-list-alt"></i>
+            <b>Listado de Vuelo Perturbador - PDF</b>
+        </h3>
+    </div>
+    <div class="panel-body">
+        @if (Model != null && Model.Any())
+        {
+
+            foreach (var grupo in Model.GroupBy(item => item.ID_PERSONA_JURIDICA))
+            {
+                <div class="razon-social">
+                    <strong>
+                        <i class="fa fa-plane"></i> <!-- Icono de aeronave -->
+                        @grupo.First().RAZON_SOCIAL <!-- Nombre de la razón social -->
+                    </strong>
+                    <hr class="separator"> <!-- Línea separadora -->
+                </div>
+                <div class="row">
+                    @foreach (var item in grupo)
+                    {
+                        <div class="col-lg-2">
+                            <div class="item" data-uid="@item.XID_VUELO_PERTUBADOR">
+                                <div class="img-wrapper">
+                                    <img src="~/Content/file-types/pdf.png" class="img-fluid" alt="">
+                                </div>
+                                <div class="title-wrapper">@item.NUMERO_GEN</div>
+                                <div class="download-button btn-group">
+                                    <button class="btn btn-primary btnPDF" data-tool="tooltip" data-numero="@item.NUMERO_GEN" title="Descargar">
+                                        <i class="fa fa-download"></i>
+                                    </button>
+                                    <button class="btn btn-danger btnDescartar" data-tool="tooltip" title="Descartar" data-id="@item.XID_VUELO_PERTUBADOR">
+                                        <i class="fa fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+
+
+
+            }
+
+            <button id="btnUnirPDF" class="btn btn-success btn-block btn-lg"><i class="fa fa-file-pdf-o"></i> Unir PDF</button>
+
+        }
+        else
+        {
+            <div class="no-records">
+                <p>No se encontraron archivos disponibles.</p>
+            </div>
+        }
+
+
+    </div>
+
+</div>

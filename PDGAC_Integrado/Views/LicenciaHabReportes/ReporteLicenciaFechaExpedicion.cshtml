@@ -1,0 +1,140 @@
+﻿@using Entidades
+@model List<T_MAE_TIPO_LICENCIA>
+@{
+    ViewBag.Title = "ReporteLicenciaFechaExpedicion";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="~/Content/EstiloLicencia.css" rel="stylesheet" />
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            Reporte Licencias Expedidas Por Periodos
+        </h3>
+    </div>
+    <div class="panel-body">
+        @using (Html.BeginForm("AUXFORM"))
+        {
+            <div class="form-horizontal">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder">Reporte Licencias Expedidas Por Periodos</legend>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label for="" class="col-sm-4 control-label">Tipo de Licencia</label>
+                                <div class="col-sm-8">
+                                    <select name="ID_TIPO_LICENCIA" id="ID_TIPO_LICENCIA">
+                                        <option class=""></option>
+                                        @foreach (var TIPO_LICENCIA in Model)
+                                        {
+                                            <option value="@TIPO_LICENCIA.XID_TIPO_LICENCIA">@TIPO_LICENCIA.DESCRIPCION_ESPANOL</option>
+                                        }
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label for="" class="col-sm-4 control-label">Fecha de Expedicion Desde</label>
+                                <div class="col-sm-8">
+                                    <input id="FECHA_EXP_DESDE" name="FECHA_EXP_DESDE" type="text" class="form-control" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label for="" class="col-sm-4 control-label">Fecha de Expedicion Hasta</label>
+                                <div class="col-sm-8">
+                                    <input id="FECHA_EXP_HASTA" name="FECHA_EXP_HASTA" type="text" class="form-control" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <div class="col-sm-offset-4 col-sm-8">
+                                    <button type="submit" class="btn btn-primary">Buscar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-12 col-md-12">
+                        <div id="divErrorReporte" class="alert alert-warning alert-dismissible" style="display: none">
+                            <strong>No se puede Mostrar el Reporte</strong>
+                            <ul id="divErrorReporte"></ul>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        }
+        <div id="ajaxDiv">
+
+        </div>
+    </div>
+</div>
+
+<script>
+    $(function () {
+        $("#ID_TIPO_LICENCIA").css("width", "100%").kendoComboBox({
+            placeholder: "[SELECCIONAR]"
+        });
+        $("#FECHA_EXP_DESDE").css("width", "100%").kendoDatePicker();
+        $("#FECHA_EXP_HASTA").css("width", "100%").kendoDatePicker();
+
+        $("#AUXFORM").submit(function (e) {
+            e.preventDefault();
+            if (validaReporte()) {
+                $.ajax({
+                    url: "@Url.Action("rptLicenciaFechaExpedicion")",
+                    data: $(this).serialize(),
+                    success: function (result) {
+                        $("#ajaxDiv").html("<iframe src='/Content/Reporte/rptInterface.aspx?NOMREPORT=" + result.REPORT_VIEW + "' style='width: 100%; height: 100vh; border: thin;'></iframe>");
+                    }
+                });
+
+            } else {
+                $("#ajaxDiv").html("");
+            }
+        });
+
+        function validaReporte() {
+            $(".valError").removeClass("valError");
+            var objData = [];
+            var flg = true;
+            var desde = $("#FECHA_EXP_DESDE").val();
+            var hasta = $("#FECHA_EXP_HASTA").val();
+
+            if (!kendo.parseDate(desde)) {
+                flg = false;
+                $("#FECHA_EXP_DESDE").parents("span").addClass("valError");
+                objData.push({ "FECHA_EXP_DESDE": [{ ErrorMessage: "Debe seleccionar una Fecha Inicial" }] })
+            }
+
+            if (!kendo.parseDate(hasta)) {
+                flg = false;
+                $("#FECHA_EXP_HASTA").parents("span").addClass("valError");
+                objData.push({ "FECHA_EXP_HASTA": [{ ErrorMessage: "Debe seleccionar una Fecha Final" }] })
+            }
+
+            if ($("#ID_TIPO_LICENCIA").data("kendoComboBox").selectedIndex == -1 || $("#ID_TIPO_LICENCIA").val() == "") {
+                flg = false;
+                $("#ID_TIPO_LICENCIA").parents("span").addClass("valError");
+                objData.push({ "ID_TIPO_LICENCIA": [{ ErrorMessage: "Debe seleccionar un Tipo Licencia" }] })
+            }
+
+            if (flg) {
+                $("#divErrorReporte").hide();
+            }
+            else {
+                $("#divErrorReporte").html('<strong>No se puede Mostrar el Reporte</strong><ul id="ulListaErrorReporte"></ul>');
+                errorAddJS("divErrorReporte", "ulListaErrorReporte", objData)
+            }
+
+            return flg;
+        }
+    });
+</script>

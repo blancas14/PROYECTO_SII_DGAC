@@ -1,0 +1,104 @@
+﻿@model Entidades.T_GENM_BANDEJA_ARCHIVO
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header modal-header-primary">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title"><span class="fa fa-book"></span> Seguimiento Archivo - <small style="color: #fff; font-weight: 700;">@Model.NOMBRE_ARCHIVO.ToUpper()</small></h4>
+        </div>
+        <div class="modal-body">
+            <div class="row">
+                <div class="col-sm-12">
+                    <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaError"></ul>
+                    </div>
+                </div>
+                <div class="col-sm-12" style="margin-bottom:20px;">
+                    @using (Html.BeginForm(null, null, FormMethod.Post, new { id = "formBandejaArchivo" }))
+                    {
+                        <div class="form-horizontal">
+                            <div class="col-sm-offset-2 col-sm-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.ID_MOTIVO_ENVIO_ARCHIVO, new { @class = "col-sm-4 control-label" })
+                                    <div class="col-sm-8">
+                                        @Html.DropDownListFor(model => model.ID_MOTIVO_ENVIO_ARCHIVO, new SelectList(ViewBag.lGenmMovitoEnvioArchivo, "ID_MOTIVO_ENVIO_ARCHIVO", "DESCRIPCION"), "TODOS", new { id = "kcbHistorialMotivoEnvioArchivo", @class = "" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-2">
+                                <button type="submit" class="btn">BUSCAR</button>
+                            </div>
+                        </div>
+                    }
+                </div>
+                <div class="col-sm-12">
+                    <div id="historial"></div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button type="button" class="btn" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    var historial;
+
+    $(function () {
+        $("#kcbHistorialMotivoEnvioArchivo").kendoComboBox({
+            placeholder: "[SELECCIONE]",
+            dataTextField: "DESCRIPCION",
+            dataValueField: "ID_MOTIVO_ENVIO_ARCHIVO"
+        }).data("kendoComboBox").input.attr("readonly", true);
+
+        $("#formBandejaArchivo").submit(function (e) {
+            e.preventDefault();
+            $("#historial").data("kendoGrid").dataSource.page(1);
+        });
+
+        historial = $("#historial").kendoGrid({
+            dataSource: {
+                transport: {
+                    read: {
+                        url: "@Url.Action("ListarHistorialArchivo", new { GUID_ARCHIVO = Model.GUID_ARCHIVO })",
+                        type: "GET",
+                        data: function () {
+                            return {
+                                ID_MOTIVO_ENVIO_ARCHIVO: $("#kcbHistorialMotivoEnvioArchivo").val()
+                            };
+                        }
+                    }
+                },
+                schema: {
+                    data: "data",
+                    total: "total",
+                    model: { id: "ID_BANDEJA_ARCHIVO" }
+                },
+                serverPaging: true
+            },
+            columns: [
+                { field: "ID_BANDEJA_ARCHIVO", hidden: true },
+                { field: "NOMBRE_ARCHIVO", hidden: true },
+                { field: "MENSAJE", hidden: true },
+                { field: "REMITENTE", title: "REMITENTE", width: "140px" },
+                { field: "MENSAJE_CORTO", title: "MENSAJE" },
+                { field: "MOTIVO_ENVIO_ARCHIVO", title: "MOTIVO ENVÍO", width: "140px" },
+                { field: "XFEC_REG", title: "FEC. ENVÍO", width: "140px" },
+                { field: "DESTINATARIO", title: "DESTINATARIO", width: "140px" },
+                { field: "XFEC_ACT", title: "FEC. ACEPTADO", width: "140px" },
+                {
+                    title: "",
+                    width: "55px",
+                    template: "<button onclick=\"window.open('@Url.Action("ObtenerVersionArchivoFisico")?VERSION=#: ID_BANDEJA_ARCHIVO #&NOMBRE_ARCHIVO=#: NOMBRE_ARCHIVO #', '_blank')\" class='btn btn-sm btn-default'><span class='fa fa-download'></span></button>"
+                },
+            ],
+            selectable: true,
+            pageable: {
+                pageSize: 5
+            }
+        });
+    });
+</script>

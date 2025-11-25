@@ -1,0 +1,133 @@
+﻿@model Entidades.T_GENM_CERTIFICACION_OFICIALES
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="~/Content/StyleCertiOfi.css" rel="stylesheet" />
+<script src="~/Content/Scripts/Base/CertificacionOficiales/js_Editar.js"></script>
+
+@using (Html.BeginForm("frmAgregarPersonalSeguridad"))
+{
+    <div class="panel panel-primary">
+        <div class="panel-heading">
+            <h3 class="panel-title text-center fw-semibold">
+                Certificación de Oficiales
+                <br /> @UtilesWeb.VariablesWeb.oT_Genm_Usuario.RAZON_SOCIAL
+            </h3>
+        </div>
+        <div class="panel-body">
+            <div class="well well-sm">
+                <div class="row">
+                    <div class="col-md-4">
+                        <h4><strong>ENVIADO</strong></h4>
+                        <p>@Model.XFEC_REG</p>
+                    </div>
+                    <div class="col-md-4">
+                        <h4><strong>PROCESADO</strong></h4>
+                        <p>@(String.IsNullOrEmpty(Model.XFEC_ACT) ? Model.DESC_ESTADO_CERTI_OFI : Model.XFEC_ACT)</p>
+                    </div>
+                    <div class="col-md-4">
+                        @switch ((UtilFactoria.EnumEstadoCertiOfi)Model.ID_ESTADO_CERTI_OFI)
+                        {
+                            case UtilFactoria.EnumEstadoCertiOfi.Atendido:
+                                <div>
+                                    <h4><strong>@Model.DESC_ESTADO_CERTI_OFI</strong></h4>
+                                    <p>VIGENCIA: @Model.XFECHA_EXPEDICION - @Model.XFECHA_VENCIMIENTO</p>
+                                </div>
+                                break;
+                            case UtilFactoria.EnumEstadoCertiOfi.Rechazado:
+                                <div>
+                                    <h4><strong>@Model.DESC_ESTADO_CERTI_OFI</strong></h4>
+                                    <p>@Model.OBSERVACION</p>
+                                </div>
+                                break;
+                            default:
+                                <div>
+                                    <h4><strong>RESPUESTA</strong></h4>
+                                    <p>@Model.DESC_ESTADO_CERTI_OFI</p>
+                                </div>
+                                break;
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <fieldset class="dhhBorder">
+                <legend class="dhhBorder">Entrenamiento Práctico en el Trabajo</legend>
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label for="DESC_RAP_CERTI_OFI">RAP</label>
+                            <p class="form-control-static">@Html.DisplayFor(m => m.DESC_RAP_CERTI_OFI)</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="XID_HABILITACION_EPT">HABILITACIÓN EPT</label>
+                            <ul>
+                                @foreach (var item in Model.T_GEND_CERTI_OFI_HAB_EPT)
+                                {
+                                    <li>@item.DESC_HABILITACION_EPT</li>
+                                }
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label for="DESC_CIUDAD">CIUDAD</label>
+                            <p class="form-control-static">@Html.DisplayFor(m => m.DESC_CIUDAD)</p>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset class="dhhBorder">
+                <legend class="dhhBorder">Personal de Seguridad</legend>
+                <div class="table-wrap">
+                    <table class="table table-bordered" id="gridCertificacionOficiales">
+                        <thead>
+                            <tr>
+                                <th>TIPO DOCUMENTO</th>
+                                <th>Nº DOCUMENTO</th>
+                                <th>NOMBRES</th>
+                                <th>APELLIDO PATERNO</th>
+                                <th>APELLIDO MATERNO</th>
+                                <th>ADJUNTO</th>
+                                <th>ACCIONES</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.T_GEND_CERTI_OFI_PERSONAL_SEG)
+                            {
+                                <tr>
+                                    <td data-title="TIPO DOCUMENTO">@item.DESC_TIPO_DOCUMENTO</td>
+                                    <td data-title="Nº DOCUMENTO">@item.NUMERO_DOCUMENTO</td>
+                                    <td data-title="NOMBRES">@item.NOMBRES</td>
+                                    <td data-title="APELLIDO PATERNO">@item.APELLIDO_PATERNO</td>
+                                    <td data-title="APELLIDO MATERNO">@item.APELLIDO_MATERNO</td>
+                                    <td data-title="ADJUNTO" class="text-center">
+                                        <button type="button" class="btn btn-primary btn-outline download" data-url="@Url.Action("DownloadAdjuntoCertiOfi", new { XID_CERTI_OFI_PERSONAL_SEG = item.XID_CERTI_OFI_PERSONAL_SEG })"><i class="fa fa-download"></i></button>
+                                    </td>
+                                    <td data-title="" class="text-center">
+                                        <button type="button" data-url="@Url.Action("CertiOfiPersonalSeg", new { XID_CERTI_OFI_PERSONAL_SEG = item.XID_CERTI_OFI_PERSONAL_SEG })" class="btn btn-primary modalMTC"><i class="fa fa-edit"></i></button>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </fieldset>
+        </div>
+        <div class="panel-footer">
+            <div class="row">
+                <div class="col-xs-6">
+                    <a href="@Url.Action("CertiOfi", new { XID_CERTIFICACION_OFICIALES = Model.XID_CERTIFICACION_OFICIALES })" class="btn btn-default ui-linkcancel"><i class="fa fa-arrow-left"></i> CANCELAR</a>
+                </div>
+                <div class="col-xs-6 text-right">
+                    <button type="submit" class="btn btn-primary"><i class="fa fa-check"></i> ENVIAR TRÁMITE</button>
+                </div>
+            </div>
+        </div>
+    </div>
+}

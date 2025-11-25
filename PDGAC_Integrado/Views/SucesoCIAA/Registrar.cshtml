@@ -1,0 +1,755 @@
+﻿@model Entidades.T_GENM_SUCESO_AEREO
+@{
+    ViewBag.Title = "Registro";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script src="~/Content/Scripts/Base/SucesoCIAA/js_Registrar.js" type="text/javascript"></script>
+
+<style>
+    .fw-semibold {
+        font-weight: 600;
+    }
+
+    .w-75 {
+        max-width: 75px;
+    }
+
+    .mb-1 {
+        margin-bottom: 10px;
+    }
+
+    .mb-0 {
+        margin-bottom: 0;
+    }
+
+    .pe-0 {
+        padding-right: 0px;
+    }
+
+    fieldset.dhhBorder {
+        margin-bottom: 2rem;
+    }
+
+    .dhhBorder .text-center {
+        text-align: center !important;
+    }
+
+    .text-nowrap {
+        white-space: nowrap;
+    }
+
+    .text-normal {
+        text-transform: none !important;
+    }
+
+    .text-danger {
+        color: #a94442 !important;
+    }
+
+    tr th {
+        font-weight: 600 !important;
+    }
+
+    .div-error {
+        text-align: left;
+        color: #a94442;
+        margin-top: 10px;
+        margin-bottom: 0;
+    }
+
+    .file-loading {
+        width: 100%;
+    }
+
+    .has-error .k-dropdown-wrap, .has-error .k-multiselect-wrap, .has-error .k-picker-wrap {
+        border: 1px solid #a94442;
+    }
+
+    .has-error .control-label {
+        color: #333 !important;
+    }
+
+    @@media screen and (max-width: 800px) {
+        .mobile .k-widget table {
+            border: 0;
+        }
+
+            .mobile .k-widget table thead, table colgroup {
+                display: none;
+            }
+
+            .mobile .k-widget table tr td:nth-child(1) {
+                border-width: 0 0 0 1px;
+            }
+
+            .mobile .k-widget table td {
+                display: block;
+            }
+
+        .w-75 {
+            max-width: none;
+        }
+    }
+</style>
+
+<br />
+
+<div class="row">
+    <div class="col-xs-6">
+        <a href="@Url.Action("Index")" class="btn btn-default"><i class="fa fa-arrow-left"></i> Cancelar</a>
+    </div>
+    <div class="col-xs-6 text-right">
+        Formato F-CIAA
+    </div>
+</div>
+
+<h4 class="text-center fw-semibold">
+    AUTORIDAD DE INVESTIGACIÓN DE ACCIDENTES E INCIDENTES DE AVIACIÓN DEL PERU
+    COMISIÓN DE INVESTIGACIÓN DE ACCIDENTES DE AVIACIÓN – CIAA
+</h4>
+
+@using (Html.BeginForm("frmSucesoAereo"))
+{
+    @Html.HiddenFor(m => m.XID_SUCESO_AEREO)
+
+    <div class="panel panel-primary">
+        <div class="panel-body">
+            <div class="form-horizontal">
+                <div class="row">
+                    <div class="col-xs-6 text-right">
+                        <p class="form-control-static fw-semibold">Confidencial</p>
+                    </div>
+                    <div class="col-xs-6">
+                        <label class="radio-inline fw-semibold">
+                            @Html.RadioButtonFor(m => m.FLG_CONFIDENCIAS, true) SI
+                        </label>
+                        <label class="radio-inline fw-semibold">
+                            @Html.RadioButtonFor(m => m.FLG_CONFIDENCIAS, false) NO
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="panel panel-primary">
+        <div class="panel-heading text-center">
+            FORMULARIO DE REGISTRO DE SUCESO AÉREO PARA EVALUACIÓN DE INVESTIGACIÓN
+        </div>
+        <div class="panel-body">
+            <fieldset class="dhhBorder">
+                <legend class="dhhBorder fw-semibold">CLASIFICACIÓN DEL SUCESO</legend>
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="form-group">
+                            @Html.DropDownListFor(m => m.XID_CLASIFICACION_SUCESO, new SelectList(ViewBag.SelClasificacionSuceso, "XID_CLASIFICACION_SUCESO", "DESCRIPCION"), "-- SELECCIONE --", new { @class = "form-control kDropDownList", placeholder = "-- CLASIFICACIÓN DEL SUCESO --" })
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-horizontal">
+                            <div class="form-group">
+                                @Html.LabelFor(m => m.CODIGO_CIAA, new { @class = "col-md-5 control-label" })
+                                <div class="col-md-7">
+                                    @Html.TextBoxFor(m => m.CODIGO_CIAA, new { @class = "form-control", placeholder = "CODIGO CIAA" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset class="dhhBorder">
+                <legend class="dhhBorder fw-semibold">INFORMACIÓN BÁSICA</legend>
+                <div class="form-group">
+                    @Html.LabelFor(m => m.INFORMACION_BASICA)
+                    @Html.TextAreaFor(m => m.INFORMACION_BASICA, new { @class = "form-control text-normal", rows = 3, maxlength = 2000, onkeyup = "countChar(this, 2000)" })
+                    <div><span class="char-num">2000</span> caracteres</div>
+                </div>
+            </fieldset>
+
+            <div class="row">
+                <div class="col-md-8">
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder fw-semibold">DATOS DEL SUCESO (ADREP)</legend>
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.XID_FASE_VUELO_SUCESO)
+                            @Html.DropDownListFor(m => m.XID_FASE_VUELO_SUCESO, new SelectList(ViewBag.SelFaseVueloSuceso, "XID_FASE_VUELO_SUCESO", "DESCRIPCION"), "-- SELECCIONE --", new { @class = "form-control kDropDownList", placeholder = "-- FASE DE VUELO --" })
+                        </div>
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.XIDS_CATEGORIA_SUCESO)
+                            @Html.ListBoxFor(m => m.XIDS_CATEGORIA_SUCESO, new SelectList(ViewBag.SelCategoriaSuceso, "XID_TAXONOMIA_SUCESO", "NOMBRE_COMPLETO"), new { @class = "form-control", placeholder = "-- POSIBLE CATEGORÍA --" })
+                        </div>
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.XID_TIPO_OPERACION_SUCESO)
+                            @Html.DropDownListFor(m => m.XID_TIPO_OPERACION_SUCESO, new SelectList(ViewBag.SelTipoOperacionSuceso, "XID_TIPO_OPERACION_SUCESO", "DESCRIPCION"), "-- SELECCIONE --", new { @class = "form-control kDropDownList", placeholder = "-- TIPO DE OPERACIÓN --" })
+                        </div>
+                    </fieldset>
+                </div>
+                <div class="col-md-4">
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder fw-semibold">FATALIDADES</legend>
+                        <div class="row">
+                            <div class="col-xs-4">
+                                <div class="form-group">
+                                    @Html.LabelFor(m => m.TRIPULACION)
+                                    @Html.TextBoxFor(m => m.TRIPULACION, new { @type = "number", @class = "form-control", placeholder = "0", min = 0 })
+                                </div>
+                            </div>
+                            <div class="col-xs-4">
+                                <div class="form-group">
+                                    @Html.LabelFor(m => m.PASAJEROS)
+                                    @Html.TextBoxFor(m => m.PASAJEROS, new { @type = "number", @class = "form-control", placeholder = "0", min = 0 })
+                                </div>
+                            </div>
+                            <div class="col-xs-4">
+                                <div class="form-group">
+                                    @Html.LabelFor(m => m.OTROS)
+                                    @Html.TextBoxFor(m => m.OTROS, new { @type = "number", @class = "form-control", placeholder = "0" })
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+
+            <fieldset class="dhhBorder">
+                <legend class="dhhBorder fw-semibold">DATOS DE LA AERONAVE</legend>
+                <div class="row">
+                    <div class="col-md-11">
+                        <div class="row">
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    @Html.LabelFor(m => m.MATRICULA)
+                                    <div class="input-group">
+                                        @Html.TextBoxFor(m => m.MATRICULA, new { @class = "form-control", placeholder = "AA-0000" })
+                                        <div class="input-group-btn">
+                                            <button type="button" class="btn btn-primary" id="btnEditMatricula" style="display: none" data-toggle="tooltip" data-placement="bottom" title="Editar Matrícula">
+                                                <i class="fa fa-pencil"></i> <span class="hidden-md hidden-lg">Editar Matrícula</span>
+                                            </button>
+                                            <button type="button" class="btn btn-primary" id="btnSelMatricula" data-toggle="tooltip" data-placement="bottom" title="Buscar Matrícula">
+                                                <i class="fa fa-search"></i> <span class="hidden-md hidden-lg">Buscar Matrícula</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div id="divErrMatricula" class="text-nowrap fw-semibold" style="display: none"></div>
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    @Html.LabelFor(m => m.FABRICANTE)
+                                    @Html.TextBoxFor(m => m.FABRICANTE, new { @class = "form-control", placeholder = "FABRICANTE", @disabled = true })
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    @Html.LabelFor(m => m.MODELO)
+                                    @Html.TextBoxFor(m => m.MODELO, new { @class = "form-control", placeholder = "MODELO", @disabled = true })
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    @Html.LabelFor(m => m.NUMERO_SERIE, new { @class = "text-nowrap" })
+                                    @Html.TextBoxFor(m => m.NUMERO_SERIE, new { @class = "form-control", placeholder = "NUM. DE SERIE", @disabled = true })
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    @Html.LabelFor(m => m.FECHA_FABRICACION)
+                                    @Html.TextBoxFor(m => m.FECHA_FABRICACION, new { @class = "form-control", placeholder = "AÑO DE FABRICACIÓN", @disabled = true })
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    @Html.LabelFor(m => m.PESO_AERONAVE, new { @class = "text-nowrap" })
+                                    @Html.TextBoxFor(m => m.PESO_AERONAVE, new { @class = "form-control", placeholder = "0", @disabled = true })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(m => m.PROPIETARIO_AERONAVE, new { @class = "text-nowrap" })
+                                    @Html.DropDownListFor(m => m.PROPIETARIO_AERONAVE, new SelectList(ViewBag.SelPersonaJuridica, "RAZON_SOCIAL", "RAZON_SOCIAL"), "", new { @class = "form-control kComboBox", placeholder = "-- NOMBRE DEL PROPIETARIO DE LA AERONAVE --", @disabled = true })
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(m => m.EXPLOTADOR_ARRENDADOR, new { @class = "text-nowrap" })
+                                    @Html.DropDownListFor(m => m.EXPLOTADOR_ARRENDADOR, new SelectList(ViewBag.SelPersonaJuridica, "RAZON_SOCIAL", "RAZON_SOCIAL"), "", new { @class = "form-control kComboBox", placeholder = "-- EXPLOTADOR Y ARRENDADOR --", @disabled = true })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-1">
+                        <div class="form-group">
+                            <label class="visible-md visible-lg">&nbsp;</label>
+                            <button type="button" class="btn btn-primary btn-block" id="btnAddMatricula" data-toggle="tooltip" data-placement="bottom" title="Agregar Matrícula" disabled>
+                                <i class="fa fa-plus"></i> <span class="hidden-md hidden-lg">Agregar Matrícula</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="mobile L_AERONAVE_SUCESO_AEREO">
+                    <table id="gridMatricula">
+                        <thead>
+                            <tr>
+                                <th data-field="XID_AERONAVE_SUCESO_AEREO">XID_AERONAVE_SUCESO_AEREO</th>
+                                <th data-field="MATRICULA">MATRICULA</th>
+                                <th data-field="FABRICANTE">FABRICANTE</th>
+                                <th data-field="MODELO">MODELO</th>
+                                <th data-field="NUMERO_SERIE">N° DE SERIE</th>
+                                <th data-field="FECHA_FABRICACION">AÑO DE FABRICACIÓN</th>
+                                <th data-field="PESO_AERONAVE">PESO</th>
+                                <th data-field="PROPIETARIO_AERONAVE">PROPIETARIO</th>
+                                <th data-field="EXPLOTADOR_ARRENDADOR">EXPLOTADOR</th>
+                                <th data-field=""></th>
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
+            </fieldset>
+
+            <fieldset class="dhhBorder">
+                <legend class="dhhBorder fw-semibold">LUGAR/FECHA/HORA DONDE Y CUANDO OCURRIO EL SUCESO</legend>
+                <div class="row">
+                    <div class="col-md-8">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    @Html.LabelFor(m => m.XID_DEPARTAMENTO)
+                                    @Html.DropDownListFor(m => m.XID_DEPARTAMENTO, new SelectList(ViewBag.SelDepartamento, "XDEPARTAMENTO", "DESCRIPCION"), "", new { @class = "form-control", placeholder = "-- DEPARTAMENTO --" })
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    @Html.LabelFor(m => m.XID_PROVINCIA)
+                                    @Html.DropDownListFor(m => m.XID_PROVINCIA, new SelectList(Enumerable.Empty<SelectListItem>(), "XPROVINCIA", "DESCRIPCION"), "", new { @class = "form-control", placeholder = "-- PROVINCIA --" })
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    @Html.LabelFor(m => m.XID_DISTRITO)
+                                    @Html.DropDownListFor(m => m.XID_DISTRITO, new SelectList(Enumerable.Empty<SelectListItem>(), "XDISTRITO", "DESCRIPCION"), "", new { @class = "form-control", placeholder = "-- DISTRITO --" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.UBICACION)
+                            @Html.TextBoxFor(m => m.UBICACION, new { @class = "form-control", placeholder = "UBICACIÓN" })
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-8">
+                        <label for="text6">COORDENADAS LATITUD/ LONGITUD</label>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="row">
+                                    <div class="col-xs-3 pe-0">
+                                        <div class="form-group">
+                                            @Html.TextBoxFor(m => m.S_GRADOS, new { @type = "number", @class = "form-control", placeholder = "0°" })
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-3 pe-0">
+                                        <div class="form-group">
+                                            @Html.TextBoxFor(m => m.S_MINUTOS, new { @type = "number", @class = "form-control", placeholder = "0'" })
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-4 pe-0">
+                                        <div class="form-group">
+                                            @Html.TextBoxFor(m => m.S_SEGUNDOS, new { @type = "number", @class = "form-control", placeholder = "0\"" })
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-2">
+                                        <p class="form-control-static fw-semibold">S</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="row">
+                                    <div class="col-xs-3 pe-0">
+                                        <div class="form-group">
+                                            @Html.TextBoxFor(m => m.O_GRADOS, new { @type = "number", @class = "form-control", placeholder = "0°" })
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-3 pe-0">
+                                        <div class="form-group">
+                                            @Html.TextBoxFor(m => m.O_MINUTOS, new { @type = "number", @class = "form-control", placeholder = "0'" })
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-4 pe-0">
+                                        <div class="form-group">
+                                            @Html.TextBoxFor(m => m.O_SEGUNDOS, new { @type = "number", @class = "form-control", placeholder = "0\"" })
+                                        </div>
+                                    </div>
+                                    <div class="col-xs-2">
+                                        <p class="form-control-static fw-semibold">O</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(m => m.FECHA_UTC)
+                                    @Html.TextBoxFor(m => m.FECHA_UTC, new { @class = "form-control kDatePicker", placeholder = "FECHA UTC" })
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(m => m.HORA_UTC)
+                                    @Html.TextBoxFor(m => m.HORA_UTC, new { @class = "form-control kMaskedTextBox", placeholder = "HORA UTC" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(m => m.FECHA_LOCAL)
+                                    @Html.TextBoxFor(m => m.FECHA_LOCAL, new { @class = "form-control kDatePicker", placeholder = "FECHA LOCAL" })
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(m => m.HORA_LOCAL)
+                                    @Html.TextBoxFor(m => m.HORA_LOCAL, new { @class = "form-control kMaskedTextBox", placeholder = "HORA LOCAL" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset class="dhhBorder">
+                <legend class="dhhBorder fw-semibold">DATOS DEL PILOTO AL MANDO Y TRIPULACIÓN</legend>
+                <div class="form-inline text-center">
+                    <div class="form-group">
+                        @Html.HiddenFor(m => m.XID_LICENCIA)
+                        @Html.TextBoxFor(m => m.NRO_LICENCIA, new { @class = "form-control", placeholder = "NO LICENCIA" })
+                    </div>
+                    <button type="button" class="btn btn-primary" id="btnSelNoLicencia" disabled><i class="fa fa-arrow-down"></i> Seleccionar</button>
+                    <p class="help-block fw-semibold">&nbsp;&nbsp;&nbsp; Ingresar el número de licencia del piloto al mando.</p>
+                </div>
+                <br />
+                <div class="mobile L_PILOTO_SUCESO_AEREO">
+                    <table id="gridNoLicencia">
+                        <thead>
+                            <tr>
+                                <th data-field="XID_PILOTO_SUCESO_AEREO">XID_PILOTO_SUCESO_AEREO</th>
+                                <th data-field="XID_LICENCIA">XID_LICENCIA</th>
+                                <th data-field="XID_NACIONALIDAD">XID_NACIONALIDAD</th>
+                                <th data-field="NOMBRE_COMPLETO">PILOTO AL MANDO</th>
+                                <th data-field="NRO_LICENCIA">NO LICENCIA</th>
+                                <th data-field="TIPO_LICENCIA">TIPO DE LICENCIA</th>
+                                <th data-field="HABILITACIONES">HABILITACIONES</th>
+                                <th data-field="NACIONALIDAD">NACIONALIDAD</th>
+                                <th data-field=""></th>
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
+                <hr />
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5 class="text-center fw-semibold">NACIONALIDAD DE LA TRIPULACIÓN</h5>
+                        <div class="form-inline text-center">
+                            <div class="form-group">
+                                @Html.LabelFor(m => m.CANTIDAD_TRIPULACION)
+                                @Html.TextBoxFor(m => m.CANTIDAD_TRIPULACION, new { @type = "number", @class = "form-control w-75", placeholder = "0", min = 0 })
+                            </div>
+                            <div class="form-group">
+                                @Html.DropDownListFor(m => m.XID_NACIONALIDAD_TRIPULACION, new SelectList(ViewBag.SelNacionalidad, "XID_NACIONALIDAD", "DESCRIPCION"), "", new { @class = "form-control kComboBox", placeholder = "-- NACIONALIDAD --" })
+                            </div>
+                            <button type="button" class="btn btn-primary" id="btnAddCantTripulacion"><i class="fa fa-plus"></i> Agregar</button>
+                            <div id="divErrCantTripulacion" class="text-nowrap fw-semibold" style="display: none"></div>
+                        </div>
+                        <br />
+                        <div class="mobile L_TRIPU_SUCESO_AEREO">
+                            <table id="gridCantTripulacion">
+                                <thead>
+                                    <tr>
+                                        <th data-field="XID_TRIPU_SUCESO_AEREO">XID_TRIPU_SUCESO_AEREO</th>
+                                        <th data-field="XID_NACIONALIDAD">XID_NACIONALIDAD</th>
+                                        <th data-field="CANTIDAD">CANTIDAD</th>
+                                        <th data-field="NACIONALIDAD">NACIONALIDAD</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <h5 class="text-center fw-semibold">NACIONALIDAD DE LOS PASAJEROS</h5>
+                        <div class="form-inline text-center">
+                            <div class="form-group">
+                                @Html.LabelFor(m => m.CANTIDAD_PASAJERO)
+                                @Html.TextBoxFor(m => m.CANTIDAD_PASAJERO, new { @type = "number", @class = "form-control w-75", placeholder = "0", min = 0 })
+                            </div>
+                            <div class="form-group">
+                                @Html.DropDownListFor(m => m.XID_NACIONALIDAD_PASAJERO, new SelectList(ViewBag.SelNacionalidad, "XID_NACIONALIDAD", "DESCRIPCION"), "", new { @class = "form-control kComboBox", placeholder = "-- NACIONALIDAD --" })
+                            </div>
+                            <button type="button" class="btn btn-primary" id="btnAddCantPasajero"><i class="fa fa-plus"></i> Agregar</button>
+                            <div id="divErrCantPasajero" class="text-nowrap fw-semibold" style="display: none"></div>
+                        </div>
+                        <br />
+                        <div class="mobile L_PASAJERO_SUCESO_AEREO">
+                            <table id="gridCantPasajero">
+                                <thead>
+                                    <tr>
+                                        <th data-field="XID_PASAJERO_SUCESO_AEREO">ID_PASAJERO_SUCESO_AEREO</th>
+                                        <th data-field="XID_NACIONALIDAD">XID_NACIONALIDAD</th>
+                                        <th data-field="CANTIDAD">CANTIDAD</th>
+                                        <th data-field="NACIONALIDAD">NACIONALIDAD</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.ULTIMO_PUNTO_SALIDA)
+                        @Html.DropDownListFor(m => m.ULTIMO_PUNTO_SALIDA, new SelectList(ViewBag.SelAerodromo, "DESCRIPCION", "DESCRIPCION"), "", new { @class = "form-control kComboBox", placeholder = "-- ULTIMO PUNTO DE SALIDA --" })
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.PUNTO_ATERRIZAJE_PREVISTO)
+                        @Html.DropDownListFor(m => m.PUNTO_ATERRIZAJE_PREVISTO, new SelectList(ViewBag.SelAerodromo, "DESCRIPCION", "DESCRIPCION"), "", new { @class = "form-control kComboBox", placeholder = "-- PUNTO DE ATERRIZAJE PREVISTO DE LA AERONAVE --" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>LESIONES</th>
+                                    <th>TRIPULACIÓN</th>
+                                    <th>PASAJEROS</th>
+                                    <th>OTROS</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th>MORTALES</th>
+                                    <td>@Html.TextBoxFor(m => m.NUMERO_TRIPULANTES_MUERTOS, new { @type = "number", @class = "form-control w-75", placeholder = "0", min = 0 })</td>
+                                    <td>@Html.TextBoxFor(m => m.NUMERO_PASAJEROS_MUERTOS, new { @type = "number", @class = "form-control w-75", placeholder = "0", min = 0 })</td>
+                                    <td>@Html.TextBoxFor(m => m.NUMERO_OTROS_MUERTOS, new { @type = "number", @class = "form-control w-75", placeholder = "0", min = 0 })</td>
+                                </tr>
+                                <tr>
+                                    <th>GRAVES</th>
+                                    <td>@Html.TextBoxFor(m => m.NUMERO_TRIPULANTES_GRAVES, new { @type = "number", @class = "form-control w-75", placeholder = "0", min = 0 })</td>
+                                    <td>@Html.TextBoxFor(m => m.NUMERO_PASAJEROS_GRAVES, new { @type = "number", @class = "form-control w-75", placeholder = "0", min = 0 })</td>
+                                    <td>@Html.TextBoxFor(m => m.NUMERO_OTROS_GRAVES, new { @type = "number", @class = "form-control w-75", placeholder = "0", min = 0 })</td>
+                                </tr>
+                                <tr>
+                                    <th>LEVES</th>
+                                    <td>@Html.TextBoxFor(m => m.NUMERO_TRIPULANTES_LEVES, new { @type = "number", @class = "form-control w-75", placeholder = "0", min = 0 })</td>
+                                    <td>@Html.TextBoxFor(m => m.NUMERO_PASAJEROS_LEVES, new { @type = "number", @class = "form-control w-75", placeholder = "0", min = 0 })</td>
+                                    <td>@Html.TextBoxFor(m => m.NUMERO_OTROS_LEVES, new { @type = "number", @class = "form-control w-75", placeholder = "0", min = 0 })</td>
+                                </tr>
+                                <tr>
+                                    <th>NINGUNA</th>
+                                    <td>@Html.TextBoxFor(m => m.NUMERO_TRIPULANTES_ILESOS, new { @type = "number", @class = "form-control w-75", placeholder = "0", min = 0 })</td>
+                                    <td>@Html.TextBoxFor(m => m.NUMERO_PASAJEROS_ILESOS, new { @type = "number", @class = "form-control w-75", placeholder = "0", min = 0 })</td>
+                                    <td>@Html.TextBoxFor(m => m.NUMERO_OTROS_ILESOS, new { @type = "number", @class = "form-control w-75", placeholder = "0", min = 0 })</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.ALCANCE_INVESTIGACION)
+                        @Html.TextAreaFor(m => m.ALCANCE_INVESTIGACION, new { @class = "form-control text-normal", rows = 3, maxlength = 200, onkeyup = "countChar(this, 200)" })
+                        <div><span class="char-num">200</span> caracteres</div>
+                    </div>
+                    <div class="form-group">
+                        @Html.LabelFor(m => m.DELEGACION_ESTADO_SUCESO)
+                        @Html.TextAreaFor(m => m.DELEGACION_ESTADO_SUCESO, new { @class = "form-control text-normal", rows = 3, maxlength = 200, onkeyup = "countChar(this, 200)" })
+                        <div><span class="char-num">200</span> caracteres</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder fw-semibold">Características físicas del lugar del accidente o incidente:</legend>
+                        <div class="form-group">
+                            @Html.TextAreaFor(m => m.CARACTERISTICAS_FISICAS, new { @class = "form-control text-normal", rows = 3, maxlength = 1000, onkeyup = "countChar(this, 1000)" })
+                            <div><span class="char-num">1000</span> caracteres</div>
+                        </div>
+                        @*@Html.TextBoxFor(m => m.URL_ADJUNTAR_DOCUMENTO_1, new { @type = "file", multiple = "multiple" })*@
+                    </fieldset>
+                </div>
+                <div class="col-md-6">
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder fw-semibold">Dificultades de acceso o requisitos especiales para llegar al lugar (detallar):</legend>
+                        <div class="form-group">
+                            @Html.TextAreaFor(m => m.DIFICULTADES_ACCESO, new { @class = "form-control text-normal", rows = 3, maxlength = 1000, onkeyup = "countChar(this, 1000)" })
+                            <div><span class="char-num">1000</span> caracteres</div>
+                        </div>
+                        @*@Html.TextBoxFor(m => m.URL_ADJUNTAR_DOCUMENTO_2, new { @type = "file", multiple = "multiple" })*@
+                    </fieldset>
+                </div>
+            </div>
+
+            @Html.HiddenFor(m => m.XID_AUTORIDAD_REMITENTE)
+
+            <fieldset class="dhhBorder">
+                <legend class="dhhBorder fw-semibold">IDENTIFICACIÓN DE LA AUTORIDAD REMITENTE</legend>
+                @if (ViewBag.AutoridadRemitente != null)
+                {
+                    <p class="fw-semibold"><i class="fa fa-caret-right"></i><i class="fa fa-caret-right"></i> @ViewBag.AutoridadRemitente.DESCRIPCION</p>
+                }
+                <div class="row">
+                    <div class="col-md-6">
+                        <p class="text-justify">Medio para comunicarse en cualquier momento con el investigador encargado y la autoridad de investigación de accidentes del Estado del suceso:</p>
+                        <div class="form-group">
+                            @Html.DropDownListFor(m => m.XID_INVESTIGADOR_ENCARGADO, new SelectList(ViewBag.SelInvestigadorCiaa, "XID_INVESTIGADOR_CIAA", "NOMBRE_COMPLETO"), "", new { @class = "form-control", placeholder = "-- INVESTIGADOR ENCARGADO --" })
+                        </div>
+                        <div class="well well-sm" id="divInvestigador" style="display: none;">
+                            <div class="media">
+                                <div class="media-left">
+                                    <a href="javascript:void(0)">
+                                        <img class="media-object" src="" alt="" width="100" id="FOTO_INVESTIGADOR">
+                                    </a>
+                                </div>
+                                <div class="media-body">
+                                    <h4 class="media-heading">
+                                        <span id="NOMBRE_INVESTIGADOR"></span>
+                                        <button type="button" class="btn btn-link btn-lg pull-right" id="btnEditTrabajador" data-toggle="tooltip" data-placement="bottom" title="Editar Investigador Encargado"><i class="fa fa-pencil"></i></button>
+                                    </h4>
+                                    <dl class="mb-0">
+                                        <dt>E-MAIL</dt>
+                                        <dd id="CORREO_INVESTIGADOR"></dd>
+                                        <dt>TELEFONO</dt>
+                                        <dd id="TELEFONO_INVESTIGADOR"></dd>
+                                        <dt>FIRMA</dt>
+                                        <dd>
+                                            <img src="" alt="" width="100" id="FIRMA_INVESTIGADOR">
+                                        </dd>
+                                    </dl>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.FECHA_AUTORIDAD_REMITENTE)
+                            @Html.TextBoxFor(m => m.FECHA_AUTORIDAD_REMITENTE, new { @class = "form-control kDatePicker", placeholder = "FECHA LOCAL" })
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <p class="fw-semibold">PRESENCIA DE MERCANCÍAS PELIGROSAS A BORDO DE LA AERONAVE:</p>
+                        <div class="text-center">
+                            <label class="radio-inline fw-semibold">
+                                @Html.RadioButtonFor(m => m.FLG_MERCANCIAS_PELIGROSAS, true) SI
+                            </label>
+                            <label class="radio-inline fw-semibold">
+                                @Html.RadioButtonFor(m => m.FLG_MERCANCIAS_PELIGROSAS, false) NO
+                            </label>
+                        </div>
+                        <br />
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.DETALLE_MERCANCIAS_PELIGROSAS)
+                            @Html.TextAreaFor(m => m.DETALLE_MERCANCIAS_PELIGROSAS, new { @class = "form-control text-normal", rows = 3, maxlength = 200, onkeyup = "countChar(this, 200)", @disabled = true })
+                            <div><span class="char-num">200</span> caracteres</div>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset class="dhhBorder">
+                <legend class="dhhBorder fw-semibold">
+                    CONFORMIDAD DE RECEPCIÓN DE LA PRESENTE NOTIFICACIÓN DE FORMALIZACIÓN DE INVESTIGACIÓN DE SUCESO AÉREO
+                    POR EL OPERADOR O REPRESENTANTE DEL OPERADOR DE SERVICIOS AÉREOS O CENTRO DE INSTRUCCIÓN (*)
+                </legend>
+                <div class="form-horizontal">
+                    <div class="row">
+                        <div class="col-md-10">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        @Html.LabelFor(m => m.NOMBRE_OPERADOR, new { @class = "col-sm-3 control-label" })
+                                        <div class="col-sm-9">
+                                            @Html.TextBoxFor(m => m.NOMBRE_OPERADOR, new { @class = "form-control", placeholder = "NOMBRE" })
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        @Html.LabelFor(m => m.EMAIL_OPERADOR, new { @class = "col-sm-3 control-label" })
+                                        <div class="col-sm-9">
+                                            @Html.TextBoxFor(m => m.EMAIL_OPERADOR, new { @class = "form-control text-normal", placeholder = "EMAIL" })
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        @Html.LabelFor(m => m.TELEFONO_OPERADOR, new { @class = "col-sm-3 control-label" })
+                                        <div class="col-sm-9">
+                                            @Html.TextBoxFor(m => m.TELEFONO_OPERADOR, new { @class = "form-control", placeholder = "TELEFONO CELULAR" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        @Html.LabelFor(m => m.XID_CARGO_OPERADOR, new { @class = "col-sm-3 control-label" })
+                                        <div class="col-sm-9">
+                                            @Html.DropDownListFor(m => m.XID_CARGO_OPERADOR, new SelectList(ViewBag.SelCargoOperador, "XID_CARGO_OPERADOR", "DESCRIPCION"), "-- SELECCIONE --", new { @class = "form-control kDropDownList", placeholder = "-- CARGO --" })
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        @Html.LabelFor(m => m.FECHA_OPERADOR, new { @class = "col-sm-3 control-label" })
+                                        <div class="col-sm-9">
+                                            @Html.TextBoxFor(m => m.FECHA_OPERADOR, new { @class = "form-control kDatePicker", placeholder = "FECHA" })
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-2 mb-1">
+                            <button type="button" class="btn btn-primary btn-block" id="btnAddOperador"><i class="fa fa-plus"></i> Agregar</button>
+                        </div>
+                    </div>
+                    <div id="divErrOperador" class="text-nowrap fw-semibold" style="display: none"></div>
+                    <p class="help-block">
+                        (*) Esta parte del formulario deberá ser firmada por un representante del operador, reconocido como Personal de Dirección por la Autoridad de Aviación Civil DGAC o por parte de la autoridad del Estado de matrícula.
+                    </p>
+                    <div class="mobile L_RECEPCION_SUCESO_AEREO">
+                        <table id="gridOperador">
+                            <thead>
+                                <tr>
+                                    <th data-field="XID_RECEPCION_SUCESO_AEREO">XID_RECEPCION_SUCESO_AEREO</th>
+                                    <th data-field="NOMBRE">NOMBRE</th>
+                                    <th data-field="CARGO">CARGO</th>
+                                    <th data-field="FECHA">FECHA</th>
+                                    <th data-field="EMAIL">EMAIL</th>
+                                    <th data-field="TELEFONO">TELEFONO</th>
+                                    <th data-field=""></th>
+                                </tr>
+                            </thead>
+                        </table>
+                    </div>
+                </div>
+            </fieldset>
+
+            <div id="divErrSucesoAereo" class="alert alert-warning" style="display: none">
+                <strong>No se puede grabar</strong>
+                <ul id="ulErrorSucesoAereo"></ul>
+            </div>
+
+            <p>
+                <button type="submit" class="btn btn-success btn-block btn-lg">Guardar</button>
+            </p>
+        </div>
+            </div>
+        }

@@ -1,0 +1,383 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades
+@model T_GEND_ACTIVIDAD_DS
+@{
+    ViewBag.Title = "Index";
+}
+
+<style>
+    .btn-default2 {
+        background: #777;
+        color: #fff;
+        border-color: #666;
+    }
+
+        .btn-default2:hover {
+            color: #fff;
+            background: #666;
+        }
+
+    #navCalendarIndex {
+        font-weight: 600;
+    }
+
+        #navCalendarIndex li {
+            vertical-align: bottom;
+        }
+
+            #navCalendarIndex li a {
+                border: 1px solid;
+                background: #428bca;
+                color: #fff;
+            }
+</style>
+
+@using (Html.BeginForm("formCalendarIndex"))
+{
+    <input type="hidden" name="XID_PLAN_VIGILANCIA_DS" value="@Model.XID_PLAN_VIGILANCIA_DS">
+    <input type="hidden" name="XID_ANO" value="@Model.XID_ANO">
+    <input type="hidden" name="DESC_ANO" id="hiddenAnoCalendarIndex" value="@Model.DESC_ANO">
+    <input type="hidden" name="XID_DIRECCION_COORDINACION" value="@Model.XID_DIRECCION_COORDINACION">
+    <input type="hidden" name="XID_PERSONA_JURIDICA" value="@Model.XID_PERSONA_JURIDICA">
+    <input type="hidden" name="XID_AERODROMO" value="@Model.XID_AERODROMO">
+    <input type="hidden" name="XID_HELIPUERTO" value="@Model.XID_HELIPUERTO">
+    <input type="hidden" name="XID_GIRO" value="@Model.XID_GIRO">
+    <input type="hidden" name="ID_MES" id="hiddenMesCalenderIndex" value="@Model.ID_MES">
+    <input type="hidden" name="FLG_COORDINACION_TECNICA" value="@Model.FLG_COORDINACION_TECNICA">
+    <input type="hidden" name="XDES_RAZON_SOCIAL" value="@Model.XDES_RAZON_SOCIAL">
+    <input type="hidden" name="XID_GIROS" value="@Model.XID_GIROS">
+    <input type="hidden" name="XID_HABILITACIONES" value="@Model.XID_HABILITACIONES">
+    <input type="hidden" name="INSPECTOR_ACCESO" value="@ViewData["XINSPECTOR_ACCESO"]">
+    
+
+    <div class="row">
+        @if (Model.FLG_COORDINACION_TECNICA == 49 || Model.FLG_COORDINACION_TECNICA == 51)
+        {
+            <div class="col-lg-9">
+                <ul class="nav nav-tabs nav-justified" id="navCalendarIndex">
+                    <li role="presentation"><a href="@Url.Action("AddInspeccionesPlanVigiProgramadasAirOpe", "PlanVigilanciaDetalleMes")" class="submitCalendarIndex">Inspecciones del Plan de Vigilancia</a></li>
+                    <li role="presentation"><a href="@Url.Action("InspeccionNoProgramada", "Inspeccion")" class="submitInspeccionNoProgramada">Registrar Inspección No Programada</a></li>
+                    <li role="presentation"><a href="@Url.Action("InspeccionComplementaria", "Inspeccion")" class="submitInspeccionComplementaria">Registrar Inspección Complementaria</a></li>
+                    @*
+                    <li role="presentation">
+                        <a href="@Url.Action("InspeccionesProgramadas", "Inspeccion")" class="submitInspeccionesProgramadas">
+                            Registrar Inspecciones
+                            <span id="badgePlanificarInspecciones" class="badge"> 0</span>
+                        </a>
+                    </li>
+                    *@
+                </ul>
+                <div id="Calendar" style="margin-top:10px;margin-bottom:10px;"></div>
+            </div>
+        }
+        else
+        {
+            <div class="col-lg-9">
+                <ul class="nav nav-tabs nav-justified" id="navCalendarIndex">
+                    <li role="presentation"><a href="@Url.Action("addInspeccionesPlanVigiProgramadas","PlanVigilanciaDetalleMes")" class="submitCalendarIndex">Inspecciones del Plan de Vigilancia</a></li>
+                    <li role="presentation"><a href="@Url.Action("InspeccionNoProgramada", "Inspeccion")" class="submitInspeccionNoProgramada">Registrar Inspección No Programada</a></li>
+                    @*<li role="presentation"><a href="@Url.Action("InspeccionComplementaria", "Inspeccion")" class="submitInspeccionComplementaria">Registrar Inspección Complementaria</a></li>*@
+                </ul>
+                <div id="Calendar" style="margin-top:10px;margin-bottom:10px;"></div>
+            </div>
+        }
+        <div class="col-lg-3">
+            <div class="form-group">
+                <label class="control-label">Tipo Actividad</label>
+                <select name="ID_TIPO_ACTIVIDAD_DS" id="XTIPO_ACTIVIDAD_DS" class="form-control">
+                    <option value="0">[MOSTRAR TODO]</option>
+                    @foreach (var item in @ViewBag.ListTipoActividad)
+                    {
+                        <option value="@item.ID_TIPO_ACTIVIDAD_DS">@item.DESCRIPCION</option>
+                    }
+                </select>
+            </div>
+
+            <div class="form-group" style="display:none;">
+                <label class="control-label">Estado Actividad</label>
+                <select name="ID_ESTADO_ACTIVIDAD_DS" id="XESTADO_ACTIVIDAD_DS" class="form-control">
+                    <option value="0">[MOSTRAR TODO]</option>
+                    @foreach (var item in @ViewBag.ListEstadoActividad)
+                    {
+                        <option value="@item.ID_ESTADO_ACTIVIDAD_DS">@item.DESCRIPCION</option>
+                    }
+                </select>
+            </div>
+
+            <div class="form-group">
+                <button id="btnExportaImagen" style="display: block; width: 100%;" type="button" class="btn btn-info "> Exportar Calendario </button>
+            </div>
+
+            <div class="form-group">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder"><strong> Leyenda</strong></legend>
+
+                    <div class="col-sm-12 col-md-12">
+                        <div class="row form-group">
+                            <div class="pull-left" style="width: 20px; height: 20px; background-color: #42855A">
+                            </div>
+                            <label class="col-md-11 control-label">Inspecciones Cumplidas Sin Discrepancias o Con Discrepancias Levantadas</label>
+                        </div>
+                        <div class="row form-group">
+                            <div class="pull-left" style="width: 20px; height: 20px; background-color: #FE9A2E">
+                            </div>
+                            <label class="col-md-11 control-label">Inspecciones Cumplidas Con Discrepancias Por Levantar</label>
+                        </div>
+                        <div class="row form-group">
+                            <div class="pull-left" style="width: 20px; height: 20px; background-color: #DFE76F">
+                            </div>
+                            <label class="col-md-11 control-label">Inspecciones Por Cumplir</label>
+                        </div>
+                        <div class="row form-group">
+                            <div class="pull-left" style="width: 20px; height: 20px; background-color: #F83F51">
+                            </div>
+                            <label class="col-md-11 control-label">Inspecciones No Cumplidas</label>
+                        </div>
+                        <div class="row form-group">
+                            <div class="pull-left" style="width: 20px; height: 20px; background-color: #777">
+                            </div>
+                            <label class="col-md-11 control-label">Vacaciones / OSOA</label>
+                        </div>
+                    </div>                    
+                </fieldset>                
+            </div>
+
+        </div>
+    </div>
+}
+
+<script src="~/Content/Scripts/base64.js"></script>
+<script src="~/Content/Scripts/html2canvas.js"></script>
+<script src="~/Content/Scripts/canvas2image.js"></script>
+
+<script>
+    var objActividad = new Object();
+
+    $(function () {
+        $("#XTIPO_ACTIVIDAD_DS").css("width", "100%").kendoComboBox({
+            dataTextField: "DESCRIPCION",
+            dataValueField: "ID_TIPO_ACTIVIDAD_DS",
+            change: function (e) {
+                $("#Calendar").fullCalendar("refetchEvents");
+            }
+        });
+        $("#XESTADO_ACTIVIDAD_DS").css("width", "100%").kendoComboBox({
+            dataTextField: "DESCRIPCION",
+            dataValueField: "ID_ESTADO_ACTIVIDAD_DS",
+            change: function (e) {
+                $("#Calendar").fullCalendar("refetchEvents");
+            }
+        });
+        $("#XID_ACTIVIDAD_DS").on("click", function (e) {
+            e.preventDefault();
+            var url = $(this).attr("href");
+            var clientEvents = $("#Calendar").fullCalendar('clientEvents');
+            var XID_ACTIVIDAD_DS = [];
+
+            $(clientEvents).each(function (index, element) {
+                XID_ACTIVIDAD_DS.push(element.id);
+            });
+
+            bootbox.confirm("¿Esta seguro de aprobar la planificación del mes?", function (result) {
+                if (result) {
+                    $.ajax({
+                        url: url,
+                        data: "XID_ACTIVIDAD_DS=" + XID_ACTIVIDAD_DS.join(),
+                        beforeSend: function () {
+                            bloquoteObject();
+                        },
+                        success: function (data) {
+                            desbloqObject();
+                            bootbox.alert("Se aprobo con exito!");
+                        }
+                    });
+                }
+            });
+        });
+
+        $(".submitInspeccionNoProgramada").on("click", function (e) {
+            console.log('a');
+            e.preventDefault();
+            var url = $(this).attr("href");
+            $.ajax({
+                url: url,
+                data: $("#formCalendarIndex").serialize(),
+                beforeSend: function () {
+                    bloquoteObject();
+                },
+                success: function (data) {
+                    desbloqObject();
+                    $(".seccionModal").html(data);
+                    $(".contenedor").modal('show');
+                }
+            });
+        });
+
+        $(".submitInspeccionComplementaria").on("click", function (e) {
+            e.preventDefault();
+            var url = $(this).attr("href");
+            $.ajax({
+                url: url,
+                data: $("#formCalendarIndex").serialize(),
+                beforeSend: function () {
+                    bloquoteObject();
+                },
+                success: function (data) {
+                    desbloqObject();
+                    $(".seccionModal").html(data);
+                    $(".contenedor").modal('show');
+                }
+            });
+        });
+
+        $(".submitCalendarIndex").on("click", function (e) {
+            e.preventDefault();
+            var url = $(this).attr("href");
+            $.ajax({
+                url: url,
+                data: $("#formCalendarIndex").serialize(),
+                beforeSend: function () {
+                    bloquoteObject();
+                },
+                success: function (data) {
+                    desbloqObject();
+                    $(".seccionModal").html(data);
+                    $(".contenedor").modal('show');
+                }
+            });
+        });
+
+        $(".submitInspeccionesProgramadas").on("click", function (e) {
+            e.preventDefault();
+            var url = $(this).attr("href");
+            $.ajax({
+                url: url,
+                data: $("#formCalendarIndex").serialize(),
+                beforeSend: function () {
+                    bloquoteObject();
+                },
+                success: function (data) {
+                    desbloqObject();
+                    $(".seccionModal").html(data);
+                    $(".contenedor").modal('show');
+                }
+            });
+        });
+
+
+        
+        $("#btnExportaImagen").on("click", function (e) {
+            html2canvas($("#Calendar"), {
+                onrendered: function (canvas) {
+                    theCanvas = canvas;
+                    // Convert and download as image 
+                    Canvas2Image.saveAsPNG(canvas);
+                }
+            });
+        });
+
+        $("#Calendar").fullCalendar({
+            lang: "es",
+            defaultDate: $("#hiddenAnoCalendarIndex").val() + "/" + $("#hiddenMesCalenderIndex").val() + "/01",
+            selectable: true,
+            header: { right: '', center: 'title', left: '' },
+            events: {
+                url: "/Inspeccion/GetActividadesInsp?" + $("#formCalendarIndex").serialize(),
+                type: 'GET',
+                success: function () {
+
+                    $.ajax({
+                        url: '/Inspeccion/getCantidadAirOpeInsp',
+                        type: 'GET',
+                        data: {
+                            XID_PLAN_VIGILANCIA_DS: $('#formCalendarIndex').find('input[name="XID_PLAN_VIGILANCIA_DS"]').val(),
+                            XID_GIRO: $('#formCalendarIndex').find('input[name="XID_GIROS"]').val(),
+                            XID_PERSONA_JURIDICA: $('#formCalendarIndex').find('input[name="XID_PERSONA_JURIDICA"]').val(),
+                            XID_ANO: $('#formCalendarIndex').find('input[name="XID_ANO"]').val(),
+                            ID_MES: $('#formCalendarIndex').find('input[name="ID_MES"]').val(),
+                            XID_HABILITACION: $('#formCalendarIndex').find('input[name="XID_HABILITACIONES"]').val()
+                        },
+                        beforeSend: function () {
+                            bloquoteObject();
+                        },
+                        success: function (data) {
+                            $("#badgePlanificarInspecciones").html(data.total);
+                            desbloqObject();
+                        }
+                    }).fail(function (jqxhr, textStatus, error) {
+                        var err = textStatus + ', ' + error;
+                        desbloqObject();
+                    });
+                },
+                error: function () {
+                    alert('Hubo un error al obtener eventos!');
+                }
+            },
+            eventRender: function eventRender(event, element, view) {
+                $(element).tooltip({ title: event.title });
+
+                var param1 = $("#XTIPO_ACTIVIDAD_DS").val();
+                var param2 = $("#XESTADO_ACTIVIDAD_DS").val()
+                var isTrue;
+
+                if (param1 == 0 && param2 == 0) {
+                    isTrue = true;
+                } else if (param1 != 0 && param2 == 0) {
+                    isTrue = (param1 == event.ID_TIPO_ACTIVIDAD_DS);
+                } else if (param1 == 0 && param2 != 0) {
+                    isTrue = (param2 == event.ID_ESTADO_ACTIVIDAD_DS);
+                } else {
+                    isTrue = (param1 == event.ID_TIPO_ACTIVIDAD_DS && param2 == event.ID_ESTADO_ACTIVIDAD_DS);
+                }
+
+
+
+                return isTrue;
+            },
+            eventClick: function (event, jsEvent, view) {
+                //console.log(event.FLG_ACCESO);
+                //var inspector_acceso = $("#INSPECTOR_ACCESO").val();
+                //var url = "/Inspeccion/Inspeccion";
+                //modalAjaxRequestGet(url, "", "", "IDINSPECCION=" + " " + "&ID_ACTIVIDAD=" + event.XID_ACTIVIDAD_DS);
+                /*
+                if (event.FLG_ACCESO) {
+                    modalAjaxRequestGet(url, "", "", "IDINSPECCION=" + " " + "&ID_ACTIVIDAD=" + event.XID_ACTIVIDAD_DS);
+                } else {
+                    if (event.ID_INSPECTOR == inspector_acceso) {
+                        
+                        console.log('111');
+                    }else{
+                        console.log('5555');
+                    }
+                }
+                */
+                
+                url = "";
+                
+                if (event.FLG_HABILITADO == 0) {
+                    url = "/Inspeccion/Inspeccion";
+                    modalAjaxRequestGet(url, "", "", "IDINSPECCION=" + " " + "&ID_ACTIVIDAD=" + event.XID_ACTIVIDAD_DS);
+                }
+                else
+                {
+                    if (event.FLG_LISTA_SMS == 1) {
+                        url = "/InspeccionListaDSA/IndexSMS?Index=" + event.XID_ACTIVIDAD_DS;
+                        bloquoteObject();
+                        window.location = url;
+                        desbloqObject();
+                    } else {
+                        url = "/InspeccionListaDSA/IndexNav?Index=" + event.XID_ACTIVIDAD_DS;
+                        bloquoteObject();
+                        window.location = url;
+                        desbloqObject();
+                    }
+
+                    
+                }
+                
+                
+            }
+        });
+    });
+
+</script>

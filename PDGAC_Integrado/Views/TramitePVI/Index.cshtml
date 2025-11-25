@@ -1,0 +1,216 @@
+﻿@using Entidades
+@model T_GENM_PERMISO_VUELO_AUT
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="~/Content/EstiloLicencia.css" rel="stylesheet" />
+<link href="~/Content/EstiloParqueAereo.css" rel="stylesheet" />
+<script src="~/Content/Scripts/Base/TramitePVI/js_Index.js"></script>
+
+<style>
+ input[type=radio] {
+                 position: relative;
+	               cursor: pointer;
+                   margin-right:5px;
+            }
+            input[type=radio]:before {
+                 content: "";
+                 display: block;
+                 position: absolute;
+                 width: 16px;
+                 height: 16px;
+                 top: 0;
+                 left: 0;
+                 border: 2px solid #555555;
+                 border-radius: 3px;
+                 background-color: white;
+        }
+            input[type=radio]:checked:after {
+                 content: "";
+                 display: block;
+                 width: 6px;
+                 height: 10px;
+                 border: solid #337ab7;
+                 border-width: 0 2px 2px 0;
+                 -webkit-transform: rotate(45deg);
+                 -ms-transform: rotate(45deg);
+                 transform: rotate(45deg);
+                 position: absolute;
+                 top: 2px;
+                 left: 6px;
+        }
+            tr:hover{
+        background-color:#c3d8e6;
+        color:black;
+    }
+
+</style>
+
+<div class="row" style="padding-top:0px;">
+    <div class="contornoPA">
+        <div class="panel panel-primary">
+            <div class="panel-heading">
+                <h3 class="panel-title">
+                    <i class="fa fa-bars"></i> Bandeja de solicitudes - PVI
+                </h3>
+            </div>
+            <div class="panel-body">
+                @using (Html.BeginForm("BusquedaConceptoPagoOnline"))
+                {
+                    <div class="form-horizontal">
+                        <fieldset class="dhhBorder">
+                            <legend class="dhhBorder">Criterios de Búsqueda</legend>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="control-label col-sm-4">Fecha de Trámite</label>
+                                            <div class="col-sm-8">
+                                                <input type="text" class="form-control" placeholder="FECHA" id="FECHA_TRAMITE" name="FECHA_TRAMITE" autocomplete="off" value="@ViewBag.FechaHoy" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="control-label col-sm-4">Tipo de Autorización</label>
+                                            <div class="col-sm-8">
+                                                @Html.DropDownList("TIPO_AUTORIZACION", new SelectList(ViewBag.TipoAutorizacion, "XTIPO_AUTORIZACION", "DESCRIPCION"), "", new { @class = "form-control", @id = "TIPO_AUTORIZACION" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="control-label col-sm-4">Nro. de Trámite</label>
+                                            <div class="col-sm-8">
+                                                <input type="text" class="form-control" placeholder="Ejem. T-173710-2019" id="NRO_TRAMITE" name="NRO_TRAMITE" autocomplete="off" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="control-label col-sm-4">Razón Social</label>
+                                            <div class="col-sm-8">
+                                                <input type="text" class="form-control" placeholder="Razon Social" id="RAZON_SOCIAL" name="RAZON_SOCIAL" autocomplete="off" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="control-label col-sm-4">Nombre del Solicitante</label>
+                                            <div class="col-sm-8">
+                                                <input type="text" class="form-control" placeholder="Nombre del Solicitante" id="SOLICITANTE" name="SOLICITANTE" autocomplete="off" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-group">
+                                            <label class="control-label col-sm-4">Operador</label>
+                                            <div class="col-sm-8">
+                                                <input type="text" class="form-control" placeholder="Nombre del Operador" id="OPERADOR" name="OPERADOR" autocomplete="off" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <div class="row">
+                                <div class="col-sm-12" align="center">
+                                    <div class="form-group">
+                                        <button type="submit" class="btn"><i class="fa fa-search"></i> Buscar</button>
+                                        <button id="btnClear" type="button" class="btn btn-default"><i class="fa fa-refresh"></i> Limpiar </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+
+                    <div class="col-sm-12 col-md-12">
+                        <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                            <strong>No se puede grabar</strong>
+                            <ul id="ulListaError"></ul>
+                        </div>
+                    </div>
+
+                }
+
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder">Acciones</legend>
+                    
+                    <div class="row">
+                        @*
+                        <div class="col-md-12 visible-lg visible-sm visible-md">
+                            <div class="form-group">
+                                <button type="button" class="btn btn-primary" id="btnDerivarPVN" title="REALIZAR LA DERIVACIÓN DEL PERMISO" data-url="@Url.Action("DerivarPVN", "TramitePVN")"><i class="fa fa-clock-o"></i>Atenciones</button>
+                                <button type="button" class="btn" id="btnSituacionPVN" title="VER DETALLE DE LA SITUACION DEL PERMISO" data-url="@Url.Action("SituacionPVN","TramitePVN")"><i class="fa fa-search"></i>Situación Actual</button>
+                                <button type="button" title="ACTUALIZAR BANDEJA" class="btn pull-right" id="btnRepeat"><i class="fa fa-repeat"></i></button>
+                            </div>
+                        </div>
+                        *@
+                        <div class="col-md-12 visible-lg visible-sm visible-md">
+                            <div class="form-group">
+                                <button type="button" class="btn btn-primary" id="btnTrazabilidadPV" title="TRAZABILIDAD" data-url="@Url.Action("TrazabilidadPV", "TramitePVI")"><i class="fa fa-clock-o"></i>Atenciones</button>
+                                <button type="button" class="btn" id="btnSituacionPVN" title="VER DETALLE DE LA SITUACION DEL PERMISO" data-url="@Url.Action("SituacionPVN","TramitePVI")"><i class="fa fa-search"></i>Situación Actual</button>
+                                <button type="button" title="ACTUALIZAR BANDEJA" class="btn pull-right" id="btnRepeat"><i class="fa fa-repeat"></i></button>
+                            </div>
+                        </div>
+                        @*
+                        <div class="col-md-12 visible-xs">
+                            <div class="form-group">
+                                <button type="button" class="btn btn-primary" id="btnDerivarPVN" title="REALIZAR LA DERIVACIÓN DEL PERMISO" data-url="@Url.Action("DerivarPVN", "TramitePVN")"><i class="fa fa-send"></i></button>
+                                <button type="button" class="btn" id="btnSituacionPVN" title="VER DETALLE DE LA SITUACION DEL PERMISO" data-url="@Url.Action("SituacionPVN","TramitePVN")"><i class="fa fa-search"></i></button>
+                                <button type="button" title="ACTUALIZAR BANDEJA" class="btn pull-right" id="btnRepeat"><i class="fa fa-repeat"></i></button>
+                            </div>
+                        </div>
+                        *@
+                        <div class="col-md-12 visible-xs">
+                            <div class="form-group">
+                                <button type="button" class="btn btn-primary" id="btnTrazabilidadPV" title="TRAZABILIDAD" data-url="@Url.Action("TrazabilidadPV", "TramitePVI")"><i class="fa fa-clock-o"></i></button>
+                                <button type="button" class="btn" id="btnSituacionPVN" title="VER DETALLE DE LA SITUACION DEL PERMISO" data-url="@Url.Action("SituacionPVN","TramitePVI")"><i class="fa fa-search"></i></button>
+                                <button type="button" title="ACTUALIZAR BANDEJA" class="btn pull-right" id="btnRepeat"><i class="fa fa-repeat"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                             <label class="control-label">Estado Actual:</label>&nbsp;<span id="lblSituación"></span>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <div id="ajaxDiv"></div>
+                <p></p>
+                    <div class="row">
+                        <div class="col-md-5">
+
+                            <div class="panel panel-default">
+                                <div class="panel-heading">
+                                    <a class="" data-toggle="collapse"
+                                       href="#collapse_estado">
+                                        <span class="fa fa-list"></span><b>&nbsp;ESTADOS DEL PERMISO</b>
+                                    </a>
+                                </div>
+                                <div style="height: auto;" id="collapse_estado" class="panel-collapse collapse" aria-expanded="false">
+                                    <div class="panel-body">
+                                        @foreach (T_MAE_PV_SITUACION_PERMISO item in Model.l_MAE_PV_SITUACION_PERMISO)
+                                        {
+                                            <p><span class="badge" style='background-color:@item.COLOR'>&nbsp;&nbsp;</span>&nbsp;&nbsp;@item.DESCRIPCION_ESP</p>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+
+                           
+                        </div>
+                    </div> 
+            </div>
+        </div>
+</div>
+
+</div>

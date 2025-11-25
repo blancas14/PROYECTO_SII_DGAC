@@ -1,0 +1,197 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades;
+@model T_GENM_VIGILANCIA_RBS
+@{
+    ViewBag.Title = "Index";
+}
+
+<link href="https://fonts.googleapis.com/css?family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link href="~/Content/EstiloSSP.css" rel="stylesheet" />
+
+<style>
+    #grid thead th {
+        font-weight: bold !important;
+        text-align: center !important;
+        font-family: 'Arial Narrow';
+        letter-spacing: 0.0625em;
+    }
+
+    #grid tr {
+        font-family: 'Arial Narrow';
+        letter-spacing: 0.0625em;
+    }
+
+    .detail-section {
+        padding: 10px 0; /* Espacio interno arriba y abajo */
+        clear: both; /* Asegura que las secciones no se solapen si hay elementos flotantes */
+    }
+
+    .detail-divider {
+        border: none;
+        border-top: 1px solid #ddd;
+        margin: 10px 0;
+    }
+
+    .detail-title {
+        margin: 0;
+        padding-bottom: 5px;
+    }
+
+    .detail-description {
+        margin: 5px 0;
+    }
+
+    .progress {
+        height: 20px;
+        margin-bottom: 10px;
+    }
+
+    .progress-bar {
+        font-weight: bold;
+        text-align: center;
+    }
+
+    .justificado {
+        text-align: justify;
+    }
+</style>
+
+
+
+<script src="~/Content/Scripts/Base/BandejaRBS/js_Index.js"></script>
+
+
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            <i class="fa fa-tasks fa"></i>
+            Bandeja de Vigilancia Basada en Riesgos (RBS)
+        </h3>
+    </div>
+    <div class="panel-body fuente">
+
+        <div class="row">
+            <div class="col-sm-12">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder">Criterios de Búsqueda</legend>
+                    <div class="row">
+
+                        <div class="col-sm-3">
+                            <div class="form-group">
+                                <label class="control-label" for="ID_COORDINACION_TECNICA">Coordinacioón Técnica</label>
+                                @Html.DropDownListFor(model => model.ID_COORDINACION_TECNICA, new SelectList(@ViewBag.CT, "ID_COORDINACION_TECNICA", "DESCRIPCION"), "", new { @class = "form-control", @id = "txtCT" })
+                            </div>
+                        </div>
+
+                        <div class="col-sm-3">
+                            <div class="form-group">
+                                <label class="control-label" for="ID_PERSONA_JURIDICA">Empresa</label>
+                                @Html.DropDownListFor(model => model.ID_PERSONA_JURIDICA, new SelectList(@ViewBag.PersonaJuridica, "ID_PERSONA_JURIDICA", "RAZON_SOCIAL"), "", new { @class = "form-control", @id = "txtPersonaJuridica" })
+                            </div>
+                        </div>
+
+                        <div class="col-sm-3">
+                            <div class="form-group">
+                                <label class="control-label" for="txtFechaIni">Fecha RBS Inicial</label>
+                                <input type="text" id="txtFechaIni" name="txtFechaIni" class="form-control" autocomplete="off" value="@ViewBag.fecha1" />
+                            </div>
+                        </div>
+
+                        <div class="col-sm-3">
+                            <div class="form-group">
+                                <label class="control-label" for="txtFechaFin">Fecha RBS Final</label>
+                                <input type="text" id="txtFechaFin" name="txtFechaFin" class="form-control" autocomplete="off" value="@ViewBag.fecha2" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm-12" style="text-align:center;">
+                            <div class="form-group">
+                                <div class="col-sm-12">
+                                    <button id="btnBuscar" class="btn btn-primary"><i class="fa fa-search"></i> Buscar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm-12 col-md-12">
+                            <div id="divError" class="alert alert-warning alert-dismissible" style="display:none">
+                                <strong>No se puede grabar</strong>
+                                <ul id="ulListaError"></ul>
+                            </div>
+                        </div>
+                    </div>
+
+                </fieldset>
+            </div>
+
+        </div>
+
+
+
+        <fieldset class="dhhBorder">
+            <legend class="dhhBorder">Acciones</legend>
+            <button type="button" class="btn btn-primary" id="btnRegRBS"><span class="glyphicon glyphicon-plus" aria-hidden="true"></span> Registrar RBS</button>
+            @*<button type="button" class="btn btn-success pull-right" id="btnExcelNotificacion"><i class="fa fa-file-excel-o"></i> Descargar Notificación</button>*@
+        </fieldset>
+
+        <div id="grid"></div>
+    </div>
+</div>
+
+<!--<script type="text/x-kendo-template" id="template">
+    <div class="details" style="display:none;">
+
+        <div class="detail-section">
+            <h3 class="detail-title">Libro 1 – Planificación de la RBS</h3>
+            <p class="detail-description justificado">El propósito de este libro, es determinar la frecuencia y alcance de las actividades de vigilancia que se llevan a cabo mediante auditorias, inspecciones o encuestas de seguridad operacional. Asimismo, este libro permitirá modificar la frecuencia y el alcance de la vigilancia al considerar el rendimiento continuo de los proveedores de servicios sujetos a vigilancia, así como otras fuentes y otros rendimientos en materia de seguridad operacional de dichos proveedores. Se deberá determinar el indicador de riesgo (IdR) de la organización mediante la aplicación del perfil de riesgo de la organización (ORP), cuya aplicación consistirá de un número determinado de parámetros de riesgo aplicables a cada proveedor de servicios. </p>-->
+            @*<div class="progress">
+                <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" style="width: 0%;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">0%</div>
+            </div>*@
+            <!--<a href="/BandejaRBS/Libro01?Index=#= XID_VIGILANCIA_RBS #" class="k-button k-primary">Ir a Libro 1</a>
+
+        </div>
+
+        <hr class="detail-divider" />
+
+        <div class="detail-section">
+            <h3 class="detail-title">Libro 2 – Listas de Verificación</h3>
+            <p class="detail-description justificado">El cumplimiento con los requisitos reglamentarios se confirma mediante la utilización de listas de verificación que proporcionan el estado de implementación a través de un IdR relacionado con el cumplimiento o incumplimiento de dichos requisitos medido a través de la gravedad del riesgo que proyecta ese incumplimiento, como un factor de riesgo del ORP. Asimismo, la metodología incorpora un procedimiento referente al proceso de toma de decisiones, seguimiento de las deficiencias y medidas de cumplimiento.</p>
+            <a href="/BandejaRBS/ListaVerificacion?Index=#= XID_VIGILANCIA_RBS #" class="k-button k-primary">Ir a Libro 2</a>
+        </div>
+
+        <hr class="detail-divider" />
+
+        <div class="detail-section">
+            <h3 class="detail-title">Libro 3 – Evaluación del SMS</h3>
+            <p class="detail-description justificado">Con esta herramienta, los inspectores de los Estados evalúan los componentes y elementos del marco de trabajo del SMS, distribuidos en cuarenta y siete (47) indicadores de cumplimiento y rendimiento que permiten determinar el nivel de madurez de los procesos del SMS. Los niveles de madurez son expresados como presente (P), adecuado (S), operativo (O) y eficaz (E), a los que se les ha asignado la ponderación correspondiente.</p>
+            <a href="/BandejaRBS/ListaSMS?Index=#= XID_VIGILANCIA_RBS #" class="k-button k-primary">Ir a Libro 3</a>
+        </div>
+
+        <hr class="detail-divider" />
+
+        <div class="detail-section">
+            <h3 class="detail-title">Libro 4 – Indicadores de seguridad operacional</h3>
+            <p class="detail-description justificado">Con esta herramienta se determinará el factor de riesgo del ORP correspondiente al cumplimiento de los objetivos y metas de rendimiento en materia de la seguridad operacional.</p>
+            <a href="/BandejaRBS/ListaIndicador?Index=#= XID_VIGILANCIA_RBS #" class="k-button k-primary">Ir a Libro 4</a>
+            <a href="/BandejaRBS/GraficoIndicador?Index=#= XID_VIGILANCIA_RBS #" class="k-button k-primary">Gráfico Libro 4</a>
+        </div>
+
+        <hr class="detail-divider" />
+
+        <div class="detail-section">
+            <h3 class="detail-title">Libro 5 – Base de datos de los resultados de la vigilancia</h3>
+            <p class="detail-description justificado">Este libro contiene los campos correspondientes al tipo de constataciones registradas, la descripción de las constataciones, requisitos reglamentarios incumplidos, fecha límite de corrección, fecha de corrección, fecha de aceptación de las acciones correctivas por parte de la AAC, así como también las decisiones, medidas de cumplimiento graduales y seguimiento realizado por la AAC.</p>
+            <a href="/BandejaRBS/DatosAdicionales?Index=#= XID_VIGILANCIA_RBS #" class="k-button k-primary">Ir a Libro 5</a>
+            <a href="/BandejaRBS/GraficoConstatacion?Index=#= XID_VIGILANCIA_RBS #" class="k-button k-primary">Gráfico Libro 5</a>
+        </div>
+
+
+    </div>
+</script>-->
+
+
+

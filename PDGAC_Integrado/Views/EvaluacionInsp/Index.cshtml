@@ -1,0 +1,339 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades
+@model T_GENM_INSPECCION
+
+<script src="~/Content/Scripts/Base/EvaluacionInsp/js_Index.js"></script>
+<style>
+    .k-dropdown {
+        width: 100%;
+    }
+
+    .k-combobox {
+        width: 100%;
+    }
+
+    .k-date {
+        width: 100%;
+    }
+
+    .k-grid-content {
+        height: 117px;
+    }
+</style>
+
+@Html.HiddenFor(model => model.CT_GENM_ACTIVIDAD_DS.ID_ACTIVIDAD_DS)
+
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true" id="btnCancelarOficio">&times;</button>
+            <h4 class="modal-title" id="Prueba3">
+                <strong>
+                    @if (String.IsNullOrEmpty(Model.XINSPECCION))
+                    {
+                        <text>Registro de Inspección Complementaria</text> }
+                    else
+                    {
+                        <text>Editar Inspección</text>
+                    }
+                </strong>                
+            </h4>
+        </div>
+
+        <div class="modal-body">
+            <div class="form-horizontal">
+
+                @Html.HiddenFor(model => model.XINSPECCION)
+                @Html.HiddenFor(model => model.CT_GENM_ACTIVIDAD_DS.XID_PERSONA_JURIDICA)
+                @Html.HiddenFor(model => model.CT_GENM_ACTIVIDAD_DS.XID_ACTIVIDAD_DS)
+                @Html.HiddenFor(model => model.CT_GENM_ACTIVIDAD_DS.XID_TIPO_ACTIVIDAD_DS)
+                @Html.HiddenFor(model => model.CT_GENM_ACTIVIDAD_DS.XID_DIRECCION_COORDINACION)
+
+                @Html.HiddenFor(model => model.CT_GENM_ACTIVIDAD_DS.XID_HABILITACION)
+                @Html.HiddenFor(model => model.CT_GENM_ACTIVIDAD_DS.ID_AERODROMO)
+                @Html.HiddenFor(model => model.CT_GENM_ACTIVIDAD_DS.ID_HELIPUERTO)
+                @Html.HiddenFor(model => model.CT_GENM_ACTIVIDAD_DS.ID_MES)
+                @Html.HiddenFor(model => model.CT_GENM_ACTIVIDAD_DS.XID_ANO)
+                @Html.HiddenFor(model => model.CT_GENM_ACTIVIDAD_DS.DESC_ANO)
+                @Html.HiddenFor(model => model.CT_GENM_ACTIVIDAD_DS.XID_PLAN_VIGILANCIA_DS)
+
+                @Html.HiddenFor(model => model.CT_GENM_ACTIVIDAD_DS.ID_TIPO_INSPECCION)
+                @Html.HiddenFor(model => model.CT_GENM_ACTIVIDAD_DS.ID_GIRO)
+                @Html.HiddenFor(model => model.CT_GENM_ACTIVIDAD_DS.ID_HABILITACION)
+                @Html.HiddenFor(model => model.CT_GENM_ACTIVIDAD_DS.XID_ESTADO_ACTIVIDAD)
+                @Html.HiddenFor(model => model.CT_GENM_ACTIVIDAD_DS.XID_GIROS)
+                @Html.HiddenFor(model => model.CT_GENM_ACTIVIDAD_DS.XGIROS)
+                @Html.HiddenFor(model => model.CT_GENM_ACTIVIDAD_DS.XID_HABILITACIONES)
+
+                @Html.Hidden("XTIPOACTIVIDADDS", ViewData["XTIPOACTIVIDAD_"])
+
+                @Html.Hidden("XINSPECCION_BASE", ViewData["XINSPECCION_BASE"])
+                @Html.Hidden("XCOORDINACIONTECNICA", ViewData["XCOORDINACION_TECNICA"])
+                @Html.Hidden("XVALIDADISCREP", ViewData["XVALID_DISCREP"])
+                @Html.Hidden("XVALIDADOCDISCREP", ViewData["XVALID_DOC_DISCREP"])
+                @Html.Hidden("XLEVATAMIENTO", ViewData["XLEVATAMIENTO"])
+                @Html.Hidden("XEXTENSION", ViewData["XEXTENSION"])
+
+                @Html.Hidden("XCB_ID_AERODROMO", ViewData["XCB_ID_AERODROMO"])
+                @Html.Hidden("XCB_ID_HELIPUERTO", ViewData["XCB_ID_HELIPUERTO"])
+                @Html.Hidden("XCB_ID_UBIGEO", ViewData["XCB_ID_UBIGEO"])
+                @Html.Hidden("XCB_ID_LUGAR_EXTRANJERO", ViewData["XCB_ID_LUGAR_EXTRANJERO"])
+                @Html.Hidden("XCOMBO_PERSONA_JUR", ViewData["XCOMBO_PERSONA_JUR"])
+                @Html.Hidden("XID_AERODROMO_JUR", ViewData["XID_AERODROMO_JUR"])
+                @Html.Hidden("XID_HELIPUERTO_JUR", ViewData["XID_HELIPUERTO_JUR"])
+
+                @Html.HiddenFor(model => model.CT_GENM_ACTIVIDAD_DS.XID_ANO)
+                @Html.HiddenFor(model => model.CT_GENM_ACTIVIDAD_DS.XID_DIRECCION_COORDINACION)
+                @Html.HiddenFor(model => model.XDEPARTAMENTO, new { @id = "PRIEBA_DEPARTAMENYTO" })
+                @Html.HiddenFor(model => model.FLG_SATISFACTORIA)
+
+
+
+
+                <div class="row">
+                    <div class="col-sm-6 col-md-6">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.XPERSONA_JURIDICA, new { @class = "col-md-3 control-label small asterisco" })
+                            <div class="col-md-9">
+                                @Html.DropDownListFor(model => model.CT_GENM_ACTIVIDAD_DS.ID_PERSONA_JURIDICA
+                                                                    , new SelectList((List<T_GENM_PERSONA_JURIDICA>)ViewBag.ListaPersonaJuridica, "XPERSONAJURIDICA", "RAZON_SOCIAL"), new { @class = "form-control input-sm selectpicker" })
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6 col-md-6">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.XGIRO, new { @class = "col-md-3 control-label small asterisco" })
+                            <div class="col-md-9">
+                                @Html.DropDownListFor(model => model.CT_GENM_ACTIVIDAD_DS.XID_GIRO
+                                                                                    , new SelectList((List<T_GENM_GIRO>)ViewBag.ListaGiro, "XGIRO", "DESCRIPCION"), new { @class = "form-control input-sm selectpicker" })
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-6 col-md-6">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.XTIPO_INSPECCION, new { @class = "col-md-3 control-label small asterisco", @id = "labelTipoInspeccion" })
+                            <div class="col-md-9">
+                                @Html.DropDownListFor(model => model.CT_GENM_ACTIVIDAD_DS.XID_TIPO_INSPECCION
+                                                                                                , new SelectList((List<T_MAE_TIPO_INSPECCION>)ViewBag.ListarTipoInspeccion, "ID_TIPO_INSPECCION", "DESCRIPCION"), "", new { @class = "form-control input-sm selectpicker" })
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-md-6">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.FECHA_INSPECCION, new { @class = "col-md-3 control-label small asterisco", @id = "labelFechaInspeccion" })
+                            <div class="col-md-9">
+                                @Html.TextBoxFor(model => model.FECHA_INSPECCION, new { @class = "form-control", @style = "width:100%", autocomplete = "off" })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-6 col-md-6" id="DivMatricula">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.XMATRICULA, new { @class = "col-md-3 control-label small" })
+                            <div class="col-md-9">
+                                @Html.DropDownListFor(model => model.XMATRICULA
+    , new SelectList((List<T_GENM_BANDEJA>)ViewBag.ListaMatricula, "XAERONAVE_PA_BANDEJA", "MATRICULA"), "", new { @class = "form-control input-sm selectpicker" })
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-md-6" id="DivTipoLugar">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.CT_MAE_TIPO_LUEGAR_DS.XTIPO_LUGAR_DS, new { @class = "col-md-3 control-label small asterisco" })
+                            <div class="col-md-9">
+                                @Html.DropDownListFor(model => model.CT_MAE_TIPO_LUEGAR_DS.XTIPO_LUGAR_DS
+                                , new SelectList((List<T_MAE_TIPO_LUGAR_DS>)ViewBag.ListarTipoLugar, "XTIPO_LUGAR_DS", "DESCRIPCION"), "", new { @class = "form-control input-sm selectpicker" })
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-md-6" id="DivAerodromoInicio">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.XLUGAR_INICIO, new { @class = "col-md-3 control-label small asterisco" })
+                            <div class="col-md-9">
+                                @Html.DropDownListFor(model => model.CT_MAE_AERODROMO.XAERODROMO
+        , new SelectList((List<T_MAE_AERODROMO>)ViewBag.ListarAerodromo, "XAERODROMO", "DESCRIPCION"), "", new { @class = "form-control input-sm selectpicker" })
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-md-6" id="DivHelipuertoInicio">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.XLUGAR_INICIO, new { @class = "col-md-3 control-label small asterisco" })
+                            <div class="col-md-9">
+                                @Html.DropDownListFor(model => model.CT_GENM_HELIPUERTO.XHELIPUERTO
+, new SelectList((List<T_GENM_HELIPUERTO>)ViewBag.ListarHelipuerto, "XHELIPUERTO", "DESCRIPCION"), "", new { @class = "form-control input-sm selectpicker" })
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-md-6" id="DivAerodromoFin">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.XLUGAR_FIN, new { @class = "col-md-3 control-label small asterisco" })
+                            <div class="col-md-9">
+                                @Html.DropDownListFor(model => model.CT_MAE_AERODROMO.XAERODROMO_FIN
+        , new SelectList((List<T_MAE_AERODROMO>)ViewBag.ListarAerodromo, "XAERODROMO", "DESCRIPCION"), "", new { @class = "form-control input-sm selectpicker", @id = "XAERODROMO_FIN" })
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-md-6" id="DivHelipuertoFin">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.XLUGAR_FIN, new { @class = "col-md-3 control-label small asterisco" })
+                            <div class="col-md-9">
+                                @Html.DropDownListFor(model => model.CT_GENM_HELIPUERTO.XHELIPUERTO_FIN
+, new SelectList((List<T_GENM_HELIPUERTO>)ViewBag.ListarHelipuerto, "XHELIPUERTO", "DESCRIPCION"), "", new { @class = "form-control input-sm selectpicker", @id = "XHELIPUERTO_FIN" })
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="row">
+                    <div class="col-sm-6 col-md-6" id="DivDepartamento">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.XDEPARTAMENTO, new { @class = "col-md-3 control-label small asterisco" })
+                            <div class="col-md-9">
+                                @Html.DropDownListFor(model => model.XDEPARTAMENTO
+                , new SelectList(ViewBag.ListaDepartamento, "XDEPARTAMENTO", "DESCRIPCION"), "", new { @class = "form-control input-sm selectpicker" })
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-md-6" id="DivProvincia">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.CT_GENM_PROVINCIA.XPROVINCIA, new { @class = "col-md-3 control-label small asterisco" })
+                            <div class="col-md-9">
+                                @Html.DropDownListFor(model => model.CT_GENM_PROVINCIA.XPROVINCIA
+                                        , new SelectList(ViewBag.ListaProvincia, "XPROVINCIA", "DESCRIPCION"), "", new { @class = "form-control input-sm selectpicker" })
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-md-6" id="DivDistrito">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.CT_GENM_DISTRITO.XDISTRITO, new { @class = "col-md-3 control-label small asterisco" })
+                            <div class="col-md-9">
+                                @Html.DropDownListFor(model => model.CT_GENM_DISTRITO.XDISTRITO
+                                                , new SelectList(ViewBag.ListaDistrito, "XDISTRITO", "DESCRIPCION"), "", new { @class = "form-control input-sm selectpicker" })
+
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-6 col-md-6" id="DivPais">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.CT_GENM_PAIS.XPAIS, new { @class = "col-md-3 control-label small asterisco" })
+                            <div class="col-md-9">
+                                @Html.DropDownListFor(model => model.CT_GENM_PAIS.XPAIS
+                                , new SelectList((List<T_GENM_PAIS>)ViewBag.ListaPais, "XPAIS", "DESCRIPCION"), "", new { @class = "form-control input-sm selectpicker" })
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-md-6" id="DivCiudad">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.CT_GENM_CIUDAD.XCIUDAD, new { @class = "col-md-3 control-label small asterisco" })
+                            <div class="col-md-9">
+                                @Html.DropDownListFor(model => model.CT_GENM_CIUDAD.XCIUDAD
+                                , new SelectList((List<T_GENM_CIUDAD>)ViewBag.ListaCiudad, "XCIUDAD", "DESCRIPCION"), "", new { @class = "form-control input-sm selectpicker" })
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-6 col-md-6">
+                        <div class="form-group">
+                            <label class="control-label col-md-3 asterisco small" id = "labelRegistraInspeccion">Registra Inspección:</label>
+                            <div class="col-md-9">
+                                @Html.DropDownListFor(model => model.XINSPECTOR_REGISTRA, new SelectList((List<T_GENM_INSPECTOR>)ViewBag.ListaInspectorRegistra, "XIDINSPECTOR", "XNOMBRECOMPLETO"), "", new { @class = "form-control input-sm selectpicker" })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-group">
+                            
+                            <div class="col-md-12">
+                                <label class="control-label small">Comentarios:</label>
+                                @Html.TextAreaFor(model => model.OBSERVACION, new { @class = "form-control", @maxlength = "3000", autocomplete = "off" })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="form-group">
+                        <div class="col-sm-12 col-md-12">
+                            <div class="col-md-2">
+                                @Html.RadioButtonFor(model => model.FLG_SATISFACTORIA, "true", new { @checked = "checked" }) Satisfactoria
+                            </div>
+                            <div class="col-md-2">
+                                @Html.RadioButtonFor(model => model.FLG_SATISFACTORIA, "false") Insatisfactoria
+                            </div>
+                        </div>
+                        
+                    </div>
+                </div>
+
+
+                <div class="row">
+                    <div class="col-sm-12 col-md-12">
+                        <div id="divErrorInspeccion" class="alert alert-warning alert-dismissible" style="display: none">
+                            <strong>No se puede grabar</strong>
+                            <ul id="ulListaErrorInspeccion"></ul>
+                        </div>
+                    </div>
+                </div>
+                
+                
+                <div id="SeccionDiscrepancias" style="display:none;">
+                    <div class="row">
+                        <div class="col-sm-12 col-md-12">
+                            <button type="button" id="btnAddDiscrepancia" class="btn btn-primary btn-sm ">
+                                Registrar Observación
+                            </button>
+                            <button type="button" id="btnModifyDiscrepancia" class="btn btn-primary btn-sm">
+                                Modificar Observación
+                            </button>
+                        </div>
+                    </div>
+                    <p></p>
+                    <div class="row">
+                        <div class="col-sm-12 col-md-12">
+                            <div id="gridDiscrepancia">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+
+
+            </div>
+            <div class="modal-footer">
+                <div class="btn-group">
+                    <button type="button" class="btn btn-primary btn-sm" id="btnRegistrarInspeccion">Guardar</button>
+                    <button type="button" class="btn btn-default btn-sm" id="btnCancelar" data-dismiss="modal">Cancelar</button>
+                </div>
+                <button type="button" style="display:none;" class="btn btn-primary btn-sm pull-left" id="btnEliminarInspeccion">Eliminar Inspección</button>
+                <button type="button" style="display:none;" class="btn btn-primary btn-sm pull-left" id="btnValidaInspeccion">Validar Inspección</button>
+            </div>
+        </div>
+    </div>
+</div>

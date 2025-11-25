@@ -1,0 +1,219 @@
+﻿@using Entidades;
+@model Entidades.T_GENM_DATOS_SINIOR
+
+@{
+    ViewBag.Title = "Index";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    <title>DGAC - Sistema Integrado</title>
+
+    <link href="@Url.Content("~/Content/boostrapTheme/bower_components/bootstrap/dist/css/bootstrap.min.css")" rel="stylesheet" />
+    <link href="@Url.Content("~/Content/boostrapTheme/bower_components/bootstrap/dist/css/bootstrap.min.css")" rel="stylesheet" />
+    <link href="@Url.Content("~/Content/boostrapTheme/bower_components/font-awesome/css/font-awesome.min.css")" rel="stylesheet" />
+    <link href="~/Content/EstiloSSP.css" rel="stylesheet" />
+    <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+    <!--[if lt IE 9]>
+        <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+        <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
+    <![endif]-->
+
+    <script src="@Url.Content("~/Content/Kendo-UI/js/jquery.min.js")" type="text/javascript"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/Scripts/jquery.blockUI.js")"></script>
+    <script type="text/javascript" src="@Url.Content("~/Content/Scripts/common.js")"></script>
+    <script src="@Url.Content("~/Content/Scripts/bootbox.min.js")"></script>
+
+
+
+
+    <style>
+        #droppable-zone {
+            border: 10px dashed #ccc;
+            height: 200px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #droppable-zone-wrapper {
+            display: table;
+            height: 100%;
+            width: 100%;
+        }
+
+        #droppable-zone-text {
+            display: table-cell;
+            text-align: center;
+            vertical-align: middle;
+            font-size: 33px;
+            overflow: hidden;
+        }
+
+        .droppable-file {
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            height: 100%;
+            width: 100%;
+            cursor: pointer;
+        }
+
+        .fuente li {
+            text-align: justify; /* Justifica el texto */
+            margin-bottom: 15px; /* Agrega espacio entre los elementos */
+            line-height: 1.6; /* Aumenta la altura de línea para mejorar la legibilidad */
+        }
+
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-default navbar-static-top" role="navigation">
+        <div class="container-fluid">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1" aria-expanded="false">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a class="navbar-brand" href="#" style="padding: 0px;">
+                    <img style="float: left; height: 50px;" src="@Url.Content("~/Content/images/_Logo_MTC_lg.png")" />
+                </a>
+            </div>
+            <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+                <ul class="nav navbar-nav navbar-right">
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">
+                            Invitado <span class="caret"></span>
+                        </a>
+                        <ul class="dropdown-menu" role="menu">
+                            <li><a href="@Url.Action("Index", "Login")">Iniciar Sesión</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="col-lg-offset-2 col-lg-8">
+            <div class="panel panel-primary">
+                <div class="panel-heading">
+                    <h3 class="panel-title">
+                        <i class="fa fa-tasks fa"></i>
+                        Notificacion Número: <b>@Model.NUMEROGENERADO</b>
+                    </h3>
+                </div>
+                <div class="panel-body">
+                    <div class="form-horizontal">
+
+                        @if (ViewBag.ErrorMessage != null)
+                        {
+                            <div class="alert alert-danger" role="alert">
+                                @ViewBag.ErrorMessage
+                            </div>
+                        }
+                        else if (Model != null)
+                        {
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <div class="col-sm-6">
+                                        <div class="form-group">
+                                            <label class="control-label fuente">Notificador</label>
+                                            <p class="fuente">@Model.NOTIFICADOR</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <div class="form-group">
+                                            <label class="control-label fuente">Fecha y Hora</label>
+                                            <p class="fuente">@Model.FECHAOCURRENCIA</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <div class="col-sm-6">
+                                        <div class="form-group">
+                                            <label class="control-label fuente">Aeródromo</label>
+                                            <p class="fuente">@Model.AERODROMO</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <div class="form-group">
+                                            <label class="control-label fuente">Ciudad</label>
+                                            <p class="fuente">@Model.CIUDAD</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <div class="col-sm-12">
+                                        <div class="form-group">
+                                            <label class="control-label fuente">Descripción</label>
+                                            <p class="fuente">@Model.DESCRIPCION</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <fieldset>
+                                        <legend class="legenda2 fuente"><i class="fa fa-file-code-o"></i> <strong>Detalle de la Respuesta</strong></legend>
+
+                                        @{
+                                            int cnt = Model.l_T_GEND_REGISTRO_SINOV.Count();
+                                        }
+
+                                        @if (cnt == 0)
+                                        {
+                                            <div style="text-align: center; font-size: 24px; color: #ff5722; font-weight: bold; margin: 20px 0;">
+                                                <i class="fa fa-exclamation-circle"></i> En Revisión
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            
+                                            <ol class="fuente">
+                                                @foreach (var data in Model.l_T_GEND_REGISTRO_SINOV)
+                                                {
+                                                    <li>@data.OBSERVACION</li>
+                                                }
+                                            </ol>
+                                        }
+
+                                    </fieldset>
+                                </div>
+
+                            </div>
+                        }
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap Core JavaScript -->
+    <script src="@Url.Content("~/Content/boostrapTheme/bower_components/bootstrap/dist/js/bootstrap.min.js")"></script>
+</body>
+
+</html>

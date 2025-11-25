@@ -1,0 +1,273 @@
+﻿@using UtilFactoria
+@using Entidades
+
+@model T_GENM_DATOS_RAI
+@{
+    ViewBag.Title = "Index";
+}
+
+<link href="~/Content/bootstrap-toggle-master/css/bootstrap-toggle.min.css" rel="stylesheet">
+<link rel="stylesheet" href="~/Content/bootstrap-fileinput-master/css/fileinput.css" />
+
+<link href="https://fonts.googleapis.com/css?family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link href="~/Content/EstiloSSP.css" rel="stylesheet" />
+
+<script src="~/Content/bootstrap-toggle-master/js/bootstrap-toggle.min.js"></script>
+<script src="~/Content/bootstrap-fileinput-master/js/fileinput.js" type="text/javascript"></script>
+<script src="~/Content/Scripts/Base/GestionRai/js_Index.js"></script>
+<style>
+    .k-combobox {
+        width: 100%;
+    }
+
+    #gridDatosBasico thead th {
+        font-weight: bold !important;
+        text-align: center !important;
+        font-family: 'Arial Narrow';
+        letter-spacing: 0.0625em;
+    }
+
+    #gridDatosBasico tr:hover {
+        color: black;
+        font-weight: bold;
+        font-style: oblique;
+        font-family: 'Arial Narrow';
+        letter-spacing: 0.0625em;
+        background-color: #d9edf7;
+    }
+
+    #gridDatosBasico tr {
+        color: black;
+        font-family: 'Arial Narrow';
+        letter-spacing: 0.0625em;
+    }
+
+    #gridDatosVehiculo thead th {
+        font-weight: bold !important;
+        text-align: center !important;
+        font-family: 'Arial Narrow';
+        letter-spacing: 0.0625em;
+    }
+
+    #gridDatosVehiculo tr:hover {
+        color: black;
+        font-weight: bold;
+        font-style: oblique;
+        font-family: 'Arial Narrow';
+        letter-spacing: 0.0625em;
+        background-color: #d9edf7;
+    }
+
+    #gridDatosVehiculo tr {
+        color: black;
+        font-family: 'Arial Narrow';
+        letter-spacing: 0.0625em;
+    }
+
+    #ayudaSuceso {
+        background-color: #d2e3f0ad;
+        border: 1px solid #ccc;
+        padding: 10px;
+        margin-top: 10px;
+        border-radius: 5px;
+    }
+
+    #ayudaAeronave {
+        background-color: #d2e3f0ad;
+        border: 1px solid #ccc;
+        padding: 10px;
+        margin-top: 10px;
+        border-radius: 5px;
+    }
+
+    #ayudaAdicional {
+        background-color: #d2e3f0ad;
+        border: 1px solid #ccc;
+        padding: 10px;
+        margin-top: 10px;
+        border-radius: 5px;
+    }
+
+    .fila {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 10px;
+    }
+
+
+        .fila label {
+            width: 49%;
+        }
+
+    .personal-adjunto-container {
+        border: 1px solid #ccc;
+        padding: 10px;
+        margin-top: 20px;
+        background-color: #f9f9f9;
+        min-height: 100px;
+    }
+
+    .eliminar-icono-rojo {
+        color: red;
+    }
+
+    .personal-item {
+        margin-bottom: 10px; /* Ajusta el valor según el espacio que desees */
+    }
+
+    #personalContainer.valError {
+        border-color: rgba(205, 0, 0, 1);
+    }
+
+    .fw-semibold {
+        font-weight: 600;
+    }
+
+    .tamano-letra {
+        font-size: 20px;
+    }
+
+    .error-label {
+        border: 2px solid red;
+        background-color: #ffe6e6;
+        padding: 2px;
+        animation: shake 10s ease-in-out infinite;
+    }
+
+    .custom-table {
+        width: 100%;
+        border-collapse: collapse;
+        border: 1px solid #000;
+    }
+
+
+        .custom-table th {
+            text-align: center;
+            vertical-align: middle;
+            background-color: #f2f2f2;
+            border: 1px solid #000;
+            padding: 8px;
+        }
+
+
+        .custom-table td {
+            text-align: center;
+            vertical-align: middle;
+            border: 1px solid #000;
+            padding: 5px;
+        }
+</style>
+
+
+<div class="panel panel-primary boxes">
+    <div class="panel-heading clearfix fuente">
+        <i class="fa fa-tasks fa"></i>
+        <b>Formulario de Análisis RAI  -  @Model.o_T_GENM_REPORTE_RAI.NOMBRE_ARCHIVO</b>
+        <div class="pull-right">
+            <button type="button" class="btn btn-default" id="btnDescargar"><span class="fa fa-download"></span>&nbsp;&nbsp; DESCARGAR RAI</button>
+        </div>
+    </div>
+    <div class="panel-body">
+
+        @{
+            var estilo = Model.ID_ESTADO_RAI == (int)EnumEstadoRai.Desaprobado ? "alert alert-danger tamano-letra" : "alert alert-success tamano-letra";
+        }
+
+        @if (@Model.DESC_MOTIVO != null && !@Model.DESC_MOTIVO.Equals(string.Empty))
+        {
+            <div class="col-sm-12 col-md-12 @estilo">
+                <strong>Comentario:</strong><br />
+                @Model.DESC_MOTIVO
+            </div>
+        }
+
+
+        <div class="clearfix"></div>
+
+
+        @{Html.RenderPartial("DatosSuceso", Model);}
+        @{Html.RenderPartial("DatosAeroLic", Model);}
+        @{Html.RenderPartial("DatosAdicionales", Model);}
+        @{Html.RenderPartial("DatosCategorizacion", Model);}
+
+        <div class="row fuente">
+            <div class="col-sm-12 col-md-12">
+                <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaError"></ul>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <div class="panel-footer">
+        <div class="row">
+
+            @if (Model.FLG_MODIFCAR)
+            {
+                <div class="col-sm-6" align="left">
+                    <button type="button" class="btn btn-default" id="btnBack"><i class="fa fa-arrow-left"></i> <span class="hidden-xs">Regresar</span></button>
+                </div>
+
+                if (Model.ID_SITUACION_RAI == (int)EnumSituacionRai.EnProceso)
+                {
+                    <div class="col-sm-6" align="right">
+                        @*<button type="button" class="btn btn-danger" id="btnDesaprobarRai" data-btnestado="3"><i class="glyphicon glyphicon-trash"></i><span class="hidden-xs">Observar RAI</span></button>
+                            <button type="button" class="btn btn-success" id="btnProcesarRai" data-btnestado="2"><i class="glyphicon glyphicon-floppy-saved"></i><span class="hidden-xs">Trasladar RAI</span></button>
+                            <button type="button" class="btn btn-primary" id="btnSaveRai" data-btnestado="1"><i class="glyphicon glyphicon-floppy-disk"></i><span class="hidden-xs">Guardar</span></button>*@
+                    </div>
+                }
+                else if (Model.ID_SITUACION_RAI == (int)EnumSituacionRai.Procesado)
+                {
+                    if (Model.ID_ESTADO_RAI == (int)EnumEstadoRai.Desaprobado)
+                    {
+
+
+                        <div class="col-sm-6" align="right">
+                            <button type="button" class="btn btn-success" id="btnHabilitarRai"><i class="glyphicon glyphicon-check"></i><span class="hidden-xs">Aprobar RAI</span></button>
+                        </div>
+                    }
+                    else if (Model.ID_ESTADO_RAI == (int)EnumEstadoRai.PorDerivar)
+                    {
+                        <div class="col-sm-6" align="right">
+                            <button type="button" class="btn btn-success" id="btnProcesarRai" data-btnestado="2" style="display: none;"><i class="glyphicon glyphicon-floppy-saved"></i><span class="hidden-xs">Trasladar RAI</span></button>
+                            <button type="button" class="btn btn-danger" id="btnDesaprobarRai" data-btnestado="3"><i class="glyphicon glyphicon-trash"></i><span class="hidden-xs">Observar RAI</span></button>
+                            <button type="button" class="btn btn-primary" id="btnSaveRai" data-btnestado="1"><i class="glyphicon glyphicon-floppy-disk"></i><span class="hidden-xs">Guardar</span></button>
+                        </div>
+                    }
+                    else if (Model.ID_ESTADO_RAI == (int)EnumEstadoRai.Finalizado)
+                    {
+                        <div class="col-sm-6" align="right">
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="col-sm-6" align="right">
+                            <button type="button" class="btn btn-danger" id="btnDesaprobarRai" data-btnestado="3"><i class="glyphicon glyphicon-trash"></i><span class="hidden-xs">Observar RAI</span></button>
+                        </div>
+                    }
+
+                }
+                else
+                {
+                    if (Model.ID_SITUACION_RAI == 1)
+                    {
+                        <div class="col-sm-6" align="right">
+                            <button type="button" class="btn btn-success" id="btnProcesarRai" data-btnestado="2" style="display: none;"><i class="glyphicon glyphicon-floppy-saved"></i><span class="hidden-xs">Trasladar RAI</span></button>
+                            <button type="button" class="btn btn-danger" id="btnDesaprobarRai" data-btnestado="3"><i class="glyphicon glyphicon-trash"></i><span class="hidden-xs">Observar RAI</span></button>
+                            <button type="button" class="btn btn-primary" id="btnSaveRai" data-btnestado="1"><i class="glyphicon glyphicon-floppy-disk"></i><span class="hidden-xs">Guardar</span></button>
+                        </div>
+                    }
+                }
+
+            }
+            else
+            {
+                <div class="col-sm-6" align="left">
+                    <button type="button" class="btn btn-default" id="btnBackBandeja"><i class="fa fa-arrow-left"></i> <span class="hidden-xs">Regresar</span></button>
+                </div>
+            }
+
+        </div>
+    </div>
+</div>

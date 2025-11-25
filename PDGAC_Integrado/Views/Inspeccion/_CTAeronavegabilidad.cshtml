@@ -1,0 +1,466 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades
+@model T_GENM_INSPECCION
+
+<script src="~/Content/Scripts/Base/Inspeccion/js_AeroNavegabilidad.js"></script>
+
+<style>
+    .k-dropdown {
+        width: 100%;
+    }
+
+    .k-combobox {
+        width: 100%;
+    }
+
+    .k-date {
+        width: 100%;
+    }
+
+    .k-grid-content {
+        height: 117px;
+    }
+</style>
+
+@Html.HiddenFor(model => model.CT_GENM_ACTIVIDAD_DS.ID_ACTIVIDAD_DS)
+@Html.Hidden("XFLG_VENCIMIENTO")
+@Html.Hidden("XFECHA_VENCIMIENTO")
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true" id="btnCancelarOficio">&times;</button>
+            <h4 class="modal-title" id="Prueba3">
+                @if (Model.XINSPECCION == " ")
+                { <text>Registro de Inspección Programada</text> }
+                else
+                {  <text> @Model.CT_GENM_ACTIVIDAD_DS.DESC_TIPO_ACTIVIDAD </text> }
+            </h4>
+        </div>
+
+        <div class="modal-body">
+            <div class="row">
+                @Html.HiddenFor(model => model.XINSPECCION)
+                @Html.HiddenFor(model => model.CT_GENM_ACTIVIDAD_DS.XID_PERSONA_JURIDICA)
+                @Html.HiddenFor(model => model.CT_GENM_ACTIVIDAD_DS.XID_ACTIVIDAD_DS)
+                @Html.HiddenFor(model => model.CT_GENM_ACTIVIDAD_DS.XID_TIPO_ACTIVIDAD_DS)
+                @Html.HiddenFor(model => model.CT_GENM_ACTIVIDAD_DS.XID_DIRECCION_COORDINACION)
+                @Html.HiddenFor(model => model.CT_GENM_ACTIVIDAD_DS.XID_GIRO)
+                @Html.HiddenFor(model => model.CT_GENM_ACTIVIDAD_DS.XID_HABILITACION)
+                @Html.HiddenFor(model => model.CT_GENM_ACTIVIDAD_DS.ID_AERODROMO)
+                @Html.HiddenFor(model => model.CT_GENM_ACTIVIDAD_DS.ID_HELIPUERTO)
+                @Html.HiddenFor(model => model.CT_GENM_ACTIVIDAD_DS.XID_TIPO_INSPECCION)
+                @Html.HiddenFor(model => model.CT_GENM_ACTIVIDAD_DS.ID_TIPO_INSPECCION)
+                @Html.HiddenFor(model => model.CT_MAE_TIPO_LUEGAR_DS.XTIPO_LUGAR_DS, new { @id = "PRUEBA_TIPO_LUGAR" })
+                @Html.HiddenFor(model => model.CT_GENM_ACTIVIDAD_DS.DESC_ANO)
+                @Html.HiddenFor(model => model.CT_GENM_ACTIVIDAD_DS.ID_MES)
+                @Html.HiddenFor(model => model.XID_PLAN_VIGILANCIA_DS)
+
+                @Html.Hidden("XINSPECCION_BASE", ViewData["XINSPECCION_BASE"])
+                @Html.Hidden("XCOORDINACIONTECNICA", ViewData["XCOORDINACION_TECNICA"])
+                @Html.Hidden("XVALIDADISCREP", ViewData["XVALID_DISCREP"])
+                @Html.Hidden("XVALIDADOCDISCREP", ViewData["XVALID_DOC_DISCREP"])
+                @Html.Hidden("XLEVATAMIENTO", ViewData["XLEVATAMIENTO"])
+                @Html.Hidden("XEXTENSION", ViewData["XEXTENSION"])
+
+                @Html.Hidden("XCB_ID_AERODROMO", ViewData["XCB_ID_AERODROMO"])
+                @Html.Hidden("XCB_ID_HELIPUERTO", ViewData["XCB_ID_HELIPUERTO"])
+                @Html.Hidden("XCB_ID_UBIGEO", ViewData["XCB_ID_UBIGEO"])
+
+                @Html.Hidden("XSIN_EMPRESA", ViewData["XSINEMPRESA"])
+
+                @Html.HiddenFor(model => model.CT_GENM_ACTIVIDAD_DS.XID_ANO)
+                @Html.HiddenFor(model => model.CT_GENM_ACTIVIDAD_DS.XID_DIRECCION_COORDINACION)
+                @Html.HiddenFor(model => model.XDEPARTAMENTO, new { @id = "PRIEBA_DEPARTAMENYTO" })
+                @Html.HiddenFor(model => model.FLG_SATISFACTORIA)
+                @Html.HiddenFor(model => model.XID_OFICIO_INSP)
+                @Html.HiddenFor(model => model.XID_OFICIO_REITERATIVO)
+                @Html.HiddenFor(model => model.XFLG_VALIDAR)
+                @Html.HiddenFor(model => model.NUM_OFI_PV)
+
+                @Html.Hidden("X_CARGO", ViewData["XCARGO"])
+
+                <input type="hidden" name="FLG_GENERAOFICIO" id="FLG_GENERAOFICIO" value="0" />
+                <input type="hidden" name="FLG_GENERAOFICIO_REITERATIVO" id="FLG_GENERAOFICIO_REITERATIVO" value="0" />
+
+                @if (ViewBag.flgRegistroOficio)
+                {
+                    <input type="hidden" name="FLG_VALIDAOFICIO" id="FLG_VALIDAOFICIO" value="1" />
+                }
+                else
+                {
+                    <input type="hidden" name="FLG_VALIDAOFICIO" id="FLG_VALIDAOFICIO" value="0" />
+                }
+
+                <div class="form-horizontal">
+
+                    <div class="row col-md-12">
+                        <div class="row col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.XPERSONA_JURIDICA, new { @class = "col-md-4 control-label small" })
+                                <div class="col-md-8">
+                                    @Html.DisplayFor(model => model.CT_GENM_ACTIVIDAD_DS.RAZON_SOCIAL, new { @class = "form-control" })
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.XGIRO, new { @class = "col-md-4 control-label small" })
+                                <div class="col-md-8">
+                                    @Html.DisplayFor(model => model.CT_GENM_ACTIVIDAD_DS.DESC_GIRO, new { @class = "form-control" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row col-md-12">
+                        <div class="row col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.XTIPO_INSPECCION, new { @class = "col-md-4 control-label small" })
+                                <div class="col-md-8">
+                                    @Html.DisplayFor(model => model.CT_GENM_ACTIVIDAD_DS.DESC_TIPO_INSPECCION, new { @class = "form-control" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row col-md-12">
+                        <div class="row col-md-6">
+                            <div class="form-group small" id="DIV_INSPECTOR_OTRO" style="display:none;">
+                                <label class="control-label col-md-4 input-sm">Inspector Resp.:</label>
+                                <div class="col-md-8">
+                                    @Html.DropDownListFor(model => model.XID_INSPECTOR, new SelectList(ViewBag.ListaInspector, "ID_INSPECTOR", "XNOMBRECOMPLETO"), new { @class = "form-control input-sm" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row col-md-6">
+                            <div class="form-group small" id="divInspectorOtros" style="display:none;">
+                                <label class="control-label col-md-4 input-sm" id="LABEL_INSPECTOR_OTRO"></label>
+                                <div class="col-md-8">
+                                    @Html.ListBoxFor(model => model.XID_INSPECTOR_OTRO, new MultiSelectList(Model.T_GENM_INSPECTORES, "ID_INSPECTOR", "XNOMBRECOMPLETO"), new { @class = "form-control input-sm XID_INSPECTOR_OTRO" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row col-md-12">
+                        <div class="row col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.FECHA_INICIO, new { @class = "col-md-4 control-label small" })
+                                <div class="col-md-8">
+                                    @Html.TextBoxFor(model => model.CT_GENM_ACTIVIDAD_DS.FECHA_INICIO, new { @class = "form-control", @style = "width:100%", @disabled = "disabled" })
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.FECHA_FIN, new { @class = "col-md-4 control-label small" })
+                                <div class="col-md-8">
+                                    @Html.TextBoxFor(model => model.CT_GENM_ACTIVIDAD_DS.FECHA_FIN, new { @class = "form-control", @style = "width:100%", @disabled = "disabled" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row col-md-12">
+                        
+                        <div class="row col-md-6">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.FECHA_INSPECCION, new { @class = "col-md-4 control-label small asterisco" })
+                                <div class="col-md-8">
+                                    @Html.TextBoxFor(model => model.FECHA_INSPECCION, new { @class = "form-control", @style = "width:100%" })
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row col-md-6">
+                            <div class="form-group">
+                                <label class="control-label col-md-4 input-sm">IPM / IPM ADJ:</label>
+                                <div class="col-md-8">
+                                    <p class="form-control-static">
+                                        @Html.DisplayFor(model => model.CT_GENM_ACTIVIDAD_DS.NOMBRE_INSPECTOR, new { @class = "form-control" })
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="row col-md-12">
+
+                        <div class="row col-md-6" id="DivMatricula">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.XMATRICULA, new { @class = "col-md-4 control-label small", @id = "lblMatricula" })
+                                <div class="col-md-8">
+                                    @Html.DropDownListFor(model => model.XMATRICULA
+       , new SelectList((List<T_GENM_BANDEJA>)ViewBag.ListaMatricula, "XAERONAVE_PA_BANDEJA", "MATRICULA"), "[SELECCIONE]", new { @class = "form-control input-sm selectpicker" })
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="display:none;" class="row col-md-6" id="DivDNI">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.DNI, new { @class = "col-md-4 control-label small", @id = "lblDNI" })
+                                <div class="col-md-8">
+                                    @Html.TextBoxFor(model => model.DNI, new { @class = "form-control input-sm", @style = "width:100%", @maxlength = "8", data_valid = "num" })
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row col-md-6" id="DivTipoLugar">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.CT_MAE_TIPO_LUEGAR_DS.XTIPO_LUGAR_DS, new { @class = "col-md-4 control-label small", @id = "lblTipoLugar" })
+                                <div class="col-md-8">
+                                    @Html.DropDownListFor(model => model.CT_MAE_TIPO_LUEGAR_DS.XTIPO_LUGAR_DS
+                                  , new SelectList((List<T_MAE_TIPO_LUGAR_DS>)ViewBag.ListarTipoLugar, "XTIPO_LUGAR_DS", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control input-sm selectpicker" })
+
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row col-md-6" id="DivAerodromoInicio">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.XLUGAR_INICIO, new { @class = "col-md-4 control-label small", @id = "lblAerodromoInicio" })
+                                <div class="col-md-8">
+                                    @Html.DropDownListFor(model => model.CT_MAE_AERODROMO.XAERODROMO
+            , new SelectList((List<T_MAE_AERODROMO>)ViewBag.ListarAerodromo, "XAERODROMO", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control input-sm selectpicker" })
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row col-md-6" id="DivHelipuertoInicio">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.XLUGAR_INICIO, new { @class = "col-md-4 control-label small", @id = "lblHelipuertoInicio" })
+                                <div class="col-md-8">
+                                    @Html.DropDownListFor(model => model.CT_GENM_HELIPUERTO.XHELIPUERTO
+ , new SelectList((List<T_GENM_HELIPUERTO>)ViewBag.ListarHelipuerto, "XHELIPUERTO", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control input-sm selectpicker" })
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row col-md-6" id="DivAerodromoFin">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.XLUGAR_FIN, new { @class = "col-md-4 control-label small", @id = "lblAerodromoFin" })
+                                <div class="col-md-8">
+                                    @Html.DropDownListFor(model => model.CT_MAE_AERODROMO.XAERODROMO_FIN
+            , new SelectList((List<T_MAE_AERODROMO>)ViewBag.ListarAerodromo, "XAERODROMO", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control input-sm selectpicker", @id = "XAERODROMO_FIN" })
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row col-md-6" id="DivHelipuertoFin">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.XLUGAR_FIN, new { @class = "col-md-4 control-label small", @id = "lblHelipuertoFin" })
+                                <div class="col-md-8">
+                                    @Html.DropDownListFor(model => model.CT_GENM_HELIPUERTO.XHELIPUERTO_FIN
+, new SelectList((List<T_GENM_HELIPUERTO>)ViewBag.ListarHelipuerto, "XHELIPUERTO", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control input-sm selectpicker", @id = "XHELIPUERTO_FIN" })
+
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    @*ubigeo Nacional*@
+                    <div class="row col-md-12">
+                        <div class="row col-md-6" id="DivDepartamento">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.XDEPARTAMENTO, new { @class = "col-md-4 control-label small", @id = "lblDepartamento" })
+                                <div class="col-md-8">
+                                    @Html.DropDownListFor(model => model.XDEPARTAMENTO
+                   , new SelectList(ViewBag.ListaDepartamento, "XDEPARTAMENTO", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control input-sm selectpicker" })
+
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row col-md-6" id="DivProvincia">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.CT_GENM_PROVINCIA.XPROVINCIA, new { @class = "col-md-4 control-label small", @id = "lblProvincia" })
+                                <div class="col-md-8">
+                                    @Html.DropDownListFor(model => model.CT_GENM_PROVINCIA.XPROVINCIA
+                                           , new SelectList(ViewBag.ListaProvincia, "XPROVINCIA", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control input-sm selectpicker" })
+
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row col-md-6" id="DivDistrito">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.CT_GENM_DISTRITO.XDISTRITO, new { @class = "col-md-4 control-label small", @id = "lblDistrito" })
+                                <div class="col-md-8">
+                                    @Html.DropDownListFor(model => model.CT_GENM_DISTRITO.XDISTRITO
+                                                    , new SelectList(ViewBag.ListaDistrito, "XDISTRITO", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control input-sm selectpicker" })
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    @*ubigeo internacional*@
+                    <div class="row col-md-12">
+
+                        <div class="row col-md-6" id="DivPais">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.CT_GENM_PAIS.XPAIS, new { @class = "col-md-4 control-label small", @id = "lblPais" })
+                                <div class="col-md-8">
+                                    @Html.DropDownListFor(model => model.CT_GENM_PAIS.XPAIS
+                                  , new SelectList((List<T_GENM_PAIS>)ViewBag.ListaPais, "XPAIS", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control input-sm selectpicker" })
+
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row col-md-6" id="DivCiudad">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.CT_GENM_CIUDAD.XCIUDAD, new { @class = "col-md-4 control-label small", @id = "lblCiudad" })
+                                <div class="col-md-8">
+                                    @Html.DropDownListFor(model => model.CT_GENM_CIUDAD.XCIUDAD
+                                  , new SelectList((List<T_GENM_CIUDAD>)ViewBag.ListaCiudad, "XCIUDAD", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control input-sm selectpicker" })
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row col-md-12">
+
+                        <div class="row col-md-6">
+                            <div class="form-group">
+                                <label class="control-label col-md-4 input-sm">Realizo Inspección:</label>
+                                <div class="col-md-8">
+                                    <p class="form-control-static">
+                                        @Html.DisplayFor(model => model.NOMBRE_INSPECTOR_REGISTRA, new { @class = "form-control" })
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="row col-md-12">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.OBSERVACION, new { @class = "col-md-2 control-label small", @id = "lblObservacion" })
+                            <div class="col-md-10">
+                                @Html.TextAreaFor(model => model.OBSERVACION, new { @class = "form-control", @maxlength = "3100" })
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row col-md-12">
+
+
+
+
+                        <div class="form-group">
+                            <div class="col-md-1">
+
+                            </div>
+                            <div class="col-md-2">
+                                @Html.RadioButtonFor(model => model.FLG_SATISFACTORIA, "true", new { @checked = "checked" }) Satisfactoria
+                            </div>
+                            <div class="col-md-2">
+                                @Html.RadioButtonFor(model => model.FLG_SATISFACTORIA, "false") Insatisfactoria
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                    <div class="col-sm-12 col-md-12">
+                        <div id="divErrorInspeccion" class="alert alert-warning alert-dismissible" style="display: none">
+                            <strong>No se puede grabar</strong>
+                            <ul id="ulListaErrorInspeccion"></ul>
+                        </div>
+                    </div>
+
+                    <div id="SeccionDiscrepancias" style="display:none;">
+                        <div class="row" style="padding-left: 22px;">
+
+
+                            <button type="button" title="Registrar Discrepancia" id="btnAddDiscrepancia"
+                                    data-url="@Url.Action("Discrepancia", "Discrepancia", new { Discrepancia = " " })"
+                                    class="btn btn-primary btn-sm ">
+                                Registrar Discrepancia
+                            </button>
+
+
+                            <button type="button" id="btnModifyDiscrepancia"
+                                    data-url="@Url.Action("Discrepancia", "Discrepancia", new { })"
+                                    class="btn btn-primary btn-sm">
+                                Modificar Discrepancia
+                            </button>
+
+                            <button type="button" id="btnGenerarOficio"
+                                    data-url="@Url.Action("Oficio", "OficioInspeccion")"
+                                    class="btn btn-default btn-sm ">
+                                Generar Oficio
+                            </button>
+
+
+                            <button type="button" id="btnReiterativo"
+                                    data-url="@Url.Action("Reiterativo", "Reiterativo")"
+                                    class="btn btn-default btn-sm ">
+
+                                Reiterativo
+                            </button>
+
+                            <button id="btnVerOficios"
+                                    data-url="@Url.Action("VerOficios", "OficioInspeccion", new { })"
+                                    type="button" class="btn btn-info btn-sm">
+                                Ver Oficios
+                            </button>
+                            @*
+                                <button id="btnVerOficiosBase"
+                                        data-url="@Url.Action("VerOficiosBase", "OficioInspeccion", new { })"
+                                        type="button" class="btn btn-info btn-sm">
+                                    Ver Oficios Base
+                                </button>
+                            *@
+                            <button id="btnLevantar"
+                                    data-url="@Url.Action("DocumentoDiscrepancia", "DocumentoDiscrepancia")"
+                                    type="button" class="btn btn-info btn-sm">
+                                Registrar Levantamiento
+                            </button>
+
+
+                            <button id="btnExtension"
+                                    data-url="@Url.Action("DocumentoDiscrepancia", "DocumentoDiscrepancia")"
+                                    type="button" class="btn btn-info btn-sm">
+                                Registrar Extensión
+                            </button>
+
+                            <button id="btnVerDocumentos"
+                                    data-url="@Url.Action("VerDocumentoDiscrepancia", "DocumentoDiscrepancia", new {})"
+                                    type="button" class="btn btn-info btn-sm">
+                                Ver Documentos
+                            </button>
+
+
+
+
+                        </div>
+                        <p></p>
+                        <div class="col-sm-12 col-md-12">
+                            <div id="gridDiscrepancia">
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+
+            </div>
+            <div class="modal-footer">
+                <div class="btn-group">
+                    <button type="button" class="btn btn-primary btn-sm" id="btnRegistrarInspeccion">Guardar</button>
+                    <button type="button" class="btn btn-default btn-sm" id="btnCancelar" data-dismiss="modal">Cancelar</button>
+                </div>
+                <button type="button" style="display:none;" class="btn btn-primary btn-sm pull-left" id="btnEliminarInspeccion">Eliminar Inspección</button>
+                <button type="button" style="display:none;" class="btn btn-primary btn-sm pull-left" id="btnValidaInspeccion">Validar Inspección</button>
+            </div>
+        </div>
+    </div>
+</div>

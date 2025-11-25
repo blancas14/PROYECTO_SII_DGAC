@@ -1,0 +1,100 @@
+﻿@using UtilFactoria;
+@using Entidades;
+@using Entidades.Helpers
+
+@model T_GENM_NOTIFICACION_FO
+
+
+
+@*<script src="~/Content/Scripts/Base/NotificacionFO/js_AddNotificacionAga.js"></script>*@
+
+<style>
+    .correo-adjunto-container {
+        border: 1px solid #ccc;
+        padding: 10px;
+        margin-top: 10px;
+        background-color: #f9f9f9;
+    }
+</style>
+
+<div class="modal-dialog">
+    <div class="modal-content">
+        <div class="modal-header modal-header-primary" style="cursor: pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title"><i class="fa fa-pencil-square-o"></i>Resumen de la Notificación</h4>
+        </div>
+
+        <div class="modal-body">
+            <div class="form-horizontal">
+
+                <div class="row col-sm-12">
+                    <div class="col-sm-6">
+                        <label class="control-label">Empresa</label>
+                        <p class="form-control-static">
+                            @Model.RAZON_SOCIAL
+                        </p>
+                    </div>
+                    <div class="col-sm-6">
+                        <label class="control-label">Año</label>
+                        <p class="form-control-static">
+                            @Model.ANIO_NOTIFICACION
+                        </p>
+                    </div>
+                </div>
+
+                <div class="row col-sm-12">
+                    <div class="col-sm-6">
+                        <label class="control-label">Grupo</label>
+                        <p class="form-control-static">
+                            @Model.DESCRIPCION
+                        </p>
+                    </div>
+                    <div class="col-sm-6">
+                        <label class="control-label">Código Suceso</label>
+                        <p class="form-control-static">
+                            @Model.CODIGO_SUCESO
+                        </p>
+                    </div>
+                </div>
+
+                <div class="row col-sm-12">
+                    <div class="col-sm-6">
+                        <label class="control-label">Correo</label>
+                        <div class="form-control-static">
+                            @{
+                                var correosUnicos = new HashSet<string>();
+                                foreach (var correo in Model.CORREO_1.Split(';'))
+                                {
+                                    correosUnicos.Add(correo.Trim());
+                                }
+
+                                foreach (var correoUnico in correosUnicos)
+                                {
+                                    <p>@correoUnico</p>
+                                }
+                            }
+                        </div>                        
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="row">
+                <div class="col-sm-12 col-md-12">
+                    <div id="divErrorMensaje" class="alert alert-warning alert-dismissible" style="display: none">
+                        <a href="#" class="close close-alert">×</a>
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaErrorMensaje"></ul>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button type="button" class="btn btn-default" data-dismiss="modal"><span class="glyphicon glyphicon-ban-circle" aria-hidden="true"></span> Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>

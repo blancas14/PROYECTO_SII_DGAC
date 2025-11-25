@@ -1,0 +1,193 @@
+﻿@using UtilFactoria
+@using Entidades
+@model IEnumerable<Entidades.T_GENM_BANDEJA>
+@using System.Web.Mvc
+@{
+    ViewBag.Title = "Index";
+}
+<style>
+    #page-wrapper {
+        padding-top: 20px;
+    }
+
+    legend {
+        font-weight: 600;
+    }
+
+    .dhhBorder > a, .dhhBorder button {
+        margin-bottom: 5px;
+    }
+
+    .k-dropdown {
+        width: 100%;
+    }
+</style>
+
+<link href="~/Content/EstiloParqueAereo.css" rel="stylesheet" />
+
+<script src="~/Content/Scripts/Base/AsignaInspectorPA/js_AsignaInspectorPA.js"></script>
+
+<div class="row" style="padding-top:0px;">
+    <div class="contornoPA">
+
+        <div class="panel panel-primary">
+            <div class="panel-heading">
+                <i class="fa fa-tasks fa"></i>
+                Asignación de Inspector
+            </div>
+
+            <div class="panel-body">
+                @*using (Ajax.BeginForm(new AjaxOptions { HttpMethod = "GET", InsertionMode = InsertionMode.Replace, UpdateTargetId = "seccionDetalle" }))
+                    {*@
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder"><strong>Criterios de Búsqueda</strong></legend>
+                    <div class="row">
+                        <div class="col-sm-12 col-md-12">
+                            <div class="form-horizontal">
+                                <div class="col-sm-4 col-md-4">
+                                    <div class="form-group">
+                                        <label class="col-xs-4 control-label" for="RAZON_SOCIAL">Razón Social</label>
+                                        <div class="col-xs-8">
+                                            @Html.DropDownList("txtRazonSocial", new SelectList(ViewBag.ListaPersonaJuridica, "XPERSONAJURIDICA", "RAZON_SOCIAL"), new { id = "txtRazonSocial", @class = "form-control ", data_valid = "num_car", @maxlength = "100" })
+                                            @*Html.TextBox("txtRazonSocial", "", new { @class = "form-control", data_valid = "" })*@
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-4 col-md-4">
+                                    <div class="form-group">
+                                        <label class="col-xs-4 control-label" for="N_MATRICULA">Nº Matrícula</label>
+                                        <div class="col-xs-8">
+                                            @Html.TextBox("txtMatricula", "", new { @class = "form-control", data_valid = "num_car_gui", @maxlength = "100" })
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-4 col-md-4">
+                                    <div class="form-group">
+                                        <label class="col-xs-4 control-label" for="N_SERIE">Nº Serie</label>
+                                        <div class="col-xs-8">
+                                            @Html.TextBox("txtSerie", "", new { @class = "form-control", data_valid = "num_car", @maxlength = "100" })
+                                        </div>
+                                    </div>
+                                </div>
+
+                               
+
+                            </div>
+                        </div>
+
+                        <div class="col-sm-12 col-md-12">
+                            <div class="form-horizontal">
+                                <div class="col-sm-4 col-md-4">
+                                    <div class="form-group">
+                                        <label class="col-xs-4 control-label" for="TIPO_AERONAVE">Tipo Aeronave</label>
+                                        <div class="col-xs-8">
+                                            @Html.DropDownList("filtro_Tipo_Aeronave", new SelectList(ViewBag.Listatipoaeronavepa, "XTIPOAERONAVEPA", "DESCRIPCION"), "", new { id = "filtro_Tipo_Aeronave", @class = "form-control", data_valid = "num_car", @maxlength = "100" })
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-4 col-md-4">
+                                    <div class="form-group">
+                                        <label class="col-xs-4 control-label" for="TIPO_SERVICIO">Tipo Servicio</label>
+                                        <div class="col-xs-8">
+                                            @*Html.TextBox("filtro_Tipo_Servicio", "", new { @class = "form-control", style = "width: 220px;" })*@
+                                            @Html.DropDownList("filtro_Tipo_Servicio", new SelectList(ViewBag.Listatiposerviciopa, "XTIPOSERVICIOPA", "DESCRIPCION"), new { id = "filtro_Tipo_Servicio", @class = "form-control", data_valid = "num_car", @maxlength = "100" })
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-4 col-md-4">
+                                    <div class="form-group">
+                                        <label class="col-xs-4 control-label" for="TIPO_ASIGNACION">Tipo Asignación</label>
+                                        <div class="col-xs-8">
+                                            @Html.DropDownList("filtro_Tipo_Asignacion", new SelectList(ViewBag.Listatipoasignacion, "XTIPOASIGNACION", "DESCRIPCION"), "", new { id = "filtro_Tipo_Asignacion", @class = "form-control", data_valid = "num_car", @maxlength = "100" })
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="col-sm-12 col-md-12" align="center">
+                            <div class="form-horizontal">
+                                <button class="btn btn-default btn-sm"
+                                        name="btnBuscar" value="btnBuscar" id="btnBuscarAsignacionInspector">
+                                    <span class="glyphicon glyphicon-search"></span>&nbsp;Buscar
+                                </button> &nbsp;&nbsp;
+
+                                <button id="btnLimpiarAsigInsp" type="button" class="btn btn-default btn-sm">
+                                    <span class="glyphicon glyphicon-refresh"></span>&nbsp;Limpiar
+                                </button>
+                            </div>
+                        </div>
+
+                            </div>
+                </fieldset>
+
+
+                <div id="EmpresaToolbar">
+                    <button type="button" id="addAsigInspector" class="btn btn-primary btn-sm "
+                            data-url="@Url.Action("Inspector", "AsignaInspectorPA", new { IDASIGNAINSPECTOR = " " })">
+                        <span class="glyphicon glyphicon-user"></span> Asignar Inspector
+                    </button>&nbsp;
+
+                    @*<button id="btnReasignarInspeccion" type="button" class="btn btn-primary btn-sm">Reasignar Inspector</button>*@
+
+                    <button id="btnReasignarInspecciones"
+                            data-url="@Url.Action("Inspector", "AsignaInspectorPA")"
+                            type="button" class="btn btn-primary btn-sm ">
+                        <span class=" glyphicon glyphicon-ok"></span><span class=" glyphicon glyphicon-ok"></span>&nbsp;Reasignar Inspector
+                    </button>
+
+                </div>
+                <p></p>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div id="gridAsignaInspectorPA">
+
+                        </div>
+                    </div>
+                </div>
+
+                <br />
+
+
+                <div class="panel">
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder"><strong>Leyenda</strong></legend>
+                        
+
+                            <div class="row ">
+                                <div class="col-sm-4 col-md-4">
+                                    <div class="form-group">
+                                        <div class="col-xs-2" style="background-color: lightseagreen; width: 40px; height: 30px"></div>
+                                        <label class="col-xs-10 control-label" style="font-size:17px">Inspector Asignado</label>
+                                    </div>
+                                </div>
+                                <div class="col-sm-4 col-md-4">
+                                    <div class="form-group">
+                                        <div class="col-xs-2" style="background-color: dodgerblue; width: 40px; height: 30px"></div>
+                                        <label class="col-xs-10 control-label" style="font-size:17px">Por Designar Inspector</label>
+                                    </div>
+                                </div>
+                            </div>
+                                
+
+
+                           
+                        
+                    </fieldset>
+                </div>
+
+                @*}*@
+            </div>
+
+        </div>
+    </div>
+
+
+
+
+</div>

@@ -1,0 +1,214 @@
+﻿@{
+    ViewBag.Title = "LeccionesAprendidas";
+}
+
+<style>
+    textarea {
+        text-transform: none;
+        height:150px !important;
+    }
+
+    #timeline {
+        list-style: none;
+        position: relative;
+    }
+
+        #timeline:before {
+            top: 0;
+            bottom: 0;
+            position: absolute;
+            content: " ";
+            width: 2px;
+            background-color: #4997cd;
+            left: 50%;
+            margin-left: -1.5px;
+        }
+
+        #timeline .clearFix {
+            clear: both;
+            height: 0;
+        }
+
+        #timeline .timeline-badge {
+            color: #fff;
+            width: 50px;
+            height: 50px;
+            font-size: 1.2em;
+            text-align: center;
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            margin-left: -25px;
+            background-color: #4997cd;
+            z-index: 100;
+            border-top-right-radius: 50%;
+            border-top-left-radius: 50%;
+            border-bottom-right-radius: 50%;
+            border-bottom-left-radius: 50%;
+        }
+
+            #timeline .timeline-badge span.timeline-balloon-date-day {
+                font-size: 1.4em;
+            }
+
+            #timeline .timeline-badge span.timeline-balloon-date-month {
+                font-size: .7em;
+                position: relative;
+                top: -10px;
+            }
+
+            #timeline .timeline-badge.timeline-filter-movement {
+                background-color: #ffffff;
+                font-size: 1.7em;
+                height: 35px;
+                margin-left: -18px;
+                width: 35px;
+                top: 40px;
+            }
+
+                #timeline .timeline-badge.timeline-filter-movement a span {
+                    color: #4997cd;
+                    font-size: 1.3em;
+                    top: -1px;
+                }
+
+            #timeline .timeline-badge.timeline-future-movement {
+                background-color: #ffffff;
+                height: 35px;
+                width: 35px;
+                font-size: 1.7em;
+                top: -16px;
+                margin-left: -18px;
+            }
+
+                #timeline .timeline-badge.timeline-future-movement a span {
+                    color: #4997cd;
+                    font-size: .9em;
+                    top: 2px;
+                    left: 1px;
+                }
+
+        #timeline .timeline-movement {
+            border-bottom: dashed 1px #4997cd;
+            position: relative;
+        }
+
+            #timeline .timeline-movement.timeline-movement-top {
+                height: 60px;
+            }
+
+            #timeline .timeline-movement .timeline-item {
+                padding: 20px 0;
+            }
+
+                #timeline .timeline-movement .timeline-item .timeline-panel {
+                    border: 1px solid #d4d4d4;
+                    border-radius: 3px;
+                    background-color: #FFFFFF;
+                    color: #666;
+                    padding: 10px;
+                    position: relative;
+                    -webkit-box-shadow: 0 1px 6px rgba(0, 0, 0, 0.175);
+                    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.175);
+                }
+
+                    #timeline .timeline-movement .timeline-item .timeline-panel .timeline-panel-ul {
+                        list-style: none;
+                        padding: 0;
+                        margin: 0;
+                    }
+
+                    #timeline .timeline-movement .timeline-item .timeline-panel.credits .timeline-panel-ul {
+                        text-align: right;
+                    }
+
+                        #timeline .timeline-movement .timeline-item .timeline-panel.credits .timeline-panel-ul li {
+                            color: #666;
+                        }
+
+                            #timeline .timeline-movement .timeline-item .timeline-panel.credits .timeline-panel-ul li span.importo {
+                                color: #468c1f;
+                                font-size: 1.3em;
+                            }
+
+                    #timeline .timeline-movement .timeline-item .timeline-panel.debits .timeline-panel-ul {
+                        text-align: left;
+                    }
+
+                        #timeline .timeline-movement .timeline-item .timeline-panel.debits .timeline-panel-ul span.importo {
+                            color: #e2001a;
+                            font-size: 1.3em;
+                        }
+</style>
+
+<div class="row">
+    <div class="panel panel-primary">
+        <div class="panel-heading">
+            <h3 class="panel-title">
+                <i class="fa fa-book"></i>
+                Lecciones Aprendidas
+            </h3>
+        </div>
+        <div class="panel-body">
+            <div class="text-center">
+                <h3>
+                    <a href="@Url.Action("Index", "ProyectoChin")" class="btn btn-default btn-circle btn-xs pull-left" data-toggle="tooltip" data-placement="bottom" title="Atrás"><i class="fa fa-arrow-left"></i></a>
+                    <b data-toggle="tooltip" data-placement="bottom" title="Duración del proyecto: @Model.FECHA_INICIO.ToString("dd/MM/yyyy") - @Model.FECHA_FINAL.ToString("dd/MM/yyyy")">@Model.TITULO</b>
+                </h3>
+                <p class="text-overflow" data-toggle="tooltip" data-placement="bottom" title="@Model.DESCRIPCION">
+                    @Model.DESCRIPCION
+                </p>
+            </div>
+            <hr />
+            <div id="timeline">
+                <div class="row timeline-movement timeline-movement-top">
+                    <div class="timeline-badge timeline-future-movement">
+                        <a href="#" id="btnAdd">
+                            <span class="glyphicon glyphicon-plus"></span>
+                        </a>
+                    </div>
+                    <div class="timeline-badge timeline-filter-movement">
+                        <a href="javascript:void(0)">
+                            <span class="fa fa-calendar-o"></span>
+                        </a>
+                    </div>
+                </div>
+                <div id="timeline-content"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function cargarTimeline() {
+        $.ajax({
+            url: "@Url.Action("GetLeccionesAprendidas")?ID_PROYECTO_GANTT=@Model.ID_PROYECTO_GANTT",
+            beforeSend: function () {
+                bloquoteObject();
+            },
+            success: function (data) {
+                desbloqObject();
+                $("#timeline-content").html(data);
+            }
+        });
+    }
+
+    $(function (e) {
+        cargarTimeline();
+
+        $("#btnAdd").click(function (e) {
+            e.preventDefault();
+            $.ajax({
+                url: "@Url.Action("LeccionAprendida")?ID_PROYECTO_GANTT=@Model.ID_PROYECTO_GANTT",
+                beforeSend: function () {
+                    bloquoteObject();
+                },
+                success: function (data) {
+                    desbloqObject();
+                    $("#contenedor").html(data);
+                    $("#contenedor").modal('show');
+                }
+            });
+        });
+    });
+</script>

@@ -1,0 +1,183 @@
+﻿@using PDGAC_Integrado.Helper
+@model IEnumerable<Entidades.T_GENM_BANDEJA>
+
+
+<div class="row">
+    <div class="col-md-12">
+        <div id="gridConsultaBandeja">
+
+        </div>
+    </div>
+</div>
+
+<script>
+
+    $(document).ready(function () {
+        cargarGridConsultaBandeja();
+
+    });
+
+    function cargarGridConsultaBandeja() {
+
+        $("#gridConsultaBandeja").html('');
+
+
+        var dataSource = new kendo.data.DataSource({
+            transport: {
+                read: {
+                    type: "POST",
+                    url: "/ConsultaBandejaPA/ListarConsultaBandeja",
+                    contentType: "application/json",
+                    dataType: 'json'
+                },
+                parameterMap: function (options, operation) {
+                    //string txtMatricula, string txtSerie, string XESTADO, int page = 0, int pageSize = 10
+                    return JSON.stringify({ objtxtRazonSocial: $('#txtRazonSocial').val(),objtxtMatricula: $('#txtMatricula').val(), objtxtSerie: $('#txtSerie').val(), objfiltro_Tipo_Aeronave: $('#filtro_Tipo_Aeronave').val(), objfiltro_Tipo_Servicio: $('#filtro_Tipo_Servicio').val(), page: options.page, pageSize: options.pageSize });                    
+                }
+            },
+            schema: {
+                data: "l_GENM_CONSULBANDEJA",
+                total: "pageSize",
+                type: 'json',
+                model: {
+                    fields: {
+                        XBANDEJA: { type: "string" },
+                        XAERONAVE_PA: { type: "string" },
+                        XRAZONSOCIAL: { type: "string" },
+                        MATRICULA: { type: "string" },
+                        NUMERO_SERIE: { type: "string" },
+                        XCATEGORIAAERONAVE: { type: "string" },
+                        XDESRAP: { type: "string" }                        
+                    }
+                }
+            },
+            pageSize: 10,
+            serverPaging: true,
+            serverFiltering: true,
+            serverSorting: true
+        });
+
+        var grid = $("#gridConsultaBandeja").kendoGrid({
+
+            dataSource: dataSource,
+            scrollable: true,
+            pageable: true,
+            selectable: "multiple",
+            columns: [
+                {
+                    field: "XBANDEJA",
+                    width: 90,
+                    title: "ID_BANDEJA",
+                    hidden: true
+                }, {
+                    field: "XAERONAVE_PA",
+                    width: 90,
+                    title: "ID_AERONAVE_PA",
+                    hidden: true
+                }, {
+                    field: "XRAZONSOCIAL",
+                    title: "RAZÓN SOCIAL",
+                    flex: 1
+                }, {
+                    field: "MATRICULA",
+                    title: "MATRÍCULA",
+                    flex: 1
+                }, {
+                    field: "NUMERO_SERIE",
+                    title: "SERIE",
+                    flex: 1
+                }, {
+                    field: "XCATEGORIAAERONAVE",
+                    title: "CATEGORÍA AERONAVE",
+                    flex: 1
+                }, {
+                    field: "XDESRAP",
+                    flex: 1,
+                    title: "RAP"
+                }]
+        }).data("kendoGrid");
+
+    }
+    /*
+    function cargarGridConsultaBandejasssss() {
+        $("#gridConsultaBandeja").html('');
+
+        $.ajax({
+            datatype: 'json',
+            url: '/ConsultaBandejaPA/ListarConsultaBandeja',
+            type: 'POST',
+            contentType: "application/json",
+            data: JSON.stringify({ objtxtRazonSocial: $('#txtRazonSocial').val(), objtxtMatricula: $('#txtMatricula').val(), objtxtSerie: $('#txtSerie').val(), objfiltro_Tipo_Aeronave: $('#filtro_Tipo_Aeronave').val(), objfiltro_Tipo_Servicio: $('#filtro_Tipo_Servicio').val() }),
+            beforeSend: function () {
+                bloquoteObject();
+            },
+            success: function (JsonResponse) {
+                //console.log(JsonResponse);
+
+                var dataSource = new kendo.data.DataSource({
+                    batch: true,
+                    pageSize: 20,
+                    data: JsonResponse.l_GENM_CONSULBANDEJA
+                   
+                });
+
+
+                var grid = $("#gridConsultaBandeja").kendoGrid({
+
+                    dataSource: dataSource,
+                    pageable: true,
+                    selectable: "multiple",
+                    //dataBound: onDataBound,
+                    //height: 300,
+                    columns: [
+                        {
+                            field: "XBANDEJA",
+                            width: 90,
+                            title: "ID_BANDEJA",
+                            hidden: true
+                        }, {
+                            field: "XAERONAVE_PA",
+                            width: 90,
+                            title: "ID_AERONAVE_PA",
+                            hidden: true
+                        }, {
+                            field: "XRAZONSOCIAL",
+                            title: "RAZON SOCIAL",
+                            flex: 1
+                        }, {
+                            field: "MATRICULA",
+                            title: "MATRICULA",
+                            flex: 1
+                        }, {
+                            field: "NUMERO_SERIE",
+                            title: "SERIE",
+                            flex: 1
+                        }, {
+                            field: "XCATEGORIAAERONAVE",
+                            title: "CATEGORIA AERONAVE",
+                            flex: 1
+                        }, {
+                            field: "XDESRAP",
+                            flex: 1,
+                            title: "RAP"
+                        }]
+                }).data("kendoGrid");
+
+                //bind click event to the checkbox
+                //grid.table.on("click", ".checkbox", selectRow);
+                desbloqObject();
+
+            }
+        }).fail(function (jqxhr, textStatus, error) {
+            var err = textStatus + ', ' + error;
+            console.log("Request Failed: " + err);
+            desbloqObject();
+        });
+
+    }
+    */
+
+
+
+</script>
+  

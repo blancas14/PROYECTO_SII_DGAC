@@ -1,0 +1,189 @@
+﻿@using System.Web.Mvc
+@{
+    ViewBag.Title = "Gestion de Matricula de las Aeronaves";
+}
+<script src="~/Content/Scripts/Base/ConsultaCambioAeronavePAMatricula/js_ListaCambioMatricula.js"></script>
+
+<link href="~/Content/EstiloParqueAereo.css" rel="stylesheet" />
+
+<div class="row" style="padding-top:0px;">
+    <div class="contornoPA">
+
+        <div class="panel panel-primary">
+            <div class="panel-heading">
+                <i class="fa fa-tasks fa"></i>
+                Consulta de Cambios de Matrícula
+            </div>
+            <div class="panel-body">
+
+                @Html.Hidden("txtAeronave", @ViewData["XAERONAVEPA_"], new { @class = "form-control", @readonly = "readonly" })
+
+                @Html.Hidden("txtContRegistro", @ViewData["XCONREGISTRO_"], new { @class = "form-control", @readonly = "readonly" })
+                @Html.Hidden("txtSituacionBandeja", @ViewData["XSITUACIONBANDEJA_"], new { @class = "form-control", @readonly = "readonly" })
+
+                <div class="row" style="padding-bottom:10px;">
+                    <div class="col-md-12">
+                        <div class="btn-group">
+                            <button type="button" class="btn pull-left btn-sm btnCancelarCambioMatricula">
+                                <i class="glyphicon glyphicon-hand-left"></i>REGRESAR
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder">
+                        <strong>
+                            Datos de la Aeronave
+                        </strong>
+                    </legend>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-horizontal">
+                                <div class="col-md-6">
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <label class="col-md-4 control-label" for="MATRICULA">MATRÍCULA:</label>
+                                            <div class="col-md-8 control-label" style="text-align:left;">@ViewData["XMATRICULA_"]</div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <label class="col-md-4 control-label" for="PROPIETARIO">PROPIETARIO:</label>
+                                            <div class="col-md-8 control-label" style="text-align:left;">@ViewData["XRAZONSOCIAL_"]</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <label class="col-md-6 control-label" for="SERIE">NÚMERO DE SERIE:</label>
+                                            <div class="col-md-6 control-label" style="text-align:left;">@ViewData["XNUMEROSERIE_"]</div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <label class="col-md-6 control-label" for="FABRIMODEL">FABRICANTE Y MODELO:</label>
+                                            <div class="col-md-6 control-label" style="text-align:left;">@ViewData["XFABRIMODEL_"]</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder">
+                        <strong>
+                            Criterios de Búsqueda
+                        </strong>
+                    </legend>
+
+                    <div class="row">
+                        <div class="col-sm-12 col-md-12">
+                            <div class="form-horizontal">
+                                <div class="col-sm-3 col-md-3">
+                                    <div class="form-group">
+                                        <label class="col-xs-4 control-label" for="FECHAVIGENCIADES">Fecha Vigencia:</label>
+                                        <div class="col-xs-8">
+                                            @Html.TextBox("txtFechaDesde", "", new { @class = "form-control" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-3 col-md-3">
+                                    <div class="form-group">
+                                        <label class="col-xs-4 control-label" for="FECHAVIGENCIAHAS">a:</label>
+                                        <div class="col-xs-8">
+                                            @Html.TextBox("txtFechaHasta", "", new { @class = "form-control" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-4 col-md-4">
+                                    <div class="form-group">
+                                        <label class="col-xs-4 control-label" for="MOTIVo">Motivo de Inscripción:</label>
+                                        <div class="col-xs-8">
+                                            @Html.DropDownList("txtMatMotivo", new SelectList(ViewBag.Listatipocambio, "ID_TIPO_CAMBIO_PA", "DESCRIPCION"), "[SELECCIONE]", new { id = "txtMatMotivo", @class = "form-control input-sm selectpicker" })
+
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <button type="button"
+                                        class="btn btn-default btn-sm"
+                                        name="btnBuscarCambiosMatricula" id="btnBuscarCambiosMatricula">
+                                    <span class="glyphicon glyphicon-search"></span>&nbsp;Buscar
+                                </button> &nbsp;&nbsp;
+
+                                <button id="btnLimpiarCambiossMatricula" type="button" class="btn btn-default btn-sm">Limpiar</button>
+
+                            </div>
+                        </div>
+
+                        <div class="col-sm-12 col-md-12">
+                            <div class="form-horizontal">
+                                <div class="col-sm-3 col-md-3">
+                                    <div class="form-group">
+                                        <label class="col-xs-4 control-label" for="PROPIETARIOANT">Matrícula Anterior:</label>
+                                        <div class="col-xs-8">
+                                            @Html.TextBox("txtMatMatriculaAnt", "", new { @class = "form-control", data_valid = "" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-3 col-md-3">
+                                    <div class="form-group">
+                                        <label class="col-xs-4 control-label" for="PROPIETARIOACT">Matrícula Actual:</label>
+                                        <div class="col-xs-8">
+                                            @Html.TextBox("txtMatMatriculaAct", "", new { @class = "form-control", data_valid = "" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-4 col-md-4">
+                                    <div class="form-group">
+                                        <label class="col-xs-4 control-label" for="MODALIDAD">Modalidad:</label>
+                                        <div class="col-xs-8">
+                                            @Html.DropDownList("txtMatModalidad", new SelectList(ViewBag.Listatipocambiomatricula, "XTIPOCAMBIOMATRICULAPA", "DESCRIPCION"), "[SELECCIONE]", new { id = "txtMatModalidad", @class = "form-control input-sm selectpicker" })
+
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                            </div>
+                        </div>
+
+
+                    </div>
+
+                </fieldset>
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <button type="button" id="addNewMatricula" class="btn btn-primary btn-sm"
+                                data-url="@Url.Action("Matricula", "ConsultaCambioAeronavePAMatricula", new { })">
+                            Registrar Cambio de Matrícula
+                        </button>
+
+                        <button type="button" id="addModifyMatricula" class="btn btn-primary btn-sm"
+                                data-url="@Url.Action("Matricula", "ConsultaCambioAeronavePAMatricula", new { })">
+                            Visualizar Datos del Cambio de Matrícula
+                        </button>
+
+
+
+                        <p></p>
+                        <div id="gridHistoricoMatricula">
+                        </div>
+
+
+
+                    </div>
+
+
+                </div>
+
+            </div>
+        </div>
+
+        </div>
+</div>

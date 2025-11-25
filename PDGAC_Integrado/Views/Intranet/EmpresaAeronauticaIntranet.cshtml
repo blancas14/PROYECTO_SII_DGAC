@@ -1,0 +1,522 @@
+﻿@using Entidades
+@model BEReportePersonaJuridica
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            <i class="fa fa-tasks fa"></i>
+            Reportes de Empresas
+        </h3>
+    </div>
+    <div class="panel-body">
+        <div>
+            <ul class="nav nav-tabs" id="tabReporte">
+                <li class="active"><a data-target="#rpt1" data-toggle="tab">Certificaciones y Autorizaciones</a></li>
+                @*<li><a data-target="#rpt2" data-toggle="tab">Empresas Certificadas</a></li>*@
+                @*  <li><a data-target="#rpt3" data-toggle="tab">Reporte 3</a></li>
+                    <li><a data-target="#rpt4" data-toggle="tab">Reporte 4</a></li>
+                *@
+            </ul>
+
+            <div class="tab-content">
+                <div class="tab-pane active" id="rpt1">
+                    @using (Html.BeginForm("formRpt1"))
+                    {
+                        <br />
+                        <div class="form-horizontal">
+                            <fieldset class="dhhBorder">
+                                <legend class="dhhBorder">Filtros para Reporte de Certificaciones y Aurorizaciones</legend>
+
+                                <div class="row col-md-12">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.T_Genm_Persona_Juridica, new { @class = "control-label col-md-2" })
+                                        <div class="col-md-10">
+                                            @Html.ListBoxFor(model => model.l_T_Genm_Persona_Juridica_Id, new MultiSelectList(Model.T_Genm_Persona_Juridica, "ID_PERSONA_JURIDICA", "RAZON_SOCIAL"), new { @class = "form-control" })
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                                <div class="col-sm-12 col-md-12">
+                                    <div id="divErrorReporte1" class="alert alert-warning alert-dismissible" style="display: none">
+                                        <strong>No se puede grabar</strong>
+                                        <ul id="ulListaErrorReporte1"></ul>
+                                    </div>
+                                </div>
+
+                                <div class="row col-md-12">
+                                    <div class="form-group">
+                                        <div class="col-md-2">
+                                        </div>
+                                        <div class="col-md-10">
+                                            @*<button type="button" id="btnGenerarReporteGeneral" class="btn btn-primary" aria-label="Left Align">
+                                                    <span class="glyphicon glyphicon-stats" aria-hidden="true"></span>
+                                                    Generar Reporte
+                                                </button>*@
+
+                                            <button type="button" id="btnGenerarReporteGeneralRS" class="btn btn-primary" aria-label="Left Align">
+                                                <span class="glyphicon glyphicon-stats" aria-hidden="true"></span>
+                                                Generar Reporte
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </fieldset>
+                            <div id="ReportePersonaJuridica">
+                            </div>
+                        </div>
+                    }
+
+                </div>                
+                <div class="tab-pane" id="rpt2">Message</div>
+                <div class="tab-pane" id="rpt3">Message</div>
+                <div class="tab-pane" id="rpt4">Settings</div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    //limpiarCombos();
+    $(function () {
+
+        $("#l_T_Genm_Persona_Juridica_Id").kendoMultiSelect({
+            dataTextField: "RAZON_SOCIAL",
+            dataValueField: "ID_PERSONA_JURIDICA",
+            filter: "contains",
+            change: function (e) {
+                console.log($("#l_T_Genm_Persona_Juridica_Id").data("kendoMultiSelect").value().indexOf("0"));
+                console.log($("#l_T_Genm_Persona_Juridica_Id").data("kendoMultiSelect").value());
+                if ($("#l_T_Genm_Persona_Juridica_Id").data("kendoMultiSelect").value().indexOf("0") >= "0") {
+
+                    this.value([0]);
+                }
+            }
+        });
+
+        /*rpt2*/
+        $("#l_T_Genm_Giro_rpt2").kendoMultiSelect({
+            dataTextField: "DESCRIPCION",
+            dataValueField: "ID_GIRO",
+            filter: "contains",
+            change: function (e) {
+                var cmb = this;
+                console.log(cmb);
+                if (cmb.selectedIndex < 0) {
+                    cmb.value('');
+                } else {
+                    console.log($("#l_T_Genm_Giro_rpt2").data("kendoMultiSelect").value().indexOf("0"));
+                    console.log($("#l_T_Genm_Giro_rpt2").data("kendoMultiSelect").value());
+                    if ($("#l_T_Genm_Giro_rpt2").data("kendoMultiSelect").value().indexOf("0") >= "0") {
+
+                        this.value([0]);
+                    }
+                    var dato = $("#l_T_Genm_Giro_rpt2").data("kendoMultiSelect").value().length;
+                    console.log(dato);
+
+                    if (dato != 0) {
+                        if ($.trim($("#l_T_Genm_Giro_rpt2").data("kendoMultiSelect").value()) != "" && $("#l_T_Genm_Giro_rpt2").data("kendoMultiSelect").value() != null) {
+
+                            $.ajax({
+                                datatype: 'json',
+                                url: '/PersonaJuridicaReportes/GetRapCert',
+                                type: 'POST',
+                                contentType: "application/json",
+                                data: JSON.stringify({
+                                    Id_Giro: $.trim($("#l_T_Genm_Giro_rpt2").data("kendoMultiSelect").value().join())
+                                }),
+                                beforeSend: function () {
+                                    bloquoteObject();
+                                },
+                                success: function (data) {
+
+                                    if (!data.rpta) {
+                                        errorAddModelo("divErrorReporte2", "ulListaErrorReporte2", data.errores);
+                                    } else {
+                                        var l_T_GENM_RAP = data.l_T_GENM_RAP;
+                                        console.log(l_T_GENM_RAP);
+
+                                        var cant = l_T_GENM_RAP.length;
+
+                                        var lObjetoRap = [];
+                                        var multiselectRap = $("#l_T_Genm_Rap_rpt2").data("kendoMultiSelect");
+                                        multiselectRap.setDataSource(lObjetoRap);
+                                        multiselectRap.value([]);
+
+                                        var lObjetoPJ = [];
+                                        var multiselectPJ = $("#l_T_Genm_Persona_Juridica_rpt2").data("kendoMultiSelect");
+                                        multiselectPJ.setDataSource(lObjetoPJ);
+                                        multiselectPJ.value([]);
+
+                                        if (cant > 0) {
+                                            lObjetoRap.push({
+                                                ID_RAP: 0,
+                                                DESCRIPCION: "TODOS"
+                                            });
+                                            $.each(l_T_GENM_RAP, function (index, value) {
+                                                var Objeto = {
+                                                    ID_RAP: value.ID_RAP,
+                                                    DESCRIPCION: value.DESCRIPCION
+                                                }
+                                                lObjetoRap.push(Objeto);
+                                            });
+                                            var multiselect = $("#l_T_Genm_Rap_rpt2").data("kendoMultiSelect");
+                                            multiselect.setDataSource(lObjetoRap);
+                                            multiselect.value([]);
+                                        }
+
+
+
+                                    }
+                                    desbloqObject();
+                                }
+                            }).fail(function (jqxhr, textStatus, error) {
+                                var err = textStatus + ', ' + error;
+                                desbloqObject();
+                            });
+
+
+                        }
+                    }
+                    else {
+                        var lObjetoRap = [];
+                        var multiselectRap = $("#l_T_Genm_Rap_rpt2").data("kendoMultiSelect");
+                        multiselectRap.setDataSource(lObjetoRap);
+                        multiselectRap.value([]);
+
+                        var lObjetoPJ = [];
+                        var multiselectPJ = $("#l_T_Genm_Persona_Juridica_rpt2").data("kendoMultiSelect");
+                        multiselectPJ.setDataSource(lObjetoPJ);
+                        multiselectPJ.value([]);
+
+                    }
+
+
+                }
+
+            }
+        });
+
+        $("#l_T_Genm_Rap_rpt2").kendoMultiSelect({
+            dataTextField: "DESCRIPCION",
+            dataValueField: "ID_RAP",
+            filter: "contains",
+            change: function (e) {
+                var cmb = this;
+                console.log(cmb);
+                if (cmb.selectedIndex < 0) {
+                    cmb.value('');
+                } else {
+                    console.log($("#l_T_Genm_Rap_rpt2").data("kendoMultiSelect").value().indexOf("0"));
+                    console.log($("#l_T_Genm_Rap_rpt2").data("kendoMultiSelect").value());
+                    if ($("#l_T_Genm_Rap_rpt2").data("kendoMultiSelect").value().indexOf(0) >= 0) {
+
+                        this.value([0]);
+                    }
+                    var dato = $("#l_T_Genm_Rap_rpt2").data("kendoMultiSelect").value().length;
+                    console.log(dato);
+
+                    if (dato != 0) {
+                        if (($.trim($("#l_T_Genm_Giro_rpt2").data("kendoMultiSelect").value()) != "" && $("#l_T_Genm_Giro_rpt2").data("kendoMultiSelect").value() != null) ||
+                             ($.trim($("#l_T_Genm_Rap_rpt2").data("kendoMultiSelect").value()) != "" && $("#l_T_Genm_Rap_rpt2").data("kendoMultiSelect").value() != null)
+                            ) {
+
+                            $.ajax({
+                                datatype: 'json',
+                                url: '/PersonaJuridicaReportes/GetPersonaJuridicaCert',
+                                type: 'POST',
+                                contentType: "application/json",
+                                data: JSON.stringify({
+                                    Id_Giro: $.trim($("#l_T_Genm_Giro_rpt2").data("kendoMultiSelect").value().join()),
+                                    Id_Rap: $.trim($("#l_T_Genm_Rap_rpt2").data("kendoMultiSelect").value().join())
+                                }),
+                                beforeSend: function () {
+                                    bloquoteObject();
+                                },
+                                success: function (data) {
+
+                                    if (!data.rpta) {
+                                        errorAddModelo("divErrorReporte2", "ulListaErrorReporte2", data.errores);
+                                    } else {
+                                        var l_T_GENM_PERSONA_JURIDICA = data.l_T_GENM_PERSONA_JURIDICA;
+                                        console.log(l_T_GENM_PERSONA_JURIDICA);
+
+                                        var cant = l_T_GENM_PERSONA_JURIDICA.length;
+
+                                        var lObjetoPJ = [];
+                                        var multiselectPJ = $("#l_T_Genm_Persona_Juridica_rpt2").data("kendoMultiSelect");
+                                        multiselectPJ.setDataSource(lObjetoPJ);
+                                        multiselectPJ.value([]);
+
+                                        if (cant > 0) {
+                                            lObjetoPJ.push({
+                                                ID_PERSONA_JURIDICA: 0,
+                                                RAZON_SOCIAL: "TODOS"
+                                            });
+                                            $.each(l_T_GENM_PERSONA_JURIDICA, function (index, value) {
+                                                var Objeto = {
+                                                    ID_PERSONA_JURIDICA: value.ID_PERSONA_JURIDICA,
+                                                    RAZON_SOCIAL: value.RAZON_SOCIAL
+                                                }
+                                                lObjetoPJ.push(Objeto);
+                                            });
+                                            var multiselect = $("#l_T_Genm_Persona_Juridica_rpt2").data("kendoMultiSelect");
+                                            multiselect.setDataSource(lObjetoPJ);
+                                            multiselect.value([]);
+                                        }
+
+
+
+                                    }
+                                    desbloqObject();
+                                }
+                            }).fail(function (jqxhr, textStatus, error) {
+                                var err = textStatus + ', ' + error;
+                                desbloqObject();
+                            });
+
+
+                        }
+                    }
+                    else {
+                        var lObjetoPJ = [];
+                        var multiselectPJ = $("#l_T_Genm_Persona_Juridica_rpt2").data("kendoMultiSelect");
+                        multiselectPJ.setDataSource(lObjetoPJ);
+                        multiselectPJ.value([]);
+                    }
+
+
+                }
+
+            }
+        });
+
+        $("#l_T_Genm_Persona_Juridica_rpt2").kendoMultiSelect({
+            dataTextField: "RAZON_SOCIAL",
+            dataValueField: "ID_PERSONA_JURIDICA",
+            filter: "contains",
+            change: function (e) {
+                var cmb = this;
+                console.log(cmb);
+                if (cmb.selectedIndex < 0) {
+                    cmb.value('');
+                } else {
+                    console.log($("#l_T_Genm_Persona_Juridica_rpt2").data("kendoMultiSelect").value().indexOf("0"));
+                    console.log($("#l_T_Genm_Persona_Juridica_rpt2").data("kendoMultiSelect").value());
+                    if ($("#l_T_Genm_Persona_Juridica_rpt2").data("kendoMultiSelect").value().indexOf(0) >= 0) {
+
+                        this.value([0]);
+                    }
+
+                }
+
+            }
+        });
+
+        /**/
+
+        $("#btnGenerarReporteGeneral").click(function () {
+            fn_GenerarReporteGeneral();
+        });
+
+        $("#btnGenerarReporteGeneralRS").click(function () {
+            fn_GenerarReporteGeneralRS();
+        });
+
+        $("#btnMostrarReporte2").click(function () {
+            fn_MostrarReporteCertificacion2();
+        });
+
+        $("#btnGenerarReporte2").click(function () {
+            fn_ExportarReporteCertificacion2();
+        });
+
+
+        function fn_MostrarReporteCertificacion2() {
+            $("#div_Report2").html('');
+            if (validaReporteCertificacion2()) {
+                var Id_Giro = $("#l_T_Genm_Giro_rpt2").data("kendoMultiSelect").value().join();
+                var Id_Rap = $("#l_T_Genm_Rap_rpt2").data("kendoMultiSelect").value().join();
+                var Id_Persona_Juridica = $("#l_T_Genm_Persona_Juridica_rpt2").data("kendoMultiSelect").value().join();
+
+
+                var strRuta = "/PersonaJuridicaReportes/MostrarToExcelCertificacion?"
+
+
+                $.ajax({
+                    datatype: 'json',
+                    url: strRuta,
+                    type: 'POST',
+                    contentType: "application/json",
+                    data: JSON.stringify({
+                        Id_Giro: Id_Giro
+                        , Id_Rap: Id_Rap
+                        , Id_Persona_Juridica: Id_Persona_Juridica
+                    }),
+                    beforeSend: function () {
+                        bloquoteObject();
+                    },
+                    success: function (data) {
+                        console.log(data);
+                        $("#div_Report2").html(data.resultado);
+
+                        desbloqObject();
+                    }
+
+                }).fail(function (jqxhr, textStatus, error) {
+                    var err = textStatus + ', ' + error;
+                    desbloqObject();
+                });
+
+
+            }
+        }
+
+        function fn_ExportarReporteCertificacion2() {
+            if (validaReporteCertificacion2()) {
+                var Id_Giro = $("#l_T_Genm_Giro_rpt2").data("kendoMultiSelect").value().join();
+                var Id_Rap = $("#l_T_Genm_Rap_rpt2").data("kendoMultiSelect").value().join();
+                var Id_Persona_Juridica = $("#l_T_Genm_Persona_Juridica_rpt2").data("kendoMultiSelect").value().join();
+
+                var strRuta = "/PersonaJuridicaReportes/ExportarToExcelCertificacion?"
+
+
+                strRuta += "Id_Giro=" + Id_Giro;
+                strRuta += "&Id_Rap=" + Id_Rap;
+                strRuta += "&Id_Persona_Juridica=" + Id_Persona_Juridica;
+
+                console.log(strRuta);
+                window.open(strRuta);
+
+            }
+        }
+
+        $("#btnPdfReporte2").click(function () {
+
+            kendo.drawing.drawDOM($('#div_Report2')[0])
+                                .then(function (group) {
+                                    return kendo.drawing.exportPDF(group, {
+                                        PaperKind: 'A4',
+                                        margin: {
+                                            left: '1cm',
+                                            top: '1cm',
+                                            right: '1cm',
+                                            bottom: '1cm'
+                                        }
+                                    });
+                                })
+                                .done(function (data) {
+                                    kendo.saveAs({
+                                        dataURI: data,
+                                        fileName: 'Listado de Empresas - Certificadas.pdf'
+                                    });
+                                });
+
+
+
+        });
+
+        function validaReporteCertificacion2() {
+
+            $(".valError").removeClass("valError");
+            var objData = [];
+            var flg = true;
+
+            if ($("#l_T_Genm_Giro_rpt2").data("kendoMultiSelect").value() == null || $("#l_T_Genm_Giro_rpt2").data("kendoMultiSelect").value() == "") {
+                flg = false;
+                $('[aria-owns="l_T_Genm_Giro_rpt2_taglist l_T_Genm_Giro_rpt2_listbox"]').parent("div").addClass("valError");
+                objData.push({ "l_T_Genm_Giro_rpt2": [{ ErrorMessage: "Debe seleccionar un giro como mínimo" }] })
+            }
+            if ($("#l_T_Genm_Rap_rpt2").data("kendoMultiSelect").value() == null || $("#l_T_Genm_Rap_rpt2").data("kendoMultiSelect").value() == "") {
+                flg = false;
+                $('[aria-owns="l_T_Genm_Rap_rpt2_taglist l_T_Genm_Rap_rpt2_listbox"]').parent("div").addClass("valError");
+                objData.push({ "l_T_Genm_Rap_rpt2": [{ ErrorMessage: "Debe seleccionar una rap como mínimo" }] })
+            }
+            if ($("#l_T_Genm_Persona_Juridica_rpt2").data("kendoMultiSelect").value() == null || $("#l_T_Genm_Persona_Juridica_rpt2").data("kendoMultiSelect").value() == "") {
+                flg = false;
+                $('[aria-owns="l_T_Genm_Persona_Juridica_rpt2_taglist l_T_Genm_Persona_Juridica_rpt2_listbox"]').parent("div").addClass("valError");
+                objData.push({ "l_T_Genm_Persona_Juridica_rpt2": [{ ErrorMessage: "Debe seleccionar una empresa como mínimo" }] })
+            }
+
+            if (flg) {
+                $("#divErrorReporte2").hide();
+            }
+            else {
+                $("#divErrorReporte2").html('<strong>No se puede grabar</strong><ul id="ulListaErrorReporte2"></ul>');
+                errorAddJS("divErrorReporte2", "ulListaErrorReporte2", objData)
+            }
+
+            return flg;
+
+        }
+
+        function fn_GenerarReporteGeneral() {
+            if (validaReporteGeneral()) {
+                var personaJuridica = $("#l_T_Genm_Persona_Juridica_Id").data("kendoMultiSelect").value();
+
+                var strRuta = "/PersonaJuridicaReportes/ExportToExcel?"
+                strRuta += "Id_Persona_Juridica=" + personaJuridica.join();
+                console.log(strRuta);
+                window.open(strRuta);
+            }
+        }
+
+        function fn_GenerarReporteGeneralRS() {
+            if (validaReporteGeneral()) {
+                var personaJuridica = $("#l_T_Genm_Persona_Juridica_Id").data("kendoMultiSelect").value();
+
+                $.ajax({
+                    datatype: 'json',
+                    url: '/PersonaJuridicaReportes/VerReportePersonaJuridica',
+                    type: 'POST',
+                    contentType: "application/json",
+                    data: JSON.stringify({
+                        Id_Persona_Juridica: personaJuridica.join()
+                    }),
+                    beforeSend: function () {
+                        bloquoteObject();
+                    },
+                    success: function (data) {
+                        console.log(data);
+
+                        if (!data.rpta) {
+                        } else {
+                            ViewReport("ReportePersonaJuridica", data.beReporte);
+                        }
+
+                        desbloqObject();
+                    }
+                }).fail(function (jqxhr, textStatus, error) {
+                    var err = textStatus + ', ' + error;
+                    desbloqObject();
+                });
+
+            }
+
+        }
+
+        function validaReporteGeneral() {
+
+            $(".valError").removeClass("valError");
+            var objData = [];
+            var flg = true;
+
+            if ($("#l_T_Genm_Persona_Juridica_Id").data("kendoMultiSelect").value() == null || $("#l_T_Genm_Persona_Juridica_Id").data("kendoMultiSelect").value() == "") {
+                flg = false;
+                $('[aria-owns="l_T_Genm_Persona_Juridica_Id_taglist l_T_Genm_Persona_Juridica_Id_listbox"]').parent("div").addClass("valError");
+                objData.push({ "l_T_Genm_Persona_Juridica_Id": [{ ErrorMessage: "Debe seleccionar una empresa como mínimo" }] })
+            }
+
+            if (flg) {
+                $("#divErrorReporte1").hide();
+            }
+            else {
+                $("#divErrorReporte1").html('<strong>No se puede grabar</strong><ul id="ulListaErrorReporte1"></ul>');
+                errorAddJS("divErrorReporte1", "ulListaErrorReporte1", objData)
+            }
+
+            return flg;
+
+        }
+    });
+
+</script>

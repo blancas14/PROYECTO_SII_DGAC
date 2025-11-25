@@ -1,0 +1,290 @@
+﻿@using UtilFactoria
+@using Entidades
+@model IEnumerable<Entidades.T_GENM_BANDEJA>
+@using System.Web.Mvc
+@{
+    ViewBag.Title = "Index";
+}
+
+<style>
+    .k-dropdown {
+        width: 100%;
+    }
+    .k-combobox {
+        width: 100%;
+    }
+</style>
+
+<script src="~/Content/Scripts/Base/AeronaveParteMensual/js_IndexParteAeronave.js"></script>
+
+<div class="col-lg-12">
+    <div class="panel panel-primary">
+        <div class="panel-heading">
+            <i class="fa fa-tasks fa"></i>
+            Parte Mensual de las Aeronaves
+        </div>
+        <div class="panel-body">            
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder"><strong>Criterios de Búsqueda</strong></legend>
+                    <div class="row">
+                        <div class="col-sm-12 col-md-12">
+                            <div class="form-horizontal">
+
+
+                                <div class="col-sm-3 col-md-3">
+                                    <div class="form-group">
+                                        <label class="col-xs-4 control-label" for="N_MATRICULA">Nº Matrícula</label>
+                                        <div class="col-xs-8">
+                                            @Html.TextBox("txtMatricula", "", new { @class = "form-control", data_valid = "num_car_gui", @maxlength = "100" })
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-3 col-md-3">
+                                    <div class="form-group">
+                                        <label class="col-xs-4 control-label" for="N_SERIE">Nº Serie</label>
+                                        <div class="col-xs-8">
+                                            @Html.TextBox("txtSerie", "", new { @class = "form-control", data_valid = "num_car", @maxlength = "100" })
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-3 col-md-3">
+                                    <div class="form-group">
+                                        <label class="col-xs-4 control-label" for="TIPO_AERONAVE">Tipo Aeronave</label>
+                                        <div class="col-xs-8">
+                                            @Html.DropDownList("filtro_Tipo_Aeronave", new SelectList(ViewBag.Listatipoaeronavepa, "XTIPOAERONAVEPA", "DESCRIPCION"), "[SELECCIONE]", new { id = "filtro_Tipo_Aeronave", @class = "form-control input", data_valid = "num_car", @maxlength = "100" })
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <button type="submit"
+                                        class="btn btn-default btn-sm"
+                                        name="btnBuscar" value="btnBuscar" id="btnBuscarBandejaEmpresa">
+                                    <span class="glyphicon glyphicon-search"></span>&nbsp;Buscar
+
+                                </button> &nbsp;&nbsp;
+                                <button id="btnLimpiarConsulEmpresa" type="button" class="btn btn-default btn-sm">Limpiar</button>&nbsp;&nbsp;&nbsp;&nbsp;
+                            </div>
+                        </div>
+
+                        <div class="col-sm-12 col-md-12">
+                            <div class="form-horizontal">
+
+
+                                <div class="col-sm-3 col-md-3">
+                                    <div class="form-group">
+                                        <label class="col-xs-4 control-label" for="TIPO_SERVICIO">Tipo Servicio</label>
+                                        <div class="col-xs-8">                                            
+                                            @*Html.TextBox("filtro_Tipo_Servicio", "", new { @class = "form-control", data_valid = "", style = "width: 218px;" })*@
+                                            @Html.DropDownList("filtro_Tipo_Servicio", new SelectList(ViewBag.Listatiposerviciopa, "XTIPOSERVICIOPA", "DESCRIPCION"), "[SELECCIONE]", new { id = "filtro_Tipo_Servicio", @class = "form-control", data_valid = "num_car", @maxlength = "100" })
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-3 col-md-3">
+                                    <div class="form-group">
+                                        <label class="col-xs-4 control-label" for="TIPO_SERVICIO">Estado Aeronave</label>
+                                        <div class="col-xs-8">
+                                            @Html.DropDownList("filtro_Estado_Aeronave", new SelectList(ViewBag.Listaestadoaeronave, "XESTADOAERONAVEPA", "DESCRIPCION"), "[SELECCIONE]", new { id = "filtro_Estado_Aeronave", @class = "form-control", data_valid = "num_car", @maxlength = "100" })
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+                <div class="row">
+                    <div class="col-md-12">
+                        <button type="button" id="registrarParqueAeronave" class="btn btn-primary btn-sm "
+                                data-url="@Url.Action("ListaDatosParteAeronave", "AeronaveParteMensual", new { })">
+                            Registrar Parte Mensual de la Aeronave
+                        </button>
+
+                        <button type="button" id="registrarParqueAeronaveMotor" class="btn btn-primary btn-sm "
+                                data-url="@Url.Action("ListaDatosParteMotor", "MotorParteMensualPA", new { })">
+                            Registrar Parte Mensual del Motor
+                        </button>
+
+                        <button type="button" id="registrarParqueAeronaveHelice" class="btn btn-primary btn-sm "
+                                data-url="@Url.Action("ListaDatosParteHelice", "HeliceParteMensualPA", new { })">
+                            Registrar Parte Mensual del Hélice
+                        </button>
+
+                        <div id="gridConsultaBandejaEmpresa">
+                        </div>
+                    </div>
+                </div>
+
+                <div id="modalParteAeronave" class='modal fade in contenedor'>
+                    <div id="seccionParteAeronave" class='seccionModal'>
+                    </div>
+                </div>
+
+                <br />
+                <div class="panel-body">
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder"><strong>Leyenda</strong></legend>
+                        <div class="row">
+
+                            <div class="col-sm-12 col-md-12">
+                                <div class="col-sm-2 col-md-2">
+                                    <div class="form-group">
+                                        <div class="col-xs-2" style="background-color: dodgerblue; width: 40px; height: 30px"></div>
+                                        <label class="col-xs-6 control-label" style="font-size:17px">Pendiente</label>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-3 col-md-3">
+                                    <div class="form-group">
+                                        <div class="col-xs-2" style="background-color: lightseagreen; width: 40px; height: 30px"></div>
+                                        <label class="col-xs-10 control-label" style="font-size:17px">Registro Completo Y Enviado</label>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-3 col-md-3">
+                                    <div class="form-group">
+                                        <div class="col-xs-2" style="background-color: lime; width: 40px; height: 30px"></div>
+                                        <label class="col-xs-10 control-label" style="font-size:17px">Registro Completo Sin Enviar</label>
+                                    </div>
+                                </div>
+
+
+                                <div class="col-sm-4 col-md-4">
+                                    <div class="form-group">
+                                        <div class="col-xs-2" style="background-color: crimson; width: 40px; height: 30px"></div>
+                                        <label class="col-xs-10 control-label" style="font-size:17px">Registro Completo Con Observaciones</label>
+                                    </div>
+                                </div>
+
+
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>            
+        </div>
+
+    </div>
+</div>
+<!--
+<script>
+
+    $(document).ready(function () {
+                
+        //cargaTipoServicio();
+    
+        $("#filtro_Tipo_Servicio").kendoDropDownList({
+            //placeholder: "[SELECCIONE]",
+            dataTextField: "text",
+            dataValueField: "value",
+            filter: "contains",
+            optionLabel: {
+                text: "[SELECCIONE]",
+                value: ""
+            },
+            change: function () {
+                var cmb = this;
+                // selectedIndex of -1 indicates custom value
+                if (cmb.selectedIndex < 0) {
+                    cmb.value('');
+                }
+            },
+        });
+        $("#filtro_Tipo_Servicio").data("kendoDropDownList").value("");
+        cargarGridConsultaBandejaEmpresa();
+        
+    });
+
+    var checkedIds = {};
+
+    //on click of the checkbox:
+    function selectRow() {
+        var checked = this.checked,
+        row = $(this).closest("tr"),
+        grid = $("#gridConsultaBandejaEmpresa").data("kendoGrid"),
+        dataItem = grid.dataItem(row);
+
+
+        if (checked) {
+            //-select the row
+            row.addClass("k-state-selected");
+            checkedIds[dataItem.id] = { "ID_AERONAVE_PA": dataItem.XAERONAVE_PA };
+
+        } else {
+            //-remove selection
+            delete checkedIds[dataItem.id];
+            row.removeClass("k-state-selected");
+        }
+    }
+
+    $("#btnBuscarBandejaEmpresa").click(function () {
+        checkedIds = {};
+        $(".k-state-selected input[type=checkbox]").each(function () {
+            if (typeof this.checked != "undefined") {
+                if (this.checked) {
+                    this.checked = false;
+                }
+            }
+        });
+
+        $(".k-state-selected").removeClass("k-state-selected");
+    });
+
+    $("#btnLimpiarConsulEmpresa").click(function () {
+        $("#txtRazonSocial").val('');
+        $("#txtMatricula").val('');
+        $("#txtSerie").val('');
+        $("#filtro_Tipo_Aeronave").val('');
+        //$("#filtro_Tipo_Servicio").val('');
+        $("#filtro_Estado_Aeronave").val('');
+        $("#filtro_Tipo_Servicio").data("kendoDropDownList").value('');
+
+
+        checkedIds = {};
+        $(".k-state-selected input[type=checkbox]").each(function () {
+            if (typeof this.checked != "undefined") {
+                if (this.checked) {
+                    this.checked = false;
+                }
+            }
+        });
+        $(".k-state-selected").removeClass("k-state-selected");
+
+        cargarGridConsultaBandejaEmpresa();
+    });
+
+    $("#addEditarAeronave").click(function () {
+        var grid = $("#gridConsultaBandejaEmpresa").data("kendoGrid");
+        var selectedRowsIns = $(".k-state-selected", "#gridConsultaBandejaEmpresa");
+
+        var selectedItem = grid.dataItem(selectedRowsIns[0]);
+
+        var XAERONAVE_PA = "";
+        $.each(checkedIds, function (index, item) {
+            XAERONAVE_PA = item.ID_AERONAVE_PA;
+        });
+
+        if (selectedItem != undefined) {
+
+            var cont = 0;
+            $.each(checkedIds, function (index, item) {
+                cont++;
+            });
+
+            if (cont == 1) {
+                var url = $(this).attr('data-url') + '?Index=' + XAERONAVE_PA;
+                window.location = url;
+            }
+            else {
+                bootbox.alert("Debe seleccionar solo un registro de la tabla!!");
+            }
+
+
+        }
+        else {
+            bootbox.alert("Seleccione un registro de la tabla");
+        }
+    });
+</script>
+    -->

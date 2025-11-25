@@ -1,0 +1,755 @@
+﻿@using Entidades;
+@model Entidades.T_GENM_AERONAVE_IDS
+
+
+<script src="~/Content/Scripts/Base/InfoDificultadServicio/js_Index.js"></script>
+
+@Html.HiddenFor(model => model.ID_AERONAVE_IDS, new { id = "ID_AERONAVE_IDS" })
+@Html.HiddenFor(model => model.XID_AERONAVE_IDS, new { id = "XID_AERONAVE_IDS" })
+@Html.HiddenFor(model => model.FLG_CARGO, new { id = "FLG_CARGO" })
+@Html.HiddenFor(model => model.FLG_SITUACION, new { id = "FLG_SITUACION" })
+
+<style>
+    .tableContent td {
+        padding: 3px;
+    }
+
+    .tr_hover:hover {
+        background: #E6E6E6;
+    }
+
+    .tablesize {
+        font-family: "Arial";
+        font-size: 2px;
+    }
+
+    .k-combobox {
+        width: 100%;
+    }
+
+    .k-dropdown {
+        width: 100%;
+    }
+
+</style>
+
+
+<br />
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            <i class="fa fa-tasks fa"></i>
+            Informe de Dificultades de Servicio - F6-MIA
+        </h3>
+    </div>
+
+    <div class="panel-body">
+
+        <div>
+            <ul class="nav nav-pills nav-justified thumbnail setup-panel" id="tabReporte">
+                <li id="tab1" class="active">
+                    <a data-target="#rpt1" data-toggle="tab">
+                        <h4 class="list-group-item-heading">Fase 1</h4>
+                        <p class="list-group-item-text">Datos Básicos</p>
+                    </a>
+                </li>
+                <li id="tab2" class="disabled">
+                    <a data-target="#rpt2" data-toggle="tab">
+                        <h4 class="list-group-item-heading">Fase 2</h4>
+                        <p class="list-group-item-text">Datos del Suceso</p>
+                    </a>
+                </li>
+                <li id="tab3" class="disabled">
+                    <a data-target="#rpt3" data-toggle="tab">
+                        <h4 class="list-group-item-heading">Fase 3</h4>
+                        <p class="list-group-item-text">Acción Correctiva</p>
+                    </a>
+                </li>
+                <li id="tab4" class="disabled">
+                    <a data-target="#rpt4" data-toggle="tab">
+                        <h4 class="list-group-item-heading">Fase 4</h4>
+                        <p class="list-group-item-text">Acción Preventiva</p>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="tab-content">
+
+            <div class="tab-pane active" id="rpt1">
+
+                <div class="form-horizontal">
+                    
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder"><strong>Datos de la Aeronave</strong></legend>
+
+                        <div class="row">
+
+                            <div class="col-md-3" align="center" style="height:20px;">
+                                <span id="span_consulta" style="display:none; text-align:center;">Consultando...</span>
+                            </div>
+                           
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-sm-3 col-md-3">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.MATRICULA, new { @class = "col-sm-4 col-md-4 control-label" })
+                                    @if (Model.XID_AERONAVE_IDS.Trim().Equals(string.Empty))
+                                    {
+                                        <div class="col-sm-8 col-md-8">
+                                            @Html.DropDownListFor(model => model.XMATRICULA, new SelectList(ViewBag.ListaMaticula, "XAERONAVE_PA", "MATRICULA"), "", new { @class = "form-control" })                                        
+                                        </div>
+                                        <div class="col-sm-8 col-md-8">                                        
+                                            @Html.HiddenFor(model => model.MATRICULA, new { @class = "form-control"})
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <div class="col-sm-8 col-md-8">                                        
+                                            @Html.TextBoxFor(model => model.MATRICULA, new { @class = "form-control", autocomplete = "off" })
+                                        </div>
+                                    }
+                                    
+                                </div>
+                            </div>
+
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.RAZON_SOCIAL, new { @class = "col-sm-2 col-md-2 control-label" })
+                                    <div class="col-sm-10 col-md-10">
+                                        @Html.DropDownListFor(model => model.XID_PERSONA_JURIDICA, new SelectList(ViewBag.ListaRazonSocial, "XPERSONAJURIDICA", "RAZON_SOCIAL"), "", new { @class = "form-control erasetext" })
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-3 col-md-3">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.FECH_REGISTRO, new { @class = "col-sm-4 col-md-4 control-label" })
+                                    <div class="col-sm-8 col-md-8">
+                                        @Html.TextBoxFor(model => model.FECH_REGISTRO, new { @class = "form-control", @style = "width:100%" })
+                                    </div>
+                                </div>
+                            </div>
+
+
+
+                        </div>
+
+                        <div class="row">                            
+
+                            <div class="col-sm-3 col-md-3">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.HORA_REGISTRO, new { @class = "col-sm-4 col-md-4 control-label" })
+                                    <div class="col-sm-8 col-md-8">
+                                        <div class="input-group" id="datetimepickerHora">
+                                            @Html.TextBoxFor(model => model.HORA_REGISTRO, new { @class = "form-control", placeholder = "HH:MM" })
+                                            <span class="input-group-addon"><i class="glyphicon glyphicon-time"></i></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-3 col-md-3">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.NUMERO_VUELO, new { @class = "col-sm-4 col-md-4 control-label" })
+                                    <div class="col-sm-8 col-md-8">
+                                        @Html.TextBoxFor(model => model.NUMERO_VUELO, new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.ID_ORIGEN_IDS, new { @class = "col-sm-2 col-md-2 control-label" })
+                                    <div class="col-sm-10 col-md-10">
+                                        @Html.DropDownListFor(model => model.XID_ORIGEN_IDS, new SelectList(ViewBag.ListaRutaOrigen, "XAERODROMO", "DESCRIPCION"), "", new { @class = "form-control erasetext" })
+                                    </div>
+                                </div>
+                            </div>
+
+
+                        </div>
+
+                        <div class="row">
+
+
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.ID_DESTINO_IDS, new { @class = "col-sm-2 col-md-2 control-label" })
+                                    <div class="col-sm-10 col-md-10">
+                                        @Html.DropDownListFor(model => model.XID_DESTINO_IDS, new SelectList(ViewBag.ListaRutaDestino, "XAERODROMO", "DESCRIPCION"), "", new { @class = "form-control erasetext" })
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-3 col-md-3">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.ID_FUNCIONAMIENTO_IDS, new { @class = "col-sm-4 col-md-4 control-label" })
+                                    <div class="col-sm-8 col-md-8">
+                                        @Html.DropDownListFor(model => model.XID_FUNCIONAMIENTO_IDS, new SelectList(ViewBag.ListaFuncionamiento, "XID_FUNCIONAMIENTO_IDS", "DESCRIPCION"), "", new { @class = "form-control erasetext" })
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-3 col-md-3">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.ID_SITUACION_IDS, new { @class = "col-sm-4 col-md-4 control-label" })
+                                    <div class="col-sm-8 col-md-8">
+                                        @Html.DropDownListFor(model => model.XID_SITUACION_IDS, new SelectList(ViewBag.ListaProcedimiento, "XID_SITUACION_IDS", "DESCRIPCION"), "", new { @class = "form-control erasetext" })
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="row">
+                            <div class="col-sm-3 col-md-3">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.NUMERO_SERIE, new { @class = "col-sm-4 col-md-4 control-label" })
+                                    <div class="col-sm-8 col-md-8">
+                                        @Html.TextBoxFor(model => model.NUMERO_SERIE, new { @class = "form-control", data_valid = "num_car_gui", @maxlength = "100", @minlength = "3" })
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-3 col-md-3">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.ID_TIPO_AERONAVE_PA, new { @class = "col-sm-4 col-md-4 control-label" })
+                                    <div class="col-sm-8 col-md-8">
+                                        @Html.DropDownListFor(model => model.XID_TIPO_AERONAVE_PA, new SelectList(ViewBag.ListaTipoAeronave, "XTIPOAERONAVEPA", "DESCRIPCION"), "", new { @class = "form-control erasetext" })
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-3 col-md-3">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.ID_FABRICANTE_PA, new { @class = "col-sm-4 col-md-4 control-label" })
+                                    <div class="col-sm-8 col-md-8">
+                                        @Html.DropDownListFor(model => model.XID_FABRICANTE_PA, new SelectList(ViewBag.ListaFabricante, "XFABRICANTEPA", "DESCRIPCION"), "", new { @class = "form-control erasetext" })
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-3 col-md-3">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.ID_MODELO_PA, new { @class = "col-sm-4 col-md-4 control-label" })
+                                    <div class="col-sm-8 col-md-8">
+                                        @Html.DropDownListFor(model => model.XID_MODELO_PA, new SelectList(ViewBag.ListaModelo, "XTIPOMODELOPA", "DESCRIPCION"), "", new { @class = "form-control erasetext" })
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-sm-3 col-md-3">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.TSN_HORA, new { @class = "col-sm-4 col-md-4 control-label" })
+                                    <div class="col-sm-8 col-md-8">
+                                        <div class="form-inline">
+                                            @Html.TextBoxFor(model => model.TSN_HORA, new { @class = "form-control clshora", @style = "width: 100px;", @maxlength = "100" }) :
+                                            @Html.TextBoxFor(model => model.TSN_MINUTO, new { @class = "form-control clsminuto", @style = "width: 45px;", @maxlength = "100" })
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-3 col-md-3">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.TSN_CICLO, new { @class = "col-sm-4 col-md-4 control-label" })
+                                    <div class="col-sm-8 col-md-8">
+                                        @Html.TextBoxFor(model => model.TSN_CICLO, new { @class = "form-control clshora", data_valid = "", @maxlength = "100", @minlength = "3" })
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-3 col-md-3">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.TSLMC_HORA, new { @class = "col-sm-4 col-md-4 control-label" })
+                                    <div class="col-sm-8 col-md-8">
+                                        <div class="form-inline">
+                                            @Html.TextBoxFor(model => model.TSLMC_HORA, new { @class = "form-control clshora", @style = "width: 100px;", @maxlength = "100" }) :
+                                            @Html.TextBoxFor(model => model.TSLMC_MINUTO, new { @class = "form-control clsminuto", @style = "width: 45px;", @maxlength = "100" })
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-3 col-md-3">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.TSLMC_CICLO, new { @class = "col-sm-4 col-md-4 control-label" })
+                                    <div class="col-sm-8 col-md-8">
+                                        @Html.TextBoxFor(model => model.TSLMC_CICLO, new { @class = "form-control clsciclo", data_valid = "", @maxlength = "100", @minlength = "3" })
+                                    </div>
+                                </div>
+                            </div>
+
+
+                        </div>
+
+                        
+                    </fieldset>
+
+
+                    <div class="col-sm-12 col-md-12">
+                        <div id="divErrorTabAeronave" class="alert alert-warning alert-dismissible" style="display: none">
+                            <strong>No se puede grabar</strong>
+                            <ul id="ulListaErrorTabAeronave"></ul>
+                        </div>
+                    </div>
+
+                    <div id="divDatosAeronave"  style="display: none">
+
+                        <fieldset class="dhhBorder">
+                            <legend class="dhhBorder"><strong>Datos del Motor</strong></legend>
+
+                            <div id="MotoresToolbar">
+                                <button type="button" id="addMotorAeronave" class="btn btn-primary btn-sm addMotorAeronave">Agregar Motor </button>
+                            </div>
+                            <p></p>
+                            <div id="gridDataMotores" class="table-responsive"></div>
+
+                        </fieldset>
+
+                        <div class="col-sm-12 col-md-12">
+                            <div id="divErrorTabMotor" class="alert alert-warning alert-dismissible" style="display: none">
+                                <strong>No se puede grabar</strong>
+                                <ul id="ulListaErrorTabMotor"></ul>
+                            </div>
+                        </div>
+
+                        <fieldset class="dhhBorder">
+                            <legend class="dhhBorder"><strong>Datos del Hélice</strong></legend>
+
+                            <div id="HelicesToolbar">
+                                <button type="button" id="addHeliceAeronave" class="btn btn-primary btn-sm addHeliceAeronave">Agregar Helice </button>
+                            </div>
+                            <p></p>
+                            <div id="gridDataHelices" class="table-responsive"></div>
+
+                        </fieldset>
+
+                        <div class="col-sm-12 col-md-12">
+                            <div id="divErrorTabHelice" class="alert alert-warning alert-dismissible" style="display: none">
+                                <strong>No se puede grabar</strong>
+                                <ul id="ulListaErrorTabHelice"></ul>
+                            </div>
+                        </div>
+
+                        <fieldset class="dhhBorder">
+                            <legend class="dhhBorder"><strong>Datos del Helicóptero</strong></legend>
+
+                            <div id="HelicopteroToolbar">
+                                <button type="button" id="addHelicopteroAeronave" class="btn btn-primary btn-sm addHelicopteroAeronave">Agregar Helicóptero </button>
+                            </div>
+                            <p></p>
+                            <div id="gridDataHelicoptero" class="table-responsive"></div>
+
+                        </fieldset>
+
+                        <div class="col-sm-12 col-md-12">
+                            <div id="divErrorTabHelicoptero" class="alert alert-warning alert-dismissible" style="display: none">
+                                <strong>No se puede grabar</strong>
+                                <ul id="ulListaErrorTabHelicoptero"></ul>
+                            </div>
+                        </div>
+
+
+                    </div>
+                        
+
+
+                    <div class="col-sm-12 col-md-12">
+                        <div class="col-md-6 col-sm-6 col-sm-6" align="left">
+                            @*<button type="button" class="btn btn-default btnCancelarAeronave"><i class="fa fa-reply"></i><span class="hidden-xs"> Cancelar</span></button>*@
+                            @*<button type="button"
+                                        onclick="$(location).attr('href', '@Url.Action("Index", "CargaReportesRai")')"
+                                        class="btn btn-default">
+                                    <i class="fa fa-reply"></i> <span class="hidden-xs">Regresar</span>
+                              </button>
+                            *@
+                        </div>
+                        
+                        <div class="col-sm-6 col-md-6" align="right">
+                            <button type="button" valida-dato="general" next-tab="suceso" class="btn btn-success tabNext"><i class="fa fa-arrow-right "></i><span class="hidden-xs">Siguiente</span></button>
+                            @*
+                            <button type="button" id="btnNextTab1"
+                                    class="btn btn-success">
+                                <i class="fa fa-arrow-right "></i> <span class="hidden-xs">Siguiente</span>
+                            </button>
+                            *@
+                        </div>
+                        
+                    </div>
+
+
+                </div>
+
+            </div>
+
+            @*TAB 2*@
+
+            <div class="tab-pane" id="rpt2">
+
+                <div class="form-horizontal">
+                    @Html.HiddenFor(model => model.T_GENM_SUCESO_AERONAVE_IDS.XID_SUCESO_AERONAVE_IDS)
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder"><strong>Naturaleza de la Falla</strong></legend>
+
+                        <div id="FallaToolbar">
+                            <button type="button" id="addComponenteAeronave" class="btn btn-primary btn-sm addComponenteAeronave">Agregar Componente / Parte </button>
+                        </div>
+                        <p></p>
+                        <div id="gridDataComponente" class="table-responsive">
+                            <table class='table table-striped table-bordered table-hover table-condensed' id='tblComponente'>
+                                <tr>
+                                    <th style='display: none;'>XID_COMPONENTE</th>
+                                    <th style='text-align: center;'>Item</th>
+                                    <th style='text-align: center; min-width: 150px;'>Código ATA</th>
+                                    <th style='text-align: center; min-width: 150px;'>Sub Código ATA</th>
+                                    <th style='text-align: center;'>Sistema</th>
+                                    <th style='text-align: center;'>Nombre</th>
+                                    <th style='text-align: center;'>Fabricante</th>
+                                    <th style='text-align: center;'>Modelo</th>
+                                    <th style='text-align: center;'>Número Serie</th>
+                                    <th style='text-align: center;'>Número Parte</th>
+                                    <th style='text-align: center;'>TSN Hora</th>
+                                    <th style='text-align: center;'>TSN Minuto</th>
+                                    <th style='text-align: center;'>TSO Hora</th>
+                                    <th style='text-align: center;'>TSO Minuto</th>
+                                    <th style='text-align: center; min-width: 150px;'>Estado</th>
+                                    <th style='text-align: center;'>Acciones</th>
+                                </tr>
+
+                            </table>
+                        </div>
+
+                    </fieldset>
+
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder"><strong>Descripción del Suceso</strong></legend>
+
+                        <div class="row">
+                            <div class="col-sm-12 col-md-12">
+                                <div class="form-group">
+                                    <div class="col-sm-12 col-md-12">
+                                        @Html.TextAreaFor(model => model.T_GENM_SUCESO_AERONAVE_IDS.OBS_SUCESO_1, new { @class = "form-control", @maxlength = "3800", @rows = "8", @placeholder = "Descripción del Suceso (Comentarios)." })
+                                        <span id="charsSuceso"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-sm-12 col-md-12">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.T_GENM_SUCESO_AERONAVE_IDS.ID_CAUSA_FALLO_IDS, new { @class = "col-sm-4 col-md-4 control-label" })
+                                    <div class="col-sm-8 col-md-8">
+                                        @Html.DropDownListFor(model => model.T_GENM_SUCESO_AERONAVE_IDS.XID_CAUSA_FALLO_IDS, new SelectList(ViewBag.ListaDefecto, "XID_CAUSA_FALLO_IDS", "DESCRIPCION"), "", new { @class = "form-control erasetext" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </fieldset>
+
+                </div>
+
+
+                <div class="col-sm-12 col-md-12">
+                    <div id="divErrorTabSuceso" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaErrorTabSuceso"></ul>
+                    </div>
+                </div>
+
+                <div class="col-sm-12 col-md-12">
+                    <div class="col-sm-6 col-md-6" align="left">
+                        @*<button type="button" back-tab="general" class="btn btn-default tabBack"><i class="fa fa-arrow-left "></i> <span class="hidden-xs">Atras</span></button>*@
+                        <button type="button" id="btnPrevtTab2"
+                                class="btn btn-default">
+                            <i class="fa fa-arrow-left "></i> <span class="hidden-xs">Atras</span>
+                        </button>
+                    </div>
+                    
+                        <div class="col-sm-6 col-md-6" align="right">
+                            @*<button type="button" valida-dato="suceso" next-tab="correctiva" class="btn btn-success tabNext"><i class="fa fa-arrow-right "></i><span class="hidden-xs">Siguiente</span></button>*@
+                            <button type="button" id="btnNextTab2"
+                                    class="btn btn-success">
+                                <i class="fa fa-arrow-right "></i> <span class="hidden-xs">Siguiente</span>
+                            </button>
+                        </div>
+                    
+                </div>
+
+                
+
+                </div>
+
+            @*TAB 3*@
+
+            <div class="tab-pane" id="rpt3">
+
+                <div class="form-horizontal">
+                    @Html.HiddenFor(model => model.T_GENM_ACCION_CORRECTIVA_IDS.XID_ACCION_CORRECTIVA_IDS)
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder"><strong>Descripción Accion Correctiva</strong></legend>
+
+                        <div class="row">
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.T_GENM_ACCION_CORRECTIVA_IDS.ID_CARGO_IDS, new { @class = "col-sm-4 col-md-4 control-label" })
+                                    <div class="col-sm-8 col-md-8">
+                                        @Html.DropDownListFor(model => model.T_GENM_ACCION_CORRECTIVA_IDS.XID_CARGO_IDS, new SelectList(ViewBag.ListaCargoIDS, "XID_CARGO_IDS", "DESCRIPCION"), "", new { @class = "form-control erasetext" })
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-6 col-md-6" id="divNombreCorrec">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.T_GENM_ACCION_CORRECTIVA_IDS.NOMBRE, new { @class = "col-sm-4 col-md-4 control-label" })
+                                    <div class="col-sm-8 col-md-8">
+                                        @Html.TextBoxFor(model => model.T_GENM_ACCION_CORRECTIVA_IDS.NOMBRE, new { @class = "form-control", data_valid = "num_car_gui", @maxlength = "100" })
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-6 col-md-6" id="divOmaCorrec" style="display:none;">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.T_GENM_ACCION_CORRECTIVA_IDS.ID_PERSONA_JURIDICA, new { @class = "col-sm-4 col-md-4 control-label" })
+                                    <div class="col-sm-8 col-md-8">
+                                        @Html.DropDownListFor(model => model.T_GENM_ACCION_CORRECTIVA_IDS.XID_PERSONA_JURIDICA, new SelectList(ViewBag.ListaOmaCorrectiva, "XPERSONAJURIDICA", "RAZON_SOCIAL"), "", new { @class = "form-control erasetext" })
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="row">
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.T_GENM_ACCION_CORRECTIVA_IDS.NRO_LICENCIA, new { @class = "col-sm-4 col-md-4 control-label" })
+                                    <div class="col-sm-8 col-md-8">
+                                        @Html.TextBoxFor(model => model.T_GENM_ACCION_CORRECTIVA_IDS.NRO_LICENCIA, new { @class = "form-control", data_valid = "num_car_gui", @maxlength = "100" })
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.T_GENM_ACCION_CORRECTIVA_IDS.CERTIFICADO, new { @class = "col-sm-4 col-md-4 control-label" })
+                                    <div class="col-sm-8 col-md-8">
+                                        @Html.TextBoxFor(model => model.T_GENM_ACCION_CORRECTIVA_IDS.CERTIFICADO, new { @class = "form-control", data_valid = "num_car_gui", @maxlength = "100" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-sm-12 col-md-12">
+                                <div class="form-group">
+                                    <div class="col-sm-12 col-md-12">
+                                        @Html.TextAreaFor(model => model.T_GENM_ACCION_CORRECTIVA_IDS.OBS_CORRECTIVA_1, new { @class = "form-control", @maxlength = "3800", @rows = "8", @placeholder = "Descripción de la Acción Correctiva." })
+                                        <span id="charsCorrectiva"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.T_GENM_ACCION_CORRECTIVA_IDS.DOCUMENTO_REFERENCIA, new { @class = "col-sm-4 col-md-4 control-label" })
+                                    <div class="col-sm-8 col-md-8">
+                                        @Html.TextBoxFor(model => model.T_GENM_ACCION_CORRECTIVA_IDS.DOCUMENTO_REFERENCIA, new { @class = "form-control", data_valid = "num_car_gui", @maxlength = "100" })
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.T_GENM_ACCION_CORRECTIVA_IDS.ID_SITUACION_IDS, new { @class = "col-sm-4 col-md-4 control-label" })
+                                    <div class="col-sm-8 col-md-8">
+                                        @Html.DropDownListFor(model => model.T_GENM_ACCION_CORRECTIVA_IDS.XID_SITUACION_IDS, new SelectList(ViewBag.ListaSituacion, "XID_SITUACION_IDS", "DESCRIPCION"), "", new { @class = "form-control erasetext" })
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div id="DivComponenteCorrectiva" style="display:none;">
+                            <div id="FallaToolbar">
+                                <button type="button" id="addComponenteAeronaveCorrectiva" class="btn btn-primary btn-sm addComponenteAeronaveCorrectiva">Agregar Componente / Parte </button>
+                            </div>
+                            <p></p>
+                            <div id="gridDataComponenteCorrectiva" class="table-responsive">
+                                <table class='table table-striped table-bordered table-hover table-condensed' id='tblComponenteCorrectiva'>
+                                    <tr>
+                                        <th style='display: none;'>XID_COMPONENTE_CORRECTIVA</th>
+                                        <th style='text-align: center;'>Nombre</th>
+                                        <th style='text-align: center;'>Fabricante</th>
+                                        <th style='text-align: center;'>Modelo</th>
+                                        <th style='text-align: center;'>Número Serie</th>
+                                        <th style='text-align: center;'>Número Parte</th>
+                                        <th style='text-align: center;'>TSN Hora</th>
+                                        <th style='text-align: center;'>TSN Minuto</th>
+                                        <th style='text-align: center;'>TSO Hora</th>
+                                        <th style='text-align: center;'>TSO Minuto</th>
+                                        <th style='text-align: center;'>Estado</th>
+                                        <th style='text-align: center;'>Acciones</th>
+                                    </tr>
+
+                                </table>
+                            </div>
+                        </div>
+
+
+
+                    </fieldset>
+
+                </div>
+                    
+
+                    <div class="col-sm-12 col-md-12">
+                        <div id="divErrorTabCorrectiva" class="alert alert-warning alert-dismissible" style="display: none">
+                            <strong>No se puede grabar</strong>
+                            <ul id="ulListaErrorTabCorrectiva"></ul>
+                        </div>
+                    </div>
+
+                    <div class="col-sm-12 col-md-12">                        
+                        <div class="col-sm-6 col-md-6" align="left">
+                            <button type="button" back-tab="suceso" class="btn btn-default tabBack"><i class="fa fa-arrow-left "></i> <span class="hidden-xs">Atras</span></button>
+                            @*<button type="button" id="btnPrevtTab3"
+                                    class="btn btn-default">
+                                <i class="fa fa-arrow-left"></i> <span class="hidden-xs">Atras</span>
+                            </button>*@
+                        </div>
+                        <div class="col-sm-6 col-md-6" align="right">
+                            <button type="button" valida-dato="correctiva" next-tab="preventiva" class="btn btn-success tabNext"><i class="fa fa-arrow-right "></i> <span class="hidden-xs">Siguiente</span></button>
+                            @*<button type="button" id="btnNextTab3"
+                                    class="btn btn-success">
+                                <i class="fa fa-arrow-right "></i> <span class="hidden-xs">Siguiente</span>
+                            </button>*@
+                        </div>
+                    </div>
+
+
+                </div>
+
+            <div class="tab-pane" id="rpt4">
+
+                <div class="form-horizontal">
+                    @Html.HiddenFor(model => model.T_GENM_ACCION_PREVENTIVA_IDS.XID_ACCION_PREVENTIVA_IDS)
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder"><strong>Descripción Accion Preventiva</strong></legend>
+
+                        <div id="gridDataDefecto" class="table-responsive">
+                           
+                        </div>
+
+                        <div class="row">
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.T_GENM_ACCION_PREVENTIVA_IDS.ID_CARGO_IDS, new { @class = "col-sm-4 col-md-4 control-label" })
+                                    <div class="col-sm-8 col-md-8">
+                                        @Html.DropDownListFor(model => model.T_GENM_ACCION_PREVENTIVA_IDS.XID_CARGO_IDS, new SelectList(ViewBag.ListaCargoIDS, "XID_CARGO_IDS", "DESCRIPCION"), "", new { @class = "form-control erasetext" })
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-6 col-md-6" id="divNombrePreven">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.T_GENM_ACCION_PREVENTIVA_IDS.NOMBRE, new { @class = "col-sm-4 col-md-4 control-label" })
+                                    <div class="col-sm-8 col-md-8">
+                                        @Html.TextBoxFor(model => model.T_GENM_ACCION_PREVENTIVA_IDS.NOMBRE, new { @class = "form-control", data_valid = "num_car_gui", @maxlength = "100" })
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-6 col-md-6" id="divOmaPreven" style="display:none;">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.T_GENM_ACCION_PREVENTIVA_IDS.ID_PERSONA_JURIDICA, new { @class = "col-sm-4 col-md-4 control-label" })
+                                    <div class="col-sm-8 col-md-8">
+                                        @Html.DropDownListFor(model => model.T_GENM_ACCION_PREVENTIVA_IDS.XID_PERSONA_JURIDICA, new SelectList(ViewBag.ListaOmaPreventiva, "XPERSONAJURIDICA", "RAZON_SOCIAL"), "", new { @class = "form-control erasetext" })
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="row">
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.T_GENM_ACCION_PREVENTIVA_IDS.NRO_LICENCIA, new { @class = "col-sm-4 col-md-4 control-label" })
+                                    <div class="col-sm-8 col-md-8">
+                                        @Html.TextBoxFor(model => model.T_GENM_ACCION_PREVENTIVA_IDS.NRO_LICENCIA, new { @class = "form-control", data_valid = "num_car_gui", @maxlength = "100" })
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.T_GENM_ACCION_PREVENTIVA_IDS.CERTIFICADO, new { @class = "col-sm-4 col-md-4 control-label" })
+                                    <div class="col-sm-8 col-md-8">
+                                        @Html.TextBoxFor(model => model.T_GENM_ACCION_PREVENTIVA_IDS.CERTIFICADO, new { @class = "form-control", data_valid = "num_car_gui", @maxlength = "100" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-sm-12 col-md-12">
+                                <div class="form-group">
+                                    <div class="col-sm-12 col-md-12">
+                                        @Html.TextAreaFor(model => model.T_GENM_ACCION_PREVENTIVA_IDS.OBS_PREVENTIVA_1, new { @class = "form-control", @maxlength = "3800", @rows = "8", @placeholder = "Descripción Acción Preventiva (Comentarios)." })
+                                        <span id="charsPreventiva"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+
+
+                    </fieldset>
+
+
+                </div>
+
+                <div class="col-sm-12 col-md-12">
+                    <div id="divErrorTabPreventiva" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaErrorTabPreventiva"></ul>
+                    </div>
+                </div>
+
+                <div class="col-sm-12 col-md-12">                    
+                    <div class="col-sm-6 col-md-6" align="left">
+                        <button type="button" back-tab="correctiva" class="btn btn-default tabBack"><i class="fa fa-arrow-left "></i> <span class="hidden-xs">Atras</span></button>
+                        @*<button type="button" id="btnPrevTab4"
+                                class="btn btn-default">
+                            <i class="fa fa-arrow-left "></i> <span class="hidden-xs">Atras</span>
+                        </button>*@
+                    </div>
+                    <div class="col-sm-6 col-md-6" align="right">
+                        <button id="btnGuardarAeronave" type="button" valida-dato="preventiva" class="btn btn-success"><i class="fa fa-check-circle"></i><span class="hidden-xs">Guardar</span></button>
+                        @*<button type="button" id="btnFinalizar"
+                                class="btn btn-success">
+                            <i class="fa fa-check-circle  "></i> <span class="hidden-xs">Guardar</span>
+                        </button>*@
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+

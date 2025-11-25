@@ -1,0 +1,244 @@
+﻿@using UtilFactoria
+@using Entidades
+@model T_GENM_PAC_DS
+
+
+@{
+    var primeraDiscrepancia = Model.l_Discrepancia.FirstOrDefault();
+    int indiceActual = ViewBag.IndiceActual;
+    int total = ViewBag.Total;
+}
+
+<div class="panel panel-info">
+    @Html.Hidden("hdnIndiceActual", indiceActual)
+    @Html.Hidden("hdnTotal", total)
+
+    @Html.Hidden("ID_DISCREPANCIA", primeraDiscrepancia.ID_DISCREPANCIA)
+    @Html.Hidden("ID_INSPECCION", primeraDiscrepancia.ID_INSPECCION)
+    @Html.Hidden("ID_TIPO_INSPECCION", primeraDiscrepancia.ID_TIPO_INSP_AVSEC)
+
+
+    <div class="panel-heading clearfix fuente">
+        <div class="pull-left">
+            <b><i class="fa fa-book"></i> Discrepancia Nº @primeraDiscrepancia.NUM_ORDEN - @primeraDiscrepancia.DES_TIPO_INSP_AVSEC</b>
+        </div>
+
+        <div class="pull-right" style="padding: 4px 12px; background-color: #FFFFFF; border-radius: 15px; border: 1px solid #00B050;">
+            <span style="color: #002060; font-weight: bold;">Fecha máxima de envío del PAC:</span>
+            <span style="color: #d9534f; font-weight: bold;">@primeraDiscrepancia.XFECHA_VENCIMIENTO</span>
+        </div>
+    </div>
+    <div class="panel-body fuente">
+        <div class="form-horizontal">
+
+            <div class="col-sm-12 col-md-12">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="form-group observacion-discrepancia">
+                            <div>
+                                @primeraDiscrepancia.OBSERVACION_DISC
+                            </div>
+                            <div class="row" style="margin-top: 15px;">
+                                <div class="col-sm-6">
+                                    <label class="control-label fuente">Norma:</label>
+                                    <p class="fuente">@primeraDiscrepancia.DESCRIPCION_NORMA</p>
+                                </div>
+                                <div class="col-sm-6">
+                                    <label class="control-label fuente">Documento Sustento:</label>
+                                    <p class="fuente">@primeraDiscrepancia.DOCUMENTO_SUSTENTO</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            @Html.HiddenFor(model => model.o_T_GEND_DISCREPANCIA_PAC_DS.XID_DISCREPANCIA_PAC_DS, new { @id = "XID_DISCREPANCIA_PAC_DS" })
+
+            <div class="col-sm-12 col-md-12 ajustar-margen">
+                <div class="legenda2 fuente">
+                    <i class="fa fa-edit"></i>
+                    <strong>Datos del Plan de Acción</strong>
+                </div>
+
+                @if (Model.o_T_GEND_REVISION_PAC_DS != null && Model.o_T_GEND_REVISION_PAC_DS.ID_ESTADO_REV_PAC_DS != 0)
+                {
+                    var estado = Model.o_T_GEND_REVISION_PAC_DS.ID_ESTADO_REV_PAC_DS;
+                    var comentario = Model.o_T_GEND_REVISION_PAC_DS.COMENTARIO;
+
+                    if (estado == (int)EnumEstadoRevPac.ACEPTADO)
+                    {
+                        <div class="col-sm-12 col-md-12">
+                            <div class="row">
+                                <div class="form-group">
+                                    <div class="col-sm-12">
+                                        <div class="card alert-aceptado">
+                                            <h3 style="color: #5cb85c;">✅ Aceptado</h3>
+                                            <p class="text-muted" style="margin-top: 8px;"><em>No se requieren modificaciones adicionales para esta discrepancia.</em></p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                    else if (estado == (int)EnumEstadoRevPac.CORREGIDO)
+                    {
+                        <div class="col-sm-12 col-md-12">
+                            <div class="row">
+                                <div class="form-group">
+                                    <div class="col-sm-12">
+                                        <div class="card alert-corregido">
+                                            <h3 style="color: #0275d8;">🔧 Corregido</h3>
+                                            <p class="text-muted" style="margin-top: 8px;">
+                                                <em>La discrepancia ha sido corregida y se encuentra pendiente de revisión.</em>
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                }
+
+                <div class="col-sm-12 col-md-12">
+                    <div class="row">
+                        <div class="form-group">
+                            <div class="col-sm-12">
+                                <label class="control-label fuente">Plan de Acción:</label>
+                                <p class="fuente">@Model.o_T_GEND_DISCREPANCIA_PAC_DS.OBSERVACION</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-12 col-md-12">
+                    <div class="row">
+                        <div class="form-group">
+                            <div class="col-sm-3">
+                                <label class="control-label fuente">Fecha Inicio:</label>
+                                <p class="fuente">@Model.o_T_GEND_DISCREPANCIA_PAC_DS.XFECHA_INICIO</p>
+                            </div>
+                            <div class="col-sm-3">
+                                <label class="control-label fuente">Fecha Fin:</label>
+                                <p class="fuente">@Model.o_T_GEND_DISCREPANCIA_PAC_DS.XFECHA_FIN</p>
+                            </div>
+                            <div class="col-sm-6">
+                                @*<p><strong>Archivos Subidos:</strong></p>*@
+                                <label class="control-label fuente">Archivos Subidos:</label>
+                                @if (Model.l_T_GEND_ARCHIVO_PAC_DS.Count() > 0)
+                                {
+                                    <ul>
+                                        @foreach (var item in Model.l_T_GEND_ARCHIVO_PAC_DS)
+                                        {
+                                            <li id="archivo-@item.ID_ARCHIVO_PAC_DS">
+                                                <a href="javascript:void(0)" onclick="descargarArchivo('@item.ID_ARCHIVO_PAC_DS')">
+                                                    <i class="fa fa-download"></i>
+                                                    @item.DESCRIPCION
+                                                </a>
+                                            </li>
+                                        }
+                                    </ul>
+                                }
+                                else
+                                {
+                                    <p class="fuente">No se subieron archivos.</p>
+                                }
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                @{
+                    int cant = Model.l_T_GEND_DISCREPANCIA_PAC_DS.Count();
+                    bool esAceptado = Model.o_T_GEND_REVISION_PAC_DS != null &&
+                                              Model.o_T_GEND_REVISION_PAC_DS.ID_ESTADO_REV_PAC_DS == (int)EnumEstadoRevPac.ACEPTADO;
+
+                    string atributosBoton = "";
+
+                    if (esAceptado)
+                    {
+                        atributosBoton = "disabled title=\"Esta discrepancia ya fue aceptada\"";
+                    }
+                    else if (indiceActual == total)
+                    {
+                        atributosBoton = "disabled";
+                    }
+                }
+
+                @{
+                    var ocultarSeccion = esAceptado && Model.o_T_GEND_REVISION_PAC_DS.NUM_VERSION > 1;
+                }
+
+                <div class="col-sm-12 col-md-12" @(ocultarSeccion ? "style = display:none;" : "")>
+                    <div class="row">
+                        <div class="form-group">
+                            <div class="col-sm-12">
+                                <label class="control-label asterisco fuente">¿Estado del Plan?:</label><br />
+                                <label class="radio-inline">
+                                    @Html.RadioButtonFor(model => model.o_T_GEND_REVISION_PAC_DS.ID_ESTADO_REV_PAC_DS, "1", new { id = "radioAceptado" }) Aceptado
+                                </label>
+                                <label class="radio-inline">
+                                    @Html.RadioButtonFor(model => model.o_T_GEND_REVISION_PAC_DS.ID_ESTADO_REV_PAC_DS, "2", new { id = "radioRechazado" }) Rechazado
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                @{
+                    var mostrarMotivo = Model.o_T_GEND_REVISION_PAC_DS.ID_ESTADO_REV_PAC_DS == 2;
+                }
+                <div class="col-sm-12 col-md-12" id="motivoRechazoContainer" style="@(mostrarMotivo ? "" : "display: none;")">
+                    <div class="row">
+                        <div class="form-group">
+                            <div class="col-sm-12">
+                                <label class="control-label asterisco fuente">Motivo del Rechazo:</label>
+                                @Html.TextAreaFor(model => model.o_T_GEND_REVISION_PAC_DS.COMENTARIO, new { @class = "form-control fuente", @style = "width:100%; text-transform: none;", @maxlength = "4000", @rows = "3", placeholder = "Describa el motivo del rechazo", @autocomplete = "off", @id = "COMENTARIO" })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="row">
+                <div class="col-sm-12 text-right">
+                    @if (cant == 0 || Model.ID_ESTADO_PAC_DS == (int)EnumEstadoPac.PENDIENTE_REV_ADMIN)
+                    {
+                        <button onclick="guardarRevision(@indiceActual,0)"
+                                class="btn btn-success"
+                                @Html.Raw(atributosBoton)>
+                            <i class="fa fa-save"></i> Guardar
+                        </button>
+                    }
+                    <button onclick="cargarAnterior()"
+                            class="btn btn-default" @(indiceActual == 1 ? "disabled" : "")>
+                        <i class="fa fa-arrow-left"></i> Anterior
+                    </button>
+                    <button onclick="cargarSiguiente()"
+                            class="btn btn-primary" @(indiceActual == total ? "disabled" : "")>
+                        <i class="fa fa-arrow-right"></i> Siguiente
+                    </button>
+                    @if (cant == 0 || Model.ID_ESTADO_PAC_DS == (int)EnumEstadoPac.PENDIENTE_REV_ADMIN)
+                    {
+                        <button onclick="guardarRevision(@indiceActual,1)"
+                                class="btn btn-primary" @(indiceActual == total ? "" : "disabled")>
+                            <i class="fa fa-check-square"></i>Enviar Plan
+                        </button>
+                    }
+                </div>
+            </div>
+
+            <p></p>
+            <div class="row">
+                <div class="col-sm-12 col-md-12">
+                    <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaError"></ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

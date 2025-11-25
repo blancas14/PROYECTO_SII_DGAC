@@ -1,0 +1,70 @@
+﻿@using UtilFactoria;
+@using Entidades;
+@using Entidades.Helpers
+
+@model T_GENM_OBSERVACION_CIAA
+
+<link rel="stylesheet" href="~/Content/bootstrap-fileinput-master/css/fileinput.css" />
+
+<script src="~/Content/bootstrap-fileinput-master/js/fileinput.js" type="text/javascript"></script>
+<script src="~/Content/bootstrap-fileinput-master/js/locales/es.js" type="text/javascript"></script>
+
+<script src="~/Content/Scripts/Base/BandejaCIAA/js_Respuesta.js"></script>
+
+<div class="modal-dialog">
+    <div class="modal-content">
+        <div class="modal-header modal-header-primary" style="cursor: pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title"><i class="fa fa-pencil-square-o"></i>Respuesta</h4>
+        </div>
+        @Html.HiddenFor(model => model.XID_OBSERVACION_CIAA, new { @id = "XID_OBSERVACION_CIAA" })
+        <div class="modal-body">
+            <div class="form-horizontal">
+
+                <div class="form-group">
+                    <label class="col-xs-4 control-label asterisco">Respuesta</label>
+                    <div class="col-xs-8">
+                        @Html.TextAreaFor(model => model.RESPUESTA, new { @class = "form-control", @style = "width:100%; text-transform: none;", maxlength = "4000", rows = "4", onkeyup = "countChar(this, 4000)", @placeholder = "Ingrese una respuesta", @autocomplete = "off" })
+                        <div><span class="char-num">4000</span> caracteres</div>
+                    </div>
+                </div>
+
+                <div class="form-group" style="display:none;">
+                    <label class="col-xs-4 control-label">Adjuntar Formulario</label>
+                    <div class="col-xs-8">
+                        @Html.CheckBoxFor(model => model.FLG_ARCHIVO, new { @class = "toggles", @id = "FLG_ARCHIVO" })
+                        <span class="help-block">@Html.Raw("Archivos Permitidos ('docx', 'xlsx', 'pptx', 'pdf', 'doc', 'xls', 'ppt', 'png', 'jpg', 'jpeg', 'txt'). <br> El tamaño máximo por cada archivo es de 5 MB. <br> Mantenga pulsado el botón Ctrl para seleccionar hasta 3 archivos.")</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="col-xs-4 control-label">Adjuntar Archivo</label>
+                    <div class="col-xs-8">
+                        @Html.TextBoxFor(model => model.file_solicitud, new { type = "file", multiple = "multiple" })
+                    </div>
+                </div>
+
+
+
+            </div>
+
+            <div class="row">
+                <div class="col-sm-12 col-md-12">
+                    <div id="divErrorArchivo" class="alert alert-warning alert-dismissible" style="display: none">
+                        <a href="#" class="close close-alert">×</a>
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaErrorArchivo"></ul>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button type="button" id="btnSaveArchivo" class="btn btn-primary"><span class="glyphicon glyphicon-envelope"></span> Responder</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal"><span class="glyphicon glyphicon-ban-circle" aria-hidden="true"></span> Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>

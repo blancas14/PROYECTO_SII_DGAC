@@ -1,0 +1,268 @@
+﻿@using Entidades;
+@model  Entidades.T_GENM_INFRACCION
+
+
+<script src="~/Content/Scripts/Base/InfraccionAereo/js_Infraccion.js"></script>
+
+@Html.HiddenFor(model => model.XID_INFRACCION, new { id = "XID_INFRACCION" })
+@Html.HiddenFor(model => model.XID_PERSONA_JURIDICA, new { id = "XID_PERSONA_JURIDICA" })
+@Html.HiddenFor(model => model.XID_PERSONAL_AERONAUTICO, new { id = "XID_PERSONAL_AERONAUTICO" })
+@Html.HiddenFor(model => model.XID_PERSONA_NATURAL, new { id = "XID_PERSONA_NATURAL" })
+
+@Html.HiddenFor(model => model.XID_UNIDAD_ORGANICA, new { id = "XID_UNIDAD_ORGANICA" })
+@Html.HiddenFor(model => model.XID_PERSONAL_JURIDICA_SOL, new { id = "XID_PERSONAL_JURIDICA_SOL" })
+@Html.HiddenFor(model => model.XID_PERSONAL_NATURAL_SOL, new { id = "XID_PERSONAL_NATURAL_SOL" })
+
+@Html.HiddenFor(model => model.ID_TIPO_INFRACTOR, new { id = "ID_TIPO_INFRACTOR" })
+@Html.HiddenFor(model => model.ID_SOLICITANTE, new { id = "ID_SOLICITANTE" })
+
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="Prueba13">
+                <strong>
+                   Editar Registro de Expediente
+
+                </strong>
+            </h4>
+        </div>
+
+        <div class="modal-body">
+
+            <ul class="nav nav-tabs">
+                <li role="presentation" class="active"><a href="#SOMETIMIENTO" role="tab" data-toggle="tab">1.- Origen del Sometimiento</a></li>
+                <li role="presentation"><a href="#INFRACTOR" role="tab" data-toggle="tab">2.- Datos del Infractor</a></li>
+                <li role="presentation"><a href="#INFRACCION" role="tab" data-toggle="tab">3.- Datos de la Infracción</a></li>
+            </ul>
+        
+            <div class="tab-content">
+                <div role="tabpanel" class="tab-pane active" id="SOMETIMIENTO">
+                    <br />
+
+                    <div class="form-horizontal">
+
+                        <!--DATOS DEL TRAMITE-->
+
+                        <fieldset class="dhhBorder">
+                            <legend class="dhhBorder"><strong>Datos del Documento:</strong></legend>
+                            <div class="form-group">
+                                <label for="ejemplo_email_3" class="col-lg-3 col-md-3 control-label asterisco">Trámite Documentario:</label>
+                                <div class="col-lg-3 col-md-3">
+                                    @Html.DropDownListFor(model => model.XID_TIPO_DOC_TRAMITE
+                                                           , new SelectList((List<T_MAE_TIPO_TRAMITE>)ViewBag.ListaTipoTramite, "XID_TIPO", "DESCRIPCION"), "", new { @class = "kComboBox", @placeholder = "[SELECCIONE]", @data_width = "100%" })
+
+                                </div>
+                                <div class="col-lg-2 col-md-2">
+                                    @Html.TextBoxFor(model => model.NUM_DOC_TRAMITE, new { @class = "form-control", @id = "NUMERO_DOCUMENTO", @placeholder = "Nº", @maxlength="6" ,data_valid="num" })
+                                </div>
+                                <div class="col-lg-3 col-md-3">
+                                    @Html.DropDownListFor(model => model.XANO
+                                                     , new SelectList((List<T_MAE_ANO>)ViewBag.ListaAnoTramite, "XANO", "DESCRIPCION"), "", new { @placeholder = "[SELECCIONE]" })
+                                </div>
+                            </div>
+                        </fieldset>
+
+                        <!--DATOS DEL SOMETIMIENTO-->
+
+                        <fieldset class="dhhBorder">
+                            <legend class="dhhBorder"><strong>Origen de Sometimiento:</strong></legend>
+                            <div class="form-group">
+                                <label for="ejemplo_password_3" class="col-lg-3 col-md-3 control-label asterisco">Tipo de Solicitante:</label>
+                                <div class="col-lg-6 col-md-6">
+                                    @Html.DropDownListFor(model => model.XID_TIPO_SOLICITANTE
+                                                         , new SelectList((List<T_MAE_TIPO_SOLICITANTE>)ViewBag.ListaTipoSolicitante, "XID_TIPO_SOLICITANTE", "DESCRIPCION"), "", new { @class = "kComboBox", @placeholder = "[SELECCIONE]" })
+                                </div>
+                                <div class="col-lg-2 col-md-2">
+
+                                    <button type="button" id="addSearchSolicitante" class="btn btn-primary btn-sm "
+                                            data-url="@Url.Action("GetSolicitante", "InfraccionAereo", new { })">
+                                        <span class="glyphicon glyphicon-search"></span>&nbsp;&nbsp; Buscar solicitante
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <div id="div_docsolicitante">
+                                    <label for="ejemplo_password_3" class="col-lg-3 col-md-3 control-label">Documento:</label>
+                                    <div class="col-lg-4 col-md-4">
+                                        @Html.TextBoxFor(model => model.DOC_SOLICITANTE, new { @class = "form-control", @id = "TXT_DOC_SOLICITANTE", @placeholder = "Documento", @readonly = "readonly" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="ejemplo_password_3" class="col-lg-3 col-md-3 control-label asterisco">Datos Solicitante:</label>
+                                <div class="col-lg-6 col-md-8">
+                                    @Html.TextBoxFor(model => model.NOMBRE_SOLICITANTE, new { @class = "form-control", @id = "TXT_NOMBRE_SOLICITANTE", @placeholder = "Nombre Solicitante", @readonly = "readonly" })
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="ejemplo_password_3" class="col-lg-3 col-md-3 control-label asterisco">Documento:</label>
+                                <div class="col-lg-3 col-md-2">
+                                    @Html.DropDownListFor(model => model.XID_TIPO_DOC_ORIGEN_SOME, new SelectList((List<T_MAE_TIPO_DOC_TRAMITE>)ViewBag.ListaTipoDocTramiteSom, "XID_TIPO_DOC_TRAMITE", "DESCRIPCION"), "-", new { @class = "kComboBox", @id = "XID_DOC_ORIGEN" })
+                                </div>
+                                <div class="col-lg-2 col-md-2 carac_tramite">
+                                    @Html.TextBoxFor(model => model.NUM_DOC_ORIGEN_SOME, new { @class = "form-control", @id = "TXT_NRO_DOC_SOMETIMIENTO", @placeholder = "Nº" })
+                                </div>
+                                <div class="col-lg-2 col-md-2 carac_tramite">
+                                    @Html.DropDownListFor(model => model.XANO, new SelectList((List<T_MAE_ANO>)ViewBag.ListaAnoDocTramitesom, "XANO", "DESCRIPCION"), "-", new { @class = "kComboBox", @id = "XID_ANO_ORIGEN" })
+                                </div>
+                                <div class="col-lg-1 col-md-1 carac_tramite">
+                                    <label for="ejemplo_password_3" class="col-lg-2 col-md-2 control-label">MTC</label>
+                                </div>
+                                <div class="col-lg-1 col-md-2 carac_tramite">
+                                    @Html.TextBoxFor(model => model.SEGMENT_DOC_OIGEN_SOME, new { @class = "form-control", @id = "TXT_SEGMENT_DOCUMENTO", @placeholder = "02.01" })
+                                </div>
+                            </div>
+                            <div class="form-group" id="str_doc_sometimiento" style="display:none;">
+                                <label for="ejemplo_password_3" class="col-lg-3 col-md-3 control-label"></label>
+                                <div class="col-lg-6 col-md-6">
+                                    @Html.TextBoxFor(model => model.STR_DOCUMENTO_SOMETIMIENTO, new { @class = "form-control", @id = "STR_DOCUMENTO_SOMETIMIENTO", @placeholder = "DESCRIPCION" })
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="ejemplo_password_3" class="col-lg-3 col-md-3 control-label asterisco">Fecha:</label>
+                                <div class="col-lg-3 col-md-3">
+                                    @Html.TextBoxFor(model => model.FEC_ORIGEN_SOM, new { @class = "form-control", @id = "FEC_SOMETIMIENTO" })
+                                </div>
+                            </div>
+
+                        </fieldset>
+
+                    </div>
+                </div>
+                <div role="tabpanel" class="tab-pane" id="INFRACTOR">
+                    <br />
+                    
+                    <div class="form-horizontal">
+                        <fieldset class="dhhBorder">
+                            <legend class="dhhBorder"><strong>Datos del Infractor:</strong></legend>
+                            <div class="form-group">
+                                <label for="ejemplo_password_3" class="col-lg-3 col-md-3 control-label asterisco">Tipo de Infractor:</label>
+                                <div class="col-lg-6 col-md-5">
+                                    @Html.DropDownListFor(model => model.XID_TIPO_INFRACTOR
+                                                             , new SelectList((List<T_MAE_TIPO_INFRACTOR>)ViewBag.ListaTipoInfractor, "XID_TIPO_INFRACTOR", "DESCRIPCION"), "", new { @class = "kComboBox", @width = "100%", @placeholder = "[SELECCIONE]" })
+                                </div>
+                                <div class="col-lg-1 col-md-1">
+                                    @Html.CheckBoxFor(model => model.FLG_INFRACTOR, new { @id = "CBX_INFRACTOR" ,@style="width:20px;height:20px;"})
+                                </div>
+                                <div class="col-lg-2 col-md-2">
+
+                                    <button type="button" id="addSearchInfractor" class="btn btn-primary btn-sm"
+                                            data-url="@Url.Action("GetInfractor", "InfraccionAereo", new { })">
+                                        <span class="glyphicon glyphicon-search"></span>&nbsp;&nbsp; Buscar<br /> Infractor
+                                    </button>
+
+
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="ejemplo_password_3" class="col-lg-3 col-md-3 control-label asterisco">Documento:</label>
+                                <div class="col-lg-3 col-md-4">
+                                    @Html.TextBoxFor(model => model.DOC_INFRACTOR, new { @class = "form-control", @id = "TXT_DOCUMENTO_INFRACTOR", @placeholder = "Documento" , @readonly="readonly"})
+
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="ejemplo_password_3" class="col-lg-3 col-md-3  control-label">Datos infractor:</label>
+                                <div class="col-lg-6 col-md-8">
+                                    @Html.TextBoxFor(model => model.NOMBRE_INFRACTOR, new { @class = "form-control", @id = "TXT_NOMBRE_INFRACTOR", @placeholder = "Nombre Infractor", @readonly = "readonly"})
+                                </div>
+                            </div>
+                            <div class="form-group" id="div_categoria">
+                                <label for="ejemplo_password_3" class="col-lg-3 col-md-3 control-label asterisco">Categoría:</label>
+                                <div class="col-lg-6 col-md-8">
+                                    @*@Html.TextBoxFor(model => model.STR_CATEGORIA, new { @class = "form-control", @id = "TXT_CONDICION_INFRACTOR", @placeholder = "Categoria del Infractor", @readonly = "readonly", @val = ViewBag.NombreCategoria })*@
+
+                                    @Html.DropDownListFor(model => model.XID_CATEGORIA_INFRACTOR
+                                                                                        , new SelectList(ViewBag.l_CATEGORIA, "value", "label"), "", new { @width = "100%", @id = "XID_CATEGORIA_INFRACTOR" })
+
+
+                                    <!--<input type="text" class="form-control" id="TXT_CONDICION_INFRACTOR"   placeholder="Categoria del Infractor" readonly />-->
+                                </div>
+                            </div>
+                            <div class="form-group" id="div_representante">
+                                <label for="ejemplo_password_3" class="col-lg-3 col-md-3 control-label">Representante Legal</label>
+                                <div class="col-lg-8 col-md-8">
+                                    @Html.TextBoxFor(model => model.STR_REPRESENTANTE, new { @class = "form-control", @id = "TXT_REPRESENTANTE_INFRACTOR", @placeholder = "representante legal", @readonly = "readonly", @val = ViewBag.NomRepresentante })
+                                    <!--<input type="text" class="form-control" id="TXT_REPRESENTANTE_INFRACTOR" placeholder="representante legal" readonly />-->
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+                <div role="tabpanel" class="tab-pane" id="INFRACCION">
+                    <br />
+                   
+                    <div class="form-horizontal">
+                        <fieldset class="dhhBorder">
+                            <legend class="dhhBorder"><strong>Datos de la Infracción:</strong></legend>
+                            <div class="form-group">
+                                <label for="ejemplo_password_3" class="col-lg-3 col-md-3 control-label asterisco">Tipo Infracción:</label>
+                                <div class="col-lg-9 col-md-8">
+                                    @Html.ListBoxFor(model => model.XID_TIPO_INFRACCION_2, new MultiSelectList(Model.l_T_Mae_Tipo_Infraccion, "ID_TIPO_INFRACCION", "DESCRIPCION"), new { @class = "form-control", @id = "XID_TIPO_INFRACCION" })
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="ejemplo_password_3" class="col-lg-3 col-md-3 control-label asterisco">Descripción:</label>
+                                <div class="col-lg-9 col-md-8">
+                                    @Html.TextAreaFor(model => model.DESC_INFRACCION, new { @class = "form-control", @id = "txa_descInfracccion", @rows = "5", @maxlength = 300 })
+                                </div>
+                                <div class="col-md-12" align="center"><span id="lblDescInfraccion"></span></div>
+                            </div>
+                            <div class="form-group">
+                                <label for="ejemplo_password_3" class="col-lg-3 col-md-3 control-label asterisco">Lugar:</label>
+                                <div class="col-lg-3 col-md-3">
+                                    @Html.DropDownListFor(model => model.XDEPARTAMENTO
+                                                             , new SelectList((List < T_GENM_DEPARTAMENTO >)ViewBag.ListaDepartamento, "XDEPARTAMENTO", "DESCRIPCION"), "[DEPARTAMENTO]", new { })
+                                </div>
+                                <div class="col-lg-3 col-md-3">
+                                    @Html.DropDownListFor(model => model.XPROVINCIA, new SelectList(ViewBag.ListaProvincia, "XPROVINCIA", "DESCRIPCION"), "[PROVINCIA]", new { @class = "form-control" })
+
+                                </div>
+                                <div class="col-lg-3 col-md-3">
+                                    @Html.DropDownListFor(model => model.XDISTRITO, new SelectList(ViewBag.ListaDistrito, "XDISTRITO", "DESCRIPCION"), "[DISTRITO]", new { @class = "form-control" })
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="ejemplo_password_3" class="col-lg-3 col-md-3 control-label asterisco">Aeródromo:</label>
+                                <div class="col-lg-9 col-md-8">
+                                    @Html.DropDownListFor(model => model.XAERODROMO, new SelectList(ViewBag.ListarAerodromo, "XAERODROMO", "DESCRIPCION"), "[AERÓDROMO]", new { @class = "form-control" })
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="ejemplo_password_3" class="col-lg-3 col-md-3 control-label asterisco">Fecha del Hecho:</label>
+                                <div class="col-lg-3 col-md-3">
+                                    @Html.TextBoxFor(model => model.FEC_HECHO, new { @class = "form-control" })
+                                </div>
+                            </div>
+                        </fieldset>
+                        <div align="right">
+
+                            <button type="button" class="btn btn-primary btn-sm" id="btnRegistrarInfraccion">
+                                <span class="glyphicon glyphicon-ok"></span>&nbsp;&nbsp; Guardar
+                            </button>
+                            &nbsp;&nbsp;
+                            <button type="button" class="btn btn-default btn-sm" data-dismiss="modal">
+                                <span class="glyphicon glyphicon-remove"></span>&nbsp;&nbsp; Cancelar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+                
+        </div>
+        <div class="modal-footer">
+            <div class="col-sm-12 col-md-12">
+                <div align="left">
+                <div id="divErrorInfraccion2" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaErrorInfraccion2"></ul>
+                </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

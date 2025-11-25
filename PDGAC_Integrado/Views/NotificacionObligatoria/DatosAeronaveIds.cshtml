@@ -1,0 +1,117 @@
+﻿@using Entidades.Helpers;
+@model Entidades.T_GENM_SUCESO_NO
+
+@{
+    var asteriscos = Model.DESC_IDS == "Ops" ? "asterisco": "";
+}
+
+<div class="panel panel-info boxes">
+    <div class="panel-heading">
+        <b><i class="fa fa fa-plane"></i> Datos Aeronave </b>
+    </div>
+    <div class="panel-body">
+        <div style="display:none;">
+            @*@Html.DropDownListFor(model => model.o_T_GENM_DATOS_MOTOR_NO.l_T_GENM_FABRICANTE_PA, new SelectList(Model.o_T_GENM_DATOS_MOTOR_NO.l_T_GENM_FABRICANTE_PA, "XFABRICANTEPA", "DESCRIPCION"), new { @class = "form-control", @id = "ID_FABRICANTE_PA_" })
+            @Html.DropDownListFor(model => model.o_T_GENM_DATOS_MOTOR_NO.l_T_GENM_MODELO_PA, new SelectList(Model.o_T_GENM_DATOS_MOTOR_NO.l_T_GENM_MODELO_PA, "XMODELOPA", "DESCRIPCION"), new { @class = "form-control", @id = "ID_MODELO_MOTOR_PA_" })*@
+            @Html.DropDownListFor(model => model.o_T_GENM_DATOS_MOTOR_NO.l_T_GEND_POSICION_MOTOR_PA, new SelectList(Model.o_T_GENM_DATOS_MOTOR_NO.l_T_GEND_POSICION_MOTOR_PA, "ID_POSICION_MOTOR_PA", "DESCRIPCION_POSICION"), new { @class = "form-control", @id = "ID_POSICION_MOTOR_PA_" })
+
+            @*@Html.DropDownListFor(model => model.o_T_GENM_DATOS_HELICE_NO.l_T_GENM_MODELO_PA, new SelectList(Model.o_T_GENM_DATOS_HELICE_NO.l_T_GENM_MODELO_PA, "XMODELOPA", "DESCRIPCION"), new { @class = "form-control", @id = "ID_MODELO_HELICE_PA_" })*@
+            @Html.DropDownListFor(model => model.o_T_GENM_DATOS_HELICE_NO.l_T_GEND_POSICION_HELICES_PA, new SelectList(Model.o_T_GENM_DATOS_HELICE_NO.l_T_GEND_POSICION_HELICES_PA, "ID_POSICION_HELICES_PA", "DESCRIPCION"), new { @class = "form-control", @id = "ID_POSICION_HELICE_PA_" })
+
+            @*@Html.DropDownListFor(model => model.o_T_GENM_DATOS_HELICOPTERO_NO.l_T_GENM_MODELO_PA, new SelectList(Model.o_T_GENM_DATOS_HELICOPTERO_NO.l_T_GENM_MODELO_PA, "XMODELOPA", "DESCRIPCION"), new { @class = "form-control", @id = "ID_MODELO_HELICOPTERO_PA_" })*@
+            @Html.DropDownListFor(model => model.o_T_GENM_DATOS_HELICOPTERO_NO.l_T_MAE_TIPO_HELICOPTERO_PA, new SelectList(Model.o_T_GENM_DATOS_HELICOPTERO_NO.l_T_MAE_TIPO_HELICOPTERO_PA, "ID_TIPO_HELICOPTERO_PA", "DESCRIPCION"), new { @class = "form-control", @id = "ID_TIPO_HELICOPTERO_PA_" })
+
+            @Html.DropDownListFor(model => model.o_T_GENM_COMPONENTE_FALLA_NO.l_T_MAE_COMPONENTE_PARTE_IDS, new SelectList(Model.o_T_GENM_COMPONENTE_FALLA_NO.l_T_MAE_COMPONENTE_PARTE_IDS, "XID_COMPONENTE_PARTE_IDS", "DESCRIPCION"), new { @class = "form-control", @id = "ID_COMPONENTE_PARTE_IDS_" })
+            @Html.DropDownListFor(model => model.o_T_GENM_COMPONENTE_FALLA_NO.l_T_MAE_CODIGO_ATA, new SelectList(Model.o_T_GENM_COMPONENTE_FALLA_NO.l_T_MAE_CODIGO_ATA, "XID_CODIGO_ATA", "CODIGO"), new { @class = "form-control", @id = "ID_CODIGO_ATA_" })
+            @Html.DropDownListFor(model => model.o_T_GENM_COMPONENTE_FALLA_NO.l_T_MAE_SUB_CODIGO_ATA, new SelectList(Model.o_T_GENM_COMPONENTE_FALLA_NO.l_T_MAE_SUB_CODIGO_ATA, "XID_SUB_CODIGO_ATA", "SUB_CODIGO"), new { @class = "form-control", @id = "ID_SUB_CODIGO_ATA_" })
+
+        </div>
+
+        <div class="form-horizontal">
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="col-md-12 alert alert-success">
+                        <div class="form-group">
+                            <label class="col-sm-8 control-label fuente" style="text-align:right;" for="FLG_NOTIFICA">La matrícula a consultar pertenece al parque aéreo de la DGAC</label>
+                            <div class="col-sm-4">
+                                @Html.CheckBoxFor(model => model.FLG_MATRICULA_DGAC, new { @class = "toggles" })
+                            </div>
+                        </div>
+                    </div>                    
+                </div>
+            </div>
+
+            @if (Model.FLG_MATRICULA_DGAC)
+            {
+                <div class="row" id="divMatriculaOn">
+                    <div class="form-group">
+                        <label class="col-xs-6 control-label fuente @asteriscos" for="N_MATRICULA">Nº Matrícula</label>
+                        <div class="col-xs-2">
+                            @Html.DropDownListFor(model => model.o_T_GENM_DATOS_BASICO_NO.XID_AERONAVE_PA, new SelectList(Model.o_T_GENM_DATOS_BASICO_NO.T_GENM_AERONAVE_PA, "XAERONAVE_PA", "MATRICULA"), "", new { @class = "form-control fuente", @id = "XID_AERONAVE_PA" })
+                            @*@Html.HiddenFor(model => model.o_T_GENM_DATOS_BASICO_NO.MATRICULA, new { @class = "form-control", @placeholder = "MATRICULA", @autocomplete = "off", @id = "MATRICULA", @disabled = "disabled" })*@
+                        </div>
+                    </div>
+                </div>
+                <div class="row" id="divMatriculaOff" style="display:none;">
+                    <div class="form-group">
+                        <label class="col-xs-6 control-label fuente @asteriscos" for="N_MATRICULA">Nº Matrícula</label>
+                        <div class="col-xs-2">
+                            <div class="input-group">
+                                @Html.TextBoxFor(model => model.o_T_GENM_DATOS_BASICO_NO.MATRICULA, new { @class = "form-control fuente", @style = "width:100%", @autocomplete = "off", @placeholder = "MATRICULA", @id = "MATRICULA" })
+                                <div class="input-group-btn">
+                                    <button class="btn btn-primary" type="button" id="btnSearchMatricula" title="BUSCAR LICENCIA"><span class="glyphicon glyphicon-search"></span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="row" id="divMatriculaOn" style="display:none;">
+                    <div class="form-group">
+                        <label class="col-xs-6 control-label fuente asterisco" for="N_MATRICULA">Nº Matrícula</label>
+                        <div class="col-xs-2">
+                            @Html.DropDownListFor(model => model.o_T_GENM_DATOS_BASICO_NO.XID_AERONAVE_PA, new SelectList(Model.o_T_GENM_DATOS_BASICO_NO.T_GENM_AERONAVE_PA, "XAERONAVE_PA", "MATRICULA"), "", new { @class = "form-control fuente", @id = "XID_AERONAVE_PA" })
+                            @*@Html.HiddenFor(model => model.o_T_GENM_DATOS_BASICO_NO.MATRICULA, new { @class = "form-control", @placeholder = "MATRICULA", @autocomplete = "off", @id = "MATRICULA", @disabled = "disabled" })*@
+                        </div>
+                    </div>
+                </div>
+                <div class="row" id="divMatriculaOff">
+                    <div class="form-group">
+                        <label class="col-xs-6 control-label fuente asterisco" for="N_MATRICULA">Nº Matrícula</label>
+                        <div class="col-xs-2">
+                            <div class="input-group">
+                                @Html.TextBoxFor(model => model.o_T_GENM_DATOS_BASICO_NO.MATRICULA, new { @class = "form-control fuente", @style = "width:100%", @autocomplete = "off", @placeholder = "MATRICULA", @id = "MATRICULA" })
+                                <div class="input-group-btn">
+                                    <button class="btn btn-primary" type="button" id="btnSearchMatricula" title="BUSCAR LICENCIA"><span class="glyphicon glyphicon-search"></span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }           
+            
+            
+        </div>
+
+        <div>
+            <div id="divErrorMatricula" class="alert alert-warning alert-dismissible fuente" style="display: none">
+                <strong>No se puede grabar</strong>
+                <ul id="ulListaErrorMatricula"></ul>
+            </div>
+        </div>
+
+        <br />
+        <div id="divIDS">
+
+            @if (!DataUtil.ObjectToStringTryParse(Model.XID_SUCESO_NO).Equals(string.Empty))
+            {
+                Html.RenderPartial("_DatosIDS", Model);
+            }
+
+
+        </div>
+
+    </div>
+</div>

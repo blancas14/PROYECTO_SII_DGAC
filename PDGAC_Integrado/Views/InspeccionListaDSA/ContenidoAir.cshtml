@@ -1,0 +1,180 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades
+@model T_GENM_INSPECCION_LISTA_DSA
+
+@helper CrearListaContenido(IEnumerable<T_GENM_CONTENIDO_LISTA_DSA> contenido, int contenedorId = 0)
+{
+    var listaContenido = contenido.Where(o => o.ID_CONTENIDO_ORIGEN == contenedorId).OrderBy(o => o.ORDEN).ToList();
+
+    if (listaContenido.Any())
+    {
+
+        foreach (var item in listaContenido)
+        {
+            if (item.FLG_TITULO)
+            {
+                <tr>
+                    <td colspan="4">@Html.Raw(item.REFERENCIA)</td>
+                </tr>
+            }
+
+            else
+            {
+                <tr class='recorrerfila fila_@item.NOMBRE_LISTA' id='filaContenido_@item.ID_CONTENIDO_LISTA_DSA' identificador='@item.ID_CONTENIDO_LISTA_DSA'>
+                    <td style="width:150px;">@Html.Raw(item.REFERENCIA)</td>
+                    @if (@Model.l_T_GEND_DET_CONTENEDOR_DSA.Where(p => p.ID_CONTENIDO_LISTA_DSA == item.ID_CONTENIDO_LISTA_DSA).Count() > 0)
+                    {
+                        <td class="clscontenedor">
+                            @Html.Raw(item.DESCRIPCION)
+
+                            @foreach (var itemContenido in Model.l_T_GEND_DET_CONTENEDOR_DSA.Where(p => p.ID_CONTENIDO_LISTA_DSA == item.ID_CONTENIDO_LISTA_DSA).ToList())
+                            {
+                                if (itemContenido.ID_DET_CONTENEDOR_DSA == itemContenido.ID_DETALLE_CONTENEDOR_DSA)
+                                {
+                                    <input type="checkbox" class="chkContenido_@item.ID_CONTENIDO_LISTA_DSA" id="ID_DETALLE_CONTENIDO_@item.ID_CONTENIDO_LISTA_DSA" name="ID_DETALLE_CONTENIDO_@item.ID_CONTENIDO_LISTA_DSA" value="@itemContenido.ID_DET_CONTENEDOR_DSA" checked /> @Html.Raw(itemContenido.DESCRIPCION) <br />
+                                }
+                                else
+                                {
+                                    <input type="checkbox" class="chkContenido_@item.ID_CONTENIDO_LISTA_DSA" id="ID_DETALLE_CONTENIDO_@item.ID_CONTENIDO_LISTA_DSA" name="ID_DETALLE_CONTENIDO_@item.ID_CONTENIDO_LISTA_DSA" value="@itemContenido.ID_DET_CONTENEDOR_DSA" /> @Html.Raw(itemContenido.DESCRIPCION) <br />
+                                }
+
+                            }
+                        </td>
+                    }
+                    else
+                    {
+                        <td>
+                            @Html.Raw(item.DESCRIPCION)
+                        </td>
+                    }
+                    <td style="display:none;">
+                        @Html.Hidden("XID_CONTENIDO_LISTA_DSA_" + item.ID_CONTENIDO_LISTA_DSA, item.XID_CONTENIDO_LISTA_DSA, new { @id = "XID_CONTENIDO_LISTA_DSA_" + item.ID_CONTENIDO_LISTA_DSA })
+                        @Html.Hidden("XID_ITEM_INSP_LISTA_DSA_" + item.ID_CONTENIDO_LISTA_DSA, item.XID_ITEM_INSP_LISTA_DSA, new { @id = "XID_ITEM_INSP_LISTA_DSA_" + item.ID_CONTENIDO_LISTA_DSA })
+                    </td>
+                    <td style="width:350px;">
+                        @*Html.DropDownList(" cmblistaresutado_" + item.id_contenido_lista_dsa, new selectlist(viewbag.listaresultadodsa, "ID_RESULTADO_LISTA_DSA" , "DESCRIPCION" ), "[SELECCIONE]" , new { @class="form-control" , @id="cmbListaResutado_" + item.id_contenido_lista_dsa, @identificador=item.ID_CONTENIDO_LISTA_DSA })*@
+                        <select name='cmbListaResutado_@item.ID_CONTENIDO_LISTA_DSA' id='cmbListaResutado_@item.ID_CONTENIDO_LISTA_DSA' identificador='@item.ID_CONTENIDO_LISTA_DSA' class='form-control'>
+                            <option value="">[SELECCIONE]</option>
+                            @foreach (var itemResultado in @Model.l_MAE_RESULTADO_LISTA_DSA)
+                            {
+                                if (itemResultado.ID_RESULTADO_LISTA_DSA == item.ID_RESULTADO_LISTA_DSA)
+                                {
+                                    <option value="@itemResultado.ID_RESULTADO_LISTA_DSA" selected="selected">@itemResultado.DESCRIPCION</option>
+                                }
+                                else
+                                {
+                                    <option value="@itemResultado.ID_RESULTADO_LISTA_DSA">@itemResultado.DESCRIPCION</option>
+                                }
+
+                            }
+                        </select>
+                    </td>
+                    <td style="width:350px;">
+                        <textarea name='OBSERVACION_@item.ID_CONTENIDO_LISTA_DSA' id='OBSERVACION_@item.ID_CONTENIDO_LISTA_DSA' identificador='@item.ID_CONTENIDO_LISTA_DSA' class='form-control' placeholder='OBSERVACION' style='text-transform: none;' rows='5' maxlength='3800'>@item.OBSERVACION</textarea>
+                    </td>
+
+                </tr>
+            }
+
+            @CrearListaContenido(contenido, item.ID_CONTENIDO_LISTA_DSA)
+        }
+
+    }
+}
+
+@{
+    var lista = @Model.o_T_GENM_LISTA_VERIFICACION_DSA.DESCRIPCION;
+}
+
+@if (@Model.o_T_GENM_LISTA_VERIFICACION_DSA.FLG_CREADO)
+{
+    Html.RenderPartial(lista, Model);
+}
+else
+{
+    Html.RenderPartial("ListaDefault", Model);
+}
+
+<div class="panel-group" id="accordion">
+    @{
+        var count = 0;
+    }
+    @foreach (var lista_asociada in Model.l_T_GEND_LISTA_ASOCIADA_DSA)
+    {
+        count = count + 1;
+        <div class="panel panel-default">
+
+            <div class="panel-heading">
+                <a data-toggle="collapse" data-parent="#accordion" href='#@lista_asociada.DESCRIPCION'>
+                    <span class="glyphicon glyphicon-file"></span> <strong>  @lista_asociada.DESCRIPCION &nbsp; </strong>
+                </a>
+            </div>
+
+            @if (count == 1)
+            {
+                @Html.Raw("<div style='height: auto;' id='" + lista_asociada.DESCRIPCION + "' class='panel-collapse collapse in listapanel'>")
+            }
+            else
+            {
+                @Html.Raw("<div style='height: auto;' id='" + lista_asociada.DESCRIPCION + "' class='panel-collapse collapse listapanel'>")
+            }
+
+
+            <div class="panel-body">
+                <div class="row">
+                    <div class="col-sm-12 col-md-12">
+                        <div class="table-responsive">
+                            <table class="table table-striped table-bordered table-hover table-condensed" id="tblContenido">
+                                <tbody>
+                                    @CrearListaContenido(Model.l_T_GENM_CONTENIDO_LISTA_DSA.Where(o => o.ID_LISTA_VERIFICACION_DSA == lista_asociada.ID_LISTA_ASOCIADA_DSA).ToList())
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            @Html.Raw("</div>")
+
+        </div>
+
+    }
+
+</div>
+
+<div class="form-horizontal">
+
+    <div class="row">
+        <div class="col-sm-12 col-md-12">
+            <div class="form-group">
+                <div class="col-sm-12 col-md-12">
+                    @Html.TextAreaFor(model => model.OBSERVACION_INSPECCION, new { @class = "form-control", @placeholder = "Describa una observación en caso sea necesario", @maxlength = "3985", @rows = "6", @style = "text-transform: none;" })
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-sm-12 col-md-12">
+            <div class="form-group">
+                @Html.LabelFor(model => model.FLG_SATISFACTORIA, new { @class = "control-label col-sm-6 col-md-6" })
+                <div class="col-sm-6 col-md-6">
+                    @Html.CheckBoxFor(model => model.FLG_SATISFACTORIA)
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+
+<div class="row">
+    <div class="col-sm-12 col-md-12">
+        <div id="divErrorContenido" class="alert alert-warning alert-dismissible" style="display: none">
+            <strong>No se puede grabar</strong>
+            <ul id="ulListaErrorContenido"></ul>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,157 @@
+﻿@using Entidades;
+@model Entidades.T_GENM_PV_SOLICITUD_PERMISO
+
+@{
+    ViewBag.Title = "Trazabilidad de la solicitud";
+}
+
+<style>
+    .btn-secundary {
+        background: #dcdcdc;
+        border-color: #8e8e8e;
+        color: #333;
+    }
+</style>
+
+<link href="~/Content/EstiloParqueAereo.css" rel="stylesheet" />
+<script src="~/Content/Scripts/Base/TramitePVI/js_TrazabilidadPVSobrevuelo.js"></script>
+
+@Html.HiddenFor(model => model.XID_PV_SOLICITUD_PERMISO, new { @disabled = "disabled" })
+@Html.HiddenFor(model => model.XCONT_SOLICITUD_PERMISO, new { @disabled = "disabled" })
+@Html.HiddenFor(model => model.O_GEND_PV_FILE_EMISION_PERMISO.NOMBRE_FILE, new { id = "DESC_FILE", @disabled = "disabled" })
+
+<div class="row" style="padding-top:0px;">
+    <div class="contornoPA">
+        <div class="panel panel-primary">
+            <div class="panel-heading">
+                <i class="fa fa-tasks fa"></i>
+                Trazabilidad de la solicitud
+            </div>
+            <div class="panel-body">
+                <div class="row">
+                    <div class="col-md-12">
+                        <button title="REGRESAR A MI BANDEJA" type="button" class="btn" id="btnReturn"><i class="fa fa-hand-o-left"></i>&nbsp;<b>REGRESAR</b></button>
+                    </div>
+                    <div class="col-md-12">
+                        <hr />
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-9">
+                        <fieldset class="dhhBorder">
+                            <legend class="dhhBorder"><strong>Datos Principales</strong></legend>
+                            <div class="row form-horizontal">
+                                <div class="col-md-12">
+                                    @Html.LabelFor(model => model.EXPEDIENTE_TUPA, new { @class = "control-label col-md-4" })
+                                    <div class="col-md-8">
+                                        <p class="form-control-static">@Html.DisplayFor(model => model.EXPEDIENTE_TUPA)</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    @Html.LabelFor(model => model.FECHA_SOLICITUD, new { @class = "control-label col-md-4" })
+                                    <div class="col-md-8">
+                                        <p class="form-control-static">@Html.DisplayFor(model => model.FECHA_SOLICITUD)</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    @Html.LabelFor(model => model.O_GEND_PV_DATOS_SOLICITANTE.NOMBRE_RAZON_SOCIAL, new { @class = "control-label col-md-4" })
+                                    <div class="col-md-8">
+                                        <p class="form-control-static">@Html.DisplayFor(model => model.O_GEND_PV_DATOS_SOLICITANTE.NOMBRE_RAZON_SOCIAL) </p>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    @Html.LabelFor(model => model.TIPO_AMBITO, new { @class = "control-label col-md-4" })
+                                    <div class="col-md-8">
+                                        <p class="form-control-static">@Html.DisplayFor(model => model.TIPO_AMBITO)</p>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    @Html.LabelFor(model => model.TIPO_AUTORIZACION, new { @class = "control-label col-md-4" })
+                                    <div class="col-md-8">
+                                        <p class="form-control-static">@Html.DisplayFor(model => model.TIPO_AUTORIZACION) </p>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    @Html.LabelFor(model => model.MOT_VUE_X_PER_AMB, new { @class = "control-label col-md-4" })
+                                    <div class="col-md-8">
+                                        <p class="form-control-static">@Html.DisplayFor(model => model.MOT_VUE_X_PER_AMB)</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                    @if (ViewBag.FLG_CONPROMETIDO || ViewBag.FLG_EMITIDO)
+                    {
+                        <div class="col-md-3">
+                            <fieldset class="dhhBorder">
+                                <legend class="dhhBorder">Importante</legend>
+                                <div class="col-md-12 col-sm-8">
+                                    @if (Model.FLG_ARCHIVADO_DGAC == false)
+                                    {
+                                        <div class="alert alert-info">
+                                            La solicitud de permiso de vuelo ya se encuentra comprometida.
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <div class="alert alert-info">
+                                            La solicitud de permiso de vuelo se encuentra archivada.
+                                        </div>
+                                    }
+
+                                </div>
+                                @if (ViewBag.FLG_APROBADO)
+                                {
+                                    <div class="col-md-12 col-sm-4" align="center">
+                                        <a href="#" role="button" id="btnAprobar" class="btn btn-primary btn-sm modalMTC" data-url="@Url.Action("EmitirPVO", "TramitePVI", new { XID_SOL_PERMIS_INTERNACI_PV = @Model.XID_SOL_PERMIS_INTERNACI_PV })"><span class="fa fa-paper-plane"></span>&nbsp; &nbsp;EMITIR PV</a>
+                                    </div>
+                                }
+                                @if ((ViewBag.FLG_EMITIDO || ViewBag.FLG_DESAPROBADO) && Model.FLG_ARCHIVADO_DGAC == false)
+                                {
+                                    <div class="col-md-12 col-sm-4" align="center">
+                                        <a href="#" role="button" id="btnAprobar" class="btn btn-primary btn-sm modalMTC" data-url="@Url.Action("ArchivarPVI", "TramitePVI", new { XID_SOL_PERMIS_INTERNACI_PV = @Model.XID_SOL_PERMIS_INTERNACI_PV })"><span class="fa fa-archive"></span>&nbsp; &nbsp;ARCHIVAR PV</a>
+                                    </div>
+                                }
+                            </fieldset>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="col-md-3">
+                            <fieldset class="dhhBorder">
+                                <legend class="dhhBorder">Acciones</legend>
+                                <div class="col-md-12 col-sm-8">
+                                    <div class="alert alert-info">
+                                        Seleccione una de las siguiente acciones, para iniciar/continuar con la atención de la presente solicitud:
+                                    </div>
+                                </div>
+                                <div class="col-md-12 col-sm-4" align="center">
+
+                                    <div class="dropdown">
+                                        <button title="ACCIONES DISPONIBLES" class="btn btn-default dropdown-toggle" type="button" id="dropdownMenu1" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true">
+                                            <span class="fa fa-list"></span>&nbsp;<span class="">ACCIONES</span>
+                                            <span class="caret"></span>
+                                        </button>
+                                        <ul class="dropdown-menu dropdown-menu-right" aria-labelledby="dropdownMenu1">
+                                            <li><a href="#" id="btnAprobar" class="modalMTC" data-url="@Url.Action("AprobarPVI", "TramitePVI", new { Index = @Model.XID_PV_SOLICITUD_PERMISO })"><span class="text-success fa fa-check fa-2x"></span>&nbsp; &nbsp;APROBAR</a></li>
+                                            <li><a href="#" id="btnDesaprobar" class="modalMTC" data-url="@Url.Action("DesaprobarPVI", "TramitePVI", new { Index = @Model.XID_PV_SOLICITUD_PERMISO })"><span class="text-danger fa fa-remove fa-2x"></span>&nbsp;&nbsp;DESAPROBAR</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </div>
+                    }
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <fieldset class="dhhBorder">
+                            <legend class="dhhBorder"><strong>Historial de acciones</strong></legend>
+                            <p></p>
+                            <div id="divAcciones"></div>
+                        </fieldset>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

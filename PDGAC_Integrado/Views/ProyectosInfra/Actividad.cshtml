@@ -1,0 +1,664 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades
+@model T_GENM_ACTIVIDAD_PI
+<style>
+    .k-dropdown {
+        width: 100%;
+    }
+
+    .k-combobox {
+        width: 100%;
+    }
+
+    @@media (min-width: 1002px) {
+        .modal-md {
+            width: 750px;
+        }
+    }
+</style>
+
+@using (Html.BeginForm("saveActividad"))
+{
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header modal-header-primary" style="cursor: pointer;">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                <h4 class="modal-title">
+                    @(Model.ID_ACTIVIDAD_PI == 0 ? "Nueva Actividad" : "Editar Actividad")
+                </h4>
+            </div>
+
+            <div class="modal-body">
+                @Html.HiddenFor(model => model.ID_CONSOLIDADO_PI)
+                @Html.HiddenFor(model => model.ID_ACTIVIDAD_PI)
+                @Html.HiddenFor(model => model.P_ID_ACTIVIDAD_PI)
+                @Html.HiddenFor(model => model.NIVEL)
+                @Html.HiddenFor(model => model.VERSION)
+                @Html.HiddenFor(model => model.PROGRESO_INI)
+                @Html.HiddenFor(model => model.ID_ARCHIVO_PI)
+                <ul class="nav nav-tabs">
+                    <li role="presentation" class="active"><a href="#datosGenerales" data-toggle="tab" id="tabDatosGenerales">Datos Generales</a></li>
+                    @if (Model.ID_ACTIVIDAD_PI != 0)
+                    {
+                        <li role="presentation"><a href="#divProgreso" data-toggle="tab" id="tabProgreso">Progreso (%)</a></li>
+                    }
+                </ul>
+                <div class="tab-content">
+                    <div role="tabpanel" class="tab-pane active" id="datosGenerales">
+                        <div class="form-horizontal" style="margin-top:20px;">
+                            <div class="row col-md-12">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.NOMBRE, new { @class = "control-label col-md-4" })
+                                    <div class="col-md-8">
+                                        @Html.TextAreaFor(model => model.NOMBRE, new { @class = "form-control", placeholder = "Nombre", @style = "width:100%; text-transform: none;" })
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.FECHA_INICIO, new { @class = "control-label col-md-4" })
+                                    <div class="col-md-8">
+                                        @Html.TextBoxFor(model => model.FECHA_INICIO, new { @class = "form-control", @style = "width:100%; text-transform: none;" })
+                                        <div class="checkbox">
+                                            <label>
+                                                @Html.CheckBoxFor(model => model.FLG_FEC_INI_HITO) Es un hito
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.FECHA_FINAL, new { @class = "control-label col-md-4" })
+                                    <div class="col-md-8">
+                                        @Html.TextBoxFor(model => model.FECHA_FINAL, new { @class = "form-control", @style = "width:100%; text-transform: none;" })
+                                        <div class="checkbox">
+                                            <label>
+                                                @Html.CheckBoxFor(model => model.FLG_FEC_FIN_HITO) Es un hito
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.DEPENDE, new { @class = "control-label col-md-4" })
+                                    <div class="col-md-8">
+                                        @Html.DropDownListFor(model => model.DEPENDE, new SelectList(ViewBag.Actividades, "ID_ACTIVIDAD_PI", "NOMBRE"), "", new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div role="tabpanel" class="tab-pane" id="divProgreso">
+                        <div class="form-horizontal" style="margin-top:20px;">
+                            <div class="row col-md-12">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.PROGRESO, new { @class = "control-label col-md-3" })
+                                    <div class="col-md-9">
+                                        @Html.TextBoxFor(model => model.PROGRESO, new { @class = "form-control" })
+                                    </div>
+                                </div>
+                                <br />
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.ARCHIVO, new { @class = "control-label col-md-3" })
+                                    <div class="col-md-6">
+                                        @Html.TextBoxFor(model => model.ARCHIVO, new { type = "file", @class = "input-file", style = "padding-top: 6px;" })
+                                        <p class="form-control-static hidden" id="txtArchivo"></p>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <button type="submit" id="btnGuardar" class="btn btn-success btn-md">Agregar</button>
+                                        <button type="button" id="btnCancelar" class="btn btn-default btn-md hidden" title="Cancelar"><i class="fa fa-close"></i></button>
+                                    </div>
+                                </div>
+                                <br />
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div id="gridArchivoPI"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row form-horizontal">
+                    <div class="col-md-12" style="margin-top: 20px;">
+                        <div id="divErrorActividad" class="alert alert-warning alert-dismissible" style="display: none">
+                            <strong>No se puede grabar</strong>
+                            <ul id="ulListaErrorActividad"></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="btn-group">
+                    <button type="submit" class="btn btn-primary">Aceptar</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<script>
+    $(function (e) {
+        cargarArchivos();
+
+        function startChange() {
+            var startDate = start.value(),
+            endDate = end.value();
+
+            if (startDate) {
+                startDate = new Date(startDate);
+                startDate.setDate(startDate.getDate());
+                end.min(startDate);
+            } else if (endDate) {
+                start.max(new Date(endDate));
+            } else {
+                endDate = new Date();
+                start.max(endDate);
+                end.min(endDate);
+            }
+        }
+
+        function endChange() {
+            var endDate = end.value(),
+            startDate = start.value();
+
+            if (endDate) {
+                endDate = new Date(endDate);
+                endDate.setDate(endDate.getDate());
+                start.max(endDate);
+            } else if (startDate) {
+                end.min(new Date(startDate));
+            } else {
+                endDate = new Date();
+                start.max(endDate);
+                end.min(endDate);
+            }
+        }
+
+        var start = $("#FECHA_INICIO").kendoDatePicker({
+            change: startChange
+        }).data("kendoDatePicker");
+
+        var end = $("#FECHA_FINAL").kendoDatePicker({
+            change: endChange
+        }).data("kendoDatePicker");
+
+        $("#PROGRESO").kendoSlider({
+            increaseButtonTitle: "Right",
+            decreaseButtonTitle: "Left",
+            min: 0,
+            max: 100,
+            smallStep: 10,
+            largeStep: 20,
+            showButtons: true
+        });
+
+        $("#DEPENDE").kendoComboBox({
+            placeholder: "[SELECCIONE]",
+            dataTextField: "text",
+            dataValueField: "value",
+            filter: "contains",
+            change: function () {
+                var cmb = this;
+                if (cmb.selectedIndex < 0) {
+                    cmb.value('');
+                }
+            },
+        });
+
+        $("#tabDatosGenerales").click(function () {
+            $(".modal-footer").removeClass('hidden');
+            $('.modal-dialog').removeClass('modal-md');
+        });
+
+        $("#tabProgreso").click(function () {
+            $(".modal-footer").addClass('hidden');
+            $('.modal-dialog').addClass('modal-md');
+        });
+
+        $("#saveActividad").submit(function (e) {
+            e.preventDefault();
+            if (validDatos()) {
+                var oGenmActividadPI = {
+                    ID_ACTIVIDAD_PI: $("#ID_ACTIVIDAD_PI").val(),
+                    ID_CONSOLIDADO_PI: $("#ID_CONSOLIDADO_PI").val(),
+                    P_ID_ACTIVIDAD_PI: $("#P_ID_ACTIVIDAD_PI").val(),
+                    NIVEL: $("#NIVEL").val(),
+                    NOMBRE: $("#NOMBRE").val(),
+                    PROGRESO: $("#PROGRESO").val() || 0,
+                    FECHA_INICIO: $("#FECHA_INICIO").val(),
+                    FECHA_FINAL: $("#FECHA_FINAL").val(),
+                    DEPENDE: $("#DEPENDE").val() || 0,
+                    VERSION: $("#VERSION").val(),
+                    FLG_FEC_INI_HITO: $('#FLG_FEC_INI_HITO').is(':checked') == true ? true : false,
+                    FLG_FEC_FIN_HITO: $('#FLG_FEC_FIN_HITO').is(':checked') == true ? true : false
+                }
+                $.ajax({
+                    datatype: 'json',
+                    contentType: "application/json",
+                    url: '@Url.Action("SaveActividadPI")',
+                    type: 'POST',
+                    data: JSON.stringify({ oGenmActividadPI: oGenmActividadPI }),
+                    beforeSend: function () {
+                        bloquoteObject();
+                    },
+                    success: function (data) {
+                        console.log(data);
+                        if (!data.rpta) {
+                            errorAddModelo("divErrorActividad", "ulListaErrorActividad", data.errores);
+                        } else {
+
+                            $("#contenedor").modal('hide');
+                            var gantt = $("#gantt").data("kendoGantt");
+                            gantt.dataSource.read();
+                        }
+
+                        desbloqObject();
+
+                    }
+                }).fail(function (jqxhr, textStatus, error) {
+                    var err = textStatus + ', ' + error;
+                    console.log("Request Failed: " + err);
+                    desbloqObject();
+                });
+            }
+        });
+
+        function validDatos() {
+            $(".valError").removeClass("valError");
+            var objData = [];
+            var flg = true;
+
+            if ($("#NOMBRE").val().trim() == "") {
+                flg = false;
+                objData.push({ "NOMBRE": [{ ErrorMessage: "Debe ingresar la actividad" }] })
+            }
+            if ($("#FECHA_INICIO").data("kendoDatePicker").value() == null) {
+                flg = false;
+                $("#FECHA_INICIO").parents("span").addClass("valError");
+                objData.push({ "FECHA_INICIO": [{ ErrorMessage: "Debe ingresar una fecha de inicio valida" }] })
+            }
+            if ($("#FECHA_FINAL").data("kendoDatePicker").value() == null) {
+                flg = false;
+                $("#FECHA_FINAL").parents("span").addClass("valError");
+                objData.push({ "FECHA_FINAL": [{ ErrorMessage: "Debe ingresar una fecha de fin valida" }] })
+            }
+            if (($("#PROGRESO").val() || 0) != ($("#PROGRESO_INI").val() || 0)) {
+                flg = false;
+                objData.push({ "PROGRESO": [{ ErrorMessage: "Debe ingresar una evidencia para el progreso" }] })
+            }
+            if (flg) {
+                $("#divErrorActividad").hide();
+            }
+            else {
+                $("#divErrorActividad").html('<strong>No se puede grabar</strong><ul id="ulListaErrorActividad"></ul>');
+                errorAddJS("divErrorActividad", "ulListaErrorActividad", objData);
+            }
+
+            return flg;
+        }
+
+        /* ARCHIVOS ACTIVIDAD */
+
+        $('#btnCancelar').click(function () {
+            $("#ID_ARCHIVO_PI").val('0');
+            $("#ARCHIVO").val('');
+            $('#btnGuardar').html("Agregar");
+            $('#btnCancelar').addClass("hidden");
+            $('#txtArchivo').addClass("hidden");
+        });
+
+        $("#btnGuardar").click(function (e) {
+            e.preventDefault();
+            var formElement = document.getElementById("saveActividad");
+            if (validFileDatos()) {
+                $.ajax({
+                    url: '@Url.Action("SaveArchivoPI")',
+                    type: 'POST',
+                    data: new FormData(formElement),
+                    cache: false,
+                    contentType: false,
+                    processData: false,
+                    beforeSend: function () {
+                        bloquoteObject();
+                    },
+                    success: function (data) {
+                        console.log(data);
+                        if (!data.rpta) {
+                            errorAddModelo("divErrorActividad", "ulListaErrorActividad", data.errores);
+                        } else {
+                            $("#ARCHIVO").val('');
+                            $("#ID_ARCHIVO_PI").val('0');
+                            $('#btnGuardar').html("Agregar");
+                            $('#btnCancelar').addClass("hidden");
+                            $('#txtArchivo').addClass("hidden");
+                            $("#gridArchivoPI").data('kendoGrid').dataSource.read();
+                            $("#gridArchivoPI").data('kendoGrid').refresh();
+                            $("#PROGRESO_INI").val($("#PROGRESO").val() || 0);
+                        }
+
+                        desbloqObject();
+
+                    }
+                }).fail(function (jqxhr, textStatus, error) {
+                    var err = textStatus + ', ' + error;
+                    console.log("Request Failed: " + err);
+                    desbloqObject();
+                });
+
+            }
+        });
+
+        function validFileDatos() {
+            $(".valError").removeClass("valError");
+            var objData = [];
+            var flg = true;
+
+            if ($("#ARCHIVO").val() == "") {
+                flg = false;
+                objData.push({ "ARCHIVO": [{ ErrorMessage: "Debe seleccionar un archivo" }] })
+            }
+
+            if (flg) {
+                $("#divErrorActividad").hide();
+            }
+            else {
+                $("#divErrorActividad").html('<strong>No se puede grabar</strong><ul id="ulListaErrorActividad"></ul>');
+                errorAddJS("divErrorActividad", "ulListaErrorActividad", objData);
+            }
+
+            return flg;
+        }
+
+        function cargarArchivos() {
+            $("#gridArchivoPI").html('');
+            var dataSource = new kendo.data.DataSource({
+                transport: {
+                    read: {
+                        type: "POST",
+                        url: "@Url.Action("ListarActividadArchivos")",
+                        contentType: "application/json",
+                        dataType: 'json'
+                    },
+                    parameterMap: function (options, operation) {
+                        return JSON.stringify({
+                            ID_ACTIVIDAD_PI: $('#ID_ACTIVIDAD_PI').val(),
+                            page: options.page,
+                            pageSize: options.pageSize
+                        });
+                    }
+                },
+                schema: {
+                    data: "data",
+                    total: "total",
+                    type: 'json',
+                    model: {
+                        fields: {
+                            ID_ARCHIVO_PI: { type: "string" },
+                            NOMBRE: { type: "string" },
+                            DESCRIPCION: { type: "string" },
+                            VERSION: { type: "number" },
+                            PROGRESO: { type: "number" }
+                        }
+                    }
+                },
+                pageSize: 5,
+                serverPaging: true,
+                serverFiltering: true,
+                serverSorting: true
+            });
+
+            var grid = $("#gridArchivoPI").kendoGrid({
+                selectable: true,
+                dataSource: dataSource,
+                scrollable: true,
+                pageable: true,
+                detailTemplate: '<div id="versiones"></div>',
+                detailInit: detailInit,
+                columns: [
+                    {
+                        field: "ID_ARCHIVO_PI",
+                        title: "ID_ARCHIVO_PI",
+                        hidden: true
+                    }, {
+                        field: "NOMBRE",
+                        title: "NOMBRE",
+                        hidden: true
+                    }, {
+                        field: "PROGRESO",
+                        title: "<div align=center>(%)</div>",
+                        width: 50
+                    }, {
+                        field: "DESCRIPCION",
+                        title: "DESCRIPCION",
+                        flex: 1
+                    }, {
+                        field: "VERSION",
+                        title: "<div align=center>VERSION</div>",
+                        template: "<div align=center><span class='badge'>#= VERSION #</span></div>",
+                        width: 100
+                    }, {
+                        title: "<div align=center>ACCIONES</div>",
+                        template: "<div align=center> " +
+                                  "<a class='btn btn-primary k-grid-CambiarArchivo' data-toggle='tooltip' data-placement='bottom' title='Remplazar Archivo'><span class='fa fa-legal'></span></a> " +
+                                  "<a class='btn btn-default k-grid-DescargarArchivo' data-toggle='tooltip' data-placement='bottom' title='Descargar Archivo'><span class='fa fa-cloud-download'></span></a> " +
+                                  "<a class='btn btn-danger k-grid-EliminarArchivo' data-toggle='tooltip' data-placement='bottom' title='Eliminar Archivo'><span class='fa fa-trash'></span></a> " +
+                                  "</div>",
+                        width: 160
+                    }]
+            }).data("kendoGrid");
+
+            $("#gridArchivoPI").on("click", ".k-grid-CambiarArchivo", function (e) {
+                e.preventDefault();
+                var grid = $("#gridArchivoPI").data("kendoGrid");
+                var dataItem = grid.dataItem($(e.currentTarget).closest("tr"));
+             
+                $("#ID_ARCHIVO_PI").val(dataItem.ID_ARCHIVO_PI);
+                $('#btnGuardar').html("Remplazar");
+                $('#btnCancelar').removeClass("hidden");
+                $('#txtArchivo').removeClass("hidden");
+                $('#txtArchivo').html(dataItem.DESCRIPCION);
+
+                grid.select($(e.currentTarget).closest("tr"));
+            });
+
+            $("#gridArchivoPI").on("click", ".k-grid-DescargarArchivo", function (e) {
+                e.preventDefault();
+                var grid = $("#gridArchivoPI").data("kendoGrid");
+                var dataItem = grid.dataItem($(e.currentTarget).closest("tr"));
+
+                var oGenmArchivoPI = {
+                    NOMBRE: dataItem.NOMBRE,
+                    DESCRIPCION: dataItem.DESCRIPCION
+                }
+
+                var url = "@Url.Action("ObtenerArchivoFisico")?NOMBRE=" + oGenmArchivoPI.NOMBRE + "&DESCRIPCION=" + oGenmArchivoPI.DESCRIPCION;
+                window.open(url, 'Download');
+            });
+
+            $("#gridArchivoPI").on("click", ".k-grid-EliminarArchivo", function (e) {
+                e.preventDefault();
+                var grid = $("#gridArchivoPI").data("kendoGrid");
+                var dataItem = grid.dataItem($(e.currentTarget).closest("tr"));
+
+                var oGenmArchivoPI = {
+                    ID_ARCHIVO_PI: dataItem.ID_ARCHIVO_PI,
+                    DESCRIPCION: dataItem.DESCRIPCION
+                }
+
+                bootbox.confirm("¿Esta seguro que desea eliminar el archivo: " + dataItem.DESCRIPCION + "?", function (res) {
+                    if (res) {
+
+                        $.ajax({
+                            datatype: 'json',
+                            contentType: "application/json",
+                            url: '@Url.Action("EliminarArchivoPI")',
+                            type: 'POST',
+                            data: JSON.stringify({ oGenmArchivoPI: oGenmArchivoPI }),
+                            beforeSend: function () {
+                                bloquoteObject();
+                            },
+                            success: function (data) {
+                                console.log(data);
+                                if (!data.rpta) {
+                                    errorAddModelo("divErrorActividad", "ulListaErrorActividad", data.errores);
+                                } else {
+                                    $("#ARCHIVO").val('');
+                                    $("#gridArchivoPI").data('kendoGrid').dataSource.page(1);
+                                    $("#gridArchivoPI").data('kendoGrid').refresh();
+                                }
+
+                                desbloqObject();
+
+                            }
+                        }).fail(function (jqxhr, textStatus, error) {
+                            var err = textStatus + ', ' + error;
+                            console.log("Request Failed: " + err);
+                            desbloqObject();
+                        });
+                    }
+                });
+            });
+        }
+
+        function detailInit(e) {
+            var detailRow = e.detailRow;
+
+            var dataSourceVersionesArchivo = new kendo.data.DataSource({
+                transport: {
+                    read: {
+                        type: "POST",
+                        url: "@Url.Action("ListarVersionesArchivo")",
+                        contentType: "application/json",
+                        dataType: 'json'
+                    },
+                    parameterMap: function (options, operation) {
+                        return JSON.stringify({
+                            ID_ARCHIVO_PI: e.data.ID_ARCHIVO_PI,
+                            page: options.page,
+                            pageSize: options.pageSize
+                        });
+                    }
+                },
+                schema: {
+                    data: "data",
+                    total: "total",
+                    type: 'json',
+                    model: {
+                        fields: {
+                            ID_ARCHIVO_PI: { type: "string" },
+                            NOMBRE: { type: "string" },
+                            DESCRIPCION: { type: "string" },
+                            VERSION: { type: "number" },
+                            FEC_ACT: { type: "date" },
+                            PROGRESO: { type: "number" }
+                        }
+                    }
+                },
+                pageSize: 5,
+                serverPaging: true,
+                serverFiltering: true,
+                serverSorting: true
+            });
+
+            detailRow.find("#versiones").kendoGrid({
+
+                dataSource: dataSourceVersionesArchivo,
+                scrollable: true,
+                pageable: true,
+                columns: [
+                    {
+                        field: "ID_ARCHIVO_PI",
+                        title: "ID_ARCHIVO_PI",
+                        hidden: true
+                    }, {
+                        field: "NOMBRE",
+                        title: "NOMBRE",
+                        hidden: true
+                    }, {
+                        field: "PROGRESO",
+                        title: "<div align=center>(%)</div>",
+                        width: 50
+                    }, {
+                        field: "DESCRIPCION",
+                        title: "DESCRIPCION",
+                        flex: 1
+                    }, {
+                        field: "FEC_ACT",
+                        title: "FECHA",
+                        format: "{0:dd/MM/yyyy}",
+                        width: 100
+                    }, {
+                        field: "VERSION",
+                        title: "<div align=center>VERSION</div>",
+                        template: "<div align=center><span class='badge'>#= VERSION #</span></div>",
+                        width: 100
+                    }, {
+                        title: "<div align=center>ACCIONES</div>",
+                        template: "<div align=center> " +
+                                  "<a class='btn btn-default k-grid-DescargarVersionArchivo' data-toggle='tooltip' data-placement='bottom' title='Descargar Archivo'><span class='fa fa-cloud-download'></span></a> " +
+                                  "<a class='btn btn-danger k-grid-EliminarVersionArchivo' data-toggle='tooltip' data-placement='bottom' title='Eliminar Archivo'><span class='fa fa-trash'></span></a> " +
+                                  "</div>",
+                        width: 160
+                    }]
+            });
+
+
+            detailRow.find("#versiones").on("click", ".k-grid-DescargarVersionArchivo", function (e) {
+                e.preventDefault(); console.log("Nueva Eva hab");
+                var grid = detailRow.find("#versiones").data("kendoGrid");
+                var dataItem = grid.dataItem($(e.currentTarget).closest("tr"));
+
+                var oGenmArchivoPI = {
+                    NOMBRE: dataItem.NOMBRE,
+                    DESCRIPCION: dataItem.DESCRIPCION
+                }
+
+                var url = "@Url.Action("ObtenerArchivoFisico")?NOMBRE=" + oGenmArchivoPI.NOMBRE + "&DESCRIPCION=" + oGenmArchivoPI.DESCRIPCION;
+                window.open(url, 'Download');
+            });
+
+            detailRow.find("#versiones").on("click", ".k-grid-EliminarVersionArchivo", function (e) {
+                e.preventDefault();
+                var grid = detailRow.find("#versiones").data("kendoGrid");
+                var dataItem = grid.dataItem($(e.currentTarget).closest("tr"));
+
+                var oGenmArchivoPI = {
+                    ID_ARCHIVO_PI: dataItem.ID_ARCHIVO_PI,
+                    DESCRIPCION: dataItem.DESCRIPCION,
+                    VERSION: dataItem.VERSION
+                }
+
+                bootbox.confirm("¿Esta seguro que desea eliminar el archivo: " + dataItem.DESCRIPCION + " <span class='label label-default'>verion: " + dataItem.VERSION + "</span>?", function (res) {
+                    if (res) {
+
+                        $.ajax({
+                            datatype: 'json',
+                            contentType: "application/json",
+                            url: '@Url.Action("EliminarArchivoPI")',
+                            type: 'POST',
+                            data: JSON.stringify({ oGenmArchivoPI: oGenmArchivoPI }),
+                            beforeSend: function () {
+                                bloquoteObject();
+                            },
+                            success: function (data) {
+                                console.log(data);
+                                if (!data.rpta) {
+                                    errorAddModelo("divErrorActividad", "ulListaErrorActividad", data.errores);
+                                } else {
+                                    $("#ARCHIVO").val('');
+                                    $("#gridArchivoPI").data('kendoGrid').dataSource.page(1);
+                                    $("#gridArchivoPI").data('kendoGrid').refresh();
+                                }
+
+                                desbloqObject();
+
+                            }
+                        }).fail(function (jqxhr, textStatus, error) {
+                            var err = textStatus + ', ' + error;
+                            console.log("Request Failed: " + err);
+                            desbloqObject();
+                        });
+                    }
+                });
+            });
+        }
+    });
+
+</script>

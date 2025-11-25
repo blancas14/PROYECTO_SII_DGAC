@@ -1,0 +1,246 @@
+﻿@using UtilFactoria
+@using Entidades
+@model IEnumerable<Entidades.T_GENM_BANDEJA>
+@using System.Web.Mvc
+@{
+    ViewBag.Title = "Index";
+}
+
+<script src="~/Content/Scripts/Base/EnviarRegistro/js_Index.js"></script>
+
+<div class="col-lg-12">
+    <div class="panel panel-primary">
+        <div class="panel-heading">
+            <i class="fa fa-tasks fa"></i>
+            Enviar Información a la DGAC
+        </div>
+
+        <div class="panel-body">
+            
+                <div class="row form-horizontal">
+                    <div class="col-md-12">
+                        <fieldset class="dhhBorder">
+                            <legend class="dhhBorder"><strong>Criterios de Búsqueda</strong></legend>
+                            <div class="form-group">
+
+                                <div class="col-sm-3 col-md-3">
+                                    <input type="checkbox" id="chbPendiente" name="chbPendiente" value="0" checked="checked" >&nbsp;Pendientes de Enviar&nbsp;&nbsp;
+                                    <input type="checkbox" id="chbEnviados" name="chbEnviados" value="1">&nbsp;Enviados &nbsp;&nbsp;     
+                                    <input type="checkbox" id="chbDevueltos" name="chbDevueltos" value="2">&nbsp;Devueltos &nbsp;&nbsp; 
+                                                                   
+                                </div>
+                               
+                                @Html.Hidden("hdnFlag", "0")
+
+                              
+
+
+                                <button type="submit"
+                                        class="btn btn-default btn-sm"
+                                        name="btnBuscar" value="btnBuscar" id="btnbuscaregistro">
+                                    <span class="glyphicon glyphicon-search"></span>&nbsp;Buscar
+
+                                </button> &nbsp;&nbsp;
+
+                                <button id="btnEnviosMasivos" type="button" class="btn btn-primary btn-sm">Enviar</button>                               
+                            </div>
+
+
+
+
+                        </fieldset>
+
+
+                    </div>
+                </div>
+
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <div id="gridRegistroPA">
+
+                        </div>
+                    </div>
+                </div>
+                                
+                <br />
+            <div class="panel-body">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder"><strong>Leyenda</strong></legend>
+                    <div class="row" >
+
+                        <div class="col-sm-12 col-md-12">
+                            <div class="col-sm-4 col-md-4">
+                                <div class="form-group">
+                                    <div class="col-xs-2" style="background-color: lightseagreen; width: 40px; height: 30px"></div>
+                                    <label class="col-xs-10 control-label" style="font-size:17px">Enviado</label>
+                                </div>
+                            </div>
+                            <div class="col-sm-4 col-md-4">
+                                <div class="form-group">
+                                    <div class="col-xs-2" style="background-color: dodgerblue; width: 40px; height: 30px"></div>
+                                    <label class="col-xs-10 control-label" style="font-size:17px">Por Enviar</label>
+                                </div>
+                            </div>
+                            <div class="col-sm-4 col-md-4">
+                                <div class="form-group">
+                                    <div class="col-xs-2" style="background-color: crimson; width: 40px; height: 30px"></div>
+                                    <label class="col-xs-10 control-label" style="font-size:17px">Devueltos</label>
+                                </div>
+                            </div>
+
+
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+
+            
+        </div>
+
+    </div>
+</div>
+<!--
+<script>
+
+    var checkedIds = {};
+        
+    //on click of the checkbox:
+    function selectRow() {
+        var checked = this.checked,
+        row = $(this).closest("tr"),
+        grid = $("#gridRegistroPA").data("kendoGrid"),
+        dataItem = grid.dataItem(row);
+
+
+        if (checked) {
+            //-select the row
+            row.addClass("k-state-selected");
+            checkedIds[dataItem.id] = { "IDAEROPABAN": dataItem.XAERONAVE_PA_BANDEJA, "IDBANDEJA": dataItem.XBANDEJA, "IDAERONAVEPA": dataItem.XAERONAVE_PA };
+
+        } else {
+            //-remove selection
+            delete checkedIds[dataItem.id];
+            row.removeClass("k-state-selected");
+        }
+    }
+
+    $("#btnbuscaregistro").click(function () {
+
+        var hdnFlag = $('#hdnFlag').val();
+
+        if (hdnFlag == '7')
+        {
+            bootbox.alert("Seleccione al menos una opción para realizar la busqueda!!!");
+        }
+        
+        checkedIds = {};
+        $(".k-state-selected input[type=checkbox]").each(function () {
+            if (typeof this.checked != "undefined") {
+                if (this.checked) {
+                    this.checked = false;
+                }
+            }
+        });
+
+        $(".k-state-selected").removeClass("k-state-selected");
+        
+
+    });
+
+
+    $("#btnEnviosMasivos").bind("click", function () {
+
+        var grid = $("#gridRegistroPA").data("kendoGrid");
+        var selectedRows = $(".k-state-selected", "#gridRegistroPA");
+
+        var selectedItem = grid.dataItem(selectedRows[0]);
+        if (selectedItem != undefined) {
+            bootbox.confirm("¿Desea remitir la información consignada a la DGAC para su verificación ?", function (res) {
+                if (res) {
+                    var ListBandeja = [];
+                    $.each(checkedIds, function (index, item) {
+
+                        var T_GEND_AERONAVE_PA_BANDEJA = {
+                            ID_AERONAVE_PA_BANDEJA: 0,
+                            ID_AERONAVE_PA: 0,
+                            ID_BANDEJA: 0,
+                            ID_SITUACION_BANDEJA: 0,
+                            ID_USUARIO_ENVIO: null,
+                            ID_USUARIO_ORIGEN: null,
+                            PASOS: 0,
+                            FLG_RECEPCIONADO: null,
+                            FEC_RECEPCIONADO: null,
+                            FLG_ESTADO: null,
+                            ID_USUARIO_REG: null,
+                            FEC_REG: null,
+                            ID_USUARIO_ACT: null,
+                            FEC_ACT: null,
+                            XID_AERONAVE_PA_BANDEJA: item.IDAEROPABAN,
+                            XID_AERONAVE_PA: item.IDAERONAVEPA,
+                            XID_BANDEJA: item.IDBANDEJA,
+                            XID_SITUACION_BANDEJA: 0,
+                            XID_USUARIO_ENVIO: 0,
+                            XID_USUARIO_ORIGEN: 0
+                        }
+
+                        ListBandeja.push(T_GEND_AERONAVE_PA_BANDEJA);
+                    });
+                    console.log(ListBandeja);
+                    
+                    $.ajax({
+                        datatype: 'json',
+                        contentType: "application/json",
+                        url: '/EnviarRegistroPA/SaveRegistroPA',
+                        type: 'POST',
+                        data: JSON.stringify({ objBandeja: ListBandeja }),
+                        beforeSend: function () {
+                            bloquoteObject();
+                        },
+                        success: function (data) {
+
+                            console.log(data);
+                            if (!data.rpta) {
+                                errorAddModelo("divError", "ulListaError", data.errores);
+                            } else {
+                                window.location = "/EnviarRegistroPA/Index";
+                            }
+
+                            desbloqObject();
+
+                        }
+                    }).fail(function (jqxhr, textStatus, error) {
+                        var err = textStatus + ', ' + error;
+                        console.log("Request Failed: " + err);
+                        desbloqObject();
+                    });
+                    
+                }
+            });
+        }
+        else {
+            //alert("Seleccione al menos un registro!!!");
+            bootbox.alert("Seleccione un registro de la tabla");
+        }
+
+    });
+
+
+    
+
+    //on dataBound event restore previous selected rows:
+    /*function onDataBound(e) {
+        var view = this.dataSource.view();
+        for (var i = 0; i < view.length; i++) {
+            if (checkedIds[view[i].id]) {
+                this.tbody.find("tr[data-uid='" + view[i].uid + "']")
+                .addClass("k-state-selected")
+                .find(".checkbox")
+                .attr("checked", "checked");
+            }
+        }
+    }
+    */
+   
+</script>
+-->

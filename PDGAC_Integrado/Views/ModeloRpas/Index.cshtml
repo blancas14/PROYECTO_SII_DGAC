@@ -1,0 +1,86 @@
+﻿@model Entidades.T_MAE_MODELO_RPAS
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="~/Content/StyleDGAC.css" rel="stylesheet" />
+<script src="~/Content/Scripts/Base/ModeloRpas/js_Index.js" type="text/javascript"></script>
+
+<br />
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            <i class="fa fa-tasks fa"></i> <strong>Modelos</strong>
+        </h3>
+    </div>
+    <div class="panel-body">
+        <fieldset class="dhhBorder">
+            <legend class="dhhBorder fw-semibold">Criterios de Búsqueda</legend>
+            @using (Html.BeginForm("frmSearchModeloRpas"))
+            {
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="DESCRIPCION">Modelo</label>
+                            @Html.TextBoxFor(m => m.DESCRIPCION, new { @class = "form-control", placeholder = "MODELO", maxlength = "300" })
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="XID_MARCA_RPAS">Marca</label>
+                            @Html.DropDownListFor(m => m.XID_MARCA_RPAS, new SelectList(ViewBag.SelMarcaRpas, "XID_MARCA_RPAS", "DESCRIPCION"), "", new { @class = "form-control", placeholder = "MARCA" })
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="XID_PAIS">País</label>
+                            @Html.DropDownListFor(m => m.XID_PAIS, new SelectList(ViewBag.SelPais, "XPAIS", "DESCRIPCION"), "", new { @class = "form-control", placeholder = "PAÍS" })
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="XID_TIPO_MOTOR_RPAS">Tipo de motores</label>
+                            @Html.DropDownListFor(m => m.XID_TIPO_MOTOR_RPAS, new SelectList(ViewBag.SelTipoMotorRpas, "XID_TIPO_MOTOR_RPAS", "DESCRIPCION"), "", new { @class = "form-control", placeholder = "TIPO MOTOR" })
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label>Estado</label>
+                            <div>
+                                <label class="radio-inline">
+                                    @Html.RadioButtonFor(m => m.FLG_ESTADO, true, new { @checked = "checked", id = "FLG_ESTADO_ACTIVO" }) Activo
+                                </label>
+                                <label class="radio-inline">
+                                    @Html.RadioButtonFor(m => m.FLG_ESTADO, false, new { id = "FLG_ESTADO_INACTIVO" }) Inactivo
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <button type="submit" class="btn btn-primary" title="Buscar">
+                        <i class="fa fa-search"></i> Buscar
+                    </button>
+                    <button type="reset" class="btn btn-default" title="Reiniciar">
+                        <i class="fa fa-refresh"></i> Reiniciar
+                    </button>
+                </div>
+            }
+        </fieldset>
+
+        <div class="ui-toolbar">
+            <button data-url="@Url.Action("ModeloRpas")" type="button" class="btn btn-primary modalMTC">
+                <span class="fa fa-plus"></span> AGREGAR MODELO
+            </button>
+        </div>
+
+        <div id="gridModeloRpas"></div>
+    </div>
+</div>

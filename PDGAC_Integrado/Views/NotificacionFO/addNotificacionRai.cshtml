@@ -1,0 +1,139 @@
+﻿@using UtilFactoria;
+@using Entidades;
+@using Entidades.Helpers
+
+@model T_GENM_NOTIFICACION_RAI
+
+
+
+<script src="~/Content/Scripts/Base/NotificacionFO/js_AddNotificacionRai.js"></script>
+
+<style>
+    .correo-adjunto-container {
+        border: 1px solid #ccc;
+        padding: 10px;
+        margin-top: 10px;
+        background-color: #f9f9f9;
+    }
+
+    .eliminar-icono-rojo {
+        color: red;
+    }
+
+    .fw-semibold {
+        font-weight: 600;
+    }
+</style>
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header modal-header-primary" style="cursor: pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title"><i class="fa fa-pencil-square-o"></i>Enviar Mensaje</h4>
+        </div>
+        @*@Html.HiddenFor(model => model.XID_OBSERVACION_CIAA, new { @id = "XID_OBSERVACION_CIAA" })*@
+        @*Html.HiddenFor(model => model.FLG_PASO)*@
+        <div class="modal-body">
+            <div class="form-horizontal">
+
+                <div class="form-group">
+                    <label class="col-sm-3 control-label asterisco">Empresa</label>
+                    <div class="col-sm-9">
+                        @Html.DropDownListFor(model => model.ID_PERSONA_JURIDICA, new SelectList(Model.l_T_Genm_Persona_Juridica, "ID_PERSONA_JURIDICA", "RAZON_SOCIAL"), "", new { @class = "form-control" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="col-sm-3 control-label asterisco">Año</label>
+                    <div class="col-sm-9">
+                        @Html.DropDownListFor(model => model.ID_ANO, new SelectList(Enumerable.Empty<SelectListItem>(), "ID_ANO", "DESCRIPCION"), "", new { @class = "form-control" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="col-md-3 col-sm-3 control-label asterisco">Categoría ADREP</label>
+                    <div class="col-md-9 col-sm-9">
+                        @Html.ListBoxFor(model => model.l_ID_TAXONOMIA_SUCESO, new MultiSelectList(Enumerable.Empty<SelectListItem>(), "ID_TAXONOMIA_SUCESO", "NOMBRE_COMPLETO"), new { @class = "form-control" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="col-md-3 col-sm-3 control-label asterisco">Código</label>
+                    <div class="col-md-9 col-sm-9">
+                        @Html.ListBoxFor(model => model.ID_CODIGO_RAI_l, new MultiSelectList(Enumerable.Empty<SelectListItem>(), "ID_DATOS_RAI", "NOMBRE_ARCHIVO"), new { @class = "form-control" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="col-md-3 col-sm-3 control-label asterisco">Correo</label>
+                    <div class="col-md-4 col-sm-4">
+                        @Html.DropDownListFor(model => model.CORREO_1, new MultiSelectList(Enumerable.Empty<SelectListItem>()), new { @class = "form-control" })
+                    </div>
+                    <div class="col-md-5 col-sm-5">
+                        @Html.ListBoxFor(model => model.CORREO_3,
+                            new MultiSelectList(Enumerable.Empty<SelectListItem>()),
+                            new { @class = "form-control" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="col-md-offset-3 col-md-9">
+                        <div class="input-group">
+                            @Html.TextBoxFor(model => model.CORREO_2,
+                                new { @class = "form-control", placeholder = "Correo Adjunto", autocomplete = "off", style = "text-transform: none;" })
+                            <span class="input-group-btn">
+                                <button type="button" class="btn btn-success" id="agregarCorreo">
+                                    <span class="glyphicon glyphicon-plus"></span>
+                                </button>
+                            </span>
+                        </div>
+                        <div id="correoAdjuntoContainer" class="correo-adjunto-container"></div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="col-md-3 col-sm-3 control-label">Adjuntar Archivo</label>
+                    <div class="col-md-9 col-sm-9">
+                        @Html.TextBoxFor(model => model.file_solicitud, new { type = "file", multiple = "multiple" })
+                        <span class="help-block">@Html.Raw("Archivos Permitidos ('docx', 'xlsx', 'pptx', 'pdf', 'doc', 'xls', 'ppt', 'png', 'jpg', 'jpeg', 'txt'). <br> El tamaño máximo por cada archivo es de 5 MB. <br> Mantenga pulsado el botón Ctrl para seleccionar hasta 3 archivos.")</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="col-md-3 col-sm-3 control-label asterisco">Mensaje</label>
+                    <div class="col-md-9 col-sm-9">
+                        @Html.TextAreaFor(model => model.DESCRIPCION, new { @class = "form-control", @style = "width:100%; text-transform: none;", maxlength = "4000", rows = "4", onkeyup = "countChar(this, 4000)", @placeholder = "Ingrese un mensaje", @autocomplete = "off" })
+                        <div><span class="char-num">4000</span> caracteres</div>
+                    </div>
+                </div>
+
+                <div class="form-group" style="display:none;">
+                    <label class="col-md-3 col-sm-3 control-label">Situación</label>
+                    <div class="col-md-9 col-sm-9">
+                        @Html.DropDownListFor(model => model.ID_SITUACION_FO, new SelectList(Model.l_T_Mae_Situacion_FO, "ID_SITUACION_FO", "DESCRIPCION"), new { @class = "form-control" })
+                    </div>
+                </div>
+
+
+            </div>
+
+            <div class="row">
+                <div class="col-sm-12 col-md-12">
+                    <div id="divErrorMensaje" class="alert alert-warning alert-dismissible" style="display: none">
+                        <a href="#" class="close close-alert">×</a>
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaErrorMensaje"></ul>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button type="button" id="btnSaveArchivo" class="btn btn-primary"><span class="glyphicon glyphicon-send"></span> Enviar</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal"><span class="glyphicon glyphicon-ban-circle" aria-hidden="true"></span> Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>

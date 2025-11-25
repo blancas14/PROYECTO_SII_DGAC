@@ -1,0 +1,121 @@
+﻿@using Entidades;
+@model Entidades.T_GENM_AERONAVE_IDS
+@{
+    ViewBag.Title = "Index";
+}
+
+<link href="~/Content/EstiloLicencia.css" rel="stylesheet" />
+
+<div class="panel panel-primary">    
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            Carga de IDS
+        </h3>
+    </div>
+    <div class="panel-body">
+        @using (Html.BeginForm(null, null, FormMethod.Post, new { enctype = "multipart/form-data", id = "CARGA_IDS", onsubmit = "return validacion()" }))
+        {
+            @Html.ValidationSummary();
+
+            <div class="form-horizontal no-print">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder">Carga de F6-MIA</legend>                    
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label for="" class="col-sm-4 control-label">Archivo</label>
+                                <div class="col-sm-8">
+                                    <input type="file" id="TXT_IDS" name="TXT_IDS" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <div class="col-sm-offset-4 col-sm-8">
+                                    <button type="submit" class="btn btn-md btn-primary" id="btnProcesar">Procesar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        }
+
+        @if (ViewBag.ErroresCargaIDS != null)
+        {
+            <div class="row">
+                <div class="col-sm-12">
+                    <div id="divError" class="alert alert-warning alert-dismissible">
+                        <strong>No se cargo el archivo</strong>
+                        <ul id="ulListaError">
+                            @foreach (var item in ViewBag.ErroresCargaIDS)
+                            {
+                                <li class="Lista">@Html.Raw(item.Value.ToString())</li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        }
+        
+        @if (ViewBag.Errores != null)
+        {
+            <div class="row">
+                <div class="col-sm-12">
+                    <div id="divError" class="alert alert-warning alert-dismissible">
+                        <strong>No se cargo el archivo</strong>
+                        <ul id="ulListaError">
+                            @foreach (var item in ViewBag.Errores)
+                            {
+                                <li class="Lista">@Html.Raw(item.Value.ToString())</li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        }
+        
+        @if (ViewBag.Exito != null)
+        {
+            <div class="row">
+                <div class="col-sm-12">
+                    <div id="divError" class="alert alert-warning alert-dismissible">
+                        <strong>Detalle de la carga de archivos</strong>
+                        <ul id="ulListaError">
+                            @foreach (var item in ViewBag.Exito)
+                            {
+                                <li class="Lista">@Html.Raw(item.Value.ToString())</li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        }
+
+    </div>
+</div>
+
+<script>
+   
+    function validacion() {
+        bloquoteObject();
+
+        $("#btnProcesar").prop("disabled", true);
+
+        if ($("#TXT_IDS").val() == "") {
+
+            bootbox.alert("<b>Todo los campos son obligatorios para la subir el archivo.</b>");
+
+            $("#btnProcesar").prop("disabled", false);
+
+            desbloqObject();
+
+            return false;
+        }
+
+        return true;
+    }
+
+</script>

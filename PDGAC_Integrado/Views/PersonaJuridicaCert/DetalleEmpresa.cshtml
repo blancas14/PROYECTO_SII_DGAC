@@ -1,0 +1,88 @@
+﻿@using UtilFactoria
+@using Entidades
+@model Entidades.T_GENM_PERSONA_JURIDICA
+@using System.Web.Mvc
+@{
+    ViewBag.Title = "Detalle de Empresa";
+}
+@Html.HiddenFor(model => model.XPERSONAJURIDICA, new { id = "XPERSONAJURIDICA" })
+@Html.HiddenFor(model => model.XPERSONAJURIDICA, new { id = "XPERSONAJURIDICA_HIS" })
+@Html.Hidden("XNACIONALIDAD_", ViewData["XNACIONALIDAD_"])
+@Html.Hidden("XTIPO_USUARIO_", ViewData["XTIPO_USUARIO_"])
+<script src="~/Content/Scripts/Base/PersonaJuridicaCert/js_DetallePersonaJuridica.js"></script>
+<link href="~/Content/EstiloParqueAereo.css" rel="stylesheet" />
+<div class="row" style="padding-top:0px;">
+    <div class="contornoPA">
+        <div class="panel panel-primary">
+            @Html.Raw("<div class='panel-heading'><i class='fa fa-tasks fa'></i> <strong>INFORMACIÓN DETALLADA DE LA EMPRESA </strong></div> ")
+            <div class="panel-body">
+                <div class="panel-group" id="accordion">
+                    <div class="panel panel-default">
+                        <div class="panel-heading">
+                            <a class="" data-toggle="collapse"
+                               href="#collapseDatos">
+                                <span class="indicador glyphicon glyphicon-chevron-up" aria-hidden="true"></span>&nbsp;&nbsp;<strong>DATOS PRINCIPALES</strong>
+                            </a>
+                        </div>
+                        <div style="height: auto;" id="collapseDatos" class="panel-collapse collapse in">
+                            <div class="panel-body">
+                                @Html.Partial("_ViewPersonaJuridica", Model)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="panel panel-default">
+                    <div class="panel-heading">
+                        <a class="" data-toggle="collapse"
+                           href="#collapseTwo">
+                            <span class="indicador glyphicon glyphicon-chevron-down" aria-hidden="true"></span>&nbsp;&nbsp;<strong>CONTACTOS</strong>
+                        </a>
+                    </div>
+                    @if (Model.TIPO.Equals("Contacto"))
+                    {
+                        @Html.Raw("<div style='height: auto;' id='collapseTwo' class='panel-collapse collapse in'>")
+                    }
+                    else
+                    {
+                        @Html.Raw("<div style='height: auto;' id='collapseTwo' class='panel-collapse collapse'>")
+                    }
+                    <div class="panel-body">
+                        <div class="row form-horizontal">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <div class="col-xs-3">
+                                        <input type="text" id="txtfiltroNom" name="filtro_Nombre" class="form-control input-sm" placeholder="Búsqueda por Nombre">
+                                    </div>
+                                    <div class="col-xs-3">
+                                        <input type="text" id="txtfiltroApe" name="filtro_Apellidos" class="form-control input-sm" placeholder="Búsqueda por Apellidos">
+                                    </div>
+                                    <span class="input-group-btn">
+                                        <button class="btn btn-default btn-sm"
+                                                name="btnBuscar" value="btnBuscar" id="btnBuscarContacto">
+                                            <span class="glyphicon glyphicon-search"></span>&nbsp;Buscar
+                                        </button>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div id="gridContactos">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    @Html.Raw("</div>")
+                </div>
+                <div class="panel-body">
+                    <div class="row col-md-12" align="right">
+                        @Html.ActionLink("< Cancelar", "Index", "PersonaJuridicaCert", null, new { @class = "btn btn-default", @id = "BtnCancelarPersonaJuridica" })
+                        <button type="button" class="btn btn-info" id="BtnAddInformationHistory" data-url="@Url.Action("SaveHistoryInformation", "PersonaJuridicaCert", new { tipo_usuario = @ViewData["XTIPO_USUARIO_"], XIDPERSONAJURIDICA = @Model.XPERSONAJURIDICA })">
+                            <span class="glyphicon glyphicon-folder-open"></span> Guardar Información
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

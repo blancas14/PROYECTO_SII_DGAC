@@ -1,0 +1,334 @@
+﻿@using UtilFactoria
+@using Entidades;
+@model Entidades.T_GENM_SEGUROS
+
+@Html.HiddenFor(model => model.XSEGUROS, new { id = "XSEGUROS" })
+
+@{
+    ViewBag.Title = "Seguros";
+}
+<script src="~/Content/Scripts/Base/Seguros/js_Seguros.js"></script>
+
+<link href="~/Content/EstiloParqueAereo.css" rel="stylesheet" />
+
+<style>
+    input[type='checkbox']{
+        cursor:pointer;
+    }
+</style>
+
+
+<div class="row" style="padding-top:0px;">
+    <div class="contornoPA">
+
+        <div class="panel panel-primary">
+            <div class="panel-heading">
+                <i class="fa fa-tasks fa"></i>
+                Seguros Aeronáuticos
+            </div>
+            <!-- /.panel-heading -->
+            <div class="panel-body">
+
+                <div class="row">
+
+                <div class="col-sm-12 col-md-12">
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder">Criterios de Búsqueda</legend>
+                        <div class="form-horizontal">
+                            <div class="col-sm-4 col-md-4">
+                                <div class="form-group">
+                                    <label class="col-md-4 control-label small" for="txtMatriculaMotor">Nº Matricula</label>
+                                    <div class="col-md-8">
+                                        @Html.TextBox("txtPorMatriculaAeronave", "", new { @class = "form-control input-sm", data_valid = "" , @autocomplete="off", @maxlength="10"})
+                                        <span id="span_consulta"></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-8 col-md-8">
+                                <div class="form-group">
+                                    <label class="col-md-2 control-label small" for="txtBuscarPorRazonSocial">Razón Social</label>
+                                    <div class="col-md-10">
+                                        <input type="text" id="txtBuscarPorRazonSocial" name="txtBuscarPorRazonSocial" autocomplete="off" class="form-control input-sm" placeholder="Búsqueda por Razón Social" maxlength=250>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-4 col-md-4">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.XTIPO_VENCIMIENTO_POLIZA, new { @class = "col-md-4 control-label small" })
+                                    <div class="col-md-8">
+                                        @Html.DropDownListFor(model => model.XTIPO_VENCIMIENTO_POLIZA_BUSCAR
+                                                    , new SelectList((List<T_MAE_TIPO_VENCIMIENTO_POLIZA>)ViewBag.ListaTipoVencimiento, "XTIPO_VENCIMIENTO_POLIZA", "DESCRIPCION"), "", new { @class = "form-control input-sm selectpicker KendoCombo", @data_width = "100%" })
+
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-4 col-md-4">
+                                <div class="form-group">
+                                    <label class="col-md-4 control-label small" for="txtFechaFinalVigencia">Final Vigencia:</label>
+                                    <div class="col-md-8">
+                                        @Html.TextBox("txtFechaFinalVigencia", "", new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div class="row">
+                                <div class="col-md-12" align="center">
+                                    <button type="button"
+                                            class="btn btn-default btn-sm"
+                                            name="btnBuscarSeguro" id="btnBuscarSeguro">
+                                        <span class="glyphicon glyphicon-search"></span>&nbsp;Buscar
+                                    </button> &nbsp;&nbsp;
+                                    <button type="button"
+                                            class="btn btn-primary btn-sm"
+                                            name="btnBuscarSeguro" id="btnExportarSeguro">
+                                        <span class="fa fa-file-excel-o"></span>&nbsp;Exportar
+                                    </button>
+                                </div>
+                        </div>
+                    </fieldset>
+                </div>
+                <div class="col-md-12" style="padding-bottom:10px;">
+                    <button type="button" title="Registrar Seguros" id="btnNuevoSeguro" 
+                            class="btn btn-primary btn-sm">
+                        <span class="glyphicon glyphicon-plus"></span>  <b>Registrar Seguros</b>
+                    </button>
+
+                    <button type="button" title="Agregar nuevo Contacto" id="btnActSeguro"
+                            class="btn btn-default btn-sm">
+                        <span class="glyphicon glyphicon-eye-open"></span> <b> Actualizar Seguros</b>
+                    </button>
+
+                </div>
+                <div class="col-md-12">
+                    <div id="gridConsultaSeguros">
+
+                    </div>
+                </div>
+
+                <br />
+
+                </div>
+
+            </div>
+        </div>
+        <div id="contenedorModalRegistro" class="modal fade in">
+            <div id="divModalRegistro">
+                <div class="modal-dialog modal-lg">
+                    <div class="modal-content" id="modalRegistroSeguros">
+
+                        <div class="modal-header-primary" style="cursor: pointer;">
+                            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                            <h4 class="modal-title" id="Prueba2">Registro de Seguros</h4>
+                        </div>
+                        <div class="modal-body">
+                            <fieldset class="dhhBorder">
+                                <br>
+                                <div class="row form-horizontal">
+                                    <div class="col-sm-6 col-md-6">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.XCOMPANIA_SEGUROS, new { @class = "col-md-3 control-label small" })
+                                            <div class="col-md-9">
+                                                @Html.DropDownListFor(model => model.XCOMPANIA_SEGUROS
+                                                     , new SelectList((List<T_GENM_COMPANIA_SEGUROS>)ViewBag.ListaCompaniaSeguros, "XCOMPANIA_SEGUROS", "DESCRIPCION"), "", new { @class = "form-control input-sm selectpicker KendoCombo", @data_width = "100%" })
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-6 col-md-6">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.FECHA_INICIO_VIGENCIA, new { @class = "col-md-3 control-label small" })
+                                            <div class="col-md-9">
+                                                @Html.TextBoxFor(model => model.FECHA_INICIO_VIGENCIA, "{0:dd/MM/yyyy}", new { @class = "form-control" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row form-horizontal">
+                                    <div class="col-sm-6 col-md-6">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.FECHA_FIN_VIGENICIA, new { @class = "col-md-3 control-label small" })
+                                            <div class="col-md-9">
+                                                @Html.TextBoxFor(model => model.FECHA_FIN_VIGENICIA, "{0:dd/MM/yyyy}", new { @class = "form-control" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    @*<div class="col-sm-6 col-md-6">
+                      <div class="form-group">
+                          @Html.LabelFor(model => model.XTIPO_COBERTURA, new { @class = "col-md-3 control-label small" })
+                          <div class="col-md-9">
+                              @Html.DropDownListFor(model => model.XTIPO_COBERTURA
+                , new SelectList((List<T_MAE_TIPO_COBERTURA_SEGURO>)ViewBag.ListaTipoCobertura, "XTIPO_COBERTURA", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control input-sm selectpicker", @data_width = "100%" })
+
+                          </div>
+                      </div>
+                  </div>*@
+                                </div>
+
+                                <div class="row form-horizontal">
+                                    <div class="col-sm-6 col-md-6">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.LIMITE_GEOGRAFICO, new { @class = "col-md-3 control-label small" })
+                                            <div class="col-md-9">
+                                                @Html.TextBoxFor(model => model.LIMITE_GEOGRAFICO, new { @class = "form-control input-sm" })
+
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+                                    <div class="col-sm-6 col-md-6">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.XTIPO_VENCIMIENTO_POLIZA, new { @class = "col-md-3 control-label small" })
+                                            <div class="col-md-9">
+                                                @Html.DropDownListFor(model => model.XTIPO_VENCIMIENTO_POLIZA
+                                                    , new SelectList((List<T_MAE_TIPO_VENCIMIENTO_POLIZA>)ViewBag.ListaTipoVencimiento, "XTIPO_VENCIMIENTO_POLIZA", "DESCRIPCION"), "", new { @class = "form-control input-sm selectpicker KendoCombo", @data_width = "100%" })
+
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+
+
+                                <div class="row form-horizontal">
+                                    <div class="col-sm-6 col-md-6">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.OBSERVACION, new { @class = "col-md-3 control-label small" })
+                                            <div class="col-md-9">
+                                                @Html.TextBoxFor(model => model.OBSERVACION, new { @class = "form-control input-sm" })
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+
+                                @*<div class="row form-horizontal">
+
+                <div class="col-sm-6 col-md-6">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.FLG_ESTADO, new { @class = "col-md-3 control-label small" })
+                        <div class="col-md-9">
+
+                            @Html.CheckBoxFor(model => model.FLG_ESTADO)
+
+                            @Html.ValidationMessageFor(model => model.FLG_ESTADO)
+                        </div>
+                    </div>
+                </div>
+            </div>*@
+
+                                <div class="row">
+                                    <div class="col-md-12" style="padding-bottom:10px;">
+                                        <button type="button" class="btn btn-success btn-xs pull-right" id="btnAgregarCobertura"><span class="glyphicon glyphicon-plus"></span></button>
+                                    </div>
+                                </div>
+                                <div class="row form-horizontal">
+                                    <div class="col-md-12">
+                                        <div id="gridCobertura">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row form-horizontal">
+                                    <div class="col-sm-12 col-md-12">
+                                        <div id="divErrorSeguros" class="alert alert-warning alert-dismissible" style="display: none">
+                                            <strong>No se puede grabar</strong>
+                                            <ul id="ulListaErrorSeguros"></ul>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-12 col-md-12">
+                                    <div id="divErrorPersonaNatural" class="alert alert-warning alert-dismissible" style="display: none">
+                                        @*<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>*@
+                                        <strong>No se puede grabar</strong>
+                                        <ul id="ulListaErrorPersonaNatural"></ul>
+
+                                    </div>
+                                </div>
+
+                            </fieldset>
+
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-primary btn-sm" id="btnGrabarPoliza">Guardar</button>
+                            <button type="button" class="btn btn-default btn-sm" data-dismiss="modal">Cancelar</button>
+                        </div>
+                    </div>
+                </div>
+
+
+
+            </div>
+        </div>
+
+
+
+
+
+
+
+        <div id="contenedorModalCobertura" class="modal fade in">
+            <div id="divModalRegistroCobertura">
+                <div class="modal-dialog modal-md">
+                    <div class="modal-content" id="modalRegistroCobertura">
+                        <div class="modal-header-primary" style="cursor: pointer;">
+                            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                            <h4 class="modal-title" id="Prueba2">Registro de Cobertura</h4>
+                            @Html.Hidden("XCOBERTURA_SEGURO", "", new { @class = "form-control", @readonly = "readonly" })
+                            @Html.Hidden("XSEGUROS", "", new { @class = "form-control", @readonly = "readonly" })
+
+                        </div>
+                        <div class="modal-body">
+                           <fieldset class="dhhBorder">
+                               </br>
+                            <div class="row form-horizontal">
+
+                                <div class="col-sm-6 col-md-6">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.XTIPO_COBERTURA, new { @class = "col-md-3 control-label small" })
+                                        <div class="col-md-9">
+                                            @Html.DropDownListFor(model => model.XTIPO_COBERTURA
+                                     , new SelectList((List<T_MAE_TIPO_COBERTURA_SEGURO>)ViewBag.ListaTipoCobertura, "XTIPO_COBERTURA", "DESCRIPCION"), "", new { @class = "form-control input-sm selectpicker KendoCombo", @data_width = "100%" })
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6 col-md-6">
+                                    <div class="form-group">
+                                        <label class="col-md-3 control-label small" for="txtPorSerieAnterior">Monto</label>
+                                        <div class="col-md-9">
+                                            @Html.TextBox("txtMontocobertura", "", new { @class = "form-control input-sm", data_valid = "decimales", @autocomplete = "off" })
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-12 col-md-12">
+                                <div id="divErrorCobertura" class="alert alert-warning alert-dismissible" style="display: none">
+                                    @*<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>*@
+                                    <strong>No se puede grabar</strong>
+                                    <ul id="ulListaErrorCobertura"></ul>
+                                </div>
+                            </div>
+
+                            </fieldset>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-info btn-sm" id="btnGuardarCobertura">Agregar</button>
+                            <button type="button" class="btn btn-default btn-sm" data-dismiss="modal">Cancelar</button>
+                        </div>
+                    </div>
+                </div>
+
+
+
+            </div>
+        </div>
+</div>
+</div>

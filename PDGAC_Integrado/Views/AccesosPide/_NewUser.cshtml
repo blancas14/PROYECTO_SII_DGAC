@@ -1,0 +1,227 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades
+@using Entidades.Helpers;
+
+@model  T_GENM_ACCESO_WWSS_SERVICE
+
+@Html.HiddenFor(model => model.XID_ACCESO_WWSS_SERVICE, new { id = "XID_ACCESO_WWSS_SERVICE" })
+
+<div class="modal-dialog modal-md">
+    <div class="modal-content">
+        <div class="modal-header modal-header-primary" style="cursor: pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                @if (DataUtil.NullString(Model.XID_ACCESO_WWSS_SERVICE).Equals(string.Empty))
+                {
+                    <text><h4 class="modal-title">Nuevo Usuario</h4></text>
+                }
+                else
+                {
+                    <text><h4 class="modal-title">Editar Usuario</h4></text>
+                }
+            
+        </div>
+
+        <div class="modal-body">
+            @Html.HiddenFor(model => model.XID_USUARIO)
+
+            <div class="form-horizontal">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder">Datos Generales</legend>
+
+                    <div class="row col-md-12">
+                        
+                        @if (DataUtil.NullString(Model.XID_ACCESO_WWSS_SERVICE).Equals(string.Empty))
+                        {
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.FULLNAME_PERSONA_NATURAL, new { @class = "control-label col-md-4 asterisco" })
+                                <div class="col-md-8">
+                                    <div class="input-group">
+                                        @Html.TextBoxFor(model => model.FULLNAME_PERSONA_NATURAL, new { @class = "form-control", placeholder = "Buscar Persona Natural", data_valid = "", autocomplete = "off" })
+                                        <span class="input-group-btn">
+                                            <button class="btn btn-default" type="button" onclick="ResetTextBox();"><span class="glyphicon glyphicon-pencil"></span></button>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label col-md-4 asterisco">Accesos PIDE:</label>
+                                <div class="col-md-8">
+                                    <div class="col-md-12">
+                                        @foreach (T_MAE_WWSS_SERVICE item in Model.l_MAE_WWSS_SERVICE)
+                                        {
+                                            <div class="row"><label class="text-primary control-label"><input type="checkbox" name="cbkService" value="@item.XID_WWSS_SERVICE" />&nbsp; @item.DESCRIPCION</label></div>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.FULLNAME_PERSONA_NATURAL, new { @class = "control-label col-md-4" })
+                                <div class="col-md-8">
+                                    <p class="form-control-static">@Html.DisplayFor(m=>m.FULLNAME_PERSONA_NATURAL)</p>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="control-label col-md-4 asterisco">Accesos PIDE:</label>
+                                <div class="col-md-8">
+                                    <div class="col-md-12">
+                                        @foreach (T_MAE_WWSS_SERVICE item in Model.l_MAE_WWSS_SERVICE)
+                                        {
+                                            if (item.FLG_ESTADO)
+                                            {
+                                                <div class="row"><label class="text-primary control-label"><input type="checkbox" name="cbkService" checked="checked" value="@item.XID_WWSS_SERVICE" />&nbsp; @item.DESCRIPCION</label></div>
+                                            }
+                                            else
+                                            {
+                                                <div class="row"><label class="text-primary control-label"><input type="checkbox" name="cbkService" value="@item.XID_WWSS_SERVICE" />&nbsp; @item.DESCRIPCION</label></div>
+                                            }
+
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        }
+
+                        
+                    </div>
+                </fieldset>
+            </div>
+            <div class="row form-horizontal">
+                <div class="col-md-12">
+                    <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaError"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button type="button" class="btn btn-primary btn-md" id="btnGuardarUsuario">Guardar</button>
+                <button type="button" class="btn btn-default btn-md" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(function () {
+
+        //$("#XLOGIN").val("");
+
+        $("#FULLNAME_PERSONA_NATURAL").typeahead({
+            source: function (query, process) {
+                return $.getJSON("@Url.Action("SearchPersonaNatural")?FULL_NAME_PERSONA_NATURAL=" + query, function (data) {
+                    return process(data.T_GENM_PERSONA_NATURALES);
+                });
+            },
+            displayText: function (item) {
+                return item.NOMBRE_COMPLETO;
+            },
+            updater: function (item) {
+                $("#XID_USUARIO").val(item.XID_USUARIO);
+                $("#FULLNAME_PERSONA_NATURAL").prop("readonly", true);
+
+                return item.NOMBRE_COMPLETO;
+            }
+        });
+
+        $("#btnGuardarUsuario").bind("click", function () {
+            SaveUsuario();
+        });
+
+
+
+        
+
+        function SaveUsuario() {
+            if (validDatosUsuario()) {
+
+                var listServicios = [];
+
+                $("input[name='cbkService']:checked").each(function () {
+                        if ($(this).val().trim() != "") {
+                            var T_MAE_WWSS_SERVICE = {
+                                XID_WWSS_SERVICE: $(this).val()
+                            }
+                            listServicios.push(T_MAE_WWSS_SERVICE);
+                        }
+                });
+
+                $.ajax({
+                    datatype: 'json',
+                    contentType: "application/json",
+                    url: "/AccesosPide/SaveUsuario",
+                    type: 'POST',
+                    data: JSON.stringify({ Id_Acceso: $("#XID_ACCESO_WWSS_SERVICE ").val(), Usuario: $("#XID_USUARIO").val(), listServicios: listServicios }),
+                    beforeSend: function () {
+                        bloquoteObject();
+                    },
+                    success: function (data) {
+
+                        console.log(data);
+                        if (!data.rpta) {
+                            errorAddModelo("divError", "ulListaError", data.errores);
+                        } else {
+
+                            $("#contenedor").modal('hide');
+                            window.location = data.url;
+
+                        }
+
+                        desbloqObject();
+
+                    }
+                }).fail(function (jqxhr, textStatus, error) {
+                    var err = textStatus + ', ' + error;
+                    console.log("Request Failed: " + err);
+                    desbloqObject();
+                });
+
+                
+            }
+        }
+
+        
+
+        function validDatosUsuario() {
+            $(".valError").removeClass("valError");
+            var objData = [];
+            var flg = true;
+
+            if ($.trim($("#XID_ACCESO_WWSS_SERVICE ").val()).length == 0)
+            {
+                if ($.trim($("#XID_USUARIO ").val()).length == 0) {
+                    flg = false;
+                    objData.push({ "FULLNAME_PERSONA_NATURAL": [{ ErrorMessage: "Seleccione a un colaborador" }] })
+                }
+            }
+
+            if ($('input[name="cbkService"]:checked').length == 0)
+            {
+                flg = false;
+                objData.push({ "cbkService": [{ ErrorMessage: "Debe asignar por lo menos un servicio" }] })
+            }
+
+            if (flg) {
+                $("#divError").hide();
+            }
+            else {
+                $("#divError").html('<strong>No se puede grabar</strong><ul id="ulListaError"></ul>');
+                errorAddJS("divError", "ulListaError", objData)
+            }
+
+            return flg;
+        }
+
+    });
+
+    function ResetTextBox() {
+        $("#XID_USUARIO").val('');
+        $("#FULLNAME_PERSONA_NATURAL").val('');
+        $("#FULLNAME_PERSONA_NATURAL").prop("readonly", false);
+        $("#FULLNAME_PERSONA_NATURAL").focus();
+    }
+</script>

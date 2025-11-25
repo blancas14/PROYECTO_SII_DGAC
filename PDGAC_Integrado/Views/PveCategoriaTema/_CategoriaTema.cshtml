@@ -1,0 +1,103 @@
+﻿@model Entidades.T_GEND_CATEGORIA_TEMA
+
+<script src="~/Content/Scripts/Base/PveCategoriaTema/js_CategoriaTema.js" type="text/javascript"></script>
+
+@using (Html.BeginForm("frmSaveCategoriaTema"))
+{
+    @Html.HiddenFor(m => m.XID_CATEGORIA_TEMA)
+
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header-primary" style="cursor:pointer;">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                <h4 class="modal-title">
+                    <strong>
+                        @if (String.IsNullOrEmpty(Model.XID_CATEGORIA_TEMA))
+                        {
+                            <text>Publicar Categoría</text>
+                        }
+                        else
+                        {
+                            <text>Editar Publicación</text>
+                        }
+                    </strong>
+                </h4>
+            </div>
+            <div class="modal-body">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder"><strong>Datos Generales</strong></legend>
+                    <div class="form-horizontal">
+                        <div class="form-group">
+                            <label for="XID_CATEGORIA_PVE" class="col-md-3 control-label asterisco">Categoría</label>
+                            <div class="col-md-9">
+                                @Html.DropDownListFor(m => m.XID_CATEGORIA_PVE, new SelectList(ViewBag.SelCategoriaPve, "XID_CATEGORIA_PVE", "DESCRIPCION"), "", new { @class = "form-control", placeholder = "-- SELECCIONE --" })
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="XID_TEMA_PVE" class="col-md-3 control-label asterisco">Tema</label>
+                            <div class="col-md-9">
+                                @if (String.IsNullOrEmpty(Model.XID_CATEGORIA_TEMA))
+                                {
+                                    @Html.DropDownListFor(m => m.XID_TEMA_PVE, Enumerable.Empty<SelectListItem>(), "", new { @class = "form-control", placeholder = "-- SELECCIONE --" })
+                                }
+                                else
+                                {
+                                    @Html.HiddenFor(m => m.XID_TEMA_PVE)
+                                    <p class="form-control-static">@Html.DisplayFor(m => m.DESC_TEMA)</p>
+                                }
+                            </div>
+                        </div>
+                        @if (!String.IsNullOrEmpty(Model.XID_CATEGORIA_TEMA))
+                        {
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="NRO_PREGUNTA_CATEGORIA" class="col-md-6 control-label">Total<br />Por Categoría</label>
+                                        <div class="col-md-6">
+                                            <p class="form-control-static">@Html.DisplayFor(m => m.NRO_PREGUNTA_CATEGORIA)</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="NRO_PREGUNTA_TEMA" class="col-md-6 control-label">Total<br />Por Tema</label>
+                                        <div class="col-md-6">
+                                            <p class="form-control-static">@Html.DisplayFor(m => m.NRO_PREGUNTA_TEMA)</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                        <div class="form-group">
+                            <label for="NRO_PREGUNTA_CATEGORIA_TEMA" class="col-md-3 control-label asterisco">Seleccionar<br />Por Tema</label>
+                            <div class="col-md-3">
+                                @Html.TextBoxFor(m => m.NRO_PREGUNTA_CATEGORIA_TEMA, new { @class = "form-control input-val-number", placeholder = "NRO_PREGUNTA_CATEGORIA_TEMA", maxlength = "3" })
+                            </div>
+                        </div>
+                        @if (String.IsNullOrEmpty(Model.XID_CATEGORIA_TEMA))
+                        {
+                            @Html.HiddenFor(m => m.FLG_ESTADO)
+                        }
+                        else
+                        {
+                            <div class="form-group">
+                                <label for="FLG_ESTADO" class="col-md-3 control-label">Estado</label>
+                                <div class="col-md-9">
+                                    @Html.CheckBoxFor(m => m.FLG_ESTADO, true) Activo
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </fieldset>
+                <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaError"></ul>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="submit" class="btn btn-primary">Guardar</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+}

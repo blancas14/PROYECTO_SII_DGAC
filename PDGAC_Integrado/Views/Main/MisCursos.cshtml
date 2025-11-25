@@ -1,0 +1,586 @@
+﻿@using UtilFactoria;
+@using Entidades;
+@using Entidades.Helpers;
+@using UtilesWeb
+@using System.Web.Mvc
+@model T_GENM_USUARIO
+
+<script type="text/javascript" src="@Url.Content("~/Content/Scripts/Base/js_Main.js")"></script>
+
+<link href="~/Content/EstiloParqueAereo.css" rel="stylesheet" />
+
+<style>
+        .tr_select {
+        background-color: #d3e0e9
+    }
+</style>
+
+<div class="row" style="padding-top:0px;">
+    <div class="contornoPA">
+
+        <div class="panel panel-primary">
+            <div class="panel-heading">
+                <i class="fa fa-tasks fa"></i>
+                MIS CAPACITACIONES
+            </div>
+            <div class="panel-body">
+                <div class="row form-horizontal">
+                    <div class="col-md-12">
+                        <button title="VOLVER AL INICIO" class="btn btn-default" onclick="window.location.href='@Url.Action("Index","Main")'">
+                            <span class="fa fa-home fa-2x"></span>
+                        </button>
+                        <p></p>
+                    </div>
+                    <div class="col-md-12" style="padding-bottom:15px;">
+                        <div class="col-md-12" style="background-color:#dddddd;padding:5px;" align="center">
+                            <h5><b>.: LISTADO DE CAPACITACIONES :.</b></h5>
+                        </div> 
+                    </div>
+                    <div class="col-md-12">
+                        <div id="gridCursosDGAC"></div>
+                    </div>
+
+                    <div class="col-lg-12 visible" ><hr></div>
+                    <div class="col-md-12 visible" style="padding-bottom:15px;">
+                        <div class="col-md-12" style="background-color:#dddddd; padding:5px;" align="center">
+                            <h5><b>.: CONTROL DE ESPECIALIZACIÓN :.</b></h5>
+                        </div>
+                    </div>
+
+                    <div class="col-md-12 visible">
+                        <div class="form-horizontal">
+
+                            <div class="row form-horizontal">
+                                <div class="col-md-12">
+                                    <p>
+                                        <a class="btn btn-primary" data-toggle="collapse" href="#collapseExample" role="button" aria-expanded="false" aria-controls="collapseExample">
+                                            <span class="fa fa-eye"></span> &nbsp; VER LEYENDA
+                                        </a>
+                                    </p>
+                                    <div class="collapse panel panel-body" id="collapseExample">
+                                        <div class="card card-body">
+                                            <p><span style="background-color:#d3e0e9;">[Nombre Categoria / Especialidad]</span>  : Categoria / Especialidad Obligatoria </p>
+                                            <p><span class="fa fa-tachometer"></span>&nbsp;<span class="badge" style="background-color:#95cd95">&nbsp;&nbsp;</span> : Categoria / Especialidad Conforme</p>
+                                            @{var num_meses = ((int)EnumNotificacionCurso.PLAZO_NOTIFICACION).ToString();}
+                                            <p><span class="fa fa-tachometer"></span>&nbsp;<span class="badge" style="background-color:#ee9851">&nbsp;&nbsp;</span> : Categoria / Especialidad próxima a vencer (dentro de @num_meses meses)</p>
+                                            <p><span class="fa fa-tachometer"></span>&nbsp;<span class="badge" style="background-color:#ec3f51">&nbsp;&nbsp;</span> : Categoria / Especialidad Vencida</p>
+
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="row form-horizontal">
+                                <div class="col-md-6">
+                                    <div class="panel-default">
+                                        <div class="panel-heading">
+                                            <h3 class="panel-title"><i class="fa fa-building-o"></i> <b>Entrenamiento</b></h3>
+                                        </div>
+                                        <div id="div_GridEntre"></div>
+                                        <div class="panel-footer">
+                                            <button type="button" class="btn btn-default" id="btnRepeatEntre"><i class="fa fa-refresh"></i>&nbsp;Actualizar Entrenamiento</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="panel-default">
+                                        <div class="panel-heading">
+                                            <h3 class="panel-title"><i class="fa fa-graduation-cap"></i> <b>Especialización : </b>&nbsp;(<b><span class="text-primary">@ViewBag.Especialidad</span></b>)</h3>
+                                        </div>
+                                        <div id="div_GridEspec"></div>
+                                        <div class="panel-footer">
+                                            <button type="button" class="btn btn-default" id="btnRepeatEspec"><i class="fa fa-refresh"></i>&nbsp;Actualizar Especialización</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+@if (DataUtil.ObjectToInt32(VariablesWeb.oT_Genm_Usuario.XID_INSPECTOR) == 0)
+{
+    <script>
+        $(document).ready(function () {
+            $(".visible").attr("style", "display:none;");
+        });
+    </script>
+}
+
+
+<script>
+
+    $(document).ready(function () {
+
+        cargarCursos();
+
+        var checkedIds = {};
+        var total = 0;
+        /*INICIO GRID ESPECIALIZACION*/
+
+        var total_Espec = 0;
+        var ajaxGrid_Espec = function () {
+            var initialize = function () {
+                var container = $("#div_GridEspec").html("<div></div>");
+                var grid = $("div", container);
+
+                var columnOptions = [
+                    { field: "XID_DPROGRAMA_ESPECIALIDAD", hidden: true },
+                    { field: "NOMBRE_ESPECIALIDAD", width: "280px", title: "Especialidad" },
+                    { field: "FRECUENCIA", width: "70px", title: "Frec. <br> (Meses)", template: '<div class="text-center">#:FRECUENCIA #</div>' },
+                    { field: "FLG_REQUISITO", title: "Requisito", width: "70px", template: '# if (FLG_REQUISITO == true) {# <div class="text-center text-primary"><b>SI</b></div> # } else {# <div class="text-center">NO</div> #} #' },
+                    { field: "ID_CAPACITACION_PERSONAL", hidden: true },
+                    {
+                        field: "XID_CAPACITACION_PERSONAL",
+                        title: "<span role='button' class='fa fa-graduation-cap' title='Ultima capacitación' ></span>",
+                        width: "40px",
+                        template: "<div align=center> " +
+                                    "# if (ID_CAPACITACION_PERSONAL > 0) {#" +
+                                    "<a class='btn btn-primary btn-xs k-grid-LastCap' data-toggle='tooltip' data-placement='bottom' title='Ver su última Capacitación'><span class='fa fa-search'></span></a>" +
+                                    "# } #" +
+                                    "</div>",
+                    },
+                    {
+                        field: "SEMAFORO", width: "40px", title: "<span role='button' class='fa fa-tachometer' title='Condición' ></span>",
+                        template: "<div align=center> " +
+                                  '<span class="badge" style="background-color:#:SEMAFORO #">&nbsp;&nbsp;</span>' +
+                                  "</div>",
+                    },
+                    { field: "STR_FEC_CAPACITACION", width: "85px", title: "Ultima <br>capacitacion", template: '<div class="text-center">#:STR_FEC_CAPACITACION #</div>' },
+                    { field: "STR_FEC_VIGENCIA_CAPACITACION", width: "85px", title: "Vigencia", template: '<div class="text-center">#:STR_FEC_VIGENCIA_CAPACITACION #</div>' }
+
+
+
+                ];
+
+                var gridOptions = {
+                    dataSource: {
+                        transport: {
+                            read: {
+                                url: "/ProgramaCapacitacion/ViewProgramaEspecialización",
+                                type: "GET",
+                                data: function () {
+                                    return {
+                                        XID_TRABAJADOR: '@VariablesWeb.oT_Genm_Usuario.XID_TRABAJADOR'
+                                    };
+                                }
+                            }
+                        },
+                        schema: {
+                            data: "DATA",
+                            total: "TOTAL"
+                        },
+                        requestStart: function () {
+                            if (!total) kendo.ui.progress(grid, true);
+                        },
+                        requestEnd: function () {
+                            if (!total) kendo.ui.progress(grid, false);
+                        },
+                        serverPaging: true
+                    },
+                    dataBound: function (e) {
+                        var items = this._data;
+                        var tableRows = $(this.table).find("tr");
+                        tableRows.each(function (index) {
+                            var row = $(this);
+                            var Item = items[index];
+                            if (Item.FLG_REQUISITO) {
+                                row.addClass("tr_select");
+                            }
+                        });
+                    },
+                    columns: columnOptions
+
+                };
+
+                grid.kendoGrid(gridOptions);
+            };
+
+            var refresh = function () {
+                var grid = $("#div_GridEspec>div");
+
+                if (grid.length < 1) {
+                    return;
+                }
+
+                var records = grid.data("kendoGrid").dataSource;
+
+                total_Espec = records.total();
+
+                records.page(1);
+            };
+
+            return {
+                Initialize: initialize,
+                Refresh: refresh
+            }
+        }();
+
+
+        ajaxGrid_Espec.Initialize();
+        var gridProgEspec = $("#div_GridEspec>div").data("kendoGrid");
+
+        gridProgEspec.table.on("click", ".k-grid-LastCap", function (e) {
+            e.preventDefault();
+            var row = $(this).closest("tr");
+            var grid = $("#div_GridEspec>div").data("kendoGrid");
+            var selectedItem = grid.dataItem(row);
+
+            if (selectedItem != null) {
+                var url = '/ProgramaCapacitacion/DetalleCurso?XID_CAPACITACION_PERSONAL=' + selectedItem.XID_CAPACITACION_PERSONAL;
+                var divModal = $(this).attr('data-div');
+                var divContenedor = $(this).attr('data-contenedor');
+
+                var seccionModal = ".seccionModal";
+                var seccionContenedor = ".contenedor";
+
+                if (divModal) {
+                    seccionModal = "#" + divModal;
+                }
+
+                if (divContenedor) {
+                    seccionContenedor = "#" + divContenedor;
+                }
+
+                $.ajax({
+                    url: url,
+                    beforeSend: function () {
+                        bloquoteObject();
+                    },
+                    success: function (data) {
+                        desbloqObject();
+                        $(seccionModal).html(data);
+                        $(seccionContenedor).modal('show');
+                    }
+                });
+            }
+            else {
+                bootbox.alert("Debe seleccionar un curso");
+            }
+
+        });
+
+        $("#btnRepeatEspec").on("click", function (e) {
+            e.preventDefault();
+
+            $.ajax({
+                dataType: "json",
+                url: "/ProgramaCapacitacion/TestConnection",
+                success: function (data) {
+                    ajaxGrid_Espec.Refresh();
+                }
+            });
+        });
+
+        /*FIN ESPECIALIZACION*/
+
+
+        /*INICIO GRID ENTRENAMIENTO*/
+
+        var total_Entre = 0;
+        var ajaxGrid_Entre = function () {
+            var initialize = function () {
+                var container = $("#div_GridEntre").html("<div></div>");
+                var grid = $("div", container);
+
+                var columnOptions = [
+                    { field: "XID_CATEGORIA_CAPACITACION", hidden: true },
+                    { field: "DESC_CATEGORIA", width: "280px", title: "Categoria" },
+                    { field: "FRECUENCIA", width: "70px", title: "Frec. <br> (Meses)", template: '# if (FLG_FRECUENCIA == true) {#<div class="text-center">#:FRECUENCIA #</div># } else {# <div class="text-center">-</div> #} #' },
+                    { field: "FLG_FRECUENCIA", title: "Frecuente", width: "70px", template: '# if (FLG_FRECUENCIA == true) {# <div class="text-center text-primary"><b>SI</b></div> # } else {# <div class="text-center">NO</div> #} #' },
+                    { field: "ID_CAPACITACION_PERSONAL", hidden: true },
+                    { field: "ID_INSPECTOR", hidden: true },
+                    {
+                        field: "XID_CAPACITACION_PERSONAL",
+                        title: "<span role='button' class='fa fa-graduation-cap' title='Ultima capacitación' ></span>",
+                        width: "40px",
+                        template: "<div align=center> " +
+                                    "# if (ID_CAPACITACION_PERSONAL > 0) {#" +
+                                    "<a class='btn btn-primary btn-xs k-grid-LastCapEntrenamiento' data-toggle='tooltip' data-placement='bottom' title='Ver su última Capacitación'><span class='fa fa-search'></span></a>" +
+                                    "# } #" +
+                                    "</div>",
+                    },
+                    {
+                        field: "SEMAFORO", width: "40px", title: "<span role='button' class='fa fa-tachometer' title='Condición' ></span>",
+                        template: "<div align=center> " +
+                                  '<span class="badge" style="background-color:#:SEMAFORO #">&nbsp;&nbsp;</span>' +
+                                  "</div>",
+                    },
+                    { field: "STR_FEC_CAPACITACION", width: "85px", title: "Ultima <br>capacitacion", template: '<div class="text-center">#:STR_FEC_CAPACITACION #</div>' },
+                    { field: "STR_FEC_VIGENCIA", width: "85px", title: "Vigencia", template: '<div class="text-center">#:STR_FEC_VIGENCIA #</div>' }
+
+
+
+                ];
+
+                var gridOptions = {
+                    dataSource: {
+                        transport: {
+                            read: {
+                                url: "/ProgramaCapacitacion/ViewProgramaEntrenamiento",
+                                type: "GET",
+                                data: function () {
+                                    return {
+                                        XID_TRABAJADOR: '@VariablesWeb.oT_Genm_Usuario.XID_TRABAJADOR'
+                                    };
+                                }
+                            }
+                        },
+                        schema: {
+                            data: "DATA",
+                            total: "TOTAL"
+                        },
+                        requestStart: function () {
+                            if (!total) kendo.ui.progress(grid, true);
+                        },
+                        requestEnd: function () {
+                            if (!total) kendo.ui.progress(grid, false);
+                        },
+                        serverPaging: true
+                    },
+                    dataBound: function (e) {
+                        var items = this._data;
+                        var tableRows = $(this.table).find("tr");
+                        tableRows.each(function (index) {
+                            var row = $(this);
+                            var Item = items[index];
+                            if (Item.FLG_FRECUENCIA && Item.ID_INSPECTOR > 0) {
+                                row.addClass("tr_select");
+                            }
+                        });
+                    },
+                    columns: columnOptions
+
+                };
+
+                grid.kendoGrid(gridOptions);
+            };
+
+            var refresh = function () {
+                var grid = $("#div_GridEntre>div");
+
+                if (grid.length < 1) {
+                    return;
+                }
+
+                var records = grid.data("kendoGrid").dataSource;
+
+                total_Entre = records.total();
+
+                records.page(1);
+            };
+
+            return {
+                Initialize: initialize,
+                Refresh: refresh
+            }
+        }();
+
+        /*Entrenamiento*/
+
+        ajaxGrid_Entre.Initialize();
+        var gridEntrenamiento = $("#div_GridEntre>div").data("kendoGrid");
+
+
+        gridEntrenamiento.table.on("click", ".k-grid-LastCapEntrenamiento", function (e) {
+            e.preventDefault();
+            var row = $(this).closest("tr");
+            var grid = $("#div_GridEntre>div").data("kendoGrid");
+            var selectedItem = grid.dataItem(row);
+
+            if (selectedItem != null) {
+                var url = '/ProgramaCapacitacion/DetalleCurso?XID_CAPACITACION_PERSONAL=' + selectedItem.XID_CAPACITACION_PERSONAL;
+                var divModal = $(this).attr('data-div');
+                var divContenedor = $(this).attr('data-contenedor');
+
+                var seccionModal = ".seccionModal";
+                var seccionContenedor = ".contenedor";
+
+                if (divModal) {
+                    seccionModal = "#" + divModal;
+                }
+
+                if (divContenedor) {
+                    seccionContenedor = "#" + divContenedor;
+                }
+
+                $.ajax({
+                    url: url,
+                    beforeSend: function () {
+                        bloquoteObject();
+                    },
+                    success: function (data) {
+                        desbloqObject();
+                        $(seccionModal).html(data);
+                        $(seccionContenedor).modal('show');
+                    }
+                });
+            }
+            else {
+                bootbox.alert("Debe seleccionar un curso");
+            }
+
+        })
+
+        $("#btnRepeatEntre").on("click", function (e) {
+            e.preventDefault();
+
+            $.ajax({
+                dataType: "json",
+                url: "/ProgramaCapacitacion/TestConnection",
+                success: function (data) {
+                    ajaxGrid_Entre.Refresh();
+                }
+            });
+        });
+        /*FIN ESPECIALIZACION*/
+
+
+        $("#gridCursosDGAC").on("click", ".k-grid-RptDownload", function (e) {
+            e.preventDefault();
+            var grid = $("#gridCursosDGAC").data("kendoGrid");
+            var dataItem = grid.dataItem($(e.currentTarget).closest("tr"));
+
+            $(".valError").removeClass("valError");
+            $("#divErrorCursos").hide();
+
+            window.open('/CapacitacionPersonal/_DownloadDocumento?XID_CAPACITACION_FILE=' + dataItem.XID_CAPACITACION_FILE, '_blank');
+        });
+
+
+    });
+
+
+    function cargarCursos() {
+
+        $("#gridCursosDGAC").html('');
+
+        var dataSource = new kendo.data.DataSource({
+            transport: {
+                read: {
+                    type: "POST",
+                    url: "/CapacitacionPersonal/ListarCursos",
+                    contentType: "application/json",
+                    dataType: 'json'
+                },
+                parameterMap: function (options, operation) {
+                    return JSON.stringify({ Index: '@VariablesWeb.oT_Genm_Usuario.XID_TRABAJADOR' });
+                }
+            },
+            schema: {
+                data: "l_T_GENM_CURSOS",
+                total: "pageSize",
+                type: 'json',
+                model: {
+                    fields: {
+                        XID_CAPACITACION_PERSONAL: { type: "string" },
+                        DESC_ANIO: { type: "string" },
+                        DESC_MES: { type: "string" },
+                        DESC_ESFERA: { type: "string" },
+                        DESC_CURSO: { type: "string" },
+                        DESC_INSTITUCION: { type: "string" },
+                        DESC_PAIS: { type: "string" },
+                        DESC_CIUDAD: { type: "string" },
+                        HORAS_MINUTOS: { type: "string" },
+                        FLG_CATEGORIZADO: { type: "boolean" },
+                        FLG_FILE: { type: "boolean" },
+                        DESC_CAT_ESP: { type: "string" },
+                        XID_CAPACITACION_FILE: { type: "string" }
+                    }
+                }
+            }
+        });
+
+        var grid = $("#gridCursosDGAC").kendoGrid({
+
+            dataSource: dataSource,
+            resizable: true,
+            height: "350px",
+            scrollable: true,
+            filterable: {
+                mode: "row"
+            },
+            columns: [
+                {
+                    title: "<div align=center title='Constancia digital'><i class='fa fa-file-pdf-o text-danger' aria-hidden='true'></i></div>",
+                    template: " <div align=center> " +
+                                "# if (FLG_FILE == true) {#" +
+                                "<a class='btn btn-primary btn-xs k-grid-RptDownload' data-toggle='tooltip' data-placement='bottom' title='Descargar contancia del curso'><span class='glyphicon glyphicon-download-alt'></span></a>" +
+                                "# } # " +
+                                "</div>",
+                    width: 60
+                }, {
+                    field: "XID_CAPACITACION_PERSONAL",
+                    title: "XID_CAPACITACION_PERSONAL",
+                    hidden: true
+                }, {
+                    field: "DESC_ANIO",
+                    title: "<div align='center'>AÑO</div>",
+                    width: 150,
+                    filterable: {
+                        cell: {
+                            operator: "contains",
+                            suggestionOperator: "contains"
+                        }
+                    }
+                }, {
+                    field: "DESC_MES",
+                    title: "<div align='center'>MES</div>",
+                    width: 200,
+                    filterable: {
+                        cell: {
+                            operator: "contains",
+                            suggestionOperator: "contains"
+                        }
+                    }
+                }, {
+                    field: "DESC_ESFERA",
+                    title: "<div align='center'>INSTRUCCIÓN</div>",
+                    width: 200,
+                    filterable: {
+                        cell: {
+                            operator: "contains",
+                            suggestionOperator: "contains"
+                        }
+                    }
+                }, {
+                    field: "DESC_CURSO",
+                    title: "<div align='center'>CURSO</div>",
+                    width: 350,
+                    filterable: {
+                        cell: {
+                            operator: "contains",
+                            suggestionOperator: "contains"
+                        }
+                    }
+                }, {
+                    field: "DESC_INSTITUCION",
+                    title: "<div align='center'>INSTITUCIÓN</div>",
+                    width: 200,
+                    filterable: {
+                        cell: {
+                            operator: "contains",
+                            suggestionOperator: "contains"
+                        }
+                    }
+                }, {
+                    field: "HORAS_MINUTOS",
+                    title: "<div align='center'>HORAS</div>",
+                    width: 80,
+                    filterable: false
+                }]
+        }).data("kendoGrid");
+
+    }
+
+
+</script>
+
+

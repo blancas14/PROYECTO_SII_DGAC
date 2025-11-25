@@ -1,0 +1,66 @@
+﻿@model PDGAC_Integrado.Models.V_RPT_TRAMITE_LICENCIA
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="~/Content/StylePveDGAC.css" rel="stylesheet" />
+<script src="~/Content/Scripts/Base/ReporteTramiteLicencia/js_Index.js" type="text/javascript"></script>
+
+<br />
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            <i class="fa fa-tasks fa"></i> <strong>REPORTE TRAMITE DE LICENCIA</strong>
+        </h3>
+    </div>
+    <div class="panel-body">
+        @using (Html.BeginForm("frmSearchRptTramiteLicencia"))
+        {
+            <fieldset class="dhhBorder">
+                <legend class="dhhBorder fw-semibold">Criterios de Búsqueda</legend>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="ID_TIPO_TRAMITE_LICENCIA">Tipo Trámite</label>
+                            @Html.DropDownListFor(m => m.ID_TIPO_TRAMITE_LICENCIA, new SelectList(ViewBag.SelTipoTramiteLicencia, "ID_TIPO_TRAMITE_LICENCIA", "DESCRIPCION"), "", new { @class = "form-control", placeholder = "-- SELECCIONE --" })
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="XFECHA_ENTREGA_DESDE">Desde</label>
+                                    @Html.TextBoxFor(m => m.XFECHA_ENTREGA_DESDE, new { @class = "form-control", placeholder = "DESDE" })
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="XFECHA_ENTREGA_HASTA">Hasta</label>
+                                    @Html.TextBoxFor(m => m.XFECHA_ENTREGA_HASTA, new { @class = "form-control", placeholder = "HASTA" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fa fa-search"></i> Buscar
+                    </button>
+                    <button type="reset" class="btn btn-default">
+                        <i class="fa fa-refresh"></i> Reiniciar
+                    </button>
+                </div>
+            </fieldset>
+
+            <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                <strong>No se puede grabar</strong>
+                <ul id="ulListaError"></ul>
+            </div>
+        }
+
+        <div id="partialRptTramiteLicencia" class="embed-container"></div>
+    </div>
+</div>

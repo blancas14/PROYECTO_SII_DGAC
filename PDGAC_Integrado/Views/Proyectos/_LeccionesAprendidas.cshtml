@@ -1,0 +1,79 @@
+﻿@using Entidades;
+@model List<T_GENM_LECCION_GANTT>
+
+@{
+    var valor = 0;
+    var fecha = "";
+}
+@foreach (var leccion in Model)
+{
+    valor++;
+    <div class="row timeline-movement">
+        @if (leccion.FEC_REG.ToString("MM/yyyy") != fecha)
+        {
+            <div class="timeline-badge">
+                <span class="timeline-balloon-date-day">@leccion.FEC_REG.ToString("MM")</span>
+                <span class="timeline-balloon-date-month">@leccion.FEC_REG.ToString("yyyy")</span>
+            </div>
+        }
+        <div class="@((valor % 2) != 0 ? "" : "col-sm-offset-6") col-sm-6 timeline-item">
+            <div class="row">
+                <div class="@((valor % 2) != 0 ? "" : "col-sm-offset-1") col-sm-11">
+                    <div class="timeline-panel">
+                        <ul class="timeline-panel-ul">
+                            <li><h4>@leccion.TRABAJADOR</h4></li>
+                            <li><p class="text-muted"><i class="fa fa-calendar"></i> @leccion.FEC_REG.ToString("dd/MM/yyyy")</p></li>
+                            <li>
+                            @if (leccion.FLG_ESTADO)
+                            {
+                                @leccion.DESCRIPCION
+                            }
+                            else
+                            {
+                                <s>@leccion.DESCRIPCION</s>
+                            }
+                            </li>
+                        </ul>
+                        <hr />
+                        <div class="row">
+                            <div class="col-xs-6">
+                                @if (Convert.ToInt32(ViewBag.IdTrabajador) == leccion.ID_TRABAJADOR)
+                                {
+                                    <button class="btn btn-primary btn-sm btnEdit" data-url="@Url.Action("LeccionAprendida")?ID_LECCION_GANTT=@leccion.ID_LECCION_GANTT"><i class="fa fa-edit"></i> editar</button>
+                                }
+                            </div>
+                            <div class="col-xs-6 text-right">
+                                @if (leccion.FEC_REG != leccion.FEC_ACT)
+                                {
+                                    <span class="text-muted">última edición @leccion.FEC_ACT.ToString("dd/MM/yyyy")</span>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">No editado</span>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    fecha = leccion.FEC_REG.ToString("MM/yyyy");
+}
+
+<script>
+    $(".btnEdit").click(function (e) {
+        e.preventDefault();
+        $.ajax({
+            url: $(this).attr("data-url"),
+            beforeSend: function () {
+                bloquoteObject();
+            },
+            success: function (data) {
+                desbloqObject();
+                $("#contenedor").html(data);
+                $("#contenedor").modal('show');
+            }
+        });
+    });
+</script>

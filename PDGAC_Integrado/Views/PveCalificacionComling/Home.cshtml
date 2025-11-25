@@ -1,0 +1,257 @@
+﻿
+@model PDGAC_Integrado.Models.V_CALIFICACION_MODEL
+@{
+    ViewBag.Title = "Index";
+}
+
+
+<link href="~/Content/StylePveDGAC.css" rel="stylesheet" />
+<link href="~/Content/css/styles.css" rel="stylesheet" />
+<script src="~/Content/Scripts/Base/PveCalificacionComling/js_home.js" type="text/javascript"></script>
+<style>
+    #scaled-content {
+        transform: scale(0.75); /* 90% como un zoom del navegador */
+        transform-origin: top left;
+        width: calc(100% / 0.75); /* Compensa el ancho por el scale */
+        height: calc(100% / 0.75); /* Compensa el alto por el scale */
+    }
+
+    .wtree {
+        margin-left: 0px;
+    }
+
+        .wtree li {
+            list-style-type: none;
+            margin: 1px 0 5px 0px;
+            position: relative;
+        }
+
+            .wtree li > span {
+                font-size: 12px;
+            }
+
+    .well {
+        background-color: #ffffff;
+        border: 1px solid #c3d8ef;
+    }
+
+    .nav-tabs {
+        border-bottom: 0px solid #ffffff;
+    }
+
+    /*.step-indicator {
+        display: flex;
+        justify-content: center;
+        padding: 0;
+        border-bottom: none;
+    }*/
+
+        /* Estilos para cada pestaña */
+       /* .step-indicator li {
+            display: flex;
+            align-items: center;
+            margin: 0 10px;
+        }
+       */
+
+
+
+    /* Contenedor del ul: que haga scroll si hay muchas pestañas */
+    .step-indicator {
+        display: flex;
+        overflow-x: auto; /* Agrega scroll horizontal si es necesario */
+        white-space: nowrap; /* Evita que los elementos hagan wrap/salto de línea */
+        padding: 0;
+        margin: 0;
+        border-bottom: none;
+        -webkit-overflow-scrolling: touch; /* Scroll suave en iOS */
+    }
+
+        /* Estilos para cada <li> (tab individual) */
+        .step-indicator li {
+            flex: 0 0 auto; /* No se encogen ni expanden */
+            display: flex;
+            align-items: center;
+            margin: 0 10px;
+        }
+
+
+
+            /* Enlace dentro de la pestaña */
+            .step-indicator li a {
+                background: #ccc;
+                color: #fff;
+                font-weight: bold;
+                padding: 4px 20px;
+                border-radius: 50px;
+                text-align: center;
+                display: flex;
+                align-items: center;
+                transition: all 0.3s ease-in-out;
+                margin-bottom: 5px;
+            }
+
+            /* Número dentro de la pestaña */
+            .step-indicator li .step-number {
+                background: #eef4ff;
+                color: #007aff;
+                width: 30px;
+                height: 30px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                font-weight: bold;
+                border-radius: 50%;
+                margin-right: 10px;
+            }
+
+            /* Pestaña activa */
+            .step-indicator li.active a {
+                background: #007bff;
+                color: white;
+            }
+
+            /* Pestaña hover */
+            .step-indicator li a:hover {
+                background: #0056b3;
+                color: white;
+            }
+
+    .label {
+        font-size: 100%;
+        color: #333;
+    }
+
+    .label-info {
+        background-color: #f5f5f5;
+    }
+
+    .custom-audio-player {
+        background: #f8f9fa;
+        padding: 15px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        max-width: 600px;
+        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+        margin: 20px auto;
+    }
+
+    .tab-content {
+        padding-top: 10px !important;
+        min-height: 500px;
+    }
+
+    .seleccionado {
+        background: #d0ebff !important;
+        font-weight: bold
+    }
+
+    .floating-btn {
+        top: 20px; /* Ajusta la altura según necesites */
+        left: 100%; /* Justo después del sidebar */
+        margin-left: -20px; /* Superponer un poco para que quede "pegado" */
+        z-index: 10;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+        padding: 0;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    }
+</style>
+<div class="panel panel-primary" id="scaled-content">
+    <div class="panel-heading clearfix">
+        <h3 class="panel-title pull-left">
+            <i class="fa fa-tasks fa"></i> <strong>Calificación</strong>
+        </h3>
+        <div class="btn-group pull-right">
+            <a href="@Url.Action("Index", "PveCalificacionComling")" class="btn btn-default btn-xs"><i class="fa fa-arrow-left"></i></a>
+        </div>
+    </div>
+    <div class="panel-body">
+        <div class="row position-relative">
+
+
+            <div class="col-md-3" id="sidebar">
+
+                <ul class="wtree">
+                    @foreach (var o_Mae_Estructura_Parte_Pve in (ViewBag.SelEstructuraExamenPve as IEnumerable<Entidades.T_MAE_ESTRUCTURA_PARTE_PVE>))
+                    {
+                        <li>
+                            <span>@o_Mae_Estructura_Parte_Pve.DESCRIPCION</span>
+                            <ul>
+                                @foreach (var o_Mae_Estructura_Seccion_Pve in o_Mae_Estructura_Parte_Pve.List_Estructura_Seccion_Pve)
+                                {
+                                    <li>
+                                        <span>@o_Mae_Estructura_Seccion_Pve.DESCRIPCION</span>
+                                        <ul id="estructurapregunta">
+                                            @foreach (var o_Mae_Estructura_Pregunta_Pve in o_Mae_Estructura_Seccion_Pve.List_Estructura_Pregunta_Pve)
+                                            {
+                                                var o_Genm_Pregunta_Examen_Pve = Model.version.Lista_Genm_Pregunta_Examen_Pve.Where(o => o.XID_ESTRUCTURA_PREGUNTA_PVE == o_Mae_Estructura_Pregunta_Pve.XID_ESTRUCTURA_PREGUNTA_PVE).FirstOrDefault();
+                                                if (o_Mae_Estructura_Pregunta_Pve.IS_CALIFICABLE)
+                                                {
+                                                    <li class="pregunta-clickable"
+                                                        data-nro-pregunta="@o_Mae_Estructura_Pregunta_Pve.NRO_PREGUNTA">
+                                                        <span class="d-flex justify-content-between align-items-center ">
+                                                            <span>
+                                                                @o_Mae_Estructura_Pregunta_Pve.DESCRIPCION
+                                                                @if (o_Genm_Pregunta_Examen_Pve == null)
+                                                                {
+                                                                    <strong class="text-danger">(Pendiente)</strong>
+                                                                }
+                                                            </span>
+                                                            <span class="btn-group">
+
+                                                            </span>
+                                                        </span>
+                                                    </li>
+
+                                                }
+
+                                            }
+                                        </ul>
+                                    </li>
+                                }
+                            </ul>
+                        </li>
+                    }
+                </ul>
+            </div>
+            <div class="col-md-9" id="mainContent">
+                @using (Html.BeginForm("Home", "PveCalificacionComling", FormMethod.Get, new { id = "frmSaveCalificacionComlingPve" }))
+                {
+                    @Html.AntiForgeryToken()
+
+                    @Html.HiddenFor(m => m.evaluacion.XID_EVALUACION_COMLING_PVE, new { id = "XID_EVALUACION_COMLING_PVE", name = "XID_EVALUACION_COMLING_PVE" })
+                    @Html.HiddenFor(m => m.XID_RATING_FORM_PVE, new { id = "XID_RATING_FORM_PVE", name = "XID_RATING_FORM_PVE" })
+                    @Html.HiddenFor(m => m.version.XID_VERSION_EXAMEN_PVE, new { id = "XID_VERSION_EXAMEN_PVE", name = "XID_VERSION_EXAMEN_PVE" })
+
+                }
+                <div id="partialCaliicacionComlingPreg"></div>
+
+            </div>
+            <button id="toggleSidebar" class="btn btn-primary floating-btn">⏩</button>
+        </div>
+
+    </div>
+</div>
+<div class="modal fade" id="modalMessage" tabindex="-1" role="dialog">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header bg-success text-white">
+                <h5 class="modal-title">Aviso</h5>
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+            </div>
+            <div class="modal-body" id="modalMessageBody"></div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+

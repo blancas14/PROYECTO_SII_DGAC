@@ -1,0 +1,191 @@
+﻿@using Entidades
+@model T_GENM_ARCHIVO
+    
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link href="~/Content/EstiloLicencia.css" rel="stylesheet" />
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">Carga de archivo: Curso Seguridad Operacional</h3>
+    </div>
+    <div class="panel-body">
+        @using (Html.BeginForm(null, null, FormMethod.Post, new { id = "buscarArchivo" }))
+        {
+            <input type="hidden" id="txtIdDirectorio" name="ID_DIRECTORIO" value="0" />
+            <div class="form-horizontal">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder">Carga de archivo</legend>
+                    <div class="row">
+                        <div class="col-sm-7">
+                            <div class="form-group">
+                                <div class="col-sm-offset-2 col-sm-10">
+                                    @*<input id="txtNombreArchivo" type="button" class="btn btn-block" title="Seleccionar archivo" value="Ningún archivo seleccionado" onclick="$('#DocumentoAdjunto').trigger('click')" readonly />*@
+                                    <input id="DocumentoAdjunto" type="file" class="form-control" name="DocumentoAdjunto" accept="application/msword, application/vnd.ms-excel, application/vnd.ms-powerpoint, application/vnd.ms-project, text/plain, application/pdf, image/*" multiple />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-3">
+                            <div class="form-group">
+                                <div class="col-sm-12">
+                                    <button id="btnCarpeta" type="button" class="btn btn-block" title="Carpeta de destino">Carpeta de destino</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-1">
+                            <button id="btnGuardar" type="submit" class="btn btn-block btn-success" title="Guardar archivo"><i class="fa fa-upload"></i></button>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+        }
+        <div class="row">
+            <div class="col-sm-12 col-md-12">
+                <div id="divError" class="alert alert-warning alert-dismissible" style="display:none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaError"></ul>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-7" style="margin-top:10px;">
+                <div class="panel-group" id="accordion" role="tablist" aria-multiselectable="true">
+                    @foreach (var usuario in Model.l_Genm_Usuario)
+                    {
+                        var Id = usuario.ID_USUARIO_REG;
+
+                        if (usuario.SELECTED)
+                        {
+                            <div class="panel panel-primary">
+                                <div class="panel-heading" role="tab" id="headingOne">
+                                    <h4 class="panel-title">
+                                        <a role="button" data-toggle="collapse" data-parent="#accordion" href="#collapse_@Id" aria-expanded="true" aria-controls="collapseOne">
+                                            <i class="fa fa-fw fa-user"></i>@usuario.NOMBRE_COMPLETO.ToUpper()
+                                        </a>
+                                    </h4>
+                                </div>
+                                <div id="collapse_@Id" class="panel-collapse collapse in" role="tabpanel" aria-labelledby="headingOne">
+                                    @Html.Partial("ListarArchivoUsuario", Model.l_Genm_Archivo.Where(e => e.ID_USUARIO_REG == usuario.ID_USUARIO_REG).ToList(), new ViewDataDictionary { { "ID_USUARIO_REG", Id } })
+                                </div>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="panel panel-default">
+                                <div class="panel-heading" role="tab" id="headingOne">
+                                    <h4 class="panel-title">
+                                        <a role="button" data-toggle="collapse" data-parent="#accordion" href="#collapse_@Id" aria-expanded="true" aria-controls="collapseOne">
+                                            <i class="fa fa-fw fa-user"></i>@usuario.NOMBRE_COMPLETO.ToUpper()
+                                        </a>
+                                    </h4>
+                                </div>
+                                <div id="collapse_@Id" class="panel-collapse collapse" role="tabpanel" aria-labelledby="headingOne">
+                                    @Html.Partial("ListarArchivo", Model.l_Genm_Archivo.Where(e => e.ID_USUARIO_REG == usuario.ID_USUARIO_REG).ToList(), new ViewDataDictionary { { "ID_USUARIO_REG", Id } })
+                                </div>
+                            </div>
+                        }
+                    }
+                </div>
+            </div>
+            <div class="col-md-5" style="margin-top:10px;">
+                <div id="vistaPrevia" style="width: 100%; height: 450px; border: 1px solid #ccc; text-align: center; ">
+                    Seleccione el archivo del que desea obtener la vista previa
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function abrirCarpeta(id, propietario, dir) {
+        $.ajax({
+            url: "@Url.Action("ListarArchivo")",
+            type: "POST",
+            data: {
+                Id_Archivo: id,
+                Id_Usuario_Reg: propietario,
+                Id_Directorio: dir
+            },
+            beforeSend: function () {
+                bloquoteObject();
+            },
+            success: function (data) {
+                desbloqObject();
+                $('#collapse_' + propietario).html(data);
+            },
+            error: function (request, status, error) {
+                alert('error');
+                desbloqObject();
+            }
+        });
+    }
+
+    function abrirArchivo(identificador, nombre) {
+        $("#vistaPrevia").html("");
+        if ("pdf" == nombre.split('.').pop().toLowerCase()) {
+            $("<iframe id='viewer' style='width:100%;height:100% !important' allowfullscreen webkitallowfullscreen></iframe>").attr('src', "/ViewerJS/#@Url.Action("ObtenerArchivoFisico")?IDENTIFICADOR=" + identificador).appendTo('#vistaPrevia').load(function () {
+                $(this).contents().find('#download').css("display", "none");
+                $(this).contents().find('#documentName').css("display", "none");
+                $(this).contents().find('#toolbarRight').css("display", "none");
+                $(this).contents().find('#pageNumberLabel').css("display", "none");
+                $(this).contents().find('#pageNumber').css("display", "none");
+                $(this).contents().find('#numPages').css("display", "none");
+            });
+        } else {
+            $("#vistaPrevia").html("No hay ninguna vista previa disponible");
+        }
+    };
+
+    $(document).ready(function () {
+        $('#btnCarpeta').click(function (e) {
+            var $directorio = $('#txtIdDirectorio');
+            $.ajax({
+                url: '@Url.Action("ListaCarpetas")',
+                data: {
+                    Id_Directorio: $directorio.val()
+                },
+                beforeSend: function () {
+                    bloquoteObject();
+                },
+                success: function (data) {
+                    desbloqObject();
+                    $('.seccionModal').html(data);
+                    $('.contenedor').modal('show');
+                },
+                error: function (request, status, error) {
+                    alert('error');
+                    desbloqObject();
+                }
+            });
+        });
+
+        $('#buscarArchivo').submit(function (e) {
+            e.preventDefault();
+            $.ajax({
+                url: '@Url.Action("GuardarArchivo")',
+                data: new FormData(this),
+                method: 'POST',
+                processData: false,
+                contentType: false,
+                beforeSend: function () {
+                    bloquoteObject();
+                },
+                success: function (data) {
+                    $('#divError').css('display', 'none');
+                    if (!data.rpta) {
+                        errorAddModelo('divError', 'ulListaError', data.errores);
+                    } else {
+                        bootbox.alert("Se guardo con exito");
+                    }
+                    desbloqObject();
+                },
+                error: function (request, status, error) {
+                    alert('error');
+                    desbloqObject();
+                }
+            });
+        });
+    });
+</script>

@@ -1,0 +1,122 @@
+﻿@using Entidades;
+@model Entidades.T_MAE_TIPO_VIA
+
+@Html.HiddenFor(model => model.ID_TIPO_VIA, new { id = "ID_TIPO_VIA" })
+@Html.HiddenFor(model => model.ID_USUARIO_REG)
+@Html.HiddenFor(model => model.ID_USUARIO_ACT)
+@Html.HiddenFor(model => model.FEC_ACT)
+@Html.HiddenFor(model => model.FEC_REG)
+@Html.HiddenFor(model => model.XTIPOVIA, new { id = "XTIPOVIA" })
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="Prueba5">
+                @if (Model.XTIPOVIA == " ")
+                { <text>Nuevo Tipo de Vía</text> }
+                else
+                { <text>Editar Tipo de Vía</text> }
+            </h4>
+        </div>
+
+        <div class="modal-body">
+
+            <fieldset class="dhhBorder">
+                <legend class="dhhBorder"><strong> Datos Generales</strong></legend>
+
+                <div class="col-sm-12 col-md-12">
+                    <div class="row form-horizontal">
+                        <div class="col-sm-4 col-md-4">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.DESCRIPCION, new { @class = "col-md-4 control-label small" })
+                                <div class="col-md-8">
+                                    @Html.TextBoxFor(model => model.DESCRIPCION, new { @class = "form-control input-sm", placeholder = "Ingrese la descripción", @maxlength = "100", @minlength = "3", data_valid = "car" })
+                                    @Html.ValidationMessageFor(model => model.DESCRIPCION)
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="col-sm-4 col-md-4">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.NOMENCLATURA, new { @class = "col-md-4 control-label small" })
+                                <div class="col-md-8">
+                                    @Html.TextBoxFor(model => model.NOMENCLATURA, new { @class = "form-control input-sm", placeholder = "Ingrese la Nomenclatura", @maxlength = "10", @minlength = "2", data_valid = "car" })
+                                    @Html.ValidationMessageFor(model => model.NOMENCLATURA)
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="col-sm-4 col-md-4">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.FLG_ESTADO, new { @class = "col-md-4 control-label small" })
+                                <div class="col-md-8">
+                                    @Html.CheckBoxFor(model => model.FLG_ESTADO)
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+                <div class="row form-horizontal">
+                    <div class="col-sm-12 col-md-12">
+                        <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                            <strong>No se puede grabar</strong>
+                            <ul id="ulListaError"></ul>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button id="btnAceptarTipoVia" type="button" class="btn btn-primary btn-sm">Aceptar</button>
+                <button type="button" class="btn btn-default btn-sm" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script>
+    $("#btnAceptarTipoVia").click(function () {
+
+        var oTIPOVIA = {
+            ID_TIPO_VIA: $("#ID_TIPO_VIA").val(),
+            XTIPOVIA: $("#XTIPOVIA").val(),
+            DESCRIPCION: $("#DESCRIPCION").val(),
+            NOMENCLATURA: $("#NOMENCLATURA").val(),
+            FLG_ESTADO: $('#FLG_ESTADO').is(':checked') == true ? true : false,
+            ID_USUARIO_REG: $("#ID_USUARIO_REG").val(),
+            FEC_REG: $("#FEC_REG").val(),
+            ID_USUARIO_ACT: $("#ID_USUARIO_ACT").val(),
+            FEC_ACT: $("#FEC_ACT").val()
+        };
+        //console.log(oTIPOVIA);
+        $.ajax({
+            datatype: 'json',
+            contentType: "application/json",
+            url: '/TipoVia/SaveTipoVia',
+            type: 'POST',
+            data: JSON.stringify({ oTIPOVIA: oTIPOVIA }),
+            beforeSend: function () {
+
+            },
+            success: function (data) {
+                console.log(data);
+                if (!data.rpta) {
+                    errorAddModelo("divError", "ulListaError", data.errores);
+                } else {
+                    window.location = data.url;
+                }
+            }
+        }).fail(function (jqxhr, textStatus, error) {
+            var err = textStatus + ', ' + error;
+            console.log("Request Failed: " + err);
+        });
+    });
+</script>

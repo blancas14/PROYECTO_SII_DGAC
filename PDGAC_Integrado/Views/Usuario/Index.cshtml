@@ -1,0 +1,63 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades;
+@model T_GENM_USUARIO
+@{
+    ViewBag.Title = "Index";
+}
+
+<link href="~/Content/css/jquery.dataTables.min.css" rel="stylesheet" />
+<script src="~/Content/Scripts/jquery.dataTables.min.js"></script>
+<script src="~/Content/Scripts/Base/Usuario/js_Usuario.js"></script>
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            <i class="fa fa-tasks fa"></i>
+            Gestión de Usuarios
+        </h3>
+    </div>
+    <div class="panel-body">
+        
+            <div class="form-horizontal">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder">Criterios de Búsqueda</legend>
+
+                    <div class="row col-md-6">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.LOGIN, new { @class = "control-label col-md-4" })
+                            <div class="col-md-8">
+                                @Html.TextBoxFor(model => model.LOGIN, new { @class = "form-control", placeholder = "Login Usuario" })
+                                @Html.ValidationMessageFor(model => model.LOGIN)
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.ID_PERFIL, new { @class = "control-label col-md-4" })
+                            <div class="col-md-8">
+                                @Html.DropDownListFor(model => model.ID_PERFIL, new SelectList(Model.T_GENM_PERFILES, "ID_PERFIL", "DESCRIPCION"), "-- Todos --", new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.ID_PERFIL)
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="col-md-offset-4 col-md-8">
+                                <button type="button" id="addBuscar" class="btn btn-default"><span class="glyphicon glyphicon-search" aria-hidden="true"></span> Buscar</button>
+                                @*<button type="button" class="btn btn-primary modalMTC" data-url="@Url.Action("NewUsuario")"><span class=" glyphicon glyphicon-floppy-disk" aria-hidden="true"></span> Nuevo Usuario</button>*@
+                                <button type="button" class="btn btn-primary modalMTC" data-url="@Url.Action("NewUsuario", new { Index = "" } )"><span class=" glyphicon glyphicon-floppy-disk" aria-hidden="true"></span> Nuevo Usuario</button>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <div class="row">
+                    <div class="col-md-12">
+                        
+                        <p></p>
+                        <div id="grid_usuario">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+    </div>
+</div>

@@ -1,0 +1,253 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades
+@model T_GEND_PARTICIPANTE_PI
+
+<style>
+    .k-dropdown {
+        width: 100%;
+    }
+
+    .k-combobox {
+        width: 100%;
+    }
+
+    @@media (min-width: 1002px) 
+    {
+        .modal-md {
+            width: 750px;
+        }
+    }
+    
+</style>
+
+@using (Html.BeginForm("saveParticipante"))
+{
+    @Html.HiddenFor(model => model.ID_PARTICIPANTE_PI)
+    <div class="modal-dialog modal-md">
+        <div class="modal-content">
+            <div class="modal-header-primary" style="cursor:pointer;">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                <h4 class="modal-title">
+                    Agregar Participante
+                </h4>
+            </div>
+
+            <div class="modal-body">
+                @Html.HiddenFor(model => model.ID_CONSOLIDADO_PI)
+                <div class="row">
+                    <div class="col-sm-12 col-md-12">
+                        <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                            <strong>No se puede grabar</strong>
+                            <ul id="ulListaError"></ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-horizontal">
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder">Datos Generales</legend>
+
+                        <div class="form-group">
+                            <label class="col-md-3 control-label">Trabajador</label>
+                            <div class="col-md-7">
+                                @Html.DropDownListFor(model => model.ID_TRABAJADOR, new SelectList(ViewBag.Trabajadores, "ID_TRABAJADOR", "NOMBRE_COMPLETO"), "", new { @class = "form-control", @data_width = "100%" })
+                            </div>
+                            <div class="col-md-2">
+                                <button type="submit" class="btn btn-primary btn-md">Agregar</button>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+
+                <div id="gridParticipantePI"></div>
+
+            </div>
+            <div class="modal-footer">
+                <div class="btn-group">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+<script>
+    $(function (e) {
+        cargarParticipantes();
+
+        $("#ID_TRABAJADOR").kendoComboBox({
+            placeholder: "[SELECCIONE]",
+            dataTextField: "text",
+            dataValueField: "value",
+            filter: "contains",
+            change: function () {
+                var cmb = this;
+                if (cmb.selectedIndex < 0) {
+                    cmb.value('');
+                }
+            },
+        });
+
+        $("#saveParticipante").submit(function (e) {
+            e.preventDefault();
+            if (validDatos()) {
+                
+                var oGendParticipantePI = {
+                    ID_CONSOLIDADO_PI: $("#ID_CONSOLIDADO_PI").val(),
+                    ID_TRABAJADOR: $("#ID_TRABAJADOR").data("kendoComboBox").value()
+                }
+                console.log(oGendParticipantePI);
+                $.ajax({
+                    datatype: 'json',
+                    contentType: "application/json",
+                    url: '@Url.Action("SaveParticipantePI")',
+                    type: 'POST',
+                    data: JSON.stringify({ oGendParticipantePI: oGendParticipantePI }),
+                    beforeSend: function () {
+                        bloquoteObject();
+                    },
+                    success: function (data) {
+                        console.log(data);
+                        if (!data.rpta) {
+                            errorAddModelo("divError", "ulListaError", data.errores);
+                        } else {
+                            $("#ID_TRABAJADOR").data("kendoComboBox").value('');
+                            $("#gridParticipantePI").data('kendoGrid').dataSource.read();
+                            $("#gridParticipantePI").data('kendoGrid').refresh();
+                        }
+
+                        desbloqObject();
+
+                    }
+                }).fail(function (jqxhr, textStatus, error) {
+                    var err = textStatus + ', ' + error;
+                    console.log("Request Failed: " + err);
+                    desbloqObject();
+                });
+
+            }
+        });
+    });
+
+    function cargarParticipantes() {
+        $("#gridParticipantePI").html('');
+        var dataSource = new kendo.data.DataSource({
+            transport: {
+                read: {
+                    type: "POST",
+                    url: "@Url.Action("ListarParticipantes")",
+                    contentType: "application/json",
+                    dataType: 'json'
+                },
+                parameterMap: function (options, operation) {
+                    return JSON.stringify({
+                        ID_CONSOLIDADO_PI: $('#ID_CONSOLIDADO_PI').val(),
+                        page: options.page,
+                        pageSize: options.pageSize
+                    });
+                }
+            },
+            schema: {
+                data: "data",
+                total: "total",
+                type: 'json',
+                model: {
+                    fields: {
+                        ID_TRABAJADOR: { type: "string" },
+                        NOMBRE_COMPLETO: { type: "string" }
+                    }
+                }
+            },
+            pageSize: 5,
+            serverPaging: true,
+            serverFiltering: true,
+            serverSorting: true
+        });
+
+        var grid = $("#gridParticipantePI").kendoGrid({
+            selectable: true,
+            dataSource: dataSource,
+            scrollable: true,
+            pageable: true,
+            columns: [
+                {
+                    field: "ID_TRABAJADOR",
+                    title: "ID_TRABAJADOR",
+                    hidden: true
+                }, {
+                    field: "NOMBRE_COMPLETO",
+                    title: "DESCRIPCION",
+                    flex: 1
+                }, {
+                    title: "<div align=center>ELIMINAR</div>",
+                    template: "<div align=center> " +
+                              "<a class='btn btn-danger k-grid-EliminarParticipante' data-toggle='tooltip' data-placement='bottom' title='Eliminar Participante'><span class='glyphicon glyphicon-trash'></span></a> " +
+                              "</div>",
+                    width: 150
+                }]
+        }).data("kendoGrid");
+
+    }
+    
+    $("#gridParticipantePI").on("click", ".k-grid-EliminarParticipante", function (e) {
+        e.preventDefault();
+        var grid = $("#gridParticipantePI").data("kendoGrid");
+        var dataItem = grid.dataItem($(e.currentTarget).closest("tr"));
+
+        var oGendParticipantePI = {
+            ID_PARTICIPANTE_PI: dataItem.ID_PARTICIPANTE_PI
+        }
+
+        bootbox.confirm("¿Esta seguro que desea eliminar el participante?", function (res) {
+            if (res) {
+
+                $.ajax({
+                    datatype: 'json',
+                    contentType: "application/json",
+                    url: '@Url.Action("SaveParticipantePI")',
+                    type: 'POST',
+                    data: JSON.stringify({ oGendParticipantePI: oGendParticipantePI }),
+                    beforeSend: function () {
+                        bloquoteObject();
+                    },
+                    success: function (data) {
+                        console.log(data);
+                        if (!data.rpta) {
+                            errorAddModelo("divError", "ulListaError", data.errores);
+                        } else {
+                            $("#ID_TRABAJADOR").data("kendoComboBox").value('');
+                            $("#gridParticipantePI").data('kendoGrid').dataSource.page(1);
+                            $("#gridParticipantePI").data('kendoGrid').refresh();
+                        }
+
+                        desbloqObject();
+
+                    }
+                }).fail(function (jqxhr, textStatus, error) {
+                    var err = textStatus + ', ' + error;
+                    console.log("Request Failed: " + err);
+                    desbloqObject();
+                });
+            }
+        });
+    });
+
+    function validDatos() {
+        $(".valError").removeClass("valError");
+        var objData = [];
+        var flg = true;
+
+        if ($("#ID_TRABAJADOR").data("kendoComboBox").value() == null || $("#ID_TRABAJADOR").data("kendoComboBox").value() == "") {
+            flg = false;
+            objData.push({ "ID_TRABAJADOR": [{ ErrorMessage: "Debe seleccionar un trabajador" }] })
+        }
+
+        if (flg) {
+            $("#divError").hide();
+        }
+        else {
+            $("#divError").html('<strong>No se puede grabar</strong><ul id="ulListaError"></ul>');
+            errorAddJS("divError", "ulListaError", objData)
+        }
+
+        return flg;
+    }
+</script>

@@ -1,0 +1,720 @@
+﻿@using Entidades
+@model BEReporteParqueAereo
+
+<script src="~/Content/Scripts/Base/RptParteMensualPA/js_Index.js"></script>
+
+
+<link href="~/Content/EstiloParqueAereo.css" rel="stylesheet" />
+
+<div class="row" style="padding-top:0px;">
+    <div class="contornoPA">
+
+
+        <div class="panel panel-primary">
+            <div class="panel-heading">
+                <h3 class="panel-title">
+                    <i class="fa fa-tasks fa"></i>&nbsp;
+                    Reporte de Parque Aéreo - Parte Mansual
+                </h3>
+            </div>
+
+            <div class="panel-body">
+                <!--cabeceras-->
+
+                <div>
+                    <ul class="nav nav-tabs">
+                        <li class="active"><a data-target="#set1" data-toggle="tab">1.- Aeronaves</a></li>
+                        <li><a data-target="#set2" data-toggle="tab">2.- Motor</a></li>
+                        <li><a data-target="#set3" data-toggle="tab">3.- Hélices</a></li>
+                    </ul>
+                </div>
+                <div class="tab-content">
+                    <div class="tab-pane active" id="set1">
+                        <div>
+                            <ul class="nav nav-tabs">
+                                <li class="active"><a data-target="#rpt4" data-toggle="tab">1.1.- Parte Mensual de Aeronaves</a></li>
+                                <li><a data-target="#rpt1" data-toggle="tab">1.2.- Parte Mensual de Horas de Vuelo</a></li>
+                                <li><a data-target="#rpt2" data-toggle="tab">1.3.- Resumen de Horas de Vuelo</a></li>
+                            </ul>
+                        </div>
+                        <div class="tab-content">
+
+                            <div class="tab-pane active" id="rpt4">
+                                @using (Html.BeginForm("formRpt4"))
+                                {
+                                    <div class="form-horizontal">
+                                        <fieldset class="dhhBorder">
+                                            <legend class="dhhBorder"><b>Filtros para parte Mensual de Aeronaves</b></legend>
+                                            <div class="row col-md-12">
+                                                <div class="row col-md-6">
+                                                    <div class="form-group">
+                                                        @Html.LabelFor(model => model.T_Genm_Persona_Juridica, new { @class = "control-label col-md-4" })
+                                                        <div class="col-md-8">
+                                                            @Html.ListBoxFor(model => model.l_T_Genm_Persona_Juridica_Id, new MultiSelectList(Model.T_Genm_Persona_Juridica, "ID_PERSONA_JURIDICA", "RAZON_SOCIAL"), new { @class = "form-control", @id = "l_T_Genm_Persona_Juridica_Id_RPT4" })
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row col-md-6">
+                                                    <div class="form-group">
+                                                        @Html.LabelFor(model => model.T_Mae_Tipo_Aeronave_pa, new { @class = "control-label col-md-4" })
+                                                        <div class="col-md-8">
+                                                            @Html.ListBoxFor(model => model.T_Mae_Tipo_Aeronave_pa, new MultiSelectList(Model.T_Mae_Tipo_Aeronave_pa, "ID_TIPO_AERONAVE_PA", "DESCRIPCION"), new { @class = "form-control", @id = "T_Mae_Tipo_Aeronave_pa4" })
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+
+                                            <div class="row col-md-12">
+                                                <div class="row col-md-6">
+                                                    <div class="form-group">
+                                                        @Html.LabelFor(model => model.MATRICULA, new { @class = "control-label col-md-4" })
+                                                        <div class="col-md-8">
+                                                            @Html.TextBoxFor(model => model.MATRICULA, new { @class = "form-control", @maxlength = "100", @minlength = "3", data_valid = "num_car_gui", @placeholder = "matricula Ejm. OB-1993", @id = "MATRICULA_RPT4" })
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row col-md-6">
+                                                    <div class="form-group">
+                                                        @Html.LabelFor(model => model.T_Mae_Ano, new { @class = "control-label col-md-4" })
+                                                        <div class="col-md-8">
+                                                            @Html.DropDownListFor(model => model.T_Mae_Ano, new SelectList(Model.T_Mae_Ano, "ID_ANO", "DESCRIPCION"), "", new { @placeholder = "[SELECCIONE]", @id = "T_Mae_Ano_RPT4" })
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                            <div class="row col-md-12">
+                                                <div class="row col-md-6">
+                                                    <div class="form-group">
+                                                        @Html.LabelFor(model => model.T_Mae_Mes, new { @class = "control-label col-md-4" })
+                                                        <div class="col-md-8">
+                                                            @Html.DropDownListFor(model => model.T_Mae_Mes, new SelectList(Model.T_Mae_Mes, "ID_MES", "DESCRIPCION"), "", new { @placeholder = "[SELECCIONE]", @id = "T_Mae_Mes_RPT4" })
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row col-md-12" align="center">
+                                                <button type="button" class="btn btn-primary btn-sm" name="btnMostrarRPT4" id="btnMostrarRPT4" value="btnMostrarRPT4">
+                                                    <span class="glyphicon glyphicon-search"></span>&nbsp;Mostrar
+                                                </button>
+                                                <button type="button" class="btn btn-default btn-sm" name="btnLimpiarRPT4" id="btnLimpiarRPT4" value="btnLimpiarRPT4">
+                                                    <span class="glyphicon glyphicon-refresh"></span>&nbsp;Limpiar
+                                                </button>
+                                                <button type="button" class="btn btn-primary btn-sm" name="btnExportarRPT4" id="btnExportarRPT4" value="btnExportarRPT4">
+                                                    <span class="glyphicon glyphicon-export"></span>&nbsp;Exportar
+                                                </button>
+                                            </div>
+                                            <div class="col-sm-12 col-md-12">
+                                                <div id="divErrorReporte4" class="alert alert-warning alert-dismissible" style="display: none">
+                                                    <strong>No se puede mostrar el reporte</strong>
+                                                    <ul id="ulListaErrorReporte4"></ul>
+                                                </div>
+                                            </div>
+                                        </fieldset>
+
+                                        <div class="row col-md-12">
+                                            <div align=center style="overflow:auto;height: 650px;padding:20px 0 0 0">
+                                                <div id="div_Report4"></div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                }
+                            </div>
+
+                            <div class="tab-pane" id="rpt1">
+                                @using (Html.BeginForm("formRpt1"))
+                                {
+                                    <div class="form-horizontal">
+                                        <fieldset class="dhhBorder">
+                                            <legend class="dhhBorder"><b>Filtros para Horas de Vuelo por Aeronave</b></legend>
+                                            <div class="row col-md-12">
+                                                <div class="row col-md-6">
+                                                    <div class="form-group">
+                                                        @Html.LabelFor(model => model.T_Genm_Persona_Juridica, new { @class = "control-label col-md-4" })
+                                                        <div class="col-md-8">
+                                                            @Html.ListBoxFor(model => model.l_T_Genm_Persona_Juridica_Id, new MultiSelectList(Model.T_Genm_Persona_Juridica, "ID_PERSONA_JURIDICA", "RAZON_SOCIAL"), new { @class = "form-control" })
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row col-md-6">
+                                                    <div class="form-group">
+                                                        @Html.LabelFor(model => model.T_Mae_Tipo_Aeronave_pa, new { @class = "control-label col-md-4" })
+                                                        <div class="col-md-8">
+                                                            @Html.ListBoxFor(model => model.T_Mae_Tipo_Aeronave_pa, new MultiSelectList(Model.T_Mae_Tipo_Aeronave_pa, "ID_TIPO_AERONAVE_PA", "DESCRIPCION"), new { @class = "form-control" })
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="row col-md-12">
+                                                <div class="row col-md-6">
+                                                    <div class="form-group">
+                                                        @Html.LabelFor(model => model.T_Mae_Ano, new { @class = "control-label col-md-4" })
+                                                        <div class="col-md-8">
+                                                            @Html.DropDownListFor(model => model.T_Mae_Ano, new SelectList(Model.T_Mae_Ano, "ID_ANO", "DESCRIPCION"), "", new { @placeholder = "[SELECCIONE]" })
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row col-md-6">
+                                                    <div class="form-group">
+                                                        @Html.LabelFor(model => model.MATRICULA, new { @class = "control-label col-md-4" })
+                                                        <div class="col-md-8">
+                                                            @Html.TextBoxFor(model => model.MATRICULA, new { @class = "form-control", @maxlength = "100", @minlength = "3", data_valid = "num_car_gui", @placeholder = "matricula Ejm. OB-1993" })
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="row col-md-12" align="center">
+                                                <button type="button" class="btn btn-primary btn-sm" name="btnMostrar" id="btnMostrar" value="btnMostrar">
+                                                    <span class="glyphicon glyphicon-search"></span>&nbsp;Mostrar
+                                                </button>
+                                                <button type="button" class="btn btn-default btn-sm" name="btnLimpiar" id="btnLimpiar" value="Limpiar">
+                                                    <span class="glyphicon glyphicon-refresh"></span>&nbsp;Limpiar
+                                                </button>
+                                                <button type="button" class="btn btn-primary btn-sm" name="btnExportar" id="btnExportar" value="Exportar">
+                                                    <span class="glyphicon glyphicon-export"></span>&nbsp;Exportar
+                                                </button>
+                                            </div>
+                                            <div class="col-sm-12 col-md-12">
+                                                <div id="divErrorReporte1" class="alert alert-warning alert-dismissible" style="display: none">
+                                                    <strong>No se puede mostrar el reporte</strong>
+                                                    <ul id="ulListaErrorReporte1"></ul>
+                                                </div>
+                                            </div>
+                                        </fieldset>
+
+                                        <div class="row col-md-12">
+                                            <div align=center style="overflow:auto;height: 650px;padding:20px 0 0 0">
+                                                <div id="div_Report1"></div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                }
+                            </div>
+
+                            <div class="tab-pane" id="rpt2">
+                                @using (Html.BeginForm("formRpt2"))
+                                {
+                                    <div class="form-horizontal">
+                                        <fieldset class="dhhBorder">
+                                            <legend class="dhhBorder"><b>Filtros para Resumen de Horas de Vuelo </b></legend>
+                                            <div class="row col-md-12">
+                                                <div class="row col-md-6">
+                                                    <div class="form-group">
+                                                        @Html.LabelFor(model => model.T_Genm_Persona_Juridica, new { @class = "control-label col-md-4" })
+                                                        <div class="col-md-8">
+                                                            @Html.ListBoxFor(model => model.l_T_Genm_Persona_Juridica_Id, new MultiSelectList(Model.T_Genm_Persona_Juridica, "ID_PERSONA_JURIDICA", "RAZON_SOCIAL"), new { @class = "form-control", @id = "l_T_Genm_Persona_Juridica_IdRpt2" })
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row col-md-6">
+                                                    <div class="form-group">
+                                                        @Html.LabelFor(model => model.T_Mae_Tipo_Aeronave_pa, new { @class = "control-label col-md-4" })
+                                                        <div class="col-md-8">
+                                                            @Html.ListBoxFor(model => model.T_Mae_Tipo_Aeronave_pa, new MultiSelectList(Model.T_Mae_Tipo_Aeronave_pa, "ID_TIPO_AERONAVE_PA", "DESCRIPCION"), new { @class = "form-control", @id = "T_Mae_Tipo_Aeronave_pa2" })
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                            <div class="row col-md-12">
+                                                <div class="row col-md-6">
+                                                    <div class="form-group">
+                                                        @Html.LabelFor(model => model.T_Mae_Ano, new { @class = "control-label col-md-4" })
+                                                        <div class="col-md-8">
+                                                            @Html.DropDownListFor(model => model.T_Mae_Ano, new SelectList(Model.T_Mae_Ano, "ID_ANO", "DESCRIPCION"), "", new { @placeholder = "[SELECCIONE]", @id = "T_Mae_AnoRPt2" })
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row col-md-12" align="center">
+                                                <button type="button" class="btn btn-primary btn-sm" name="btnMostrarRPT2" id="btnMostrarRPT2" value="btnMostrarRPT2">
+                                                    <span class="glyphicon glyphicon-search"></span>&nbsp;Mostrar
+                                                </button>
+                                                <button type="button" class="btn btn-default btn-sm" name="btnLimpiarRPT2" id="btnLimpiarRPT2" value="btnLimpiarRPT2">
+                                                    <span class="glyphicon glyphicon-refresh"></span>&nbsp;Limpiar
+                                                </button>
+                                                <button type="button" class="btn btn-primary btn-sm" name="btnExportarRPT2" id="btnExportarRPT2" value="btnExportarRPT2">
+                                                    <span class="glyphicon glyphicon-export"></span>&nbsp;Exportar
+                                                </button>
+                                            </div>
+                                            <div class="col-sm-12 col-md-12">
+                                                <div id="divErrorReporte2" class="alert alert-warning alert-dismissible" style="display: none">
+                                                    <strong>No se puede mostrar el reporte</strong>
+                                                    <ul id="ulListaErrorReporte2"></ul>
+                                                </div>
+                                            </div>
+                                        </fieldset>
+
+                                        <div class="row col-md-12">
+                                            <div align=center style="overflow:auto;height: 650px;padding:20px 0 0 0">
+                                                <div id="div_Report2"></div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                }
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="tab-pane" id="set2">
+                        <div>
+                            <ul class="nav nav-tabs">
+                                <li class="active"><a data-target="#rpt3" data-toggle="tab">2.1.- Parte Mensual de Motores</a></li>
+                                <li><a data-target="#rpt9" data-toggle="tab">2.2.- Parte Mensual de Horas de Vuelo de Motores</a></li>
+                                <li><a data-target="#rpt7" data-toggle="tab">2.3.- Resumen de Horas de Vuelo de Motores</a></li>
+                            </ul>
+                        </div>
+                        <div class="tab-content">
+                            <div class="tab-pane active" id="rpt3">
+                                @using (Html.BeginForm("formRpt3"))
+                                {
+                                    <div class="form-horizontal">
+                                        <fieldset class="dhhBorder">
+                                            <legend class="dhhBorder"><b>Filtros para parte Mensual de Motores</b></legend>
+                                            <div class="row col-md-12">
+                                                <div class="row col-md-6">
+                                                    <div class="form-group">
+                                                        @Html.LabelFor(model => model.T_Genm_Persona_Juridica, new { @class = "control-label col-md-4" })
+                                                        <div class="col-md-8">
+                                                            @Html.ListBoxFor(model => model.l_T_Genm_Persona_Juridica_Id, new MultiSelectList(Model.T_Genm_Persona_Juridica, "ID_PERSONA_JURIDICA", "RAZON_SOCIAL"), new { @class = "form-control", @id = "l_T_Genm_Persona_Juridica_Id_RPT3" })
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row col-md-6">
+                                                    <div class="form-group">
+                                                        @Html.LabelFor(model => model.T_Mae_Tipo_Aeronave_pa, new { @class = "control-label col-md-4" })
+                                                        <div class="col-md-8">
+                                                            @Html.ListBoxFor(model => model.T_Mae_Tipo_Aeronave_pa, new MultiSelectList(Model.T_Mae_Tipo_Aeronave_pa, "ID_TIPO_AERONAVE_PA", "DESCRIPCION"), new { @class = "form-control", @id = "T_Mae_Tipo_Aeronave_pa3" })
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="row col-md-12">
+                                                <div class="row col-md-6">
+                                                    <div class="form-group">
+                                                        @Html.LabelFor(model => model.MATRICULA, new { @class = "control-label col-md-4" })
+                                                        <div class="col-md-8">
+                                                            @Html.TextBoxFor(model => model.MATRICULA, new { @class = "form-control", @maxlength = "100", @minlength = "3", data_valid = "num_car_gui", @placeholder = "matricula Ejm. OB-1993", @id = "MATRICULA_RPT3" })
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row col-md-6">
+                                                    <div class="form-group">
+                                                        @Html.LabelFor(model => model.T_Mae_Ano, new { @class = "control-label col-md-4" })
+                                                        <div class="col-md-8">
+                                                            @Html.DropDownListFor(model => model.T_Mae_Ano, new SelectList(Model.T_Mae_Ano, "ID_ANO", "DESCRIPCION"), "", new { @placeholder = "[SELECCIONE]", @id = "T_Mae_Ano_RPT3" })
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row col-md-12">
+                                                <div class="row col-md-6">
+                                                    <div class="form-group">
+                                                        @Html.LabelFor(model => model.T_Mae_Mes, new { @class = "control-label col-md-4" })
+                                                        <div class="col-md-8">
+                                                            @Html.DropDownListFor(model => model.T_Mae_Mes, new SelectList(Model.T_Mae_Mes, "ID_MES", "DESCRIPCION"), "", new { @placeholder = "[SELECCIONE]", @id = "T_Mae_Mes_RPT3" })
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row col-md-12" align="center">
+                                                <button type="button" class="btn btn-primary btn-sm" name="btnMostrarRPT3" id="btnMostrarRPT3" value="btnMostrarRPT3">
+                                                    <span class="glyphicon glyphicon-search"></span>&nbsp;Mostrar
+                                                </button>
+                                                <button type="button" class="btn btn-default btn-sm" name="btnLimpiarRPT3" id="btnLimpiarRPT3" value="btnLimpiarRPT3">
+                                                    <span class="glyphicon glyphicon-refresh"></span>&nbsp;Limpiar
+                                                </button>
+                                                <button type="button" class="btn btn-primary btn-sm" name="btnExportarRPT3" id="btnExportarRPT3" value="btnExportarRPT3">
+                                                    <span class="glyphicon glyphicon-export"></span>&nbsp;Exportar
+                                                </button>
+                                            </div>
+                                            <div class="col-sm-12 col-md-12">
+                                                <div id="divErrorReporte3" class="alert alert-warning alert-dismissible" style="display: none">
+                                                    <strong>No se puede mostrar el reporte</strong>
+                                                    <ul id="ulListaErrorReporte3"></ul>
+                                                </div>
+                                            </div>
+                                        </fieldset>
+
+                                        <div class="row col-md-12">
+                                            <div align=center style="overflow:auto;height: 650px;padding:20px 0 0 0">
+                                                <div id="div_Report3"></div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                }
+                            </div>
+                            <div class="tab-pane" id="rpt9">
+                                @using (Html.BeginForm("formRpt9"))
+                                {
+                                    <div class="form-horizontal">
+                                        <fieldset class="dhhBorder">
+                                            <legend class="dhhBorder"><b>Filtros para Horas de Vuelo por Motor </b></legend>
+
+                                            <div class="row col-md-12">
+                                                <div class="row col-md-6">
+                                                    <div class="form-group">
+                                                        @Html.LabelFor(model => model.T_Genm_Persona_Juridica, new { @class = "control-label col-md-4" })
+                                                        <div class="col-md-8">
+                                                            @Html.ListBoxFor(model => model.l_T_Genm_Persona_Juridica_Id, new MultiSelectList(Model.T_Genm_Persona_Juridica, "ID_PERSONA_JURIDICA", "RAZON_SOCIAL"), new { @class = "form-control", @id = "l_T_Genm_Persona_Juridica_IdRpt9" })
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row col-md-6">
+                                                    <div class="form-group">
+                                                        @Html.LabelFor(model => model.T_Mae_Tipo_Aeronave_pa, new { @class = "control-label col-md-4" })
+                                                        <div class="col-md-8">
+                                                            @Html.ListBoxFor(model => model.T_Mae_Tipo_Aeronave_pa, new MultiSelectList(Model.T_Mae_Tipo_Aeronave_pa, "ID_TIPO_AERONAVE_PA", "DESCRIPCION"), new { @class = "form-control", @id = "T_Mae_Tipo_Aeronave_pa9" })
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+
+                                            <div class="row col-md-12">
+                                                <div class="row col-md-6">
+                                                    <div class="form-group">
+                                                        @Html.LabelFor(model => model.T_Mae_Ano, new { @class = "control-label col-md-4" })
+                                                        <div class="col-md-8">
+                                                            @Html.DropDownListFor(model => model.T_Mae_Ano, new SelectList(Model.T_Mae_Ano, "ID_ANO", "DESCRIPCION"), "", new { @placeholder = "[SELECCIONE]", @id = "T_Mae_AnoRPt9" })
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row col-md-6">
+                                                    <div class="form-group">
+                                                        @Html.LabelFor(model => model.MATRICULA, new { @class = "control-label col-md-4" })
+                                                        <div class="col-md-8">
+                                                            @Html.TextBoxFor(model => model.MATRICULA, new { @class = "form-control", @maxlength = "100", @minlength = "3", data_valid = "num_car_gui", @placeholder = "matricula Ejm. OB-1993", @id = "MATRICULA_RPT9" })
+                                                        </div>
+                                                    </div>
+                                                </div> 
+
+                                            </div>
+
+                                            <div class="row col-md-12" align="center">
+                                                <button type="button" class="btn btn-primary btn-sm" name="btnMostrarRPT9" id="btnMostrarRPT9" value="btnMostrarRPT9">
+                                                    <span class="glyphicon glyphicon-search"></span>&nbsp;Mostrar
+                                                </button>
+                                                <button type="button" class="btn btn-default btn-sm" name="btnLimpiarRPT9" id="btnLimpiarRPT9" value="btnLimpiarRPT9">
+                                                    <span class="glyphicon glyphicon-refresh"></span>&nbsp;Limpiar
+                                                </button>
+                                                <button type="button" class="btn btn-primary btn-sm" name="btnExportarRPT9" id="btnExportarRPT9" value="btnExportarRPT9">
+                                                    <span class="glyphicon glyphicon-export"></span>&nbsp;Exportar
+                                                </button>
+                                            </div>
+                                            <div class="col-sm-12 col-md-12">
+                                                <div id="divErrorReporte9" class="alert alert-warning alert-dismissible" style="display: none">
+                                                    <strong>No se puede mostrar el reporte</strong>
+                                                    <ul id="ulListaErrorReporte9"></ul>
+                                                </div>
+                                            </div>
+                                        </fieldset>
+
+                                        <div class="row col-md-12">
+                                            <div align=center style="overflow:auto;height: 650px;padding:20px 0 5px 0">
+                                                <div id="div_Report9"></div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                }
+                            </div>
+                            <div class="tab-pane" id="rpt7">
+                                @using (Html.BeginForm("formRpt7"))
+                                {
+                                    <div class="form-horizontal">
+                                        <fieldset class="dhhBorder">
+                                            <legend class="dhhBorder"><b>Filtros para Resumen de Horas de Vuelo de Motor </b></legend>
+                                            <div class="row col-md-12">
+                                                <div class="row col-md-6">
+                                                    <div class="form-group">
+                                                        @Html.LabelFor(model => model.T_Genm_Persona_Juridica, new { @class = "control-label col-md-4" })
+                                                        <div class="col-md-8">
+                                                            @Html.ListBoxFor(model => model.l_T_Genm_Persona_Juridica_Id, new MultiSelectList(Model.T_Genm_Persona_Juridica, "ID_PERSONA_JURIDICA", "RAZON_SOCIAL"), new { @class = "form-control", @id = "l_T_Genm_Persona_Juridica_IdRpt7" })
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row col-md-6">
+                                                    <div class="form-group">
+                                                        @Html.LabelFor(model => model.T_Mae_Ano, new { @class = "control-label col-md-4" })
+                                                        <div class="col-md-8">
+                                                            @Html.DropDownListFor(model => model.T_Mae_Ano, new SelectList(Model.T_Mae_Ano, "ID_ANO", "DESCRIPCION"), "", new { @placeholder = "[SELECCIONE]", @id = "T_Mae_AnoRPt7" })
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                            <div class="row col-md-12" align="center">
+                                                <button type="button" class="btn btn-primary btn-sm" name="btnMostrarRPT7" id="btnMostrarRPT7" value="btnMostrarRPT7">
+                                                    <span class="glyphicon glyphicon-search"></span>&nbsp;Mostrar
+                                                </button>
+                                                <button type="button" class="btn btn-default btn-sm" name="btnLimpiarRPT7" id="btnLimpiarRPT7" value="btnLimpiarRPT7">
+                                                    <span class="glyphicon glyphicon-refresh"></span>&nbsp;Limpiar
+                                                </button>
+                                                <button type="button" class="btn btn-primary btn-sm" name="btnExportarRPT7" id="btnExportarRPT7" value="btnExportarRPT7">
+                                                    <span class="glyphicon glyphicon-export"></span>&nbsp;Exportar
+                                                </button>
+                                            </div>
+                                            <div class="col-sm-12 col-md-12">
+                                                <div id="divErrorReporte7" class="alert alert-warning alert-dismissible" style="display: none">
+                                                    <strong>No se puede mostrar el reporte</strong>
+                                                    <ul id="ulListaErrorReporte7"></ul>
+                                                </div>
+                                            </div>
+                                        </fieldset>
+
+                                        <div class="row col-md-12">
+                                            <div align=center style="overflow:auto;height: 650px;padding:20px 0 5px 0">
+                                                <div id="div_Report7"></div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                }
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="tab-pane" id="set3">
+                        <div>
+                            <ul class="nav nav-tabs">
+                                <li class="active"><a data-target="#rpt5" data-toggle="tab">3.1.- Parte Mensual de Hélices</a></li>
+                                <li><a data-target="#rpt10" data-toggle="tab">3.2.- Parte Mensual de Horas de Vuelo de Hélices</a></li>
+                                <li><a data-target="#rpt8" data-toggle="tab">3.3.- Resumen de Horas de Vuelo de Hélices</a></li>
+                            </ul>
+                        </div>
+                        <div class="tab-content">
+                            <div class="tab-pane active" id="rpt5">
+                                @using (Html.BeginForm("formRpt5"))
+                                {
+                                    <div class="form-horizontal">
+                                        <fieldset class="dhhBorder">
+                                            <legend class="dhhBorder"><b>Filtros para parte Mensual de Hélices</b></legend>
+                                            <div class="row col-md-12">
+                                                <div class="row col-md-6">
+                                                    <div class="form-group">
+                                                        @Html.LabelFor(model => model.T_Genm_Persona_Juridica, new { @class = "control-label col-md-4" })
+                                                        <div class="col-md-8">
+                                                            @Html.ListBoxFor(model => model.l_T_Genm_Persona_Juridica_Id, new MultiSelectList(Model.T_Genm_Persona_Juridica, "ID_PERSONA_JURIDICA", "RAZON_SOCIAL"), new { @class = "form-control", @id = "l_T_Genm_Persona_Juridica_Id_RPT5" })
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row col-md-6">
+                                                    <div class="form-group">
+                                                        @Html.LabelFor(model => model.T_Mae_Tipo_Aeronave_pa, new { @class = "control-label col-md-4" })
+                                                        <div class="col-md-8">
+                                                            @Html.ListBoxFor(model => model.T_Mae_Tipo_Aeronave_pa, new MultiSelectList(Model.T_Mae_Tipo_Aeronave_pa, "ID_TIPO_AERONAVE_PA", "DESCRIPCION"), new { @class = "form-control", @id = "T_Mae_Tipo_Aeronave_pa5" })
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="row col-md-12">
+                                                <div class="row col-md-6">
+                                                    <div class="form-group">
+                                                        @Html.LabelFor(model => model.MATRICULA, new { @class = "control-label col-md-4" })
+                                                        <div class="col-md-8">
+                                                            @Html.TextBoxFor(model => model.MATRICULA, new { @class = "form-control", @maxlength = "100", @minlength = "3", data_valid = "num_car_gui", @placeholder = "matricula Ejm. OB-1993", @id = "MATRICULA_RPT5" })
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row col-md-6">
+                                                    <div class="form-group">
+                                                        @Html.LabelFor(model => model.T_Mae_Ano, new { @class = "control-label col-md-4" })
+                                                        <div class="col-md-8">
+                                                            @Html.DropDownListFor(model => model.T_Mae_Ano, new SelectList(Model.T_Mae_Ano, "ID_ANO", "DESCRIPCION"), "", new { @placeholder = "[SELECCIONE]", @id = "T_Mae_Ano_RPT5" })
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row col-md-12">
+                                                <div class="row col-md-6">
+                                                    <div class="form-group">
+                                                        @Html.LabelFor(model => model.T_Mae_Mes, new { @class = "control-label col-md-4" })
+                                                        <div class="col-md-8">
+                                                            @Html.DropDownListFor(model => model.T_Mae_Mes, new SelectList(Model.T_Mae_Mes, "ID_MES", "DESCRIPCION"), "", new { @placeholder = "[SELECCIONE]", @id = "T_Mae_Mes_RPT5" })
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="row col-md-12" align="center">
+                                                <button type="button" class="btn btn-primary btn-sm" name="btnMostrarRPT5" id="btnMostrarRPT5" value="btnMostrarRPT5">
+                                                    <span class="glyphicon glyphicon-search"></span>&nbsp;Mostrar
+                                                </button>
+                                                <button type="button" class="btn btn-default btn-sm" name="btnLimpiarRPT5" id="btnLimpiarRPT5" value="btnLimpiarRPT5">
+                                                    <span class="glyphicon glyphicon-refresh"></span>&nbsp;Limpiar
+                                                </button>
+                                                <button type="button" class="btn btn-primary btn-sm" name="btnExportarRPT5" id="btnExportarRPT5" value="btnExportarRPT5">
+                                                    <span class="glyphicon glyphicon-export"></span>&nbsp;Exportar
+                                                </button>
+                                            </div>
+                                            <div class="col-sm-12 col-md-12">
+                                                <div id="divErrorReporte5" class="alert alert-warning alert-dismissible" style="display: none">
+                                                    <strong>No se puede mostrar el reporte</strong>
+                                                    <ul id="ulListaErrorReporte5"></ul>
+                                                </div>
+                                            </div>
+                                        </fieldset>
+
+                                        <div class="row col-md-12">
+                                            <div align=center style="overflow:auto;height: 650px;padding:20px 0 0 0">
+                                                <div id="div_Report5"></div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                }
+                            </div>
+
+                            <div class="tab-pane" id="rpt10">
+                                @using (Html.BeginForm("formRpt10"))
+                                {
+                                    <div class="form-horizontal">
+                                        <fieldset class="dhhBorder">
+                                            <legend class="dhhBorder"><b>Filtros para Horas de Vuelo por Hélices</b></legend>
+
+                                            <div class="row col-md-12">
+                                                <div class="row col-md-6">
+                                                    <div class="form-group">
+                                                        @Html.LabelFor(model => model.T_Genm_Persona_Juridica, new { @class = "control-label col-md-4" })
+                                                        <div class="col-md-8">
+                                                            @Html.ListBoxFor(model => model.l_T_Genm_Persona_Juridica_Id, new MultiSelectList(Model.T_Genm_Persona_Juridica, "ID_PERSONA_JURIDICA", "RAZON_SOCIAL"), new { @class = "form-control", @id = "l_T_Genm_Persona_Juridica_IdRpt10" })
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row col-md-6">
+                                                    <div class="form-group">
+                                                        @Html.LabelFor(model => model.T_Mae_Tipo_Aeronave_pa, new { @class = "control-label col-md-4" })
+                                                        <div class="col-md-8">
+                                                            @Html.ListBoxFor(model => model.T_Mae_Tipo_Aeronave_pa, new MultiSelectList(Model.T_Mae_Tipo_Aeronave_pa, "ID_TIPO_AERONAVE_PA", "DESCRIPCION"), new { @class = "form-control", @id = "T_Mae_Tipo_Aeronave_pa10" })
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="row col-md-12">
+                                                <div class="row col-md-6">
+                                                    <div class="form-group">
+                                                        @Html.LabelFor(model => model.T_Mae_Ano, new { @class = "control-label col-md-4" })
+                                                        <div class="col-md-8">
+                                                            @Html.DropDownListFor(model => model.T_Mae_Ano, new SelectList(Model.T_Mae_Ano, "ID_ANO", "DESCRIPCION"), "", new { @placeholder = "[SELECCIONE]", @id = "T_Mae_AnoRPt10" })
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row col-md-6">
+                                                    <div class="form-group">
+                                                        @Html.LabelFor(model => model.MATRICULA, new { @class = "control-label col-md-4" })
+                                                        <div class="col-md-8">
+                                                            @Html.TextBoxFor(model => model.MATRICULA, new { @class = "form-control", @maxlength = "100", @minlength = "3", data_valid = "num_car_gui", @placeholder = "matricula Ejm. OB-1993", @id = "MATRICULA_RPT10" })
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="row col-md-12" align="center">
+                                                <button type="button" class="btn btn-primary btn-sm" name="btnMostrarRPT10" id="btnMostrarRPT10" value="btnMostrarRPT10">
+                                                    <span class="glyphicon glyphicon-search"></span>&nbsp;Mostrar
+                                                </button>
+                                                <button type="button" class="btn btn-default btn-sm" name="btnLimpiarRPT10" id="btnLimpiarRPT10" value="btnLimpiarRPT10">
+                                                    <span class="glyphicon glyphicon-refresh"></span>&nbsp;Limpiar
+                                                </button>
+                                                <button type="button" class="btn btn-primary btn-sm" name="btnExportarRPT10" id="btnExportarRPT10" value="btnExportarRPT10">
+                                                    <span class="glyphicon glyphicon-export"></span>&nbsp;Exportar
+                                                </button>
+                                            </div>
+                                            <div class="col-sm-12 col-md-12">
+                                                <div id="divErrorReporte5" class="alert alert-warning alert-dismissible" style="display: none">
+                                                    <strong>No se puede mostrar el reporte</strong>
+                                                    <ul id="ulListaErrorReporte5"></ul>
+                                                </div>
+                                            </div>
+                                        </fieldset>
+
+                                        <div class="row col-md-12">
+                                            <div align=center style="overflow:auto;height: 650px;padding:20px 0 0 0">
+                                                <div id="div_Report10"></div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                }
+                            </div>
+
+                            <div class="tab-pane" id="rpt8">
+                                @using (Html.BeginForm("formRpt8"))
+                                {
+                                    <div class="form-horizontal">
+                                        <fieldset class="dhhBorder">
+                                            <legend class="dhhBorder"><b>Filtros para Resumen de Horas de Vuelo de Hélices </b></legend>
+                                            <div class="row col-md-12">
+                                                <div class="row col-md-6">
+                                                    <div class="form-group">
+                                                        @Html.LabelFor(model => model.T_Genm_Persona_Juridica, new { @class = "control-label col-md-4" })
+                                                        <div class="col-md-8">
+                                                            @Html.ListBoxFor(model => model.l_T_Genm_Persona_Juridica_Id, new MultiSelectList(Model.T_Genm_Persona_Juridica, "ID_PERSONA_JURIDICA", "RAZON_SOCIAL"), new { @class = "form-control", @id = "l_T_Genm_Persona_Juridica_IdRpt8" })
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row col-md-6">
+                                                    <div class="form-group">
+                                                        @Html.LabelFor(model => model.T_Mae_Ano, new { @class = "control-label col-md-4" })
+                                                        <div class="col-md-8">
+                                                            @Html.DropDownListFor(model => model.T_Mae_Ano, new SelectList(Model.T_Mae_Ano, "ID_ANO", "DESCRIPCION"), "", new { @placeholder = "[SELECCIONE]", @id = "T_Mae_AnoRPt8" })
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                            <div class="row col-md-12" align="center">
+                                                <button type="button" class="btn btn-primary btn-sm" name="btnMostrarRPT8" id="btnMostrarRPT8" value="btnMostrarRPT8">
+                                                    <span class="glyphicon glyphicon-search"></span>&nbsp;Mostrar
+                                                </button>
+                                                <button type="button" class="btn btn-default btn-sm" name="btnLimpiarRPT8" id="btnLimpiarRPT8" value="btnLimpiarRPT8">
+                                                    <span class="glyphicon glyphicon-refresh"></span>&nbsp;Limpiar
+                                                </button>
+                                                <button type="button" class="btn btn-primary btn-sm" name="btnExportarRPT8" id="btnExportarRPT8" value="btnExportarRPT8">
+                                                    <span class="glyphicon glyphicon-export"></span>&nbsp;Exportar
+                                                </button>
+                                            </div>
+                                            <div class="col-sm-12 col-md-12">
+                                                <div id="divErrorReporte8" class="alert alert-warning alert-dismissible" style="display: none">
+                                                    <strong>No se puede mostrar el reporte</strong>
+                                                    <ul id="ulListaErrorReporte8"></ul>
+                                                </div>
+                                            </div>
+                                        </fieldset>
+
+                                        <div class="row col-md-12">
+                                            <div align=center style="overflow:auto;height: 650px;padding:20px 0 5px 0">
+                                                <div id="div_Report8"></div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                }
+                            </div>
+
+                        </div>
+                    </div>
+
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>

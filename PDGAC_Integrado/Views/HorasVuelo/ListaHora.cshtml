@@ -1,0 +1,61 @@
+﻿@using Entidades
+@model List<T_GENM_HORA>
+
+<style>
+    tr th, tr td {
+        min-width: 100px;
+        text-align: center;
+    }
+</style>
+
+<div class="form-horizontal">
+    <fieldset class="dhhBorder" style="margin-top: 20px;">
+        <legend class="dhhBorder">Acciones</legend>
+
+        <button type="button" class="btn btn-primary modalMTC" data-url="@Url.Action("RegistroHorasVuelo", ViewBag.CONSULTA_HORAS_VUELO)">Registro de Horas de Vuelo</button>
+    </fieldset>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-striped table-bordered table-condensed table-hover">
+        <thead>
+            <tr>
+                <th class="text-left">PERSONAL AERONAUTICO</th>
+                <th>HORAS</th>
+                <th>IFR</th>
+                <th>DIURNO</th>
+                <th>NOCTURNO</th>
+                <th>INSTRUCTOR</th>
+                <th>INTERNACIONAL</th>
+                <th>REFORZADA</th>
+                <th>OBSERVACION</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td class="text-left"><a href="javascript:void(0)" onclick="editarHorasVuelo('@item.ID_HORA')">@item.NOMBRE_COMPLETO</a></td>
+                    <td>@item.HORAH     : @item.HORAM.ToString().PadLeft(2, '0')</td>
+                    <td>@item.IFRH      : @item.IFRM.ToString().PadLeft(2, '0')</td>
+                    <td>@item.DIURH     : @item.DIURM.ToString().PadLeft(2, '0')</td>
+                    <td>@item.NOCTH     : @item.NOCTM.ToString().PadLeft(2, '0')</td>                 
+                    <td>@item.INSTRUH   : @item.INSTRUM.ToString().PadLeft(2, '0')</td>
+                    <td>@item.INTERH    : @item.INTERM.ToString().PadLeft(2, '0')</td>
+                    <td>@item.REFORH    : @item.REFORM.ToString().PadLeft(2, '0')</td>
+                    <td>
+                        <textarea class="form-control" readonly>@item.OBSERVACION</textarea>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<script>
+    function editarHorasVuelo(ID_HORA) {
+        var url = "/HorasVuelo/EditarHorasVuelo?ID_HORA=" + ID_HORA;
+
+        modalAjaxRequestGet2(url, "", "", "");
+    }
+</script>

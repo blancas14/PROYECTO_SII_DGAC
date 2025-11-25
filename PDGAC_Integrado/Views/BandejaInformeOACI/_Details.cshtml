@@ -1,0 +1,226 @@
+﻿@model Entidades.T_GENM_INFORME_OACI
+
+<link href="~/Content/StyleDGAC.css" rel="stylesheet" />
+
+<style>
+    .k-grid-header thead th {
+        font-weight: bold !important;
+        text-align: center !important;
+    }
+
+    .k-grid-content .k-state-selected {
+        font-weight: bold;
+        color: #337ab7 !important;
+        background: white;
+    }
+
+    .k-grid-content tr:hover {
+        color: black;
+        font-weight: bold;
+    }
+
+    .cumplido {
+        background-color: #92D050 !important;
+    }
+</style>
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title">
+                <strong>Informe OACI: (@(Model.ID_SEGUIMIENTO_OACI == (int)EnumSeguimientoOaci.Enviado ? "Enviado" : "Por Enviar"))</strong>
+            </h4>
+        </div>
+        <div class="modal-body">
+            <div class="panel panel-info">
+                <div class="panel-heading">
+                    <h3 class="panel-title fw-semibold">
+                        <i class="fa fa-address-card-o"></i> Datos del Personal
+                    </h3>
+                    <span class="pull-right clickable"><i class="glyphicon glyphicon-chevron-up"></i></span>
+                </div>
+                <div class="panel-body">
+                    <div class="form-horizontal">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label class="col-md-4 control-label">Nombres</label>
+                                    <div class="col-md-8">
+                                        <p class="form-control-static">@Model.NOMBRES</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label class="col-md-4 control-label">Apellido Paterno</label>
+                                    <div class="col-md-8">
+                                        <p class="form-control-static">@Model.APELLIDO_PATERNO</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label class="col-md-4 control-label">Apellido Materno</label>
+                                    <div class="col-md-8">
+                                        <p class="form-control-static">@Model.APELLIDO_MATERNO</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label class="col-md-4 control-label">Dirección MTC</label>
+                                    <div class="col-md-8">
+                                        <p class="form-control-static">@Model.DESC_DIRECCION_MTC</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label class="col-md-4 control-label">Coordinación Técnica</label>
+                                    <div class="col-md-8">
+                                        <p class="form-control-static">@Model.DESC_COORDINACION</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel panel-info">
+                <div class="panel-heading">
+                    <h3 class="panel-title fw-semibold">
+                        <i class="fa fa-tasks"></i> Datos del Puesto
+                    </h3>
+                    <span class="pull-right clickable"><i class="glyphicon glyphicon-chevron-up"></i></span>
+                </div>
+                <div class="panel-body">
+                    <div class="form-horizontal">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label class="col-md-4 control-label">Cargo</label>
+                                    <div class="col-md-8">
+                                        <p class="form-control-static">@Model.DESC_CARGO_DGAC</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="form-group">
+                                    <label class="col-md-2 control-label">Actividades y/o Servicios</label>
+                                    <div class="col-md-10">
+                                        <ul class="list-unstyled">
+                                            @foreach (var o_Gend_Actividad_Cargo in (IEnumerable<Entidades.T_GEND_ACTIVIDAD_CARGO>)ViewBag.SelCargoActividad)
+                                            {
+                                                <li>@(o_Gend_Actividad_Cargo.NRO_ACTIVIDAD). @o_Gend_Actividad_Cargo.DESCRIPCION</li>
+                                            }
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel panel-info">
+                <div class="panel-heading">
+                    <h3 class="panel-title fw-semibold">
+                        <i class="fa fa-calendar"></i> Datos del Informe
+                    </h3>
+                    <span class="pull-right clickable"><i class="glyphicon glyphicon-chevron-up"></i></span>
+                </div>
+                <div class="panel-body">
+                    <div class="form-horizontal">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label for="ID_MES" class="col-md-4 control-label asterisco">Mes</label>
+                                    <div class="col-md-8">
+                                        <p class="form-control-static">@Model.DESC_MES</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-8">
+                                <div class="form-group">
+                                    <label class="col-md-2 control-label asterisco">Fecha</label>
+                                    <div class="col-md-10">
+                                        <p class="form-control-static">
+                                            <span data-for="XFECHA_INFORME_INICIO">@Model.XFECHA_INFORME_INICIO</span>
+                                            -
+                                            <span data-for="XFECHA_INFORME_FINAL">@Model.XFECHA_INFORME_FINAL</span>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel panel-info">
+                <div class="panel-heading">
+                    <h3 class="panel-title fw-semibold">
+                        <i class="fa fa-book"></i> Datos de la Actividad
+                    </h3>
+                    <span class="pull-right clickable"><i class="glyphicon glyphicon-chevron-up"></i></span>
+                </div>
+                <div class="panel-body">
+                    <div class="ui-toolbar">
+                        <button data-url="@Url.Action("XlsReportActividadInforme", new { XID_INFORME_OACI = Model.XID_INFORME_OACI })" type="button" class="btn btn-success downloadMTC">
+                            <i class="fa fa-file-excel-o"></i> Reporte Actividades
+                        </button>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>N°</th>
+                                    <th>ACTIVIDAD</th>
+                                    <th>ENTREGABLE</th>
+                                    <th>F. INICIO</th>
+                                    <th>F. FIN</th>
+                                    <th>F. CUMPLIDO</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var o_Gend_Actividad_Informe in (List<Entidades.T_GEND_ACTIVIDAD_INFORME>)ViewBag.SelActividadInforme)
+                                {
+                                    <tr style="background:@(o_Gend_Actividad_Informe.ID_EST_ACTIVIDAD_OACI == 0
+                                            ? "#FFFFFF" : (o_Gend_Actividad_Informe.ID_EST_ACTIVIDAD_OACI == 1 ? "#F8D7AA" : "#92D050"))">
+                                        <td data-title="N°">@o_Gend_Actividad_Informe.ITEM</td>
+                                        <td data-title="ACTIVIDAD">@o_Gend_Actividad_Informe.ACTIVIDAD</td>
+                                        <td data-title="ENTREGABLE">@o_Gend_Actividad_Informe.ENTREGABLE</td>
+                                        <td data-title="F. INICIO">@o_Gend_Actividad_Informe.XFECHA_PROGRAMA_INICIO</td>
+                                        <td data-title="F. FIN">@o_Gend_Actividad_Informe.XFECHA_PROGRAMA_FINAL</td>
+                                        <td data-title="F. CUMPLIDO">@(String.IsNullOrEmpty(o_Gend_Actividad_Informe.XFECHA_CUMPLIDO) ? "PENDIENTE" : o_Gend_Actividad_Informe.XFECHA_CUMPLIDO)</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <a href="#demo" data-toggle="collapse" class="fw-semibold">Ver Leyenda</a>
+                    <p></p>
+                    <div id="demo" class="collapse in">
+                        <div class="d-flex">
+                            <div class="d-flex align-items-center">
+                                <span class="dot dot-success dot-xl cumplido"></span> <strong>Cumplido</strong>
+                            </div>
+                            <div class="d-flex align-items-center">
+                                <span class="dot dot-warning dot-xl"></span> <strong>En proceso</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
+        </div>
+    </div>
+</div>

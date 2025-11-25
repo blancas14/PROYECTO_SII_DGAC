@@ -1,0 +1,167 @@
+﻿@using Entidades
+@model T_GENM_SUCESO_NO
+@{
+    ViewBag.Title = "Index";
+}
+<link href="~/Content/bootstrap-toggle-master/css/bootstrap-toggle.min.css" rel="stylesheet">
+<link rel="stylesheet" href="~/Content/bootstrap-fileinput-master/css/fileinput.css" />
+
+<link href="https://fonts.googleapis.com/css?family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link href="~/Content/EstiloSSP.css" rel="stylesheet" />
+
+<script src="~/Content/bootstrap-toggle-master/js/bootstrap-toggle.min.js"></script>
+
+<script src="~/Content/bootstrap-fileinput-master/js/fileinput.js" type="text/javascript"></script>
+<script src="~/Content/bootstrap-fileinput-master/js/locales/es.js" type="text/javascript"></script>
+<script src="~/Content/Scripts/Base/NotificacionObligatoria/js_IndexNav.js"></script>
+
+<style>
+    .k-combobox {
+        width: 100%;
+    }
+    #gridDatosBasico thead th {
+        font-weight: bold !important;
+        text-align: center !important;
+        font-family: 'Arial Narrow';
+        letter-spacing: 0.0625em;
+    }
+
+    #gridDatosBasico tr:hover {
+        color: black;
+        font-weight: bold;
+        font-style: oblique;
+        font-family: 'Arial Narrow';
+        letter-spacing: 0.0625em;
+        background-color: #d9edf7;
+    }
+
+    #gridDatosBasico tr {
+        color: black;
+        font-family: 'Arial Narrow';
+        letter-spacing: 0.0625em;
+    }
+
+    #gridDatosVehiculo thead th {
+        font-weight: bold !important;
+        text-align: center !important;
+        font-family: 'Arial Narrow';
+        letter-spacing: 0.0625em;
+    }
+
+    #gridDatosVehiculo tr:hover {
+        color: black;
+        font-weight: bold;
+        font-style: oblique;
+        font-family: 'Arial Narrow';
+        letter-spacing: 0.0625em;
+        background-color: #d9edf7;
+    }
+
+    #gridDatosVehiculo tr {
+        color: black;
+        font-family: 'Arial Narrow';
+        letter-spacing: 0.0625em;
+    }
+</style>
+
+<div class="panel panel-primary boxes">
+    <div class="panel-heading">
+        <div class="panel-title">
+            <div class="row">
+                <div class="col-sm-6" align="left">
+                    <i class="fa fa-tasks fa"></i>
+                    Formulario de Notifiación Obligatoria @Model.NUMERO_GENERADO
+                </div>
+                <div class="col-sm-6" align="right">
+                    @Model.DEPENDENCIA_COD
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <div class="panel-body">
+
+        @{Html.RenderPartial("DatosDependencia", Model);}
+
+        @{Html.RenderPartial("DatosTipoSucesoNav", Model);}
+
+        @{Html.RenderPartial("DatosSucesoNav", Model);}
+
+        @*@{Html.RenderPartial("DatosObsSuceso", Model);}*@
+
+        @*@{Html.RenderPartial("DatosNotificador", Model.o_T_GENM_NOTIFICADOR_NO);}*@
+
+        @{Html.RenderPartial("DatosBasicoNav", Model);}
+
+        @{Html.RenderPartial("DatosArchivoObs", Model);}
+
+        @*@{Html.RenderPartial("DatosNavegacion", Model.o_T_GENM_DATOS_NAV_NO);}*@
+
+        <div class="row fuente">
+            <div class="col-sm-12 col-md-12">
+                <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaError"></ul>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <div class="panel-footer">
+        <div class="row">
+            @if (Model.FLG_VALIDA_ENVIO)
+            {
+                if (!Model.FLG_USUARIO)
+                {
+                    <div class="col-sm-6" align="left">
+                        <button type="button" class="btn btn-default" id="btnBack"><i class="fa fa-arrow-left"></i> <span class="hidden-xs">Regresar</span></button>
+                    </div>
+                }
+                else
+                {
+                    if (Model.FLG_ADMIN)
+                    {
+                        <div class="col-sm-6" align="left">
+                            <button type="button" class="btn btn-default" id="btnBackAdmin"><i class="fa fa-arrow-left"></i> <span class="hidden-xs">Regresar</span></button>
+                        </div>
+                    }
+                    else
+                    {
+                        if (Model.FLG_TRABAJADOR)
+                        {
+                            <div class="col-sm-6" align="left">
+                                <button type="button" class="btn btn-default" id="btnBackDSA"><i class="fa fa-arrow-left"></i> <span class="hidden-xs">Regresar</span></button>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="col-sm-6" align="left">
+                                <button type="button" class="btn btn-default" id="btnBackAdmin"><i class="fa fa-arrow-left"></i> <span class="hidden-xs">Regresar</span></button>
+                            </div>
+                        }
+                    }
+
+                }
+            }
+            else
+            {
+                if (!Model.FLG_USUARIO)
+                {
+                    <div class="col-sm-6" align="left">
+                        <button type="button" class="btn btn-default" id="btnBack"><i class="fa fa-arrow-left"></i> <span class="hidden-xs">Regresar</span></button>
+                    </div>
+                    <div class="col-sm-6" align="right">
+                        <button type="button" class="btn btn-primary" id="btnSaveNAV"><i class="glyphicon glyphicon-floppy-save"></i><span class="hidden-xs">Guardar</span></button>
+                    </div>
+                }
+                else
+                {
+                    <div class="col-sm-6" align="left">
+                        <button type="button" class="btn btn-default" id="btnBackAdmin"><i class="fa fa-arrow-left"></i> <span class="hidden-xs">Regresar</span></button>
+                    </div>
+                }
+            }
+                    
+        </div>
+    </div>
+</div>

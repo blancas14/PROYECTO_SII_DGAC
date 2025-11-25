@@ -1,0 +1,114 @@
+﻿@using UtilFactoria;
+@model Entidades.T_GENM_PLAN_VIGI_ANUAL_DS
+<div role="tabpanel" class="tab-pane active" id="listProgramadas">
+    <br />
+    <div class="panel-group" id="accordion">
+        @{
+            var count = 0;
+        }
+
+        @foreach (var itemes in Model.T_Genm_Inspeccion_Lista.l_T_MAE_MES_PROGRAMADA.Where(x => x.ID_TIPO_ACTIVIDAD_DS == (int)UtilFactoria.EnumTipoActividad.Id_Programada).ToList())
+        {
+            count = count + 1;
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <a data-toggle="collapse" data-parent="#accordion" href='#@itemes.DESCRIPCION'>
+                        <span class="glyphicon glyphicon-calendar"></span> <strong>  @itemes.DESCRIPCION </strong>
+                    </a>
+                </div>
+                @if (count == 1)
+                {
+                    @Html.Raw("<div style='height: auto;' id='" + itemes.DESCRIPCION + "' class='panel-collapse collapse in listapanel'>")
+                }
+                else
+                {
+                    @Html.Raw("<div style='height: auto;' id='" + itemes.DESCRIPCION + "' class='panel-collapse collapse listapanel'>")
+                }
+
+                <div class="panel-body">
+                    <div class="row">
+                        <div class="col-sm-12 col-md-12">
+                            <div class="table-responsive">
+                                <table class="table table-striped table-bordered table-hover table-condensed" id="tblContenido">
+                                    <thead>
+                                        <tr>
+                                            <th style="text-align:center;display:none;"></th>
+                                            <th style="text-align:center;display:none;"></th>
+                                            <th style="text-align:center;">EMPRESA</th>
+                                            <th style="text-align:center;">GIRO</th>
+                                            <th style="text-align:center;">TIPO INSPECCIÓN</th>
+                                            <th style="text-align:center;">FECHA INICIO</th>
+                                            <th style="text-align:center;">FECHA FIN</th>
+                                            <th style="text-align:center;">Acciones</th>
+                                        </tr>
+
+                                    </thead>
+                                    <tbody>
+                                        @{ 
+                                            string valorTipoInspecciones = string.Join(", ", Enum.GetValues(typeof(Enum_Lista_Tipo_SMS))
+                                                                                        .Cast<Enum_Lista_Tipo_SMS>()
+                                                                                        .Select(v => ((int)v).ToString()));
+                                            int flg_tipo_inspeccion = 0;
+                                            
+                                        }
+                                        @foreach (var item in Model.T_Genm_Inspeccion_Lista.l_T_GEND_ACTIVIDAD_DS.Where(p => p.ID_MES == itemes.ID_MES && p.ID_TIPO_ACTIVIDAD_DS == itemes.ID_TIPO_ACTIVIDAD_DS).ToList())
+                                        {
+                                            
+
+                                            flg_tipo_inspeccion = valorTipoInspecciones.Contains(item.ID_TIPO_INSPECCION.ToString()) ? 1 : 0;
+
+                                            <tr>
+                                                <td style="display:none;">@item.ID_ACTIVIDAD_DS</td>
+                                                <td style="display:none;">@item.XID_ACTIVIDAD_DS</td>
+                                                <td>@item.RAZON_SOCIAL</td>
+                                                <td>@item.DESC_GIRO</td>
+                                                <td style="text-align:center;">@item.DESC_TIPO_INSPECCION</td>
+                                                <td style="text-align:center;">@item.XFECHA_INICIO</td>
+                                                <td style="text-align:center;">@item.XFECHA_FIN</td>
+                                                <td><a class='btn btn-primary btn-sm btnRegInspeccion' data-toggle='tooltip' onclick="verInspeccion('@item.XID_ACTIVIDAD_DS','@item.ID_MES','@item.DESC_ANO','@item.URL_VALIDACION','@flg_tipo_inspeccion')" data-placement='bottom' title='Ver Inspección'><span class='glyphicon glyphicon-eye-open'></span> Ver Inspeccion</a></td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                @Html.Raw("</div>")
+
+            </div>
+
+        }
+    </div>
+
+</div>
+
+<script>
+    function verInspeccion(id, mes, anio, urlx, flg_tipo_inspeccion) {
+        console.log(id);
+        console.log(mes);
+        console.log(anio);
+        console.log(urlx);
+        console.log(flg_tipo_inspeccion);
+        console.log($("#Id_Anio_Inicio").val());
+        console.log($("#Id_Mes_Inicio").val());
+        console.log(Boolean(flg_tipo_inspeccion));
+        
+        if (urlx == "1")
+        {
+            if (flg_tipo_inspeccion == "1") {
+                url = "/InspeccionListaDSA/IndexSMS?Index=" + id;
+            } else {
+                url = "/InspeccionListaDSA/Index?Index=" + id;
+            }
+
+            window.location = url;
+        } else {
+            url = "/Inspeccion/Inspeccion";
+            modalAjaxRequestGet(url, "", "", "IDINSPECCION=" + " " + "&ID_ACTIVIDAD=" + id);
+        }        
+        
+    }
+
+</script>

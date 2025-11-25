@@ -1,0 +1,116 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades
+@model T_GENM_DISCREPANCIA_MEDICO
+
+
+<script src="~/Content/Scripts/Base/InspeccionMedico/js_Discrepancia.js"></script>
+
+@Html.HiddenFor(model => model.XID_DISCREPANCIA_MEDICO)
+
+<div class="modal-dialog modal-md">
+    <div class="modal-content">
+        <div class="modal-header-primary" style="cursor: pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            <h4 class="modal-title" id="myModalLabel">Discrepancia</h4>
+        </div>
+        <div class="modal-body">
+            <div class="row form-horizontal">
+
+                <div class="col-sm-12 col-md-12">
+
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-group">
+                            <label class="col-sm-3 control-label small asterisco" id="lblfechavencimiento">Fecha Vencimiento</label>
+                            <div class="col-sm-9">
+                                @Html.TextBoxFor(model => model.FECHA_VENCIMIENTO, new { @class = "form-control", @style = "width:100%" })
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="divFlgFechaVenc" style="display: none" class="col-sm-12 col-md-12">
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-group">
+                            <label class="col-sm-3 control-label small">Asignar la misma fecha</label>
+                            <div class="col-sm-9">
+                                @Html.CheckBoxFor(model => model.FLG_FECHA_VENCIMIENTO)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-12 col-md-12">
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-group">
+                            <label class="col-sm-3 control-label small asterisco">Nivel de Gravedad</label>
+                            <div class="col-md-9">
+                                @Html.DropDownListFor(model => model.XDISCREP_CRI_COORDI_DS
+                                                                      , new SelectList(ViewBag.ListaCripticidad, "XDISCREP_CRITICIDAD_DS", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control input-sm selectpicker" })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-12 col-md-12">
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-group">
+                            <div class="col-sm-3 control-label small">
+                                @Html.DropDownListFor(model => model.XTIPO_SUSTENTO, new SelectList(ViewBag.ListaTipoSustento, "XID_TIPO_SUSTENTO", "DESCRIPCION"), new { @class = "form-control input-sm selectpicker" })
+                                <label class="asterisco"></label>
+                            </div>
+                            <div class="col-md-9">
+                                @Html.TextBoxFor(model => model.DOCUMENTO_SUSTENTO, new { @class = "form-control ", @data_toggle = "tooltip", @data_placement = "top", @title = "SUSTENTO LEGAL: RAP XX.XX", @style = "text-transform: none;", @maxlength = "1999" })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-12 col-md-12">
+                    <div class="col-sm-12 col-md-12">
+                        <div class="form-group">
+                            <label class="col-sm-3 control-label small asterisco">Detalle </label>
+                            <div class="col-sm-9">
+                                @Html.TextAreaFor(model => model.OBSERVACION_DISC, new { @class = "form-control", @maxlength = "3985", @rows = "6", @style = "text-transform: none;" })
+                                <span id="chars"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-12 col-md-12">
+                    <div class="col-sm-12 col-md-12">
+                        <p>
+                            <button type="button" class="btn btn-primary btn-sm "
+                                    id="btnAgregarFileD" >
+                                Agregar Archivo
+                            </button>
+                            <button type="button" class="btn btn-danger btn-sm"                                    
+                                    id="btnEliminarFileD">
+                                Eliminar Archivo
+                            </button>
+                            <button type="button" class="btn btn-default btn-sm"                                    
+                                    id="btnDescargarFileD">
+                                Descargar Archivo
+                            </button>
+
+                        </p>
+                        <div id="gridFilesDiscrepancia"></div>
+                        <p></p>
+                    </div>
+                </div>
+                
+                <div class="col-sm-12 col-md-12">
+                    <div id="divErrorDiscrepa" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaDiscrepa"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">            
+            <button type="button" class="btn btn-default btn-sm " id="btnCancelarModalDiscrepancia" data-dismiss="modal">Cancelar</button>
+            <button type="button" class="btn btn-primary btn-sm" id="btnRegistroDiscrepancia">Guardar</button>
+        </div>
+    </div>
+</div>

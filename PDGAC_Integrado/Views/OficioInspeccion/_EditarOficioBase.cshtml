@@ -1,0 +1,410 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades
+@model T_GENM_OFICIO_INSPECCION
+
+<script src="~/Content/Scripts/Base/OficioInspeccion/js_EditarOficioBase.js"></script>
+
+<style>
+    .k-dropdown {
+        width: 100%;
+    }
+
+    .scroller {
+        height: 700px;
+        overflow: scroll;
+    }
+
+</style>
+
+
+
+@Html.HiddenFor(model => model.XID_OFICIO_INSPECCION)
+@Html.HiddenFor(model => model.XID_INSPECTOR, new { @id = "XID_INSPECTOR_OFICIO" })
+@Html.HiddenFor(model => model.DESCRIPCION_CARGO)
+@Html.HiddenFor(model => model.XID_COORDINACION_TECNICA)
+@Html.HiddenFor(model => model.XID_DIRECCION_COORDINACION)
+@Html.HiddenFor(model => model.XTIPO_OFICIO)
+@Html.HiddenFor(model => model.XID_OFICIO_REFERENCIA)
+@Html.HiddenFor(model => model.XID_DIRECTOR)
+@Html.HiddenFor(model => model.CT_GENM_INSPECCION_BASE.XID_INSPECCION_BASE)
+@Html.HiddenFor(model => model.CT_GENM_INSPECCION.CT_GENM_ACTIVIDAD_DS.XID_PERSONA_JURIDICA, new { @id = "CT_GENM_ACTIVIDAD_DS_XID_PERSONA_JURIDICA" })
+@Html.HiddenFor(model => model.CT_GENM_INSPECCION.CT_GENM_ACTIVIDAD_DS.XID_DIRECCION_COORDINACION, new { @id = "CT_GENM_ACTIVIDAD_DS_XID_DIRECCION_COORDINACION" })
+@Html.HiddenFor(model => model.XID_INSPECCION, new { @id = "XINSPECCION" })
+@Html.HiddenFor(model => model.CT_GENM_INSPECCION.XFLG_VALIDAR, new { @id = "XFLG_VALIDAR" })
+@Html.HiddenFor(model => model.XID_TIPO_INSPECCION)
+
+<input type="hidden" name="XOFICIO_INSPEC" id="XOFICIO_INSPEC" value="" />
+<input type="hidden" name="XOFICIO_INSPEC_REITE" id="XOFICIO_INSPEC" value="" />
+<input type="hidden" name="FLG_GENOFICIO" id="FLG_GENOFICIO" value="0" />
+<input type="hidden" name="FLG_GENOFICIO_REITERATIVO" id="FLG_GENOFICIO_REITERATIVO" value="0" />
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header-primary" style="cursor: pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            <h4 class="modal-title" id="myModalLabel">
+                @if (Model.XID_OFICIO_INSPECCION.Equals(" ") && Model.XTIPO_OFICIO.Equals("OFICIO"))
+                {
+                    <text>Registro de Oficio</text>
+                }
+                else if (!Model.XID_OFICIO_INSPECCION.Equals(" ") && Model.XTIPO_OFICIO.Equals("OFICIO"))
+                {
+                    <text>Editar Oficio</text>
+                }
+                else if (Model.XID_OFICIO_INSPECCION.Equals(" ") && Model.XTIPO_OFICIO.Equals("REITERATIVO"))
+                {
+                    <text>Registro de Reiterativo</text>
+                }
+                else if (!Model.XID_OFICIO_INSPECCION.Equals(" ") && Model.XTIPO_OFICIO.Equals("REITERATIVO"))
+                {
+                    <text>Editar Riterativo</text>
+
+                }
+            </h4>
+
+        </div>
+        <div class="modal-body scroller">
+            <div class="row form-horizontal">
+
+
+                <div class="col-sm-12 col-md-12">
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder">Datos del Documento</legend>
+
+                        @if (Model.XTIPO_OFICIO.Equals("REITERATIVO"))
+                        {
+                            <div class="col-sm-12 col-md-12">
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label small">Número Oficio Referencia</label>
+                                    <div class="col-sm-9">
+                                        @Html.DropDownListFor(model => model.ID_OFICIO_REFERENCIA, new SelectList(ViewBag.ListaOficios, "ID_OFICIO_REFERENCIA", "NUMERO_OFICIO_COMPLETO"), new { @class = "form-control input-sm", @style = "width:100%" })
+                                        @*Html.TextBoxFor(model => model.NUMERO_OFICIO_COMPLETO, new { @class = "form-control input-sm", @style = "width:100%", @readonly = "readonly"})*@
+                                    </div>
+                                </div>
+                            </div>
+                        }
+
+                        <div class="col-sm-5 col-md-5">
+                            <div class="form-group">
+                                <label class="col-sm-3 control-label small">Número Oficio</label>
+                                <div class="col-sm-3">
+                                    @Html.TextBoxFor(model => model.NUMERO_OFICIO, new { @class = "form-control input-sm", @style = "width:100%" })
+                                </div>
+                                <div class="col-sm-6">
+                                    @Html.TextBoxFor(model => model.SIGLAS_OFICIO, new { @class = "form-control input-sm", @style = "width:100%", @maxlength = "40" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-3 col-md-3">
+                            <div class="form-group">
+                                <label class="col-sm-3 control-label small">Fecha Oficio </label>
+                                <div class="col-md-9">
+                                    @Html.TextBoxFor(model => model.FECHA_OFICIO, new { @class = "form-control input-sm", @style = "width:100%" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-4 col-md-4">
+                            <div class="form-group">
+                                <label class="col-sm-6 control-label small">Mostrar Fecha en Doc?. </label>
+                                <div class="col-md-3">
+                                    @Html.RadioButtonFor(model => model.FLG_FECHA_DOC, "false", new { @checked = "checked" }) Si
+                                </div>
+                                <div class="col-md-3">
+                                    @Html.RadioButtonFor(model => model.FLG_FECHA_DOC, "true") No
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </fieldset>
+                </div>
+
+                <div class="col-sm-12 col-md-12">
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder">Dirigido a</legend>
+                        <div class="col-sm-4 col-md-4">
+                            <div class="form-group">
+                                <label class="col-sm-3 control-label small">Título</label>
+                                <div class="col-md-9">
+                                    @Html.DropDownListFor(model => model.XID_ACRONIMO_OFICIO
+                                                                                        , new SelectList(ViewBag.ListaAcronimo, "XID_ACRONIMO", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control input-sm selectpicker" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-8 col-md-8">
+                            <div class="form-group">
+                                <label class="col-sm-2 control-label small">Nombre</label>
+                                <div class="col-md-9">
+                                    @Html.DropDownListFor(model => model.XID_CONTACTO
+                                , new SelectList(ViewBag.ListaContacto, "XCONTACTO", "NOMBRE_COMPLETO"), "[SELECCIONE]", new { @class = "form-control input-sm selectpicker", @style = "width:100%" })
+                                </div>
+                                <div class="col-md-1">
+                                    <a id='btnRegContacto' class='btn btn-primary btn-sm ' data-toggle='tooltip' data-placement='bottom' title='Agregar Contacto'><span class='glyphicon glyphicon-user'></span></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-12 col-md-12">
+                            <div class="form-group">
+                                <label class="col-sm-1 control-label small">Dirección</label>
+                                <div class="col-md-11">
+                                    @Html.TextBoxFor(model => model.DIRECCION_OFICIO, new { @class = "form-control input-sm", @style = "width:100%;text-transform: none;" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-12 col-md-12">
+                            <fieldset class="dhhBorder">
+                                <legend class="dhhBorder">Referencia</legend>
+
+                                <div class="col-sm-12 col-md-12">
+                                    <div class="form-group">
+                                        <div class="col-md-12">
+                                            @*Html.DropDownListFor(model => model.XCONTACTO, new SelectList(ViewBag.ListaxContacto, "XCONTACTO", "NOMBRE_COMPLETO"), new { @class = "form-control input-sm", @style = "width:100%" })*@
+                                            @Html.ListBoxFor(model => model.XCONTACTO, new MultiSelectList(Model.T_GENM_CONTACTO, "XCONTACTO", "NOMBRE_COMPLETO"), new { @class = "form-control input-sm", @style = "width:100%" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div style="display: none">
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <div class="col-md-12">
+                                                @Html.TextBoxFor(model => model.REFERENCIA_1, new { @class = "form-control input-sm", @placeholder = "Referencia 1" })
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <div class="col-md-12">
+                                                @Html.TextBoxFor(model => model.REFERENCIA_2, new { @class = "form-control input-sm", @placeholder = "Referencia 2" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <div class="col-md-12">
+                                                @Html.TextBoxFor(model => model.REFERENCIA_3, new { @class = "form-control input-sm", @placeholder = "Referencia 3" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <div class="col-md-12">
+                                                @Html.TextBoxFor(model => model.REFERENCIA_4, new { @class = "form-control input-sm", @placeholder = "Referencia 4" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <div class="col-md-12">
+                                                @Html.TextBoxFor(model => model.REFERENCIA_5, new { @class = "form-control input-sm", @placeholder = "Referencia 5" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
+                                        <div class="form-group">
+                                            <div class="col-md-12">
+                                                @Html.TextBoxFor(model => model.REFERENCIA_6, new { @class = "form-control input-sm", @placeholder = "Referencia 6" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </div>
+
+
+                    </fieldset>
+
+                </div>
+
+                <div class="col-sm-12 col-md-12">
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder">Considerandos y Conclusiones</legend>
+                        <fieldset class="dhhBorder">
+                            <legend class="dhhBorder">Considerandos</legend>
+                            <div class="col-sm-10 col-md-10">
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label small">Considerandos</label>
+                                    <div class="col-md-10">
+                                        @Html.TextAreaFor(model => model.CONSIDERACION_1, new { @class = "form-control input-sm", @placeholder = "Considerando 1", @maxlength = "2900", @style = "width:100%; text-transform: none;", @rows = "2" })
+                                        @*Html.TextBoxFor(model => model.CONSIDERACION_1, new { @class = "form-control input-sm", @style = "width:100%; text-transform: none;", @placeholder = "Considerando 1", @maxlength = "2900" })*@
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-2 col-md-2">
+                                <div class="form-group">
+                                    <div class="col-md-12">
+                                        @Html.DisplayFor(model => model.XFECHAINSPECCION, new { @class = "form-control", @id = "FECHA_INSPECCION_OFICIO" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-12 col-md-12">
+                                <div class="form-group">
+                                    <div class="col-md-12">
+                                        @Html.TextAreaFor(model => model.CONSIDERACION_2, new { @class = "form-control input-sm", @placeholder = "Considerando 2", @maxlength = "2900", @style = "width:100%; text-transform: none;", @rows = "2" })
+                                        @*Html.TextBoxFor(model => model.CONSIDERACION_2, new { @class = "form-control input-sm", @placeholder = "Considerando 2", @maxlength = "2900", @style = "width:100%; text-transform: none;" })*@
+                                    </div>
+                                </div>
+                            </div>
+                        </fieldset>
+
+                        <fieldset class="dhhBorder">
+                            <legend class="dhhBorder">Conclusión</legend>
+
+                            <div class="col-sm-12 col-md-12">
+                                <div class="form-group">
+                                    <label class="col-sm-1 control-label small">Conclusión</label>
+                                    <div class="col-md-11">
+                                        @Html.TextAreaFor(model => model.CONCLUSION_1, new { @class = "form-control input-sm", @placeholder = "Conclusion 1", @maxlength = "2900", @style = "width:100%; text-transform: none;", @rows = "6" })
+                                        @*Html.TextBoxFor(model => model.CONCLUSION_1, new { @class = "form-control input-sm", @placeholder = "Conclusion 1", @maxlength = "2900", @style = "width:100%; text-transform: none;" })*@
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <div class="col-md-12">
+                                        @Html.TextBoxFor(model => model.CONCLUSION_2, new { @class = "form-control input-sm", @placeholder = "Conclusion 2", @maxlength = "190", @style = "width:100%; text-transform: none;" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <div class="col-md-12">
+                                        @Html.TextBoxFor(model => model.CONCLUSION_3, new { @class = "form-control input-sm", @placeholder = "Conclusion 3", @maxlength = "190", @style = "width:100%; text-transform: none;" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label small">Firma</label>
+                                    <div class="col-md-10">
+                                        @Html.DropDownListFor(model => model.XID_FIRMA_OFICIO, new SelectList(ViewBag.ListaFirmaOficio, "XID_FIRMA_OFICIO", "NOMBRE_CARGO"), new { @class = "form-control input-sm selectpicker" })
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-6 col-md-6">
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label small">Cargo</label>
+                                    <div class="col-md-10">
+                                        @Html.DropDownListFor(model => model.XID_CARGO_FIRMA, new SelectList(ViewBag.ListaCargoFirma, "XCARGO", "DESCRIPCION"), new { @class = "form-control input-sm selectpicker" })
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-sm-6 col-md-6" style="display:none;">
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label small">Director</label>
+                                    <div class="col-md-10">
+                                        @Html.TextBoxFor(model => model.XNOMBRECOMPLETO, new { @class = "form-control input-sm", @readonly = "readonly" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-md-6" style="display:none;">
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label small">Cargo</label>
+                                    <div class="col-md-10">
+                                        @Html.TextBoxFor(model => model.XCARGOCOMPLETO, new { @class = "form-control input-sm", @readonly = "readonly" })
+                                    </div>
+                                </div>
+                            </div>
+
+                        </fieldset>
+
+                        <fieldset class="dhhBorder">
+                            <legend class="dhhBorder">c.c. :</legend>
+
+                            <div class="col-sm-12 col-md-12">
+                                <div class="form-group">
+                                    <div class="col-md-12">
+                                        @Html.ListBoxFor(model => model.XID_TRABAJADOR, new MultiSelectList(Model.T_GENM_TRABAJADOR, "XID_TRABAJADOR", "NOMBRE_COMPLETO"), new { @class = "form-control input-sm", @style = "width:100%" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div style="display: none">
+                                <div class="col-sm-4 col-md-4">
+                                    <div class="form-group">
+                                        <div class="col-md-12">
+                                            @Html.TextBoxFor(model => model.COPIA_1, new { @class = "form-control input-sm", @placeholder = "C.C 1" })
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-4 col-md-4">
+                                    <div class="form-group">
+                                        <div class="col-md-12">
+                                            @Html.TextBoxFor(model => model.COPIA_2, new { @class = "form-control input-sm", @placeholder = "C.C 2" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-4 col-md-4">
+                                    <div class="form-group">
+                                        <div class="col-md-12">
+                                            @Html.TextBoxFor(model => model.COPIA_3, new { @class = "form-control input-sm", @placeholder = "C.C 3" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-4 col-md-4">
+                                    <div class="form-group">
+                                        <div class="col-md-12">
+                                            @Html.TextBoxFor(model => model.COPIA_4, new { @class = "form-control input-sm", @placeholder = "C.C 4" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-4 col-md-4">
+                                    <div class="form-group">
+                                        <div class="col-md-12">
+                                            @Html.TextBoxFor(model => model.COPIA_5, new { @class = "form-control input-sm", @placeholder = "C.C 5" })
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </fieldset>
+
+                        <div class="col-sm-12 col-md-12">
+                            <div class="col-sm-8 col-md-8">
+                                <div class="form-group">
+                                    <label class="col-sm-2 control-label small">Comentarios</label>
+                                    <div class="col-md-10">
+                                        @Html.TextAreaFor(model => model.COMENTARIOS, new { @class = "form-control input-sm", @placeholder = "Comentarios", @maxlength = "150", @style = "width:100%; text-transform: none;" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-4 col-md-4">
+                                <div class="form-group">
+                                    <label for="" class="col-md-4 control-label small  ">Tipo Reporte</label>
+                                    <div class="col-md-8">
+                                        @Html.DropDownList("TIPO_REPORTE", new SelectList(new List<Object>{
+                                                new { value = "" , text = "[SELECCIONE]" },
+                                                new { value = 1 , text = "ARCHIVO" },
+                                                new { value = 2 , text = "OPERADOR"}
+                                                }, "value", "text"
+                                                   ), new { @class = "form-control input-sm selectpicker", @data_width = "100%" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                    </fieldset>
+                </div>
+
+
+
+
+                <div class="col-sm-12 col-md-12">
+                    <div id="divErrorOficio" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaOficio"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-primary btn-sm" id="btnVistaPreviaOfico">Vista Previa</button>
+            <button type="button" class="btn btn-default btn-sm " id="btnCancelarModalOficio" data-dismiss="modal">Cancelar</button>
+            <button type="button" class="btn btn-primary btn-sm" id="btnRegistroOficio">Guardar</button>
+            <button type="button" class="btn btn-primary btn-sm" id="btnValidarOficio">Validar</button>
+        </div>
+    </div>
+</div>

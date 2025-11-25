@@ -1,0 +1,272 @@
+﻿@using UtilFactoria
+@using Entidades;
+@model Entidades.T_GENM_CONTACTO_CERTIFICACION
+
+@Html.HiddenFor(model => model.XPERSONA_NATURAL, new { id = "XPERSONA_NATURAL" })
+@Html.HiddenFor(model => model.XPERSONA_JURIDICA, new { id = "XPERSONA_JURIDICA" })
+@Html.HiddenFor(model => model.XCONTACTO_CERTIFICACION, new { id = "XCONTACTO_CERTIFICACION" })
+@Html.HiddenFor(model => model.XCERTIFICACION, new { id = "XCERTIFICACION" })
+
+
+
+
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content" id="modalRegistroContactoCertificacion">
+            <div class="modal-header-primary" style="cursor:pointer;">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                <h4 class="modal-title" id="myModalLabel">Buscar Contactos</h4>
+            </div>
+
+            <div class="modal-body">
+            <div id="SeccionDetalleCertificacion" >
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder">Criterios de Busqueda</legend>
+
+                    <div class="row">
+                        <div class="col-sm-12 col-md-12">
+                            <div class="form-horizontal">
+
+                                <div class="col-sm-12 col-md-12">
+                                    <div class="form-group">
+                                        <label class="col-xs-3 control-label" for="APEPATERNO">INGRESE NOMBRE COMPLETO</label>
+                                        <div class="col-xs-6">
+                                            @Html.TextBox("txtBuscarNombreCompleto", "", new { @class = "form-control", data_valid = "", autocomplete = "off" })
+
+                                        </div>
+                                        <div class="col-xs-3">
+                                            <button type="button" title="Agregar nuevo Persona Natural"
+                                                    data-url="@Url.Action("PersonaNatural", "Contacto", new { PersonaNatural = " " })"
+                                                    data-div="divModalPersonaNatural"
+                                                    data-contenedor="contenedorModalPersonaNatural"
+                                                    class="btn btn-primary btn-sm modalMTC">
+                                                <span class="glyphicon glyphicon-new-window"></span>  Nueva Persona Natural
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+
+                    </div>
+                </fieldset>
+
+                </div>
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <div id="gridPersonas">
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row form-horizontal">
+                    <div class="col-sm-4 col-md-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.APELLIDO_PATERNO, new { @class = "col-md-3 control-label small" })
+                            <div class="col-md-9">
+                                @Html.TextBoxFor(model => model.APELLIDO_PATERNO, new { @class = "form-control input-sm", @readonly = "readonly", @id = "APELLIDO_PATERNO_CERTIFICACION" })
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4 col-md-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.APELLIDO_MATERNO, new { @class = "col-md-3 control-label small" })
+                            <div class="col-md-9">
+                                @Html.TextBoxFor(model => model.APELLIDO_MATERNO, new { @class = "form-control input-sm", @readonly = "readonly" ,@id="APELLIDO_MATERNO_CERTIFICACION"})
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4 col-md-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.NOMBRES, new { @class = "col-md-3 control-label small" })
+                            <div class="col-md-9">
+                                @Html.TextBoxFor(model => model.NOMBRES, new { @class = "form-control input-sm", @readonly = "readonly",@id="NOMBRES_CERTIFICACION"})
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row form-horizontal">
+                    <div class="col-sm-4 col-md-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.TIPO_DOCUMENTO, new { @class = "col-md-3 control-label small" })
+                            <div class="col-md-9">
+                                @Html.TextBoxFor(model => model.TIPO_DOCUMENTO, new { @class = "form-control input-sm", @readonly = "readonly" ,@id="TIPO_DOCUMENTO_CERTIFICACION"})
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4 col-md-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.NUMERO_DOCUMENTO, new { @class = "col-md-3 control-label small" })
+                            <div class="col-md-9">
+                                @Html.TextBoxFor(model => model.NUMERO_DOCUMENTO, new { @class = "form-control input-sm", @readonly = "readonly" ,@id="NUMERO_DOCUMENTO_CERTIFICACION"})
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4 col-md-4">
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.XCARGO, new { @class = "col-md-3 control-label small" })
+                            <div class="col-md-9">
+                                @Html.DropDownList("XCARGO", new SelectList(ViewBag.ListaCARGO, "XCARGO", "DESCRIPCION"), new { @class = "form-control", @data_width = "100%", @multiple = "multiple" })
+
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="row form-horizontal">
+                <div class="col-sm-12 col-md-12">
+                    <div id="divErrorContacto" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaErrorContacto"></ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary btn-sm" id="btnAsignarContacto">Guardar</button>
+                <button type="button" class="btn btn-default btn-sm" data-dismiss="modal">Cancelar</button>
+            </div>
+
+
+
+        </div>
+    </div>
+<div id="contenedorModalPersonaNatural" class="modal fade in">
+    <div id="divModalPersonaNatural"> </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+
+        $("#XCARGO").css({ "width": "100%", "height": "auto" }).kendoComboBox({
+            placeholder: "[SELECCIONE]",
+            dataTextField: "text",
+            dataValueField: "value",
+            filter: "contains",
+            change: function () {
+                var cmb = this;
+                if (cmb.selectedIndex < 0) {
+                    cmb.value('');
+                }
+            },
+        });
+
+        var Contacto = $("#XCONTACTO_CERTIFICACION").val().trim();
+        if (Contacto == "") {
+        } else {
+            $("#SeccionDetalleCertificacion").hide();
+            $("#txtBuscarNombreCompleto").removeAttr("readonly").attr("readonly", "readonly");
+        }
+        
+        $("#btnAsignarContacto").click(function (e) {
+            bootbox.confirm("¿Desea grabar a la nueva persona?", function (res) {
+                if (res) {
+                    var oContacto = {
+                        XCONTACTO_CERTIFICACION: $("#XCONTACTO_CERTIFICACION").val(),
+                        XPERSONA_NATURAL: $("#XPERSONA_NATURAL").val(),
+                        XPERSONA_JURIDICA: $("#XPERSONA_JURIDICA").val(),
+                        XCERTIFICACION: $("#XCERTIFICACION").val(),
+                        XCARGO: $("#XCARGO").data("kendoComboBox").value(),
+                        FLG_ESTADO: $('#FLG_ESTADO').is(':checked') == true ? true : false,
+                        ID_USUARIO_REG: $("#ID_USUARIO_REG").val(),
+                        FEC_REG: $("#FEC_REG").val(),
+                        ID_USUARIO_ACT: $("#ID_USUARIO_ACT").val(),
+                        FEC_ACT: $("#FEC_ACT").val()
+                    };
+
+                    $.ajax({
+                        datatype: 'json',
+                        contentType: "application/json",
+                        url: '/Contacto/SaveContactoCertificacion',
+                        type: 'POST',
+                        data: JSON.stringify({ oContacto: oContacto }),
+                        beforeSend: function () {
+
+                        },
+                        success: function (data) {
+                            console.log(data);
+                            if (!data.rpta) {
+                                errorAddModelo("divErrorContacto", "ulListaErrorContacto", data.errores);
+                            } else {
+                                $("[data-dismiss=modal]").trigger({ type: "click" });
+                                cargarGridContacto();
+                            }
+                        }
+                    }).fail(function (jqxhr, textStatus, error) {
+                        var err = textStatus + ', ' + error;
+                        console.log("Request Failed: " + err);
+                    });
+
+                }
+            });
+        });
+
+    });
+
+    $('#txtBuscarNombreCompleto').typeahead({
+        source: function (query, process) {
+            if (query.length > 2){
+            return $.getJSON(
+                '/Contacto/ListarPersonas',
+                { filtro: query },
+                function (data) {
+                    var dato = [];
+                    $.each(data.l_Autocomplete, function (index, item) {
+                        dato.push({
+                            label: item.label,
+                            value: item.value
+                        });
+
+                    });
+                    return process(dato);
+
+                });
+            }
+        },
+        displayText: function (item) { return item.label; },
+        updater: function (item) {
+            //Guardar el valor en hidden
+            console.log("'" + item.value + "' selected.");
+            $("#XPERSONA_NATURAL").val(item.value);
+            var tipo = "contacto";
+            $.ajax({
+                datatype: 'json',
+                contentType: "application/json",
+                url: '/Contacto/Detalle_Persona_Natural',
+                type: 'POST',
+                data: JSON.stringify({ PersonaNatural: $("#XPERSONA_NATURAL").val().trim(), tipo: tipo }),// { PersonaNatural: $("#XPERSONA_NATURAL").val().trim() },
+                beforeSend: function () {
+                    //bloquoteModal('frmCiudad');
+                },
+                success: function (JsonResponse) {
+                    var data = JsonResponse.l_PersonaNatural;
+                    console.log(data);
+                    $("#APELLIDO_PATERNO_CERTIFICACION").val(data[0].APELLIDO_PATERNO);
+                    $("#APELLIDO_MATERNO_CERTIFICACION").val(data[0].APELLIDO_MATERNO);
+                    $("#NOMBRES_CERTIFICACION").val(data[0].NOMBRE);
+                    $("#NUMERO_DOCUMENTO_CERTIFICACION").val(data[0].NUMERO_DOCUMENTO);
+                    $("#TIPO_DOCUMENTO_CERTIFICACION").val(data[0].TIPO_DOCUMENTO);
+                }
+            }).fail(function (jqxhr, textStatus, error) {
+                var err = textStatus + ', ' + error;
+                console.log("Request Failed: " + err);
+            });
+
+            return item.label;
+        }
+    });
+
+</script>
+

@@ -1,0 +1,270 @@
+﻿@using Entidades
+@model T_GENM_PERSONAL_AERONAUTICO
+@{
+    ViewBag.Title = "Resumen Personal";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="~/Content/EstiloLicencia.css" rel="stylesheet" />
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            Consulta de Licencias y Habilitaciones
+        </h3>
+    </div>
+    <div class="panel-body">
+        <div style="max-width:990px; padding:10px;">
+            <div style="padding-bottom:10px;">
+                <a href="@Url.Action("PerAeronauticoExtranet")" class="btn btn-default"><i class="fa fa-arrow-circle-left"></i> Regresar</a>
+            </div>
+            <table border="1" width="100%" style="margin-bottom:10px">
+                <tr>
+                    <th style="text-align:center; background-color: whitesmoke; font-family: Arial; padding: 10px 5px;">
+                        <img id="foto_percard2" src="@Url.Action("foto_percard", "Upload")?img=@Model.ARCHIVO_FOTO" width="120" height="140" />
+                        <br />
+                        <span style="font-size: 12px; letter-spacing: 6px; font-weight: 700;">@Model.NOMBRE_COMPLETO (CODIGO : @Model.ID_PERSONAL_AERONAUTICO)</span>
+                        <button class="btn" onclick="goPersonalAeronautico('@Model.XID_PERSONAL_AERONAUTICO')"><span class="glyphicon glyphicon-search"></span></button>
+                    </th>
+                </tr>
+            </table>
+            <div class="table-responsive">
+                <table border="1" width="100%" style="margin-bottom:10px">
+                    <tr>
+                        <th colspan="4" style="background-color: whitesmoke; font-size: 12px; font-family: Arial; padding: 10px; ">VINCULOS LABORALES</th>
+                    </tr>
+                    <tr>
+                        <th style="background-color: whitesmoke; font-size: 12px; font-family: Arial; padding: 10px;">RAZON SOCIAL</th>
+                        <th style="background-color: whitesmoke; font-size: 12px; font-family: Arial; padding: 10px;">FUNCION</th>
+                        <th style="background-color: whitesmoke; font-size: 12px; font-family: Arial; padding: 10px;">FECHA INICIO</th>
+                        <th style="background-color: whitesmoke; font-size: 12px; font-family: Arial; padding: 10px;">FECHA TERMINO</th>
+                    </tr>
+                    @foreach (var item in Model.l_GEND_VINCULO_LABORAL)
+                    {
+                        <tr style="font-size:12px">
+                            <td style="padding:5px">@item.RAZON_SOCIAL</td>
+                            <td style="padding:5px">@item.DESCRIPCION_FUNCION</td>
+                            <td style="padding:5px">DEL: @item.XFECHA_INICIO</td>
+                            <td style="padding:5px">AL: @item.XFECHA_TERMINO</td>
+                        </tr>
+                    }
+                </table>
+            </div>
+
+            <div class="table-responsive">
+                <table border="1" width="100%" style="margin-bottom: 10px; min-width: 500px;">
+                    <tr>
+                        <th colspan="7" style="background-color: whitesmoke; font-size: 12px; font-family: Arial; padding: 10px; ">LICENCIAS</th>
+                    </tr>
+                    <tr style="background-color: whitesmoke; font-size: 12px; ">
+                        <th style="padding:5px">NUMERO</th>
+                        <th style="padding:5px">LEGAJO</th>
+                        <th style="padding:5px">CONCEPTO/OBSERVACIONES</th>
+                        <th style="padding:5px">EXPEDICION O EVALUACION</th>
+                        <th style="padding:5px">VENCIMIENTO O PROX.EVAL</th>
+                        <th style="padding:5px">PRORROGA</th>
+                        <th style="padding:5px 10px; text-align: center"><span class="glyphicon glyphicon-time"></span></th>
+                    </tr>
+                    @foreach (var LICENCIA in Model.l_GENM_LICENCIA)
+                    {
+                        <tr style="font-size: 12px">
+                            @if (LICENCIA.FLG_HISTORICO)
+                            {
+                                <td style="padding:5px"><span style="background:#ccc">@LICENCIA.NRO_LICENCIA</span></td>
+                                <td style="padding:5px"><span style="background:#ccc">@LICENCIA.NRO_LEGAJO</span></td>
+                                <td style="padding:5px;font-weight:700; letter-spacing:2px"><span style="background:#ccc">@LICENCIA.TIPO_LICENCIA</span></td>
+                                <td style="padding:5px"><span style="background:#ccc">@LICENCIA.FECHA_EXPEDICION</span></td>
+                                <td style="padding:5px"></td>
+                                <td style="padding:5px"></td>
+                                <td>
+                                    @if (LICENCIA.FLG_ACU_HORA)
+                                    {
+                                        @*<a href="" class="btn disabled"><span class="glyphicon glyphicon-time"></span></a>*@
+                                    }
+                                </td>
+                            }
+                            else
+                            {
+                                <td style="padding:5px">@LICENCIA.NRO_LICENCIA</td>
+                                <td style="padding:5px">@LICENCIA.NRO_LEGAJO</td>
+                                <td style="padding:5px;font-weight:700; letter-spacing:2px">@LICENCIA.TIPO_LICENCIA</td>
+                                <td style="padding:5px">@LICENCIA.FECHA_EXPEDICION</td>
+                                <td style="padding:5px"></td>
+                                <td style="padding:5px"></td>
+                                <td>
+                                    @if (LICENCIA.FLG_ACU_HORA)
+                                    {
+                                        @*<a href="@Url.Action("ResumenHorasVuelo", "HorasVuelo")?ID_PERSONAL_AERONAUTICO=@LICENCIA.XID_PERSONAL_AERONAUTICO&ID_TIPO_LICENCIA=@LICENCIA.XID_TIPO_LICENCIA" class="btn" data-toggle="tooltip" data-placement="top" title="Consulta General de Horas de Vuelo"><span class="glyphicon glyphicon-time"></span></a>*@
+                                    }
+                                </td>
+                            }
+
+                        </tr>
+                        if (LICENCIA.FLG_SUSPENCION)
+                        {
+                            <tr style="font-size: 12px; color: red">
+                                <td style="padding:5px"></td>
+                                <td style="padding:5px"></td>
+                                <td style="padding:5px">SUSPENDIDO : @LICENCIA.XFECHA_SUSPENCION - @LICENCIA.MOTIVO_SUSPENCION</td>
+                                <td style="padding:5px"></td>
+                                <td style="padding:5px"></td>
+                                <td style="padding:5px"></td>
+                                <td></td>
+                            </tr>
+                        }
+                        if (!String.IsNullOrEmpty(LICENCIA.OBSERVACION))
+                        {
+                            <tr style="font-size: 12px; color: red">
+                                <td style="padding:5px"></td>
+                                <td style="padding:5px"></td>
+                                <td style="padding:5px">@LICENCIA.OBSERVACION</td>
+                                <td style="padding:5px"></td>
+                                <td style="padding:5px"></td>
+                                <td style="padding:5px"></td>
+                                <td></td>
+                            </tr>
+                        }
+                        if (LICENCIA.FLG_CONVALIDACION_LICENCIA)
+                        {
+                            <tr style="font-size: 12px; color:red">
+                                <td style="padding:5px"></td>
+                                <td style="padding:5px"></td>
+                                <td style="padding:5px">Convalidacion de Licencia: SI</td>
+                                <td style="padding:5px"></td>
+                                <td style="padding:5px"></td>
+                                <td style="padding:5px"></td>
+                                <td></td>
+                            </tr>
+                        }
+                        if (!String.IsNullOrEmpty(LICENCIA.ESTADO_CARD) && !LICENCIA.FLG_HISTORICO)
+                        {
+                            <tr style="font-size: 12px; color: red">
+                                <td style="padding:5px"></td>
+                                <td style="padding:5px"></td>
+                                <td style="padding:5px">@LICENCIA.ESTADO_CARD</td>
+                                <td style="padding:5px"></td>
+                                <td style="padding:5px"></td>
+                                <td style="padding:5px"></td>
+                                <td></td>
+                            </tr>
+                        }
+                        if (LICENCIA.FLG_SIN_RESTRICCION)
+                        {
+                            <tr style="font-size: 12px; color: red;">
+                                <td style="padding:5px"></td>
+                                <td style="padding:5px"></td>
+                                <td style="padding: 5px; font-weight: 600">@LICENCIA.TIPO_RESTRICCION</td>
+                                <td style="padding:5px"></td>
+                                <td style="padding:5px"></td>
+                                <td style="padding:5px"></td>
+                                <td></td>
+                            </tr>
+                        }
+
+                        foreach (var EVALUACION_LIC in Model.l_GENM_EVALUACION_LIC.Where(x => x.ID_LICENCIA == LICENCIA.ID_LICENCIA))
+                        {
+                            <tr style="font-size: 12px;">
+                                <td style="padding:5px"></td>
+                                <td style="padding:5px"></td>
+                                <td style="padding: 5px;">@EVALUACION_LIC.TIPO_EVALUACION</td>
+                                <td style="padding:5px">@EVALUACION_LIC.XFECHA_PROX_EVALUACION</td>
+                                <td style="padding:5px">@EVALUACION_LIC.XFECHA_VENCIMIENTO</td>
+                                <td style="padding:5px; color: red">@EVALUACION_LIC.XFECHA_PRORROGA</td>
+                                <td></td>
+                            </tr>
+                        }
+
+                        foreach (var HABILITACION_LIC in Model.l_GENM_HABILITACION_LIC.Where(x => x.ID_LICENCIA == LICENCIA.ID_LICENCIA))
+                        {
+                            <tr style="font-size: 12px; color: blue">
+                                <td style="padding:5px"></td>
+                                <td style="padding:5px"></td>
+                                <td style="padding:5px; font-weight:600;">
+                                    <i class="fa fa-caret-right"></i> @HABILITACION_LIC.TIPO_HABILITACION @if (HABILITACION_LIC.NRO_ORDEN != 0)
+                                    { <text>(@HABILITACION_LIC.NRO_ORDEN)</text> }
+                                </td>
+                                <td style="padding:5px">@HABILITACION_LIC.XFECHA_EXPEDICION</td>
+                                <td style="padding:5px"></td>
+                                <td style="padding:5px"></td>
+                                <td></td>
+                            </tr>
+
+                            if (HABILITACION_LIC.FLG_SUSPENCION)
+                            {
+                                <tr style="font-size: 12px; color: red">
+                                    <td style="padding:5px"></td>
+                                    <td style="padding:5px"></td>
+                                    <td style="padding:5px">SUSPENDIDO : @HABILITACION_LIC.XFECHA_SUSPENCION - @HABILITACION_LIC.MOTIVO_SUSPENCION</td>
+                                    <td style="padding:5px"></td>
+                                    <td style="padding:5px"></td>
+                                    <td style="padding:5px"></td>
+                                    <td></td>
+                                </tr>
+                            }
+                            if (!String.IsNullOrEmpty(HABILITACION_LIC.OBSERVACION))
+                            {
+                                <tr style="font-size: 12px; color: red">
+                                    <td style="padding:5px"></td>
+                                    <td style="padding:5px"></td>
+                                    <td style="padding:5px">OBSERV: @HABILITACION_LIC.OBSERVACION</td>
+                                    <td style="padding:5px"></td>
+                                    <td style="padding:5px"></td>
+                                    <td style="padding:5px"></td>
+                                    <td></td>
+                                </tr>
+                            }
+
+                            foreach (var EVALUACION_HAB in Model.l_GENM_EVALUACION_HAB.Where(x => x.ID_HABILITACION_LIC == HABILITACION_LIC.ID_HABILITACION_LIC))
+                            {
+                                <tr style="font-size: 12px;">
+                                    <td style="padding:5px"></td>
+                                    <td style="padding:5px"></td>
+                                    <td style="padding: 5px; padding-left: 18px;">@EVALUACION_HAB.TIPO_EVALUACION</td>
+                                    <td style="padding:5px">@EVALUACION_HAB.XFECHA_PROX_EVALUACION</td>
+                                    <td style="padding:5px">@EVALUACION_HAB.XFECHA_VENCIMIENTO</td>
+                                    <td style="padding:5px; color:red">@EVALUACION_HAB.XFECHA_PRORROGA</td>
+                                    <td></td>
+                                </tr>
+                            }
+                        }
+                    }
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $('[data-toggle="tooltip"]').tooltip();
+
+    function goPersonalAeronautico(XID_PERSONAL_AERONAUTICO) {
+        var url = '/PersonalAeronautico/DatosPersonal?XID_PERSONAL_AERONAUTICO=' + XID_PERSONAL_AERONAUTICO;
+        var divModal = $(this).attr('data-div');
+        var divContenedor = $(this).attr('data-contenedor');
+
+        var seccionModal = ".seccionModal";
+        var seccionContenedor = ".contenedor";
+
+        if (divModal) {
+            seccionModal = "#" + divModal;
+        }
+
+        if (divContenedor) {
+            seccionContenedor = "#" + divContenedor;
+        }
+
+        $.ajax({
+            url: url,
+            beforeSend: function () {
+                bloquoteObject();
+            },
+            success: function (data) {
+
+                desbloqObject();
+                $(seccionModal).html(data);
+                $(seccionContenedor).modal('show');
+
+            }
+        });
+    }
+</script>

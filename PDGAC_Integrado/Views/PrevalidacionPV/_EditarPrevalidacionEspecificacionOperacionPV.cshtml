@@ -1,0 +1,233 @@
+﻿@using Entidades;
+@model Entidades.T_GENM_PV_PREVALIDAR_OPSPECS
+<link href="~/Content/bootstrap-fileinput-master/css/fileinput.css" media="all" rel="stylesheet" />
+<script src="~/Content/bootstrap-fileinput-master/js/fileinput.js" type="text/javascript"></script>
+<script src="~/Content/bootstrap-fileinput-master/js/locales/es.js" type="text/javascript"></script>
+<script src="~/Content/Scripts/Base/PrevalidacionPV/js_EditarPrevalidacionEspecificacionOperacionPV.js"></script>
+@Html.HiddenFor(model => model.ID_PV_PREVALIDAR_OPSPECS, new { id = "ID_PV_PREVALIDAR_OPSPECS" })
+@Html.HiddenFor(model => model.XID_PV_PREVALIDAR_OPSPECS, new { id = "XID_PV_PREVALIDAR_OPSPECS" })
+@Html.HiddenFor(model => model.XID_PV_ESTADO_PREVALIDACION, new { id = "XID_PV_ESTADO_PREVALIDACION" })
+@*@Html.HiddenFor(model => model.XID_PV_PREVALIDAR_TIT_HAB, new { id = "XID_PV_PREVALIDAR_TIT_HAB" })*@
+@Html.HiddenFor(model => model.o_GEND_PV_PREVALIDAR_FILE.NOMBRE_FILE, new { id = "NOMBRE_FILE" })
+@Html.HiddenFor(model => model.FLG_INGLES)
+@*@Html.HiddenFor(model => model.RUTA_FILE, new { id = "RUTA_FILE" })*@
+<div class="modal-dialog modal-xl">
+    <div class="modal-content">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="Prueba13">
+                <strong>
+                    @if (Model.XID_PV_PREVALIDAR_OPSPECS.Trim().Equals(string.Empty))
+                    {
+                        <text>@Model.LEYENDA_NUEVO_OPSPECS</text>
+                    }
+                    else
+                    {
+                        <text>@Model.LEYENDA_ACTUALIZACION_OPSPECS</text>
+                    }
+                </strong>
+            </h4>
+        </div>
+        <div class="modal-body">
+            <form class="form-horizontal">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder"><strong>@Model.LEYENDA_DATOS_GENERALES</strong></legend>
+                    <div class="col-md-8">
+                        <div class="form-group">
+                            <label class="col-md-4 control-label asterisco">@Model.TXT_CERTIFICADO_ASOCIADO</label>
+                            <div class="col-md-8">
+                                @Html.DropDownListFor(model => model.XID_PV_PREVALIDAR_TIT_HAB, new SelectList(Model.l_GENM_PV_PREVALIDAR_TIT_HAB, "XID_PV_PREVALIDAR_TIT_HAB", "TIPO_ADJUNTO_ESP"), "", new { @class = "form-control kDropDownList" })
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-md-4 control-label asterisco">@Model.TXT_PAIS_EMISION</label>
+                            <div class="col-md-8">
+                                @Html.DropDownListFor(model => model.XID_PAIS_EMISION, new SelectList(Model.l_T_GENM_PAIS, "XPAIS", "DESCRIPCION"), "", new { @class = "form-control kDropDownList" })
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-md-4 control-label asterisco">@Model.TXT_TIPO_ADJUNTO</label>
+                            <div class="col-md-8">
+                                @if (!Model.FLG_INGLES)
+                                {
+                                    @Html.DropDownListFor(model => model.XID_PV_CAT_PREVALI_TIPO_ADJ, new SelectList(Model.l_T_GEND_PV_CAT_PREVALI_TIPO_ADJ, "XID_PV_CAT_PREVALI_TIPO_ADJ", "TIPO_ADJUNTO_ESP"), "", new { @class = "form-control kDropDownList" })
+                                }
+                                else
+                                {
+                                    @Html.DropDownListFor(model => model.XID_PV_CAT_PREVALI_TIPO_ADJ, new SelectList(Model.l_T_GEND_PV_CAT_PREVALI_TIPO_ADJ, "XID_PV_CAT_PREVALI_TIPO_ADJ", "TIPO_ADJUNTO_ENG"), "", new { @class = "form-control kDropDownList" })
+                                }
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-md-4 control-label asterisco">@Model.TXT_TIPO_OPERACION</label>
+                            <div class="col-md-8">
+                                @Html.TextBoxFor(model => model.TIPO_OPERACION, new { @class = "form-control", placeholder = "INGRESE EL TIPO DE OPERACIÓN", @maxlength = "950", @minlength = "3"/*, data_valid = "num_car"*/ })
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-md-4 control-label asterisco">@Model.TXT_TIPO_AERONAVE</label>
+                            <div class="col-md-8">
+                                @Html.TextBoxFor(model => model.TIPO_AERONAVE, new { @class = "form-control", placeholder = "INGRESE EL TIPO DE AERONAVE", @maxlength = "950", @minlength = "3"/*, data_valid = "num_car"*/ })
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-md-4 control-label asterisco">@Model.TXT_AREA_OPERACION</label>
+                            <div class="col-md-8">
+                                @Html.TextBoxFor(model => model.AREA_OPERACION, new { @class = "form-control", placeholder = "INGRESE EL AREA DE OPERACIÓN", @maxlength = "950", @minlength = "3"/*, data_valid = "num_car"*/ })
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-md-4 control-label">@Model.TXT_EMISION</label>
+                            <div class="col-md-8">
+                                @Html.TextBoxFor(model => model.FECHA_EMISION, new { @class = "form-control kDatePicker", @placeholder = "FECHA DE EMISIÓN", @autocomplete = "off" })
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-md-4 control-label">@Model.TXT_VENCIMIENTO</label>
+                            <div class="col-md-8">
+                                @Html.TextBoxFor(model => model.FECHA_VENCIMIENTO, new { @class = "form-control kDatePicker", @placeholder = "FECHA DE VENCIMIENTO", @autocomplete = "off" })
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-md-4 control-label asterisco">@Model.TXT_DOCUMENTACION_ADJUNTA</label>
+                            <div class="col-md-8">
+                                <div class="kv-avatar center-block text-center" style="width:100%">
+                                    <div id="kv-avatar-errors-2" class="center-block" style="width:100%;display:none"></div>
+                                    <input type="file" name="DOCUMENTO_ADJUNTO" id="DOCUMENTO_ADJUNTO" class="file-loading">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="col-md-3 control-label asterisco">@Model.TXT_MATRICULA</label>
+                            <div class="col-md-9">
+                                <input id="MATRICULA_AERONAVE" class="form-control" placeholder="INGRESE LA MATRICULA" maxlength="10" />
+                            </div>
+                            <div class="col-md-9 pull-right" style="padding-top:5px;">
+                                <button type="button" class="btn btn-success btn-sm" id="btnAgregarMatricula">@Model.TXT_BTN_AGREGAR_LISTA</button>
+                                <button type="button" class="btn btn-danger btn-sm" id="btnEliminarMatricula">@Model.TXT_BTN_ELIMINAR_LISTA</button>
+                            </div>
+                            <div class="col-md-9 pull-right" style="padding-top:5px;">
+                                <strong>@Model.TXT_NOTA</strong>
+                                @Html.TextAreaFor(model => model.MATRICULA, new { @class = "form-control", placeholder = "LISTADO DE MATRÍCULA", @maxlength = "950", @minlength = "3", @rows = "9" /*, data_valid = "num_car"*/ })
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-md-12">
+                                <div id="divErrorMatricula" class="alert alert-warning alert-dismissible" style="display: none">
+                                    <strong>No se puede realizar la acción</strong>
+                                    <ul id="ulListaErrorMatricula"></ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div id="divErrorPrevalidacionEspecificacionOperacionPv" class="alert alert-warning alert-dismissible" style="display: none">
+                            <strong>No se puede grabar</strong>
+                            <ul id="ulListaErrorPrevalidacionEspecificacionOperacionPv"></ul>
+                        </div>
+                    </div>
+                    @*@if (!Model.XID_MEDICO.Trim().Equals(string.Empty))
+                        {
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.FLG_ESTADO, new { @class = "col-md-3 col-xs-3 control-label" })
+                                <div class="col-md-9 col-xs-9">
+                                    @Html.CheckBoxFor(model => model.FLG_ESTADO)
+                                </div>
+                            </div>
+                        }*@
+                </fieldset>
+            </form>
+
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button type="button" class="btn btn-primary btn-sm" id="btnRegistrarEspecificacionOperacionPv">@Model.TXT_BTN_REGISTRAR</button>
+                <button type="button" class="btn btn-default btn-sm" data-dismiss="modal">@Model.TXT_BTN_CANCELAR</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<script type="text/javascript">
+    var idioma = "es";
+    console.log($('#FLG_INGLES').val());
+    if ($('#FLG_INGLES').val() == "True") {
+        idioma = "en";
+    }
+
+    $(function () {
+        if ($("#NOMBRE_FILE").val() == "") {
+            $("#DOCUMENTO_ADJUNTO").fileinput({
+                language: idioma,
+                showPreview: false,
+                showUpload: false,
+                showClose: false,
+                showCaption: true,
+                showBrowse: true,
+                overwriteInitial: true,
+                browseOnZoneClick: true,
+                maxFileSize: 30000,
+                minFileCount: 1,
+                maxFileCount: 1,
+                removeLabel: '',
+                removeIcon: '<i class="glyphicon glyphicon-remove" style="margin-right: -15px;"></i>',
+                removeTitle: 'Cancelar',
+                elErrorContainer: '#kv-avatar-errors-2',
+                msgErrorClass: 'alert alert-block alert-danger',
+                defaultPreviewContent: '<img src="../Content/images/default-thumbnail.jpg" alt="DOCUMENTO_ADJUNTO" style="width:160px"><div style="font-weight: 700; padding-top: 10px; padding-bottom: 10px;">Seleccione Documentación</div>',
+                layoutTemplates: { main2: '{preview}' + '{remove} {browse}' },
+                allowedFileExtensions: ["pdf"]
+            });
+        }
+        else {
+            console.log('entro bien')
+            $("#DOCUMENTO_ADJUNTO").fileinput({
+                language: idioma,
+                showPreview: false,
+                showUpload: false,
+                showClose: false,
+                showCaption: true,
+                showBrowse: true,
+                overwriteInitial: true,
+                browseOnZoneClick: true,
+                maxFileSize: 30000,
+                minFileCount: 1,
+                maxFileCount: 1,
+                removeLabel: '',
+                removeIcon: '<i class="glyphicon glyphicon-remove" style="margin-right: -15px;"></i>',
+                removeTitle: 'Cancelar',
+                elErrorContainer: '#kv-avatar-errors-2',
+                msgErrorClass: 'alert alert-block alert-danger',
+                defaultPreviewContent: '<img src="../Content/images/default-thumbnail.jpg" alt="DOCUMENTO_ADJUNTO" style="width:160px"><div style="font-weight: 700; padding-top: 10px; padding-bottom: 10px;">Seleccione Documentación</div>',
+                layoutTemplates: { main2: '{preview}' + '{remove} {browse}' },
+                allowedFileExtensions: ["pdf"]
+
+
+
+                //uploadUrl: "/file-upload-batch/1",
+                //uploadAsync: false,
+                //minFileCount: 2,
+                //maxFileCount: 5,
+                //overwriteInitial: false,
+                //initialPreview: [
+                //    "http://lorempixel.com/800/460/people/1",
+                //],
+                //initialPreviewAsData: false, // identify if you are sending preview data only and not the raw markup
+
+
+                //initialPreviewFileType: 'image', // image is the default and can be overridden in config below
+                //initialPreviewConfig: [
+                //    { caption: "People-1.jpg", description: 'This is a representative placeholder description for this image.', size: 576237, width: "120px", url: "/site/file-delete", key: 1 },
+                //],
+                //uploadExtraData: {
+                //    img_key: "1000",
+                //    img_keywords: "happy, places",
+                //}
+            });
+        }
+    });
+</script>

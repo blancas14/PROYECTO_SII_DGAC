@@ -1,0 +1,322 @@
+﻿
+@using Newtonsoft.Json
+@model PDGAC_Integrado.Models.V_EvaluacionRespuestaViewModel
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+    .main-container-writing {
+        display: grid;
+        grid-template-columns: 0.8fr 1fr;
+        gap: 60px;
+        text-align: left;
+        margin-top: 20px;
+    }
+
+    .line-gold {
+        border: 1px solid gold;
+        border-radius: 8px;
+        position: relative;
+    }
+
+    .progress-container {
+        margin-bottom: 5px;
+        margin-top: 5px;
+    }
+
+    .hidden {
+        display: none !important;
+    }
+
+    legend {
+        font-weight: bold;
+    }
+
+    .title {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: #2979FF;
+        line-height: 1.5;
+        text-align: left;
+    }
+
+    .ideas {
+        font-size: 1.5rem;
+        color: #2979FF;
+        list-style-type: decimal;
+        margin-top: 10px;
+        padding-left: 20px;
+        text-align: left;
+    }
+
+    .image-container {
+        border: 3px solid #F1C40F;
+        padding: 10px;
+        margin-right: 40px;
+    }
+
+        .image-container img {
+            max-width: 300px; /* Tamaño máximo de la imagen */
+            height: auto;
+        }
+
+    .form-container {
+        display: flex;
+        flex-direction: column;
+        max-width: 400px; /* Ancho máximo del formulario */
+    }
+
+        .form-container label {
+            margin: 10px 0 5px;
+        }
+
+        .form-container input[type="radio"] {
+            margin-right: 10px;
+        }
+
+        .form-container fieldset {
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            padding: 10px;
+        }
+
+    th.vertical {
+        writing-mode: vertical-rl;
+        transform: rotate(180deg);
+        text-align: center !important;
+        vertical-align: middle;
+        width: 100px;
+        padding: 5px;
+    }
+
+    .total {
+        font-weight: bold;
+        color: #004aad;
+    }
+
+    th.finalscore {
+        color: magenta;
+        font-weight: bold;
+        width: 100px;
+        padding: 5px;
+    }
+
+    .centrado {
+        text-align: center; /* Centrado horizontal */
+        vertical-align: middle; /* Centrado vertical */
+    }
+
+    .table-rating thead th {
+        border: 2px solid #428bca !important;
+        border-bottom: 2px solid #428bca !important;
+    }
+
+    .table-rating th, .table-rating td {
+        border: 2px solid #428bca !important;
+    }
+
+    .table > thead > tr > th {
+        padding: 2px;
+    }
+    .test-container { 
+        padding: 2px !important; 
+        padding-top: 46px !important;
+    }
+   
+</style>
+
+<script src="~/Content/Scripts/Base/PveCalificacionComling/js_CalificacionComling.js"></script>
+<script>
+    $(document).ready(function () {
+        var resultRating = @Html.Raw(JsonConvert.SerializeObject(ViewBag.ResultRating));
+        
+        resultRating.forEach(function (item) { 
+            var criterio = item.ID_DIM_RATING_FORM; 
+             $("select[data-tipo-control='choicescore'][name='choiceconf_score_" + criterio + "']")
+                .val(item.ID_CONFIDENCE_SCORE);
+
+            $("select[data-tipo-control='choicescore'][name='choicedim_score_" + criterio + "']")
+                .val(item.ID_DIM_RATING_SCORE);
+            var $conf = $("select[data-tipo-control='choicescore'][name='choiceconf_score_" + criterio + "']");
+            var $dim = $("select[data-tipo-control='choicescore'][name='choicedim_score_" + criterio + "']");
+
+            //$conf.val(item.ID_CONFIDENCE_SCORE).prop('disabled', true);
+            //$dim.val(item.ID_DIM_RATING_SCORE).prop('disabled', true);
+            // Ocultar botón Finalizar
+            //$("#btnFinalizar").hide();
+        });
+        
+    });
+</script>
+
+<main id="main-container-test" class="text-center test-container">
+
+    <div id="instruction-screen-test-header" class="container-fluid header-blue header-blue-container">
+        <div class="text-center">
+            <h4 id="section-title-center" class="section-title">INTRA - RATING </h4>
+
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12">
+
+
+
+
+            @using (Html.BeginForm("SavePreguntaExamLng", "EvaluacionComling", FormMethod.Post, new { id = "frmInitExamenComlingPve" }))
+            {
+                @Html.AntiForgeryToken()
+
+                <input type="hidden" name="RESPUESTA.XID_EVALUACION_COMLING_PVE" id="XID_EVALUACION_COMLING_PVE" value="@Model.EVALUACION.XID_EVALUACION_COMLING_PVE" />
+
+                <table class="table table-bordered table-rating">
+                    <thead>
+                        <tr>
+                            
+                            
+                            
+                            
+                            
+                            
+
+                            @{
+                                // Orden personalizado
+                                var ordenPersonalizado = new List<string> { "Pronunciation", "Structure", "Vocabulary", "Fluency", "Comprehension", "Interactions" };
+
+                                // Reordenar Model.dimenciones usando el orden personalizado
+                                var dimencionesOrdenadas = Model.dimenciones
+                                    .OrderBy(d => ordenPersonalizado.IndexOf(d.DESCRIPCION)) // Asume que DESCRIPCION es la propiedad usada para ordenar
+                                    .ToList();
+                            }
+
+                            @foreach (var o_Gend_Dim_Rating_Form in dimencionesOrdenadas)
+                            {
+                                <th colspan="2" style=" height: 150px; text-align: center; vertical-align: middle; color: #e98d0a; background: #eee;"> Confidence<br />scoring</th>
+                                <th class="vertical " style="text-align: center;vertical-align: middle;color: #000;background: #fff;">@o_Gend_Dim_Rating_Form.DESCRIPCION</th>
+
+                            }
+
+                            @*<th colspan="2" style=" text-align: center;vertical-align: middle;color: #e98d0a;background: #eee; display:none; "> Confidence<br />scoring Final</th>*@
+
+                            <th class="finalscore" style="text-align: center; vertical-align: middle; color: #c812e9; background: #fff;">FINAL SCORE</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+
+
+                        <tr>
+
+                            @foreach (var o_Gend_Dim_Rating_Form in dimencionesOrdenadas)
+                            {
+                                <td colspan="2">
+                                    <div class="table-responsive">
+
+                                        <select class="form-control" style=" text-align:center;"
+                                                name="@("choiceconf_score_" + o_Gend_Dim_Rating_Form.DESCRIPCION)"
+                                                data-name-dim="@o_Gend_Dim_Rating_Form.DESCRIPCION"
+                                                data-id-criterio="@o_Gend_Dim_Rating_Form.DESCRIPCION"
+                                                data-tipo-control="choicescore">
+                                            <option value="">-select-</option>
+                                            @foreach (var o_Mae_Score_Comling_Pve in (List<Entidades.T_MAE_SCORE_COMLING_PVE>)ViewBag.SelScoreComlingPve)
+                                            {
+
+                                                decimal descripcionValor;
+                                                if (decimal.TryParse(o_Mae_Score_Comling_Pve.DESCRIPCION, out descripcionValor) && descripcionValor <= 3)
+                                                {
+                                                    <option value="@o_Mae_Score_Comling_Pve.XID_SCORE_COMLING_PVE">@o_Mae_Score_Comling_Pve.DESCRIPCION</option>
+                                                }
+
+
+                                                @*<option value="@o_Mae_Score_Comling_Pve.XID_SCORE_COMLING_PVE">@o_Mae_Score_Comling_Pve.DESCRIPCION</option>*@
+
+                                            }
+                                        </select>
+
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="table-responsive">
+
+                                        <select class="form-control"
+                                                name="@("choicedim_score_" + o_Gend_Dim_Rating_Form.DESCRIPCION)"
+                                                data-name-dim="@o_Gend_Dim_Rating_Form.DESCRIPCION"
+                                                data-id-criterio="@o_Gend_Dim_Rating_Form.DESCRIPCION"
+                                                data-tipo-control="choicescore">
+                                            <option value="">select</option>
+                                            @*@foreach (var o_Mae_Score_Comling_Pve in Enumerable.Range(1, 5))
+                                            {
+                                                <option value="@o_Mae_Score_Comling_Pve">@o_Mae_Score_Comling_Pve</option>
+                                            }*@
+
+
+                                            @{
+                                                var opciones = new List<double> { 1, 2, 3.0, 3.5, 4.0, 4.5 ,5.0,5.5,6.0};
+                                                foreach (var opcion in opciones)
+                                                {
+                                                    <option value="@opcion">@opcion</option>
+                                                }
+                                            }
+
+                                        </select>
+
+                                    </div>
+                                </td>
+
+                            }
+                            @*<td colspan="2" style="display:none;">
+                                <div class="table-responsive">
+
+                                    <select class="form-control"
+                                            name="choiceconf_score_Final"
+                                            data-name-dim="Final"
+                                            data-id-criterio="Final"
+                                            data-tipo-control="choicescore">
+                                        <option value="">select</option>
+                                        @foreach (var o_Mae_Score_Comling_Pve in (List<Entidades.T_MAE_SCORE_COMLING_PVE>)ViewBag.SelScoreComlingPve)
+                                        {
+                                            <option value="@o_Mae_Score_Comling_Pve.XID_SCORE_COMLING_PVE">@o_Mae_Score_Comling_Pve.DESCRIPCION</option>
+                                        }
+                                    </select>
+                                </div>
+
+                            </td>*@
+                            <td>
+                                <div class="table-responsive">
+
+                                    <select class="form-control"
+                                            name="choicedim_score_Final"
+                                            data-name-dim="Final"
+                                            data-id-criterio="Final"
+                                            data-tipo-control="choicescore">
+                                        <option value="">select</option>
+                                        @foreach (var o_Mae_Score_Comling_Pve in Enumerable.Range(1, 5))
+                                        {
+                                            <option value="@o_Mae_Score_Comling_Pve">@o_Mae_Score_Comling_Pve</option>
+                                        }
+                                    </select>
+                                </div>
+
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+
+
+
+
+
+                <div class="container-footer">
+                    <div class="row">
+
+                        <div class="col-xs-12 text-center">
+                            <button id="btnFinalizar" class="btn btn-primary btn-lg">FINALIZAR</button>
+                        </div>
+
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</main>

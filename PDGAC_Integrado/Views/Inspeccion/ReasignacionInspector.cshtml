@@ -1,0 +1,147 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades
+@model T_GENM_INSPECCION
+
+
+<script src="~/Content/Scripts/Base/Inspeccion/js_ReasignacionInspector.js"></script>
+
+
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content" id="modalRegHelice">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="Prueba13">
+                <strong>
+                    Registro Baja Inspector
+                </strong>
+            </h4>
+        </div>
+
+        <div class="modal-body">
+            <form class="form-horizontal">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder"><strong>Búsqueda de Inspecciones:</strong></legend>
+                    @Html.Hidden("txtIdInspectorEmpsDS", @ViewData["XTIPO_INSPECTOR_DS_"], new { @class = "form-control", @readonly = "readonly" })
+                    @Html.Hidden("txtInspectorDS", @ViewData["XINSPECTOR_"], new { @class = "form-control", @readonly = "readonly" })
+                    @Html.Hidden("txtAnioActual", @ViewData["ANIO"], new { @class = "form-control", @readonly = "readonly" })
+                    <div class="col-sm-12 col-md-12">
+                        <div class="col-sm-5 col-md-5">
+                            <div class="form-group">
+                                <label class="col-xs-3 control-label" for="INS">Inspector:</label>
+                                <div class="col-xs-9 control-label">
+                                    @ViewData["XNOMBREINSPECTOR_"]
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-7 col-md-7">
+                            <div class="form-group">
+                                <label class="col-xs-4 control-label" for="TIINSP">Tipo Inspector:</label>
+                                <div class="col-xs-8 control-label">
+                                    @ViewData["XDESCRIPCION_"]
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-12 col-md-12">
+                        <div class="col-sm-11 col-md-11">
+                            <div class="form-group">
+                                @Html.Label("Razón Social:", new { @class = "control-label col-xs-2" })
+                                <div class="col-xs-10">
+                                    @Html.ListBoxFor(model => model.X_PERSONA_JURIDICA, new MultiSelectList(ViewBag.ListaPersonaJuridica, "XPERSONAJURIDICA", "RAZON_SOCIAL"), new { @class = "form-control", data_placeholder = "[SELECCIONE]" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-1 col-md-1">
+                            
+                        </div>
+                        
+                    </div>
+                    <div class="col-sm-12 col-md-12">
+                        <div class="col-sm-11 col-md-11">
+                            <div class="form-group">
+                                @Html.Label("Giros:", new { @class = "control-label col-xs-2" })
+                                <div class="col-xs-10">
+                                    @Html.ListBoxFor(model => model.X_GIRO, new MultiSelectList(ViewBag.ListGiro, "XGIRO", "DESCRIPCION"), new { @class = "form-control", data_placeholder = "[SELECCIONE]" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-1 col-md-1">
+                            <div class="form-group">
+                                <button type="button" class="btn btn-primary btn-sm" id="btnBuscarInspecciones"><span class="glyphicon glyphicon-search"></span>&nbsp;Buscar</button>                                
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <div class="row">
+                    <div class="form-horizontal">
+                        <div class="col-sm-12 col-md-12">
+                            <p></p>
+                            <div class="form-horizontal">
+                                <div id="gridConsultaInspeccion">
+                                </div>
+                            </div>
+                            <p></p>
+                        </div>
+                    </div>
+                </div>
+
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder"><strong>Asignar Inspector:</strong></legend>
+                    <div class="col-sm-12 col-md-12">
+                        <div class="col-sm-11 col-md-11">
+                            <div class="form-group">
+                                <label class="col-xs-2 control-label" for="FINICIO">Inspector:</label>
+                                <div class="col-xs-10">
+                                    @Html.DropDownListFor(model => model.X_INSPECTOR, new SelectList(ViewBag.ListaInspector, "XIDINSPECTOR", "XNOMBRECOMPLETO"), "[SELECCIONE]", new { @class = "form-control" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-1 col-md-1">
+                            <div class="form-group">
+                                <button type="button" class="btn btn-primary btn-sm" id="btnAsignarInspector"><span class="glyphicon glyphicon-search"></span>&nbsp;Asignar</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-12 col-md-12">
+                        <div class="col-sm-6 col-md-6">
+                            <div class="form-group">
+                                <label class="col-xs-4 control-label" for="FINICIO">Fecha Inicio:</label>
+                                <div class="col-xs-8">
+                                    @Html.TextBoxFor(model => model.FECHA_INICIO, "", new { @class = "form-control" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6 col-md-6">
+                            <div class="form-group">
+                                <label class="col-xs-4 control-label" for="FFIN">Fecha Fin:</label>
+                                <div class="col-xs-8">
+                                    @Html.TextBoxFor(model => model.FECHA_FIN, "", new { @class = "form-control" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <div class="row">
+                    <div class="form-horizontal">
+                        <div class="col-sm-12 col-md-12">
+                            <div id="divErrorReasignacionInspector" class="alert alert-warning alert-dismissible" style="display: none">
+                                <strong>No se puede grabar</strong>
+                                <ul id="ulListaErrorReasignacionInspector"></ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </form>
+</div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button type="button" class="btn btn-primary btn-sm" id="btnRegistrarBajaInspector">Dar de Baja al Inspector</button>
+                <button type="button" class="btn btn-default btn-sm" data-dismiss="modal">Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>

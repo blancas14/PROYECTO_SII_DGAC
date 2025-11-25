@@ -1,0 +1,434 @@
+﻿@using UtilFactoria;
+@using Entidades;
+@using Entidades.Helpers
+@model Entidades.T_GENM_INFORME_OACI
+@{
+    ViewBag.Title = "IndexDL";
+}
+
+<link href="~/Content/EstiloLicencia.css" rel="stylesheet" />
+<link rel="stylesheet" href="~/Content/bootstrap-fileinput-master/css/fileinput.css" />
+
+<script src="~/Content/bootstrap-fileinput-master/js/fileinput.js" type="text/javascript"></script>
+<script src="~/Content/bootstrap-fileinput-master/js/locales/es.js" type="text/javascript"></script>
+
+<script src="~/Content/Scripts/Base/InformeOACI/js_IndexDL.js"></script>
+
+<style>
+    .enproceso {
+        /*font-weight: bold;*/
+        background-color: #F5F5C0;
+    }
+
+    .cumplido {
+        /*font-weight: bold;*/
+        background-color: #92D050;
+    }
+
+    .cumplidofuera {
+        /*font-weight: bold;*/
+        background-color: #FFC000;
+    }
+
+
+    #gridMeta thead th {
+        font-weight: bold !important;
+        text-align: center !important;
+    }
+
+    #gridMeta tr:hover {
+        color: black;
+        font-weight: bold;
+        font-style: oblique;
+    }
+
+    .k-state-selected {
+        font-weight: bold;
+        color: #337ab7;
+        font-style: oblique;
+    }
+
+    .divCumple {
+        font-weight: bold;
+        background-color: #92D050;
+        border-radius: 5px;
+        padding: 5px;
+    }
+
+    .divProceso {
+        font-weight: bold;
+        background-color: #F5F5C0;
+        border-radius: 5px;
+        padding: 5px;
+    }
+
+    .divCumpleOut {
+        font-weight: bold;
+        background-color: #FFC000;
+        border-radius: 5px;
+        padding: 5px;
+    }
+
+    .divMetas {
+        background-color: #bbb;
+        background-color: rgba(189, 189, 119, 0.5);
+        border-radius: 5px;
+        box-decoration-break: clone;
+        /*font-family: consolas,"Liberation Mono",courier,monospace;*/
+        padding: 2px;
+        font-size: 10px;
+        font-weight: bold;
+    }
+
+    .divMetaFecha {
+        background-color: #bbb;
+        background-color: rgba(189, 189, 119, 0.5);
+        border-radius: 5px;
+        box-decoration-break: clone;
+        /*font-family: consolas,"Liberation Mono",courier,monospace;*/
+        padding: 2px;
+        font-weight: bold;
+    }
+</style>
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            <i class="fa fa-tasks fa"></i>
+            Informe OACI
+        </h3>
+    </div>
+    <div class="panel-body">
+        @Html.HiddenFor(model => model.XID_INFORME_OACI)
+        @Html.HiddenFor(model => model.DESC_ANIO)
+        @Html.HiddenFor(model => model.ID_SEGUIMIENTO_OACI)
+        @Html.HiddenFor(model => model.FLG_META_CT)
+        @Html.HiddenFor(model => model.FLG_META_DL)
+        <div class="panel panel-info">
+            <div class="panel-heading">
+                <b><i class="fa fa-address-card-o"></i> Datos del Personal </b>
+            </div>
+            <div class="panel-body">
+                <div class="form-horizontal">
+                    @Html.HiddenFor(model => model.XID_PERSONA_NATURAL)
+                    <div class="row">
+                        <div class="col-sm-4">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.o_T_GENM_PERSONA_NATURAL.NOMBRE, new { @class = "col-sm-4 control-label" })
+                                <div class="col-sm-8" id="divNombre">
+                                    <p class="form-control-static">
+                                        @Model.o_T_GENM_PERSONA_NATURAL.NOMBRE
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.o_T_GENM_PERSONA_NATURAL.APELLIDO_PATERNO, new { @class = "col-sm-4 control-label" })
+                                <div class="col-sm-8" id="divApPaterno">
+                                    <p class="form-control-static">
+                                        @Model.o_T_GENM_PERSONA_NATURAL.APELLIDO_PATERNO
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.o_T_GENM_PERSONA_NATURAL.APELLIDO_MATERNO, new { @class = "col-sm-4 control-label" })
+                                <div class="col-sm-8" id="divApMaterno">
+                                    <p class="form-control-static">
+                                        @Model.o_T_GENM_PERSONA_NATURAL.APELLIDO_MATERNO
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="row">
+                        @Html.HiddenFor(model => model.XID_DIRECCION_MTC_RRHH)
+                        @Html.HiddenFor(model => model.XID_COORDINACION_TECNICA_RRHH)
+                        <div class="col-sm-4">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.o_T_GENM_COORDINACION_TECNICA.DESCRIPCIONDIRMTC, new { @class = "col-sm-4 control-label" })
+                                <div class="col-sm-8" id="divDireccion">
+                                    <p class="form-control-static">
+                                        @Model.o_T_GENM_COORDINACION_TECNICA.DESCRIPCION
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.o_T_GENM_COORDINACION_TECNICA.XCOORDINACIONTECNICA, new { @class = "col-sm-4 control-label" })
+                                <div class="col-sm-8" id="divCT">
+                                    <p class="form-control-static">
+                                        @Model.o_T_GENM_COORDINACION_TECNICA.DESCRIPCIONDIRMTC
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="panel panel-info">
+            <div class="panel-heading">
+                <b><i class="fa fa-calendar"></i> Datos del Informe </b>
+            </div>
+            <div class="panel-body">
+                <div class="form-horizontal">
+
+                    <div class="row">
+                        <div class="col-sm-4">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.ID_MES, new { @class = "col-sm-4 control-label asterisco" })
+                                <div class="col-sm-8">
+                                    @Html.DropDownListFor(model => model.ID_MES, new SelectList(Model.l_T_MAE_MES, "ID_MES", "DESCRIPCION"), "", new { @class = "form-control" })
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-4">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.FECHA_INFORME_INICIO, new { @class = "col-sm-4 control-label asterisco" })
+                                <div class="col-sm-4">
+                                    @Html.TextBoxFor(model => model.FECHA_INFORME_INICIO, new { @class = "form-control", @style = "width:100%", @autocomplete = "off", @disabled = "disabled" })
+                                </div>
+                                <div class="col-sm-4">
+                                    @Html.TextBoxFor(model => model.FECHA_INFORME_FINAL, new { @class = "form-control", @style = "width:100%", @autocomplete = "off", @disabled = "disabled" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="row">
+                        <div class="col-sm-12 col-md-12">
+                            <div id="divErrorInforme" class="alert alert-warning alert-dismissible" style="display: none">
+                                <strong>No se puede grabar</strong>
+                                <ul id="ulListaErrorInforme"></ul>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                </div>
+            </div>
+        </div>
+
+        <div class="panel panel-info">
+            <div class="panel-heading">
+                <b><i class="fa fa-book"></i> Datos de la Actividad </b>
+            </div>
+            <div class="panel-body">
+                <div class="form-horizontal">
+                    <div class="row">
+                        <div class="col-sm-12">
+
+                            @if (Model.FLG_INFORME && Model.ID_SEGUIMIENTO_OACI == (int)EnumSeguimientoOaci.Enviado)
+                            {
+                                @*<button type="button" class="btn btn-primary" id="btnModificarActividad"><i class="glyphicon glyphicon-eye-open"></i><span class="hidden-xs">Ver Actividad</span></button>*@
+                                @*<button type="button" class="btn btn-success" id="btnRptInforme"><i class="fa fa-file-excel-o"></i> Reporte Actividades</button>*@
+                            }
+                            else
+                            {
+                                <button type="button" class="btn btn-primary" id="btnAddMeta"><i class="glyphicon glyphicon-plus"></i><span class="hidden-xs">Agregar Meta</span></button>
+
+                                if (Model.FLG_INFORME && Model.ID_SEGUIMIENTO_OACI == (int)EnumSeguimientoOaci.Por_Enviar)
+                                {
+                                    <button type="button" class="btn btn-success" id="btnRptInforme"><i class="fa fa-file-excel-o"></i> Reporte Actividades</button>
+                                }
+
+                            }
+
+                        </div>
+                    </div>
+                    <p></p>
+                    <div class="row">
+                        <div class="col-sm-12 col-md-12">
+                            <div id="gridMeta">
+                            </div>
+                        </div>
+                    </div>
+                    <p></p>
+                    <div class="row">
+                        <div class="col-sm-12 col-md-12">
+                            <a href="#demo" data-toggle="collapse"><strong>Ver Leyenda</strong></a>
+                            <p></p>
+                            <div id="demo" class="collapse">
+                                <div class="col-sm-4">
+                                    <span class="divCumple">Cumplido dentro del plazo</span>
+                                </div>
+                                <div class="col-sm-4">
+                                    <span class="divProceso">En proceso</span>
+                                </div>
+                                <div class="col-sm-4">
+                                    <span class="divCumpleOut">Cumplido fuera del plazo</span>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="row">
+                        <div class="col-sm-12 col-md-12">
+                            <div id="divErrorActividad" class="alert alert-warning alert-dismissible" style="display: none">
+                                <strong>No se puede grabar</strong>
+                                <ul id="ulListaErrorActividad"></ul>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="panel panel-info" style="display:none;">
+            <div class="panel-heading">
+                <b><i class="fa fa-file-pdf-o"></i> Datos del Archivo</b>
+            </div>
+            <div class="panel-body">
+                <div class="form-horizontal">
+
+
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <i class="fa fa-file-code-o"></i> <label class="control-label">Adjuntar Recibo por Honorarios (*.PDF – Tamaño hasta 5 MB)</label>
+                            @Html.TextBoxFor(model => model.file_archivo, new { type = "file", multiple = "multiple" })
+                        </div>
+                    </div>
+
+                    <p></p>
+                    <div class="row">
+                        <div class="col-sm-12 col-md-12">
+                            <div id="divErrorArchivo" class="alert alert-warning alert-dismissible" style="display: none">
+                                <strong>No se puede grabar</strong>
+                                <ul id="ulListaErrorArchivo"></ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    @if (Model.l_T_GENM_ARCHIVO_OACI.Count() > 0)
+                    {
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div class="form-group">
+                                    <div class="col-sm-12">
+                                        <p><strong>Archivos Subidos:</strong></p>
+                                        <ul>
+                                            @foreach (var item in Model.l_T_GENM_ARCHIVO_OACI.ToList())
+                                            {
+                                                <li>
+                                                    <a href="javascript:void(0)" onclick="descargarArchivo('@item.ID_ARCHIVO_OACI')">
+                                                        <i class="fa fa-download"></i>
+                                                        @item.DESCRIPCION
+                                                    </a>
+                                                </li>
+                                            }
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+
+
+
+                </div>
+            </div>
+        </div>
+
+
+
+        <div class="row">
+            <div class="col-sm-12 col-md-12">
+                <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaError"></ul>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <div class="panel-footer">
+        <div class="row">
+
+            @if (Model.FLG_INFORME && Model.ID_SEGUIMIENTO_OACI == (int)EnumSeguimientoOaci.Enviado)
+            {
+                <div class="col-sm-6" align="left">
+                    <button type="button" class="btn btn-default" id="btnBack"><i class="fa fa-arrow-left"></i> <span class="hidden-xs">Regresar</span></button>
+                </div>
+
+            }
+            else
+            {
+                if (Model.FLG_HABILITAR)
+                {
+
+                    if (Model.FLG_INFORME)
+                    {
+                        if (Model.FLG_USUARIO)
+                        {
+                            <div class="col-sm-6" align="left">
+                                <button type="button" class="btn btn-default" id="btnBack"><i class="fa fa-arrow-left"></i> <span class="hidden-xs">Regresar</span></button>
+                            </div>
+                            <div class="col-sm-6" align="right">
+                                <button type="button" class="btn btn-primary" id="btnSaveInforme"><i class="glyphicon glyphicon-floppy-save"></i><span class="hidden-xs">Enviar Informe</span></button>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="col-sm-6" align="left">
+                                <button type="button" class="btn btn-default" id="btnBack"><i class="fa fa-arrow-left"></i> <span class="hidden-xs">Regresar</span></button>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="col-sm-6" align="left">
+                            <button type="button" class="btn btn-default" id="btnBack"><i class="fa fa-arrow-left"></i> <span class="hidden-xs">Regresar</span></button>
+                        </div>
+                        <div class="col-sm-6" align="right">
+                            <button type="button" class="btn btn-primary" id="btnSaveInforme"><i class="glyphicon glyphicon-floppy-save"></i><span class="hidden-xs">Enviar Informe</span></button>
+                        </div>
+                    }
+
+                }
+                else
+                {
+                    <div class="col-sm-6" align="left">
+                        <button type="button" class="btn btn-default" id="btnBack"><i class="fa fa-arrow-left"></i> <span class="hidden-xs">Regresar</span></button>
+                    </div>
+                    <div class="col-sm-6" align="right">
+                        <button type="button" class="btn btn-primary" id="btnSaveInforme"><i class="glyphicon glyphicon-floppy-save"></i><span class="hidden-xs">Enviar Informe</span></button>
+                    </div>
+                }
+
+
+            }
+
+        </div>
+    </div>
+</div>
+
+<script type="text/x-kendo-template" id="template">
+    <div class="tabstrip">
+        <ul>
+            <li class="k-state-active">
+                Actividades
+            </li>
+        </ul>
+        <div>
+            <div class="activity"></div>
+        </div>
+
+    </div>
+
+</script>

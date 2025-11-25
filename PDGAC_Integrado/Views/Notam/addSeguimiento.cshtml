@@ -1,0 +1,95 @@
+﻿@using Entidades;
+@model T_GENM_NOTAM
+
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header modal-header-primary" style="cursor: pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title"><i class="fa fa-pencil-square-o"></i>Seguimiento NOTAM</h4>
+        </div>
+        @Html.HiddenFor(model => model.XID_NOTAM, new { @id = "XID_NOTAM" })
+
+        <div class="modal-body">
+            
+            @if (Model.l_T_Genm_Monitoreo.Count() > 0)
+            {
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="table-responsive">
+                            <table class="mitabla" id="tblContenido">
+                                <tr>
+                                    <th>N°</th>
+                                    <th>Fecha Inicio</th>
+                                    <th>Fecha Fin</th>
+                                    <th>Comentario</th>
+                                    <th>Usuario</th>
+                                    <th>Fecha Registro</th>
+                                    <th>Documento</th>
+                                </tr>
+                                @{
+                                    var conta = 0;
+                                }
+                                @foreach (var item in Model.l_T_Genm_Monitoreo)
+                                {
+                                    conta++;
+                                    var claseColor = conta % 2 == 0 ? "" : "plomo";
+                                    <tr class="@claseColor">
+                                        <td style="text-align:center;">@conta</td>
+                                        <td>@(item.FECHA_HORA_INICIO + " " + item.HORA_INICIO)</td>
+                                        <td>@(item.FECHA_HORA_FIN + " " + item.HORA_FIN)</td>
+                                        <td>@item.COMENTARIO</td>
+                                        <td>@item.LOGIN</td>
+                                        <td>@item.FECHA_REGISTRO</td>
+                                        <td style="text-align:center;">
+                                            @if (!string.IsNullOrEmpty(item.ARCHIVO))
+                                            {
+                                                var archivos = item.ARCHIVO.Split('^');
+                                                foreach (var archivo in archivos)
+                                                {
+                                                    var partes = archivo.Split('|');
+                                                    if (partes.Length == 2)
+                                                    {
+                                                        var idArchivo = partes[0];
+                                                        var nombreArchivo = partes[1];
+
+                                                        <a data-toggle="tooltip" data-placement="bottom" title="@nombreArchivo" href="javascript:void(0)" onclick="descargarArchivo(@idArchivo)">
+                                                            <i class="fa fa-2x fa-file-pdf-o"></i>
+                                                        </a>
+                                                    }
+                                                }
+                                            }
+
+
+                                        </td>
+                                    </tr>
+                                    
+                                }
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            }
+
+
+
+
+            <div class="row">
+                <div class="col-sm-12 col-md-12">
+                    <div id="divErrorMensaje" class="alert alert-warning alert-dismissible" style="display: none">
+                        <a href="#" class="close close-alert">×</a>
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaErrorMensaje"></ul>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">                
+                <button type="button" class="btn btn-default" data-dismiss="modal"><span class="glyphicon glyphicon-ban-circle" aria-hidden="true"></span> Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>

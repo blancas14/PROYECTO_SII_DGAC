@@ -1,0 +1,153 @@
+﻿@using UtilFactoria
+@using Entidades;
+@model Entidades.T_GENM_CONTACTO
+
+
+
+<script src="~/Content/Scripts/Base/Contacto/_Contacto.js"></script>
+
+
+@Html.HiddenFor(model => model.XPERSONA_NATURAL, new { id = "XPERSONA_NATURAL" })
+@Html.HiddenFor(model => model.XPERSONA_JURIDICA, new { id = "XPERSONA_JURIDICA" })
+@Html.HiddenFor(model => model.XCONTACTO, new { id = "XCONTACTO_PJ" })
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content" id="modalRegistroContacto">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="myModalLabel">Buscar Contactos</h4>
+        </div>
+
+        <div class="modal-body">
+            <div id="seccionBusqueda">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder">Criterios de Busqueda</legend>
+
+                    <div class="row">
+                        <div class="col-sm-12 col-md-12">
+                            <div class="form-horizontal">
+                                <input type="hidden" name="FLG_RESULT" id="FLG_RESULT" value="@ViewData["FLG_RESULTADO"]" />
+                                <div class="col-sm-12 col-md-12">
+                                    <div class="form-group">
+                                        <label class="col-xs-2 col-sm-2 control-label" for="APEPATERNO">INGRESE POR APELLIDO</label>
+                                        <div class="col-xs-6 col-sm-6">
+                                            @Html.TextBox("txtBuscarNombreCompleto", "", new { @class = "form-control", data_valid = "", autocomplete = "off" })
+
+                                        </div>
+                                        <div class="col-xs-4 col-sm-4">
+                                            <button type="button" title="Agregar nuevo Persona Natural"
+                                                    data-url="@Url.Action("PersonaNatural", "Contacto", new { PersonaNatural = " " })"
+                                                    data-div="divModalPersonaNatural"
+                                                    data-contenedor="contenedorModalPersonaNatural"
+                                                    class="btn btn-primary btn-sm modalMTC">
+                                                <span class="glyphicon glyphicon-new-window"></span>  Nueva Persona Natural
+                                            </button>
+
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+
+                    </div>
+                </fieldset>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div id="gridPersonas">
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="row form-horizontal">
+                <div class="col-sm-4 col-md-4">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.APELLIDO_PATERNO, new { @class = "col-md-3 control-label small" })
+                        <div class="col-md-9">
+                            @Html.TextBoxFor(model => model.APELLIDO_PATERNO, new { @class = "form-control input-sm", @readonly = "readonly", @id="APELLIDO_PATERNO_CONTACTO" })
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-4 col-md-4">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.APELLIDO_MATERNO, new { @class = "col-md-3 control-label small" })
+                        <div class="col-md-9">
+                            @Html.TextBoxFor(model => model.APELLIDO_MATERNO, new { @class = "form-control input-sm", @readonly = "readonly", @id="APELLIDO_MATERNO_CONTACTO" })
+
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-4 col-md-4">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.NOMBRES, new { @class = "col-md-3 control-label small" })
+                        <div class="col-md-9">
+                            @Html.TextBoxFor(model => model.NOMBRES, new { @class = "form-control input-sm", @readonly = "readonly", @id = "NOMBRES_CONTACTO" })
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row form-horizontal">
+                
+
+                <div class="col-sm-4 col-md-4">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.TIPO_DOCUMENTO, new { @class = "col-md-3 control-label small" })
+                        <div class="col-md-9">
+                            @Html.TextBoxFor(model => model.TIPO_DOCUMENTO, new { @class = "form-control input-sm", @readonly = "readonly", @id = "TIPO_DOCUMENTO_CONTACTO" })
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-4 col-md-4">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.NUMERO_DOCUMENTO, new { @class = "col-md-3 control-label small" })
+                        <div class="col-md-9">
+                            @Html.TextBoxFor(model => model.NUMERO_DOCUMENTO, new { @class = "form-control input-sm", @readonly = "readonly", @id= "NUMERO_DOCUMENTO_CONTACTO" })
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-4 col-md-4">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.CARGO_DESCRIPCION, new { @class = "col-md-3 control-label small" })
+                        <div class="col-md-9">
+                            @Html.DropDownList("XCARGO_PJ", new SelectList(ViewBag.ListaCARGO, "XCARGO", "DESCRIPCION"), new { @class = "form-control", @data_width = "100%", @multiple = "multiple" })
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="row form-horizontal">
+            <div class="col-sm-12 col-md-12">
+                <div id="divErrorContacto" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaErrorContacto"></ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal-footer">
+            <button type="button" class="btn btn-primary btn-sm" id="btnAsignarContacto">Guardar</button>
+            <button type="button" class="btn btn-default btn-sm" data-dismiss="modal">Cancelar</button>
+        </div>
+        
+
+
+    </div>
+</div>
+
+<div id="contenedorModalPersonaNatural" class="modal fade in">
+    <div id="divModalPersonaNatural"> </div>
+</div>

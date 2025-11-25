@@ -1,0 +1,2233 @@
+﻿@using Entidades
+@model BEReporteVigilancia
+
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            <i class="fa fa-tasks fa"></i>
+            Reportes de Plan de Vigilancia
+        </h3>
+    </div>
+    <div class="panel-body">
+        <div>
+            <ul class="nav nav-tabs" id="tabReporte">
+                @*li class="active"><a data-target="#rpt1" data-toggle="tab">1.- Empresas Certificadas con Giro y Habilitaciones</a></li>*@
+                <li class="active"><a data-target="#rpt2" data-toggle="tab">1.- Listado de Inspectores</a></li>
+                <li><a data-target="#rpt6" data-toggle="tab">2.- Listado de Inspectores con sus RAP's </a></li>
+                <li><a data-target="#rpt7" data-toggle="tab">3.- Listado de Inspectores - Detallado</a></li>
+                <li><a data-target="#rpt8" data-toggle="tab">4.- Listado de Inspectores - PV</a></li>
+            </ul>
+
+            <div class="tab-content">
+                <div class="tab-pane" id="rpt6">
+                    @using (Html.BeginForm("formRpt6"))
+                    {
+                        <div class="form-horizontal">
+                            <fieldset class="dhhBorder">
+                                <legend class="dhhBorder">Listado de Inspectores con sus RAP`s</legend>
+                                <div class="row col-md-12">
+                                    <div class="row col-md-6">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.l_T_Mae_Ano, new { @class = "control-label col-md-4" })
+                                            <div class="col-md-8">
+                                                @Html.DropDownListFor(model => model.l_T_Mae_Ano_Idx, new SelectList(Model.l_T_Mae_Ano, "XANO", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control", @id = "l_T_Mae_Ano_6" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class=" row col-md-6">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.l_T_Genm_Coordinacion_Tecnica, new { @class = "control-label col-md-4" })
+                                            <div class="col-md-8">
+                                                @Html.DropDownListFor(model => model.l_T_Genm_Coordinacion_Tecnica_Id, new MultiSelectList(Model.l_T_Genm_Coordinacion_Tecnica, "XCOORDINACIONTECNICA", "DESCRIPCION"), new { @class = "form-control", @id = "XCOORDINACIONTECNICA_RPT6" })
+                                            </div>
+                                        </div>
+                                    </div>                                    
+                                </div>
+
+                                <div class="row col-md-12">
+                                    
+                                    <div class="row col-md-6">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.l_T_Genm_Giro, new { @class = "control-label col-md-4" })
+                                            <div class="col-md-8">
+                                                @Html.DropDownListFor(model => model.l_T_Genm_Giro, new MultiSelectList(Enumerable.Empty<SelectListItem>(), "XGIRO", "DESCRIPCION"), new { @class = "form-control", @id = "l_T_Genm_Giro_rpt_1" })
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row col-md-6">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.l_T_Genm_Habilitacion, new { @class = "control-label col-md-4" })
+                                            <div class="col-md-8">
+                                                @Html.ListBoxFor(model => model.l_T_Genm_Habilitacion, new MultiSelectList(Enumerable.Empty<SelectListItem>(), "XHABILITACION", "DESCRIPCION"), new { @class = "form-control", @id = "l_T_Genm_Habilitacion_rpt_1" })
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                <div class="row col-md-12">
+                                    
+                                    <div class="row col-md-6">
+                                        <div class="form-group">
+                                            <label for="lblOpcionReporte" class="col-lg-4 col-md-4 control-label">Opcion Reporte:</label>
+                                            <div class="col-md-8">
+                                                <select id="cmbopcion">
+                                                    <option selected value="1">OPCIÓN 1</option>
+                                                    <option value="2">OPCIÓN 2</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                    <div class="row col-md-12 inlineCode" align="center">
+
+                                        <button type="button" id="btnMostrarReporte6" class="btn btn-primary" aria-label="Left Align">
+                                            <span class="glyphicon glyphicon-search" aria-hidden="true"></span>
+                                            Visualizar
+                                        </button>
+
+                                        <button type="button" id="btnGenerarReporte6" class="btn btn-primary" aria-label="Left Align">
+                                            <span class="glyphicon glyphicon-stats" aria-hidden="true"></span>
+                                            Exportar
+                                        </button>
+
+                                        <button type="button" id="btnPdfReporte6" class="btn btn-primary" aria-label="Left Align">
+                                            <span class="glyphicon glyphicon-book" aria-hidden="true"></span>
+                                            Imprimir PDF
+                                        </button>
+
+
+                                    </div>
+
+                                    <div class="col-sm-12 col-md-12">
+                                        <div id="divErrorReporte6" class="alert alert-warning alert-dismissible" style="display: none">
+                                            <strong>No se puede grabar</strong>
+                                            <ul id="ulListaErrorReporte6"></ul>
+                                        </div>
+                                    </div>
+
+                            </fieldset>
+
+                            <div class="row col-md-12">
+                                <div align=center style="overflow:auto;height: 600px;padding:20px 0 0 0">
+                                    <div id="div_Report6"></div>
+                                </div>
+                            </div>
+
+                        </div>
+                    }
+                </div>
+
+
+
+
+                <div class="tab-pane" id="rpt1">
+                    @using (Html.BeginForm("formRpt1"))
+                    {
+                        <div class="form-horizontal">
+                            <fieldset class="dhhBorder">
+                                <legend class="dhhBorder">Filtros para empresas certificadas</legend>
+                                <div class="row col-md-6">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.l_T_Genm_Coordinacion_Tecnica, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.DropDownListFor(model => model.l_T_Genm_Coordinacion_Tecnica_Id, new SelectList(Model.l_T_Genm_Coordinacion_Tecnica, "XCOORDINACIONTECNICA", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control", @id = "XCOORDINACIONTECNICA_RPT" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row col-md-6">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.l_T_Genm_Persona_Juridica, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.ListBoxFor(model => model.l_T_Genm_Persona_Juridica_Id_String, new MultiSelectList(Enumerable.Empty<SelectListItem>(), "ID_PERSONA_JURIDICA", "RAZON_SOCIAL"), new { @class = "form-control", @id = "l_T_Genm_Persona_Juridica_Id_rpt" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-12 col-md-12">
+                                    <div id="divErrorReporte" class="alert alert-warning alert-dismissible" style="display: none">
+                                        <strong>No se puede grabar</strong>
+                                        <ul id="ulListaErrorReporte"></ul>
+                                    </div>
+                                </div>
+
+                                <div class="row col-md-6">
+                                    <div class="form-group">
+                                        <div class="col-md-4">
+                                        </div>
+                                        <div class="col-md-8">
+                                            <button type="button" id="btnGenerarReporteEmpresas" class="btn btn-primary" aria-label="Left Align">
+                                                <span class="glyphicon glyphicon-stats" aria-hidden="true"></span>
+                                                Generar Reporte
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </fieldset>
+                        </div>
+                    }
+
+                </div>
+
+                <div class="tab-pane active" id="rpt2">
+                    @using (Html.BeginForm("formRpt2"))
+                    {
+                        <div class="form-horizontal">
+                            <fieldset class="dhhBorder">
+                                <legend class="dhhBorder">Filtros para Reporte de Inspectores</legend>
+
+                                <div class="row col-md-6">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.l_T_Genm_Coordinacion_Tecnica, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.DropDownListFor(model => model.l_T_Genm_Coordinacion_Tecnica_Id, new SelectList(Model.l_T_Genm_Coordinacion_Tecnica, "XCOORDINACIONTECNICA", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control", @id = "l_T_Genm_Coordinacion_Tecnica_2" })
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                                <div class="row col-md-6">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.l_T_Genm_Inspector, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.ListBoxFor(model => model.l_T_Genm_Inspector, new MultiSelectList(Enumerable.Empty<SelectListItem>(), "ID_INSPECTOR", "XNOMBRECOMPLETO"), new { @class = "form-control", @id = "l_T_Genm_Inspector_rpt2" })
+                                        </div>
+                                    </div>
+                                </div>
+
+
+
+                                <div class="col-sm-12 col-md-12">
+                                    <div id="divErrorReporte1" class="alert alert-warning alert-dismissible" style="display: none">
+                                        <strong>No se puede grabar</strong>
+                                        <ul id="ulListaErrorReporte1"></ul>
+                                    </div>
+                                </div>
+
+                                <div class="row col-md-6">
+                                    <div class="form-group">
+                                        <div class="col-md-4">
+                                        </div>
+                                        <div class="col-md-8">
+                                            <button type="button" id="btnGenerarReporteInspGiHab" class="btn btn-primary" aria-label="Left Align">
+                                                <span class="glyphicon glyphicon-stats" aria-hidden="true"></span>
+                                                Generar Reporte
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </div>
+                    }
+
+                </div>
+
+
+
+                    <div class="tab-pane" id="rpt3">
+                        @using (Html.BeginForm("formRpt3"))
+                        {
+                            <div class="form-horizontal">
+                                <fieldset class="dhhBorder">
+                                    <legend class="dhhBorder">Filtros para Reporte de Plan de Vigilancia General</legend>
+
+                                    <div class="row col-md-6">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.l_T_Genm_Coordinacion_Tecnica, new { @class = "control-label col-md-4" })
+                                            <div class="col-md-8">
+                                                @Html.DropDownListFor(model => model.l_T_Genm_Coordinacion_Tecnica_Id, new SelectList(Model.l_T_Genm_Coordinacion_Tecnica, "XCOORDINACIONTECNICA", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control" })
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row col-md-6">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.l_T_Genm_Plan_Vigilancia, new { @class = "control-label col-md-4" })
+                                            <div class="col-md-8">
+                                                @Html.DropDownListFor(model => model.l_T_Genm_Plan_Vigilancia_Id, new SelectList(Enumerable.Empty<SelectListItem>(), "XID_PLAN_VIGILANCIA_DS", "DESCRIPCION_ANO"), "[SELECCIONE]", new { @class = "form-control", @id = "l_T_Genm_Plan_Vigilancia_Id_rpt1" })
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row col-md-6">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.l_T_Genm_Persona_Juridica, new { @class = "control-label col-md-4" })
+                                            <div class="col-md-8">
+                                                @Html.ListBoxFor(model => model.l_T_Genm_Persona_Juridica_Id_String, new MultiSelectList(Enumerable.Empty<SelectListItem>(), "ID_PERSONA_JURIDICA", "RAZON_SOCIAL"), new { @class = "form-control" })
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row col-md-6">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.l_T_Mae_Estado_Plan_Vigi_Anual, new { @class = "control-label col-md-4" })
+                                            <div class="col-md-8">
+                                                @Html.DropDownListFor(model => model.l_T_Mae_Estado_Plan_Vigi_Anual_Id, new SelectList(Model.l_T_Mae_Estado_Plan_Vigi_Anual, "XESTADO_PLAN_VIGI_ANUALDS", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control" })
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-sm-12 col-md-12">
+                                        <div id="divErrorReporte1" class="alert alert-warning alert-dismissible" style="display: none">
+                                            <strong>No se puede grabar</strong>
+                                            <ul id="ulListaErrorReporte1"></ul>
+                                        </div>
+                                    </div>
+
+                                    <div class="row col-md-6">
+                                        <div class="form-group">
+                                            <div class="col-md-4">
+                                            </div>
+                                            <div class="col-md-8">
+                                                <button type="button" id="btnGenerarReporteAdmin" class="btn btn-primary" aria-label="Left Align">
+                                                    <span class="glyphicon glyphicon-stats" aria-hidden="true"></span>
+                                                    Generar Reporte
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            </div>
+                        }
+
+                    </div>
+
+                    <div class="tab-pane" id="rpt4">
+                        @using (Html.BeginForm("formRpt4"))
+                        {
+                            <div class="form-horizontal">
+                                <fieldset class="dhhBorder">
+                                    <legend class="dhhBorder">Filtros para Reporte del Resumen del Plan de Vigilancia</legend>
+
+                                    <div class="row col-md-6">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.l_T_Genm_Coordinacion_Tecnica, new { @class = "control-label col-md-4" })
+                                            <div class="col-md-8">
+                                                @Html.DropDownListFor(model => model.l_T_Genm_Coordinacion_Tecnica_Id, new SelectList(Model.l_T_Genm_Coordinacion_Tecnica, "XCOORDINACIONTECNICA", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control", @id = "l_T_Genm_Coordinacion_Tecnica_Id_rpt2" })
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row col-md-6">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.l_T_Genm_Plan_Vigilancia, new { @class = "control-label col-md-4" })
+                                            <div class="col-md-8">
+                                                @Html.DropDownListFor(model => model.l_T_Genm_Plan_Vigilancia_Id, new SelectList(Enumerable.Empty<SelectListItem>(), "XID_PLAN_VIGILANCIA_DS", "DESCRIPCION_ANO"), "[SELECCIONE]", new { @class = "form-control", @id = "l_T_Genm_Plan_Vigilancia_Id_rpt2" })
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row col-md-6">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.l_T_Genm_Giro, new { @class = "control-label col-md-4" })
+                                            <div class="col-md-8">
+                                                @Html.DropDownListFor(model => model.l_T_Genm_Giro_Id, new SelectList(Enumerable.Empty<SelectListItem>(), "XGIRO", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control", @id = "l_T_Genm_Giro_Id_rpt2" })
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="row col-md-6">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.l_T_Genm_Persona_Juridica, new { @class = "control-label col-md-4" })
+                                            <div class="col-md-8">
+                                                @Html.ListBoxFor(model => model.l_T_Genm_Persona_Juridica_Id, new MultiSelectList(Enumerable.Empty<SelectListItem>(), "XPERSONA_JURIDICA", "RAZON_SOCIAL"), new { @class = "form-control", @id = "l_T_Genm_Persona_Juridica_Id_rpt2" })
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+                                    <div class="col-sm-12 col-md-12">
+                                        <div id="divErrorReporte2" class="alert alert-warning alert-dismissible" style="display: none">
+                                            <strong>No se puede grabar</strong>
+                                            <ul id="ulListaErrorReporte2"></ul>
+                                        </div>
+                                    </div>
+
+                                    <div class="row col-md-6">
+                                        <div class="form-group">
+                                            <div class="col-md-4">
+                                            </div>
+                                            <div class="col-md-8">
+                                                <button type="button" id="btnGenerarReporteGeneralRpt2" class="btn btn-primary" aria-label="Left Align">
+                                                    <span class="glyphicon glyphicon-stats" aria-hidden="true"></span>
+                                                    Generar Reporte
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            </div>
+                        }
+                    </div>
+
+                <div class="tab-pane" id="rpt5">
+                    @using (Html.BeginForm("formRpt5"))
+                    {
+                        <div class="form-horizontal">
+                            <fieldset class="dhhBorder">
+                                <legend class="dhhBorder">Filtros para Reporte de Plan Vigilancia</legend>
+
+                                <div class="row col-md-6">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.l_T_Genm_Coordinacion_Tecnica, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.DropDownListFor(model => model.l_T_Genm_Coordinacion_Tecnica_Id, new SelectList(Model.l_T_Genm_Coordinacion_Tecnica, "XCOORDINACIONTECNICA", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control", @id = "l_T_Genm_Coordinacion_Tecnica_5" })
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row col-md-6">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.l_T_Genm_Plan_Vigilancia, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.DropDownListFor(model => model.l_T_Genm_Plan_Vigilancia_Id, new SelectList(Enumerable.Empty<SelectListItem>(), "XID_PLAN_VIGILANCIA_DS", "DESCRIPCION_ANO"), new { @class = "form-control", @id = "l_T_Genm_Plan_Vigilancia_Id_rpt5" })
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row col-md-6">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.l_T_Genm_Giro, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.DropDownListFor(model => model.l_T_Genm_GiroId, new SelectList(Enumerable.Empty<SelectListItem>(), "XGIRO", "DESCRIPCION"), new { @class = "form-control", @id = "l_T_Genm_Giro_Id_rpt5" })
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row col-md-6">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.l_T_Genm_Habilitacion, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.DropDownListFor(model => model.l_T_Genm_HabilitacionId, new SelectList(Enumerable.Empty<SelectListItem>(), "XHABILITACION", "DESCRIPCION"), new { @class = "form-control", @id = "l_T_Genm_Habilitacion_Id_rpt5" })
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row col-md-6">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.l_T_Genm_Mes, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.DropDownListFor(model => model.l_T_Genm_Mes_Id, new SelectList(Enumerable.Empty<SelectListItem>(), "XHABILITACION", "DESCRIPCION"), new { @class = "form-control", @id = "l_T_Genm_Habilitacion_Id_rpt5" })
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                                <div class="row col-md-6">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.l_T_Genm_Inspector, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.ListBoxFor(model => model.l_T_Genm_Inspector, new MultiSelectList(Enumerable.Empty<SelectListItem>(), "ID_INSPECTOR", "XNOMBRECOMPLETO"), new { @class = "form-control", @id = "l_T_Genm_Inspector_rpt2" })
+                                        </div>
+                                    </div>
+                                </div>
+
+
+
+                                <div class="col-sm-12 col-md-12">
+                                    <div id="divErrorReporte1" class="alert alert-warning alert-dismissible" style="display: none">
+                                        <strong>No se puede grabar</strong>
+                                        <ul id="ulListaErrorReporte1"></ul>
+                                    </div>
+                                </div>
+
+                                <div class="row col-md-6">
+                                    <div class="form-group">
+                                        <div class="col-md-4">
+                                        </div>
+                                        <div class="col-md-8">
+                                            <button type="button" id="btnGenerarReporteInspGiHab" class="btn btn-primary" aria-label="Left Align">
+                                                <span class="glyphicon glyphicon-stats" aria-hidden="true"></span>
+                                                Generar Reporte
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </div>
+                    }
+
+                </div>
+
+                <div class="tab-pane" id="rpt7">
+                    @using (Html.BeginForm("formRpt7"))
+                    {
+                        <div class="form-horizontal">
+                            <fieldset class="dhhBorder">
+                                <legend class="dhhBorder">Listado de Inspectores con sus RAP`s</legend>
+                                <div class="row col-md-12">
+                                    <div class="row col-md-6">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.l_T_Mae_Ano, new { @class = "control-label col-md-4" })
+                                            <div class="col-md-8">
+                                                @Html.DropDownListFor(model => model.l_T_Mae_Ano_Idx, new SelectList(Model.l_T_Mae_Ano, "XANO", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control", @id = "l_T_Mae_Ano_7" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class=" row col-md-6">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.l_T_Genm_Coordinacion_Tecnica, new { @class = "control-label col-md-4" })
+                                            <div class="col-md-8">
+                                                @Html.DropDownListFor(model => model.l_T_Genm_Coordinacion_Tecnica_Idx, new SelectList(Model.l_T_Genm_Coordinacion_Tecnica, "XCOORDINACIONTECNICA", "DESCRIPCION"),"[SELECCIONE]", new { @class = "form-control", @id = "l_T_Genm_Coordinacion_Tecnica_7" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="row col-md-12 inlineCode" align="center">
+
+                                    <button type="button" id="btnMostrarReporte7" class="btn btn-primary" aria-label="Left Align">
+                                        <span class="glyphicon glyphicon-search" aria-hidden="true"></span>
+                                        Visualizar
+                                    </button>
+
+                                    <button type="button" id="btnGenerarReporte7" class="btn btn-primary" aria-label="Left Align">
+                                        <span class="glyphicon glyphicon-stats" aria-hidden="true"></span>
+                                        Exportar
+                                    </button>
+
+                                    <button type="button" id="btnPdfReporte7" class="btn btn-primary" aria-label="Left Align">
+                                        <span class="glyphicon glyphicon-book" aria-hidden="true"></span>
+                                        Imprimir PDF
+                                    </button>
+
+
+                                </div>
+
+                                <div class="col-sm-12 col-md-12">
+                                    <div id="divErrorReporte7" class="alert alert-warning alert-dismissible" style="display: none">
+                                        <strong>No se puede grabar</strong>
+                                        <ul id="ulListaErrorReporte7"></ul>
+                                    </div>
+                                </div>
+
+                            </fieldset>
+
+                            <div class="row col-md-12">
+                                <div align=center style="overflow:auto;height: 600px;padding:20px 0 0 0">
+                                    <div id="div_Report7"></div>
+                                </div>
+                            </div>
+
+                        </div>
+                    }
+                </div>
+
+                <div class="tab-pane" id="rpt8">
+                    @using (Html.BeginForm("formRpt8"))
+                    {
+                        <div class="form-horizontal">
+                            <fieldset class="dhhBorder">
+                                <legend class="dhhBorder">Ctriterios de Búsqueda</legend>
+                                <div class="row col-md-12">
+                                    <div class="row col-md-6">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.l_T_Mae_Ano, new { @class = "control-label col-md-4" })
+                                            <div class="col-md-8">
+                                                @Html.DropDownListFor(model => model.l_T_Mae_Ano_Idx, new SelectList(Model.l_T_Mae_Ano, "XANO", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control", @id = "l_T_Mae_Ano_8" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class=" row col-md-6">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.l_T_Genm_Coordinacion_Tecnica, new { @class = "control-label col-md-4" })
+                                            <div class="col-md-8">
+                                                @Html.DropDownListFor(model => model.l_T_Genm_Coordinacion_Tecnica_Idx, new SelectList(Model.l_T_Genm_Coordinacion_Tecnica, "XCOORDINACIONTECNICA", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control", @id = "l_T_Genm_Coordinacion_Tecnica_8" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row col-md-12 inlineCode" align="center">
+
+                                    <button type="button" id="btnMostrarReporte8" class="btn btn-primary" aria-label="Left Align">
+                                        <span class="glyphicon glyphicon-search" aria-hidden="true"></span>
+                                        Visualizar
+                                    </button>
+
+                                    <button type="button" id="btnGenerarReporte8" class="btn btn-primary" aria-label="Left Align">
+                                        <span class="glyphicon glyphicon-stats" aria-hidden="true"></span>
+                                        Exportar
+                                    </button>
+
+                                    <button type="button" id="btnPdfReporte8" class="btn btn-primary" aria-label="Left Align">
+                                        <span class="glyphicon glyphicon-book" aria-hidden="true"></span>
+                                        Imprimir PDF
+                                    </button>
+
+
+                                </div>
+
+                                <div class="col-sm-12 col-md-12">
+                                    <div id="divErrorReporte8" class="alert alert-warning alert-dismissible" style="display: none">
+                                        <strong>No se puede grabar</strong>
+                                        <ul id="ulListaErrorReporte8"></ul>
+                                    </div>
+                                </div>
+
+                            </fieldset>
+
+                            <div class="row col-md-12">
+                                <div align=center style="overflow:auto;height: 600px;padding:20px 0 0 0">
+                                    <div id="div_Report8"></div>
+                                </div>
+                            </div>
+
+                        </div>
+                    }
+                </div>
+
+
+                    
+                </div>
+        </div>
+    </div>
+</div>
+<div id="modalListaInspeccionesContenedor" class='modal fade in '>
+    <div id="seccionListaInspecciones">
+    </div>
+</div>
+
+
+<script>
+    $(document).ready(function () {
+
+
+
+        $("#cmbopcion").css("width", "100%").kendoComboBox({});
+
+        //----------------  REPORTE 1 DUPUICH --------------------------//
+
+
+        $("#l_T_Mae_Ano_6").css("width", "100%").kendoComboBox({
+            placeholder: "[SELECCIONE]",
+            dataTextField: "text",
+            dataValueField: "value",
+            filter: "contains",
+            change: function () {
+                var cmb = this;
+                if (cmb.selectedIndex < 0) {
+                    cmb.value('');
+                } else {
+
+                }
+            }
+        });
+
+        $("#XCOORDINACIONTECNICA_RPT6").val('');
+
+        $("#XCOORDINACIONTECNICA_RPT6").kendoMultiSelect({
+            dataTextField: "text",
+            dataValueField: "value",
+            change: function (e) {
+
+                console.log($("#XCOORDINACIONTECNICA_RPT6").data("kendoMultiSelect").value().indexOf(0));
+                if ($("#XCOORDINACIONTECNICA_RPT6").data("kendoMultiSelect").value().indexOf(0) >= 0) {
+                    this.value([0]);
+                }
+                var dato = $("#XCOORDINACIONTECNICA_RPT6").data("kendoMultiSelect").value().length;
+                console.log(dato);
+
+                if ( dato !=  0) {
+                    if ($("#XCOORDINACIONTECNICA_RPT6").data("kendoMultiSelect").value() != null && $("#XCOORDINACIONTECNICA_RPT6").data("kendoMultiSelect").value() != "") {
+                        var str_Coordinacion_Tecnica = $("#XCOORDINACIONTECNICA_RPT6").data("kendoMultiSelect").value();
+                        var Id_Coordinacion_Tecnica = str_Coordinacion_Tecnica.join();
+                        $.ajax({
+                            datatype: 'json',
+                            url: '/PlanVigilanciaRptAdmin/GetGiroEmpDS',
+                            type: 'POST',
+                            contentType: "application/json",
+                            data: JSON.stringify({
+                                Id_Coordinacion_Tecnica: Id_Coordinacion_Tecnica
+                            }),
+                            beforeSend: function () {
+                                bloquoteObject();
+                            },
+                            success: function (data) {
+
+                                if (!data.rpta) {
+                                    errorAddModelo("divErrorReporte6", "ulListaErrorReporte6", data.errores);
+                                } else {
+
+                                    console.log(data.l_T_GENM_GIRO);
+
+                                    var l_T_GENM_GIRO = data.l_T_GENM_GIRO;
+
+                                    var cant = l_T_GENM_GIRO.length;
+
+                                    var lObjetoGiro = [];
+                                    var multiselectGiro = $("#l_T_Genm_Habilitacion_rpt_1").data("kendoMultiSelect");
+                                    multiselectGiro.setDataSource(lObjetoGiro);
+                                    multiselectGiro.value([]);
+
+                                    var lObjetoHailitacion = [];
+                                    var multiselectHab = $("#l_T_Genm_Giro_rpt_1").data("kendoMultiSelect");
+                                    multiselectHab.setDataSource(lObjetoHailitacion);
+                                    multiselectHab.value([]);
+
+                                    if (cant > 0) {
+
+                                        lObjetoGiro.push({
+                                            value: 0,
+                                            text: "TODOS"
+                                        });
+
+                                        $.each(l_T_GENM_GIRO, function (index, value) {
+                                            var Objeto = {
+                                                value: value.XGIRO,
+                                                text: value.DESCRIPCION
+                                            }
+                                            lObjetoGiro.push(Objeto);
+                                        });
+                                        var multiselect = $("#l_T_Genm_Giro_rpt_1").data("kendoMultiSelect");
+                                        multiselect.setDataSource(lObjetoGiro);
+                                        multiselect.value([]);
+                                    }
+                                }
+                                desbloqObject();
+                            }
+                        }).fail(function (jqxhr, textStatus, error) {
+                            var err = textStatus + ', ' + error;
+                            desbloqObject();
+                        });
+                    }
+                }
+                
+                else {
+
+                    var lObjetoGiro = [];
+                    var multiselectGiro = $("#l_T_Genm_Giro_rpt_1").data("kendoMultiSelect");
+                    multiselectGiro.setDataSource(lObjetoGiro);
+                    multiselectGiro.value([]);
+
+
+                    var lObjetoHab = [];
+                    var multiselect = $("#l_T_Genm_Habilitacion_rpt_1").data("kendoMultiSelect");
+                    multiselect.setDataSource(lObjetoHab);
+                    multiselect.value([]);
+                }
+
+            }
+        });
+
+        $("#XCOORDINACIONTECNICA_RPT6").data("kendoMultiSelect").value('');
+
+
+        $("#l_T_Genm_Habilitacion_rpt_1").kendoMultiSelect({
+            dataTextField: "text",
+            dataValueField: "value",
+            change: function (e) {
+
+                console.log($("#l_T_Genm_Habilitacion_rpt_1").data("kendoMultiSelect").value().indexOf(0));
+                if ($("#l_T_Genm_Habilitacion_rpt_1").data("kendoMultiSelect").value().indexOf(0) >= 0) {
+                    this.value([0]);
+                }
+            }
+        });
+
+        $("#l_T_Genm_Giro_rpt_1").kendoMultiSelect({
+            dataTextField: "text",
+            dataValueField: "value",
+            filter: "contains",
+            change: function () {
+
+                
+                console.log($("#l_T_Genm_Giro_rpt_1").data("kendoMultiSelect").value().indexOf(0));
+                if ($("#l_T_Genm_Giro_rpt_1").data("kendoMultiSelect").value().indexOf(0) >= 0) {
+                    this.value([0]);
+                }
+
+                var dato=$("#l_T_Genm_Giro_rpt_1").data("kendoMultiSelect").value().length;
+                
+                if (dato != 0)
+                {
+                    if ($("#l_T_Genm_Giro_rpt_1").data("kendoMultiSelect").value() != null || $("#l_T_Genm_Giro_rpt_1").data("kendoMultiSelect").value() != "") {
+
+                        var str_Coordinacion_Tecnica = $("#XCOORDINACIONTECNICA_RPT6").data("kendoMultiSelect").value();
+                        var Id_Coordinacion_Tecnica = str_Coordinacion_Tecnica.join();
+
+
+                        $.ajax({
+                            datatype: 'json',
+                            url: '/PlanVigilanciaRptAdmin/Get_Habilitacion_x_Giro2',
+                            type: 'POST',
+                            contentType: "application/json",
+                            data: JSON.stringify({
+                                Id_Giro: $.trim($("#l_T_Genm_Giro_rpt_1").data("kendoMultiSelect").value().join()),
+                                Id_Coordinacion_Tecnica: Id_Coordinacion_Tecnica
+                            }),
+                            beforeSend: function () {
+                                bloquoteObject();
+                            },
+                            success: function (data) {
+
+                                if (!data.rpta) {
+                                    errorAddModelo("divErrorReporte6", "ulListaErrorReporte6", data.errores);
+                                } else {
+                                    var l_T_GENM_HABILITACION = data.l_T_GENM_HABILITACION;
+                                    var cant = l_T_GENM_HABILITACION.length;
+
+
+                                    var lObjeto = [];
+                                    var multiselect = $("#l_T_Genm_Habilitacion_rpt_1").data("kendoMultiSelect");
+                                    multiselect.setDataSource(lObjeto);
+                                    multiselect.value([]);
+
+                                    if (cant > 0) {
+                                        lObjeto.push({
+                                            value: 0,
+                                            text: "TODOS"
+                                        });
+
+                                        $.each(l_T_GENM_HABILITACION, function (index, value) {
+                                            var Objeto = {
+                                                value: value.ID_HABILITACION,
+                                                text: value.DESCRIPCION
+                                            }
+                                            lObjeto.push(Objeto);
+                                        });
+                                        var multiselect = $("#l_T_Genm_Habilitacion_rpt_1").data("kendoMultiSelect");
+                                        multiselect.setDataSource(lObjeto);
+                                        multiselect.value([]);
+                                    }
+
+
+                                }
+                                desbloqObject();
+                            }
+                        }).fail(function (jqxhr, textStatus, error) {
+                            var err = textStatus + ', ' + error;
+                            desbloqObject();
+                        });
+
+
+
+                    }
+                }
+                else {
+                    var lObjeto = [];
+                    var multiselect = $("#l_T_Genm_Habilitacion_rpt_1").data("kendoMultiSelect");
+                    multiselect.setDataSource(lObjeto);
+                    multiselect.value([]);
+                }
+
+                
+
+                
+                
+            }
+        });
+
+
+        $("#btnMostrarReporte6").click(function () {
+            fn_MostrarReporteEmpresas1();
+        });
+
+        $("#btnGenerarReporte6").click(function () {
+            fn_ExportarReporteEmpresas1();
+        });
+
+        $("#btnMostrarReporte7").click(function () {
+            fn_MostrarReporteExcel7();
+        });
+
+        $("#btnGenerarReporte7").click(function () {
+            fn_ExportarReporte7();
+        });
+
+        $("#btnMostrarReporte8").click(function () {
+            fn_MostrarReporteExcel8();
+        });
+
+        $("#btnGenerarReporte8").click(function () {
+            fn_ExportarReporte8();
+        });
+
+        function fn_ExportarReporteEmpresas1() {
+            if (validaReporteEmpresas1()) {
+                var str_coordiacion = $("#XCOORDINACIONTECNICA_RPT6").data("kendoMultiSelect").value();
+                var Id_Coorinacion = str_coordiacion.join();
+                var Id_Giro = $("#l_T_Genm_Giro_rpt_1").data("kendoMultiSelect").value().join();
+                var habilitacion = $("#l_T_Genm_Habilitacion_rpt_1").data("kendoMultiSelect").value();
+                var condicion = $("#cmbopcion").data("kendoComboBox").value();
+
+                var str_Ano = $("#l_T_Mae_Ano_6").data("kendoComboBox").value();
+
+                var strRuta = "/PlanVigilanciaRptAdmin/ExportarToExcelEmpresasGiroHab?"
+
+                strRuta += "Id_Coorinacion=" + Id_Coorinacion;
+                strRuta += "&Id_Giro=" + Id_Giro;
+                strRuta += "&Str_Habilitacion=" + habilitacion.join();
+                strRuta += "&Id_Condicion=" + condicion;
+                strRuta += "&Id_Anio=" + str_Ano;
+
+                console.log(strRuta);
+                window.open(strRuta);
+
+            }
+        }
+
+
+        function fn_MostrarReporteEmpresas1() {
+            $("#div_Report6").html('');
+            if (validaReporteEmpresas1()) {
+                var str_coordiacion = $("#XCOORDINACIONTECNICA_RPT6").data("kendoMultiSelect").value();
+                var Id_Coorinacion = str_coordiacion.join();
+                var Id_Giro = $("#l_T_Genm_Giro_rpt_1").data("kendoMultiSelect").value().join();
+                var habilitacion = $("#l_T_Genm_Habilitacion_rpt_1").data("kendoMultiSelect").value();
+                var Str_Habilitacion = habilitacion.join();
+                var condicion = $("#cmbopcion").data("kendoComboBox").value();
+
+                var str_Ano = $("#l_T_Mae_Ano_6").data("kendoComboBox").value();
+
+                var strRuta = "/PlanVigilanciaRptAdmin/MostrarToExcelEmpresasGiroHab?"
+
+
+                $.ajax({
+                    datatype: 'json',
+                    url: strRuta,
+                    type: 'POST',
+                    contentType: "application/json",
+                    data: JSON.stringify({
+                        Id_Coorinacion: Id_Coorinacion
+                        ,Id_Giro: Id_Giro
+                        , Str_Habilitacion: Str_Habilitacion
+                        , Id_Condicion: condicion
+                        , Id_Anio: str_Ano
+                    }),
+                    beforeSend: function () {
+                        bloquoteObject();
+                    },
+                    success: function (data) {
+                        console.log(data);
+                        $("#div_Report6").html(data.resultado);
+
+                        desbloqObject();
+                    }
+
+                }).fail(function (jqxhr, textStatus, error) {
+                    var err = textStatus + ', ' + error;
+                    desbloqObject();
+                });
+
+
+            }
+        }
+
+        function validaReporteEmpresas1() {
+
+            $(".valError").removeClass("valError");
+            var objData = [];
+            var flg = true;
+
+            if ($("#l_T_Mae_Ano_6").data("kendoComboBox").value() == null || $("#l_T_Mae_Ano_6").data("kendoComboBox").value() == "") {
+                flg = false;
+                $('[aria-owns="l_T_Mae_Ano_6_listbox"]').parents("span").addClass("valError");
+                objData.push({ "l_T_Mae_Ano_6": [{ ErrorMessage: "Debe seleccionar el año" }] })
+            }
+
+            if ($("#XCOORDINACIONTECNICA_RPT6").data("kendoMultiSelect").value() == null || $("#XCOORDINACIONTECNICA_RPT6").data("kendoMultiSelect").value() == "") {
+                flg = false;
+                $('[aria-owns="XCOORDINACIONTECNICA_RPT6_taglist XCOORDINACIONTECNICA_RPT6_listbox"]').parent("div").addClass("valError");
+                objData.push({ "XCOORDINACIONTECNICA_RPT6": [{ ErrorMessage: "Debe seleccionar una coordinacion como mínimo" }] })
+            }
+
+            if ($("#l_T_Genm_Giro_rpt_1").data("kendoMultiSelect").value() == null || $("#l_T_Genm_Giro_rpt_1").data("kendoMultiSelect").value() == "") {
+                flg = false;
+                $('[aria-owns="l_T_Genm_Giro_rpt_1_taglist l_T_Genm_Giro_rpt_1_listbox"]').parent("div").addClass("valError");
+                objData.push({ "l_T_Genm_Giro_rpt_1": [{ ErrorMessage: "Debe seleccionar un Giro como mínimo" }] })
+            }
+            if ($("#l_T_Genm_Habilitacion_rpt_1").data("kendoMultiSelect").value() == null || $("#l_T_Genm_Habilitacion_rpt_1").data("kendoMultiSelect").value() == "") {
+                flg = false;
+                $('[aria-owns="l_T_Genm_Habilitacion_rpt_1_taglist l_T_Genm_Habilitacion_rpt_1_listbox"]').parent("div").addClass("valError");
+                objData.push({ "l_T_Genm_Habilitacion_rpt_1": [{ ErrorMessage: "Debe seleccionar una habilitacion como mínimo" }] })
+            }
+
+            if ($("#cmbopcion").data("kendoComboBox").value() == null || $("#cmbopcion").data("kendoComboBox").value() == "") {
+                flg = false;
+                $('[aria-owns="cmbopcion_listbox"]').parent("div").addClass("valError");
+                objData.push({ "cmbopcion": [{ ErrorMessage: "Debe seleccionar una opcion" }] })
+            }
+
+
+
+            if (flg) {
+                $("#divErrorReporte6").hide();
+            }
+            else {
+                $("#divErrorReporte6").html('<strong>No se puede grabar</strong><ul id="ulListaErrorReporte6"></ul>');
+                errorAddJS("divErrorReporte6", "ulListaErrorReporte6", objData)
+            }
+
+            return flg;
+
+        }
+
+        $("#btnPdfReporte6").click(function () {
+
+            kendo.drawing.drawDOM($('#div_Report6')[0])
+                                .then(function (group) {
+                                    return kendo.drawing.exportPDF(group, {
+                                        PaperKind: 'A4',
+                                        margin: {
+                                            left: '1cm',
+                                            top: '1cm',
+                                            right: '1cm',
+                                            bottom: '1cm'
+                                        }
+                                    });
+                                })
+                                .done(function (data) {
+                                    kendo.saveAs({
+                                        dataURI: data,
+                                        fileName: 'Listado de Empresas - Giro - Habilitacion.pdf'
+                                    });
+                                });
+
+
+
+        });
+
+
+        //--------------   FIN REPORTE 1 DUIPUICH  ---------------------//
+
+
+        
+
+
+
+
+
+
+        //Reporte 1
+        $("#l_T_Genm_Coordinacion_Tecnica_Id").css("width", "100%").kendoComboBox({
+            placeholder: "[SELECCIONE]",
+            dataTextField: "text",
+            dataValueField: "value",
+            filter: "contains",
+            change: function () {
+                var cmb = this;
+                if (cmb.selectedIndex < 0) {
+                    cmb.value('');
+                } else {
+                    if ($.trim($("#l_T_Genm_Coordinacion_Tecnica_Id").data("kendoComboBox").value()) != "" && $("#l_T_Genm_Coordinacion_Tecnica_Id").data("kendoComboBox").value() != null)
+                    {
+
+                        $.ajax({
+                            datatype: 'json',
+                            url: '/PlanVigilanciaRptAdmin/GetPlanVigilancia',
+                            type: 'POST',
+                            contentType: "application/json",
+                            data: JSON.stringify({
+                                Id_Coordinacion_Tecnica: $.trim($("#l_T_Genm_Coordinacion_Tecnica_Id").data("kendoComboBox").value())
+                            }),
+                            beforeSend: function () {
+                                bloquoteObject();
+                            },
+                            success: function (data) {
+
+                                if (!data.rpta) {
+                                    errorAddModelo("divErrorReporte1", "ulListaErrorReporte1", data.errores);
+                                } else {
+                                    var l_T_GENM_PLAN_VIGILANCIA_dS = data.l_T_GENM_PLAN_VIGILANCIA_dS;
+                                    $("#l_T_Genm_Plan_Vigilancia_Id_rpt1").data("kendoComboBox").value("");
+                                    $("#l_T_Genm_Plan_Vigilancia_Id_rpt1").data("kendoComboBox").text("");
+                                    $("#l_T_Genm_Plan_Vigilancia_Id_rpt1").data("kendoComboBox").setDataSource();
+
+                                    var lObjetoPer = [];
+                                    var multiselectPer = $("#l_T_Genm_Persona_Juridica_Id_String").data("kendoMultiSelect");
+                                    multiselectPer.setDataSource(lObjetoPer);
+                                    multiselectPer.value([]);
+
+                                    var lObjeto = [];
+                                    lObjeto.push({
+                                        value: "",
+                                        text: "[SELECCIONE]"
+                                    });
+                                    $.each(l_T_GENM_PLAN_VIGILANCIA_dS, function (index, value) {
+                                        var Objeto = {
+                                            value: value.XID_PLAN_VIGILANCIA_DS,
+                                            text: value.DESCRIPCION_ANO
+                                        }
+                                        lObjeto.push(Objeto);
+                                    });
+                                    var multiselect = $("#l_T_Genm_Plan_Vigilancia_Id_rpt1").data("kendoComboBox");
+                                    multiselect.setDataSource(lObjeto);
+                                }
+                                desbloqObject();
+                            }
+                        }).fail(function (jqxhr, textStatus, error) {
+                            var err = textStatus + ', ' + error;
+                            desbloqObject();
+                        });
+
+                    }
+
+
+                }
+            }
+        });
+
+        $("#l_T_Genm_Plan_Vigilancia_Id_rpt1").css("width", "100%").kendoComboBox({
+            placeholder: "[SELECCIONE]",
+            dataTextField: "text",
+            dataValueField: "value",
+            filter: "contains",
+            change: function () {
+                var cmb = this;
+                if (cmb.selectedIndex < 0) {
+                    cmb.value('');
+                } else {
+
+                    if ($.trim($("#l_T_Genm_Plan_Vigilancia_Id_rpt1").data("kendoComboBox").value()) != "" && $("#l_T_Genm_Plan_Vigilancia_Id_rpt1").data("kendoComboBox").value() != null) {
+
+                        $.ajax({
+                            datatype: 'json',
+                            url: '/PlanVigilanciaRptAdmin/GetPersonaJuridicaPlanVigi',
+                            type: 'POST',
+                            contentType: "application/json",
+                            data: JSON.stringify({
+                                Id_Plan_Vigilancia: $.trim($("#l_T_Genm_Plan_Vigilancia_Id_rpt1").data("kendoComboBox").value())
+                            }),
+                            beforeSend: function () {
+                                bloquoteObject();
+                            },
+                            success: function (data) {
+
+                                if (!data.rpta) {
+                                    errorAddModelo("divErrorReporte1", "ulListaErrorReporte1", data.errores);
+                                } else {
+                                    var l_T_GENM_PERSONA_JURIDICA = data.l_T_GENM_PERSONA_JURIDICA;
+                                    var cant = l_T_GENM_PERSONA_JURIDICA.length;
+
+
+                                    var lObjeto = [];
+                                    var multiselect = $("#l_T_Genm_Persona_Juridica_Id_String").data("kendoMultiSelect");
+                                    multiselect.setDataSource(lObjeto);
+                                    multiselect.value([]);
+                                    
+                                    if (cant > 0)
+                                    {
+                                        lObjeto.push({
+                                            value: 0,
+                                            text: "TODOS"
+                                        });
+
+                                        $.each(l_T_GENM_PERSONA_JURIDICA, function (index, value) {
+                                            var Objeto = {
+                                                value: value.ID_PERSONA_JURIDICA,
+                                                text: value.RAZON_SOCIAL
+                                            }
+                                            lObjeto.push(Objeto);
+                                        });
+                                        var multiselect = $("#l_T_Genm_Persona_Juridica_Id_String").data("kendoMultiSelect");
+                                        multiselect.setDataSource(lObjeto);
+                                        multiselect.value([]);
+                                    }
+
+
+                                }
+                                desbloqObject();
+                            }
+                        }).fail(function (jqxhr, textStatus, error) {
+                            var err = textStatus + ', ' + error;
+                            desbloqObject();
+                        });
+
+                    }
+
+                }
+            }
+        });
+
+        $("#l_T_Mae_Estado_Plan_Vigi_Anual_Id").css("width", "100%").kendoComboBox({
+            placeholder: "[SELECCIONE]",
+            dataTextField: "text",
+            dataValueField: "value",
+            filter: "contains",
+            change: function () {
+                var cmb = this;
+                if (cmb.selectedIndex < 0) {
+                    cmb.value('');
+                } else {
+                    
+                }
+            }
+        });
+
+
+        $("#XCOORDINACIONTECNICA_RPT").css("width", "100%").kendoComboBox({
+            dataTextField: "DESCRIPCION",
+            dataValueField: "XCOORDINACIONTECNICA",
+            filter: "contains",
+            change: function () {
+                var cmb = this;
+                if (cmb.selectedIndex < 0) {
+                    cmb.value('');
+                }
+                else {
+                    if ($.trim($("#XCOORDINACIONTECNICA_RPT").data("kendoComboBox").value()) != "" && $("#XCOORDINACIONTECNICA_RPT").data("kendoComboBox").value() != null) {
+
+                        $.ajax({
+                            datatype: 'json',
+                            url: '/PlanVigilanciaRptAdmin/GetPersonaJuridicaCoordinacion',
+                            type: 'POST',
+                            contentType: "application/json",
+                            data: JSON.stringify({
+                                Id_Coordinacion: $.trim($("#XCOORDINACIONTECNICA_RPT").data("kendoComboBox").value())
+                            }),
+                            beforeSend: function () {
+                                bloquoteObject();
+                            },
+                            success: function (data) {
+
+                                if (!data.rpta) {
+                                    errorAddModelo("divErrorReporte", "ulListaErrorReporte", data.errores);
+                                } else {
+                                    var l_T_GENM_PERSONA_JURIDICA = data.l_T_GENM_PERSONA_JURIDICA;
+
+                                    var cant = l_T_GENM_PERSONA_JURIDICA.length;
+                                    
+                                    var lObjeto = [];
+                                    var multiselect = $("#l_T_Genm_Persona_Juridica_Id_rpt").data("kendoMultiSelect");
+                                    multiselect.setDataSource(lObjeto);
+                                    multiselect.value([]);
+
+                                    if (cant > 0) {
+                                        lObjeto.push({
+                                            value: 0,
+                                            text: "TODOS"
+                                        });
+
+                                        $.each(l_T_GENM_PERSONA_JURIDICA, function (index, value) {
+                                            var Objeto = {
+                                                value: value.ID_PERSONA_JURIDICA,
+                                                text: value.RAZON_SOCIAL
+                                            }
+                                            lObjeto.push(Objeto);
+                                        });
+                                        var multiselect = $("#l_T_Genm_Persona_Juridica_Id_rpt").data("kendoMultiSelect");
+                                        multiselect.setDataSource(lObjeto);
+                                        multiselect.value([]);
+                                    }
+
+
+                                }
+                                desbloqObject();
+                            }
+                        }).fail(function (jqxhr, textStatus, error) {
+                            var err = textStatus + ', ' + error;
+                            desbloqObject();
+                        });
+
+                    }
+                }
+            }
+        });
+
+        
+        $("#l_T_Genm_Persona_Juridica_Id_rpt").kendoMultiSelect({
+            dataTextField: "text",
+            dataValueField: "value",
+            change: function (e) {
+
+                console.log($("#l_T_Genm_Persona_Juridica_Id_rpt").data("kendoMultiSelect").value().indexOf(0));
+                if ($("#l_T_Genm_Persona_Juridica_Id_rpt").data("kendoMultiSelect").value().indexOf(0) >= 0) {
+                    this.value([0]);
+                }
+            }
+        });
+
+        $("#l_T_Genm_Giro_Id_rpt").kendoMultiSelect({
+            dataTextField: "text",
+            dataValueField: "value",
+            change: function (e) {
+
+                console.log($("#l_T_Genm_Persona_Juridica_Id_rpt").data("kendoMultiSelect").value().indexOf(0));
+                if ($("#l_T_Genm_Persona_Juridica_Id_rpt").data("kendoMultiSelect").value().indexOf(0) >= 0) {
+                    this.value([0]);
+                }
+            }
+        });
+
+        $("#l_T_Genm_Persona_Juridica_Id_String").kendoMultiSelect({
+            dataTextField: "text",
+            dataValueField: "value",
+            change: function (e) {
+
+                console.log($("#l_T_Genm_Persona_Juridica_Id_String").data("kendoMultiSelect").value().indexOf(0));
+                if ($("#l_T_Genm_Persona_Juridica_Id_String").data("kendoMultiSelect").value().indexOf(0) >= 0) {
+                    this.value([0]);
+                }
+            }
+        });
+
+        $("#btnGenerarReporteEmpresas").click(function () {
+            fn_GenerarReporteEspresas();
+        });
+
+        $("#btnGenerarReporteAdmin").click(function () {
+            fn_GenerarReporteGeneral();
+        });
+
+        $("#btnGenerarReporteInspGiHab").click(function () {
+            fn_GenerarReporteInspectorGirHab();
+        });
+        
+        //Reporte 2
+        
+        $("#l_T_Genm_Coordinacion_Tecnica_Id_rpt2").css("width", "100%").kendoComboBox({
+            placeholder: "[SELECCIONE]",
+            dataTextField: "text",
+            dataValueField: "value",
+            filter: "contains",
+            change: function () {
+                var cmb = this;
+                if (cmb.selectedIndex < 0) {
+                    cmb.value('');
+                } else {
+                    if ($.trim($("#l_T_Genm_Coordinacion_Tecnica_Id_rpt2").data("kendoComboBox").value()) != "" && $("#l_T_Genm_Coordinacion_Tecnica_Id_rpt2").data("kendoComboBox").value() != null) {
+
+                        $.ajax({
+                            datatype: 'json',
+                            url: '/PlanVigilanciaRptAdmin/GetPlanVigilancia',
+                            type: 'POST',
+                            contentType: "application/json",
+                            data: JSON.stringify({
+                                Id_Coordinacion_Tecnica: $.trim($("#l_T_Genm_Coordinacion_Tecnica_Id_rpt2").data("kendoComboBox").value())
+                            }),
+                            beforeSend: function () {
+                                bloquoteObject();
+                            },
+                            success: function (data) {
+
+                                if (!data.rpta) {
+                                    errorAddModelo("divErrorReporte1", "ulListaErrorReporte1", data.errores);
+                                } else {
+                                    var l_T_GENM_PLAN_VIGILANCIA_dS = data.l_T_GENM_PLAN_VIGILANCIA_dS;
+                                    $("#l_T_Genm_Plan_Vigilancia_Id_rpt2").data("kendoComboBox").value("");
+                                    $("#l_T_Genm_Plan_Vigilancia_Id_rpt2").data("kendoComboBox").text("");
+                                    $("#l_T_Genm_Plan_Vigilancia_Id_rpt2").data("kendoComboBox").setDataSource();
+
+                                    var lObjetoPer = [];
+                                    var multiselectPer = $("#l_T_Genm_Persona_Juridica_Id_String").data("kendoMultiSelect");
+                                    multiselectPer.setDataSource(lObjetoPer);
+                                    multiselectPer.value([]);
+
+                                    var lObjeto = [];
+                                    lObjeto.push({
+                                        value: "",
+                                        text: "[SELECCIONE]"
+                                    });
+                                    $.each(l_T_GENM_PLAN_VIGILANCIA_dS, function (index, value) {
+                                        var Objeto = {
+                                            value: value.XID_PLAN_VIGILANCIA_DS,
+                                            text: value.DESCRIPCION_ANO
+                                        }
+                                        lObjeto.push(Objeto);
+                                    });
+                                    var multiselect = $("#l_T_Genm_Plan_Vigilancia_Id_rpt2").data("kendoComboBox");
+                                    multiselect.setDataSource(lObjeto);
+                                }
+                                desbloqObject();
+                            }
+                        }).fail(function (jqxhr, textStatus, error) {
+                            var err = textStatus + ', ' + error;
+                            desbloqObject();
+                        });
+
+                    }
+
+
+                }
+            }
+        });
+
+        $("#l_T_Genm_Plan_Vigilancia_Id_rpt2").css("width", "100%").kendoComboBox({
+            placeholder: "[SELECCIONE]",
+            dataTextField: "text",
+            dataValueField: "value",
+            filter: "contains",
+            change: function () {
+                var cmb = this;
+                if (cmb.selectedIndex < 0) {
+                    cmb.value('');
+                } else {
+
+                    if ($.trim($("#l_T_Genm_Plan_Vigilancia_Id_rpt2").data("kendoComboBox").value()) != "" && $("#l_T_Genm_Plan_Vigilancia_Id_rpt2").data("kendoComboBox").value() != null) {
+
+                        $.ajax({
+                            datatype: 'json',
+                            url: '/PlanVigilanciaRptAdmin/GetPersonaJuridicaPlanVigi',
+                            type: 'POST',
+                            contentType: "application/json",
+                            data: JSON.stringify({
+                                Id_Plan_Vigilancia: $.trim($("#l_T_Genm_Plan_Vigilancia_Id_rpt2").data("kendoComboBox").value())
+                            }),
+                            beforeSend: function () {
+                                bloquoteObject();
+                            },
+                            success: function (data) {
+
+                                if (!data.rpta) {
+                                    errorAddModelo("divErrorReporte1", "ulListaErrorReporte1", data.errores);
+                                } else {
+                                    var l_T_GENM_PERSONA_JURIDICA = data.l_T_GENM_PERSONA_JURIDICA;
+                                    var cant = l_T_GENM_PERSONA_JURIDICA.length;
+
+
+                                    var lObjeto = [];
+                                    var multiselect = $("#l_T_Genm_Persona_Juridica_Id_String").data("kendoMultiSelect");
+                                    multiselect.setDataSource(lObjeto);
+                                    multiselect.value([]);
+
+                                    if (cant > 0) {
+                                        lObjeto.push({
+                                            value: 0,
+                                            text: "TODOS"
+                                        });
+
+                                        $.each(l_T_GENM_PERSONA_JURIDICA, function (index, value) {
+                                            var Objeto = {
+                                                value: value.ID_PERSONA_JURIDICA,
+                                                text: value.RAZON_SOCIAL
+                                            }
+                                            lObjeto.push(Objeto);
+                                        });
+                                        var multiselect = $("#l_T_Genm_Persona_Juridica_Id_String").data("kendoMultiSelect");
+                                        multiselect.setDataSource(lObjeto);
+                                        multiselect.value([]);
+                                    }
+
+
+                                }
+                                desbloqObject();
+                            }
+                        }).fail(function (jqxhr, textStatus, error) {
+                            var err = textStatus + ', ' + error;
+                            desbloqObject();
+                        });
+
+                    }
+
+                }
+            }
+        });
+        
+        //Reporte de la primera 1 MANUEL
+        function fn_GenerarReporteEspresas() {
+            if (validaReporteEmpresas()) {
+                var coordinacion = $("#XCOORDINACIONTECNICA_RPT").data("kendoComboBox").value();
+                var str_coordinacion = $("#XCOORDINACIONTECNICA_RPT").data("kendoComboBox").text();
+                var personaJuridica = $("#l_T_Genm_Persona_Juridica_Id_rpt").data("kendoMultiSelect").value();
+
+                var strRuta = "/PlanVigilanciaRptAdmin/ExportToExcelRPTEmpresas?"
+                strRuta += "Str_Coordinacion=" + str_coordinacion;
+                strRuta += "&Id_Coordinacion=" + coordinacion;
+                strRuta += "&Id_Persona_Juridica=" + personaJuridica.join();
+                console.log(strRuta);
+                window.open(strRuta);
+
+            }
+        }
+
+        function validaReporteEmpresas() {
+
+            $(".valError").removeClass("valError");
+            var objData = [];
+            var flg = true;
+
+            if ($("#XCOORDINACIONTECNICA_RPT").data("kendoComboBox").value() == null || $("#XCOORDINACIONTECNICA_RPT").data("kendoComboBox").value() == "") {
+                flg = false;
+                $('[aria-owns="XCOORDINACIONTECNICA_RPT_listbox"]').parents("span").addClass("valError");
+                objData.push({ "XCOORDINACIONTECNICA_RPT": [{ ErrorMessage: "Debe seleccionar la coordinación técnica" }] })
+            }
+            if ($("#l_T_Genm_Persona_Juridica_Id_rpt").val() == null || $("#l_T_Genm_Persona_Juridica_Id_rpt").val() == "") {
+                flg = false;
+                $('[aria-owns="l_T_Genm_Persona_Juridica_Id_rpt_listbox"]').parents("span").addClass("valError");
+                objData.push({ "l_T_Genm_Persona_Juridica_Id_rpt": [{ ErrorMessage: "Debe seleccionar al menos una empresa" }] })
+            }
+
+            if (flg) {
+                $("#divErrorReporte").hide();
+            }
+            else {
+                $("#divErrorReporte").html('<strong>No se puede grabar</strong><ul id="ulListaErrorReporte"></ul>');
+                errorAddJS("divErrorReporte", "ulListaErrorReporte", objData)
+            }
+
+            return flg;
+
+        }
+
+
+
+        //REPORTE INSPECTORES
+
+        $("#l_T_Genm_Inspector_rpt2").kendoMultiSelect({
+            dataTextField: "text",
+            dataValueField: "value",
+            change: function (e) {
+
+                console.log($("#l_T_Genm_Inspector_rpt2").data("kendoMultiSelect").value().indexOf(0));
+                if ($("#l_T_Genm_Inspector_rpt2").data("kendoMultiSelect").value().indexOf(0) >= 0) {
+                    this.value([0]);
+                }
+            }
+        });
+
+
+        $("#l_T_Genm_Coordinacion_Tecnica_2").css("width", "100%").kendoComboBox({
+            placeholder: "[SELECCIONE]",
+            dataTextField: "text",
+            dataValueField: "value",
+            filter: "contains",
+            change: function () {
+                var cmb = this;
+                if (cmb.selectedIndex < 0) {
+                    cmb.value('');
+                } else {
+                    if ($.trim($("#l_T_Genm_Coordinacion_Tecnica_2").data("kendoComboBox").value()) != "" && $("#l_T_Genm_Coordinacion_Tecnica_2").data("kendoComboBox").value() != null) {
+
+                        $.ajax({
+                            datatype: 'json',
+                            url: '/PlanVigilanciaRptAdmin/GetInspectores',
+                            type: 'POST',
+                            contentType: "application/json",
+                            data: JSON.stringify({
+                                Id_Coordinacion_Tecnica: $.trim($("#l_T_Genm_Coordinacion_Tecnica_2").data("kendoComboBox").value())
+                            }),
+                            beforeSend: function () {
+                                bloquoteObject();
+                            },
+                            success: function (data) {
+
+                                if (!data.rpta) {
+                                    errorAddModelo("divErrorReporte1", "ulListaErrorReporte1", data.errores);
+                                } else {
+                                    var l_T_GENM_INSPECTOR = data.l_T_GENM_INSPECTOR;
+
+                                    var lObjeto = [];
+                                    var multiselect = $("#l_T_Genm_Inspector_rpt2").data("kendoMultiSelect");
+                                    multiselect.setDataSource(lObjeto);
+                                    multiselect.value([]);
+
+                                    lObjeto.push({
+                                        value: 0,
+                                        text: "TODOS"
+                                    });
+
+                                    $.each(l_T_GENM_INSPECTOR, function (index, value) {
+                                        var Objeto = {
+                                            value: value.ID_INSPECTOR,
+                                            text: value.XNOMBRECOMPLETO
+                                        }
+                                        lObjeto.push(Objeto);
+                                    });
+                                    var multiselect = $("#l_T_Genm_Inspector_rpt2").data("kendoMultiSelect");
+                                    multiselect.setDataSource(lObjeto);
+                                    multiselect.value([]);
+
+                                }
+                                desbloqObject();
+                            }
+                        }).fail(function (jqxhr, textStatus, error) {
+                            var err = textStatus + ', ' + error;
+                            desbloqObject();
+                        });
+
+                    }
+
+
+                }
+            }
+        });
+
+
+
+        //reporte 5
+
+        $("#l_T_Genm_Coordinacion_Tecnica_5").css("width", "100%").kendoComboBox({
+            placeholder: "[SELECCIONE]",
+            dataTextField: "text",
+            dataValueField: "value",
+            filter: "contains",
+            change: function () {
+                var cmb = this;
+                if (cmb.selectedIndex < 0) {
+                    cmb.value('');
+                } else {
+                    if ($.trim($("#l_T_Genm_Coordinacion_Tecnica_5").data("kendoComboBox").value()) != "" && $("#l_T_Genm_Coordinacion_Tecnica_5").data("kendoComboBox").value() != null) {
+
+                        $.ajax({
+                            datatype: 'json',
+                            url: '/PlanVigilanciaRptAdmin/GetPlanVigilancia',
+                            type: 'POST',
+                            contentType: "application/json",
+                            data: JSON.stringify({
+                                Id_Coordinacion_Tecnica: $.trim($("#l_T_Genm_Coordinacion_Tecnica_5").data("kendoComboBox").value())
+                            }),
+                            beforeSend: function () {
+                                bloquoteObject();
+                            },
+                            success: function (data) {
+
+                                if (!data.rpta) {
+                                    errorAddModelo("divErrorReporte1", "ulListaErrorReporte1", data.errores);
+                                } else {
+                                    var l_T_GENM_PLAN_VIGILANCIA_dS = data.l_T_GENM_PLAN_VIGILANCIA_dS;
+
+                                    $("#l_T_Genm_Plan_Vigilancia_Id_rpt5").data("kendoComboBox").value("");
+                                    $("#l_T_Genm_Plan_Vigilancia_Id_rpt5").data("kendoComboBox").text("");
+                                    $("#l_T_Genm_Plan_Vigilancia_Id_rpt5").data("kendoComboBox").setDataSource();
+
+                                    var lObjetoGir = [];
+                                    var multiselectGir = $("#l_T_Genm_Giro_Id_rpt5").data("kendoComboBox");
+                                    multiselectGir.setDataSource(lObjetoGir);
+                                    multiselectGir.value([]);
+
+                                    var lObjetoHab = [];
+                                    var multiselectHab = $("#l_T_Genm_Habilitacion_Id_rpt5").data("kendoMultiSelect");
+                                    multiselectHab.setDataSource(lObjetoHab);
+                                    multiselectHab.value([]);
+
+                                    
+
+                                    var lObjeto = [];
+                                    lObjeto.push({
+                                        value: "",
+                                        text: "[SELECCIONE]"
+                                    });
+                                    $.each(l_T_GENM_PLAN_VIGILANCIA_dS, function (index, value) {
+                                        var Objeto = {
+                                            value: value.XID_PLAN_VIGILANCIA_DS,
+                                            text: value.DESCRIPCION_ANO
+                                        }
+                                        lObjeto.push(Objeto);
+                                    });
+                                    var multiselect = $("#l_T_Genm_Plan_Vigilancia_Id_rpt5").data("kendoComboBox");
+                                    multiselect.setDataSource(lObjeto);
+                                }
+                                desbloqObject();
+                            }
+                        }).fail(function (jqxhr, textStatus, error) {
+                            var err = textStatus + ', ' + error;
+                            desbloqObject();
+                        });
+
+                    }
+
+
+                }
+            }
+        });
+
+        $("#l_T_Genm_Plan_Vigilancia_Id_rpt5").css("width", "100%").kendoComboBox({
+            placeholder: "[SELECCIONE]",
+            dataTextField: "text",
+            dataValueField: "value",
+            filter: "contains",
+            change: function () {
+                var cmb = this;
+                if (cmb.selectedIndex < 0) {
+                    cmb.value('');
+                } else {
+
+                    if (($.trim($("#l_T_Genm_Plan_Vigilancia_Id_rpt5").data("kendoComboBox").value()) != "" && $("#l_T_Genm_Plan_Vigilancia_Id_rpt5").data("kendoComboBox").value() != null) ||
+                        ($.trim($("#l_T_Genm_Coordinacion_Tecnica_5").data("kendoComboBox").value()) != "" && $("#l_T_Genm_Coordinacion_Tecnica_5").data("kendoComboBox").value() != null)
+                        ) {
+                        
+                        $.ajax({
+                            datatype: 'json',
+                            url: '/PlanVigilanciaRptAdmin/GetGiroPV',
+                            type: 'POST',
+                            contentType: "application/json",
+                            data: JSON.stringify({
+                                Id_Coordinacion_Tecnica: $.trim($("#l_T_Genm_Coordinacion_Tecnica_5").data("kendoComboBox").value()),
+                                Id_Plan_Vigilancia: $.trim($("#l_T_Genm_Plan_Vigilancia_Id_rpt5").data("kendoComboBox").value())
+                            }),
+                            beforeSend: function () {
+                                bloquoteObject();
+                            },
+                            success: function (data) {
+
+                                if (!data.rpta) {
+                                    errorAddModelo("divErrorReporte1", "ulListaErrorReporte1", data.errores);
+                                } else {
+                                    var l_T_GENM_GIRO = data.l_T_GENM_GIRO;
+
+                                    $("#l_T_Genm_Giro_Id_rpt5").data("kendoComboBox").value("");
+                                    $("#l_T_Genm_Giro_Id_rpt5").data("kendoComboBox").text("");
+                                    $("#l_T_Genm_Giro_Id_rpt5").data("kendoComboBox").setDataSource();
+
+                                    var lObjetoHab = [];
+                                    var multiselectHab = $("#l_T_Genm_Habilitacion_Id_rpt5").data("kendoMultiSelect");
+                                    multiselectHab.setDataSource(lObjetoHab);
+                                    multiselectHab.value([]);
+
+                                    var lObjeto = [];
+                                    lObjeto.push({
+                                        value: "",
+                                        text: "[SELECCIONE]"
+                                    });
+                                    $.each(l_T_GENM_GIRO, function (index, value) {
+                                        var Objeto = {
+                                            value: value.XGIRO,
+                                            text: value.DESCRIPCION
+                                        }
+                                        lObjeto.push(Objeto);
+                                    });
+                                    var multiselect = $("#l_T_Genm_Giro_Id_rpt5").data("kendoComboBox");
+                                    multiselect.setDataSource(lObjeto);
+                                    
+
+
+                                }
+                                desbloqObject();
+                            }
+                        }).fail(function (jqxhr, textStatus, error) {
+                            var err = textStatus + ', ' + error;
+                            desbloqObject();
+                        });
+
+                        
+                    }
+
+                }
+            }
+        });
+
+        $("#l_T_Genm_Giro_Id_rpt5").css("width", "100%").kendoComboBox({
+            placeholder: "[SELECCIONE]",
+            dataTextField: "text",
+            dataValueField: "value",
+            filter: "contains",
+            change: function () {
+                var cmb = this;
+                if (cmb.selectedIndex < 0) {
+                    cmb.value('');
+                } else {
+
+                    if (($.trim($("#l_T_Genm_Plan_Vigilancia_Id_rpt5").data("kendoComboBox").value()) != "" && $("#l_T_Genm_Plan_Vigilancia_Id_rpt5").data("kendoComboBox").value() != null) ||
+                        ($.trim($("#l_T_Genm_Coordinacion_Tecnica_5").data("kendoComboBox").value()) != "" && $("#l_T_Genm_Coordinacion_Tecnica_5").data("kendoComboBox").value() != null) ||
+                        ($.trim($("#l_T_Genm_Giro_Id_rpt5").data("kendoComboBox").value()) != "" && $("#l_T_Genm_Giro_Id_rpt5").data("kendoComboBox").value() != null)
+                        ) {
+
+                        $.ajax({
+                            datatype: 'json',
+                            url: '/PlanVigilanciaRptAdmin/GetHabiliPV',
+                            type: 'POST',
+                            contentType: "application/json",
+                            data: JSON.stringify({
+                                Id_Giro: $.trim($("#l_T_Genm_Giro_Id_rpt5").data("kendoComboBox").value()),
+                                Id_Coordinacion_Tecnica: $.trim($("#l_T_Genm_Coordinacion_Tecnica_5").data("kendoComboBox").value()),
+                                Id_Plan_Vigilancia: $.trim($("#l_T_Genm_Plan_Vigilancia_Id_rpt5").data("kendoComboBox").value())
+                            }),
+                            beforeSend: function () {
+                                bloquoteObject();
+                            },
+                            success: function (data) {
+
+                                if (!data.rpta) {
+                                    errorAddModelo("divErrorReporte1", "ulListaErrorReporte1", data.errores);
+                                } else {
+                                    var l_T_GENM_HABILITACION = data.l_T_GENM_HABILITACION;
+                                    var cant = l_T_GENM_HABILITACION.length;
+
+
+                                    var lObjeto = [];
+                                    var multiselect = $("#l_T_Genm_Habilitacion_Id_rpt5").data("kendoMultiSelect");
+                                    multiselect.setDataSource(lObjeto);
+                                    multiselect.value([]);
+
+                                    if (cant > 0) {
+                                        lObjeto.push({
+                                            value: 0,
+                                            text: "TODOS"
+                                        });
+
+                                        $.each(l_T_GENM_HABILITACION, function (index, value) {
+                                            var Objeto = {
+                                                value: value.ID_HABILITACION,
+                                                text: value.DESCRIPCION
+                                            }
+                                            lObjeto.push(Objeto);
+                                        });
+                                        var multiselect = $("#l_T_Genm_Habilitacion_Id_rpt5").data("kendoMultiSelect");
+                                        multiselect.setDataSource(lObjeto);
+                                        multiselect.value([]);
+                                    }
+
+
+                                }
+                                desbloqObject();
+                            }
+                        }).fail(function (jqxhr, textStatus, error) {
+                            var err = textStatus + ', ' + error;
+                            desbloqObject();
+                        });
+
+
+                    }
+
+                }
+            }
+        });
+
+        $("#l_T_Genm_Habilitacion_Id_rpt5").kendoMultiSelect({
+            dataTextField: "text",
+            dataValueField: "value",
+            change: function (e) {
+
+                console.log($("#l_T_Genm_Habilitacion_Id_rpt5").data("kendoMultiSelect").value().indexOf(0));
+                if ($("#l_T_Genm_Habilitacion_Id_rpt5").data("kendoMultiSelect").value().indexOf(0) >= 0) {
+                    this.value([0]);
+                }
+            }
+        });
+
+        /*
+        if ($("#Id_CordinacionTecnica").val() == 50) {
+            console.log("Empresa:XPER");
+            $("#l_T_Genm_Persona_Juridica_Id_rpt2").kendoMultiSelect({
+                dataTextField: "RAZON_SOCIAL",
+                dataValueField: "XPERSONAJURIDICA",
+                change: function (e) {
+                    console.log($("#l_T_Genm_Persona_Juridica_Id_rpt2").data("kendoMultiSelect").value().indexOf('0'));
+                    if ($("#l_T_Genm_Persona_Juridica_Id_rpt2").data("kendoMultiSelect").value().indexOf('0') >= 0) {
+                        this.value([0]);
+                    }
+                }
+            });
+        } else {
+            console.log("Empresa:ID_PER");
+            $("#l_T_Genm_Persona_Juridica_Id_rpt2").kendoMultiSelect({
+                dataTextField: "RAZON_SOCIAL",
+                dataValueField: "ID_PERSONA_JURIDICA",
+                change: function (e) {
+                    console.log($("#l_T_Genm_Persona_Juridica_Id_rpt2").data("kendoMultiSelect").value().indexOf(0));
+                    if ($("#l_T_Genm_Persona_Juridica_Id_rpt2").data("kendoMultiSelect").value().indexOf(0) >= 0) {
+                        this.value([0]);
+                    }
+                }
+            });
+        }
+
+        */
+
+
+        //rpt 7
+
+        $("#l_T_Genm_Coordinacion_Tecnica_7").css("width", "100%").kendoComboBox({
+            placeholder: "[SELECCIONE]",
+            dataTextField: "text",
+            dataValueField: "value",
+            filter: "contains",
+            change: function () {
+                var cmb = this;
+                if (cmb.selectedIndex < 0) {
+                    cmb.value('');
+                } else {
+                    
+                }
+            }
+        });
+
+        $("#l_T_Mae_Ano_7").css("width", "100%").kendoComboBox({
+            placeholder: "[SELECCIONE]",
+            dataTextField: "text",
+            dataValueField: "value",
+            filter: "contains",
+            change: function () {
+                var cmb = this;
+                if (cmb.selectedIndex < 0) {
+                    cmb.value('');
+                } else {
+
+                }
+            }
+        });
+
+        //rpt8
+        $("#l_T_Genm_Coordinacion_Tecnica_8").css("width", "100%").kendoComboBox({
+            placeholder: "[SELECCIONE]",
+            dataTextField: "text",
+            dataValueField: "value",
+            filter: "contains",
+            change: function () {
+                var cmb = this;
+                if (cmb.selectedIndex < 0) {
+                    cmb.value('');
+                } else {
+
+                }
+            }
+        });
+
+        $("#l_T_Mae_Ano_8").css("width", "100%").kendoComboBox({
+            placeholder: "[SELECCIONE]",
+            dataTextField: "text",
+            dataValueField: "value",
+            filter: "contains",
+            change: function () {
+                var cmb = this;
+                if (cmb.selectedIndex < 0) {
+                    cmb.value('');
+                } else {
+
+                }
+            }
+        });
+
+        function fn_MostrarReporteExcel7() {
+            $("#div_Report7").html('');
+
+            if (validaReporte7()) {
+                var Id_Coordinacion_Tecnica = $("#l_T_Genm_Coordinacion_Tecnica_7").data("kendoComboBox").value();
+                var Id_Anio = $("#l_T_Mae_Ano_7").data("kendoComboBox").value();
+
+                var strRuta = "/PlanVigilanciaRptAdmin/MostrarToExcelAsignaEmpresas?"
+
+
+                $.ajax({
+                    datatype: 'json',
+                    url: strRuta,
+                    type: 'POST',
+                    contentType: "application/json",
+                    data: JSON.stringify({
+                        Id_Coordinacion_Tecnica: Id_Coordinacion_Tecnica,
+                        Id_Anio: Id_Anio
+                    }),
+                    beforeSend: function () {
+                        bloquoteObject();
+                    },
+                    success: function (data) {
+                        console.log(data);
+                        $("#div_Report7").html(data.resultado);
+
+                        desbloqObject();
+                    }
+
+                }).fail(function (jqxhr, textStatus, error) {
+                    var err = textStatus + ', ' + error;
+                    desbloqObject();
+                });
+
+
+            }
+        }
+
+        function fn_ExportarReporte7() {
+            if (validaReporte7()) {
+                var Id_Coordinacion_Tecnica = $("#l_T_Genm_Coordinacion_Tecnica_7").data("kendoComboBox").value();
+                var Id_Anio = $("#l_T_Mae_Ano_7").data("kendoComboBox").value();
+
+                var strRuta = "/PlanVigilanciaRptAdmin/ExportToExcelAsignaEmpresas?"
+
+                strRuta += "Id_Coordinacion_Tecnica=" + Id_Coordinacion_Tecnica;
+                strRuta += "&Id_Anio=" + Id_Anio;
+
+                console.log(strRuta);
+                window.open(strRuta);
+
+            }
+        }
+        
+        $("#btnPdfReporte7").click(function () {
+
+            kendo.drawing.drawDOM($('#div_Report7')[0])
+                                .then(function (group) {
+                                    return kendo.drawing.exportPDF(group, {
+                                        PaperKind: 'A4',
+                                        margin: {
+                                            left: '1cm',
+                                            top: '1cm',
+                                            right: '1cm',
+                                            bottom: '1cm'
+                                        }
+                                    });
+                                })
+                                .done(function (data) {
+                                    kendo.saveAs({
+                                        dataURI: data,
+                                        fileName: 'Listado de Inspectores - Empresas.pdf'
+                                    });
+                                });
+
+
+
+        });
+
+        /*
+        $("#btnPdfReporte7").on("click", function (e) {
+            console.log('1');
+            
+            html2canvas($("#div_Report7"), {
+                onrendered: function (canvas) {
+                    theCanvas = canvas;
+                    // Convert and download as image 
+                    Canvas2Image.saveAsPNG(canvas);
+                    
+                }
+            });
+
+
+        });
+    */
+
+        function validaReporte7() {
+
+            $(".valError").removeClass("valError");
+            var objData = [];
+            var flg = true;
+
+            
+            if ($("#l_T_Genm_Coordinacion_Tecnica_7").data("kendoComboBox").value() == null || $("#l_T_Genm_Coordinacion_Tecnica_7").data("kendoComboBox").value() == "") {
+                flg = false;
+                $('[aria-owns="l_T_Genm_Coordinacion_Tecnica_7_listbox"]').parents("span").addClass("valError");
+                objData.push({ "l_T_Genm_Coordinacion_Tecnica_7": [{ ErrorMessage: "Debe seleccionar la coordinación técnica" }] })
+            }
+            if ($("#l_T_Mae_Ano_7").data("kendoComboBox").value() == null || $("#l_T_Mae_Ano_7").data("kendoComboBox").value() == "") {
+                flg = false;
+                $('[aria-owns="l_T_Mae_Ano_7_listbox"]').parents("span").addClass("valError");
+                objData.push({ "l_T_Mae_Ano_7": [{ ErrorMessage: "Debe seleccionar el año" }] })
+            }
+
+
+
+            if (flg) {
+                $("#divErrorReporte7").hide();
+            }
+            else {
+                $("#divErrorReporte7").html('<strong>No se puede grabar</strong><ul id="ulListaErrorReporte7"></ul>');
+                errorAddJS("divErrorReporte7", "ulListaErrorReporte7", objData)
+            }
+
+            return flg;
+
+        }
+
+        //Reporte de la primera pestaña
+        function fn_GenerarReporteGeneral() {
+            if (validaReporteGeneral()) {
+                var planVigilancia = $("#l_T_Genm_Plan_Vigilancia_Id_rpt1").data("kendoComboBox").value();
+                var personaJuridica = $("#l_T_Genm_Persona_Juridica_Id_String").data("kendoMultiSelect").value();
+                var estadoPlanAnual = $("#l_T_Mae_Estado_Plan_Vigi_Anual_Id").data("kendoComboBox").value();
+
+
+
+                var strRuta = "/PlanVigilanciaRptAdmin/ExportToExcelPlanAdmin?"
+                strRuta += "Id_Plan_Vigilancia_DS=" + planVigilancia;
+                strRuta += "&Id_Persona_Juridica=" + personaJuridica.join();
+                strRuta += "&Id_Estado_Plan_Vigilancia_DS=" + estadoPlanAnual;
+                console.log(strRuta);
+                window.open(strRuta);
+                
+            }
+        }
+
+        function validaReporteGeneral() {
+
+            $(".valError").removeClass("valError");
+            var objData = [];
+            var flg = true;
+            
+            if ($("#l_T_Genm_Coordinacion_Tecnica_Id").data("kendoComboBox").value() == null || $("#l_T_Genm_Coordinacion_Tecnica_Id").data("kendoComboBox").value() == "") {
+                flg = false;
+                $('[aria-owns="l_T_Genm_Coordinacion_Tecnica_Id_listbox"]').parents("span").addClass("valError");
+                objData.push({ "l_T_Genm_Coordinacion_Tecnica_Id": [{ ErrorMessage: "Debe seleccionar la coordinación técnica" }] })
+            }
+            if ($("#l_T_Genm_Plan_Vigilancia_Id_rpt1").data("kendoComboBox").value() == null || $("#l_T_Genm_Plan_Vigilancia_Id_rpt1").data("kendoComboBox").value() == "") {
+                flg = false;
+                $('[aria-owns="l_T_Genm_Plan_Vigilancia_Id_rpt1_listbox"]').parents("span").addClass("valError");
+                objData.push({ "l_T_Genm_Plan_Vigilancia_Id_rpt1": [{ ErrorMessage: "Debe seleccionar el plan de vigilancia" }] })
+            }
+            if ($("#l_T_Genm_Persona_Juridica_Id_String").data("kendoMultiSelect").value() == null || $("#l_T_Genm_Persona_Juridica_Id_String").data("kendoMultiSelect").value() == "") {
+                flg = false;
+                $('[aria-owns="l_T_Genm_Persona_Juridica_Id_String_taglist l_T_Genm_Persona_Juridica_Id_String_listbox"]').parent("div").addClass("valError");
+                objData.push({ "l_T_Genm_Persona_Juridica_Id_String": [{ ErrorMessage: "Debe seleccionar una empresa como mínimo" }] })
+            }
+
+            if ($("#l_T_Mae_Estado_Plan_Vigi_Anual_Id").data("kendoComboBox").value() == null || $("#l_T_Mae_Estado_Plan_Vigi_Anual_Id").data("kendoComboBox").value() == "") {
+                flg = false;
+                $('[aria-owns="l_T_Mae_Estado_Plan_Vigi_Anual_Id_listbox"]').parents("span").addClass("valError");
+                objData.push({ "l_T_Mae_Estado_Plan_Vigi_Anual_Id": [{ ErrorMessage: "Debe seleccionar el  estado del plan de vigilancia" }] })
+            }
+
+
+            if (flg) {
+                $("#divErrorReporte1").hide();
+            }
+            else {
+                $("#divErrorReporte1").html('<strong>No se puede grabar</strong><ul id="ulListaErrorReporte1"></ul>');
+                errorAddJS("divErrorReporte1", "ulListaErrorReporte1", objData)
+            }
+
+            return flg;
+
+        }
+
+        //Reporte de la segunda pestaña
+        function fn_GenerarReporteInspectorGirHab() {
+            if (validaReporteInspectorGirHab())
+            {
+                var coordinacion = $("#l_T_Genm_Coordinacion_Tecnica_2").data("kendoComboBox").value();
+                var inspector = $("#l_T_Genm_Inspector_rpt2").data("kendoMultiSelect").value();
+                
+                var strRuta = "/PlanVigilanciaRptAdmin/ExportToExcelInspectorGiroHab?"
+                strRuta += "Id_Coordinacion_Tecnica=" + coordinacion;
+                strRuta += "&Id_Inspector=" + inspector.join();
+                console.log(strRuta);
+                window.open(strRuta);
+
+            }
+        }
+
+        function validaReporteInspectorGirHab() {
+
+            $(".valError").removeClass("valError");
+            var objData = [];
+            var flg = true;
+
+            if ($("#l_T_Genm_Coordinacion_Tecnica_2").data("kendoComboBox").value() == null || $("#l_T_Genm_Coordinacion_Tecnica_2").data("kendoComboBox").value() == "") {
+                flg = false;
+                $('[aria-owns="l_T_Genm_Coordinacion_Tecnica_2_listbox"]').parents("span").addClass("valError");
+                objData.push({ "l_T_Genm_Coordinacion_Tecnica_2": [{ ErrorMessage: "Debe seleccionar la coordinación técnica" }] })
+            }
+            if ($("#l_T_Genm_Inspector_rpt2").data("kendoMultiSelect").value() == null || $("#l_T_Genm_Inspector_rpt2").data("kendoMultiSelect").value() == "") {
+                flg = false;
+                $('[aria-owns="l_T_Genm_Inspector_rpt2_taglist l_T_Genm_Inspector_rpt2_listbox"]').parent("div").addClass("valError");
+                objData.push({ "l_T_Genm_Inspector_rpt2": [{ ErrorMessage: "Debe seleccionar una inspector como mínimo" }] })
+            }
+
+
+
+            if (flg) {
+                $("#divErrorReporte1").hide();
+            }
+            else {
+                $("#divErrorReporte1").html('<strong>No se puede grabar</strong><ul id="ulListaErrorReporte1"></ul>');
+                errorAddJS("divErrorReporte1", "ulListaErrorReporte1", objData)
+            }
+
+            return flg;
+
+        }
+
+        //Reporte 8
+        function fn_MostrarReporteExcel8() {
+            $("#div_Report8").html('');
+
+            if (validaReporte8()) {
+                var Id_Coordinacion_Tecnica = $("#l_T_Genm_Coordinacion_Tecnica_8").data("kendoComboBox").value();
+                var Id_Anio = $("#l_T_Mae_Ano_8").data("kendoComboBox").value();
+
+                var strRuta = "/PlanVigilanciaRptAdmin/MostrarToExcelInspectorPV?"
+
+
+                $.ajax({
+                    datatype: 'json',
+                    url: strRuta,
+                    type: 'POST',
+                    contentType: "application/json",
+                    data: JSON.stringify({
+                        Id_Coordinacion_Tecnica: Id_Coordinacion_Tecnica,
+                        Id_Anio: Id_Anio
+                    }),
+                    beforeSend: function () {
+                        bloquoteObject();
+                    },
+                    success: function (data) {
+                        console.log(data);
+                        $("#div_Report8").html(data.resultado);
+
+                        desbloqObject();
+                    }
+
+                }).fail(function (jqxhr, textStatus, error) {
+                    var err = textStatus + ', ' + error;
+                    desbloqObject();
+                });
+
+
+            }
+        }
+
+        function fn_ExportarReporte8() {
+            if (validaReporte8()) {
+                var Id_Coordinacion_Tecnica = $("#l_T_Genm_Coordinacion_Tecnica_8").data("kendoComboBox").value();
+                var Id_Anio = $("#l_T_Mae_Ano_8").data("kendoComboBox").value();
+
+                var strRuta = "/PlanVigilanciaRptAdmin/ExportToExcelInspectorPV?"
+
+                strRuta += "Id_Coordinacion_Tecnica=" + Id_Coordinacion_Tecnica;
+                strRuta += "&Id_Anio=" + Id_Anio;
+
+                console.log(strRuta);
+                window.open(strRuta);
+
+            }
+        }
+
+        $("#btnPdfReporte8").click(function () {
+
+            kendo.drawing.drawDOM($('#div_Report8')[0])
+                                .then(function (group) {
+                                    return kendo.drawing.exportPDF(group, {
+                                        PaperKind: 'A4',
+                                        margin: {
+                                            left: '1cm',
+                                            top: '1cm',
+                                            right: '1cm',
+                                            bottom: '1cm'
+                                        }
+                                    });
+                                })
+                                .done(function (data) {
+                                    kendo.saveAs({
+                                        dataURI: data,
+                                        fileName: 'Listado de PSA - Inspectores.pdf'
+                                    });
+                                });
+
+
+
+        });
+
+        function validaReporte8() {
+
+            $(".valError").removeClass("valError");
+            var objData = [];
+            var flg = true;
+
+
+            if ($("#l_T_Genm_Coordinacion_Tecnica_8").data("kendoComboBox").value() == null || $("#l_T_Genm_Coordinacion_Tecnica_8").data("kendoComboBox").value() == "") {
+                flg = false;
+                $('[aria-owns="l_T_Genm_Coordinacion_Tecnica_8_listbox"]').parents("span").addClass("valError");
+                objData.push({ "l_T_Genm_Coordinacion_Tecnica_8": [{ ErrorMessage: "Debe seleccionar la coordinación técnica" }] })
+            }
+            if ($("#l_T_Mae_Ano_8").data("kendoComboBox").value() == null || $("#l_T_Mae_Ano_8").data("kendoComboBox").value() == "") {
+                flg = false;
+                $('[aria-owns="l_T_Mae_Ano_8_listbox"]').parents("span").addClass("valError");
+                objData.push({ "l_T_Mae_Ano_8": [{ ErrorMessage: "Debe seleccionar el año" }] })
+            }
+
+
+
+            if (flg) {
+                $("#divErrorReporte8").hide();
+            }
+            else {
+                $("#divErrorReporte8").html('<strong>No se puede grabar</strong><ul id="ulListaErrorReporte7"></ul>');
+                errorAddJS("divErrorReporte8", "ulListaErrorReporte8", objData)
+            }
+
+            return flg;
+
+        }
+
+        
+    });
+
+</script>

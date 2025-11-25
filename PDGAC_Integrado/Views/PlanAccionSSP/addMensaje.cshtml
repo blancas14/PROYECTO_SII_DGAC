@@ -1,0 +1,67 @@
+﻿@using UtilFactoria;
+@using Entidades;
+@using Entidades.Helpers
+
+@model T_GENM_BANDEJA_FO
+
+
+
+<script src="~/Content/Scripts/Base/PlanAccionSSP/js_Mensaje.js"></script>
+
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header modal-header-primary" style="cursor: pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title"><i class="fa fa-pencil-square-o"></i>Enviar Mensaje</h4>
+        </div>
+
+        <div class="modal-body">
+            <div class="form-horizontal">
+
+
+                <div class="form-group">
+                    <label class="col-md-3 col-sm-3 control-label asterisco">Mensaje</label>
+                    <div class="col-md-9 col-sm-9">
+                        @Html.TextAreaFor(model => model.DESCRIPCION, new { @class = "form-control", @style = "width:100%; text-transform: none;", maxlength = "4000", rows = "4", onkeyup = "countChar(this, 4000)", @placeholder = "Ingrese un mensaje", @autocomplete = "off" })
+                        <div><span class="char-num">4000</span> caracteres</div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="col-md-3 col-sm-3 control-label">Adjuntar Archivo</label>
+                    <div class="col-md-9 col-sm-9">
+                        @Html.TextBoxFor(model => model.file_solicitud, new { type = "file", multiple = "multiple" })
+                        <span class="help-block">@Html.Raw("Archivos Permitidos ('docx', 'xlsx', 'pptx', 'pdf', 'doc', 'xls', 'ppt', 'png', 'jpg', 'jpeg', 'txt'). <br> El tamaño máximo por cada archivo es de 5 MB. <br> Mantenga pulsado el botón Ctrl para seleccionar hasta 3 archivos.")</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="col-md-3 col-sm-3 control-label asterisco">Situación</label>
+                    <div class="col-md-9 col-sm-9">
+                        @Html.DropDownListFor(model => model.ID_SITUACION_FO, new SelectList(Model.l_T_MAE_SITUACION_FO, "ID_SITUACION_FO", "DESCRIPCION"), new { @class = "form-control" })
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="row">
+                <div class="col-sm-12 col-md-12">
+                    <div id="divErrorMensaje" class="alert alert-warning alert-dismissible" style="display: none">
+                        <a href="#" class="close close-alert">×</a>
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaErrorMensaje"></ul>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button type="button" id="btnSaveMensaje" class="btn btn-primary"><span class="glyphicon glyphicon-envelope"></span> Enviar Mensaje</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal"><span class="glyphicon glyphicon-ban-circle" aria-hidden="true"></span> Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>

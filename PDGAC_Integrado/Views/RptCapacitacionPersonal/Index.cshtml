@@ -1,0 +1,368 @@
+﻿@using Entidades
+@model BEReporteCapacitacionPersonal
+@using UtilFactoria
+
+<script src="~/Content/Scripts/Base/RptCapacitacionPersonal/js_Index.js"></script>
+<link href="~/Content/EstiloParqueAereo.css" rel="stylesheet" />
+
+<style>
+    .rotate {
+        /* Safari */
+        -webkit-transform: rotate(-90deg);
+        /* Firefox */
+        -moz-transform: rotate(-90deg);
+        /* IE */
+        -ms-transform: rotate(-90deg);
+        /* Opera */
+        -o-transform: rotate(-90deg);
+        /* Internet Explorer */
+        filter: progid:DXImageTransform.Microsoft.BasicImage(rotation=3);
+    }
+    /*
+    table{
+        font-weight:600;
+    }
+
+    .table-border td {
+        padding: 3px;
+    }
+        */
+    textarea {
+        text-transform: none !important;
+    }
+
+    input[type=text] {
+        text-transform: none !important;
+    }
+
+    
+    .table_content td,th{
+        padding:3px;
+    }
+    /*
+    .td_nombre {
+        background-color:#eae8ba;
+    }
+    
+    .tr_header{
+        background-color:#9db1ce;
+        color:black;
+        font-weight:600;
+        align-content:center;
+    }
+        */
+
+
+
+
+    .customer-photo{
+        display: inline-block;
+        width: 50px;
+        height: 55px;
+        border-radius: 50%;
+        background-size: 32px 35px;
+        background-position: center center;
+        vertical-align: middle;
+        line-height: 32px;
+        box-shadow: inset 0 0 1px #999, inset 0 0 10px rgba(0,0,0,.2);
+        margin-left: 5px;
+    }
+    .foto{
+        float:left;
+        vertical-align:middle;
+        padding-right:10px;
+    }
+    .text-content{
+        vertical-align:middle; 
+        display:block;
+        padding-top:5px;
+    }
+
+    tbody .tr_select {
+        background-color: #d3e0e9;
+    }
+    
+    .table-wrapper-scroll-y {
+        display: block;
+        /*max-height: 700px;*/
+        overflow-y: auto;
+        -ms-overflow-style: -ms-autohiding-scrollbar;
+    }
+    
+
+    .table-fixed thead td{
+        background-color:#d2d7de;
+    }
+
+    .table-fixed thead, .table-fixed tbody { display: block; }
+    .table-fixed tbody {
+        height: 350px;
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+
+    .td_nombre :hover {
+        cursor: -webkit-grab;
+    }
+
+    .ibox-tools {
+    display: block;
+    float: none;
+    margin-top: 0;
+    position: absolute;
+    top: 10px;
+    right: 30px;
+    padding: 0;
+    text-align: right;
+    cursor: pointer;
+}
+
+</style>
+
+<div class="row" style="padding-top:0px;">
+    <div class="contornoPA">
+
+        <div class="panel panel-primary">
+            <div class="panel-heading">
+                <h3 class="panel-title">
+                    <i class="fa fa-tasks fa"></i>
+                    Reportes del personal DGAC - Programa de Especialización
+                </h3>
+            </div>
+
+            <div class="panel-body">
+                <div>
+                    <ul class="nav nav-tabs" id="tabReporte">
+                        <li class="active"><a data-target="#rpt1" data-toggle="tab">1.- Capacitaciones</a></li>
+                        <li><a data-target="#rpt2" data-toggle="tab">2.- Control de Especialización</a></li>
+                    </ul>
+                </div>
+                <div class="tab-content">
+
+                    <div class="tab-pane active" id="rpt1">
+                        @using (Html.BeginForm("formRpt1"))
+                        {
+                            <div class="form-horizontal">
+                                <fieldset class="dhhBorder">
+                                    <legend class="dhhBorder">Filtros para el Reporte de Personal DGAC</legend>
+
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class="col-md-12">
+                                                <div class="form-group">
+                                                    @Html.LabelFor(model => model.T_Genm_CT, new { @class = "control-label col-md-2 small" })
+                                                    <div class="col-md-6">
+                                                        @Html.DropDownListFor(model => model.XID_COORDINACION_TECNICA, new SelectList(Model.T_Genm_CT, "XID_COORDINACION_TECNICA", "DESCRIPCION"), "", new { @class = "form-control input-sm", @id = "l_T_Genm_Coordinacion_Tecnica_Id_rpt_1" })
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    @Html.LabelFor(model => model.l_T_Mae_EsferaInstruccion, new { @class = "control-label col-md-4 small" })
+                                                    <div class="col-md-8">
+                                                        @Html.ListBoxFor(model => model.l_T_Mae_EsferaInstruccion, new MultiSelectList(Model.l_T_Mae_EsferaInstruccion, "XID_ESFERA_INSTRUCCION", "DESCRIPCION"), new { @class = "form-control  input-sm", @id = "l_T_Mae_EsferaInstruccion" })
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    @Html.LabelFor(model => model.NOMBRES, new { @class = "control-label col-md-4 small" })
+                                                    <div class="col-md-8">
+                                                        @Html.TextBoxFor(model => model.NOMBRES, new { @class = "form-control input-sm", placeholder = "Ingrese Apellidos", @maxlength = "100", @minlength = "3" , @autocomplete="off"})
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                                <div class="col-md-6">
+                                                    <div class="form-group">
+                                                        @Html.LabelFor(model => model.l_T_Mae_Institucion, new { @class = "control-label col-md-4 small" })
+                                                        <div class="col-md-8">
+                                                            @Html.ListBoxFor(model => model.l_T_Mae_Institucion, new MultiSelectList(Model.l_T_Mae_Institucion, "XID_INSTITUCION", "DESCRIPCION"), new {@class = "form-control input-sm", @type = "search", @id = "l_T_Mae_Institucion" })
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    @Html.LabelFor(model => model.l_T_GenmPais, new { @class = "control-label col-md-4 small" })
+                                                    <div class="col-md-8">
+                                                        @Html.ListBoxFor(model => model.l_T_GenmPais, new MultiSelectList(Model.l_T_GenmPais, "XPAIS", "DESCRIPCION"), new { @class = "form-control input-sm", @type = "search", @id = "l_T_GenmPais" })
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            </div>
+                                        <div class="col-md-12">
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    @Html.LabelFor(model => model.T_Mae_Ano, new { @class = "control-label col-md-4 small" })
+                                                    <div class="col-md-8">
+                                                        @Html.ListBoxFor(model => model.XID_ANO, new MultiSelectList(Model.T_Mae_Ano, "XANO", "DESCRIPCION"), new { @class = "form-control input-sm", @id = "l_T_Mae_Ano_Id_rpt_1" })
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-6">
+                                                <div class="form-group">
+                                                    @Html.LabelFor(model => model.T_Mae_Mes, new { @class = "control-label col-md-4 small" })
+                                                    <div class="col-md-8">
+                                                        @Html.DropDownListFor(model => model.XID_MES, new SelectList(Model.T_Mae_Mes, "XMES", "DESCRIPCION"), "", new { @class = "form-control input-sm", @id = "l_T_Mae_Mes_Id_rpt_1" })
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-12">
+                                            <div class=" col-md-12">
+                                                <div class="form-group">
+                                                    @Html.LabelFor(model => model.T_Mae_Curso, new { @class = "control-label col-md-2 small" })
+                                                    <div class="col-md-10">
+                                                        @Html.ListBoxFor(model => model.XID_CURSO, new MultiSelectList(Model.T_Mae_Curso, "XID_CURSO", "DESCRIPCION"), new { @class = "form-control input-sm", @type = "search", @id = "l_T_Mae_Curso_Id_rpt_1" })
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                    
+                                    
+
+                                    <div class="col-sm-12 col-md-12">
+                                        <div id="divErrorReporte1" class="alert alert-warning alert-dismissible" style="display: none">
+                                            <strong>No se puede grabar</strong>
+                                            <ul id="ulListaErrorReporte1"></ul>
+                                        </div>
+                                    </div>
+
+                                    <div class="row col-md-12 inlineCode" align="center">
+
+                                        <button type="button" id="btnVisualizarReporte1" class="btn btn-primary" aria-label="Left Align">
+                                            <span class="glyphicon glyphicon-search" aria-hidden="true"></span>
+                                            Visualizar
+                                        </button>
+
+                                        <button type="button" id="btnExportarReporte1" class="btn btn-primary" aria-label="Left Align">
+                                            <span class="glyphicon glyphicon-stats" aria-hidden="true"></span>
+                                            Exportar
+                                        </button>
+
+                                        <button type="button" id="btnLimpiarReporte1" class="btn btn-default" aria-label="Left Align">
+                                            <span class="glyphicon glyphicon-repeat" aria-hidden="true"></span>
+                                            Limpiar
+                                        </button>
+
+                                    </div>
+
+
+                                </fieldset>
+
+                                <div class="row col-md-12">
+                                    <div align=center style="overflow:auto;height: 600px;padding:20px 0 0 0">
+                                        <div id="div_Report1"></div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        }
+
+                    </div>
+
+                    <div class="tab-pane" id="rpt2">
+                        @using (Html.BeginForm("formRpt1"))
+                        {
+                            <div class="form-horizontal">
+                                <fieldset class="dhhBorder">
+                                    <legend class="dhhBorder">Filtros de consulta</legend>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="control-label small col-md-4 asterisco">Dirección MTC</label>
+                                                <div class="col-md-8">
+                                                    @Html.DropDownList("XID_DIRECCION_MTC", new SelectList(ViewBag.DireccionMTC, "ID_DIRECCION_MTC", "DESCRIPCION"), "", new { @class = "form-control" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group">
+                                                <label class="control-label small col-md-4 asterisco">Coordinación Técnica</label>
+                                                <div class="col-md-8">
+                                                    @Html.DropDownList("XID_COORDINACION_TECNICA", new SelectList(Enumerable.Empty<SelectListItem>()), "", new { @class = "form-control" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-sm-12 col-md-12">
+                                        <div id="divErrorReporte2" class="alert alert-warning alert-dismissible" style="display: none">
+                                            <strong>No se puede grabar</strong>
+                                            <ul id="ulListaErrorReporte2"></ul>
+                                        </div>
+                                    </div>
+
+                                    <div class="row col-md-12 inlineCode" align="center">
+
+                                        <button type="button" id="btnVisualizarReporte2" class="btn btn-primary" aria-label="Left Align">
+                                            <span class="glyphicon glyphicon-search" aria-hidden="true"></span>
+                                            Visualizar
+                                        </button>
+
+                                        <button type="button" id="btnExportarReporte2" class="btn btn-primary" aria-label="Left Align">
+                                            <span class="fa fa-file-excel-o" aria-hidden="true"></span>
+                                            Exportar
+                                        </button>
+
+                                        <button type="button" id="btnLimpiarReporte2" class="btn btn-default" aria-label="Left Align">
+                                            <span class="glyphicon glyphicon-repeat" aria-hidden="true"></span>
+                                            Limpiar
+                                        </button>
+
+                                    </div>
+
+                                </fieldset>   
+                                
+                                @*
+                                <div class="row form-horizontal">
+                                    <div class="col-md-12">
+                                        <p>
+                                            <a class="btn btn-default" data-toggle="collapse" href="#collapseExample" role="button" aria-expanded="false" aria-controls="collapseExample">
+                                                <span class="fa fa-eye"></span> &nbsp; Ver Leyenda
+                                            </a>
+                                        </p>
+                                        <div class="collapse panel panel-body" id="collapseExample">
+                                            <div class="card card-body">
+                                                <p><span style="background-color:#d3e0e9;">[Especialidad]</span>  : Categoria / Especialidad Obligatoria </p>
+                                                <p><span class="fa fa-tachometer"></span>&nbsp;<span class="badge" style="background-color:#95cd95">&nbsp;&nbsp;</span> : Categoria / Especialidad Conforme</p>
+                                                @{var num_meses =  ((int)EnumNotificacionCurso.PLAZO_NOTIFICACION).ToString();}
+                                                <p><span class="fa fa-tachometer"></span>&nbsp;<span class="badge" style="background-color:#ee9851">&nbsp;&nbsp;</span> : Categoria / Especialidad próxima a vencer (dentro de @num_meses meses)</p>
+                                                <p><span class="fa fa-tachometer"></span>&nbsp;<span class="badge" style="background-color:#ec3f51">&nbsp;&nbsp;</span> : Categoria / Especialidad Vencida</p>
+
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                                    *@
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div id="div_Report2"></div>
+                                    </div>
+                                </div>
+                                 
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div id="modalListaInspeccionesContenedor" class='modal fade in '>
+            <div id="seccionListaInspecciones">
+            </div>
+        </div>
+
+</div>
+    </div>

@@ -1,0 +1,188 @@
+﻿@using System.Web.Mvc
+@{
+    ViewBag.Title = "Gestion de Propietario de las Aeronaves";
+}
+<script src="~/Content/Scripts/Base/ConsultaCambioAeronavePA/js_ListaCambioPropietario.js"></script>
+
+<link href="~/Content/EstiloParqueAereo.css" rel="stylesheet" />
+
+<div class="row" style="padding-top:0px;">
+    <div class="contornoPA">
+
+        <div class="panel panel-primary">
+            <div class="panel-heading">
+                <i class="fa fa-tasks fa"></i>
+                Consulta de Cambios de los Propietarios de las Aeronaves
+            </div>
+            <div class="panel-body">
+
+                @Html.Hidden("txtAeronave", @ViewData["XAERONAVEPA_"], new { @class = "form-control", @readonly = "readonly" })
+
+                @Html.Hidden("txtPersonaJuridica", @ViewData["XPERSONAJURIDICA_"], new { @class = "form-control", @readonly = "readonly" })
+                @Html.Hidden("txtContRegistro", @ViewData["XCONREGISTRO_"], new { @class = "form-control", @readonly = "readonly" })
+
+                @Html.Hidden("txtSituacionBandeja", @ViewData["XSITUACIONBANDEJA_"], new { @class = "form-control", @readonly = "readonly" })
+
+                <div class="row" style="padding-bottom:10px;">
+                    <div class="col-md-12">
+                        <div class="btn-group">
+                            <button type="button" class="btn pull-left btn-sm btnCancelarCambioPropietario" >
+                                <i class="glyphicon glyphicon-hand-left"></i>REGRESAR
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder">
+                        <strong>
+                            Datos de la Aeronave
+                        </strong>
+                    </legend>
+
+
+
+                    <div class="row">
+
+                        <div class="col-md-12">
+                            <div class="form-horizontal">
+                                <div class="col-md-6">
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <label class="col-md-4 control-label" for="MATRICULA">MATRÍCULA:</label>
+                                            <div class="col-md-8 control-label" style="text-align:left;">@ViewData["XMATRICULA_"]</div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <label class="col-md-4 control-label" for="PROPIETARIO">PROPIETARIO:</label>
+                                            <div class="col-md-8 control-label" style="text-align:left;">@ViewData["XRAZONSOCIAL_"]</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <label class="col-md-6 control-label" for="SERIE">NÚMERO DE SERIE:</label>
+                                            <div class="col-md-6 control-label" style="text-align:left;">@ViewData["XNUMEROSERIE_"]</div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <label class="col-md-6 control-label" for="FABRIMODEL">FABRICANTE Y MODELO:</label>
+                                            <div class="col-md-6 control-label" style="text-align:left;">@ViewData["XFABRIMODEL_"]</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </fieldset>
+
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder">
+                        <strong>
+                            Criterios de Búsqueda
+                        </strong>
+                    </legend>
+
+                    <div class="row">
+                        <div class="col-sm-12 col-md-12">
+                            <div class="form-horizontal">
+                                <div class="col-sm-3 col-md-3">
+                                    <div class="form-group">
+                                        <label class="col-xs-4 control-label" for="FECHAVIGENCIADES">Fecha Vigencia:</label>
+                                        <div class="col-xs-8">
+                                            @Html.TextBox("txtFechaDesde", "", new { @class = "form-control", data_valid = "num_car", @maxlength = "100" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-3 col-md-3">
+                                    <div class="form-group">
+                                        <label class="col-xs-4 control-label" for="FECHAVIGENCIAHAS">a:</label>
+                                        <div class="col-xs-8">
+                                            @Html.TextBox("txtFechaHasta", "", new { @class = "form-control", data_valid = "num_car", @maxlength = "100" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-4 col-md-4">
+                                    <div class="form-group">
+                                        <label class="col-xs-4 control-label" for="MOTIVo">Motivo de Inscripción:</label>
+                                        <div class="col-xs-8">
+                                            @Html.DropDownList("txtProMotivo", new SelectList(ViewBag.Listatipocambio, "ID_TIPO_CAMBIO_PA", "DESCRIPCION"), "[SELECCIONE]", new { id = "txtProMotivo", @class = "form-control", data_valid = "num_car", @maxlength = "100" })
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <button type="button"
+                                        class="btn btn-default btn-sm"
+                                        name="btnBuscarCambiosPropietario" id="btnBuscarCambiosPropietario">
+                                    <span class="glyphicon glyphicon-search"></span>&nbsp;Buscar
+                                </button> &nbsp;&nbsp;
+
+                                <button id="btnLimpiarCambiosPropietarios" type="button" class="btn btn-default btn-sm">Limpiar</button>
+
+                            </div>
+                        </div>
+
+                        <div class="col-sm-12 col-md-12">
+                            <div class="form-horizontal">
+                                <div class="col-sm-3 col-md-3">
+                                    <div class="form-group">
+                                        <label class="col-xs-4 control-label" for="PROPIETARIOANT">Propietario Anterior:</label>
+                                        <div class="col-xs-8">
+                                            @Html.TextBox("txtProPropietarioAnt", "", new { @class = "form-control", data_valid = "num_car", @maxlength = "100" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-3 col-md-3">
+                                    <div class="form-group">
+                                        <label class="col-xs-4 control-label" for="PROPIETARIOACT">Propietario Actual:</label>
+                                        <div class="col-xs-8">
+                                            @Html.TextBox("txtProPropietarioAct", "", new { @class = "form-control", data_valid = "num_car", @maxlength = "100" })
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                            </div>
+                        </div>
+
+
+                    </div>
+
+                </fieldset>
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <button type="button" id="addNewPropietario" class="btn btn-primary btn-sm"
+                                data-url="@Url.Action("Propietario", "ConsultaCambioAeronavePA", new { })">
+                            Registrar Cambio de Propietario
+                        </button>
+
+                        <button type="button" id="addModifyPropietario" class="btn btn-primary btn-sm"
+                                data-url="@Url.Action("Propietario", "ConsultaCambioAeronavePA", new { })">
+                            Visualizar Datos del Cambio de Propietario
+                        </button>
+
+
+
+                        <p></p>
+                        <div id="gridHistoricoPropietario">
+                        </div>
+
+
+
+                    </div>
+
+
+                </div>
+
+                
+            </div>
+        </div>
+
+        </div>
+
+</div>

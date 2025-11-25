@@ -1,0 +1,121 @@
+﻿@model Entidades.T_GEND_ACTIVIDAD_INFORME
+
+<script src="~/Content/Scripts/Base/BandejaInformeOACI/js_ActividadInforme.js" type="text/javascript"></script>
+
+@using (Html.BeginForm("frmSaveActividadInforme"))
+{
+    @Html.HiddenFor(m => m.XID_ACTIVIDAD_INFORME)
+    @Html.HiddenFor(m => m.XID_INFORME_OACI)
+    @Html.HiddenFor(m => m.XID_TRABAJADOR)
+    @Html.HiddenFor(m => m.XFECHA_INFORME_INICIO)
+    @Html.HiddenFor(m => m.XFECHA_INFORME_FINAL)
+
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header-primary" style="cursor:pointer;">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                <h4 class="modal-title">
+                    <strong>
+                        @if (String.IsNullOrEmpty(Model.XID_ACTIVIDAD_INFORME))
+                        {
+                            <text>Agregar Actividad</text>
+                        }
+                        else
+                        {
+                            <text>Editar Actividad</text>
+                        }
+                    </strong>
+                </h4>
+            </div>
+            <div class="modal-body">
+                <div class="panel panel-info">
+                    <div class="panel-heading">
+                        <h3 class="panel-title fw-semibold">
+                            <i class="fa fa-address-card"></i> Distribución de actividades programdas
+                        </h3>
+                    </div>
+                    <div class="panel-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="ACTIVIDAD" class="asterisco">Actividad</label>
+                                    @Html.TextAreaFor(m => m.ACTIVIDAD, new { @class = "form-control text-none", placeholder = "Ingrese la actividad", rows = "3", maxlength = "4000" })
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="ENTREGABLE" class="asterisco">Producto / entregable programado</label>
+                                    @Html.TextAreaFor(m => m.ENTREGABLE, new { @class = "form-control text-none", placeholder = "Ingrese el entregable", rows = "3", maxlength = "4000" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label for="XFECHA_PROGRAMA_INICIO" class="asterisco">Fecha Programada Inicio</label>
+                                    @Html.TextBoxFor(m => m.XFECHA_PROGRAMA_INICIO, new { @class = "form-control", placeholder = "DD/MM/YYYY", maxlength = "100" })
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label for="XFECHA_PROGRAMA_FINAL" class="asterisco">Fecha Programada Fin</label>
+                                    @Html.TextBoxFor(m => m.XFECHA_PROGRAMA_FINAL, new { @class = "form-control", placeholder = "DD/MM/YYYY", maxlength = "100" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel panel-info">
+                    <div class="panel-heading">
+                        <h3 class="panel-title fw-semibold">
+                            <i class="fa fa-users"></i> Cumplimiento de actividades
+                        </h3>
+                    </div>
+                    <div class="panel-body" id="cumplimiento">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="XFECHA_CUMPLIDO">Fecha Cumplimiento</label>
+                                    @Html.TextBoxFor(m => m.XFECHA_CUMPLIDO, new { @class = "form-control", placeholder = "DD/MM/YYYY", maxlength = "100" })
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="ID_EST_ACTIVIDAD_OACI">Estado</label>
+                                    @Html.DropDownListFor(m => m.ID_EST_ACTIVIDAD_OACI, new SelectList(ViewBag.SelEstActividadOaci, "ID_EST_ACTIVIDAD_OACI", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control", placeholder = "[SELECCIONE]" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="XID_EVIDENCIA_OACI">Medio utilizado / Evidencia</label>
+                                    @Html.DropDownListFor(m => m.XID_EVIDENCIA_OACI, new SelectList(ViewBag.SelEvidenciaOaci, "XID_EVIDENCIA_OACI", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control", placeholder = "[SELECCIONE]" })
+                                    <div style="display: none;">
+                                        @Html.TextAreaFor(m => m.EVIDENCIA, new { @class = "form-control text-none", placeholder = "Ingrese el medio utilizado / evidencia", rows = "3", maxlength = "4000" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="COMENTARIO">Comentario</label>
+                                    @Html.TextAreaFor(m => m.COMENTARIO, new { @class = "form-control text-none", placeholder = "Ingrese el comentario", rows = "3", maxlength = "4000" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaError"></ul>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="submit" class="btn btn-primary"><i class="fa fa-save"></i> Guardar</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa fa-ban"></i> Cancelar</button>
+            </div>
+        </div>
+    </div>
+}

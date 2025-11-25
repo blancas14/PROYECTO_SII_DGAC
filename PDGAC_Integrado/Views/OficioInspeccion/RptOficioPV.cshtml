@@ -1,0 +1,220 @@
+﻿@using Entidades
+@model T_GENM_OFICIO_INSPECCION
+
+    @Html.HiddenFor(model => model.ID_COORDINACION_TECNICA, new { id = "ID_COORDINACION_TECNICA" })
+<div class="modal-dialog modal-dialog-reporte" >
+    <!-- content -->
+    <div class="modal-content modal-content-reporte">
+        <!-- header -->
+        <div class="modal-header-primary  ">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title modal-title-reporte">Reporte de Oficio</h4>
+        </div>
+        <!-- header -->
+        <!-- body -->
+        @*<div class="modal-body modal-body-reporte" id="divRptOficio" style="padding-bottom: 94px; padding-left: 113px; padding-right: 94px; padding-top: 113px; ">*@
+        <div class=" modal-body modal-body-reporte o_content" id="divRptOficio">
+            <link href="~/Content/EstilosOficio.css" rel="stylesheet" />
+            <div class="cabecera_ofi">
+                <div align="center" style="padding-top: 20px; padding-right: 10px;">
+                    <img class="logox" src="~/Content/images/logo_aereo_mtc.png" height="63" width="621">
+                </div>
+                <div class="fruti8" align="center" style="padding-top: 15px;">
+                    @('"' + @Model.DESC_DECENIO + '"')
+                </div>
+            </div>
+
+            <div class="o_body">
+                <br />
+                <div class="fruti11">
+                    @Model.XFECHA_OFICIO
+                </div>
+
+                <br />
+
+                <div class="fruti11">
+                    <u><b>@Model.SIGLAS_OFICIO</b></u>
+                </div>
+
+                <br />
+
+                <div class="fruti11">
+                    @Model.DESCRIPCION_ACRONIMO
+                </div>
+                <div class="fruti11">
+                    <b>@Model.NOMBRE_COMPLETO_CONTACTO</b>
+                </div>
+                <div class="fruti11">
+                    @Model.DESCRIPCION_CARGO_CONTACTO
+                </div>
+                <div class="fruti11">
+                    <b>@Model.RAZON_SOCIAL</b>
+                </div>
+                <div class="fruti11">
+                    @Model.DIRECCION_OFICIO
+                </div>
+                <div class="fruti11">
+                    <u>Presente:</u>
+                </div>
+                <div class="fruti11">
+                    <div style="width: 500px;">
+                        <div style="float: left; width: 100px;">Asunto:</div>
+                        <div style="float: left; width: 400px;">@Model.DESCRIPCION_TIPO_INSPECCION</div>
+                        <br style="clear: left;" />
+                    </div>
+                </div>
+                <br />
+                <div class="fruti11">
+                    <div style="width: 500px;">
+                        <div style="float: left; width: 100px;">Ref:</div>
+                        <div style="float: left; width: 400px;">@Model.XREFERENCIA</div>
+                        <br style="clear: left;" />
+                    </div>
+                </div>
+                <br />
+
+                <div class="fruti11">
+                    De mi mayor consideración:
+                </div>
+                <br />
+                <div class="fruti11">
+                    @Model.CUERPO
+                </div>
+                <br />
+            
+            
+                <div class="fruti11" style="padding-left: 10px;">
+
+                    @if (Model.ID_COORDINACION_TECNICA == 50)
+                    {
+                        foreach (var item in Model.l_GENM_DISCREPANCIA)
+                        {
+                            <div style="width:3%; float: left;">
+                                @(item.NUM_ORDEN + ".-")
+                            </div>
+                            <div style="width: 97%;float: left;">
+                                <div>@item.OBSERVACION_DISC</div>
+                                <div>@(item.DESCRIPCION_NORMA + ": " + item.DESCRIPCION_NORMA)</div>
+                            </div>
+                            <div style="clear:both;"></div><br />
+                        }
+                    }
+                    else
+                    {
+                        foreach (var item in Model.l_GENM_DISCREPANCIA)
+                        {
+                            <div style="width:3%; float: left;">
+                                @(item.NUM_ORDEN + ".-")
+                            </div>
+                            <div style="width: 97%;float: left;">
+                                <div>@item.OBSERVACION_DISC</div>
+                                <div>@(item.DESCRIPCION_NORMA + ": " + item.DESCRIPCION_NORMA)</div>
+                                <div>@("Fecha Vencimiento: " + item.XFECHA_VENCIMIENTO)</div>
+                            </div>
+                            <div style="clear:both;"></div><br />
+                        }
+                    }
+
+
+                </div>
+            
+           
+                <div class="fruti11">
+                    @Model.CONCLUSION_1
+                </div>
+                <br />
+                <div class="fruti11">
+                    @Model.CONCLUSION_2
+                </div>
+                <br />
+                <div class="fruti11">
+                    @Model.CONCLUSION_3
+                </div>
+                <br />
+                <br />
+                <br />
+                <div class="fruti11">
+                    @Model.XNOMBRECOMPLETO
+                </div>
+                <div class="fruti11">
+                    @Model.CARGO_FIRMA_2
+                </div>
+                <br />
+                <div class="fruti8">
+                    @Model.ABREV_NOMBRE
+                </div>
+                <div class="fruti8">
+                    @Model.ABREV_FECHA
+                </div>
+
+                <br />
+                <div class="fruti8">
+                    @Model.COPIA
+                </div>
+                <div class="fruti8">
+                    @Model.ABREV_COORDI
+                </div>
+
+            </div>
+
+            <br />
+
+            <div class="footer_ofi fruti8" style="text-align: right; padding-right: 50px; ">
+                <div style="float: right; padding-left: 5px; height: 40px;">
+                    <div>Jirón Zorritos 1203</div>
+                    <div>Lima, Lima 01 Perú</div>
+                    <div>(511)615-7800</div>
+                </div>
+                <div class="vertical-line" style="height: 40px; float: right;">
+                </div>
+                <div style="float: right; padding-right: 5px; height: 40px;">
+                    <div>&nbsp;</div>
+                    <div>www.mtc.gob.pe</div>
+                    <div>&nbsp;</div>
+                </div>
+            </div>
+            <div style="clear:both;"></div>
+
+           
+        </div>
+        
+        <!-- body -->
+        <!-- footer -->
+        <div class="modal-footer modal-footer-reporte">
+            <button class="btn btn-default"
+                    data-dismiss="modal">
+                Cerrar
+            </button>
+            <button class="btn btn-default"
+                    data-dismiss="modal" onclick="ImprimirOPV();">
+                Imprimir
+            </button>
+
+        </div>
+        <!-- footer -->
+
+    </div>
+    <!-- content -->
+
+</div>
+
+
+
+<script>
+    function ImprimirOPV() {
+        
+        var strHtml = document.getElementById("divRptOficio"); // div reporte
+        var ventana = window.open("", "_blank", "width=500, height=500"); // ventana nueva
+        ventana.document.open(); // abres para escribir
+        //ventana.document.write("<html><head><title>AAAA AA</title></head><body>");
+        ventana.document.write(strHtml.innerHTML); // escribes el html (div reporte)
+        //ventana.document.write("</body></html>");
+        ventana.document.close(); // cierras
+        //ventana.print(); // abre las opciones de impresion
+        //ventana.close(); // cierra la ventana nueva
+        
+       
+    }
+
+
+</script>

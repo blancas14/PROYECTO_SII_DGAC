@@ -1,0 +1,784 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades;
+@using UtilFactoria;
+@model T_GEND_ACTIVIDAD_DS
+@{
+    ViewBag.Title = "Index";
+
+
+    string valorTipoInspecciones = string.Join(", ", Enum.GetValues(typeof(EnumTipoInspeccion))
+                                            .Cast<EnumTipoInspeccion>()
+                                            .Select(v => ((int)v).ToString()));
+
+}
+
+<div class="modal-dialog modal-md">
+    <div class="modal-content">
+        <div class="modal-header modal-header-primary" style="cursor: pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            @if (Model.ID_TIPO_INSPECCION > 0)
+            {
+                <h4 class="modal-title">Orden Inspección</h4>
+            }
+            else
+            {
+                if (Model.ID_TIPO_ACTIVIDAD_DS == 903)
+                {
+                    <h4 class="modal-title">Vacación</h4>
+                }
+                else
+                {
+                    <h4 class="modal-title">Otro Servicio</h4>
+                }
+            }
+        </div>
+
+        <div class="modal-body">
+            @using (Html.BeginForm("formCalendarInspeccion"))
+            {
+                <div class="form-horizontal">
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder">Datos Generales</legend>
+
+                        <input type="hidden" name="XID_ACTIVIDAD_DS" value="@Model.XID_ACTIVIDAD_DS">
+                        <input type="hidden" name="ID_ESTADO_ACTIVIDAD_DS" value="@Model.ID_ESTADO_ACTIVIDAD">
+                        <input type="hidden" name="ID_TIPO_ACTIVIDAD_DS" value="@Model.ID_TIPO_ACTIVIDAD_DS">
+                        <input type="hidden" id="ID_TIPO_INSPECCION" name="ID_TIPO_INSPECCION" value="@Model.ID_TIPO_INSPECCION">
+                        <input type="hidden" name="ID_TIPO_LUGAR_DS" value="@Model.ID_TIPO_LUGAR_DS">
+                        <input type="hidden" name="DESC_ANO" value="@Model.DESC_ANO">
+                        <input type="hidden" name="ID_MES" value="@Model.ID_MES">
+                        <input type="hidden" name="XID_COORDINACION_TECNICA" value="@Model.ID_COORDINACION_TECNICA">
+                        @if (ViewBag.flgRegistroBase)
+                        {
+                            <input type="hidden" name="FLG_VALIDABASE" id="FLG_VALIDABASE" value="1" />
+                        }
+                        else
+                        {
+                            <input type="hidden" name="FLG_VALIDABASE" id="FLG_VALIDABASE" value="0" />
+                        }
+
+                        <div class="row col-md-12">
+                           
+
+                            @if (Model.ID_TIPO_ACTIVIDAD_DS == 881 || Model.ID_TIPO_ACTIVIDAD_DS == 901 || Model.ID_TIPO_ACTIVIDAD_DS == 902)
+                            {
+                                if (Model.ID_COORDINACION_TECNICA == 52)
+                                {
+                                    
+                                    <div class="form-group">
+                                        <label class="control-label col-md-4">Razón Social</label>
+                                        <div class="col-md-8">
+                                            <p class="form-control-static">@Html.DisplayFor(model => model.RAZON_SOCIAL_AVSEC)</p>
+                                        </div>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="form-group">
+                                        <label class="control-label col-md-4">Giro</label>
+                                        <div class="col-md-8">
+                                            <p class="form-control-static">@Html.DisplayFor(model => model.DESC_GIRO)</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="control-label col-md-4">Razón Social</label>
+                                        <div class="col-md-8">
+                                            <p class="form-control-static">@Html.DisplayFor(model => model.RAZON_SOCIAL)</p>
+                                        </div>
+                                    </div>
+                                }
+                                
+                            }
+
+                            <div class="form-group">
+                                <label class="control-label col-md-4">Inspector Resp.</label>
+                                <div class="col-md-8">
+                                    @if (valorTipoInspecciones.Contains(Model.ID_TIPO_INSPECCION.ToString()))
+                                    {
+                                        if (ViewBag.flgRegistroBase)
+                                        {
+                                            <select class="form-control" id="cbInspectorResponsable" name="cbInpsectorResponsable">
+                                                <option value="">[SELECCIONE]</option>
+                                                @foreach (var item in ViewBag.listInspectorResponsable)
+                                                {
+                                                    <option value="@item.ID_INSPECTOR">@item.XNOMBRECOMPLETO</option>
+                                                }
+                                            </select>
+                                        }
+                                        else
+                                        {
+                                            <p class="form-control-static">@Html.DisplayFor(model => model.NOMBRE_INSPECTOR_BASE)</p>
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <p class="form-control-static">@Html.DisplayFor(model => model.NOMBRE_COMPLETO)</p>
+                                    }
+
+                                </div>
+                            </div>
+
+                            @if (valorTipoInspecciones.Contains(Model.ID_TIPO_INSPECCION.ToString())) 
+                            { 
+                                if (ViewBag.flgRegistroBase)
+                                {
+                                    <div class="form-group">
+                                        <label class="control-label col-md-4">Inspectores Colab.</label>
+                                        <div class="col-md-8">
+                                            <select class="form-control" multiple id="cbInspectorColaborador" name="cbInspectorColaborador">
+                                                @foreach (var item in ViewBag.listInspectorResponsable)
+                                                {
+                                                    <option value="@item.ID_INSPECTOR">@item.XNOMBRECOMPLETO</option>
+                                                }
+                                            </select>
+                                        </div>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="form-group">
+                                        <label class="control-label col-md-4">Inspectores Colab.</label>
+                                        <div class="col-md-8">
+                                            <p class="form-control-static">@Html.DisplayFor(model => model.NOMBRE_INSPECTORES_BASE)</p>
+                                        </div>
+                                    </div>
+                                }
+                            }
+
+                            @if (Model.ID_TIPO_INSPECCION > 0)
+                            {
+                                <div class="form-group">
+                                    <label class="control-label col-md-4">Tipo Inspección</label>
+                                    <div class="col-md-8">
+                                        <p class="form-control-static">@Html.DisplayFor(model => model.DESC_TIPO_INSPECCION)</p>
+                                    </div>
+                                </div>
+
+                                if (Model.ID_TIPO_LUGAR_DS != 0)
+                                {
+                                    <div class="form-group">
+                                        <label class="control-label col-md-4">Tipo Lugar</label>
+                                        <div class="col-md-8">
+                                            <p class="form-control-static">@Html.DisplayFor(model => model.DESC_TIPO_LUGAR_DS)</p>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="control-label col-md-4">Lugar</label>
+                                        <div class="col-md-8">
+                                            <p class="form-control-static">@Html.DisplayFor(model => model.DESC_LUGAR)</p>
+                                        </div>
+                                    </div>
+                                }
+                            }
+
+                            <div class="form-group">
+                                <label class="control-label col-md-4">Tipo Actividad</label>
+                                <div class="col-md-8">
+                                    <p class="form-control-static">
+                                        <span class="label label-info">@Html.DisplayFor(model => model.DESC_TIPO_ACTIVIDAD)</span>
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="control-label col-md-4">Fecha Inicio</label>
+                                <div class="col-md-2">
+                                    <p class="form-control-static">@Html.ValueFor(model => model.FECHA_INICIO, "{0:dd/MM/yyyy}")</p>
+                                </div>
+                                <label class="control-label col-md-3">Fecha Fin</label>
+                                <div class="col-md-3">
+                                    <p class="form-control-static">@Html.ValueFor(model => model.FECHA_FIN, "{0:dd/MM/yyyy}")</p>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="control-label col-md-4">Estado Actvidad</label>
+                                <div class="col-md-8">
+                                    <p class="form-control-static">
+                                        <span class="label label-info">@Html.DisplayFor(model => model.DESC_ESTADO_ACTIVIDAD)</span>
+                                        @if (Model.ID_ESTADO_ACTIVIDAD_DS == 3 || Model.ID_ESTADO_ACTIVIDAD_DS == 4)
+                                        {
+                                            <a href="#divMotivoCalendarInspeccion" type="button" class="btn btn-default btn-xs" data-toggle="collapse" aria-expanded="false" aria-controls="collapseExample">
+                                                <span class="glyphicon glyphicon-info-sign"></span>
+                                            </a>
+                                        }
+                                    </p>
+
+                                </div>
+                            </div>
+
+                            <div class="form-group collapse" id="divMotivoCalendarInspeccion">
+                                <label class="control-label col-md-4">Motivo</label>
+                                <div class="col-md-8">
+                                    <textarea class="form-control" rows="3" readonly="readonly">@Model.MOTIVO</textarea>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="control-label col-md-4">Observación</label>
+                                <div class="col-md-8">
+                                    <textarea class="form-control" rows="3" readonly="readonly">@Model.OBSERVACION</textarea>
+                                    @if (Model.FLG_CUMPLIDO)
+                                    {
+                                        <p class="help-block" style="font-style: italic;font-weight: 700;margin-bottom: 0;">Inspección Cumplida.</p>
+                                    }
+                                </div>
+                            </div>
+</div>
+                    </fieldset>
+                </div>
+            }
+            @*<div class="row form-horizontal">
+                    <div class="col-md-12">
+                        <div id="divErrorCalendarInspeccion" class="alert alert-warning alert-dismissible" style="display: none">
+                            <strong>No se puede grabar</strong>
+                            <ul id="ulListaErrorCalendarInspeccion"></ul>
+                        </div>
+                    </div>
+                </div>*@
+        </div>
+        <div class="modal-footer">
+            @*if (Convert.ToInt32(Model.DESC_ANO) < DateTime.Now.Year)
+            {
+                <button type="button" class="btn btn-default btn-md" data-dismiss="modal" id="closeCalendarInspeccion">Cerrar</button>
+            }
+            else
+            {*@
+                @if (Model.FLG_CUMPLIDO)
+                {
+                    <button type="button" class="btn btn-default btn-md" data-dismiss="modal" id="closeCalendarInspeccion">Cerrar</button>
+                }
+                else if (Model.ID_ESTADO_ACTIVIDAD_DS == 1)
+                {
+                    <button type="button" class="btn btn-primary btn-md" id="v_ESTADO_ACTIVIDAD_3">Reprogramar</button>
+                    <div class="btn-group">
+                        <button type="button" class="btn btn-success btn-md" id="v_ESTADO_ACTIVIDAD_2">Aprobar</button>
+                        <button type="button" class="btn btn-danger btn-md" id="v_ESTADO_ACTIVIDAD_4">Desaprobar</button>
+                    </div>
+                    <button type="button" class="btn btn-default btn-md" data-dismiss="modal" id="closeCalendarInspeccion">Cerrar</button>
+                }
+                else if (Model.ID_ESTADO_ACTIVIDAD_DS == 2)
+                {
+                    if (ViewBag.flgRegistroBase)
+                    {
+                        <button type="button" class="btn btn-primary btn-md" id="v_REGISTRO_RESPONSABLES">Registrar Responsables</button>
+                        <button type="button" class="btn btn-default btn-md" data-dismiss="modal" id="closeCalendarInspeccion">Cerrar</button>
+                    }
+                    else
+                    {
+                        if (Model.ID_COORDINACION_TECNICA == 49 || Model.ID_COORDINACION_TECNICA == 51)
+                        {
+                            if (Model.FLG_REPROGRAMADO == 1)
+                            {
+                                <button type="button" class="btn btn-primary btn-md" id="v_ESTADO_ACTIVIDAD_3">Reprogramar</button>
+                                <button type="button" class="btn btn-success btn-md" id="v_Aprobar_Reprogramacion">Aprobar</button>
+                                <button type="button" class="btn btn-danger btn-md" id="v_ESTADO_ACTIVIDAD_4">Desaprobar</button>
+                                <button type="button" class="btn btn-default btn-md" data-dismiss="modal" id="closeCalendarInspeccion">Cerrar</button>
+                            }
+                            else
+                            {
+                                if (valorTipoInspecciones.Contains(Model.ID_TIPO_INSPECCION.ToString()))
+                                {
+                                    <button type="button" class="btn btn-primary btn-md" id="v_ESTADO_ACTIVIDAD_BASE">Reprogramar</button>
+                                }
+                                else
+                                {
+                                    <button type="button" class="btn btn-primary btn-md" id="v_ESTADO_ACTIVIDAD_3">Reprogramar</button>
+                                }
+                                
+                                <button type="button" class="btn btn-danger btn-md" id="v_ESTADO_ACTIVIDAD_4">Desaprobar</button>
+                                <button type="button" class="btn btn-default btn-md" data-dismiss="modal" id="closeCalendarInspeccion">Cerrar</button>    
+                            }
+                        
+                        }
+                        else
+                        {
+                            if (Model.ID_COORDINACION_TECNICA == 52 || Model.ID_COORDINACION_TECNICA == 50)
+                            {
+                                <button type="button" class="btn btn-primary btn-md" id="v_ESTADO_ACTIVIDAD_5">Reprogramar</button>
+                                <button type="button" class="btn btn-danger btn-md" id="v_ESTADO_ACTIVIDAD_4">Desaprobar</button>
+                                <button type="button" class="btn btn-default btn-md" data-dismiss="modal" id="closeCalendarInspeccion">Cerrar</button>   
+                            }
+                            else
+                            {
+                                <button type="button" class="btn btn-primary btn-md" id="v_ESTADO_ACTIVIDAD_3">Reprogramar</button>
+                                <button type="button" class="btn btn-danger btn-md" id="v_ESTADO_ACTIVIDAD_4">Desaprobar</button>
+                                <button type="button" class="btn btn-default btn-md" data-dismiss="modal" id="closeCalendarInspeccion">Cerrar</button>   
+                            }                            
+                        }
+                        
+                    }
+                }
+                else if (Model.ID_ESTADO_ACTIVIDAD_DS == 3)
+                {   
+                    <button type="button" class="btn btn-default btn-md" data-dismiss="modal" id="closeCalendarInspeccion">Cerrar</button>    
+                }
+                else if (Model.ID_ESTADO_ACTIVIDAD_DS == 4)
+                {
+                    <button type="button" class="btn btn-success btn-md" id="v_ESTADO_ACTIVIDAD_2">Aprobar</button>
+                    <button type="button" class="btn btn-default btn-md" data-dismiss="modal" id="closeCalendarInspeccion">Cerrar</button>
+                }
+            @*}*@
+        </div>
+    </div>
+</div>
+
+<script>
+    function popupCalendarInspeccion() {
+        $("#closeCalendarInspeccion").click();
+        $(".bootbox-close-button").click();
+        bootbox.alert("Se guardo con éxito", function () {
+            $.ajax({
+                url: "@Url.Action("CalendarActividad")?XID_ACTIVIDAD_DS=@Model.XID_ACTIVIDAD_DS",
+                beforeSend: function () {
+                    bloquoteObject();
+                },
+                success: function (data) {
+                    desbloqObject();
+                    $(".seccionModal").html(data);
+                    $(".contenedor").modal('show');
+                }
+            });
+        });
+    }
+    function validarResponsabilidad() {
+        $(".valError").removeClass("valError");
+        var objData = [];
+        var flg = true;
+        
+        if ($("#cbInspectorResponsable").data("kendoComboBox").value() == null || $("#cbInspectorResponsable").data("kendoComboBox").value() == "") {
+            flg = false;
+            $('[aria-owns="cbInspectorResponsable_listbox"]').parents("span").addClass("valError");
+            objData.push({ "cbInspectorResponsable": [{ ErrorMessage: "Debe seleccionar un inspector responsable" }] })
+        }
+        /*
+        if ($("#cbInspectorColaborador").data("kendoMultiSelect").value() == null || $("#cbInspectorColaborador").data("kendoMultiSelect").value().length == 0) {
+            flg = false;
+            $('[aria-owns="cbInspectorColaborador_taglist cbInspectorColaborador_listbox"]').parent("div").addClass("valError");
+            console.log($('[aria-owns="cbInspectorColaborador_taglist cbInspectorColaborador_listbox"]'));
+            objData.push({ "cbInspectorResponsable": [{ ErrorMessage: "Debe seleccionar un inspector responsable" }] })
+        }*/
+
+        if (flg) {
+            $("#divError").hide();
+        }
+        else {
+            errorAddJS("divError", "ulListaError", objData)
+        }
+        return flg;
+    }
+    $(function () {
+
+        if ($("#FLG_VALIDABASE").val() == "1") {
+
+            $("#cbInspectorResponsable").css({ "width": "100%" }).kendoComboBox({
+                dataTextField: "XNOMBRECOMPLETO",
+                dataValueField: "ID_INSPECTOR",
+                filter: "contains",
+                change: function (e) {
+                    var cmb = this;
+                    // selectedIndex of -1 indicates custom value
+                    if (cmb.selectedIndex < 0) {
+                        cmb.value('');
+                    } else {
+                        var url = "@Url.Action("ComboInspeccionBase")?ID_TIPO_INSPECCION=" + $("#ID_TIPO_INSPECCION").val() + "&INSPECTOR=" + String((this.value() == "" || this.value() == null) ? "0" : this.value());
+                        $.getJSON(url, function (data) {
+
+                            
+                            if (data.flg_result) {
+                                //console.log(data.T_GENM_INSPECTORES);
+
+                                var inspectores = [];
+                                $.each(data.T_GENM_INSPECTORES, function (i, item) {
+                                    inspectores.push({
+                                        ID_INSPECTOR: item.ID_INSPECTOR,
+                                        XNOMBRECOMPLETO: item.XNOMBRECOMPLETO
+                                    });
+                                });
+
+
+                                var multiselect = $("#cbInspectorColaborador").data("kendoMultiSelect");
+                                multiselect.setDataSource(inspectores);
+                                multiselect.value([]);
+
+
+                            } 
+
+                        });
+                    }
+                }
+            });
+
+            $("#cbInspectorColaborador").css({ "width": "100%" }).kendoMultiSelect({
+                dataTextField: "XNOMBRECOMPLETO",
+                dataValueField: "ID_INSPECTOR",
+                filter: "contains"
+            });
+        }
+        /*else {
+
+        }*/
+
+        
+        $("#v_REGISTRO_RESPONSABLES").on("click", function () {
+            bootbox.confirm("¿Esta seguro de asignar las responsabilidad para la inspección base?", function (result) {
+                if (result) {
+                    if (validarResponsabilidad()) {
+                        $.ajax({
+                            url: "@Url.Action("ActualizaResponsableInpBase")",
+                            type: 'POST',
+                            data: {
+                                XId_Actividad: $("#formCalendarInspeccion").find('input[name="XID_ACTIVIDAD_DS"]').val(),
+                                XId_Inspector: $("#cbInspectorResponsable").data("kendoComboBox").value(),
+                                listaInspector: $("#cbInspectorColaborador").data("kendoMultiSelect").value().join()
+                            },
+                        beforeSend: function () {
+                            bloquoteObject();
+                        },
+                        success: function (data) {
+                            desbloqObject();
+                            if (!data.rpta) {
+                                bootbox.alert(data.message);
+                            } else {
+                                popupCalendarInspeccion();
+                            }
+                        }
+                    });
+                    }
+                }
+            });
+        });
+
+        $("#v_ESTADO_ACTIVIDAD_2").on("click", function () {
+            bootbox.confirm("¿Esta seguro de aprobar la planificación?", function (result) {
+                if (result) {
+                    $.ajax({
+                        url: "@Url.Action("SaveActividad")",
+                        data: "XID_ACTIVIDAD_DS=@Model.XID_ACTIVIDAD_DS&ID_ESTADO_ACTIVIDAD_DS=2",
+                        beforeSend: function () {
+                            bloquoteObject();
+                        },
+                        success: function (data) {
+                            desbloqObject();
+                            if (!data.rpta) {
+                                errorAddModelo("divErrorCalendarInspeccion", "ulListaErrorCalendarInspeccion", data.errores);
+                            } else {
+                                popupCalendarInspeccion();
+                            }
+                        }
+                    });
+                }
+            });
+        });
+
+        $("#v_ESTADO_ACTIVIDAD_4").on("click", function () {
+            bootbox.dialog({
+                title: "¿Esta seguro de desaprobar la planificación?",
+                message: '<div class="row">' +
+                    '<div class="col-md-12">' +
+                    '<form>' +
+
+                    '<div class="form-group">' +
+                    '<label class="control-label asterisco">Motivo</label>' +
+                    '<textarea class="form-control" rows="3" id="motivoCalendarInspeccion"></textarea>' +
+                    '</div>' +
+
+                    '<div class="form-group">' +
+                    '<div id="divErrorCalendarInspeccion" class="alert alert-warning alert-dismissible" style="display:none;">' +
+                    '<strong>No se puede grabar</strong>' +
+                    '<ul id="ulListaErrorCalendarInspeccion"></ul>' +
+                    '</div>' +
+
+                    '</div>' +
+
+                    '</form> </div> </div>',
+                buttons: [{
+                    label: "Cancelar",
+                    className: "btn-default"
+                }, {
+                    label: "Aceptar",
+                    className: "btn-primary",
+                    callback: function () {
+                        var MOTIVO = $("#motivoCalendarInspeccion").val();
+                        $.ajax({
+                            url: "@Url.Action("SaveActividad")",
+                            data: "XID_ACTIVIDAD_DS=@Model.XID_ACTIVIDAD_DS&ID_ESTADO_ACTIVIDAD_DS=4&MOTIVO=" + MOTIVO,
+                            beforeSend: function () {
+                                bloquoteObject();
+                            },
+                            success: function (data) {
+                                desbloqObject();
+                                if (!data.rpta) {
+                                    errorAddModelo("divErrorCalendarInspeccion", "ulListaErrorCalendarInspeccion", data.errores);
+                                } else {
+                                    popupCalendarInspeccion();
+                                }
+                            }
+                        });
+                        return false;
+                    }
+                }]
+            });
+        });
+
+        $("#v_ESTADO_ACTIVIDAD_3").on("click", function () {
+            bootbox.dialog({
+                title: "¿Esta seguro de reprogramar la planificación?",
+                message: '<div class="row">' +
+                    '<div class="col-md-12">' +
+                    '<form>' +
+
+                    '<div class="form-group">' +
+                    '<label class="control-label asterisco">Motivo</label>' +
+                    '<textarea class="form-control" rows="3" id="motivoCalendarInspeccion"></textarea>' +
+                    '</div>' +
+
+                    '<div class="form-group clearfix">' +
+                    '<label class="control-label col-md-2 asterisco">Fecha Inicio</label>' +
+                    '<div class="col-md-4">' +
+                    '<input type="text" id="fechaInicioCalendarInspeccion" class="form-control" onkeypress="return false;" />' +
+                    '</div>' +
+                    '<label class="control-label col-md-2 asterisco">Fecha Fin</label>' +
+                    '<div class="col-md-4">' +
+                    '<input type="text" id="fechaFinCalendarInspeccion" class="form-control" onkeypress="return false;" />' +
+                    '</div> </div>' +
+
+                    '<div class="form-group">' +
+                    '<div id="divErrorCalendarInspeccion" class="alert alert-warning alert-dismissible" style="display:none;">' +
+                    '<strong>No se puede grabar</strong>' +
+                    '<ul id="ulListaErrorCalendarInspeccion"></ul>' +
+                    '</div>' +
+
+                    '<script>$(function(){var aaaa=@Model.DESC_ANO;var start=$("#fechaInicioCalendarInspeccion").css("width","100%").kendoDatePicker({min:new Date(aaaa,new Date().getMonth(),new Date().getDate()),max:new Date(aaaa,11,31),change:function(e){var dt=e.sender;var value=dt.value();console.log(value);if(value===null){value=kendo.parseDate(dt.element.val(),dt.options.parseFormats)}if(value<dt.min()){dt.value(dt.min())}else if(value>dt.max()){dt.value(dt.max())}var d=new Date(start.value());end.value("");end.min(d);end.max(new Date(d.getFullYear(),d.getMonth()+1,0))}}).data("kendoDatePicker");var end=$("#fechaFinCalendarInspeccion").css("width","100%").kendoDatePicker({change:function(e){var dt=e.sender;var value=dt.value();console.log(value);if(value===null){value=kendo.parseDate(dt.element.val(),dt.options.parseFormats)}if(value<dt.min()){dt.value(dt.min())}else if(value>dt.max()){dt.value(dt.max())}}}).data("kendoDatePicker")})<\/script>' +
+
+                    '</form> </div> </div>',
+                buttons: [{
+                    label: "Cancelar",
+                    className: "btn-default"
+                }, {
+                    label: "Aceptar",
+                    className: "btn-primary",
+                    callback: function () {
+                        var MOTIVO = $("#motivoCalendarInspeccion").val();
+                        var XFECHA_INICIO = $("#fechaInicioCalendarInspeccion").val();
+                        var XFECHA_FIN = $("#fechaFinCalendarInspeccion").val();
+                        $.ajax({
+                            url: "@Url.Action("SaveActividad")",
+                            data: "XID_ACTIVIDAD_DS=@Model.XID_ACTIVIDAD_DS&ID_ESTADO_ACTIVIDAD_DS=3&MOTIVO=" + MOTIVO + "&XFECHA_INICIO=" + XFECHA_INICIO + "&XFECHA_FIN=" + XFECHA_FIN,
+                            beforeSend: function () {
+                                bloquoteObject();
+                            },
+                            success: function (data) {
+                                desbloqObject();
+                                if (!data.rpta) {
+                                    errorAddModelo("divErrorCalendarInspeccion", "ulListaErrorCalendarInspeccion", data.errores);
+                                } else {
+                                    $("#Calendar").fullCalendar("refetchEvents");
+                                    popupCalendarInspeccion();
+                                }
+                            }
+                        });
+                        return false;
+                    }
+                }]
+            });
+        });
+
+        $("#v_Aprobar_Reprogramacion").on("click", function () {
+
+            bootbox.confirm("¿Está seguro de aprobrar la reprogramación ?", function (res) {
+                if (res) {
+
+                    $.ajax({
+                        url: "@Url.Action("SaveAprobarActividad")",
+                        data: "XID_ACTIVIDAD_DS=@Model.XID_ACTIVIDAD_DS&ID_ESTADO_ACTIVIDAD_DS=2",
+                        beforeSend: function () {
+                            bloquoteObject();
+                        },
+                        success: function (data) {
+                            desbloqObject();
+                            if (!data.rpta) {
+                                bootbox.alert("No se pudo guardar!!");
+                            } else {
+                                $("#Calendar").fullCalendar("refetchEvents");
+                                popupCalendarInspeccion();
+                            }
+                        }
+                    });
+
+                }
+            });
+
+
+        });
+
+        $("#v_ESTADO_ACTIVIDAD_5").on("click", function () {
+            bootbox.dialog({
+                title: "¿Esta seguro de reprogramar la planificación?",
+                message: '<div class="row">' +
+                    '<div class="col-md-12">' +
+                    '<form>' +
+
+                    '<div class="form-group">' +
+                    '<label class="control-label col-md-2 asterisco">Inspector</label>' +
+                    '<div class="col-md-10">' +
+                    '<input type="text" id="cmbInspector" class="form-control"  />' +
+                    '</div>' +
+                    '</div>' +
+
+                    '<div class="form-group">' +
+                    '<label class="control-label asterisco">Motivo</label>' +
+                    '<textarea class="form-control" rows="3" id="motivoCalendarInspeccion"></textarea>' +
+                    '</div>' +
+
+                    '<div class="form-group clearfix">' +
+                    '<label class="control-label col-md-2 asterisco">Fecha Inicio</label>' +
+                    '<div class="col-md-4">' +
+                    '<input type="text" id="fechaInicioCalendarInspeccion" class="form-control" onkeypress="return false;" />' +
+                    '</div>' +
+                    '<label class="control-label col-md-2 asterisco">Fecha Fin</label>' +
+                    '<div class="col-md-4">' +
+                    '<input type="text" id="fechaFinCalendarInspeccion" class="form-control" onkeypress="return false;" />' +
+                    '</div> </div>' +
+
+                    '<div class="form-group">' +
+                    '<div id="divErrorCalendarInspeccion" class="alert alert-warning alert-dismissible" style="display:none;">' +
+                    '<strong>No se puede grabar</strong>' +
+                    '<ul id="ulListaErrorCalendarInspeccion"></ul>' +
+                    '</div>' +
+
+                    '<script>$(function(){ var url = "@Url.Action("ComboReprogramarAvsec")";$.getJSON(url, function (data) {console.log(data.T_GENM_INSPECTOR);var optionsInsp = [{ID_INSPECTOR: 0,XNOMBRECOMPLETO: "[SELECCIONE]"}];$.each(data.T_GENM_INSPECTOR, function (i, item) {optionsInsp.push({ID_INSPECTOR: item.ID_INSPECTOR,XNOMBRECOMPLETO: item.XNOMBRECOMPLETO});});var select = $("#cmbInspector").data("kendoComboBox");select.setDataSource(optionsInsp);select.value([]);});$("#cmbInspector").css({ "width": "100%" }).kendoComboBox({dataTextField: "XNOMBRECOMPLETO",dataValueField: "ID_INSPECTOR",filter: "contains",change: function (e) {var cmb = this;if(cmb.selectedIndex < 0){cmb.value("");}else{console.log( $("#cmbInspector").data("kendoComboBox").value() );} }}); var aaaa=@Model.DESC_ANO;var start=$("#fechaInicioCalendarInspeccion").css("width","100%").kendoDatePicker({min:new Date(aaaa,new Date().getMonth(),new Date().getDate()),max:new Date(aaaa,11,31),change:function(e){var dt=e.sender;var value=dt.value();console.log(value);if(value===null){value=kendo.parseDate(dt.element.val(),dt.options.parseFormats)}if(value<dt.min()){dt.value(dt.min())}else if(value>dt.max()){dt.value(dt.max())}var d=new Date(start.value());end.value("");end.min(d);end.max(new Date(d.getFullYear(),d.getMonth()+1,0))}}).data("kendoDatePicker");var end=$("#fechaFinCalendarInspeccion").css("width","100%").kendoDatePicker({change:function(e){var dt=e.sender;var value=dt.value();console.log(value);if(value===null){value=kendo.parseDate(dt.element.val(),dt.options.parseFormats)}if(value<dt.min()){dt.value(dt.min())}else if(value>dt.max()){dt.value(dt.max())}}}).data("kendoDatePicker")})<\/script>' +
+
+                    '</form> </div> </div>',
+                buttons: [{
+                    label: "Cancelar",
+                    className: "btn-default"
+                }, {
+                    label: "Aceptar",
+                    className: "btn-primary",
+                    callback: function () {
+                        var MOTIVO = $("#motivoCalendarInspeccion").val();
+                        var XFECHA_INICIO = $("#fechaInicioCalendarInspeccion").val();
+                        var XFECHA_FIN = $("#fechaFinCalendarInspeccion").val();
+                        var cmbInspector = $("#cmbInspector").val();
+                        
+                        $.ajax({
+                            url: "@Url.Action("SaveActividad")",
+                            data: "XID_ACTIVIDAD_DS=@Model.XID_ACTIVIDAD_DS&ID_ESTADO_ACTIVIDAD_DS=3&MOTIVO=" + MOTIVO + "&XFECHA_INICIO=" + XFECHA_INICIO + "&XFECHA_FIN=" + XFECHA_FIN + "&INSPECTOR=" + cmbInspector,
+                        beforeSend: function () {
+                            bloquoteObject();
+                        },
+                        success: function (data) {
+                            desbloqObject();
+                            if (!data.rpta) {
+                                errorAddModelo("divErrorCalendarInspeccion", "ulListaErrorCalendarInspeccion", data.errores);
+                            } else {
+                                $("#Calendar").fullCalendar("refetchEvents");
+                                popupCalendarInspeccion();
+                            }
+                          }
+                        });
+                        return false;
+                    }
+                }]
+            });
+        });
+
+        $("#v_ESTADO_ACTIVIDAD_BASE").on("click", function () {
+            bootbox.dialog({
+                title: "¿Esta seguro de reprogramar la planificación?",
+                message: '<div class="form-horizontal panel-body">' +
+                    '<div class="row col-md-12">' +
+                        '<div class="form-group">' +
+                            '<label class="control-label col-md-4 asterisco">Inspector Responsable</label>' +
+                            '<div class="col-md-8">' +
+                                '<input type="text" id="cmbInspector" class="form-control"  />' +
+                            '</div>' +
+                        '</div>'+  
+                    '</div>' +
+
+                    '<div class="row col-md-12">' +
+                        '<div class="form-group">' +
+                            '<label class="control-label col-md-4">Inspector Colaborador</label>' +
+                            '<div class="col-md-8">' +
+                                '<input type="text" id="cbInspectorColaboradorAirOpe" class="form-control"  />' +
+                            '</div>' +
+                        '</div>' +
+                    '</div>' +
+
+                    '<div class="row col-md-12">' +
+                        '<div class="form-group">' +
+                            '<label class="control-label col-md-4 asterisco">Motivo</label>' +
+                            '<div class="col-md-8">' +
+                                '<textarea class="form-control" rows="3" id="motivoCalendarInspeccion"></textarea>' +
+                            '</div>' +
+                        '</div>' +
+                    '</div>' +
+
+                    '<div class="row col-md-12">' +
+                        '<div class="form-group">' +
+                            '<label class="control-label col-md-4 asterisco">Fecha Inicio</label>' +
+                            '<div class="col-md-8">' +
+                                '<input type="text" id="fechaInicioCalendarInspeccion" class="form-control" onkeypress="return false;" />' +
+                            '</div>' +
+                        '</div>' +
+                    '</div>' +
+
+                    '<div class="row col-md-12">' +
+                        '<div class="form-group">' +
+                            '<label class="control-label col-md-4 asterisco">Fecha Fin</label>' +
+                            '<div class="col-md-8">' +
+                                '<input type="text" id="fechaFinCalendarInspeccion" class="form-control" onkeypress="return false;" />' +
+                            '</div>' +
+                        '</div>' +
+                    '</div>' +
+
+                    '<div class="row col-md-12">' +
+                        '<div id="divErrorCalendarInspeccion" class="alert alert-warning alert-dismissible" style="display:none;">' +
+                        '<strong>No se puede grabar</strong>' +
+                        '<ul id="ulListaErrorCalendarInspeccion"></ul>' +
+                    '</div>' +
+
+                    '<script>$(function(){ var url = "@Url.Action("ComboReprogramarAvsec")";$.getJSON(url, function (data) {console.log(data.T_GENM_INSPECTOR);var optionsInsp = [{ID_INSPECTOR: 0,XNOMBRECOMPLETO: "[SELECCIONE]"}];$.each(data.T_GENM_INSPECTOR, function (i, item) {optionsInsp.push({ID_INSPECTOR: item.ID_INSPECTOR,XNOMBRECOMPLETO: item.XNOMBRECOMPLETO});});var select = $("#cmbInspector").data("kendoComboBox");select.setDataSource(optionsInsp);select.value([]);var inspectores = [];$.each(data.T_GENM_INSPECTOR, function (i, item){inspectores.push({ID_INSPECTOR: item.ID_INSPECTOR,XNOMBRECOMPLETO: item.XNOMBRECOMPLETO});});var multiselect = $("#cbInspectorColaboradorAirOpe").data("kendoMultiSelect");multiselect.setDataSource(inspectores);multiselect.value([]);});$("#cmbInspector").css({ "width": "100%" }).kendoComboBox({dataTextField: "XNOMBRECOMPLETO",dataValueField: "ID_INSPECTOR",filter: "contains",change: function (e) {var cmb = this;if(cmb.selectedIndex < 0){cmb.value("");}else{console.log( $("#cmbInspector").data("kendoComboBox").value() );} }}); $("#cbInspectorColaboradorAirOpe").css({ "width": "100%" }).kendoMultiSelect({dataTextField: "XNOMBRECOMPLETO",dataValueField: "ID_INSPECTOR",filter: "contains",change: function(e) {var cmb = this;if (cmb.selectedIndex < 0) {cmb.value("");} else {console.log($("#cbInspectorColaboradorAirOpe").data("kendoMultiSelect").value());}}}); var aaaa=@Model.DESC_ANO;var start=$("#fechaInicioCalendarInspeccion").css("width","100%").kendoDatePicker({min:new Date(aaaa,new Date().getMonth(),new Date().getDate()),max:new Date(aaaa,11,31),change:function(e){var dt=e.sender;var value=dt.value();console.log(value);if(value===null){value=kendo.parseDate(dt.element.val(),dt.options.parseFormats)}if(value<dt.min()){dt.value(dt.min())}else if(value>dt.max()){dt.value(dt.max())}var d=new Date(start.value());end.value("");end.min(d);end.max(new Date(d.getFullYear(),d.getMonth()+1,0))}}).data("kendoDatePicker");var end=$("#fechaFinCalendarInspeccion").css("width","100%").kendoDatePicker({change:function(e){var dt=e.sender;var value=dt.value();console.log(value);if(value===null){value=kendo.parseDate(dt.element.val(),dt.options.parseFormats)}if(value<dt.min()){dt.value(dt.min())}else if(value>dt.max()){dt.value(dt.max())}}}).data("kendoDatePicker")})<\/script>' +
+
+                    ' </div> </div>',
+                buttons: [{
+                    label: "Cancelar",
+                    className: "btn-default"
+                }, {
+                    label: "Aceptar",
+                    className: "btn-primary",
+                    callback: function () {
+                        var MOTIVO = $("#motivoCalendarInspeccion").val();
+                        var XFECHA_INICIO = $("#fechaInicioCalendarInspeccion").val();
+                        var XFECHA_FIN = $("#fechaFinCalendarInspeccion").val();
+                        var cmbInspector = $("#cmbInspector").val();
+                        var cmbColaborador = $("#cbInspectorColaboradorAirOpe").data("kendoMultiSelect").value().join();
+                        
+                        $.ajax({
+                            url: "@Url.Action("SaveActividad")",
+                            data: "XID_ACTIVIDAD_DS=@Model.XID_ACTIVIDAD_DS&ID_ESTADO_ACTIVIDAD_DS=3&MOTIVO=" + MOTIVO + "&XFECHA_INICIO=" + XFECHA_INICIO + "&XFECHA_FIN=" + XFECHA_FIN + "&INSPECTOR=" + cmbInspector + "&COLABORADOR=" + cmbColaborador,
+                        beforeSend: function () {
+                            bloquoteObject();
+                        },
+                        success: function (data) {
+                            desbloqObject();
+                            if (!data.rpta) {
+                                errorAddModelo("divErrorCalendarInspeccion", "ulListaErrorCalendarInspeccion", data.errores);
+                            } else {
+                                $("#Calendar").fullCalendar("refetchEvents");
+                                popupCalendarInspeccion();
+                            }
+                        }
+                    });
+            return false;
+        }
+        }]
+    });
+    });
+
+    });
+
+</script>

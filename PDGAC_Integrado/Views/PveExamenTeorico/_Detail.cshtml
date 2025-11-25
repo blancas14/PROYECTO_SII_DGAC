@@ -1,0 +1,195 @@
+﻿@model Entidades.T_GENM_EXAMEN_TEORICO_PVE
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title">
+                <strong>Detalle Examen Teorico</strong>
+            </h4>
+        </div>
+        <div class="modal-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder"><strong>Datos Generales</strong></legend>
+                        <div class="form-horizontal">
+                            <div class="form-group">
+                                <label for="COD_EXAMEN_TEORICO" class="col-md-3 control-label">Código Examen</label>
+                                <div class="col-md-4">
+                                    <p class="form-control-static">@Html.DisplayFor(m => m.COD_EXAMEN_TEORICO)</p>
+                                </div>
+                                @if (Model.ID_ESTADO_EXAMEN_PVE == (Int32)UtilFactoria.EnumEstadoExamenPve.Terminado)
+                                {
+                                    <div class="col-md-3">
+                                        <div class="btn-group">
+                                            <button type="button" class="btn btn-danger btn-outline dropdown-toggle" data-toggle="dropdown">
+                                                <i class="fa fa-file-pdf-o"></i> DESCARGAR
+                                            </button>
+                                            <ul class="dropdown-menu">
+                                                <li><a href="@Url.Action("DownloadExamenTeoricoPve", new { XID_EXAMEN_TEORICO_PVE = Model.XID_EXAMEN_TEORICO_PVE, RESPUESTA = 1 })" target="_blank"><i class="fa fa-download"></i> Respuestas Correctas</a></li>
+                                                <li><a href="@Url.Action("DownloadExamenTeoricoPve", new { XID_EXAMEN_TEORICO_PVE = Model.XID_EXAMEN_TEORICO_PVE, RESPUESTA = 2 })" target="_blank"><i class="fa fa-download"></i> Respuestas Incorrectas</a></li>
+                                                <li><a href="@Url.Action("DownloadExamenTeoricoPve", new { XID_EXAMEN_TEORICO_PVE = Model.XID_EXAMEN_TEORICO_PVE, RESPUESTA = 3 })" target="_blank"><i class="fa fa-download"></i> Sin Respuestas</a></li>
+                                                <li><a href="@Url.Action("DownloadExamenTeoricoPve", new { XID_EXAMEN_TEORICO_PVE = Model.XID_EXAMEN_TEORICO_PVE, RESPUESTA = 4 })" target="_blank"><i class="fa fa-download"></i> Todas las Respuestas</a></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                            <div class="form-group">
+                                <label for="DESC_CATEGORIA" class="col-md-3 control-label">Categoría</label>
+                                <div class="col-md-9">
+                                    <p class="form-control-static">@Html.DisplayFor(m => m.DESC_CATEGORIA)</p>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="COD_CATEGORIA" class="col-md-6 control-label">Código Categoría</label>
+                                        <div class="col-md-6">
+                                            <p class="form-control-static">@Html.DisplayFor(m => m.COD_CATEGORIA)</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="NRO_EXAMEN_CATEGORIA" class="col-md-6 control-label">Nro. de Veces</label>
+                                        <div class="col-md-6">
+                                            <p class="form-control-static">
+                                                <a class="btn btn-primary btn-outline" data-toggle="collapse" href="#NRO_EXAMEN_CATEGORIA">@Html.DisplayFor(m => m.NRO_EXAMEN_CATEGORIA)</a>
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="FECHA_EVALUACION" class="col-md-3 control-label">Fecha Evaluación</label>
+                                <div class="col-md-4">
+                                    <p class="form-control-static">@Html.DisplayFor(m => m.XFECHA_EVALUACION)</p>
+                                </div>
+                                <div class="col-md-5">
+                                    <p class="form-control-static">
+                                        @Html.DisplayFor(m => m.HORA_INICIAL) - <i class="fa fa-clock-o"></i> - @Html.DisplayFor(m => m.HORA_FINAL)
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="DESC_EVALUADOR" class="col-md-6 control-label">Evaluador</label>
+                                        <div class="col-md-6">
+                                            <p class="form-control-static">@Html.DisplayFor(m => m.DESC_EVALUADOR)</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="NOTA" class="col-md-3 control-label">Nota</label>
+                                <div class="col-md-9">
+                                    <p class="form-control-static">@Html.DisplayFor(m => m.NOTA)</p>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="FLG_ESTADO" class="col-md-6 control-label">Estado Registro</label>
+                                        <div class="col-md-6">
+                                            <p class="form-control-static">@(Model.FLG_ESTADO ? "Activo" : "Inactivo")</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="DESC_ESTADO_EXAMEN" class="col-md-6 control-label">Estado Examen</label>
+                                        <div class="col-md-6">
+                                            <p class="form-control-static">@Html.DisplayFor(m => m.DESC_ESTADO_EXAMEN)</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+                <div class="col-md-6">
+                    <fieldset class="dhhBorder">
+                        <legend class="dhhBorder"><strong>Datos de Administrado</strong></legend>
+                        <div class="form-horizontal">
+                            <div class="form-group">
+                                <label for="APE_NOMBRES" class="col-md-3 control-label">Nombre Completo</label>
+                                <div class="col-md-9">
+                                    <p class="form-control-static">@Html.DisplayFor(m => m.APE_NOMBRES)</p>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="NUMERO_DOCUMENTO" class="col-md-3 control-label">Numero de Documento</label>
+                                <div class="col-md-3">
+                                    <p class="form-control-static">@Html.DisplayFor(m => m.NUMERO_DOCUMENTO)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+                    @if ((ViewBag.SelMonitoreoExamTeorico as IEnumerable<Entidades.T_GEND_MONITOREO_EXAM_TEORICO>).Any())
+                    {
+                        <br />
+                        <h5><strong>Ultimas modificaciones</strong></h5>
+                        <ul class="timeline">
+                            @foreach (var o_Gend_Monitoreo_Exam_Teorico in (IEnumerable<Entidades.T_GEND_MONITOREO_EXAM_TEORICO>)ViewBag.SelMonitoreoExamTeorico)
+                            {
+                                <li>
+                                    <a href="javascript:void(0)">Examen teorico - @o_Gend_Monitoreo_Exam_Teorico.DESC_EVENTO_EXAMEN</a>
+                                    <span class="pull-right"><i class="fa fa-clock-o"></i> @o_Gend_Monitoreo_Exam_Teorico.XFECHA_EVENTO_EXAMEN</span>
+                                    <p>@o_Gend_Monitoreo_Exam_Teorico.DESCRIPCION</p>
+                                    <span><i class="fa fa-user"></i> @o_Gend_Monitoreo_Exam_Teorico.LOGIN</span>
+                                </li>
+                            }
+                        </ul>
+                    }
+                </div>
+            </div>
+
+            <div id="NRO_EXAMEN_CATEGORIA" class="collapse">
+                <div class="panel panel-primary">
+                    <div class="panel-heading">Historial de Examenes</div>
+                    <div class="table-wrap">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>CÓDIGO</th>
+                                    <th>ADMINISTRADO</th>
+                                    <th>CATEGORÍA</th>
+                                    <th>FECHA EVALUACIÓN</th>
+                                    <th>HORA INICIAL</th>
+                                    <th>HORA FINAL</th>
+                                    <th>NOTA</th>
+                                    <th>EVALUADOR</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var o_Genm_Examen_Teorico_Pve in (IEnumerable<Entidades.T_GENM_EXAMEN_TEORICO_PVE>)ViewBag.SelExamenTeoricoPve)
+                                {
+                                    <tr>
+                                        <td data-title="CÓDIGO">@o_Genm_Examen_Teorico_Pve.COD_EXAMEN_TEORICO</td>
+                                        <td data-title="ADMINISTRADO">@o_Genm_Examen_Teorico_Pve.APE_NOMBRES</td>
+                                        <td data-title="CATEGORÍA">@o_Genm_Examen_Teorico_Pve.DESC_CATEGORIA</td>
+                                        <td data-title="FECHA EVALUACIÓN">@o_Genm_Examen_Teorico_Pve.XFECHA_EVALUACION</td>
+                                        <td data-title="HORA INICIAL">@o_Genm_Examen_Teorico_Pve.HORA_INICIAL</td>
+                                        <td data-title="HORA FINAL">@o_Genm_Examen_Teorico_Pve.HORA_FINAL</td>
+                                        <td data-title="NOTA">@o_Genm_Examen_Teorico_Pve.NOTA</td>
+                                        <td data-title="EVALUADOR">@o_Genm_Examen_Teorico_Pve.DESC_EVALUADOR</td>
+                                        <td data-title="">
+                                            <button type="button" data-url="@Url.Action("Detail", new { XID_EXAMEN_TEORICO_PVE=o_Genm_Examen_Teorico_Pve.XID_EXAMEN_TEORICO_PVE })" class="btn btn-default btn-sm modalMTC"><i class="fa fa-eye"></i></button>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
+        </div>
+    </div>
+</div>

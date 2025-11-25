@@ -1,0 +1,147 @@
+﻿@using Entidades
+@model T_GENM_PLAN_VIGI_ANUAL_DS
+
+
+<div role="tabpanel" class="tab-pane" id="listNoProgramadas">
+    <br />
+    <div class="form-horizontal">
+        <div class="row">
+            <div class="col-sm-12">
+                <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                    <a href="#" class="close close-alert">×</a>
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaError"></ul>
+                </div>
+            </div>
+        </div>
+        <input type="hidden" value="0" id="txtvalidalv" name="txtvalidalv" />
+        <div class="row">            
+            <div class="col-sm-6">
+                <div class="form-group">
+                    <label class="col-sm-4 control-label" for="XID_GIRO">Giro</label>
+                    <div class="col-sm-8">
+                        @Html.DropDownListFor(model => model.XID_GIRO, new SelectList(ViewBag.ListGiro, "XGIRO", "DESCRIPCION"), "", new { @class = "form-control" })
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <div class="form-group">
+                    <label class="col-sm-4 control-label" for="XID_PERSONA_JURIDICA">Empresa</label>
+                    <div class="col-sm-8">
+                        @Html.DropDownListFor(model => model.XID_PERSONA_JURIDICA, new SelectList(Enumerable.Empty<SelectListItem>(), "XPERSONAJURIDICA", "RAZON_SOCIAL"), "", new { @class = "form-control" })
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-6">
+                <div class="form-group">
+                    <label class="col-sm-4 control-label" for="ID_TIPO_INSPECCION">Tipo Inspeccion</label>
+                    <div class="col-sm-8">
+                        @Html.DropDownListFor(model => model.ID_TIPO_INSPECCION, new SelectList(Enumerable.Empty<SelectListItem>(), "ID_TIPO_INSPECCION", "DESCRIPCION"), "", new { @class = "form-control" })
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <div class="form-group">
+                    <label class="col-sm-4 control-label" for="ID_MES">Mes</label>
+                    <div class="col-sm-4">
+                        @Html.DropDownListFor(model => model.ID_MES, new SelectList(ViewBag.ListMes, "ID_MES", "DESCRIPCION"), "", new { @class = "form-control" })
+                    </div>
+                    <div class="col-sm-4">
+                        <button class="btn btn-primary" id="btnRegInspNoProg" title="Registrar Inspeccion">
+                            <span class="glyphicon glyphicon-pencil"></span>&nbsp;Regitrar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="panel-group" id="accordion2">
+        @{
+            var count = 0;
+        }
+
+        @foreach (var itemes in Model.T_Genm_Inspeccion_Lista.l_T_MAE_MES_PROGRAMADA.Where(p => p.ID_TIPO_ACTIVIDAD_DS == (int)UtilFactoria.EnumTipoActividad.Id_NoProgramada).ToList())
+        {
+            count = count + 1;
+            <div class="panel panel-default">
+                <div class="panel-heading">
+                    <a data-toggle="collapse" data-parent="#accordion2" href='#@itemes.ID_MES@itemes.ID_TIPO_ACTIVIDAD_DS'>
+                        <span class="glyphicon glyphicon-calendar"></span> <strong>  @itemes.DESCRIPCION </strong>
+                    </a>
+                </div>
+                @if (count == 1)
+                {
+                    @Html.Raw("<div style='height: auto;' id='" + itemes.ID_MES + itemes.ID_TIPO_ACTIVIDAD_DS + "' class='panel-collapse collapse in listapanel'>")
+                }
+                else
+                {
+                    @Html.Raw("<div style='height: auto;' id='" + itemes.ID_MES + itemes.ID_TIPO_ACTIVIDAD_DS + "' class='panel-collapse collapse listapanel'>")
+                }
+
+                <div class="panel-body">
+                    <div class="row">
+                        <div class="col-sm-12 col-md-12">
+                            <div class="table-responsive">
+                                <table class="table table-striped table-bordered table-hover table-condensed" id="tblContenido">
+                                    <thead>
+                                        <tr>
+                                            <th style="text-align:center;display:none;"></th>
+                                            <th style="text-align:center;display:none;"></th>
+                                            <th style="text-align:center;">GIRO</th>
+                                            <th style="text-align:center;">EMPRESA</th>
+                                            <th style="text-align:center;">TIPO INSPECCIÓN</th>
+                                            <th style="text-align:center;">FECHA INICIO</th>
+                                            <th style="text-align:center;">FECHA FIN</th>
+                                            <th style="text-align:center;">Acciones</th>
+                                        </tr>
+
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var item in Model.T_Genm_Inspeccion_Lista.l_T_GEND_ACTIVIDAD_DS.Where(p => p.ID_MES == itemes.ID_MES && p.ID_TIPO_ACTIVIDAD_DS == itemes.ID_TIPO_ACTIVIDAD_DS).ToList())
+                                        {
+                                            <tr>
+                                                <td style="display:none;">@item.ID_ACTIVIDAD_DS</td>
+                                                <td style="display:none;">@item.XID_ACTIVIDAD_DS</td>
+                                                <td>@item.DESC_GIRO</td>
+                                                <td>@item.RAZON_SOCIAL LUGAR : @(item.ID_HELIPUERTO == 0 ? item.DESC_AERODROMO : item.DESC_HELIPUERTO)</td>
+                                                <td style="text-align:center;">@item.DESC_TIPO_INSPECCION</td>
+                                                <td style="text-align:center;">@item.XFECHA_INICIO</td>
+                                                <td style="text-align:center;">@item.XFECHA_FIN</td>
+                                                <td><a class='btn btn-primary btn-sm btnRegInspeccion' data-toggle='tooltip' onclick="verInspeccionNoProg('@item.XID_ACTIVIDAD_DS','@item.ID_MES','@item.DESC_ANO','@item.URL_VALIDACION')" data-placement='bottom' title='Ver Inspección'><span class='glyphicon glyphicon-eye-open'></span> Ver Inspeccion</a></td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                @Html.Raw("</div>")
+
+            </div>
+
+        }
+    </div>
+    
+</div>
+
+<script>
+    function verInspeccionNoProg(id, mes, anio, urlx) {
+              
+
+            if (urlx == "1") {
+                url = "/InspeccionListaDSA/IndexNav?Index=" + id;
+                //bloquoteObject();
+                window.location = url;
+            } else {
+                url = "/Inspeccion/Inspeccion";
+                modalAjaxRequestGet(url, "", "", "IDINSPECCION=" + " " + "&ID_ACTIVIDAD=" + id);
+            }
+
+    }
+
+</script>

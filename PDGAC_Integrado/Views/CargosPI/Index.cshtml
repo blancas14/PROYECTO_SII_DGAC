@@ -1,0 +1,210 @@
+﻿@using PDGAC_Integrado.Helper
+@using Entidades;
+@model T_MAE_CARGO_PI
+
+@{
+    ViewBag.Title = "Index";
+}
+
+<br />
+<div class="row">
+    <div class="contornoPA">
+        <div class="panel panel-primary">
+            <div class="panel-heading">
+                <h3 class="panel-title">
+                    <i class="fa fa-tasks fa"></i>
+                    Gestión de Cargos de PI
+                </h3>
+            </div>
+            <div class="panel-body">
+                @using (Html.BeginForm("searchCargoPI"))
+                {
+                    <div class="form-horizontal">
+                        <fieldset class="dhhBorder">
+                            <legend class="dhhBorder">Criterios de Búsqueda</legend>
+
+                            <div class="row col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.DESCRIPCION, new { @class = "control-label col-md-4" })
+                                    <div class="col-md-8">
+                                        @Html.TextBoxFor(model => model.DESCRIPCION, new { id = "txtDESCRIPCION", @class = "form-control", placeholder = "Buscar Cargo" })
+                                        @Html.ValidationMessageFor(model => model.DESCRIPCION)
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <div class="col-md-offset-4 col-md-8">
+                                        <button type="submit" class="btn btn-default"><span class="glyphicon glyphicon-search" aria-hidden="true"></span> Buscar</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                }
+
+                <div class="row">
+                    <div class="col-md-12">
+                        <button type="button" id="addCargoPI" class="btn btn-primary"
+                                data-url="@Url.Action("CargoPI", "CargosPI", new { })">
+                            Registrar Cargo
+                        </button>
+
+                        <button type="button" id="editCargoPI" class="btn btn-primary"
+                                data-url="@Url.Action("CargoPI", "CargosPI", new { })">
+                            Modificar Cargo
+                        </button>
+                        <p></p>
+                        <div id="gridCargoPI">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(function (e) {
+        cargarGridCargo();
+
+        $("#searchCargoPI").submit(function (e) {
+            e.preventDefault();
+            cargarGridCargo();
+        });
+
+        $("#addCargoPI").click(function () {
+
+            var url = $(this).attr('data-url');
+            var divModal = $(this).attr('data-div');
+            var divContenedor = $(this).attr('data-contenedor');
+
+            var seccionModal = ".seccionModal";
+            var seccionContenedor = ".contenedor";
+
+            if (divModal) {
+                seccionModal = "#" + divModal;
+            }
+
+            if (divContenedor) {
+                seccionContenedor = "#" + divContenedor;
+            }
+
+            $.ajax({
+                url: url,
+                beforeSend: function () {
+                    bloquoteObject();
+                },
+                success: function (data) {
+                    desbloqObject();
+                    $(seccionModal).html(data);
+                    $(seccionContenedor).modal('show');
+                }
+            });
+        });
+
+        $("#editCargoPI").click(function () {
+
+
+            var dataCargoPI = $("#gridCargoPI").data("kendoGrid");
+            var itemCargoPI = dataCargoPI.dataItem(dataCargoPI.select());
+            if (itemCargoPI != undefined) {
+
+                var url = $(this).attr('data-url') + '?ID_CARGO_PI=' + itemCargoPI.ID_CARGO_PI;
+                var divModal = $(this).attr('data-div');
+                var divContenedor = $(this).attr('data-contenedor');
+
+                var seccionModal = ".seccionModal";
+                var seccionContenedor = ".contenedor";
+
+                if (divModal) {
+                    seccionModal = "#" + divModal;
+                }
+
+                if (divContenedor) {
+                    seccionContenedor = "#" + divContenedor;
+                }
+
+                $.ajax({
+                    url: url,
+                    beforeSend: function () {
+                        bloquoteObject();
+                    },
+                    success: function (data) {
+                        desbloqObject();
+                        $(seccionModal).html(data);
+                        $(seccionContenedor).modal('show');
+                    }
+                });
+
+            }
+            else {
+                bootbox.alert("Seleccione un registro de la tabla");
+            }
+        });
+    });
+
+    function cargarGridCargo() {
+
+        $("#gridCargoPI").html('');
+
+
+        var dataSource = new kendo.data.DataSource({
+            transport: {
+                read: {
+                    type: "POST",
+                    url: "@Url.Action("ListarCargos")",
+                    contentType: "application/json",
+                    dataType: 'json'
+                },
+                parameterMap: function (options, operation) {
+                    return JSON.stringify({
+                        DESCRIPCION: $('#txtDESCRIPCION').val(),
+                        page: options.page,
+                        pageSize: options.pageSize
+                    });
+                }
+            },
+            schema: {
+                data: "data",
+                total: "total",
+                type: 'json',
+                model: {
+                    fields: {
+                        ID_CARGO_PI: { type: "string" },
+                        DESCRIPCION: { type: "string" },
+                        FLG_ESTADO: { type: "boolean" }
+
+                    }
+                }
+            },
+            pageSize: 10,
+            serverPaging: true,
+            serverFiltering: true,
+            serverSorting: true
+        });
+
+        var grid = $("#gridCargoPI").kendoGrid({
+            dataSource: dataSource,
+            scrollable: true,
+            pageable: true,
+            selectable: "multiple",
+            columns: [
+                {
+                    field: "I_CARGO_PI",
+                    title: "I_CARGO_PI",
+                    hidden: true
+                }, {
+                    field: "DESCRIPCION",
+                    title: "DESCRIPCIÓN",
+                    flex: 1
+                }, {
+                    field: "FLG_ESTADO",
+                    title: "ACTIVO",
+                    template: "# if (FLG_ESTADO == true) {# <input type='checkbox' checked='checked' disabled='disabled'/> # } else {# <input type='checkbox' disabled='disabled'/> #} #",
+                    width: 150
+                }]
+        }).data("kendoGrid");
+
+    }
+</script>

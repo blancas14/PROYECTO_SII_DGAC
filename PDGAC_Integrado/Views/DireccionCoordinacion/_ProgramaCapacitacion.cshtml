@@ -1,0 +1,134 @@
+﻿@using Entidades;
+@using Entidades.Helpers;
+@model Entidades.T_GENM_PROGRAMA_ESPECIALIDAD
+
+<script src="~/Content/Scripts/Base/DireccionCoordinacion/js_ProgramaCapacitacion.js"></script>
+
+@Html.HiddenFor(model => model.XID_MPROGRAMA_ESPECIALIDAD, new { id = "XID_MPROGRAMA_ESPECIALIDAD" })
+@Html.HiddenFor(model => model.o_GEND_DIRECCION_COORDINACION.XID_DIRECCION_COORDINACION, new { id = "XID_DIRECCION_COORDINACION" })
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+
+        
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="Prueba13">
+                <strong>
+                    <text>Programa de especialización</text>
+                </strong>
+            </h4>
+        </div>
+
+        <div class="modal-body">
+            <div class="form-horizontal">
+                <div class="row">
+                    <div class="col-md-5">
+                        <fieldset class="dhhBorder">
+                            <legend class="dhhBorder"><strong>Datos Generales</strong></legend>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <label class="control-label">Dirección:</label>
+                                    <p class="form-control-static"> @Html.DisplayFor(model => model.o_GEND_DIRECCION_COORDINACION.DES_DIRECCION, new { }) </p>
+                                </div>
+                                <div class="col-md-12">
+                                    <label class="control-label">Coordinación:</label>
+                                    <p class="form-control-static"> @Html.DisplayFor(model => model.o_GEND_DIRECCION_COORDINACION.DES_COORDINACION, new { }) </p>
+                                </div>
+                            </div>
+
+                        </fieldset>
+                    </div>
+                    <div class="col-md-7">
+                        <fieldset class="dhhBorder">
+                            <legend class="dhhBorder"><strong>Datos del programa</strong></legend>
+                            <div class="row form-horizontal">
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <label class="control-label col-md-3 asterisco">Descripción:</label>
+                                        <div class="col-md-9">
+                                            @Html.TextBoxFor(model => model.DESCRIPCION, new { @class = "form-control", @autocomplete = "off" ,@placeholder="DESCRIPCIÓN DEL PROGRAMA"})
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <label class="control-label col-md-3 asterisco">Código:</label>
+                                        <div class="col-md-7">
+                                            @Html.TextBoxFor(model => model.CODIGO_PROGRAMA, new { @class = "form-control", @autocomplete = "off", @placeholder = "CODIGO: EJEM:F-DG-CPO-028" })
+                                        </div>
+                                    </div>
+                                </div> 
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <label class="control-label col-md-3">Observación:</label>
+                                        <div class="col-md-9">
+                                            @Html.TextAreaFor(model => model.OBSERVACION, new { @class = "form-control", @autocomplete = "off", @rows = "4", @maxlength = "250" , @placeholder="OBSERVACIÓN"})
+                                        </div>
+                                    </div>
+                                </div> 
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <label class="control-label col-md-3 asterisco">Fecha de Inicio:</label>
+                                        <div class="col-md-9">
+                                            @Html.TextBoxFor(model => model.FECHA_INICIO, new { @class = "form-control" })
+                                        </div>
+                                    </div>
+                                </div> 
+
+                                @if(DataUtil.NullString(Model.XID_MPROGRAMA_ESPECIALIDAD).Length!=0)
+                                {
+                                    <div class="col-md-12">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.FLG_ESTADO, new { @class = "col-md-3 col-xs-3 control-label" })
+                                            <div class="col-md-9 col-xs-9">
+                                                @Html.CheckBoxFor(model => model.FLG_ESTADO)
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+
+                            </div>
+
+                        </fieldset>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12 col-md-12">
+                    <div id="divErrorPrograma" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaErrorPrograma"></ul>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+        <div class="modal-footer">
+            <div class="row">
+                <div class="col-md-12">
+                    @if (DataUtil.NullString(Model.XID_MPROGRAMA_ESPECIALIDAD).Length == 0)
+                    {
+                        <button type="button" class="btn btn-primary btn-sm" id="btnRegistrar" title="NUEVO PROGRAMA">
+                            <span class="fa fa-check"></span>&nbsp; Guardar
+                        </button>
+                    }
+                    else
+                    {
+                        <button type="button" class="btn btn-primary btn-sm" id="btnUpdate" title="ACTUALIZAR PROGRAMA">
+                            <span class="fa fa-edit"></span>&nbsp; Actualizar
+                        </button>
+                        @*
+                        <button type="button" class="btn btn-success btn-sm" id="btnRegistrar" title="NUEVO PROGRAMA">
+                            <span class="fa fa-plus"></span>&nbsp; Nuevo Programa
+                        </button>
+                        *@
+                    }
+                    <button type="button" class="btn btn-default btn-sm" data-dismiss="modal">
+                        <span class="fa fa-close"></span>&nbsp;Cancelar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

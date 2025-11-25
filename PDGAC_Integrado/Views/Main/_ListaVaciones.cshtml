@@ -1,0 +1,56 @@
+﻿
+<div class="col-md-6 col-sm-12">
+    <div class="panel-border" style="padding-bottom:0px;">
+        <div class="row panel panel-simple">
+            <div class="panel-heading" style="padding:15px 15px;">
+                <i class="fa fa-calendar fa-3x"></i>
+                <span style="font-size:16px;">
+                    MIS VACACIONES
+                </span>
+                <div class="ibox-tools">
+                    <a data-toggle="collapse" href="#collapseVacaciones" role="button" aria-expanded="false" aria-controls="collapseVacaciones">
+                        <i class="fa fa-chevron-down"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="panel-body collapse" id="collapseVacaciones">
+                <div class="div_vacaciones">
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+    <br>
+</div>
+
+<script>
+
+    $(document).ready(function () {
+        cargarVacaciones();
+    });
+
+    function cargarVacaciones()
+    {
+        $.ajax({
+            datatype: 'json',
+            contentType: "application/json",
+            url: '/Main/ListarVacacionesHTML',
+            type: 'POST',
+            data: JSON.stringify({ }),
+            beforeSend: function () {
+                $(".div_vacaciones").html('<i class="fa fa-spinner fa-spin fa-fw"></i><span>&nbsp;Cargando...');
+                bloquoteObject();
+            },
+            success: function (data) {
+                $(".div_vacaciones").html(data.String_Vacaciones);
+                desbloqObject();
+            }
+        }).fail(function (jqxhr, textStatus, error) {
+            var err = textStatus + ', ' + error;
+            $(".div_vacaciones").html("Request Failed: " + err);
+            desbloqObject();
+        });
+    }
+
+
+</script>

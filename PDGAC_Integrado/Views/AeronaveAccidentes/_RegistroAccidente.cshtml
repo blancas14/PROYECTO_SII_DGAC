@@ -1,0 +1,394 @@
+﻿@using Entidades;
+@model Entidades.T_GEND_ACCIDENTES_AEREO_PA
+
+<script src="~/Content/Scripts/Base/AeronaveAccidentes/js_RegistroAccidentes.js"></script>
+
+@Html.HiddenFor(model => model.XID_ACCIDENTE_AEREO_PA, new { id = "XID_ACCIDENTE_AEREO_PA" })
+@Html.HiddenFor(model => model.XID_AERONAVE_PA, new { id = "XID_AERONAVE_PA" })
+@Html.HiddenFor(model => model.CONTREGISTRO, new { id = "CONTREGISTRO" })
+@Html.HiddenFor(model => model.CORRE, new { id = "CORRE" })
+@Html.HiddenFor(model => model.CANT_TRIP, new { id = "XCANT_TRIP" })
+@Html.HiddenFor(model => model.CANT_PASJ, new { id = "XCANT_PASJ" })
+@Html.HiddenFor(model => model.ID_USUARIO_REG)
+@Html.HiddenFor(model => model.ID_USUARIO_ACT)
+@Html.HiddenFor(model => model.FEC_ACT)
+@Html.HiddenFor(model => model.FEC_REG)
+
+
+<style>
+    hr {
+        height: 10px;
+        border: 0;
+        box-shadow: 0 10px 10px -10px #8c8c8c inset;
+    }
+</style>
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="Prueba13">
+                <strong>
+                    @if (Model.XID_ACCIDENTE_AEREO_PA.Trim().Equals(string.Empty))
+                    { <text>Registro de Nuevo Accidente</text> }
+                    else
+                    { <text>Editar Registro de Accidente</text> }
+                </strong>
+            </h4>
+        </div>
+
+        <div class="modal-body">
+
+            @if (Model.XID_ACCIDENTE_AEREO_PA.Length > 0)
+            {
+                <div class="panel-footer">
+                    <table style="width:100%">
+                        <tr>
+                            <td style="text-align:center;">
+                                <strong> .::&nbsp;@ViewBag.InformacionEmpresa &nbsp;::.</strong>
+                            </td>
+                        </tr>
+                    </table>
+
+                </div>
+            }
+
+            <div>
+                <ul class="nav nav-tabs" id="tabReporte">
+                    <li class="active"><a data-target="#rpt1" data-toggle="tab">Informe</a></li>
+                    <li><a data-target="#rpt2" data-toggle="tab">Accidente</a></li>
+                    <li><a data-target="#rpt3" data-toggle="tab">Daños</a></li>
+                </ul>
+            </div>
+
+            <div class="tab-content">
+                <div class="tab-pane active" id="rpt1">
+                    <br>
+                    @using (Html.BeginForm("formRpt2"))
+                    {
+                        <fieldset class="dhhBorder">
+                        <legend class="dhhBorder"><strong>Informes Relacionados:</strong></legend>
+                        <div class="form-horizontal">
+                            <div class="row col-md-12">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3"> Informe Preliminar :</label>
+                                    <div class="col-md-3">
+                                        @Html.TextBoxFor(model => model.FEC_INFORME, new { @class = "form-control", @id = "FEC_INFORME" })
+                                    </div>
+                                    <div class="col-md-6">
+                                        @Html.TextBoxFor(model => model.DESC_INFORME, new { @class = "form-control", @id = "DESC_INFORME" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row col-md-12">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3"> Informe Final :</label>
+                                    <div class="col-md-3">
+                                        @Html.TextBoxFor(model => model.FEC_FINAL, new { @class = "form-control", @id = "FEC_FINAL" })
+                                    </div>
+                                    <div class="col-md-6">
+                                        @Html.TextBoxFor(model => model.DESC_INFINAL, new { @class = "form-control", @id = "DESC_INFINAL" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </fieldset>
+                    }
+                </div>
+                <div class="tab-pane" id="rpt2">
+                    <br>
+                    @using (Html.BeginForm("formRpt3"))
+                    {
+                        <fieldset class="dhhBorder">
+                        <legend class="dhhBorder"><strong>Datos del Accidente:</strong></legend>
+                        <div class="form-horizontal">
+                            <div class="form-horizontal">
+                                <div class="row col-md-12">
+                                    <div class="form-group">
+                                        <label class="control-label col-md-3"> Tipo de Accidente :</label>
+                                        <div class="col-md-6">
+                                            @Html.DropDownListFor(model => model.XID_TIPO_ACCIDENTE,new SelectList((List<T_MAE_TIPO_ACCIDENTE>)ViewBag.ListaTipoAccidente, "XID_TIPO_ACCIDENTE", "DESC_ACCIDENTE"), "", new { @id = "XID_TIPO_ACCIDENTE", @placeholder = "[ACCIDENTE]" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row col-md-12">
+                                    <div class="form-group">
+                                        <label class="control-label col-md-3"> Fecha :</label>
+                                        <div class="col-md-4">
+                                            @Html.TextBoxFor(model => model.FEC_ACCIDENTE, new { @class = "form-control", @id = "FEC_ACCIDENTE" })
+                                        </div>
+                                        <div class="col-md-2">
+                                            <div class="input-group clockpicker">
+                                                @Html.TextBoxFor(model => model.HORA_ACCIDENTE, new { @class = "form-control", @id = "HORA_ACCIDENTE" })
+                                                <span class="input-group-addon">
+                                                    <span class="glyphicon glyphicon-time"></span>
+                                                </span>
+                                            </div>
+                                        </div>
+                                        </div>
+                                </div>
+                                <div class="row col-md-12">
+                                    <div class="form-group">
+                                        <label class="control-label col-md-3"> Pais:</label>
+                                        <div class="col-md-4">
+                                            @Html.DropDownListFor(model => model.XPAIS
+                                                             , new SelectList((List<T_GENM_PAIS>)ViewBag.ListaPais, "XPAIS", "DESCRIPCION"), "", new { @id="XPAIS" ,@placeholder="[PAIS]"})
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row col-md-12" id="div_ubigeo">
+                                    <div class="form-group">
+                                        <label for="ejemplo_password_3" class="col-lg-3 col-md-3 control-label">Lugar:</label>
+                                        <div class="col-lg-3 col-md-3">
+                                            @Html.DropDownListFor(model => model.XDEPARTAMENTO
+                                                , new SelectList((List<T_GENM_DEPARTAMENTO>)ViewBag.ListaDepartamento, "XDEPARTAMENTO", "DESCRIPCION"), "", new { @id = "XDEPARTAMENTO" , @placeholder="[DEPARTAMENTO]" })
+                                        </div>
+                                        <div class="col-lg-3 col-md-3">
+                                            @Html.DropDownListFor(model => model.XPROVINCIA, new SelectList(ViewBag.ListaProvincia, "XPROVINCIA", "DESCRIPCION"), "", new { @class = "form-control", @id = "XPROVINCIA" ,@placeholder="[PROVINCIA]" })
+
+                                        </div>
+                                        <div class="col-lg-3 col-md-3">
+                                            @Html.DropDownListFor(model => model.XDISTRITO, new SelectList(ViewBag.ListaDistrito, "XDISTRITO", "DESCRIPCION"), "", new { @class = "form-control", @id = "XDISTRITO", @placeholder = "[DISTRITO]" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row col-md-12">
+                                    <div class="form-group">
+                                        <label class="control-label col-md-3"> Lugar Tramo :</label>
+                                        <div class="col-md-6">
+                                           @Html.DropDownListFor(model => model.XLUGARTRAMO
+                                                , new SelectList((List<T_MAE_LUGAR_TRAMO>)ViewBag.ListaLugarTramo, "XLUGARTRAMO", "DESCRIPCION"), "", new { @id = "XLUGARTRAMO", @placeholder = "[LUGAR TRAMO]" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row col-md-12">
+                                    <div class="form-group">
+                                        <label class="control-label col-md-3">Nombre Piloto :</label>
+                                        <div class="col-md-6">
+                                            @Html.TextBoxFor(model => model.NOM_PILOTO, new { @class = "form-control", @id = "NOM_PILOTO" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row col-md-12">
+                                    <div class="form-group">
+                                        <label class="control-label col-md-3">Nombre Copiloto :</label>
+                                        <div class="col-md-6">
+                                            @Html.TextBoxFor(model => model.NOM_COPILOTO, new { @class = "form-control", @id = "NOM_COPILOTO" })
+                                        </div>
+                                    </div>
+                                </div>
+
+                                @if (Model.FLG_MIGRADO==1)
+                                {
+                                     <!--INSPECTORES DE MIGRACION-->
+                                    <div class="row col-md-12">
+                                        <div class="form-group">
+                                            <label class="control-label col-md-3">Inspector 1 :</label>
+                                            <div class="col-md-6">
+                                                @Html.DropDownListFor(model => model.XID_INSPECTOR1, new SelectList((List<T_GENM_INSPECTOR_PA>)ViewBag.ListaInspector1, "XID_INSPECTOR_PA", "DESC_INSPECTOR"), "", new { @id = "XID_INSPECTOR_PA_1", @placeholder = "[INSPECTOR 1]" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row col-md-12">
+                                        <div class="form-group">
+                                            <label class="control-label col-md-3">Inspector 2 :</label>
+                                            <div class="col-md-6">
+                                                @Html.DropDownListFor(model => model.XID_INSPECTOR_2, new SelectList((List<T_GENM_INSPECTOR_PA>)ViewBag.ListaInspector2, "XID_INSPECTOR_PA", "DESC_INSPECTOR"), "", new { @id = "XID_INSPECTOR_PA_2", @placeholder = "[INSPECTOR 2]" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <!--INSPECTORES DE NUEVOS REGISTROS-->
+                                    <div class="row col-md-12">
+                                        <div class="form-group">
+                                            <label class="control-label col-md-3">Inspector 1 :</label>
+                                            <div class="col-md-6">
+                                                @Html.DropDownListFor(model => model.XID_INSPECTOR_PA_1, new SelectList((List<T_GENM_INSPECTOR_PA>)ViewBag.ListaInspectorPA1, "XID_INSPECTOR_PA", "DESC_INSPECTOR"), "", new { @id = "XID_INSPECTOR_PAM_1", @placeholder = "[INSPECTOR 1]" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row col-md-12">
+                                        <div class="form-group">
+                                            <label class="control-label col-md-3">Inspector 2 :</label>
+                                            <div class="col-md-6">
+                                                @Html.DropDownListFor(model => model.XID_INSPECTOR_PA_2, new SelectList((List<T_GENM_INSPECTOR_PA>)ViewBag.ListaInspectorPA2, "XID_INSPECTOR_PA", "DESC_INSPECTOR"), "", new { @id = "XID_INSPECTOR_PAM_2", @placeholder = "[INSPECTOR 2]" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+
+                            </div>
+                        </div>
+                    </fieldset>
+                    }
+                </div>
+                <div class="tab-pane" id="rpt3">
+                    <br>
+                    @using (Html.BeginForm("formRpt4"))
+                    {
+                        <fieldset class="dhhBorder">
+                        <legend class="dhhBorder"><strong>Daños Ocacinados:</strong></legend>
+                        <div class="form-horizontal">
+                            <div class="row col-md-12">
+                                    <div class="form-group">
+                                        <label class="control-label col-md-3"> Daños a Terceros:</label>
+                                        <div class="col-md-4">
+                                            @Html.DropDownListFor(model => model.ID_TIPO_DANIO, new SelectList((List<T_MAE_TIPO_DANIO>)ViewBag.ListaTipoDanio, "ID_TIPO_DANIO", "DESC_DANIO"), "", new { @id = "ID_TIPO_DANIO", @placeholder = "[DAÑO]" })
+                                        </div>
+                                    </div>
+                            </div>
+
+                            <div class="row col-md-12">
+                                <div class="row col-md-6">
+                                    <div class="form-horizontal">
+                                        <div class="row col-xs-12">
+                                            <div class="d-inline-block bg-success">
+                                                <div class="form-group">
+                                                    <div class="col-xs-1"></div>
+                                                    <label class="control-label col-xs-1"></label>
+                                                    <div class="col-xs-3">
+                                                        <label class="control-label">TRIP.</label>
+                                                    </div>
+                                                    <div class="col-xs-3">
+                                                        <label class="control-label">PSJ.</label>
+                                                    </div>
+                                                    <div class="col-xs-3">
+                                                        <label class="control-label">TOT.</label>
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                        <div class="row col-xs-12">
+                                            <div class="d-inline-block bg-warning">
+                                                <div class="form-group">
+                                                        <div class="col-xs-1"></div>
+                                                        <label class="control-label col-xs-1">M:</label>
+                                                        <div class="col-xs-3">
+                                                            @Html.TextBoxFor(model => model.MUERTOS_TRIP, new { @class = "form-control", @id = "MUERTOS_TRIP" })
+                                                        </div>
+                                                        <div class="col-xs-3">
+                                                            <label class="control-label col-md-3" id="LblMPasj">0</label>
+                                                        </div>
+                                                        <div class="col-xs-3">
+                                                            @Html.TextBoxFor(model => model.MUERTOS_TOT, new { @class = "form-control", @id = "MUERTOS_TOT" })
+                                                        </div>
+                                                </div>
+                                                
+                                            </div>
+                                       </div>
+                                        <div class="row col-xs-12">
+                                            <div class="d-inline-block bg-warning">
+                                                <div class="form-group">
+                                                    <div class="col-xs-1"></div>
+                                                    <label class="control-label col-xs-1">HG:</label>
+                                                    <div class="col-xs-3">
+                                                        @Html.TextBoxFor(model => model.GRAVES_TRIP, new { @class = "form-control", @id = "GRAVES_TRIP" })
+                                                    </div>
+                                                    <div class="col-xs-3">
+                                                        <label class="control-label col-md-3" id="LblHGPasj">0</label>
+                                                    </div>
+                                                    <div class="col-xs-3">
+                                                        @Html.TextBoxFor(model => model.GRAVES_TOT, new { @class = "form-control", @id = "GRAVES_TOT" })
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                        <div class="row col-xs-12">
+                                            <div class="d-inline-block bg-warning">
+                                                <div class="form-group">
+                                                    <div class="col-xs-1"></div>
+                                                    <label class="control-label col-xs-1">HL:</label>
+                                                    <div class="col-xs-3">
+                                                        @Html.TextBoxFor(model => model.LEVES_TRIP, new { @class = "form-control", @id = "LEVES_TRIP" })
+                                                    </div>
+                                                    <div class="col-xs-3">
+                                                        <label class="control-label col-md-3" id="LblHLPasj">0</label>
+                                                    </div>
+                                                    <div class="col-xs-3">
+                                                        @Html.TextBoxFor(model => model.LEVES_TOT, new { @class = "form-control", @id = "LEVES_TOT" })
+                                                    </div>
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                        <div class="row col-xs-12">
+                                            <hr>
+                                        </div>
+                                        
+                                            <div class="row col-xs-12">
+                                                <div class="d-inline-block">
+                                                    <div class="form-group">
+                                                        <div class="col-xs-1"></div>
+                                                        <label class="control-label col-xs-1">TOT</label>
+                                                        <div class="col-xs-3">
+                                                            @Html.TextBoxFor(model => model.CANT_TRIP, new { @class = "form-control", @id = "CANT_TRIP" })
+                                                        </div>
+                                                        <div class="col-xs-3">
+                                                            @Html.TextBoxFor(model => model.CANT_PASJ, new { @class = "form-control", @id = "CANT_PASJ" })
+                                                        </div>
+                                                        <div class="col-xs-3">
+                                                            <label class="control-label col-md-3" id="LblTOT">0</label>
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                </div>
+                                <div class="row col-md-6">
+                                    
+                                    <div class="row col-md-12">
+                                        <div class="form-group" align="left" style="padding-left:50px;">
+                                            <b>LEYENDA:</b>
+                                        </div>
+                                        <div class="form-group">
+                                            <div class="col-md-12">
+                                                <ul>
+                                                    <li>M = Muertos</li>
+                                                    <li>HG = Heridos Graves</li>
+                                                    <li>HL = Heridos Leves</li>
+                                                    <li>TOT = Cantidad Total</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                        </div>
+                    </fieldset>
+                        
+                    <div class="row col-md-12" align="right">
+                        <div class="form-group">
+
+                            <button type="button" class="btn btn-primary btn-sm" id="btnRegistrarAccidente">Guardar</button>
+                            <button type="button" class="btn btn-default btn-sm" data-dismiss="modal">Cancelar</button>
+
+                        </div>
+                    </div> 
+
+                        <br>
+                    }
+                </div>
+            </div>
+
+            
+
+            </div>
+        
+        <div class="modal-footer" >
+            <div class="col-sm-12 col-md-12" align="left">
+                <div id="divErrorRegistraAccidente" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaRegistraAccidente"></ul>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

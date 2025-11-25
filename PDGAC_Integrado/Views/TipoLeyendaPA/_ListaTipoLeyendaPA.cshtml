@@ -1,0 +1,65 @@
+﻿@using PDGAC_Integrado.Helper
+@model IEnumerable<Entidades.T_MAE_TIPO_LEYENDA_PA>
+
+<script src="~/Scripts/paginacionhandler.js"></script>
+<script src="~/Scripts/jquery.paginate.js"></script>
+
+<div class="row">
+    <div class="col-md-12">
+        <div>
+            <table class="table table-striped table-bordered table-hover table-condensed">
+                <thead class="small">
+                    <tr class="text-center">
+                        <th class="col-md-1 text-center">
+                            @Html.DisplayNameFor(model => model.DESCRIPCION)
+                        </th>
+                        <th class="col-md-1 text-center">
+                            @Html.DisplayNameFor(model => model.FLG_ESTADO)
+                        </th>
+                        <th class="col-md-1 text-center">
+                            Acciones
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.Count() > 0)
+                    {
+                        foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.DESCRIPCION)
+                                </td>
+                                <td class="text-center">
+                                    @Html.DisplayFor(modelItem => item.FLG_ESTADO)
+                                </td>
+
+                                <td class="text-center">
+                                    <a data-url="@Url.Action("TipoLeyendaPA", "TipoLeyendaPA", new { IDTIPOLEYENDAPA = @item.XTIPOLEYENDAPA })" class="btn btn-default btn-xs modalMTC" href="#">
+                                        <span class="glyphicon glyphicon-pencil"></span>
+                                    </a>
+                                    @*
+                                        <button type="button" title="Anular" class="btn btn-default btn-xs"
+                                                onclick="parent.AnularTipoEstadoCivil(@item.XTIPOESTADOCIVIL)">
+                                            <span class="glyphicon glyphicon-trash"></span>
+                                        </button>
+                                    *@
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td class="text-left" colspan="4">No hay registros</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+            @if (Model != null && Model.Count() > 0)
+            {
+                @Html.MTCPaginador(Model.ElementAt(0).CantRegxPag, Model.ElementAt(0).TotalVirtual, Model.ElementAt(0).Pagina, "otragrilla")
+            }
+        </div>
+    </div>
+</div>

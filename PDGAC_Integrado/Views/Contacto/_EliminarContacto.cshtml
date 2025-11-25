@@ -1,0 +1,68 @@
+﻿@using UtilFactoria
+@using Entidades;
+@model Entidades.T_GENM_CONTACTO
+
+@Html.HiddenFor(model => model.XCONTACTO, new { id = "XCONTACTO" })
+@Html.HiddenFor(model => model.XPERSONA_JURIDICA, new { id = "XPERSONA_JURIDICA" })
+@Html.HiddenFor(model => model.XTIPO_USUARIO, new { id = "XTIPO_USUARIO" })
+
+<div class="modal-dialog modal-xs">
+    <div class="modal-content" id="modalEliminarContacto">
+        <div class="modal-header" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h5 class="modal-title" id="myModalLabel">¿Desea Eliminar al Contacto?</h5>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-default " data-dismiss="modal">Cancelar</button>
+            <button type="button" class="btn btn-primary" id="btnEliminaContacto">Aceptar</button>            
+        </div>
+
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+      $("#btnEliminaContacto").click(function () {
+                        var oContacto = {
+                            XCONTACTO: $("#XCONTACTO").val(),
+                            XPERSONA_JURIDICA: $("#XPERSONA_JURIDICA").val(),
+                            XTIPO_USUARIO: $("#XTIPO_USUARIO").val()
+
+                        };
+
+                        $.ajax({
+                            datatype: 'json',
+                            contentType: "application/json",
+                            url: '/Contacto/EliminaContacto',
+                            type: 'POST',
+                            data: JSON.stringify({ oContacto: oContacto }),
+                            beforeSend: function () {
+                                bloquoteObject();
+                            },
+                            success: function (data) {
+                                console.log(data);
+                                if (!data.rpta) {
+                                   // errorAddModelo("divErrorCertificacion", "ulListaErrorCertificacion", data.errores);
+                                    desbloqObject();
+                                } else {
+
+                                    //$("contenedorModalEliminarContacto").trigger({ type: "click" });
+                                    //$('#contenedorModalEliminarContacto').modal('hide');
+                                    var res = bootbox.alert("El Contacto se elimino coreectamente!");
+                                    //$("#frmContacto").submit();
+                                    //$('#contenedorModalEliminarContacto').modal('hide');
+                                    if(res){
+                                        window.location = data.url;
+                                    }
+                                }
+                                desbloqObject();
+                            }
+                        }).fail(function (jqxhr, textStatus, error) {
+                            var err = textStatus + ', ' + error;
+                            console.log("Request Failed: " + err);
+                            desbloqObject();
+                        });
+           
+            });
+    });
+</script>

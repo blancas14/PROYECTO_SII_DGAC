@@ -1,0 +1,302 @@
+﻿@using Entidades
+@model IEnumerable<T_GENM_RES_EVAL_EXAMEN>
+
+<div class="modal-dialog modal-dialog-reporte">
+    <div class="modal-content modal-content-reporte">
+        <div class="modal-header modal-header-primary">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title modal-title-reporte">Evaluaciones del Postulante</h4>
+        </div>
+        <div class="modal-body modal-body-reporte">
+            <fieldset class="dhhBorder">
+                <legend class="dhhBorder">Acciones</legend>
+
+                <button type="button" class="btn btn-primary" id="MODAL_EXAMEN" disabled><i class="fa fa-search"></i> Ver Examenes</button>
+            </fieldset>
+            <table id="grid">
+                <thead>
+                    <tr>
+                        <th data-field="NUM_HISTORIA_CLINICA">Nº Historia Clinica</th>
+                        <th data-field="XFEC_EVALUACION">Fec. Evaluación</th>
+                        <th data-field="XFEC_VENCIMIENTO">Fec. Vencimiento</th>
+                        <th data-field="DESC_RESULTADO_EVALUACION">Resultado de Evaluación</th>
+                        <th data-field="EVAL_NRO_FICHA" data-hidden="true"></th>
+                        <th data-field="ID_LOCAL_MEDICO" data-hidden="true"></th>
+                        <th data-field="FLG_EVALUACION" data-hidden="true"></th>
+                        <th data-field="PAC_TALLA" data-hidden="true"></th>
+                        <th data-field="PAC_PESO" data-hidden="true"></th>
+                        <th data-field="OBS_SANIDAD" data-hidden="true"></th>
+                        <th data-field="OBS_ALERGIA" data-hidden="true"></th>
+                        <th data-field="OBS_EVALUACION" data-hidden="true"></th>
+                        <th data-field="DESC_TIPO_LICENCIA" data-hidden="true"></th>
+                        <th data-field="DESC_RESTRICCION_MEDICA" data-hidden="true"></th>
+                        <th data-field="DESC_MEDICO_EVALUADOR" data-hidden="true"></th>
+                        <th data-field="MASA_CORPORAL" data-hidden="true"></th>
+                        <th data-field="DESC_TIPO_CENTRO_MEDICO" data-hidden="true"></th>
+                        <th data-field="DESC_TIPO_CLASE" data-hidden="true"></th>
+                        <th data-field="DESC_TIPO_MOTIVO_EVA_LIC" data-hidden="true"></th>
+                        <th data-field="XFECHA_CARGA">Fec. Carga</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.NUM_HISTORIA_CLINICA</td>
+                            <td>@item.XFEC_EVALUACION</td>
+                            <td>@item.XFEC_VENCIMIENTO</td>
+                            <td>@item.DESC_RESULTADO_EVALUACION</td>
+                            <td>@item.EVAL_NRO_FICHA</td>
+                            <td>@item.ID_LOCAL_MEDICO</td>
+                            <td>@item.FLG_EVALUACION</td>
+                            <td>@item.PAC_TALLA</td>
+                            <td>@item.PAC_PESO</td>
+                            <td>@item.OBS_SANIDAD</td>
+                            <td>@item.OBS_ALERGIA</td>
+                            <td>@item.OBS_EVALUACION</td>
+                            <td>@item.DESC_TIPO_LICENCIA</td>
+                            <td>@item.DESC_RESTRICCION_MEDICA</td>
+                            <td>@item.DESC_MEDICO_EVALUADOR</td>
+                            <td>@item.MASA_CORPORAL.ToString("0.00")</td>
+                            <td>@item.DESC_TIPO_CENTRO_MEDICO</td>
+                            <td>@item.DESC_TIPO_CLASE</td>
+                            <td>@item.DESC_TIPO_MOTIVO_EVA_LIC</td>
+                            <td>@item.XFECHA_CARGA</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="modal-footer modal-footer-reporte">
+            <div class="btn-group">
+                <button id="cerrarEditar" type="button" class="btn btn-default btn-md" data-dismiss="modal"> Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/x-kendo-template" id="template-eva">
+    <div class="tabstrip-eva">
+        <ul>
+            <li class="k-state-active">
+                <b>Detalle de la Evaluacion</b>
+            </li>
+        </ul>
+        <div>
+            <div class="detalle-postulante">
+                <div class="form-horizontal">
+                    <div class="row">
+                        <div class="col-sm-5">
+                            <div class="form-group">
+                                <label class="col-sm-4 control-label">Historia Clínica:</label>
+                                <div class="col-sm-6">
+                                    <p class="form-control-static">#= NUM_HISTORIA_CLINICA #</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-5">
+                            <div class="form-group">
+                                <label class="col-sm-4 control-label">Nº de Ficha:</label>
+                                <div class="col-sm-6">
+                                    <p class="form-control-static">#= EVAL_NRO_FICHA #</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-5">
+                            <div class="form-group">
+                                <label class="col-sm-4 control-label">Fecha de Evaluación:</label>
+                                <div class="col-sm-6">
+                                    <p class="form-control-static">#= XFEC_EVALUACION #</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-5">
+                            <div class="form-group">
+                                <label class="col-sm-4 control-label">Centro Médico:</label>
+                                <div class="col-sm-6">
+                                    <p class="form-control-static">#= DESC_TIPO_CENTRO_MEDICO #</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-5">
+                            <div class="form-group">
+                                <label class="col-sm-4 control-label">Fecha de Vencimiento:</label>
+                                <div class="col-sm-6">
+                                    <p class="form-control-static">#= XFEC_VENCIMIENTO #</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-5">
+                            <div class="form-group">
+                                <label class="col-sm-4 control-label">Médico Evaluador:</label>
+                                <div class="col-sm-6">
+                                    <p class="form-control-static">#= DESC_MEDICO_EVALUADOR #</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-5">
+                            <div class="form-group">
+                                <label class="col-sm-4 control-label">Tipo de Licencia:</label>
+                                <div class="col-sm-6">
+                                    <p class="form-control-static">#= DESC_TIPO_LICENCIA #</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-5">
+                            <div class="form-group">
+                                <label class="col-sm-4 control-label">Intolerancia a Medicamentos:</label>
+                                <div class="col-sm-6">
+                                    <p class="form-control-static">#= OBS_ALERGIA #</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-5">
+                            <div class="form-group">
+                                <label class="col-sm-4 control-label">Observación a la Evaluación:</label>
+                                <div class="col-sm-6">
+                                    <p class="form-control-static">#= OBS_EVALUACION #</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-5">
+                            <div class="form-group">
+                                <label class="col-sm-4 control-label">Clase :</label>
+                                <div class="col-sm-6">
+                                    <p class="form-control-static">#= DESC_TIPO_CLASE #</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-5">
+                            <div class="form-group">
+                                <label class="col-sm-4 control-label">Ha sido suspendido?:</label>
+                                <div class="col-sm-6">
+                                    <p class="form-control-static">#= OBS_SANIDAD #</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-5">
+                            <div class="form-group">
+                                <label class="col-sm-4 control-label">Tipo de Evaluación:</label>
+                                <div class="col-sm-6">
+                                    <p class="form-control-static">#= DESC_TIPO_MOTIVO_EVA_LIC #</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-5">
+                            <div class="form-group">
+                                <label class="col-sm-4 control-label">Restricciones:</label>
+                                <div class="col-sm-6">
+                                    <p class="form-control-static">#= DESC_RESTRICCION_MEDICA #</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-5">
+                            <div class="form-group">
+                                <label class="col-sm-4 control-label">Resultado de la Evaluación:</label>
+                                <div class="col-sm-6">
+                                    <p class="form-control-static">#= DESC_RESULTADO_EVALUACION #</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-5">
+                            <div class="form-group">
+                                <label class="col-sm-4 control-label">Peso:</label>
+                                <div class="col-sm-6">
+                                    <p class="form-control-static">#= PAC_PESO #</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-5">
+                            <div class="form-group">
+                                <label class="col-sm-4 control-label">Talla:</label>
+                                <div class="col-sm-6">
+                                    <p class="form-control-static">#= PAC_TALLA #</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-5">
+                            <div class="form-group">
+                                <label class="col-sm-4 control-label">Indice de Masa Corporal - IMC:</label>
+                                <div class="col-sm-6">
+                                    <p class="form-control-static">#= MASA_CORPORAL #</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</script>
+
+<script>
+    $(function () {
+        var grid = $("#grid");
+
+        var gridOptions = {
+            selectable: true,
+            pageable: true,
+            dataSource: {
+                pageSize: 10
+            },
+            detailTemplate: kendo.template($("#template-eva").html()),
+            detailInit: function (e) {
+                var detailRow = e.detailRow;
+
+                detailRow.find(".tabstrip-eva").kendoTabStrip({
+                    animation: {
+                        open: { effects: "fadeIn" }
+                    }
+                });
+            }
+        };
+
+        grid.kendoGrid(gridOptions).delegate("tbody>tr", "click", function (e) {
+            var row = e.currentTarget;
+            var selectedItem = grid.data("kendoGrid").dataItem(row);
+            
+            $("#MODAL_EXAMEN").data("url", "/CentroMedicoAutorizado/ListarExamen?EVAL_NRO_FICHA=" + selectedItem.EVAL_NRO_FICHA + "&ID_LOCAL_MEDICO=" + selectedItem.ID_LOCAL_MEDICO + "&FLG_EVALUACION=" + selectedItem.FLG_EVALUACION).prop("disabled", false);
+        });
+
+        var data = grid.data("kendoGrid");
+        data.hideColumn("EVAL_NRO_FICHA");
+        data.hideColumn("ID_LOCAL_MEDICO");
+        data.hideColumn("FLG_EVALUACION");
+        data.hideColumn("PAC_TALLA");
+        data.hideColumn("PAC_PESO");
+        data.hideColumn("OBS_SANIDAD"); 
+        data.hideColumn("OBS_ALERGIA");
+        data.hideColumn("OBS_EVALUACION");
+        data.hideColumn("DESC_TIPO_LICENCIA");
+        data.hideColumn("DESC_RESTRICCION_MEDICA");
+        data.hideColumn("DESC_MEDICO_EVALUADOR");
+        data.hideColumn("MASA_CORPORAL");
+        data.hideColumn("DESC_TIPO_CENTRO_MEDICO");
+        data.hideColumn("DESC_TIPO_CLASE");
+        data.hideColumn("DESC_TIPO_MOTIVO_EVA_LIC");;
+
+        $("#MODAL_EXAMEN").on("click", function (e) {
+            e.preventDefault();
+
+            var url = $(this).data('url');
+
+            modalAjaxRequestGet2(url, "", "", "");
+        });
+    });
+</script>

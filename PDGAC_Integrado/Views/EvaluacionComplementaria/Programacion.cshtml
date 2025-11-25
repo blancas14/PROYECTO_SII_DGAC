@@ -1,0 +1,325 @@
+﻿@using UtilFactoria
+@using Entidades
+@model T_GENM_PROGRAMACION_IDE
+
+<script src="~/Content/Scripts/Base/EvaluacionComplementaria/js_Programacion.js"></script>
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header modal-header-primary" style="cursor: pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title"><i class="fa fa-pencil-square-o"></i>Programar Inspecciones</h4>
+        </div>
+
+        @Html.HiddenFor(model => model.ID_PERSONA_NATURAL, new { @id = "ID_PERSONA_NATURAL" })
+        @Html.HiddenFor(model => model.ID_PERSONA_JURIDICA, new { @id = "ID_PERSONA_JURIDICA" })
+        @Html.HiddenFor(model => model.XID_PROGRAMACION_IDE, new { @id = "XID_PROGRAMACION_IDE" })
+        <div class="modal-body">
+
+            <div class="panel panel-info">
+                <div class="panel-heading">
+                    <i class="fa fa-address-card"></i> <span id="spanUsuario">Programar Inspecciones IDE</span>
+                </div>
+                <div class="panel-body">
+                    <div class="form-horizontal">
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.ID_PERSONA_JURIDICA, new { @class = "col-sm-4 control-label asterisco" })
+                                    <div class="col-sm-8">
+                                        <p class="form-control-static">
+                                            @Model.DESC_RAZON_SOCIAL
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.ID_LISTA_VERIFICACION_DSA, new { @class = "col-sm-4 control-label asterisco" })
+                                    <div class="col-sm-8">
+                                        @Html.DropDownListFor(model => model.ID_LISTA_VERIFICACION_DSA, new SelectList(Model.l_T_GENM_LISTA_VERIFICACION, "ID_LISTA_VERIFICACION_DSA", "DESCRIPCION"), "", new { @class = "form-control", @data_width = "100%", @id = "ID_LISTA_VERIFICACION_DSA" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.ID_TIPO_INSPECCION, new { @class = "col-sm-4 control-label asterisco" })
+                                    <div class="col-sm-8">
+                                        @Html.DropDownListFor(model => model.ID_TIPO_INSPECCION, new SelectList(Model.l_T_MAE_TIPO_INSPECCION, "ID_TIPO_INSPECCION", "DESCRIPCION"), "", new { @class = "form-control", @data_width = "100%", @id = "ID_TIPO_INSPECCION" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.ID_GIRO, new { @class = "col-sm-4 control-label asterisco" })
+                                    <div class="col-sm-8">
+                                        @Html.DropDownListFor(model => model.ID_GIRO, new SelectList(Model.l_T_GENM_GIRO, "ID_GIRO", "DESCRIPCION"), "", new { @class = "form-control", @data_width = "100%", @id = "ID_GIRO" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.ID_HABILITACION, new { @class = "col-sm-4 control-label asterisco" })
+                                    <div class="col-sm-8">
+                                        @Html.DropDownListFor(model => model.ID_HABILITACION, new SelectList(Model.l_T_GENM_HABILITACION, "ID_HABILITACION", "DESCRIPCION"), "", new { @class = "form-control", @data_width = "100%", @id = "ID_HABILITACION" })
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.FECHA_PROGRAMACION, new { @class = "col-sm-4 control-label" })
+                                    <div class="col-sm-8">
+                                        @Html.TextBoxFor(model => model.FECHA_PROGRAMACION, new { @class = "form-control", @style = "width:100%", @autocomplete = "off" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.ID_INSPECTOR, new { @class = "col-sm-4 control-label asterisco" })
+                                    <div class="col-sm-8">
+                                        @Html.DropDownListFor(model => model.ID_INSPECTOR, new SelectList(Model.l_T_GENM_INSPECTOR, "ID_INSPECTOR", "XNOMBRECOMPLETO"),"", new { @class = "form-control", @data_width = "100%", @id = "ID_INSPECTOR" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <br />
+                    <div class="form-horizontal">
+                        <div class="row">
+                            <div class="col-sm-12 col-md-12">
+                                <div id="divErrorProgramar" class="alert alert-warning alert-dismissible" style="display: none">
+                                    <a href="#" class="close close-alert">×</a>
+                                    <strong>No se puede grabar</strong>
+                                    <ul id="ulListaErrorProgramar"></ul>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="panel panel-info">
+                <div class="panel-heading">
+                    <i class="fa fa-users"></i> Datos del Evaluado
+                </div>
+                <div class="panel-body">
+
+                    @Html.HiddenFor(model => model.o_T_GENM_EVALUADOR_LICENCIA.XID_EVALUADOR_LICENCIA, new { @class = "form-control", @id = "XID_EVALUADOR_LICENCIA", @disabled = "disabled" })
+                    @Html.HiddenFor(model => model.o_T_GENM_EVALUADOR_LICENCIA.XID_PERSONAL_AERONAUTICO, new { @class = "form-control", @id = "XID_PERSONAL_AERONAUTICO", @disabled = "disabled" })
+                    @Html.HiddenFor(model => model.o_T_GENM_EVALUADOR_LICENCIA.XID_LICENCIA, new { @class = "form-control", @id = "XID_LICENCIA", @disabled = "disabled" })
+                    @Html.HiddenFor(model => model.o_T_GENM_EVALUADOR_LICENCIA.FLG_RESULT, new { @class = "form-control", @disabled = "disabled" })
+                    @Html.HiddenFor(model => model.o_T_GENM_EVALUADOR_LICENCIA.FLG_VENCIDO_TRIPULANTE, new { @class = "form-control", @disabled = "disabled", @id = "FLG_VENCIDO_TRIPULANTE" })
+
+                    @Html.HiddenFor(model => model.o_T_GENM_EVALUADOR_LICENCIA.DESC_TIPO_LICENCIA, new { @id = "DESC_TIPO_LICENCIA", @disabled = "disabled" })
+                    <div class="form-horizontal">
+
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.ID_TIPO_CHEQUEO, new { @class = "col-sm-4 control-label" })
+                                    <div class="col-sm-8">
+                                        @Html.DropDownListFor(model => model.ID_TIPO_CHEQUEO, new SelectList(Model.l_T_MAE_TIPO_CHEQUEO, "ID_TIPO_CHEQUEO", "DESCRIPCION"), "", new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                        
+                        <div id="DivTripulante" style="display:none;">
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.o_T_GENM_EVALUADOR_LICENCIA.ID_TIPO_LICENCIA, new { @class = "col-sm-4 control-label" })
+                                        <div class="col-sm-8">
+                                            @Html.DropDownListFor(model => model.o_T_GENM_EVALUADOR_LICENCIA.XID_TIPO_LICENCIA, new SelectList(Model.l_T_MAE_TIPO_LICENCIA, "XID_TIPO_LICENCIA", "DESCRIPCION_ESPANOL"), "", new { @class = "form-control", @id = "XID_TIPO_LICENCIA" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.o_T_GENM_EVALUADOR_LICENCIA.NRO_LICENCIA, new { @class = "col-sm-4 control-label" })
+                                        <div class="col-sm-8">
+                                            <div class="input-group">
+                                                @Html.TextBoxFor(model => model.o_T_GENM_EVALUADOR_LICENCIA.NRO_LICENCIA, new { @class = "form-control", @placeholder = "NRO LICENCIA", @autocomplete = "off", @id = "NRO_LICENCIA" })
+                                                <div class="input-group-btn">
+                                                    <button class="btn btn-default" type="button" id="btnSearchPersonal" title="BUSCAR LICENCIA"><span class="glyphicon glyphicon-search"></span></button>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.o_T_GENM_EVALUADOR_LICENCIA.NOMBRES_EVAL, new { @class = "col-sm-4 control-label" })
+                                        <div class="col-sm-8">
+                                            @Html.TextBoxFor(model => model.o_T_GENM_EVALUADOR_LICENCIA.NOMBRES_EVAL, new { @class = "form-control", @placeholder = "NOMBRES", @autocomplete = "off", @id = "NOMBRES_EVAL", @disabled = "disabled" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.o_T_GENM_EVALUADOR_LICENCIA.APELLIDO_PATERNO_EVAL, new { @class = "col-sm-4 control-label" })
+                                        <div class="col-sm-8">
+                                            @Html.TextBoxFor(model => model.o_T_GENM_EVALUADOR_LICENCIA.APELLIDO_PATERNO_EVAL, new { @class = "form-control", @placeholder = "APELLIDO PATERNO", @autocomplete = "off", @id = "APELLIDO_PATERNO_EVAL", @disabled = "disabled" })
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.o_T_GENM_EVALUADOR_LICENCIA.APELLIDO_MATERNO_EVAL, new { @class = "col-sm-4 control-label" })
+                                        <div class="col-sm-8">
+                                            @Html.TextBoxFor(model => model.o_T_GENM_EVALUADOR_LICENCIA.APELLIDO_MATERNO_EVAL, new { @class = "form-control", @placeholder = "APELLIDO MATERNO", @autocomplete = "off", @id = "APELLIDO_MATERNO_EVAL", @disabled = "disabled" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.o_T_GENM_EVALUADOR_LICENCIA.DESC_TIPO_FUNCION, new { @class = "col-sm-4 control-label" })
+                                        <div class="col-sm-8">
+                                            @Html.HiddenFor(model => model.o_T_GENM_EVALUADOR_LICENCIA.XID_TIPO_FUNCION, new { @id = "XID_TIPO_FUNCION", @disabled = "disabled" })
+                                            @Html.TextBoxFor(model => model.o_T_GENM_EVALUADOR_LICENCIA.DESC_TIPO_FUNCION, new { @class = "form-control", @placeholder = "FUNCION", @autocomplete = "off", @id = "DESC_TIPO_FUNCION", @disabled = "disabled" })
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.o_T_GENM_EVALUADOR_LICENCIA.DESC_NACIONALIDAD, new { @class = "col-sm-4 control-label" })
+                                        <div class="col-sm-8">
+                                            @Html.HiddenFor(model => model.o_T_GENM_EVALUADOR_LICENCIA.XID_NACIONALIDAD, new { @id = "XID_NACIONALIDAD", @disabled = "disabled" })
+                                            @Html.TextBoxFor(model => model.o_T_GENM_EVALUADOR_LICENCIA.DESC_NACIONALIDAD, new { @class = "form-control", @placeholder = "NACIONALIDAD", @autocomplete = "off", @id = "DESC_NACIONALIDAD", @disabled = "disabled" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.o_T_GENM_EVALUADOR_LICENCIA.XFECHA_APTO_MEDICO, new { @class = "col-sm-4 control-label" })
+                                        <div class="col-sm-8">
+                                            @Html.TextBoxFor(model => model.o_T_GENM_EVALUADOR_LICENCIA.XFECHA_APTO_MEDICO, new { @class = "form-control", @placeholder = "FECHA APTO MEDICO", @autocomplete = "off", @id = "XFECHA_APTO_MEDICO", @disabled = "disabled" })
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="DivPersona" style="display:none;">
+
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label class="col-md-4 col-sm-4 control-label">Tipo Documento:</label>
+                                        <div class="col-sm-8 col-md-8">
+                                            @Html.DropDownListFor(model => model.o_T_GENM_EVALUADOR_LICENCIA.XID_TIPO_DOCUMENTO, new SelectList(Model.T_MAE_TIPO_DOCUMENTO, "XTIPODOCUMENTO", "DESCRIPCION"), new { @class = "form-control", @id = "XID_TIPO_DOCUMENTO" })
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label class="col-md-4 col-sm-4 control-label">Nro Documento:</label>
+                                        <div class="col-sm-8 col-md-8">
+                                            <div class="input-group">
+                                                @Html.TextBoxFor(model => model.o_T_GENM_EVALUADOR_LICENCIA.NUMERO_DOCUMENTO, new { @class = "form-control", @placeholder = "NUMERO DOCUMENTO", @autocomplete = "off", @id = "NUMERO_DOCUMENTO" })
+                                                <div class="input-group-btn"><button class="btn btn-default" type="button" id="btnSearchRepresentante" title="BUSCAR REPRESENTANTE"><span class="glyphicon glyphicon-search"></span></button></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.o_T_GENM_EVALUADOR_LICENCIA.NOMBRES_EVAL, new { @class = "col-sm-4 control-label" })
+                                        <div class="col-sm-8">
+                                            @Html.TextBoxFor(model => model.o_T_GENM_EVALUADOR_LICENCIA.NOMBRES_EVAL, new { @class = "form-control", @placeholder = "NOMBRES", @autocomplete = "off", @id = "NOMBRES_PERSONA", @disabled = "disabled" })
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.o_T_GENM_EVALUADOR_LICENCIA.APELLIDO_PATERNO_EVAL, new { @class = "col-sm-4 control-label" })
+                                        <div class="col-sm-8">
+                                            @Html.TextBoxFor(model => model.o_T_GENM_EVALUADOR_LICENCIA.APELLIDO_PATERNO_EVAL, new { @class = "form-control", @placeholder = "APELLIDO PATERNO", @autocomplete = "off", @id = "APELLIDO_PATERNO_PERSONA", @disabled = "disabled" })
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.o_T_GENM_EVALUADOR_LICENCIA.APELLIDO_MATERNO_EVAL, new { @class = "col-sm-4 control-label" })
+                                        <div class="col-sm-8">
+                                            @Html.TextBoxFor(model => model.o_T_GENM_EVALUADOR_LICENCIA.APELLIDO_MATERNO_EVAL, new { @class = "form-control", @placeholder = "APELLIDO MATERNO", @autocomplete = "off", @id = "APELLIDO_MATERNO_PERSONA", @disabled = "disabled" })
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                        
+
+                    </div>
+
+                    <br />
+                    <div class="form-horizontal">
+                        <div class="row">
+                            <div class="col-sm-12 col-md-12">
+                                <div id="divErrorDatosTripulante" class="alert alert-warning alert-dismissible" style="display: none">
+                                    <a href="#" class="close close-alert">×</a>
+                                    <strong>Observación</strong>
+                                    <ul id="ulListaErrorDatosTripulante"></ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+
+
+        <div class="modal-footer">
+            <div class="btn-group">
+                @if (Model.ID_ESTADO_PROGRAMACION == (int)EnumResultadoEval.Cumplido || Model.ID_ESTADO_PROGRAMACION == (int)EnumResultadoEval.Cancelado)
+                {
+                    <button type="button" class="btn btn-default" data-dismiss="modal"><span class="glyphicon glyphicon-ban-circle" aria-hidden="true"></span> Cancelar</button>
+                }
+                else
+                {
+                    <button type="button" id="btnSaveProgramacion" class="btn btn-primary"><span class="glyphicon glyphicon-floppy-save"></span> Guardar</button>
+    <button type="button" class="btn btn-default" data-dismiss="modal"><span class="glyphicon glyphicon-ban-circle" aria-hidden="true"></span> Cancelar</button>
+                }                
+                
+            </div>
+        </div>
+
+    </div>
+
+</div>

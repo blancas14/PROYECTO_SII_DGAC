@@ -1,0 +1,311 @@
+﻿@using Entidades
+@model BEReporteJiac
+
+<script src="~/Content/Scripts/Base/ReporteJiac/js_Index.js"></script>
+<link href="~/Content/EstiloLicencia.css" rel="stylesheet" />
+
+<style>
+    table td, th {
+        padding: 2px;
+        vertical-align: middle !important;
+    }
+
+    table th {
+        border-right-color: white;
+        border-left-color: white;
+        border-top-color: white;
+        border-bottom-color: white;
+        border-width: 3px;
+    }
+
+    .list-group-item-JIAC {
+        position: relative;
+        display: block;
+        padding: 2px 2px;
+        margin-bottom: -1px;
+        background-color: #fff;
+        /*border: 1px solid #ddd;*/
+    }
+
+    .list-group {
+        margin-bottom: 0px;
+    }
+
+    table {
+        font-size: 11px;
+    }
+
+    tr:hover,table li:hover{
+        background: #E6E6E6;
+        cursor:pointer;
+    }
+
+</style>
+
+<link href="~/Content/EstiloParqueAereo.css" rel="stylesheet" />
+
+<div class="row" style="padding-top:0px;">
+    <div class="contornoPA">
+
+        <div class="panel panel-primary">
+            <div class="panel-heading">
+                <h3 class="panel-title">
+                    <i class="fa fa-tasks fa"></i>
+                    Reportes de Junta de Infracciones
+                </h3>
+            </div>
+            <div class="panel-body">
+                <div>
+                    <ul class="nav nav-tabs" id="tabReporte">
+                        <li class="active"><a data-target="#rpt1" data-toggle="tab">1.- Datos Generales</a></li>
+                            @*<li><a data-target="#rpt2" data-toggle="tab">2.- Acciones Realizadas</a></li>*@
+                        <li><a data-target="#rpt3" data-toggle="tab">2.- Situación Actual</a></li>
+                    </ul>
+                </div>
+
+                <div class="tab-content">
+                    <div class="tab-pane active" id="rpt1">
+                        <br />
+                        @using (Html.BeginForm("formRpt1"))
+                        {
+                            <div class="form-horizontal">
+                                <fieldset class="dhhBorder">
+                                    <br>
+
+                                    <div class="row col-md-12">
+                                        <div class="row col-md-6">
+                                            <div class="form-group">
+                                                <label class="col-md-4 control-label" for="lbl_TipoInfractor">Tipo de Infractor:</label>
+                                                <div class="col-md-8">
+                                                    @Html.DropDownListFor(model => model.l_Mae_tipo_Infractor, new SelectList(Model.l_Mae_tipo_Infractor, "XID_TIPO_INFRACTOR", "DESCRIPCION"), "[TODOS]", new { @class = "form-control", @id = "XID_TIPO_INFRACTOR_CONSULTA" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row col-md-6">
+                                            <div class="form-group">
+                                                <label class="col-md-4 control-label" for="lbl_Infractor">Nombre / Razón Social:</label>
+                                                <div class="col-md-8">
+                                                    @Html.DropDownListFor(model => model.l_Mae_Infractor, new SelectList(Enumerable.Empty<SelectListItem>(), "XID_INFRACTOR", "DESCRIPCION"), new { @class = "form-control", @id = "l_Mae_Infractor" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row col-md-12">
+                                        <div class="row col-md-6">
+                                            <div class="form-group">
+                                                <label class="col-md-4 control-label" for="lbl_Tipo_Infractor">Palabras Claves:</label>
+                                                <div class="col-md-8">
+                                                    @Html.DropDownListFor(model => model.l_T_Mae_Tipo_Infraccion, new SelectList(Enumerable.Empty<SelectListItem>(), "XID_TIPO_INFRACCION", "DESCRIPCION"), new { @class = "form-control", @id = "l_T_Mae_Tipo_Infraccion" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row col-md-6">
+                                            <div class="form-group">
+                                                <label class="col-md-4 control-label" for="lbl_Infractor">Rango de Fechas (Hecho):</label>
+                                                <div class="form-group col-md-8">
+                                                    <div class="col-md-5 ">
+                                                        @Html.TextBoxFor(model => model.FEC_HECHO_INI, new { @class = "form-control" })
+                                                    </div>
+                                                    <div class="col-md-2 text-center">
+                                                        AL
+                                                    </div>
+                                                    <div class="col-md-5">
+                                                        @Html.TextBoxFor(model => model.FEC_HECHO_FIN, new { @class = "form-control" })
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row col-md-12">
+                                        <div class="row col-md-6">
+                                            <div class="form-group">
+                                                <label class="col-md-4 control-label" for="lbl_Tipo_Infractor">Trámite de Inicio:</label>
+                                                <div class="col-md-3">
+                                                    @Html.DropDownListFor(model => model.l_Mae_Tramite_Mesa
+                                                      , new SelectList(Model.l_Mae_Tramite_Mesa, "XID_TIPO", "DESCRIPCION"), "", new { @placeholder = "[SELECCIONE]", @id = "l_Mae_Tramite_Mesa" })
+
+                                                </div>
+                                                <div class="col-md-2">
+                                                    @Html.TextBoxFor(model => model.NUM_DOC_TRAMITE, new { @class = "form-control", @id = "NUM_DOC_TRAMITE", @placeholder = "Nº", @maxlength = "6", data_valid = "num" })
+                                                </div>
+                                                <div class="col-md-3">
+                                                    @Html.DropDownListFor(model => model.lMae_Ano
+                                                        , new SelectList(Model.lMae_Ano, "XANO", "DESCRIPCION"), "", new { @placeholder = "[TODOS]", @id = "lMae_Ano_Tramite" })
+                                                </div>
+
+                                            </div>
+                                        </div>
+
+
+                                        <div class="row col-md-6">
+                                            <div class="form-group">
+                                                <label class="col-md-4 control-label" for="lbl_Tipo_Infractor">Expediente Generado:</label>
+                                                <div class="col-md-3">
+                                                    @Html.TextBoxFor(model => model.NUM_DOC_EXPEDIENTE, new { @class = "form-control", @id = "NUM_DOC_EXPEDIENTE", @placeholder = "Nº", @maxlength = "6", data_valid = "num" })
+                                                </div>
+                                                <div class="col-md-3">
+                                                    @Html.DropDownListFor(model => model.lMae_Ano
+                                                        , new SelectList(Model.lMae_Ano, "XANO", "DESCRIPCION"), "", new { @placeholder = "[TODOS]", @id = "lMae_Ano_Expediente" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-12">
+                                        <div class="row" align="center">
+                                            <button type="button" id="bntViewRepor1" class="btn btn-primary btn-sm">
+                                                <span class="glyphicon glyphicon-folder-open"></span>&nbsp;&nbsp; Mostrar
+                                            </button>
+                                            <button type="button" id="bntExportReport1" class="btn btn-primary btn-sm">
+                                                <span class="glyphicon glyphicon-export"></span>&nbsp;&nbsp; Exportar
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-12">
+                                        <div id="divErrorReport1" class="alert alert-warning alert-dismissible" style="display: none">
+                                            <strong>No se puede buscar</strong>
+                                            <ul id="ulListaReport1"></ul>
+                                        </div>
+                                    </div>
+                                </fieldset>
+
+                                <div class="row col-md-12">
+                                    <div align=center style="overflow:auto;height: 800px;padding:20px 0 0 0">
+                                        <div id="div_Report1"></div>
+                                    </div>
+                                </div>
+
+                            </div>
+
+
+
+                        }
+                    </div>
+                    <div class="tab-pane" id="rpt2">
+                        <br />
+                        @using (Html.BeginForm("formRpt2"))
+                        {
+                            <div class="form-horizontal">
+
+                                <fieldset class="dhhBorder">
+                                    <br>
+
+                                    <div class="row col-md-12">
+                                        <div class="row col-md-6">
+                                            <div class="form-group">
+                                                <label class="col-md-4 control-label" for="lbl_TipoInfractor">Unidad Orgánica:</label>
+                                                <div class="col-md-8">
+                                                    @Html.DropDownListFor(model => model.l_Mae_Unidad_Organica, new SelectList(Model.l_Mae_Unidad_Organica, "XID_RUTA_INFRACCION", "DESCRIPCION"), "[TODOS]", new { @class = "form-control", @id = "l_Mae_Unidad_Organica" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row col-md-6">
+                                            <div class="form-group">
+                                                <label class="col-md-4 control-label" for="lbl_Infractor">Rango de Fechas (Origen de Sometimiento):</label>
+                                                <div class="form-group col-md-8">
+                                                    <div class="col-md-5 ">
+                                                        @Html.TextBoxFor(model => model.FEC_HECHO_INI_ORIGEN_SOME, new { @class = "form-control" })
+                                                    </div>
+                                                    <div class="col-md-2 text-center">
+                                                        AL
+                                                    </div>
+                                                    <div class="col-md-5">
+                                                        @Html.TextBoxFor(model => model.FEC_HECHO_FIN_ORIGEN_SOME, new { @class = "form-control" })
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+                                    <div class="col-md-12">
+                                        <div class="row" align="center">
+                                            <button type="button" id="bntViewRepor2" class="btn btn-primary btn-sm">
+                                                <span class="glyphicon glyphicon-folder-open"></span>&nbsp;&nbsp; Mostrar
+                                            </button>
+                                            <button type="button" id="bntExportReport2" class="btn btn-primary btn-sm">
+                                                <span class="glyphicon glyphicon-export"></span>&nbsp;&nbsp; Exportar
+                                            </button>
+                                        </div>
+
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div id="divErrorReport2" class="alert alert-warning alert-dismissible" style="display: none">
+                                            <strong>No se puede grabar</strong>
+                                            <ul id="ulListaReport2"></ul>
+                                        </div>
+                                    </div>
+
+                                </fieldset>
+
+
+
+                            </div>
+                        }
+                    </div>
+                    <div class="tab-pane" id="rpt3">
+                        <br />
+                        @using (Html.BeginForm("formRpt3"))
+                        {
+                            <div class="form-horizontal">
+
+                                <fieldset class="dhhBorder">
+                                    <br>
+                                    <div class="row col-md-12">
+                                        <div class="row col-md-6">
+                                            <div class="form-group">
+                                                <label class="col-md-4 control-label" for="lbl_TipoInfractor">Unidad Orgánica:</label>
+                                                <div class="col-md-8">
+                                                    @Html.DropDownListFor(model => model.l_Mae_Unidad_Organica, new SelectList(Model.l_Mae_Unidad_Organica, "XID_RUTA_INFRACCION", "DESCRIPCION"), "[TODOS]", new { @class = "form-control", @id = "l_Mae_Unidad_Organica_situacion" })
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="row col-md-6">
+                                            <div class="form-group">
+                                                <label class="col-md-4 control-label" for="lbl_TipoInfractor">Acción Realizada:</label>
+                                                <div class="col-md-8">
+                                                    @Html.DropDownListFor(model => model.l_MaeUnidad_Accion, new SelectList(Enumerable.Empty<SelectListItem>(), "XID_UNIDAD_ACCION", "DESCRIPCION"), "", new { @class = "form-control", @placeholder = "[SELECCIONE]", @id = "l_Mae_Unidad_Accion" })
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="col-md-12">
+                                        <div class="row" align="center">
+                                            <button type="button" id="bntViewRepor3" class="btn btn-primary btn-sm">
+                                                <span class="glyphicon glyphicon-folder-open"></span>&nbsp;&nbsp; Mostrar
+                                            </button>
+                                            <button type="button" id="bntExportReport3" class="btn btn-primary btn-sm">
+                                                <span class="glyphicon glyphicon-export"></span>&nbsp;&nbsp; Exportar
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-12">
+                                        <div id="divErrorReport3" class="alert alert-warning alert-dismissible" style="display: none">
+                                            <strong>No se puede grabar</strong>
+                                            <ul id="ulListaReport3"></ul>
+                                        </div>
+                                    </div>
+
+
+
+                                </fieldset>
+
+                                <div class="row col-md-12">
+                                    <div align=center style="overflow:auto;height: 800px;padding:20px 0 0 0">
+                                        <div id="div_Report3"></div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+</div>
+</div>

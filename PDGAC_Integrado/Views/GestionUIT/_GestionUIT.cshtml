@@ -1,0 +1,97 @@
+﻿@using Entidades;
+@model Entidades.T_MAE_UIT
+
+<script src="~/Content/Scripts/Base/GestionUIT/js_GestionUIT.js"></script>
+
+@Html.HiddenFor(model => model.ID_UIT, new { id = "ID_UIT" })
+@Html.HiddenFor(model => model.ID_USUARIO_REG)
+@Html.HiddenFor(model => model.ID_USUARIO_ACT)
+@Html.HiddenFor(model => model.FEC_ACT)
+@Html.HiddenFor(model => model.FEC_REG)
+@Html.HiddenFor(model => model.XID_UIT, new { id = "XID_UIT" })
+@Html.HiddenFor(model => model.XID_ANO, new { id = "XID_ANO" })
+
+<div class="modal-dialog">
+    <div class="modal-content">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="Prueba13">
+                <strong>
+                    @if (Model.XID_UIT.Trim().Equals(string.Empty))
+                    { <text>Registrar UIT</text> }
+                    else
+                    { <text>Editar UIT</text> }
+                </strong>
+            </h4>
+        </div>
+
+        <div class="modal-body">
+            <form class="form-horizontal">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder"><strong>Datos UIT:</strong></legend>
+
+                    @if (Model.XID_UIT.Trim().Equals(string.Empty))
+                    {
+                            <div class="form-group">
+                               @Html.LabelFor(model => model.l_T_Mae_Anio, new { @class = "control-label col-md-3 asterisco" })
+                               <div class="col-md-5">
+                                    @Html.DropDownListFor(model => model.l_T_Mae_Anio, new SelectList(Model.l_T_Mae_Anio, "XANO", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control", @id = "l_T_Mae_AnioUIT" })
+                               </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="col-sm-3 control-label">Nombre del Año:</label>
+                                <div class="col-md-9">
+                                    <p class="form-control-static" id="id_nombre_anio">  </p>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="col-sm-3 control-label asterisco">Monto UIT:</label>
+                                <div class="col-lg-3 col-md-6">
+                                    @Html.TextBoxFor(model => model.MONTO_UIT, new { @data_valid = "num", @id = "TXT_UIT", @class = "form-control" ,@maxlength="7"})
+                                </div>
+                            </div>
+                    }
+                    else
+                    {
+                            <div class="form-group">
+                                <label class="col-sm-3 control-label">Año:</label>
+                                <div class="col-md-9">
+                                    <p class="form-control-static">@Html.DisplayFor(model => model.DESC_ANIO, new { }) </p>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="col-sm-3 control-label">Nombre del Año:</label>
+                                <div class="col-md-9">
+                                    <p class="form-control-static">@Html.DisplayFor(model => model.NOMBRE_ANIO, new { }) </p>
+                                </div>
+                            </div>
+                        
+                            <div class="form-group">
+                                <label class="col-sm-3 control-label asterisco">Monto UIT:</label>
+                                <div class="col-lg-3 col-md-6">
+                                    @Html.TextBoxFor(model => model.MONTO_UIT, new { @data_valid = "num", @id = "TXT_UIT", @class = "form-control", @maxlength = "7" })
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="col-sm-3 control-label">Activo?:</label>
+                                <div class="col-md-9 col-xs-9">
+                                    @Html.CheckBoxFor(model => model.FLG_ESTADO)
+                                </div>
+                            </div>
+                        
+                    }
+                </fieldset>
+            </form>
+
+            <div id="divErrorUIT" class="alert alert-warning alert-dismissible" style="display: none">
+                <strong>No se puede grabar</strong>
+                <ul id="ulListaErrorUIT"></ul>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-primary btn-sm" id="btnRegistrarUIT">Guardar</button>
+            <button type="button" class="btn btn-default btn-sm" data-dismiss="modal">Cancelar</button>
+        </div>
+    </div>
+</div>

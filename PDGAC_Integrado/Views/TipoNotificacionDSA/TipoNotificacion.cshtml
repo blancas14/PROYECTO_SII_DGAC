@@ -1,0 +1,72 @@
+﻿@using Entidades;
+@model Entidades.T_MAE_TIPO_NOTIFICACION_DSA
+
+<script src="~/Content/Scripts/Base/TipoNotificacionDSA/js_TipoNotificacionDSA.js"></script>
+
+@Html.HiddenFor(model => model.XID_TIPO_NOTIFICACION_DSA, new { id = "XID_TIPO_NOTIFICACION_DSA" })
+@Html.HiddenFor(model => model.ID_USUARIO_REG)
+@Html.HiddenFor(model => model.ID_USUARIO_ACT)
+@Html.HiddenFor(model => model.FEC_ACT)
+@Html.HiddenFor(model => model.FEC_REG)
+@Html.HiddenFor(model => model.ID_TIPO_NOTIFICACION_DSA, new { id = "ID_TIPO_NOTIFICACION_DSA" })
+
+<div class="modal-dialog modal-lg">
+    <div class="modal-content">
+        <div class="modal-header-primary" style="cursor:pointer;">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+            <h4 class="modal-title" id="Prueba13">
+                @if (Model.XID_TIPO_NOTIFICACION_DSA.Trim().Equals(string.Empty))
+                { <text>Nueva Notificación</text> }
+                else
+                { <text>Editar Notificación</text> }
+            </h4>
+        </div>
+
+        <div class="modal-body">
+            <form class="form-horizontal">
+                <fieldset class="dhhBorder">
+                    <legend class="dhhBorder"><strong>Datos Generales:</strong></legend>
+
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.DESCRIPCION, new { @class = "control-label col-xs-3" })
+                        <div class="col-xs-9">
+                            @Html.TextBoxFor(model => model.DESCRIPCION, new { @class = "form-control", placeholder = "", @autocomplete = "off", @style = "text-transform: none;" })
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.COMENTARIO, new { @class = "control-label col-xs-3" })
+                        <div class="col-xs-9">
+                            @Html.TextAreaFor(model => model.COMENTARIO, new { @class = "form-control", placeholder = "Ingrese el parrafo", @maxlength = "4000", @rows = "6", @style = "text-transform: none;" })
+                        </div>
+                    </div>
+
+                    @if (!Model.XID_TIPO_NOTIFICACION_DSA.Trim().Equals(string.Empty))
+                    {
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.FLG_ESTADO, new { @class = "control-label col-xs-3" })
+                            <div class="col-xs-9">
+                                @Html.CheckBoxFor(model => model.FLG_ESTADO)
+                            </div>
+                        </div>
+                    }
+
+
+                </fieldset>
+            </form>
+
+            <div class="col-sm-12 col-md-12">
+                <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                    <strong>No se puede grabar</strong>
+                    <ul id="ulListaError"></ul>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <div class="btn-group">
+                <button type="button" class="btn btn-primary btn-sm" id="btnRegistrar"><span class="glyphicon glyphicon-floppy-disk"></span> Guardar</button>
+                <button type="button" class="btn btn-default btn-sm" data-dismiss="modal"><span class="glyphicon glyphicon-ban-circle"></span> Cancelar</button>
+            </div>
+        </div>
+    </div>
+</div>

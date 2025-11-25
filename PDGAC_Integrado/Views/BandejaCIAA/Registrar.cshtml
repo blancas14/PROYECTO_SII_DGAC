@@ -1,0 +1,209 @@
+﻿@using UtilFactoria;
+@using Entidades;
+@using Entidades.Helpers
+@model Entidades.T_GENM_SUCESO_AEREO
+@{
+    ViewBag.Title = "Index";
+}
+
+<link href="~/Content/bootstrap-toggle-master/css/bootstrap-toggle.min.css" rel="stylesheet">
+<link href="~/Content/EstiloLicencia.css" rel="stylesheet" />
+
+<script src="~/Content/bootstrap-toggle-master/js/bootstrap-toggle.min.js"></script>
+<script src="~/Content/Scripts/Base/BandejaCIAA/js_Registrar.js"></script>
+
+<style>
+    #divContenido {
+        font-family: 'Calibri';
+        font-size: 14px;
+        letter-spacing: 0.0625em;
+    }
+    .badge-envio {
+        color: #fff;
+        background-color: #6a63c9;
+    }
+    .badge-recepcion {
+        color: #fff;
+        background-color: #b2b062;
+    }
+    .badge-usuario {
+        color: #fff;
+        background-color: #eeb1b1;
+    }
+    .badge-derivado {
+        color: #fff;
+        background-color: #7f540a;
+    }
+    .badge-finalizado {
+        color: #fff;
+        background-color: #28a745;
+    }
+    .badge-tramite {
+        color: #fff;
+        background-color: #a4180b;
+    }
+    thead th{
+        font-weight:bold !important;
+        text-align:center !important;
+    }
+    
+</style>
+<div id="divContenido">
+    <div class="panel panel-primary">
+        <div class="panel-heading">
+            <h3 class="panel-title" id="divCodigo">
+                <i class="fa fa-tasks fa"></i>
+                @Model.CODIGO_CIAA
+            </h3>
+        </div>
+        <div class="panel-body">
+            @Html.HiddenFor(model => model.XID_SUCESO_AEREO)
+            @Html.HiddenFor(model => model.FLG_ENVIADO)
+            @Html.HiddenFor(model => model.FLG_SITUACION)
+
+
+            <div class="panel panel-info">
+                <div class="panel-heading">
+                    <b><i class="fa fa-address-card-o"></i> Datos del Suceso - @Model.CODIGO_CIAA</b>
+                </div>
+                <div class="panel-body">
+
+                    <div class="row">
+                        <div class="col-sm-4">
+                            <div class="form-group">
+                                <label>Compañía</label>
+                                <p>@Model.PROPIETARIO_AERONAVE</p>
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="form-group">
+                                <label>Matrícula</label>
+                                <p>@Model.MATRICULA</p>
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="form-group">
+                                <label>Fabricante</label>
+                                <p>@Model.FABRICANTE</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm-4">
+                            <div class="form-group">
+                                <label>Modelo</label>
+                                <p>@Model.MODELO</p>
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="form-group">
+                                <label>Fecha</label>
+                                <p>@Model.FECHA_LOCAL</p>
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="form-group">
+                                <label>Ubicación</label>
+                                <p>@Model.UBICACION</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm-4">
+                            <div class="form-group">
+                                <label>Clasificación del Suceso</label>
+                                <p>@Model.CLASIFICACION_SUCESO</p>
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="form-group">
+                                <label>Fatalidades</label>
+                                <p>@Model.FATALIDADES</p>
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="form-group">
+                                <label>Estado Suceso</label>
+                                <p>@Model.ESTADO_SUCESO</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm-4">
+                            <div class="form-group">
+                                <label>Fase de Vuelo</label>
+                                <p>@Model.FASE_VUELO_SUCESO</p>
+                            </div>
+                        </div>
+                        <div class="col-sm-4">
+                            <div class="form-group">
+                                <label>Tipo de Operación</label>
+                                <p>@Model.TIPO_OPERACION_SUCESO</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+
+
+            <div class="panel panel-info">
+                <div class="panel-heading">
+                    <b><i class="fa fa-book"></i> Datos del Registro</b>
+                </div>
+                <div class="panel-body">
+                    <div class="form-horizontal">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <button type="button" class="btn btn-primary" id="btnAddObs"><i class="glyphicon glyphicon-envelope"></i><span class="hidden-xs">Enviar Mensaje</span></button>
+                                <button type="button" class="btn pull-right" id="btnActualizar"><i class="fa fa-repeat"></i><span class="hidden-xs">Actualizar</span></button>
+                            </div>
+                        </div>
+                        <p></p>
+                        <div class="row">
+                            <div class="col-sm-12 col-md-12">
+                                <div id="gridObservacion">
+                                </div>
+                            </div>
+                        </div>
+                        <p></p>
+
+                        <div class="row">
+                            <div class="col-sm-12 col-md-12">
+                                <div id="divErrorObs" class="alert alert-warning alert-dismissible" style="display: none">
+                                    <strong>No se puede grabar</strong>
+                                    <ul id="ulListaErrorObs"></ul>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+
+
+            <div class="row">
+                <div class="col-sm-12 col-md-12">
+                    <div id="divError" class="alert alert-warning alert-dismissible" style="display: none">
+                        <strong>No se puede grabar</strong>
+                        <ul id="ulListaError"></ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="panel-footer">
+            <div class="row">
+                <div class="col-sm-6" align="left">
+                    <button type="button" class="btn btn-default" id="btnBack"><i class="fa fa-arrow-left"></i> <span class="hidden-xs">Regresar</span></button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

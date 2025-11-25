@@ -1,0 +1,220 @@
+﻿@using Entidades
+@model BEReporteVigilancia
+
+
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">
+            <i class="fa fa-tasks fa"></i>
+            Reportes de Plan de Vigilancia
+        </h3>
+    </div>
+    <div class="panel-body">
+        <div>
+            <ul class="nav nav-tabs" id="tabReporte">
+                <li class="active"><a data-target="#rpt1" data-toggle="tab">Plan de Vigilancia Anual</a></li>
+                <li><a data-target="#rpt2" data-toggle="tab">Resumen Detallado del plan de Vigilancia</a></li>
+                @*<li><a data-target="#rpt3" data-toggle="tab">Reporte 3</a></li>
+                    <li><a data-target="#rpt4" data-toggle="tab">Reporte 4</a></li>*@
+            </ul>
+
+            <div class="tab-content">
+                <div class="tab-pane active" id="rpt1">
+                    @using (Html.BeginForm("formRpt1"))
+                    {
+                        <div class="form-horizontal">
+                            <fieldset class="dhhBorder">
+                                <legend class="dhhBorder">Filtros para Reporte de Plan de Vigilancia General</legend>
+
+                                <div class="row col-md-6">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.l_T_Genm_Plan_Vigilancia, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.DropDownListFor(model => model.l_T_Genm_Plan_Vigilancia_Id, new SelectList(Model.l_T_Genm_Plan_Vigilancia, "ID_PLAN_VIGILANCIA_DS", "DESCRIPCION_ANO"), "[SELECCIONE]", new { @class = "form-control" })
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row col-md-6">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.l_T_Genm_Persona_Juridica, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.ListBoxFor(model => model.l_T_Genm_Persona_Juridica_Id_String, new MultiSelectList(Model.l_T_Genm_Persona_Juridica_Id_String, "ID_PERSONA_JURIDICA", "RAZON_SOCIAL"), new { @class = "form-control" })
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-12 col-md-12">
+                                    <div id="divErrorReporte1" class="alert alert-warning alert-dismissible" style="display: none">
+                                        <strong>No se puede grabar</strong>
+                                        <ul id="ulListaErrorReporte1"></ul>
+                                    </div>
+                                </div>
+
+                                <div class="row col-md-6">
+                                    <div class="form-group">
+                                        <div class="col-md-4">
+                                        </div>
+                                        <div class="col-md-8">
+                                            <button type="button" id="btnGenerarReporteGeneral" class="btn btn-primary" aria-label="Left Align">
+                                                <span class="glyphicon glyphicon-stats" aria-hidden="true"></span>
+                                                Generar Reporte
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </div>
+                    }
+
+                </div>
+                @*
+                <div class="tab-pane" id="rpt2">
+                    @using (Html.BeginForm("formRpt2"))
+                    {
+                        <div class="form-horizontal">
+                            <fieldset class="dhhBorder">
+                                <legend class="dhhBorder">Filtros para Reporte del Resumen del Plan de Vigilancia</legend>
+
+                                <div class="row col-md-6">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.l_T_Genm_Plan_Vigilancia, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.DropDownListFor(model => model.l_T_Genm_Plan_Vigilancia_Id, new SelectList(Model.l_T_Genm_Plan_Vigilancia, "ID_PLAN_VIGILANCIA_DS", "DESCRIPCION_ANO"), "[SELECCIONE]", new { @class = "form-control", @id = "l_T_Genm_Plan_Vigilancia_Id_rpt2", @data_width = "100%" })
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row col-md-6">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.l_T_Genm_Giro, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.DropDownListFor(model => model.l_T_Genm_Giro_Id, new SelectList(Model.l_T_Genm_Giro, "XGIRO", "DESCRIPCION"), "[SELECCIONE]", new { @class = "form-control", @id = "l_T_Genm_Giro_Id_rpt2" })
+                                        </div>
+                                    </div>
+                                </div>
+
+                                @if (ViewBag.CordinacionTecnica == 50)
+                                {
+                                    <div class="row col-md-6">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.l_T_Genm_Persona_Juridica, new { @class = "control-label col-md-4" })
+                                            <div class="col-md-8">
+                                                @Html.ListBoxFor(model => model.l_T_Genm_Persona_Juridica_Id, new MultiSelectList(Enumerable.Empty<SelectListItem>(), "XPERSONA_JURIDICA", "RAZON_SOCIAL"), new { @class = "form-control", @id = "l_T_Genm_Persona_Juridica_Id_rpt2" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="row col-md-6">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.l_T_Genm_Persona_Juridica, new { @class = "control-label col-md-4" })
+                                            <div class="col-md-8">
+                                                @Html.ListBoxFor(model => model.l_T_Genm_Persona_Juridica_Id, new MultiSelectList(Enumerable.Empty<SelectListItem>(), "ID_PERSONA_JURIDICA", "RAZON_SOCIAL"), new { @class = "form-control", @id = "l_T_Genm_Persona_Juridica_Id_rpt2" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+
+                                <div class="col-sm-12 col-md-12">
+                                    <div id="divErrorReporte2" class="alert alert-warning alert-dismissible" style="display: none">
+                                        <strong>No se puede grabar</strong>
+                                        <ul id="ulListaErrorReporte2"></ul>
+                                    </div>
+                                </div>
+
+                                <div class="row col-md-6">
+                                    <div class="form-group">
+                                        <div class="col-md-4">
+                                        </div>
+                                        <div class="col-md-8">
+                                            <button type="button" id="btnGenerarReporteGeneralRpt2" class="btn btn-primary" aria-label="Left Align">
+                                                <span class="glyphicon glyphicon-stats" aria-hidden="true"></span>
+                                                Generar Reporte
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </fieldset>
+                        </div>
+                    }
+                </div>
+                *@
+                @*<div class="tab-pane" id="rpt3">Message</div>
+                    <div class="tab-pane" id="rpt4">Settings</div>*@
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+
+        $("#l_T_Genm_Plan_Vigilancia_Id").css("width", "100%").kendoComboBox({
+            dataTextField: "DESCRIPCION_ANO",
+            dataValueField: "ID_PLAN_VIGILANCIA_DS"
+        });
+
+    });
+
+    $("#l_T_Genm_Persona_Juridica_Id_String").kendoMultiSelect({
+        dataTextField: "RAZON_SOCIAL",
+        dataValueField: "ID_PERSONA_JURIDICA",
+        change: function (e) {
+            if ($("#l_T_Genm_Persona_Juridica_Id_String").data("kendoMultiSelect").value().indexOf('0') >= 0) {
+                this.value([0]);
+            }
+        }
+    });
+
+    $("#btnGenerarReporteGeneral").click(function () {
+        fn_GenerarReporteGeneral();
+    });
+
+    //Reporte de la primera pestaña
+    function fn_GenerarReporteGeneral() {
+        if (validaReporteGeneral()) {
+            var planVigilancia = $("#l_T_Genm_Plan_Vigilancia_Id").data("kendoComboBox").value();
+            var personaJuridica = $("#l_T_Genm_Persona_Juridica_Id_String").data("kendoMultiSelect").value();
+
+            var strRuta = "/PlanVigilanciaRptAirOpe/ExportToExcel?"
+            strRuta += "Id_Plan_Vigilancia_DS=" + planVigilancia;
+            strRuta += "&Id_Persona_Juridica=" + personaJuridica.join();            
+            console.log(strRuta);
+            window.open(strRuta);
+        }
+    }
+
+    function validaReporteGeneral() {
+
+        $(".valError").removeClass("valError");
+        var objData = [];
+        var flg = true;
+
+        if ($("#l_T_Genm_Plan_Vigilancia_Id").data("kendoComboBox").value() == null || $("#l_T_Genm_Plan_Vigilancia_Id").data("kendoComboBox").value() == "") {
+            flg = false;
+            $('[aria-owns="l_T_Genm_Plan_Vigilancia_Id_listbox"]').parents("span").addClass("valError");
+            objData.push({ "l_T_Genm_Plan_Vigilancia_Id": [{ ErrorMessage: "Debe seleccionar el plan de vigilancia" }] })
+        }
+        if ($("#l_T_Genm_Persona_Juridica_Id_String").data("kendoMultiSelect").value() == null || $("#l_T_Genm_Persona_Juridica_Id_String").data("kendoMultiSelect").value() == "") {
+            flg = false;
+            $('[aria-owns="l_T_Genm_Persona_Juridica_Id_String_taglist l_T_Genm_Persona_Juridica_Id_String_listbox"]').parent("div").addClass("valError");
+            objData.push({ "l_T_Genm_Persona_Juridica_Id_String": [{ ErrorMessage: "Debe seleccionar una empresa como mínimo" }] })
+        }
+
+        if (flg) {
+            $("#divErrorReporte1").hide();
+        }
+        else {
+            $("#divErrorReporte1").html('<strong>No se puede grabar</strong><ul id="ulListaErrorReporte1"></ul>');
+            errorAddJS("divErrorReporte1", "ulListaErrorReporte1", objData)
+        }
+
+        return flg;
+
+    }
+
+</script>

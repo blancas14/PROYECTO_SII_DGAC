@@ -1,0 +1,374 @@
+﻿$(document).ready(function () {
+
+    $("#txtFechaIni").css("width", "100%").kendoDatePicker();
+    $("#txtFechaFin").css("width", "100%").kendoDatePicker();
+
+    cargarGrid();
+
+    $("#btnRegInforme").click(function () {
+
+        var url = '/InformeOACI/IndexUser';
+
+        bloquoteObject();
+
+        window.location = url;
+    });
+
+    $("#btnBuscar").click(function () {
+
+        if (validDatos()) {
+            if (validFecha()) {
+                cargarGrid();
+            }
+        }
+    });
+
+    $('#NOMBRE_COMPLETO').keypress(function (e) {
+        if (e.keyCode == 13) {
+            if (validDatos()) {
+                if (validFecha()) {
+                    cargarGrid();
+                }
+            }
+        }
+    });
+
+    $("#btnExcelVuelo").click(function () {
+
+        if (validDatos()) {
+            if (validFecha()) {
+
+                var Id_Persona_Juridica = $('#txtPersonaJuridica').val();
+                var str_fec_ini = $('#txtFechaIni').val();
+                var str_fec_fin = $('#txtFechaFin').val();
+
+                var strRuta = "/PasajeroPertubador/DescargarVuelos?"
+                strRuta += "Id_Persona_Juridica=" + Id_Persona_Juridica;
+                strRuta += "&str_fec_ini=" + str_fec_ini;
+                strRuta += "&str_fec_fin=" + str_fec_fin;
+
+                window.open(strRuta);
+
+            }
+        }
+    });
+
+    $("#grid").on("click", ".k-grid-Ver", function (e) {
+        e.preventDefault();
+
+        var grid = $("#grid").data("kendoGrid");
+        var itemData = grid.dataItem(grid.select());
+        if (itemData != null) {
+
+            var urlx = '/InformeOACI/IndexUser';
+
+            var url = urlx + '?Index=' + itemData.XID_INFORME_OACI;
+
+            bloquoteObject();
+
+            window.location = url;
+        } else {
+            bootbox.alert("Seleccione un informe de la tabla");
+        }
+
+    });
+
+    $("#grid").on("click", ".k-grid-DescargarInforme", function (e) {
+        e.preventDefault();
+
+        var grid = $("#grid").data("kendoGrid");
+        var itemData = grid.dataItem($(this).closest("tr"));
+
+        if (itemData != null) {
+
+            var strRuta = "/InformeOACI/DownloadArchivo?"
+            strRuta += "Index=" + itemData.ID_ARCHIVO;
+            window.open(strRuta);
+        }
+        //else {
+        //    bootbox.alert("Seleccione un registro!");
+        //}
+
+    });
+
+    $("#btnHabInforme").click(function (e) {
+        e.preventDefault();
+
+        var grid = $("#grid").data("kendoGrid");
+        var itemData = grid.dataItem(grid.select());
+
+        if (itemData != null) {
+
+            bootbox.confirm("<b>Desea habilitar el informe correspondiente al mes de " + itemData.DESC_MES + "-" + itemData.DESC_ANIO + ".</b>", function (res) {
+                if (res) {
+
+                    $.ajax({
+                        datatype: 'json',
+                        contentType: "application/json",
+                        url: '/InformeOACI/HabilitarInforme',
+                        type: 'POST',
+                        data: JSON.stringify({ Index: itemData.XID_INFORME_OACI }),
+                        beforeSend: function () {
+
+                        },
+                        success: function (data) {
+                            console.log(data);
+                            if (!data.rpta) {
+                                errorAddModelo("divError", "ulListaError", data.errores);
+                            } else {
+
+                                $('#grid').data('kendoGrid').dataSource.read();
+                                $("#grid").data("kendoGrid").refresh();
+                            }
+                        }
+                    }).fail(function (jqxhr, textStatus, error) {
+                        var err = textStatus + ', ' + error;
+                        console.log("Request Failed: " + err);
+                    });
+                }
+            });
+
+        }
+        else {
+            bootbox.alert("Seleccione un informe!");
+        }
+
+
+    });
+
+    $("#btnHabInformeUser").click(function (e) {
+        e.preventDefault();
+
+        var grid = $("#grid").data("kendoGrid");
+        var itemData = grid.dataItem(grid.select());
+
+        var d = new Date();
+        var anio = (d.getFullYear()).toString();
+        var month = (d.getMonth() + 1).toString();
+
+        if (itemData != null) {
+
+            var anioactual = parseInt(anio + month);
+            var anioselect = parseInt(itemData.DESC_ANIO + itemData.ID_MES);
+
+            if (anioactual <= anioselect) {
+
+                bootbox.confirm("<b>Desea habilitar el informe correspondiente al mes de " + itemData.DESC_MES + "-" + itemData.DESC_ANIO + " para su modificación.</b>", function (res) {
+                    if (res) {
+
+                        $.ajax({
+                            datatype: 'json',
+                            contentType: "application/json",
+                            url: '/InformeOACI/HabilitarInforme',
+                            type: 'POST',
+                            data: JSON.stringify({ Index: itemData.XID_INFORME_OACI }),
+                            beforeSend: function () {
+
+                            },
+                            success: function (data) {
+                                console.log(data);
+                                if (!data.rpta) {
+                                    errorAddModelo("divError", "ulListaError", data.errores);
+                                } else {
+
+                                    $('#grid').data('kendoGrid').dataSource.read();
+                                    $("#grid").data("kendoGrid").refresh();
+                                }
+                            }
+                        }).fail(function (jqxhr, textStatus, error) {
+                            var err = textStatus + ', ' + error;
+                            console.log("Request Failed: " + err);
+                        });
+                    }
+                });
+
+            } else {
+                bootbox.alert("<b>No puede realizar esta acción. El informe no corresponde de este mes.</b>");
+            }
+
+
+        }
+        else {
+            bootbox.alert("Seleccione un informe!");
+        }
+
+
+    });
+
+});
+
+function cargarGrid() {
+
+    $("#grid").html('');
+
+
+    var dataSource = new kendo.data.DataSource({
+        transport: {
+            read: {
+                type: "POST",
+                url: "/InformeOACI/ListaInforme",
+                contentType: "application/json",
+                dataType: 'json'
+            },
+            parameterMap: function (options, operation) {
+                return JSON.stringify({
+                    Nombre_Completo: $('#NOMBRE_COMPLETO').val(),
+                    str_fec_ini: $('#txtFechaIni').val(),
+                    str_fec_fin: $('#txtFechaFin').val(),
+                    page: options.page,
+                    pageSize: options.pageSize
+                });
+            }
+        },
+        schema: {
+            data: "l_Lista",
+            total: "pageSize",
+            type: 'json',
+            model: {
+                fields: {
+                    XID_INFORME_OACI: { type: "string" },
+                    DESC_ANIO: { type: "string" },
+                    DESC_MES: { type: "string" },
+                    NOMBRES: { type: "string" },
+                    DESC_DIRECCION_MTC: { type: "string" },
+                    DESC_COORDINACION: { type: "string" },
+                    ID_SEGUIMIENTO_OACI: { type: "string" },
+                    ID_ARCHIVO: { type: "string" },
+                    ID_MES: { type: "string" }
+                }
+            }
+        },
+        pageSize: 10,
+        serverPaging: true,
+        serverFiltering: true,
+        serverSorting: true
+    });
+
+    var grid = $("#grid").kendoGrid({
+
+        dataSource: dataSource,
+        scrollable: true,
+        pageable: true,
+        selectable: "simple",
+        //height: 400,
+        columns: [
+            {
+                field: "XID_INFORME_OACI",
+                title: "XID_INFORME_OACI",
+                hidden: true
+            }, {
+                field: "ARCHIVO_FOTO", width: "70px", title: "FOTO",
+                template: '<div align="center"><img class="customer-photo" src="data:image/png;base64,#:ARCHIVO_FOTO#" width="50px;"  /></div>'
+            }, {
+                field: "NOMBRES",
+                title: "NOMBRES",
+                flex: 1
+            }, {
+                field: "DESC_ANIO",
+                title: "AÑO",
+                width: 60
+            }, {
+                field: "DESC_MES",
+                title: "MES",
+                width: 100
+            }, {
+                field: "DESC_DIRECCION_MTC",
+                title: "DIRECCIÓN MTC",
+                flex: 1
+            }, {
+                field: "DESC_COORDINACION",
+                title: "COORDINACIÓN TÉCNICA",
+                flex: 1
+            }, {
+                field: "ID_SEGUIMIENTO_OACI",
+                title: "ID_SEGUIMIENTO_OACI",
+                hidden: true
+            }, {
+                field: "ID_ARCHIVO",
+                title: "ID_ARCHIVO",
+                hidden: true
+            }, {
+                title: "<div align=center>ACCIONES</div>",
+                template: " <div align=center> " +
+                            "<a href='/InformeOACI/IndexUser?Index= #:XID_INFORME_OACI#' class='btn btn-primary btn-sm k-grid-Editar' data-toggle='tooltip' data-placement='bottom' title='Visualizar Informe'><span class='fa fa-search fa-2x'></span> </a> " +
+                            "# if (ID_ARCHIVO != 0) {# <a class='btn btn-default btn-sm k-grid-DescargarInforme' data-toggle='tooltip' data-placement='bottom' title='Descargar Archivo' data-original-title='Descargar Archivo' ><span class='fa fa-file-pdf-o fa-2x'></span></a>#}  #" +
+                            "</div>",
+                width: 100
+            }],
+        dataBound: function (e) {
+            // get the index of the UnitsInStock cell
+            var columns = e.sender.columns;
+            var columnIndex = this.wrapper.find(".k-grid-header [data-field=" + "ID_ESTADO_PROGRAMACION" + "]").index();
+            //console.log(columns);
+            //console.log(columnIndex);
+
+            // iterate the table rows and apply custom row and cell styling
+            var rows = e.sender.tbody.children();
+            for (var j = 0; j < rows.length; j++) {
+                var row = $(rows[j]);
+                var dataItem = e.sender.dataItem(row);
+
+                var estado = dataItem.get("ID_SEGUIMIENTO_OACI");
+                //var discontinued = dataItem.get("Discontinued");
+
+                if (estado == 1) {
+                    row.addClass("porenviar");
+                } else if (estado == 2) {
+                    row.addClass("enviado");
+                }
+
+            }
+
+        }
+    }).data("kendoGrid");
+
+}
+
+function validDatos() {
+    $(".valError").removeClass("valError");
+    var objData = [];
+    var flg = true;
+
+    if ($("#txtFechaIni").data("kendoDatePicker").value() == null) {
+        flg = false;
+        $("#txtFechaIni").parents("span").addClass("valError");
+        objData.push({ "txtFechaIni": [{ ErrorMessage: "Debe ingresar una fecha inicio válida" }] })
+    }
+    if ($("#txtFechaFin").data("kendoDatePicker").value() == null) {
+        flg = false;
+        $("#txtFechaFin").parents("span").addClass("valError");
+        objData.push({ "txtFechaFin": [{ ErrorMessage: "Debe ingresar una fecha fin válida" }] })
+    }
+
+    if (flg) {
+        $("#divError").hide();
+    }
+    else {
+        $("#divError").html('<strong>No se puede buscar</strong><ul id="ulListaError"></ul>');
+        errorAddJS("divError", "ulListaError", objData)
+    }
+
+    return flg;
+}
+
+function validFecha() {
+    $(".valError").removeClass("valError");
+    var objData = [];
+    var flg = true;
+
+    if ($("#txtFechaIni").data("kendoDatePicker").value() > $("#txtFechaFin").data("kendoDatePicker").value()) {
+        flg = false;
+        $("#txtFechaFin").parents("span").addClass("valError");
+        objData.push({ "txtFechaFin": [{ ErrorMessage: "La Fecha Fin no dene ser menor que la Fecha Inicio" }] })
+    }
+
+    if (flg) {
+        $("#divError").hide();
+    }
+    else {
+        $("#divError").html('<strong>No se puede buscar</strong><ul id="ulListaError"></ul>');
+        errorAddJS("divError", "ulListaError", objData)
+    }
+
+    return flg;
+}
